@@ -21,6 +21,9 @@ DATE = int(datetime(2026, 12, 16, tzinfo=timezone.utc).timestamp())
 def typeset(path):
     label, size, leading = "INTERVALS AND PRIME POWERS  /  LEAN 4", "10.8pt", ".55em"
     source = path.read_text(encoding="utf-8")
+    # Undo GitHub's Markdown protection before Pandoc reads the original TeX.
+    source = re.sub(r"^```math\n(.*?)\n```$", r"$$\n\1\n$$", source, flags=re.M | re.S)
+    source = source.replace("$`", "$").replace("`$", "$")
     title = source.partition("\n")[0].removeprefix("# ")
     # GitHub resolves links relative to the repository. Keep local references as
     # text in the standalone PDFs and preserve clickable external references.

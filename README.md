@@ -2,26 +2,26 @@
 
 [Read the paper (PDF)](paper/two-percent.pdf) · [View the source](paper/two-percent.md) · [Check the theorem statements](Verify.lean) · [Reproduce the proof](docs/verification.md)
 
-Take $n+1$ runners with distinct integer velocities on a circle of circumference one. They start together. Pick any runner. For every $n\ge 2$, that runner is farther than $0.51/n$ from every other runner for **more than one millionth of a unit period** in total.
+Take $`n+1`$ runners with distinct integer velocities on a circle of circumference one. They start together. Pick any runner. For every $`n\ge 2`$, that runner is farther than $`0.51/n`$ from every other runner for **more than one millionth of a unit period** in total.
 
-The elementary bound is $0.5/n$, so this is a relative gain of two percent. The conjecture asks for $1/(n+1)$. This is a partial result.
+The elementary bound is $`0.5/n`$, so this is a relative gain of two percent. The conjecture asks for $`1/(n+1)`$. This is a partial result.
 
 ## The theorem
 
-Write $V$ for a set of $n\ge 2$ distinct positive integer speeds relative to a stationary observer. Let $\|x\|$ denote distance to the nearest integer. With Lebesgue measure on $[0,1]$, the Lean proof gives
+Write $`V`$ for a set of $`n\ge 2`$ distinct positive integer speeds relative to a stationary observer. Let $`\|x\|`$ denote distance to the nearest integer. With Lebesgue measure on $`[0,1]`$, the Lean proof gives
 
-$$
+```math
 \left|\left\{t\in[0,1]: \min_{v\in V}\|vt\|>\frac{51}{100n}\right\}\right|>\frac{1}{10^6}.
-$$
+```
 
-In particular $\max_t\min_{v\in V}\|vt\|>51/(100n)$. There is no restriction on the largest speed. The count $n$ excludes the observer.
+In particular $`\max_t\min_{v\in V}\|vt\|>51/(100n)`$. There is no restriction on the largest speed. The count $`n`$ excludes the observer.
 
 | Statement | Lean declaration |
 | --- | --- |
 | Measure of good times | [`LonelyRunner.uncovered_gap_double`](DoubleGap.lean#L96) |
 | Existence of a good time | [`LonelyRunner.universal_gap_double`](DoubleGap.lean#L116) |
 | Any chosen runner with signed integer velocities | [`IntegerRace.goodTimes`](IntegerRace.lean#L36) |
-| At one time, more than $(n+1)/10^6$ runners have this clearance | [`IntegerRace.simultaneous`](IntegerRace.lean#L74) |
+| At one time, more than $`(n+1)/10^6`$ runners have this clearance | [`IntegerRace.simultaneous`](IntegerRace.lean#L74) |
 
 ## Check it locally
 

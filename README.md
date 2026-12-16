@@ -9,19 +9,21 @@
 
 ## Normal covering numbers
 
-The normal covering number $`\gamma(G)`$ is the minimum number of proper subgroups whose conjugates cover $`G`$. These papers are written arguments for independent review. Their Python checks cover specific finite steps.
+The normal covering number $`\gamma(G)`$ is the minimum number of proper subgroups whose conjugates cover $`G`$. These papers are written arguments for independent review. The accompanying programs check specific finite steps.
 
 | Result | Statement | Status |
 | --- | --- | --- |
 | [Alternating groups of odd degree](odd-normal-coverings/) | $`\liminf_{n\to\infty,\ n\ \mathrm{odd}}\gamma(A_n)/n=4/15`$ | Preprint with [1,265 checked inequalities](odd-normal-coverings/check.py) |
 | [Exact values for alternating groups](odd-normal-coverings-exact/) | $`\gamma(A_n)=4n/15+2`$ for all sufficiently large odd multiples of 15, with a classification of minimum covers by maximal subgroups | Preprint building on the odd-degree bound |
 | [Coprime sums and alternating groups](coprime-six/) | If $`\gcd(n,6)=1`$, a subset of $`\mathbb Z/n\mathbb Z`$ avoiding $`x,y,x+y`$ with $`\gcd(x,y,n)=1`$ has density at most $`2/5`$. For all sufficiently large $`n`$ with least prime divisor 5, $`\gamma(A_n)=(3n+5)/10`$. | Computational preprint with an [integer checker](coprime-six/check.py) and an [independent replay](coprime-six/replay.py) |
+| [Two more families of alternating groups](coprime-thirds/#1-statements) | For large odd $`n`$ with $`9\mid n,\ 5\nmid n`$, $`\gamma(A_n)=(5n+9)/18`$. For fixed least prime divisor $`q>3`$ other than three and large odd $`n`$ with $`3\parallel n`$, $`\gamma(A_n)=n(1-1/q)/3+2`$. | Preprint with classification of minimum covers by maximal subgroups |
 | [Symmetric groups of even degree](even-normal-coverings/) | $`\gamma(S_n)=n(1-1/q)/4+2`$ for all sufficiently large even $`n`$ with least odd prime factor $`q`$ and $`n\ne 2q`$ | Proposed theorem with [checked prime estimates](even-normal-coverings/primes.py) |
 
 ## Coprime sums and matchings
 
 | Result | Statement | Status |
 | --- | --- | --- |
+| [Orders divisible by two or three](coprime-thirds/) | Exact maximum sizes and all maximizers among sets avoiding $`x,y,x+y`$ with $`\gcd(x,y,n)=1`$. At order 63 the largest have 28 elements and come from four classes modulo nine. | Preprint with [averaging lemma](coprime-thirds/rank.md) and [exhaustive checks](coprime-thirds/extrema.cpp) through order 127 |
 | [A sharp matching bound](primitive-matching/) | Match two copies of the residues modulo $`n`$ with differences in a set of density $`\alpha`$, requiring $`\gcd(x,y,n)=1`$. At most a fraction $`(1-\alpha)^{\log P/\log(P/(P-1))}`$ need go unmatched, where $`P`$ is the smallest prime divisor. | Preprint with [rational checks](primitive-matching/check_matching.py) |
 | [Sharp stability](primitive-matching/matching-stability.md) | Near the maximum density $`2/3`$, the fraction of a coprime-sum-free set outside the multiples of two or three is doubly exponentially small in the reciprocal of the deficit. | Written proof |
 | [Tests on integers](primitive-matching/matching-local.md) · [Many linear forms](primitive-matching/matching-many.md) | Extensions to local densities in arithmetic progressions and to simultaneous constraints on several translates. | Written proofs with [checked example exponents](primitive-matching/check_matching_many.py) |

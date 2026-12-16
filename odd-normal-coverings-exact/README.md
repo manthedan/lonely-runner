@@ -5,7 +5,7 @@
 **Theorem.** For all sufficiently large odd $`n`$ with $`15\mid n`$,
 
 ```math
-                           \gamma(A_n)=4n/15+2.
+\gamma(A_n)=4n/15+2.
 ```
 
 In every minimum normal cover by maximal subgroups, the intransitive members are precisely the subset stabilizers at sizes prime to fifteen, one per complementary pair up to conjugacy. The two transitive members stabilize block systems. For each of the primes $`r=3,5`$ one uses block size $`r`$ or $`n/r`$, with the choices independent. Conversely every indicated choice gives a minimum cover.
@@ -29,7 +29,7 @@ For $`R\to\infty`$ let $`D`$ be the product of all eventual primes from seven th
 To see the last claim, the original probability of any solution conditional on the pair of lifted classes is at most $`(15D)^2D_n(X)+1/R`$. This uses all prime divisors up to $`R`$ for each fixed $`R`$ on a tail of the sequence. The proof of Lemma 4 of the preprint gives a lower bound for the same probability, when the occupied proportions are $`\alpha\ge\beta\ge\gamma`$ with $`\beta\ge1/200`$, of
 
 ```math
- \frac1{200}\min(\gamma,\alpha+\beta+\gamma-4/3-3/200).
+\frac1{200}\min(\gamma,\alpha+\beta+\gamma-4/3-3/200).
 ```
 
 If the three limiting entries were positive and had sum at least $`7/5`$, the lower bound would stay positive since $`7/5>4/3+3/200`$ and the limiting second entry would be at least $`1/5`$. This contradicts first taking the upper limit over the orders for each fixed $`R`$ and then sending $`R`$ to infinity.
@@ -45,20 +45,20 @@ For any $`r\bmod D`$ and $`i=1,2`$ use the pair $`(0,1),(i,r)`$. The first class
 Consider any sequence of these orders tending to infinity. The upper bound gives $`\gamma(A_n)\le4n/15+2`$. Use the covering by maximal subgroups and the sets $`K,X`$ in Section 6 of the preprint. At least one subgroup is transitive since an $`n`$-cycle belongs to $`A_n`$. Hence $`|K|\le8n/15+2`$ and $`|X|\ge7n/15-3`$. The same section gives $`D_n(X)=o(1)`$. Theorem 2 of the preprint and Lemma 1 here show that
 
 ```math
- d=|X\setminus S|/n=o(1),\qquad h=|S\setminus X|/n\le d+3/n.
+d=|X\setminus S|/n=o(1),\qquad h=|S\setminus X|/n\le d+3/n.
 ```
 
 Fix an outlier $`x\in X\setminus S`$. By negation take $`0<x\le n/2`$. Write
 
 ```math
- g=\gcd(x,n),\qquad l=(n-x)/g,\qquad
- W(x)=\prod_{p\mid g}(1-1/p).
+g=\gcd(x,n),\qquad l=(n-x)/g,\qquad
+W(x)=\prod_{p\mid g}(1-1/p).
 ```
 
 Here $`l>1`$ because $`n-x>n/2`$ and $`g`$ is a proper divisor. Both $`g,l`$ are prime to fifteen. Count positive $`y<n-x`$ satisfying
 
 ```math
- 3\mid y,\quad 5\mid n-x-y,\quad\gcd(y,g)=1,\quad l\nmid y.
+3\mid y,\quad 5\mid n-x-y,\quad\gcd(y,g)=1,\quad l\nmid y.
 ```
 
 Without the last condition the count is $`(n-x)W(x)/15+O(\tau(n))`$ by inclusion-exclusion in a single progression modulo fifteen. If $`l`$ shares a prime with $`g`$ then the last condition is automatic. Otherwise its exclusions have the same main term divided by $`l`$, with the same error bound, by imposing the extra congruence modulo $`l`$. This leaves at least $`nW(x)/60-O(\tau(n))`$ choices.
@@ -71,15 +71,15 @@ Each gives a primitive partition $`x+y+z=n`$ with $`y,z\in S`$. At most $`2hn`$ 
 Using the elementary divisor estimate $`\tau(m)\ll_\epsilon m^\epsilon`$, we conclude uniformly for all outliers, including their negatives, that
 
 ```math
-                 W(x)\ll h+n^{-1+o(1)}. \tag{1}
+W(x)\ll h+n^{-1+o(1)}. \tag{1}
 ```
 
 On the entire cyclic group the inverse second moment is bounded absolutely, since
 
 ```math
- \frac1n\sum_{x\bmod n}W(x)^{-2}
+\frac1n\sum_{x\bmod n}W(x)^{-2}
   =\prod_{p\mid n}\left(1+\frac{(1-1/p)^{-2}-1}{p}\right)
-  \le \prod_p (1+O(p^{-2}))<\infty .
+  \le \prod_p (1+O(p^{-2}))<\infty.
 ```
 
 By (1) we have $`d\ll (h+n^{-1+o(1)})^2\ll d^2+n^{-2+o(1)}`$. Since $`d=o(1)`$, we may absorb the quadratic term. Integrality forces $`nd=0`$ eventually. Thus $`X\subseteq S`$. At most two nonzero elements of $`S`$ are missing.
@@ -91,7 +91,7 @@ Fix $`r=3`$ or $`5`$, and put $`m=n/r`$. We construct a cycle type forcing an im
 Choose $`b`$ from $`15/r,30/r,45/r`$ so that $`rb\in X`$. There are three choices and at most two forbidden sizes. Choose $`20<d<n^{1/10}`$ coprime to $`30n`$ so that both $`r(d-b)`$ and $`r(m-d)`$ belong to $`X`$. Indeed both lengths are positive multiples of $`r`$ and at most four values of $`d`$ cause forbidden sizes. Before these exclusions inclusion-exclusion gives
 
 ```math
- n^{1/10}\frac{\varphi(30n)}{30n}+O(\tau(30n))=n^{1/10+o(1)}
+n^{1/10}\frac{\varphi(30n)}{30n}+O(\tau(30n))=n^{1/10+o(1)}
 ```
 
 choices, using $`30n/\varphi(30n)\le\tau(30n)`$.
@@ -99,7 +99,7 @@ choices, using $`30n/\varphi(30n)\le\tau(30n)`$.
 A permutation of type
 
 ```math
-                  (r(d-b),\ rb,\ r(m-d))
+(r(d-b),\ rb,\ r(m-d))
 ```
 
 is even and needs a transitive member. The common gcd of the lengths is $`r`$ since $`\gcd(d,b)=1`$. The power with exponent $`r(m-d)`$ is supported on at most $`rd`$ letters and moves the points of the second cycle. In fact $`15/r`$ divides $`b`$ and $`m`$ but does not divide $`d`$. By [Babai's lower bound on minimal degree, as stated in Maróti, Theorem 3.1](https://link.springer.com/article/10.1007/s00013-023-01905-7), a primitive group not containing $`A_n`$ has minimal degree greater than $`(\sqrt n-1)/2`$. Since $`rd=o(\sqrt n)`$, this transitive member must be imprimitive.

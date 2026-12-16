@@ -6,7 +6,7 @@ The normal covering number $`\gamma(G)`$ is the minimum number of proper subgrou
 
 ```math
 \boxed{\displaystyle\liminf_{\substack{n\to\infty\\ n\ \mathrm{odd}}}
-                   \frac{\gamma(A_n)}n=\frac4{15}.}
+  \frac{\gamma(A_n)}n=\frac4{15}.}
 ```
 
 [Eberhard and Mellon, Theorem 1.1](https://arxiv.org/pdf/2410.06999#page=2) give the interval $`[1/6,4/15]`$ and suggest the additive bound $`7/15`$ in the discussion of Problem 1.2. We prove this bound, identify its equality case, and show that it persists with a vanishing proportion of exceptional pairs. The last point permits the group-theoretic application.
@@ -42,7 +42,7 @@ The two lines meet at $`t=4/5`$. The function is strictly increasing, with endpo
 **Lemma 3.** Let $`p\ge5`$ be prime. Suppose three arrays $`a,b,c:\mathbb F_p\to[0,1]`$ satisfy
 
 ```math
- T(a_i)+T(b_j)+T(c_k)\ge1\qquad(i+j=k)
+T(a_i)+T(b_j)+T(c_k)\ge1\qquad(i+j=k)
 ```
 
 with at most one exceptional triple. Then $`T(\bar a)+T(\bar b)+T(\bar c)\ge1`$ for their uniform averages. When $`p\ge7`$, equality forces each array to be constant. Separate translations of the indices are allowed.
@@ -50,7 +50,7 @@ with at most one exceptional triple. Then $`T(\bar a)+T(\bar b)+T(\bar c)\ge1`$ 
 **Proof.** Sort the three arrays separately in increasing order, using ranks from zero. If $`i+j+k\ge p`$, the three entries at these ranks still satisfy the cost inequality. Indeed take the initial sets of indices of cardinalities $`i+1,j+1,k+1`$. Use a set of cardinality at least two as target, changing signs as necessary. With the target listed last, Cauchy–Davenport gives at least
 
 ```math
- \min(k+1,i+j+k+2-p)\ge2
+\min(k+1,i+j+k+2-p)\ge2
 ```
 
 target elements represented by the other two sets. At least one representation survives. Monotonicity proves the assertion about ranks. Cauchy–Davenport here also follows from [Kneser's addition theorem](https://www.sfu.ca/~mdevos/notes/misc/kneser.pdf).
@@ -66,8 +66,8 @@ For clarity, here is the complete finite calculation required. Write $`x_{ri}`$ 
 In every case a nonnegative integer combination of these inequalities proves
 
 ```math
- 10000\sum_r Z_r-\mathbf1_{d\ne5}
- \sum_r(x_{r,d-1}-x_{r,0})\ge10000.
+10000\sum_r Z_r-\mathbf1_{d\ne5}
+\sum_r(x_{r,d-1}-x_{r,0})\ge10000.
 ```
 
 The [certificates](ranks.json.gz) give a positive common multiplier for this target and the list of nonzero row multipliers. The [checker](check.py) reconstructs all rows, iterates over all cuts, and verifies the coefficients and right side using integers. The counts for $`d=5,7,11,13,8`$ are respectively 56, 120, 364, 560 and 165.
@@ -79,8 +79,8 @@ Monotonicity now gives the result for the original means. At equality for $`p\ge
 For $`m\mid n`$ write $`f_m(r)`$ for the proportion of the class $`r\bmod m`$ in $`X`$. A profile $`f`$ on $`G_m`$ will be called admissible if
 
 ```math
- T(1-f(r))+T(1-f(s))+T(1-f(r+s))\ge1
- \qquad\text{whenever }\gcd(r,s,m)=1. \tag{1}
+T(1-f(r))+T(1-f(s))+T(1-f(r+s))\ge1
+  \qquad\text{whenever }\gcd(r,s,m)=1. \tag{1}
 ```
 
 If $`m=pm'`$ is squarefree, $`p\ge5`$ and $`f`$ is admissible, so is its average on $`G_{m'}`$. Fix a primitive pair modulo $`m'`$. The Chinese remainder theorem gives three arrays of vacancies over $`\mathbb F_p`$. Only the triple of zero indices can escape (1). Apply Lemma 3. At equality for this pair and $`p\ge7`$ each of the three specified classes has constant density over its lifts.
@@ -90,7 +90,7 @@ Suppose first that $`D_n(X)=0`$. Start at $`m=\operatorname{rad}(n)`$, the produ
 If one is empty its cost is one. Otherwise $`A+B`$ misses $`C`$ and its stabilizer is proper, hence of order at most $`L/3`$ because $`L`$ is odd. Kneser's theorem gives
 
 ```math
- |A|+|B|+|C|\le 4L/3.
+|A|+|B|+|C|\le 4L/3.
 ```
 
 Thus the three costs sum to at least $`(5/8)(5/3)=25/24`$. This proves admissibility. It also shows that a tight triple at this initial level must have one empty set and two full sets.
@@ -118,13 +118,13 @@ We give the counting details so that the application does not require a removal 
 **Lemma 4.** Let $`A,B,C`$ be subsets of a finite abelian group of odd order $`L`$, of densities $`\alpha,\beta,\gamma`$. If $`\alpha+\beta+\gamma>7/5`$, the number of solutions $`x+y=z`$ in the three sets is at least
 
 ```math
-  \frac{L^2}{200}\min(\alpha,\beta,\gamma,1/20).
+\frac{L^2}{200}\min(\alpha,\beta,\gamma,1/20).
 ```
 
 **Proof.** Let $`t=L/200`$, a real number. Write $`r_{A+B}`$ for the representation count and $`S_t(A,B)=\sum_x\min(t,r_{A+B}(x))`$. For $`|A|,|B|\ge t`$ we claim
 
 ```math
- S_t(A,B)\ge t\min(L,|A|+|B|-L/3-3t). \tag{2}
+S_t(A,B)\ge t\min(L,|A|+|B|-L/3-3t). \tag{2}
 ```
 
 Assume $`|A|\ge|B|`$ and induct on the smaller cardinality. We always have $`S_t\ge t|A|`$ since $`r_{A+B}\le |B|`$. This suffices if $`|A|=L`$ or $`|B|\le L/3+3t`$.
@@ -138,7 +138,7 @@ By changing signs in the sum equation and permuting the sets, assume $`\alpha\ge
 **Proof of Theorem 2.** Let $`R\ge5`$ be an integer, and take $`m`$ to be the product of the primes up to $`R`$ dividing $`n`$. For a fixed primitive pair $`r,s\bmod m`$, sample independently in the two cosets. The conditional probability of a solution in $`X`$ is at most
 
 ```math
- \delta=m^2D_n(X)+1/R. \tag{3}
+\delta=m^2D_n(X)+1/R. \tag{3}
 ```
 
 The first term bounds primitive solutions. Any other solution requires a prime divisor $`p>R`$ of $`n`$ to divide both entries. Its conditional probability is $`1/p^2`$ by independence and the Chinese remainder theorem. The sum of these probabilities is at most $`1/R`$.
@@ -146,7 +146,7 @@ The first term bounds primitive solutions. Any other solution requires a prime d
 When $`\delta<1/4000`$, replace every $`f_m(r)\le200\delta`$ by zero. This costs at most $`200\delta`$ in overall density. The resulting profile satisfies (1). In fact, a changed entry contributes cost one. If all entries exceed $`200\delta`$, Lemma 4 on the underlying subgroup, with the carry absorbed as before, forces their sum to be at most $`7/5`$. Their costs therefore sum to at least one. Averaging to three gives
 
 ```math
- |X|/n\le 7/15+200\delta .
+|X|/n\le 7/15+200\delta.
 ```
 
 First fix a sufficiently large $`R`$ and take the upper limit in $`n`$, using $`m\le R!`$. Then let $`R`$ tend to infinity. $`\square`$
@@ -156,7 +156,7 @@ First fix a sufficiently large $`R`$ and take the upper limit in $`n`$, using $`
 **Theorem 5.** For odd $`n`$ tending to infinity,
 
 ```math
- \gamma(A_n)\ge 4n/15-O(n/\log n).
+\gamma(A_n)\ge 4n/15-O(n/\log n).
 ```
 
 For odd multiples of fifteen, $`\gamma(A_n)\le4n/15+2`$. In particular the lower limit in the introduction is $`4/15`$.
@@ -166,7 +166,7 @@ For odd multiples of fifteen, $`\gamma(A_n)\le4n/15+2`$. In particular the lower
 Fix odd $`n>36`$. Enlarge the subgroups of a minimum normal covering to maximal proper subgroups. Let $`K\subseteq\{1,\ldots,n-1\}`$ consist of the subset sizes whose set stabilizers occur up to conjugacy among the intransitive members. Such a member is the full stabilizer of a proper nonempty subset by maximality. It has two orbits on the letters, so it accounts for at most two sizes. Put $`X=\{1,\ldots,n-1\}\setminus K`$ in $`G_n`$. Thus $`X=-X`$ and
 
 ```math
- \gamma(A_n)\ge(n-1-|X|)/2.
+\gamma(A_n)\ge(n-1-|X|)/2.
 ```
 
 A primitive solution in $`X`$ gives a partition $`x+y+z=n`$ with all three parts in $`X`$ and $`\gcd(x,y,z)=1`$. Indeed use positive representatives of the summands and negate both first if their sum exceeds $`n`$. A sum equal to $`n`$ is excluded. Set $`z=n-x-y`$ after this choice. Each ordered partition arises from at most two ordered pairs. A permutation of these three cycle lengths is even since $`n`$ is odd. No intransitive member can cover it, since the nonempty proper unions of its cycles have sizes in $`X`$.

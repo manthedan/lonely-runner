@@ -7,7 +7,7 @@
 In $`G_n=\mathbb Z/n\mathbb Z`$, a pair is primitive if $`\gcd(x,y,n)=1`$. Let
 
 ```math
- D_n(X)=\frac1{n^2}\#\{(x,y)\in X^2:x+y\in X,\ \gcd(x,y,n)=1\}.
+D_n(X)=\frac1{n^2}\#\{(x,y)\in X^2:x+y\in X,\ \gcd(x,y,n)=1\}.
 ```
 
 Call $`X`$ coprime-sum-free if $`D_n(X)=0`$. Equal summands are allowed. Write $`U_{a,b}`$ for the union of the multiples of $`a`$ and of $`b`$. When $`9\mid n`$, write $`V_u`$ for the inverse image of $`\{\pm 3,\pm u\}`$ modulo nine, where $`u`$ is prime to three.
@@ -32,13 +32,13 @@ No symmetry hypothesis is needed. The maximum on the fourth row can be strictly 
 * For all sufficiently large odd $`n`$ divisible by nine and prime to five,
 
 ```math
-                    \gamma(A_n)=\frac{5n+9}{18}.
+\gamma(A_n)=\frac{5n+9}{18}.
 ```
 
 * Fix a prime $`q\ge5`$. For all sufficiently large odd $`n`$ divisible by three whose smallest prime divisor other than three is $`q`$, assuming also $`3\parallel n`$ when $`q\ne5`$,
 
 ```math
-             \gamma(A_n)=\frac{n}{3}(1-1/q)+2 .
+\gamma(A_n)=\frac{n}{3}(1-1/q)+2.
 ```
 
 The cutoff in the second assertion may depend on $`q`$. We classify the minimum covers by maximal subgroups in Section 7.
@@ -50,7 +50,7 @@ The sets $`U_{a,b}`$ in the table avoid primitive sums. Among three terms from t
 Suppose $`n`$ is even. Write $`y`$ for the density of $`X`$ in the odd class and $`1-t`$ for its density in the even class. Identify odd labels as $`1+2i`$ and even labels as $`2j`$, with indices in $`G_{n/2}`$. When $`q`$ exists the [matching theorem](../primitive-matching/) gives
 
 ```math
-              y-t\le(1-y)^{K(q)},\qquad K(q)=\frac{\log q}{\log(q/(q-1))}.
+y-t\le(1-y)^{K(q)},\qquad K(q)=\frac{\log q}{\log(q/(q-1))}.
 ```
 
 Indeed, take the indices of occupied odd labels as both translations and output set, and the occupied even indices as input. The odd prime tests are on the residues of the actual labels. At every odd prime dividing $`n`$ translate the odd indices by the inverse of two in the corresponding prime power. The sum equation keeps its form and primitivity is now exactly the odd prime test on indices. The two-primary part of the index group is unrestricted. The finite statement follows also by lifting each tested prime power to its prime-adic integers.
@@ -64,14 +64,14 @@ If $`n`$ is a power of two and $`y>0`$, translation by any occupied odd residue 
 It remains to consider odd $`n>3`$ with $`3\mid n`$ and $`5\nmid n`$. Put $`Q=6`$ if $`9\mid n`$, and $`Q=q`$ otherwise. For each divisor $`m`$ record the occupied proportions of $`X`$ in all classes modulo $`m`$. Use
 
 ```math
-              L_Q(x)=\min(Qx-1,(Qx-1)/(Q-1)).
+L_Q(x)=\min(Qx-1,(Qx-1)/(Q-1)).
 ```
 
 Call a profile $`f`$ on $`G_m`$ admissible when
 
 ```math
- L_Q(f_i)+L_Q(f_j)+L_Q(f_{i+j})\le1
- \quad\text{for }\gcd(i,j,m)=1. \tag{1}
+L_Q(f_i)+L_Q(f_j)+L_Q(f_{i+j})\le1
+  \quad\text{for }\gcd(i,j,m)=1. \tag{1}
 ```
 
 For a squarefree modulus $`m`$, averaging out any prime $`p\mid m`$ with $`p\ge Q,\ p\ge7`$ preserves admissibility. In fact each primitive parent pair gives three arrays over $`\mathbb F_p`$, by the Chinese remainder theorem. Only the jointly zero triple of new indices can be exempt. Apply the [rank lemma](rank.md). If the parent inequality is tight and $`p>Q`$, all three arrays are constant.
@@ -81,7 +81,7 @@ Suppose first that $`D_n(X)=0`$. Start at the product $`m`$ of the distinct prim
 Descend to modulus three. Write the densities as $`a,b,c`$, with $`b\ge c`$ after negation. We have
 
 ```math
-                      a+b+c\le1+2/Q. \tag{2}
+a+b+c\le1+2/Q. \tag{2}
 ```
 
 If $`b\le1/Q`$, this follows from $`a\le1`$. If $`a,b\ge1/Q`$, use the triple $`0+1=1`$ to get $`a+2b\le1+2/Q`$. In the remaining case $`a<1/Q<b`$, the conclusion is strict, by $`b\le1`$ if $`c\le1/Q`$ and by $`2b+c\le1+2/Q`$ from $`1+1=2`$ otherwise.
@@ -89,7 +89,7 @@ If $`b\le1/Q`$, this follows from $`a\le1`$. If $`a,b\ge1/Q`$, use the triple $`
 Thus at equality
 
 ```math
-          a+2b=1+2/Q,\qquad b=c,\qquad a,b\ge1/Q. \tag{3}
+a+2b=1+2/Q,\qquad b=c,\qquad a,b\ge1/Q. \tag{3}
 ```
 
 Both triples $`0+i=i`$ for $`i=1,2`$ are tight. The rank lemma then forces the same three densities on refinement by any squarefree product $`D`$ of the prime divisors strictly above $`Q`$. At each step use the triples $`(0,r)+(i,1)=(i,r+1)`$ in coordinates modulo three and the previous product. They reach every class. This step is valid since we can first average out every unused prime, including $`q`$ when $`Q=q`$.
@@ -101,7 +101,7 @@ We supply a common limiting argument for exact and approximate equality. It appl
 First hold $`Q`$ fixed. Pass to a subsequence on which divisibility by each fixed prime stabilizes and the profiles on each squarefree product of eventual prime divisors converge. Use diagonal selection. The limits are coherent under averaging. For a fixed large integer $`R`$, let $`m`$ be the product of all eventual prime divisors through $`R`$. At any primitive pair of classes modulo $`m`$, the fraction of pairs in the two classes giving a solution is at most
 
 ```math
-                   \delta=m^2D_n(X)+1/R . \tag{4}
+\delta=m^2D_n(X)+1/R. \tag{4}
 ```
 
 Indeed failure of primitivity requires some larger prime to divide both inputs, of conditional probability at most $`\sum_{p>R}p^{-2}\le1/R`$. This uses the Chinese remainder theorem. For fixed $`R`$ we have included all primes up to this cutoff on a tail of the sequence.
@@ -109,7 +109,7 @@ Indeed failure of primitivity requires some larger prime to divide both inputs, 
 Here is the version of the representation estimate we need. In a finite abelian group of order $`B`$ with all proper subgroups of order at most $`B/r`$, let $`A_1,A_2,A_3`$ have proportions $`\alpha,\beta,\gamma`$. If $`\alpha,\beta\ge w>0`$, the fraction of pairs solving $`x+y=z`$ is at least
 
 ```math
-             w\min(\gamma,\alpha+\beta+\gamma-1-1/r-rw). \tag{5}
+w\min(\gamma,\alpha+\beta+\gamma-1-1/r-rw). \tag{5}
 ```
 
 Indeed the proof of [Lemma 4 of the odd-order paper](../odd-normal-coverings/#5-sparse-exceptions) applies verbatim with truncation $`t=wB`$ and the term $`B/r+rt`$ in place of $`B/3+3t`$. In the nonterminal case the smaller summand set has size greater than $`B/r`$, so the translation count loses at most $`rt`$. Subtract $`tB(1-\gamma)`$ from the bound for the truncated representation sum.
@@ -123,8 +123,8 @@ If $`3\parallel n`$ and $`q\to\infty`$, use any fixed integer $`Q_0\ge7`$ in pla
 To prove this fix one of the sets as target $`C`$, changing signs if necessary. Call the summands $`A,D`$, with $`|A|\ge|D|`$. This is a variant of [the stability argument at five](../coprime-six/#5-stability-for-a-single-sum-equation). If the solution fraction is at most $`\delta=o(1)`$, choose $`w\to0`$ with $`w>0,\delta/w\to0`$. As long as some $`e`$ satisfies $`wB\le |A\cap(D+e)|<|D|`$, replace
 
 ```math
-       (A,D,C)\quad\text{by}\quad
-                 (A\cup(D+e), A\cap(D+e), C+e).
+(A,D,C)\quad\text{by}\quad
+(A\cup(D+e), A\cap(D+e), C+e).
 ```
 
 The representation injection in the proof of (5) shows that the solution count cannot increase. The sum of sizes of the first two sets is unchanged and $`|D|`$ decreases. Throughout, $`|A|+|C|\le B+\delta B^2/|D|\le B+o(B)`$ by translating $`A`$ by each element of $`D`$. In particular $`A`$ remains proper and $`|D|\ge B/3-o(B)`$.
@@ -144,8 +144,8 @@ In coordinates modulo three and $`D`$, for each $`i=1,2`$ the pairs $`(0,t),(i,s
 Round the three refined subcells of each class, changing a uniform $`o(1)`$ fraction of the class. Every rounded relation on an allowed pair of classes is impossible, since it would yield a solution fraction at least $`1/9-o(1)`$. For a given residue $`t\bmod D`$, denote the missing multiple of three modulo nine by $`u_t`$ and the occupied lifts of one and two by $`b_t,c_t`$, respectively. We obtain
 
 ```math
-              b_{s+t}-b_s=c_{s+t}-c_s=u_t\pmod9
-                       \quad(\gcd(t,s,D)=1).
+b_{s+t}-b_s=c_{s+t}-c_s=u_t\pmod9
+  \quad(\gcd(t,s,D)=1).
 ```
 
 Set $`t=1`$ and sum around the cycle. This gives $`D u_1=0\bmod9`$, hence $`u_1=0`$ and both sequences are constant. Setting $`s=1`$ gives $`u_t=0`$ everywhere. Write the two constants as $`b_*,c_*`$. The other primitive triples modulo three give $`2b_*\ne c_*`$ and $`2c_*\ne b_*`$ modulo nine. The ratio $`c_*/b_*`$ must be one of $`2,5,8`$, and the first two are excluded. Thus $`c_*=-b_*`$ and the rounded set is precisely $`V_{b_*}`$.
@@ -175,14 +175,14 @@ By [the normal covering reduction](../odd-normal-coverings/#6-normal-coverings) 
 The upper bounds imply $`|X|\ge|S|-3`$ in the union case, $`|X|\ge |S|`$ in the other case. Apply Theorem 2, with $`q`$ fixed where relevant. For the appropriate example $`S`$ we have
 
 ```math
-         d=|X\setminus S|/n=o(1),\qquad h=|S\setminus X|/n\le d+3/n.
+d=|X\setminus S|/n=o(1),\qquad h=|S\setminus X|/n\le d+3/n.
 ```
 
 We include how to pass from this conclusion to exact containment. Suppose $`x\in X\setminus S`$. By negation take $`0<x<n/2`$. Put
 
 ```math
- g=\gcd(n,x),\qquad l=(n-x)/g>1,\qquad
- W(x)=\prod_{p\mid g}(1-1/p).
+g=\gcd(n,x),\qquad l=(n-x)/g>1,\qquad
+W(x)=\prod_{p\mid g}(1-1/p).
 ```
 
 Consider positive $`y<n-x`$ with $`y,z=n-x-y\in S`$, $`\gcd(y,g)=1`$, and $`l\nmid y`$.
@@ -195,8 +195,8 @@ In either progression inclusion-exclusion for $`\gcd(y,g)=1`$ gives a count at l
 Of these at most $`2hn`$ have either $`y`$ or $`z`$ absent from $`X`$. The remaining partitions must be supplied by a transitive member. The imprimitive case singling out $`x`$ in Lemma 3.1 would require $`l\mid y`$. Singling out $`y`$ requires $`(n-y)/\gcd(n-y,n)\mid x`$, allowing at most $`\tau(n)\tau(x)`$ candidates because $`n-y`$ must be the product of a divisor of $`n`$ and a divisor of $`x`$. Similarly for $`z`$. The primitive cases of Lemma 3.2 add $`O(\log^2 n)`$ possibilities. Thus, uniformly on all outliers and their negatives, $`W(x)\ll d+n^{-1+o(1)}`$. As in [the exact odd-degree argument](../odd-normal-coverings-exact/#2-removing-every-outlier), we have
 
 ```math
- \frac1n\sum_{x\bmod n}W(x)^{-2}
-    =\prod_{p\mid n}\left(1+\frac{(1-1/p)^{-2}-1}{p}\right)\ll1.
+\frac1n\sum_{x\bmod n}W(x)^{-2}
+  =\prod_{p\mid n}\left(1+\frac{(1-1/p)^{-2}-1}{p}\right)\ll1.
 ```
 
 It follows that $`d\ll d^2+n^{-2+o(1)}`$. Absorption and integrality give $`d=0`$ eventually. Thus $`X\subseteq S`$ and at most two nonzero elements of $`S`$ are missing. In the case of $`V_u`$ no element is missing.
@@ -210,7 +210,7 @@ For $`V_u`$, use $`r=3,m=n/3,b=5`$. Choose $`15<j<n^{1/10}`$ prime to $`30n`$, w
 Consider the even cycle type
 
 ```math
-                      (r(j-b),\ rb,\ r(m-j)).
+(r(j-b),\ rb,\ r(m-j)).
 ```
 
 It needs a transitive member. The power with exponent $`r(m-j)`$ moves the second cycle and has support at most $`rj=o(\sqrt n)`$. By [Babai's minimal degree bound as stated in Maróti, Theorem 3.1](https://link.springer.com/article/10.1007/s00013-023-01905-7), any primitive group not containing $`A_n`$ has minimal degree greater than $`(\sqrt n-1)/2`$. The member must therefore preserve a nontrivial system of blocks of size $`B`$.

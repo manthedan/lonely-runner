@@ -5,7 +5,7 @@
 **Theorem 1.** Write $`G_n=\mathbb Z/n\mathbb Z`$. Let $`X\subseteq G_n`$ contain no $`x,y,x+y`$ with $`\gcd(x,y,n)=1`$. Suppose $`\gcd(n,6)=1`$. Then
 
 ```math
-                      |X|\le 2n/5.
+|X|\le 2n/5.
 ```
 
 Equality holds precisely if $`5\mid n`$ and $`X`$ is the inverse image modulo five of $`\{a,-a\}`$ for some nonzero $`a`$. If the density $`D_n(X)=n^{-2}\#\{(x,y)\in X^2:x+y\in X,\ \gcd(x,y,n)=1\}`$ tends to zero, the upper bound holds with error $`o(n)`$. This settles the exact maximum for the stated orders divisible by five. For orders without five this bound can exceed the usual sum-free density. We do not resolve the general comparison here.
@@ -13,14 +13,14 @@ Equality holds precisely if $`5\mid n`$ and $`X`$ is the inverse image modulo fi
 **Theorem 2.** Let $`n`$ range over orders prime to six tending to infinity. If $`|X|/n\to2/5`$ and $`D_n(X)\to0`$, then eventually $`5\mid n`$ and
 
 ```math
-   \min_{a=1,2}|X\triangle S_a|=o(n),\qquad
-   S_a=\{r\in G_n:r\equiv\pm a\pmod5\}.
+\min_{a=1,2}|X\triangle S_a|=o(n),\qquad
+S_a=\{r\in G_n:r\equiv\pm a\pmod5\}.
 ```
 
 For all sufficiently large $`n`$ with $`\gcd(n,6)=1`$ and $`5\mid n`$,
 
 ```math
-                 \gamma(A_n)=\frac{3n+5}{10}.
+\gamma(A_n)=\frac{3n+5}{10}.
 ```
 
 For these degrees every minimum cover by maximal subgroups has one transitive member. The intransitive members stabilize the subset sizes outside one of the two sets $`S_a`$, one per complementary pair. The first theorem relies on two families of integer certificates. Sections 5–7 turn its density bound into the exact covering formula.
@@ -30,13 +30,13 @@ For these degrees every minimum cover by maximal subgroups has one transitive me
 We can pull back to the least common multiple of the order with 35, preserving density and never increasing the probability of a primitive solution. This applies throughout, including Section 4. When five divides the original order, the symmetric difference from any pattern modulo five has unchanged relative size under this pullback. In the equality case the original order is already divisible by five. For each class $`i\bmod35`$ let $`t_i`$ be its vacant proportion and set
 
 ```math
-               T(t)=\max(5t/9,2t-1).
+T(t)=\max(5t/9,2t-1).
 ```
 
 For every triple $`i+j=k`$ with $`\gcd(i,j,35)=1`$, we have
 
 ```math
- T(t_i)+T(t_j)+T(t_k)\ge1,\qquad t_i+t_j\ge 1-t_k^{12}. \tag{1}
+T(t_i)+T(t_j)+T(t_k)\ge1,\qquad t_i+t_j\ge 1-t_k^{12}. \tag{1}
 ```
 
 The distinguished index in the second inequality may be any of the three.
@@ -50,7 +50,7 @@ The proof follows [the odd-order rank lemma](../odd-normal-coverings/#2-averagin
 Cut each sample row at $`9/13`$. Introduce $`Z`$ for the cost of each sample mean and use the two inequalities $`9dZ\ge5\sum t`$ and $`dZ\ge2\sum t-d`$. For each index triple of sum $`h`$, use coefficients five and eighteen on lower and upper entries and right side nine plus nine times the number of upper entries. Together with sorted order and branch endpoints, nonnegative integer combinations prove
 
 ```math
-      2000\sum Z-\sum(\text{sample maximum}-\text{sample minimum})\ge2000
+2000\sum Z-\sum(\text{sample maximum}-\text{sample minimum})\ge2000
 ```
 
 up to a common positive multiplier. Run `python3 -IB check.py` to verify all 6,204 combinations from [ranks.json.gz](ranks.json.gz). Equality for the original means forces all sample ranges to vanish, and all sample means to equal the corresponding original means. Every sample includes the minimum.
@@ -58,13 +58,13 @@ up to a common positive multiplier. Run `python3 -IB check.py` to verify all 6,2
 For the second inequality of (1) one can descend through the same primes. At the initial level either the distinguished set is empty or translating by any of its members forces the other two occupied proportions to sum to at most one. For a step at $`p\ge11`$, let $`z_b`$ be the distinguished vacancies on the $`p`$ lifts. There is a permutation $`\pi`$ of the field with $`\pi(0)\ne0`$ and
 
 ```math
- \frac1p\sum_v z_{\pi(v)-v}^{12}\le \bar z^{12}.
+\frac1p\sum_v z_{\pi(v)-v}^{12}\le \bar z^{12}.
 ```
 
 Indeed, if $`z_b\le\bar z`$ for some nonzero $`b`$, translate by $`b`$. Otherwise $`0\le z_0<\bar z`$. Pair the nonzero indices by negation. In one pair $`b,-b`$ the excesses above the mean sum to at most $`2(\bar z-z_0)/(p-1)`$. Swap $`0,b`$ and fix all other indices. For $`u=z_0/\bar z`$, convexity bounds the left side divided by $`\bar z^{12}`$ by
 
 ```math
- \frac{(p-2)u^{12}+1+(1+2(1-u)/(p-1))^{12}}p .
+\frac{(p-2)u^{12}+1+(1+2(1-u)/(p-1))^{12}}p.
 ```
 
 Here we put all the excess on one member of the pair. The expression is convex in $`u`$. It equals one at $`u=1`$ and is less than one at $`u=0`$ since $`(12/10)^{12}<10`$.
@@ -76,7 +76,7 @@ Change signs on the three labels as necessary so the distinguished label is a di
 Call $`S=\{i:t_i<3/5\}`$ the low set. It contains no primitive triple, by (1). Define
 
 ```math
- d_i=1-5t_i/3\quad(i\in S),\qquad s_i=5t_i-3\quad(i\notin S).
+d_i=1-5t_i/3\quad(i\in S),\qquad s_i=5t_i-3\quad(i\notin S).
 ```
 
 We need $`\sum s_i\ge3\sum d_i`$. On the low set $`3T(t_i)-1=-d_i`$, and outside it $`3T(t_i)-1\le s_i`$ with equality only at $`3/5,1`$.
@@ -84,13 +84,13 @@ We need $`\sum s_i\ge3\sum d_i`$. On the low set $`3T(t_i)-1=-d_i`$, and outside
 For a primitive triple containing two low entries, with multiplicity, we have $`s_k\ge d_i+d_j`$. Equality requires $`s_k=2`$ and $`d_i=d_j=1`$. With a single low entry we have the stronger strict inequality
 
 ```math
-                      2(s_j+s_k)>3d_i. \tag{2}
+2(s_j+s_k)>3d_i. \tag{2}
 ```
 
 Indeed let $`u=t_i<3/5`$ and $`3/5\le b=t_j\le c=t_k`$. If (2) fails then $`b+c\le1.5-u/2`$. Both cannot be on the lower branch, since then $`(5/9)(u+b+c)<1`$. If both are on the upper branch then $`u=0`$ by the first inequality of (1). In the mixed case the cost sum is at most
 
 ```math
-       5u/9+5b/9+2(1.5-u/2-b)-1\le17/15-4u/9.
+5u/9+5b/9+2(1.5-u/2-b)-1\le17/15-4u/9.
 ```
 
 In either case $`u\le0.3`$. Since $`T(c)\ge(1-5u/9)/2`$, we also have $`0.7<0.75-5u/36\le c\le0.9-u/2`$. The second inequality of (1) gives $`c-c^{12}\le0.5+u/2`$. This is impossible by concavity in $`c`$. The reverse strict inequality holds at $`0.7`$, and at $`0.9-u/2`$ it reduces to $`0.4-u>(0.9-u/2)^{12}`$, true at both ends of $`[0,0.3]`$ and hence throughout.
@@ -110,7 +110,7 @@ Suppose finally that $`S`$ is empty. Then every vacancy is $`3/5`$. This persist
 The sumset $`A_r+A_1`$ misses a translate of $`A_{r+1}`$. Kneser's theorem forces a period of order at least $`L/5`$ and hence exactly $`L/5`$. The full Kneser inequality with the two summands enlarged by the period shows they are both unions of two cosets. In $`\mathbb F_5`$, two-element sets with sumset of size three have equal differences up to sign. Write the two sets as $`b_r+\{\pm a\},b_1+\{\pm a\}`$. The complement of $`\{0,2a,-2a\}`$ is $`\{\pm a\}`$. Thus, including the carry, the midpoints satisfy
 
 ```math
-  B_{r+1}=B_r+B_1\quad\text{in }G_{5m},\qquad B_r=r+mb_r
+B_{r+1}=B_r+B_1\quad\text{in }G_{5m},\qquad B_r=r+mb_r
 ```
 
 with indices modulo $`m`$. This gives $`mB_1=0`$, impossible because $`B_1\equiv1\bmod m`$ and $`5\mid m`$. This eliminates the constant case. Conversely the indicated lifts avoid even ordinary sums.
@@ -124,7 +124,7 @@ If a vacancy saturates this is immediate. Otherwise write the original three occ
 If $`\alpha+\beta+\gamma>6/5+7w`$ then $`\beta>1/10`$. Repeat the representation-count argument of Lemma 4 there with $`t=wL`$, where $`L=n/m`$, and with $`L/5+5t`$ in place of $`L/3+3t`$. This is valid since proper subgroups have order at most $`L/5`$, and in the induction step needing a large second set we have $`|B|>L/5`$. The solution probability is at least
 
 ```math
- w\min(\gamma,\alpha+\beta+\gamma-6/5-5w)>\delta,
+w\min(\gamma,\alpha+\beta+\gamma-6/5-5w)>\delta,
 ```
 
 a contradiction. Thus the adjusted occupied densities sum to at most $`6/5`$, giving the first inequality of (1). Average the adjusted profile down to 35 and use Section 2. The density loss is at most $`7w`$. First fix $`R`$ sufficiently large and take the upper limit over the sequence. Then let $`R\to\infty`$.
@@ -138,13 +138,13 @@ Consider cyclic groups $`G`$ of order $`L`$ prime to six. Suppose $`A,B,C\subset
 Choose $`w>0`$ tending to zero with $`\delta/w\to0`$, and set $`t=wL`$. Arrange $`|A|\ge|B|`$. Whenever $`t\le |A\cap(B+e)|<|B|`$, replace
 
 ```math
- (A,B,C)\quad\text{by}\quad(A\cup(B+e), A\cap(B+e), C+e).
+(A,B,C)\quad\text{by}\quad(A\cup(B+e), A\cap(B+e), C+e).
 ```
 
 The representation injection from [Lemma 4 of the odd-order paper](../odd-normal-coverings/#5-sparse-exceptions) shows that the number of solutions cannot increase. We keep $`|A|\ge |B|\ge t`$, $`|A|+|B|=(4/5+o(1))L`$, and $`C`$ is always a translate of the original set. Also
 
 ```math
- |B|(|A|+|C|-L)\le\delta L^2,\qquad |A|\le(3/5+o(1))L.
+|B|(|A|+|C|-L)\le\delta L^2,\qquad |A|\le(3/5+o(1))L.
 ```
 
 Indeed each $`b\in B`$ gives at least $`|A|+|C|-L`$ solutions. The process terminates by strict decrease of $`|B|`$.
@@ -156,7 +156,7 @@ Discard the $`o(L)`$ elements of $`B`$ for which $`|(A+b)\cap C|>wL`$. The remai
 Put $`H=\langle E\rangle`$. Write $`jE`$ for the sum of $`j`$ copies of $`E`$. We have $`H=12E`$ for all sufficiently small errors. Indeed $`0\in E`$ and $`|E|\ge |B_0|`$. Whenever $`jE\ne H`$ for $`j\ge2`$, its stabilizer $`K`$ in $`H`$ is proper. Since $`E`$ generates $`H`$, $`E+K`$ contains at least two cosets, so Kneser's theorem gives
 
 ```math
- |jE|-|(j-1)E|\ge |E+K|-|K|\ge |E|/2.
+|jE|-|(j-1)E|\ge |E+K|-|K|\ge |E|/2.
 ```
 
 If $`12E\ne H`$ these increments exceed the available size. Hence $`C`$ differs from every one of its $`H`$-translates by $`o(L)`$ elements, uniformly. Averaging this difference over $`H`$ gives $`\sum_U 2|H|c_U(1-c_U)=o(L)`$, with $`c_U`$ the density on a coset $`U`$ of $`H`$. Rounding each $`c_U`$ to its nearest endpoint changes $`o(L)`$ elements. Thus $`H`$ is proper by the density of $`C`$. Its index is at most $`5+o(1)`$ and every prime divisor of $`L`$ is at least five. Its index must be five, and the rounded set consists of precisely two cosets. Undoing the translation proves the lemma.
@@ -172,7 +172,7 @@ Suppose instead the profile is constant. The strictness assertion of the rank le
 Put $`L=n/m`$ and identify class $`r`$ with $`G_L`$ by $`r+mz`$, $`0\le r<m`$. Write $`A_r`$ for its occupied coordinates. For each $`r`$, the number of solutions to
 
 ```math
- x+y+\lfloor(r+1)/m\rfloor=z,\qquad x\in A_r,\quad y\in A_1,\quad z\in A_{r+1\bmod m},
+x+y+\lfloor(r+1)/m\rfloor=z,\qquad x\in A_r,\quad y\in A_1,\quad z\in A_{r+1\bmod m},
 ```
 
 is at most $`(m^2D_n(X)+1/R)L^2=o(L^2)`$ since the pair of classes is primitive. The lemma in Section 5, with the carry absorbed in the target, implies $`5\mid L`$ and each $`A_j`$ is within $`o(L)`$ of a pair of cosets modulo five. This is uniform in $`j`$ by applying the lemma to any sequence of worst classes. For each $`j`$ the pair is unique, since two different pairs differ on at least $`2L/5`$ points.
@@ -186,13 +186,13 @@ Write $`\gamma(A_n)`$ for the least number of proper subgroups whose conjugates 
 For the lower bound consider a minimum cover enlarged to maximal subgroups as in [Section 6 of the odd-order paper](../odd-normal-coverings/#6-normal-coverings). Here $`X`$ consists of all sizes in $`\{1,\ldots,n-1\}`$ for which the corresponding intransitive stabilizer is absent up to conjugacy. At least one transitive member is necessary for the full cycles. With the upper bound just proved this symmetric set $`X`$ has $`|X|\ge2n/5`$ and $`D_n(X)=o(1)`$. By the sparse bound and stability there is $`S=S_a`$ with
 
 ```math
- d=|X\setminus S|/n=o(1),\qquad h=|S\setminus X|/n\le d.
+d=|X\setminus S|/n=o(1),\qquad h=|S\setminus X|/n\le d.
 ```
 
 For any outlier $`x\in X\setminus S`$, negate it if necessary to have $`0<x<n/2`$. Put $`g=\gcd(n,x)`$, $`l=(n-x)/g>1`$, and
 
 ```math
- W(x)=\prod_{p\mid g,\ p\ne5}(1-1/p).
+W(x)=\prod_{p\mid g,\ p\ne5}(1-1/p).
 ```
 
 Choose nonzero classes $`b,c\in\{\pm a\}`$ with $`b+c=-x\bmod5`$. This is possible since $`x\equiv0,\pm2a\bmod5`$. Count integers $`0<y<n-x`$ with $`y\equiv b\bmod5`$, $`\gcd(y,g)=1`$, $`l\nmid y`$. Before the last restriction the number is $`(n-x)W(x)/5+O(\tau(n))`$ by inclusion-exclusion, since $`5\nmid y`$. If $`\gcd(l,5g)>1`$ the last condition is automatic. Otherwise imposing $`l\mid y`$ divides the main term by $`l`$ with the same error bound. There remain at least $`nW(x)/20-O(\tau(n))`$ choices.
@@ -202,7 +202,7 @@ Of these, at most $`2hn`$ have either $`y`$ or $`z=n-x-y`$ missing from $`X`$. T
 On averaging $`W(x)^{-2}`$ over all residues the answer is
 
 ```math
- \prod_{p\mid n,\ p\ne5}\left(1+\frac{(1-1/p)^{-2}-1}{p}\right)\ll1.
+\prod_{p\mid n,\ p\ne5}\left(1+\frac{(1-1/p)^{-2}-1}{p}\right)\ll1.
 ```
 
 Each outlier contributes at least a constant times $`(h+n^{-1+o(1)})^{-2}`$ to the sum. Consequently $`d\ll d^2+n^{-2+o(1)}`$. As $`d\to0`$, absorption and integrality give $`d=0`$ eventually. Hence $`X=S`$. At least $`(3n/5-1)/2`$ intransitive members and one transitive member are necessary, as required. In fact any optimal cover by maximal subgroups has exactly these intransitive sizes for some choice of $`a`$ and exactly one transitive member. Conversely, the same sum-free argument works for either choice of $`a`$. Any proper transitive member whose conjugates cover every full cycle works with those intransitive sizes.

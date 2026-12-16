@@ -14,7 +14,7 @@ measurable functions and let $`E`$ be a measurable set of translations.
 Assume for almost all primitive $`(h,q)`$ with $`q\in E`$ that
 
 ```math
-\sum_i F_i(h+t_iq)\ge1 .
+\sum_i F_i(h+t_iq)\ge1.
 ```
 
 Write $`P`$ for the smallest tested prime and $`z=1-|E|`$. Then
@@ -34,8 +34,8 @@ with the following valid exponents.
 
 ```math
 b=\max\left(a,\,
-          a+\frac{\log\left(p/(p-1+(p-d)(p^a-1)/d)\right)}{\log p}
-                        \right). \tag{2}
+  a+\frac{\log\left(p/(p-1+(p-d)(p^a-1)/d)\right)}{\log p}
+\right). \tag{2}
 ```
 
   The step requires $`a\le1`$. One can include any omitted prime with arguments independent of the added coordinate. This only weakens the primitive-pair hypothesis.
@@ -47,10 +47,10 @@ following exponents, rounded down.
 
 ```math
 \begin{array}{c|rrrrr}
- &k=3&k=4&k=5&k=6&k=7\\\hline
- P=11&11.4&9.5&8.4&7.5&6.9\\
- P=7&6.8&5.9&5.2&4.8&4.4\\
- P=5&3.8&3.3&3.0& &
+  &k=3&k=4&k=5&k=6&k=7\\\hline
+  P=11&11.4&9.5&8.4&7.5&6.9\\
+  P=7&6.8&5.9&5.2&4.8&4.4\\
+  P=5&3.8&3.3&3.0& &
 \end{array}
 ```
 
@@ -66,7 +66,7 @@ $`j`$. Thus the smaller theorem with inverse exponent $`a`$ gives
 
 ```math
 D(x,j):=1-\sum_i f_i(x+t_i j)\le u_j^{1/a}
-                     \qquad ((x,j)\ne(0,0)), \tag{3}
+  \qquad ((x,j)\ne(0,0)), \tag{3}
 ```
 
 where $`f_i`$ are the conditional means, $`u_j`$ the conditional
@@ -75,7 +75,7 @@ positive exponent by direct integration. Let
 
 ```math
 \delta=1-\sum_i\int F_i>0,\quad
-      M_j=\max_x(D(x,j)-\delta),\quad v=u_0^{1/a}.
+M_j=\max_x(D(x,j)-\delta),\quad v=u_0^{1/a}.
 ```
 
 Each $`D(\cdot,j)`$ has mean $`\delta`$, so $`M_j\ge0`$, and
@@ -84,7 +84,7 @@ Otherwise
 
 ```math
 M_0\ge(p-1)(\delta-v),\qquad
-              p\delta\le1+(p-1)v . \tag{4}
+p\delta\le1+(p-1)v. \tag{4}
 ```
 
 The key identity concerns the mean-zero function $`L=D-\delta`$,
@@ -93,14 +93,14 @@ For each point $`(x,j)`$,
 
 ```math
 pL(x,j)=\sum_{t\text{ distinct mod }p}
-                        \sum_{r\bmod p} L(x+t(j-r),r). \tag{5}
+\sum_{r\bmod p} L(x+t(j-r),r). \tag{5}
 ```
 
 Indeed each component contributes itself $`p`$ times from its own
 direction and zero from every other direction. Thus
 
 ```math
-M_j\le(d/p)\sum_r M_r\quad\text{for every }j .
+M_j\le(d/p)\sum_r M_r\quad\text{for every }j.
 ```
 
 Suppose $`d<p`$. Scale all $`M_j`$ down by the same factor to make
@@ -112,7 +112,7 @@ $`(\delta+x)^a`$ on $`[0,M_0]`$ and (3),
 
 ```math
 pz\ge u_0+(p-1)\delta^a+
-              \frac{p-d}{d}\big((\delta+M_0)^a-\delta^a\big).
+  \frac{p-d}{d}\big((\delta+M_0)^a-\delta^a\big).
 ```
 
 This also holds for $`d=p`$ by dropping the last term.
@@ -121,7 +121,7 @@ Put $`w=v/\delta`$. By (4),
 
 ```math
 \frac{pz}{\delta^a}\ge
-             w^a+p-1+\frac{p-d}d\big((p-(p-1)w)^a-1\big).
+  w^a+p-1+\frac{p-d}d\big((p-(p-1)w)^a-1\big).
 ```
 
 To obtain (1) with inverse exponent $`b\ge a`$, compare this

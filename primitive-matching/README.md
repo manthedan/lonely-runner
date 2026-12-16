@@ -59,7 +59,7 @@ In particular, for arbitrary three measurable sets of profinite
 integers with no positive measure of primitive solutions of $`x+y=z`$,
 
 ```math
-|X|+|Y|+|Z|\le2 .
+|X|+|Y|+|Z|\le2.
 ```
 
 Use $`A=\mathbf1_X`$, $`E=Y`$, $`B=\mathbf1_Z`$ and $`K(2)=1`$.
@@ -154,7 +154,7 @@ r=\sum_i(a_i+b_i-1),\qquad \delta=r/p,\qquad t=u^\ell.
 For $`(i,j)\ne(0,0)`$ the tail theorem gives
 
 ```math
-a_i+b_j-1\le u_{j-i}^\ell . \tag{5}
+a_i+b_j-1\le u_{j-i}^\ell. \tag{5}
 ```
 
 For each nonzero shift, averaging on that shift gives
@@ -178,7 +178,7 @@ translation set, and the smaller set and $`E_0`$ as the other two.
 Here and through §6 suppose $`p\ge3`$. Write
 
 ```math
-L=\log p,\qquad b=1/K(p),\qquad a=1/\ell,\qquad d=b-a>0 .
+L=\log p,\qquad b=1/K(p),\qquad a=1/\ell,\qquad d=b-a>0.
 ```
 
 For $`p\ge23`$ choose $`d=2/(p(p+1)L)`$. This exponent is available
@@ -193,10 +193,10 @@ rows are bounds used below.
 
 ```math
 \begin{array}{c|rrrrrrr}
- p&3&5&7&11&13&17&19\\\hline
- \ell&7&12&25&32&46&54&70\\
- c&.898&.935&.966&.9725&.98&.983&.986\\
- r_0&.62&.29&.4&.03&.1&.002&.03
+  p&3&5&7&11&13&17&19\\\hline
+  \ell&7&12&25&32&46&54&70\\
+  c&.898&.935&.966&.9725&.98&.983&.986\\
+  r_0&.62&.29&.4&.03&.1&.002&.03
 \end{array} \tag{7}
 ```
 
@@ -222,7 +222,7 @@ $`r<pt+p(\delta-t)=r`$. Thus by (4), with $`x=t/\delta`$,
 
 ```math
 \frac{pz}{\delta^a}\ge
-                    \sum_{j=0}^{p-1}(x+j(1-x))^a=:f(x). \tag{9}
+  \sum_{j=0}^{p-1}(x+j(1-x))^a=:f(x). \tag{9}
 ```
 
 Put $`\chi=.3^\ell`$, $`T=(p-1)\chi`$ and $`C=\sum_{j=1}^{p-1}j^a`$.
@@ -248,7 +248,7 @@ For $`p\ge23`$, (11) implies $`r>r_0=e^{-.7p}`$. For smaller primes
 put $`R=\min(1,r)`$ and use
 
 ```math
-(1-\chi)Cp^{-a}/(p-1)>c+T,\qquad c>r_0^d .
+(1-\chi)Cp^{-a}/(p-1)>c+T,\qquad c>r_0^d.
 ```
 
 Then (11) gives
@@ -291,7 +291,7 @@ for any $`(i,j)\ne(0,0)`$ with $`v=a_i+b_j-1\ge0`$,
 
 ```math
 u_{j-i}\ge G(v):=
-                   \max(v^a,1-M(1-v)^s). \tag{15}
+  \max(v^a,1-M(1-v)^s). \tag{15}
 ```
 
 For a typical fixed translation in $`E_{j-i}`$ the binary sets
@@ -305,9 +305,9 @@ indices. Then
 
 ```math
 \begin{aligned}
- r&\le1+T-k(1-S),\\
- pz&\ge u+(p-1-k)G\big(\max(\delta,
-                         r+k(1-S)-2U-T)\big)+k\delta^a .
+  r&\le1+T-k(1-S),\\
+  pz&\ge u+(p-1-k)G\big(\max(\delta,
+    r+k(1-S)-2U-T)\big)+k\delta^a.
 \end{aligned} \tag{16}
 ```
 
@@ -332,9 +332,9 @@ The following choices work.
 
 ```math
 \begin{array}{c|rrrrrr}
- &3&5,\ u\le.16&5,\ u>.16&7&11\ldots19&p\ge23\\\hline
- S&0&.57&0&.65&.75&.8\\
- U&.0002&.0001&.0001&10^{-6}&3\cdot10^{-8}&e^{-1.2p}
+  &3&5,\ u\le.16&5,\ u>.16&7&11\ldots19&p\ge23\\\hline
+  S&0&.57&0&.65&.75&.8\\
+  U&.0002&.0001&.0001&10^{-6}&3\cdot10^{-8}&e^{-1.2p}
 \end{array} \tag{17}
 ```
 
@@ -362,9 +362,9 @@ at $`5,7,\ge11`$ respectively, valid successive upper bounds are
 
 ```math
 \begin{array}{c|rrrr}
- 5&.178&.086&.0015&.0001\\
- 7&.2101&.0048&.000001&\\
- 11\ldots19&.280001&.0084&.00000003&
+  5&.178&.086&.0015&.0001\\
+  7&.2101&.0048&.000001&\\
+  11\ldots19&.280001&.0084&.00000003&
 \end{array}
 ```
 
@@ -378,7 +378,7 @@ We have
 
 ```math
 D:=\frac{2U+T}{r}<\min\big(d/10,.01/(p-1)\big),
-           \qquad (p-1)T<.001. \tag{18}
+  \qquad (p-1)T<.001. \tag{18}
 ```
 
 For the small primes substitute $`r>r_0`$ in (7), (17). For
@@ -390,14 +390,14 @@ to $`r`$ is at least
 
 ```math
 \frac{1-2U}{1+T-k(1-S)}\ \ge\ \frac1{1-k(1-S)+.002}
-                     =:1/Y .
+  =:1/Y.
 ```
 
 Indeed $`r\le1+T-k(1-S)`$ and $`2U+T<.002`$. Thus
 
 ```math
 \frac{pz}{r^a}\ge (p-1-k)Y^{-a}+kp^{-a}
-              \ge p-1+a\big((p-1-k)\log(1/Y)-kL\big)>p-1 .
+  \ge p-1+a\big((p-1-k)\log(1/Y)-kL\big)>p-1.
 ```
 
 To check strictness, at $`5,7`$ only $`k=1`$ is possible by $`r>r_0`$.
@@ -432,8 +432,8 @@ is at least $`1-1.03w`$. Hence
 
 ```math
 pz\ge u+(p-1)(1-M(1.03w)^s)
-                   \ge u+(p-1)(1-w/p^3)
-                   \ge(p-1)r^b .
+  \ge u+(p-1)(1-w/p^3)
+  \ge(p-1)r^b.
 ```
 
 For $`r\le1`$ use $`r^b\le1-b(1-r)`$ and $`b>1/p^3`$ in the last
@@ -460,7 +460,7 @@ $`y=m-u`$ and $`t'=v^\ell`$,
 
 ```math
 y\ge v-t',\qquad W\ge v-y,\qquad
-                  y\le(1-W)^\ell
+y\le(1-W)^\ell
 ```
 
 by (6). Since $`W\ge y`$, these imply
@@ -513,7 +513,7 @@ For (13) use Markov's inequality on the moment
 
 ```math
 \mathbb E(1-\Delta)^{-s}=
-          \prod_{q>p}\Big(1+\big((q/(q-1))^s-1\big)/q\Big).
+  \prod_{q>p}\Big(1+\big((q/(q-1))^s-1\big)/q\Big).
 ```
 
 For $`s=32`$ the products up to $`97`$ at $`p=3,5,7,11`$ are less
@@ -525,7 +525,7 @@ is at most
 
 ```math
 (e^2-1)p\sum_{q>p,\ q\text{ odd}}\frac1{q(q-1)}
-        \le(e^2-1)/2<\log25
+  \le(e^2-1)/2<\log25
 ```
 
 by convexity of the exponential on $`[0,2]`$.
@@ -536,17 +536,17 @@ $`a\ge(1-3/(2p))/(pL)`$ and $`e^s\ge1+s`$,
 
 ```math
 C\ge p-1+a\sum_{j=1}^{p-1}\log j
-    \ge p-1+a\big((p-1/2)L-p+1/2\big)
-    \ge p-\Gamma,\quad \Gamma=\frac1L+\frac2p-\frac2{pL}.
+  \ge p-1+a\big((p-1/2)L-p+1/2\big)
+  \ge p-\Gamma,\quad \Gamma=\frac1L+\frac2p-\frac2{pL}.
 ```
 
 As $`d(.7p+L)<.04`$, use $`1-e^{-s}\ge.98s`$ on this range to get
 
 ```math
 \begin{aligned}
- p(1-(r_0/p)^d)&\ge.98pd(.7p+L)>1.3/L>\Gamma+\chi C,\\
- p(1-(p-(p-1)\chi)^{-d})&\ge.98pd\cdot.999L>1.85/p .
- \end{aligned}
+  p(1-(r_0/p)^d)&\ge.98pd(.7p+L)>1.3/L>\Gamma+\chi C,\\
+  p(1-(p-(p-1)\chi)^{-d})&\ge.98pd\cdot.999L>1.85/p.
+\end{aligned}
 ```
 
 Here $`2L/p<.28`$ and $`\chi C<e^{-2p}`$. Finally
@@ -562,14 +562,14 @@ margins in the two estimates preceding (12).
 
 ```math
 \begin{array}{c|rrr}
- p&\text{(10)}&\text{first margin}&\text{second margin}\\\hline
- 3&.063&.00060&.00049\\
- 5&.003&.00021&.00117\\
- 7&.085&.00087&.00129\\
- 11&.007&.00037&.00185\\
- 13&.055&.00075&.00156\\
- 17&.017&.00027&.00073\\
- 19&.055&.00096&.00019
+  p&\text{(10)}&\text{first margin}&\text{second margin}\\\hline
+  3&.063&.00060&.00049\\
+  5&.003&.00021&.00117\\
+  7&.085&.00087&.00129\\
+  11&.007&.00037&.00185\\
+  13&.055&.00075&.00156\\
+  17&.017&.00027&.00073\\
+  19&.055&.00096&.00019
 \end{array}
 ```
 

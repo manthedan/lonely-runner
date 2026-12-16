@@ -31,8 +31,8 @@ Line 234 of [boxes.txt](../gain55/boxes.txt) has the smallest final margin. Its 
 
 ```math
 \begin{aligned}
-[J_0,J_1]&=[0.023125,0.023437],\qquad [\ell_0,\ell_1]=[0.020,0.025],\\[0pt]
-\lambda&=0.415,\quad T=25,\quad d_0=1.42,\quad Y=192,\quad P_s=107,\quad \xi=0.300 .
+  [J_0,J_1]&=[0.023125,0.023437],\qquad [\ell_0,\ell_1]=[0.020,0.025],\\[0pt]
+  \lambda&=0.415,\quad T=25,\quad d_0=1.42,\quad Y=192,\quad P_s=107,\quad \xi=0.300.
 \end{aligned}
 ```
 

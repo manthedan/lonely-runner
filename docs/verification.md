@@ -32,7 +32,7 @@ Each `#guard_msgs` block checks the output of `#print axioms`. A successful invo
 
 ## Proof map
 
-Suppose the times at which everyone clears a chosen radius have tiny positive measure. The estimates below rule this out uniformly for radii between $0.5/n$ and $0.51/n$. Dilation preserves positivity when increasing the radius by a sufficiently small step. Iterating 20,000 times gives the stated measure bound.
+Suppose the times at which everyone clears a chosen radius have tiny positive measure. The estimates below rule this out uniformly for radii between $`0.5/n`$ and $`0.51/n`$. Dilation preserves positivity when increasing the radius by a sufficiently small step. Iterating 20,000 times gives the stated measure bound.
 
 | Paper section | Main files | Role in the proof |
 | --- | --- | --- |

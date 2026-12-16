@@ -7,7 +7,7 @@
 For real $`Q\ge 2`$ and $`0\le x\le1`$ put
 
 ```math
- L_Q(x)=\min\left(Qx-1,\frac{Qx-1}{Q-1}\right).
+L_Q(x)=\min\left(Qx-1,\frac{Qx-1}{Q-1}\right).
 ```
 
 This increasing concave function takes the values $`-1,0,1`$ at $`0,1/Q,1`$. Under the substitution $`x=1-t`$ it corresponds to the cost $`(1-L_Q(1-t))/2=\max(Qt/(2Q-2),1-Q(1-t)/2)`$.
@@ -15,8 +15,8 @@ This increasing concave function takes the values $`-1,0,1`$ at $`0,1/Q,1`$. Und
 **Lemma.** Let $`p\ge7`$ be an odd integer and $`2\le Q\le p`$. Suppose three nonincreasing rows $`x^A,x^B,x^C`$ in $`[0,1]`$, indexed from $`0`$ to $`p-1`$, satisfy
 
 ```math
- L_Q(x_i^A)+L_Q(x_j^B)+L_Q(x_k^C)\le1
- \quad(i+j+k\ge p). \tag{1}
+L_Q(x_i^A)+L_Q(x_j^B)+L_Q(x_k^C)\le1
+  \quad(i+j+k\ge p). \tag{1}
 ```
 
 Then $`L_Q(\bar x^A)+L_Q(\bar x^B)+L_Q(\bar x^C)\le1`$, where bars are uniform means. If $`Q<p`$, equality forces each row to be constant.
@@ -28,8 +28,8 @@ Consequently, for prime $`p`$ the same conclusion holds with three unordered row
 Write $`z=L_Q(x)`$. Use $`z^+=\max(z,0)`$, $`z^-=\max(-z,0)`$ and put $`\lambda=1/(Q-1)`$. Each row satisfies
 
 ```math
- pL_Q(\bar x)=\min_{1\le w\le Q-1}
-                 w\sum_i (z_i^+-\lambda z_i^-).
+pL_Q(\bar x)=\min_{1\le w\le Q-1}
+w\sum_i (z_i^+-\lambda z_i^-).
 ```
 
 Indeed the expression inside the sum is $`(Qx_i-1)/(Q-1)`$. Reorder the three rows so their counts of strictly positive $`z`$ are $`a\ge b\ge c`$. Call the first entries, with $`z>0`$, positive, and the others nonpositive. A triple consists of one entry in each row, with index sum at least $`p`$.
@@ -37,7 +37,7 @@ Indeed the expression inside the sum is $`(Qx_i-1)/(Q-1)`$. Reorder the three ro
 Put $`T=p-1`$. We first work at the smallest $`\lambda=1/T`$ in the signed expression, keeping the entries $`z`$ fixed. We give a capacity one to positive entries and $`1/T`$ to nonpositive entries. In one row, $`C`$, both capacities may be multiplied by $`w\in[1,T]`$. A packing consists of nonnegative weights on triples such that no entry receives total weight exceeding its capacity. Each unit of weight on a triple with $`r`$ positive entries earns $`r-1`$ units of saving. It suffices to earn at least
 
 ```math
-                        a+b+wc-p. \tag{2}
+a+b+wc-p. \tag{2}
 ```
 
 In fact, sum the inequalities (1) with those weights. On every unused positive capacity bound $`z`$ by one, and on unused nonpositive capacity bound it by zero. The resulting bound for the signed expression with row weights $`1,1,w`$ is the total positive capacity minus the savings.
@@ -49,8 +49,8 @@ To return to $`Q\le p`$, use weight $`\min(w,Q-1)`$ in the third row. The positi
 Here is a useful permutation fact. For any odd $`l=2m+1`$, the three lists
 
 ```math
-            i,\quad j=(i+m)\bmod l,\quad k=3m-i-j
-                  \qquad(0\le i<l)
+i,\quad j=(i+m)\bmod l,\quad k=3m-i-j
+  \qquad(0\le i<l)
 ```
 
 are permutations of the ranks $`0,\ldots,l-1`$. The third lists first the even ranks in reverse and then the odd ranks in reverse. For $`l=p`$, all triples have sum $`3m\ge p+1`$. Thus the total ordinary sum is at most $`p`$. At equality every triple used has value sum one. Lowering any positive index by one preserves (1), so the corresponding entry cannot increase. This proves constancy in every row. Here and below a positive index means an index greater than zero, irrespective of its entry's sign.
@@ -66,8 +66,8 @@ Suppose $`c\ge d/2`$.
 For $`d=7`$ take the following triples of depths with indicated multiplicities.
 
 ```math
-             3(0,1,3),\qquad 2(0,2,2),\qquad
-               (1,1,2),\qquad (0,1,2).
+3(0,1,3),\qquad 2(0,2,2),\qquad
+(1,1,2),\qquad (0,1,2).
 ```
 
 Give each copy weight $`1/2`$ distributed uniformly over its permutations. Depths zero through two each occur six times in the seven triples, depth three occurs three times. Thus each row uses at most one unit per depth and earns its share of the required saving seven.
@@ -75,7 +75,7 @@ Give each copy weight $`1/2`$ distributed uniformly over its permutations. Depth
 **Small odd $`d`$.** For $`d=1,3,5`$ first use $`j=(d-1)/2`$ disjoint all-positive triples on depths $`0,\ldots,j-1`$. For one triple take all zero depths, and for two take $`(0,1,0),(1,0,1)`$. We need one unit of additional savings. For each row of nonpositive entries use any index from the second nonpositive entry onward, paired with depth $`j`$ in both other rows. The available total weight on the nonpositive entries is at least
 
 ```math
-                    (2p-d-3)/T\ge1 .
+(2p-d-3)/T\ge1.
 ```
 
 Take one unit in total. The positive entries have enough capacity.
@@ -101,7 +101,7 @@ Suppose $`c<d/2`$, so $`s=a+b-p>c`$. Take the last $`s`$ positive entries in eac
 **Case $`c=1,\ s\ge3`$.** If $`s\le p-2`$, put $`w=s-1`$ and apply the operation to the whole list. Assign index zero to $`s-1`$ pairs and use one unit of nonpositive capacity on third indices at least $`s`$. This works because
 
 ```math
-                        (p-s)(s-1)\ge T
+(p-s)(s-1)\ge T
 ```
 
 by checking both ends. If $`s=p-1,p`$, put $`w=s-2`$, divide the list into two blocks as equally as possible and perform the operation on each. There is enough capacity on indices at least $`\lceil s/2\rceil`$ to cover both exceptions since $`(p-\lceil s/2\rceil)(s-2)\ge 2T`$. Either way the savings equal $`s+w`$.
@@ -109,7 +109,7 @@ by checking both ends. If $`s=p-1,p`$, put $`w=s-2`$, divide the list into two b
 **Case $`c=2,\ s\ge4`$.** Set $`w=(s-1)/2`$. Perform the operation on a block of length $`w+1`$, mixing the two nearest integer lengths equally for half-integral $`w`$. Each of the indices zero and one can now be used a total weight $`w`$, on the pairs of sum $`p`$ and the unchanged pairs respectively. The remaining pair in each list can use indices at least $`1+\lceil w\rceil`$. Indeed
 
 ```math
-            w(p-1-\lceil w\rceil)\ge w(p-3/2-w)\ge T
+w(p-1-\lceil w\rceil)\ge w(p-3/2-w)\ge T
 ```
 
 by checking $`w=3/2,T/2`$. The savings equal $`s+2w`$.

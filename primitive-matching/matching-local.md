@@ -15,7 +15,7 @@ Pass to a common subsequence on which the measures
 
 ```math
 \frac{m}{N}\sum_{\substack{a\in V_{i,N}\\a\equiv r\pmod m}}\delta_{a/N}
-        \ \longrightarrow\ f^{(i)}_{r,m}(x)\,dx
+\ \longrightarrow\ f^{(i)}_{r,m}(x)\,dx
 ```
 
 converge against compactly supported continuous functions for every fixed residue class and every role. Such a subsequence exists by local boundedness and diagonal selection. Comparison with the full progression gives densities between zero and one. They are coherent under refinement by averaging over the lifts of each class. Take their Lebesgue representatives at the common points of differentiation, where these identities persist.
@@ -29,7 +29,7 @@ dividing $`m`$. Then
 
 ```math
 f_i+f_j+f_k^{K(P)}\ge1,\quad
-              K(P)=\log P/\log(P/(P-1)) \tag{1}
+K(P)=\log P/\log(P/(P-1)) \tag{1}
 ```
 
 for every permutation of the three indices. This holds almost
@@ -80,7 +80,7 @@ common prime factors outside $`W`$ costs at most
 
 ```math
 \sum_{Q<p\le O(N)} (2\lambda hN/(Wp)+1)(2hN/(Wp)+1)
-                    \le \lambda(2hN/W)^2/Q+o(N^2)
+  \le \lambda(2hN/W)^2/Q+o(N^2)
 ```
 
 before normalization, by the Chinese remainder theorem. This
@@ -95,7 +95,7 @@ $`(x_1,x_2,x_3)`$ with $`x_1+x_2=x_3`$,
 
 ```math
 H_k(x_k)>0 \quad\Longrightarrow\quad
-                          H_i(x_i)+H_j(x_j)\le1 \tag{3}
+H_i(x_i)+H_j(x_j)\le1 \tag{3}
 ```
 
 for every permutation. The signs of the terms can be changed
@@ -124,8 +124,8 @@ as hole sets, satisfies
 
 ```math
 \sum_i |\{H_i>0\}\setminus T_i|
-                 \le\exp\big(-\exp((e^{-\gamma}-o(1))/\epsilon)\big).
- \tag{4}
+  \le\exp\big(-\exp((e^{-\gamma}-o(1))/\epsilon)\big).
+\tag{4}
 ```
 
 Thus conditional limiting hole mass outside the template obeys
@@ -141,7 +141,7 @@ With a close template chosen let
 
 ```math
 d=\sum_i\int_{T_i}(1-H_i),\qquad
-             e=\sum_i|\{H_i>0\}\setminus T_i|.
+e=\sum_i|\{H_i>0\}\setminus T_i|.
 ```
 
 Then $`d,e=o(1)`$ and $`d\le\epsilon+e`$. For almost any added label

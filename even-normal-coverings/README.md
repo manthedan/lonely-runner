@@ -5,7 +5,7 @@
 **Proposed theorem.** For all sufficiently large even $`n`$ having an odd prime divisor, let $`q`$ be the least such prime. If $`n\ne2q`$, then
 
 ```math
-                 \gamma(S_n)=\frac{n}4(1-1/q)+2.
+\gamma(S_n)=\frac{n}4(1-1/q)+2.
 ```
 
 Here $`\gamma`$ counts the fewest proper subgroups whose conjugates cover the group. This is the even-degree conclusion of [Bubboloni, Praeger and Spiga, Conjecture 1](https://arxiv.org/pdf/1310.2911#page=2) outside finitely many degrees. The upper bound is [their Proposition 3.1](https://arxiv.org/pdf/1310.2911#page=8) or [Eberhard and Mellon, Proposition 2.4](https://arxiv.org/pdf/2410.06999#page=5).
@@ -19,14 +19,14 @@ The main step concerns a set of odd labels in which many pairs must share a prim
 Suppose to the contrary that there is an unbounded sequence with smaller covers. Use maximal proper subgroups throughout, enlarging members of a minimum cover. Write
 
 ```math
-  N=n/2,\qquad k=N/q\ge2,\qquad
-  \gamma(S_n)\le (N-k)/2+1.
+N=n/2,\qquad k=N/q\ge2,\qquad
+\gamma(S_n)\le (N-k)/2+1.
 ```
 
 Let $`K\subseteq\{1,\ldots,n-1\}`$ be the invariant subset sizes covered by the intransitive members, meaning the two orbit sizes of each such member. Let $`X`$ be the complement in that interval. These are symmetric modulo $`n`$. A maximal intransitive subgroup is the full stabilizer of a subset, by containment. Write $`Y`$ for the odd labels in $`X`$ and $`T`$ for the even labels in $`K`$. Thus $`Y=-Y`$, $`T=-T`$ in $`G=\mathbb Z/n\mathbb Z`$. Write $`m=|Y|`$ and $`h`$ for the number of transitive members. An $`n`$-cycle forces $`h\ge1`$, and $`|K|=N-m+|T|`$ gives
 
 ```math
-                      m-|T|\ge k+2(h-1). \tag{1}
+m-|T|\ge k+2(h-1). \tag{1}
 ```
 
 We use [Eberhard and Mellon, Lemmas 3.1 and 3.2](https://arxiv.org/pdf/2410.06999#page=7). The relevant consequences are as follows.
@@ -35,7 +35,7 @@ We use [Eberhard and Mellon, Lemmas 3.1 and 3.2](https://arxiv.org/pdf/2410.0699
 * For a system of blocks of size $`B`$, every orbit on blocks accounts for whole cycles on points, each of length divisible by that orbit length. For three parts $`x,y,z`$, one orbit implies $`n/B`$ divides all three, and three orbits imply $`B`$ divides all three. With two orbits, renumber so one accounts for $`z`$ alone. Then $`B\mid z,n`$ and $`(x+y)/B`$ divides $`x,y`$. In particular
 
 ```math
-                    (x+y)/\gcd(x+y,n)\mid x,y. \tag{2}
+(x+y)/\gcd(x+y,n)\mid x,y. \tag{2}
 ```
 
 * Two positive relatively prime parts from $`X`$ force a primitive member. The one- and two-orbit options would otherwise give a common divisor. By Lemma 3.2(1)–(2), if neither part is one then only $`A_n`$ can be this member. In particular a sole transitive member could not suffice in this situation, since $`A_n`$ misses the $`n`$-cycles.
@@ -43,7 +43,7 @@ We use [Eberhard and Mellon, Lemmas 3.1 and 3.2](https://arxiv.org/pdf/2410.0699
 Call an ordered pair $`x,y\in Y`$ exceptional if $`\gcd(x,y,n)=1`$ and $`x+y\bmod n\notin T`$. Include the possible zero sums. If their number is $`E`$, then
 
 ```math
-                           E\le m n^{o(1)}. \tag{3}
+E\le m n^{o(1)}. \tag{3}
 ```
 
 Indeed remove the at most $`m`$ zero sums. Sign both labels so that their positive representatives add to less than $`n`$, costing multiplicity at most two. The remaining part $`z=n-x-y`$ lies in $`X`$. Apart from the primitive group exceptions, one of the three versions of (2) applies. In the displayed version, fixing $`x`$ shows that $`x+y`$ is a product of a divisor of $`n`$ and a divisor of $`x`$. When $`y`$ is singled out instead, $`n-y`$ is such a product. When $`x`$ is singled out, fix $`y`$ instead. Sum using $`\tau(a)\ll_\epsilon a^\epsilon`$, where $`\tau`$ is the divisor count. This estimate follows by absorbing $`j+1`$ into $`p^{j\epsilon}`$ for all large primes and allowing one constant factor for each of the finitely many smaller primes.
@@ -59,9 +59,9 @@ Consequently if $`Y`$ consists of all odd multiples of $`q`$ and $`T`$ is empty,
 Throughout, letters under sums or products over primes refer only to primes. For any odd prime $`q`$ and real $`x\ge6`$ we use
 
 ```math
- (q-1)\sum_{p>q}p^{-2}<\tfrac14,\qquad
- x\sum_{p>x}p^{-2}<\tfrac38,\qquad
- \prod_{q<p\le 2q}(1-1/p)\ge\tfrac45. \tag{4}
+(q-1)\sum_{p>q}p^{-2}<\tfrac14,\qquad
+x\sum_{p>x}p^{-2}<\tfrac38,\qquad
+\prod_{q<p\le 2q}(1-1/p)\ge\tfrac45. \tag{4}
 ```
 
 Here are details of verification. Integers coprime to 210 have counting function $`(8/35)t+O(1)`$, with error of absolute value at most two by one period. For $`x\ge7`$ partial summation therefore gives a tail bound $`8/(35x)+4/x^2`$ and a reciprocal sum over $`(x,2x]`$ of at most $`(8/35)\log 2+4/x`$. These estimates suffice respectively for $`q\ge200`$, $`x\ge30`$ and $`q\ge100`$, using $`\log2<7/10`$ and bounding the loss of the product by the reciprocal sum. The short [check](primes.py) verifies the remaining cases by trial division through 210 and the same tail bound at 210. For the real variable it uses the upper endpoint of each unit interval with the prime sum at the lower endpoint.
@@ -71,8 +71,8 @@ We also use $`q\sum_{p\ge q}p^{-2}=o(1)`$ as $`q\to\infty`$. Indeed one can repl
 When $`x\ge2q`$ the function $`x\prod_{q<p\le x}(1-1/p)`$ has its minimum over this range at $`2q`$. It increases on each unit interval and its values at integers are nondecreasing. Thus (4) gives
 
 ```math
- \prod_{q<p\le x}(1-1/p)\,
- \left(1-x\sum_{p>x}p^{-2}\right)> q/x . \tag{5}
+\prod_{q<p\le x}(1-1/p)\,
+  \left(1-x\sum_{p>x}p^{-2}\right)> q/x. \tag{5}
 ```
 
 ## 3. Orders with $`k`$ at least a fixed power of $`n`$
@@ -80,21 +80,21 @@ When $`x\ge2q`$ the function $`x\prod_{q<p\le x}(1-1/p)`$ has its minimum over t
 Pass to a subsequence with $`k\ge n^\epsilon`$ for some $`\epsilon>0`$. Let $`\mathcal P`$ be the set of odd primes dividing $`n`$. Use the uniform probability on the $`N`$ odd labels, under which the divisibility tests at these primes are independent. For $`p\in\mathcal P`$ write
 
 ```math
- z_p=k^{-1}\#\{x\in Y:p\mid x\}\le q/p,\qquad
- F(x)=\sum_{p\mid x,\ p\in\mathcal P}z_p .
+z_p=k^{-1}\#\{x\in Y:p\mid x\}\le q/p,\qquad
+F(x)=\sum_{p\mid x,\ p\in\mathcal P}z_p.
 ```
 
 Writing $`E_x`$ for the number of exceptional partners of $`x\in Y`$, (1) gives
 
 ```math
- 1\le F(x)+E_x/k. \tag{6}
+1\le F(x)+E_x/k. \tag{6}
 ```
 
 Indeed at most $`|T|`$ partners have their sum in $`T`$, and the nonprimitive pairs are covered by the divisibility tests. Summing gives $`mk\le k^2\sum z_p^2+E`$. By (3),
 
 ```math
- m/k\le(1+o(1))\sum_{p\in\mathcal P}(q/p)^2
-             =O(\log n).
+m/k\le(1+o(1))\sum_{p\in\mathcal P}(q/p)^2
+  =O(\log n).
 ```
 
 In particular $`E/k^2\le n^{-\epsilon+o(1)}`$ and (6) holds with the last term replaced by $`o(1)`$ outside $`o(k)`$ labels.
@@ -106,13 +106,13 @@ We select an anchor prime $`P\in\mathcal P`$ so that $`P/q\to1`$ and all other $
 First suppose $`q`$ is fixed. Take $`P=q`$. If another prime had a limiting weight $`z>1/2`$ along a subsequence, it could be taken fixed since $`z_p\le q/p`$. For this $`p>q`$ let $`0<t<1-z`$ and $`x=q/t>2q`$. Conditional on divisibility by $`p`$, the probability that
 
 ```math
-             \sum_{r\in\mathcal P\setminus\{p\},\ r\mid y} q/r<t
+\sum_{r\in\mathcal P\setminus\{p\},\ r\mid y} q/r<t
 ```
 
 is greater than $`(1-1/q)t`$. Indeed avoid all the other primes through $`x`$, and use Markov's inequality on the independent tail, whose mean is at most $`q\sum_{r>x} r^{-2}`$. Apply (5), allowing even the extra factor for avoiding $`p`$ in the lower estimate of the product. On this event $`F(y)\le z_p+t`$, bounded away from one on the subsequence. By (6) only $`o(k)`$ of these labels can belong to $`Y`$. Thus
 
 ```math
- z\le \frac q p\left(1-(1-1/q)t\right).
+z\le \frac q p\left(1-(1-1/q)t\right).
 ```
 
 Sending $`t`$ up to $`1-z`$ gives $`(p-q+1)z\le1`$, a contradiction.
@@ -126,9 +126,9 @@ There cannot be two such primes $`p,r`$. Choose independent uniform odd multiple
 Use the variables
 
 ```math
- U=\{x\in Y:P\nmid x\},\quad d=|U|/k,\quad
- A=\sum_{p\in\mathcal P\setminus\{P\}}p^{-2},\quad
- L=q(1-1/P)A,\quad S=\sum_{p\in\mathcal P\setminus\{P\}}z_p/p .
+U=\{x\in Y:P\nmid x\},\quad d=|U|/k,\quad
+A=\sum_{p\in\mathcal P\setminus\{P\}}p^{-2},\quad
+L=q(1-1/P)A,\quad S=\sum_{p\in\mathcal P\setminus\{P\}}z_p/p.
 ```
 
 In the fixed regime (4) gives $`L<1/4`$ and in the growing regime $`L=o(1)`$. In this subsection all sums over primes omit $`P`$.
@@ -136,27 +136,27 @@ In the fixed regime (4) gives $`L<1/4`$ and in the growing regime $`L=o(1)`$. In
 Sum (6) over $`U`$ and divide by $`k`$. Bounding nonnegative terms by summing over all odd labels outside the multiples of $`P`$ gives
 
 ```math
-                       d\le q(1-1/P)S+o(1).
+d\le q(1-1/P)S+o(1).
 ```
 
 For each $`p`$, let $`v_p=|U\cap pG|/k`$. Similarly, restricting (6) to $`U\cap pG`$ and isolating its $`p`$ term gives
 
 ```math
- (1-z_p)v_p\le\frac{q(1-1/P)}p S+\epsilon_p,
- \qquad\sum_p\epsilon_p\le|\mathcal P|E/k^2=o(1).
+(1-z_p)v_p\le\frac{q(1-1/P)}p S+\epsilon_p,
+  \qquad\sum_p\epsilon_p\le|\mathcal P|E/k^2=o(1).
 ```
 
 Here the estimate of the remaining terms uses independence of the three distinct divisibility tests. Since $`z_p\le v_p+q/(pP)`$, divide by $`p`$ and sum using $`(1-z_p)^{-1}\le2+o(1)`$. We get
 
 ```math
- S\le(q/P)A+(2+o(1))LS+o(1/q),\qquad
- d\le\frac{(q/P)L}{1-2L}+o(1)\le1/2+o(1).
+S\le(q/P)A+(2+o(1))LS+o(1/q),\qquad
+d\le\frac{(q/P)L}{1-2L}+o(1)\le1/2+o(1).
 ```
 
 For each $`x\in U`$ write $`W(x)=\prod_{p\mid x,\ p\ne P,\ p\in\mathcal P}(1-1/p)`$. Among the $`kq/P`$ odd multiples of $`P`$, exactly $`(kq/P)W(x)`$ give primitive pairs with $`x`$. The number missing from $`Y`$, plus $`|T|`$, is at most
 
 ```math
-               kq/P-(m-dk)+m-k=k(d-1+q/P). \tag{7}
+kq/P-(m-dk)+m-k=k(d-1+q/P). \tag{7}
 ```
 
 Consequently $`W(x)\le d+o(1)`$ outside $`o(k)`$ outliers by (3), since $`P/q\to1`$.
@@ -164,9 +164,9 @@ Consequently $`W(x)\le d+o(1)`$ outside $`o(k)`$ outliers by (3), since $`P/q\to
 Over all odd labels not divisible by $`P`$ we have
 
 ```math
- \frac1k\sum_{P\nmid x,\ x\ \mathrm{odd}}(W(x)^{-2}-1)
- =q(1-1/P)\left(\prod_p\left(1+\frac{(1-1/p)^{-2}-1}p\right)-1\right)
- \le 3L e^{3A}<6/5. \tag{8}
+\frac1k\sum_{P\nmid x,\ x\ \mathrm{odd}}(W(x)^{-2}-1)
+  =q(1-1/P)\left(\prod_p\left(1+\frac{(1-1/p)^{-2}-1}p\right)-1\right)
+  \le 3L e^{3A}<6/5. \tag{8}
 ```
 
 Indeed all primes in this product are at least five, so $`(1-1/p)^{-2}-1\le3/p`$, and $`A\le1/8`$ eventually. For any positive subsequential limit $`D`$ of $`d`$, the left side has lower limit at least $`D(D^{-2}-1)\ge3/2`$, a contradiction. Hence $`d=o(1)`$.
@@ -178,7 +178,7 @@ For $`x\in U`$ use negation to assume $`0<x<N`$. Indeed $`P\mid N`$. Let $`g=\gc
 The exclusions by missing multiples of $`P`$ and by sums in $`T`$ total at most $`kd`$ by (7). All surviving triples are primitive. Condition (2) singling out $`x`$ has been prevented by $`l\nmid y`$. The other two forms and the primitive subgroup exceptions cost $`n^{o(1)}`$ for this fixed $`x`$, by the counts in Section 1. This proves
 
 ```math
-                   W(x)\ll d+n^{o(1)}/k
+W(x)\ll d+n^{o(1)}/k
 ```
 
 uniformly on $`U`$. The right side tends to zero. From (8) we obtain $`d\ll d^2+n^{o(1)}/k^2`$, hence $`|U|=kd\ll n^{o(1)}/k=o(1)`$. So $`Y`$ consists only of multiples of $`P`$. By (1) we must have $`P=q`$, all odd multiples present and $`T`$ empty. Section 1 ruled this out.
@@ -188,7 +188,7 @@ uniformly on $`U`$. The right side tends to zero. From (8) we obtain $`d\ll d^2+
 We are left, after passing to a subsequence, with $`k=n^{o(1)}`$. Then
 
 ```math
-                 n=2^a q,\qquad a\ge2,\qquad 2^a=2k<q.
+n=2^a q,\qquad a\ge2,\qquad 2^a=2k<q.
 ```
 
 Indeed a second odd prime factor counted with multiplicity would give $`k\ge q`$, hence $`k\ge\sqrt{n/2}`$.
@@ -198,7 +198,7 @@ Indeed a second odd prime factor counted with multiplicity would give $`k\ge q`$
 If $`m\ge n^\eta`$ for some fixed $`\eta>0`$ on a subsequence, at most $`E+k^2=o(m^2)`$ ordered pairs from $`Y`$ have sum outside $`T`$. Since $`|T|\le m`$ and $`Y,T`$ are symmetric, there is a symmetric $`Y'\subset Y`$ of size $`(1-o(1))m`$ with
 
 ```math
-                |(Y+y)\triangle T|=o(m)\quad(y\in Y')
+|(Y+y)\triangle T|=o(m)\quad(y\in Y')
 ```
 
 uniformly, by Markov's inequality. Every difference $`s\in Y'-Y'`$ then satisfies $`|Y\cap(Y+s)|\ge (1-o(1))m`$. Summing over differences gives $`|Y'-Y'|\le(1+o(1))m`$. Moreover $`H=Y'-Y'`$ is a subgroup. For $`s,t\in H`$, both translates of $`Y`$ by these elements agree with $`Y`$ up to $`o(m)`$ exceptions. Hence $`Y'`$ meets $`Y'+s-t`$ in at least $`m-o(m)>0`$ elements, proving $`H-H\subseteq H`$. Some $`y\in Y'`$ is a unit, so by symmetry $`2y\in H`$. Hence $`H`$ is the even subgroup and $`m\sim N`$.
@@ -216,7 +216,7 @@ Let $`B`$ be the unit labels in $`Y`$ that are one modulo four. Write $`u=|B|`$ 
 We prove
 
 ```math
-                            |T|\ge2u-2. \tag{9}
+|T|\ge2u-2. \tag{9}
 ```
 
 For $`r\in\mathbb F_q^\times`$, let $`B_r`$ be the fiber of $`B`$ at $`r`$ and $`b_r=|B_r|`$. Separate $`T`$ into $`T_2,T_0`$ by residue modulo four.
@@ -228,8 +228,8 @@ For $`r\in\mathbb F_q^\times`$, let $`B_r`$ be the fiber of $`B`$ at $`r`$ and $
 There is at most one such fraction, as all these fractions belong to the grid with denominator $`2^a<q`$. If $`r=-s`$ the only grid candidate is $`1/2`$, with the wrong reduced denominator. Otherwise use positive representatives in $`[1,n-1]`$. The possible equations for the fraction are
 
 ```math
-          x/(n+x-y)=i/D\quad(x<y),\qquad
-          (n-x)/(n-x+y)=i/D\quad(x>y).
+x/(n+x-y)=i/D\quad(x<y),\qquad
+(n-x)/(n-x+y)=i/D\quad(x>y).
 ```
 
 Each determines at most one $`y`$, and both cannot yield candidates. Otherwise $`i`$ would divide both $`x`$ and $`n-x`$, so $`i=1`$. Positivity of the first candidate and the upper bound on the second then give $`(D-1)x<n`$ and $`(D-1)(n-x)<n`$, impossible. Thus at most one difference is lost for fixed $`x`$. Varying $`x`$ instead and using symmetry gives the stated maximum.
@@ -245,7 +245,7 @@ Suppose $`l\ge2,M\ge3`$. Put $`R_j=\{r:b_r\ge j\}`$ for $`1\le j\le M`$. For eac
 Thus over all levels the loss is at most $`z=\#\{r:1\le b_r\le2\}`$. Cauchy–Davenport gives
 
 ```math
- |T_2|\ge\sum_{j=1}^M(|R_j|+l-2)-z=u+(l-2)M-z.
+|T_2|\ge\sum_{j=1}^M(|R_j|+l-2)-z=u+(l-2)M-z.
 ```
 
 Compare a largest fiber to any other in the difference rule. By symmetry $`|T_0|\ge2(M-1)`$. Since $`lM-u\ge z`$, (9) follows.

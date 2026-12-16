@@ -13,7 +13,7 @@ Here $`D`$ denotes a pointwise function only in this note. Since $`|\{X\ge2\}|=\
 
 ```math
 \int D=a+\eta-C-2J'-2\delta
-       \ge a+\eta-C-2J-4\delta.
+  \ge a+\eta-C-2J-4\delta.
 ```
 
 ## A pointwise estimate
@@ -34,14 +34,14 @@ For a real simple function $`H`$ write $`H_j(t)=H(t+j/Q)`$. Reindexing the finit
 
 ```math
 \sum_{j=0}^{Q-1}\int H H_j
-=\frac1Q\int\left(\sum_{j=0}^{Q-1}H_j\right)^2\ge0.
+  =\frac1Q\int\left(\sum_{j=0}^{Q-1}H_j\right)^2\ge0.
 ```
 
 Apply this to $`H=2F-U`$. Since $`U_j=U`$, $`U^2=U`$ and $`UF=F`$, expansion yields
 
 ```math
 \sum_{j=0}^{Q-1}\left(\int F-\int FF_j\right)
-\le \frac{Q}{4}\int U\le \frac{Qq}{4}.
+  \le \frac{Q}{4}\int U\le \frac{Qq}{4}.
 ```
 
 Discarding nonunit shifts can only decrease the left side. Dividing by the number $`Q(p-1)/p`$ of unit shifts bounds their average loss by $`pq/(4(p-1))`$. Combining this with the bound $`C`$ proves

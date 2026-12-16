@@ -20,17 +20,17 @@ Then $`|X|\le2/3`$, with equality only for $`S`$ up to a null set. Define
 
 ```math
 F(\epsilon)=
-            \sup_{\substack{X\ \mathrm{admissible}\\|X|\ge2/3-\epsilon}}
-                       |X\setminus S|.
+  \sup_{\substack{X\ \mathrm{admissible}\\|X|\ge2/3-\epsilon}}
+|X\setminus S|.
 ```
 
 We have the sharp asymptotic
 
 ```math
 \boxed{\displaystyle
-              \lim_{\epsilon\downarrow0}
-                 \epsilon\log\log\frac1{F(\epsilon)}
-                    =\frac{e^{-\gamma}}2 ,} \tag{1}
+  \lim_{\epsilon\downarrow0}
+  \epsilon\log\log\frac1{F(\epsilon)}
+  =\frac{e^{-\gamma}}2,} \tag{1}
 ```
 
 where $`\gamma`$ is Euler's constant. Thus an admissible set loses
@@ -39,7 +39,7 @@ if $`|X|=2/3-\epsilon`$ then
 
 ```math
 |X\mathbin{\triangle} S|
-   \le \epsilon+2\exp\big(-\exp((e^{-\gamma}/2-o(1))/\epsilon)\big).
+  \le \epsilon+2\exp\big(-\exp((e^{-\gamma}/2-o(1))/\epsilon)\big).
 ```
 
 The same sharp statement holds when taking the supremum only over
@@ -65,7 +65,7 @@ binary inputs in the matching theorem, put $`z=1-|E|`$ and assume
 
 ```math
 |A|+|B|-1-z^{K(p)}\longrightarrow0,\qquad
-           \eta\le |E|\le1-\eta
+\eta\le |E|\le1-\eta
 ```
 
 for fixed $`\eta>0`$. Pass to a subsequence on which all the masses
@@ -89,7 +89,7 @@ either the second alternative directly or
 
 ```math
 u_0\to0,\qquad u_1\to2/3,\qquad
-       a_0,b_0\to1,\qquad a_1,b_1\to1/3.
+a_0,b_0\to1,\qquad a_1,b_1\to1/3.
 ```
 
 In the latter case both off-diagonal inequalities at three are
@@ -107,22 +107,22 @@ Write
 
 ```math
 W_j(x)=\prod_{p>j,\ p\mid x}(1-1/p),\qquad
-              c_j=e^{-\gamma}\prod_{p\le j}(1-1/p)^{-1}.
+c_j=e^{-\gamma}\prod_{p\le j}(1-1/p)^{-1}.
 ```
 
 For fixed $`j\ge1`$ and $`a\downarrow0`$,
 
 ```math
 \Pr(W_j\le a)
-                    \le \exp\big(-\exp((c_j-o(1))/a)\big). \tag{3}
+  \le \exp\big(-\exp((c_j-o(1))/a)\big). \tag{3}
 ```
 
 Indeed for an integer $`s\to\infty`$ we have
 
 ```math
 (\mathbb E W_j^{-s})^{1/s}
-   = \prod_{p>j}\left(1+\frac{(p/(p-1))^s-1}{p}\right)^{1/s}
-   \le (1+o(1))\frac{\log s}{c_j}.
+  = \prod_{p>j}\left(1+\frac{(p/(p-1))^s-1}{p}\right)^{1/s}
+  \le (1+o(1))\frac{\log s}{c_j}.
 ```
 
 For $`p\le s`$ bound each factor by $`p/(p-1)`$ and use Mertens'
@@ -140,7 +140,7 @@ to zero by §2 when $`|X|\ge2/3-\epsilon`$ and $`\epsilon\downarrow0`$.
 For almost every $`x\in X\setminus S`$ we have
 
 ```math
-d\ge W_3(x)/6 . \tag{4}
+d\ge W_3(x)/6. \tag{4}
 ```
 
 In fact $`x`$ is a unit modulo six. Take $`y\equiv2\bmod6`$ when
@@ -172,8 +172,8 @@ The added and deleted masses are
 
 ```math
 e=1/(3m),\qquad
-         d=\frac16\prod_{5\le p\le y}(1-1/p)
-                \sim\frac{e^{-\gamma}}{2\log y}.
+d=\frac16\prod_{5\le p\le y}(1-1/p)
+  \sim\frac{e^{-\gamma}}{2\log y}.
 ```
 
 Take $`y=\exp((1+\rho)e^{-\gamma}/(2\epsilon))`$ for fixed $`\rho>0`$.
@@ -191,7 +191,7 @@ triples with $`|X|+|Y|+|Z|\ge2-\epsilon`$. Then
 
 ```math
 \lim_{\epsilon\downarrow0}
-              \epsilon\log\log(1/F_3(\epsilon))=e^{-\gamma}. \tag{5}
+\epsilon\log\log(1/F_3(\epsilon))=e^{-\gamma}. \tag{5}
 ```
 
 All templates have the same sum of measures, so minimizing excess
@@ -234,7 +234,7 @@ the binary interior equality cases of that theorem. Then
 
 ```math
 \lim_{\epsilon\downarrow0}
-          \epsilon\log\log(1/F_{p,\eta}(\epsilon))=c_p/p. \tag{6}
+\epsilon\log\log(1/F_{p,\eta}(\epsilon))=c_p/p. \tag{6}
 ```
 
 To see this first choose a nearest equality case in total symmetric
@@ -271,7 +271,7 @@ of
 
 ```math
 \sum_{m<n\le2m}\Lambda(n)
-                         \le\log\binom{2m}m\le2m\log2 .
+  \le\log\binom{2m}m\le2m\log2.
 ```
 
 Indeed, each prime power in the indicated interval contributes
@@ -287,15 +287,15 @@ Partial summation therefore yields
 
 ```math
 B(x)=\sum_{2\le n\le x}\frac{\Lambda(n)}{n\log n}
-                =\log\log x+C+O(1/\log x)
+  =\log\log x+C+O(1/\log x)
 ```
 
 for a constant $`C`$. For $`t>0`$ the Euler product gives
 
 ```math
 \log\zeta(1+t)
-    =t\int_1^\infty B(x)x^{-1-t}\,dx
-    =\log(1/t)+C+\int_0^\infty e^{-v}\log v\,dv+o(1)
+  =t\int_1^\infty B(x)x^{-1-t}\,dx
+  =\log(1/t)+C+\int_0^\infty e^{-v}\log v\,dv+o(1)
 ```
 
 as $`t\downarrow0`$, by $`v=t\log x`$. The integral on $`1<x<2`$

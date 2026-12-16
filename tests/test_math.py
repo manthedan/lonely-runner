@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from scripts import lint_math as lint
 
@@ -17,7 +18,7 @@ class Markdown(unittest.TestCase):
 
     def cli(self, option):
         return subprocess.run([sys.executable, lint.__file__, option, self.file],
-                              capture_output=True, text=True)
+                              capture_output=True, text=True, check=False)
 
     def test_round_trip(self):
         # Cross every pair of block boundaries, including fence-looking code.
@@ -50,6 +51,7 @@ class Markdown(unittest.TestCase):
         self.file.write_bytes(original)
         for _ in range(2):
             run = self.cli("--fix")
+            self.assertEqual(run.returncode, 1)
             self.assertIn("unclosed fenced code block", run.stderr)
             self.assertEqual(self.file.read_bytes(), original.replace(b"$y$", b"$`y`$"))
 
@@ -59,8 +61,20 @@ class Markdown(unittest.TestCase):
         self.assertEqual(run.returncode, 2)
         self.assertIn("No Markdown files found", run.stderr)
 
+    def test_empty_validation(self):
+        self.file.write_text("Plain text")
+        run = self.cli("--mathjax")
+        self.assertEqual(run.returncode, 2)
+        self.assertIn("no math expressions", run.stderr)
+        with patch.object(lint, "render_github_markdown", return_value="  \n"):
+            self.assertIn("empty HTML", lint.validate_github_api([self.file])[0])
+            self.file.write_text("")
+            self.assertEqual(lint.validate_github_api([self.file]), [])
+
     def test_check_cli(self):
         violations = [
+            ("$``$", "empty inline math"),
+            ("```math\n```", "blank line inside"),
             ("$x$", "unprotected"),
             ("$$x$$", "use fenced"),
             (" ```math\nx\n ```", "unindented ```math"),

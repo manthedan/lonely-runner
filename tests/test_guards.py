@@ -31,8 +31,8 @@ class Guards(unittest.TestCase):
     def test_statements(self):
         for root, expected in STATEMENTS.items():
             source = (root / "Verify.lean").read_text()
-            source = re.sub(r"^--.*$", "", source, flags=re.M)
-            prefix, *blocks = re.split(r"(?=^example |^/-- info:)", source, flags=re.M)
+            source = re.sub(r"^--.*$", "", source, flags=re.MULTILINE)
+            prefix, *blocks = re.split(r"(?=^example |^/-- info:)", source, flags=re.MULTILINE)
             header = ("import IntegerRace open MeasureTheory" if root == ROOT
                       else "import Gain55 open MeasureTheory LonelyRunner.Gain55")
             self.assertEqual(" ".join(prefix.split()), header)
@@ -67,7 +67,7 @@ if [ "$*" = "$FAIL" ]; then exit 37; fi
                 trace.write_text("")
                 env = dict(os.environ, PATH=tmp+os.pathsep+os.environ["PATH"],
                            TRACE=str(trace), FAIL=fail)
-                result = subprocess.run(["bash", script, *args], env=env, capture_output=True)
+                result = subprocess.run(["bash", script, *args], env=env, capture_output=True, check=False)
                 return result.returncode, trace.read_text().splitlines()
 
             for script, target in [(ROOT / "scripts/verify.sh", "IntegerRace"),
@@ -86,3 +86,11 @@ if [ "$*" = "$FAIL" ]; then exit 37; fi
                     self.assertEqual(invoke("--replay", fail=command), (37, calls[:i+1]))
                 self.assertEqual(invoke("--skip-cache", "--fresh", fail=fresh),
                                  (37, initial+[fresh]))
+
+            script = ROOT / "scripts/verify.sh"
+            awk = Path(tmp) / "awk"
+            awk.write_text("#!/bin/sh\necho Mathlib.Partial\nexit 37\n")
+            awk.chmod(0o755)
+            self.assertEqual(invoke(), (37, ["--version"]))
+            awk.write_text("#!/bin/sh\nexit 0\n")
+            self.assertEqual(invoke(), (1, ["--version"]))

@@ -89,9 +89,11 @@ class Certificates(unittest.TestCase):
             rows = list(checker.rank_rows(*args))
             i = cert[1][0][0]
             rows[i] = rows[i][0], -10**9
-            with patch.object(checker, "rank_rows", return_value=rows):
-                with self.assertRaises(AssertionError):
-                    checker.check_rank(*args, cert)
+            with (
+                patch.object(checker, "rank_rows", return_value=rows),
+                self.assertRaises(AssertionError),
+            ):
+                checker.check_rank(*args, cert)
 
     def test_packing(self):
         self.assertEqual(self.six.M, 35)
@@ -156,9 +158,11 @@ class Enumeration(unittest.TestCase):
             expected.append(f"q={q} checked {total} choices")
         self.assertEqual(out.splitlines(), expected)
         small = load("primitive-differences/small")
-        with patch.object(small, "required", return_value=[]):
-            with self.assertRaisesRegex(AssertionError, r"\(5, 1, \(1, 2\)\)"):
-                small.check(5)
+        with (
+            patch.object(small, "required", return_value=[]),
+            self.assertRaisesRegex(AssertionError, r"\(5, 1, \(1, 2\)\)"),
+        ):
+            small.check(5)
 
     def test_differences(self):
         n = 47 if FULL else 13
@@ -169,9 +173,11 @@ class Enumeration(unittest.TestCase):
         # Relax every triple for exactly one transitive option at a time.
         diff = load("primitive-differences/check")
         for bit in (1,2,4):
-            with patch.object(diff, "supply", return_value=bit):
-                with self.assertRaisesRegex(AssertionError, f"13, {bit}, 'lower test failed'"):
-                    diff.lower(13)
+            with (
+                patch.object(diff, "supply", return_value=bit),
+                self.assertRaisesRegex(AssertionError, f"13, {bit}, 'lower test failed'"),
+            ):
+                diff.lower(13)
 
     def test_prime_bounds(self):
         mod = load("even-normal-coverings/primes")
@@ -185,9 +191,11 @@ class Enumeration(unittest.TestCase):
             mod.main()
         for kind, bound in [("square", F(1,4)), ("product", F(1,5)+F(1,10**9)),
                             ("real", F(3,8))]:
-            with patch.object(mod, "estimates", return_value=[(kind, 3, bound)]):
-                with self.assertRaises(AssertionError):
-                    mod.main()
+            with (
+                patch.object(mod, "estimates", return_value=[(kind, 3, bound)]),
+                self.assertRaises(AssertionError),
+            ):
+                mod.main()
 
 
 class Matching(unittest.TestCase):
@@ -219,6 +227,8 @@ class Matching(unittest.TestCase):
         lines = run("primitive-matching/check_matching_many.py").splitlines()
         self.assertCountEqual([(int(s.split()[1]), int(s.split()[3])) for s in lines],
                               [(p,k) for p in (5,7,11) for k in range(3, min(7,p)+1)])
-        with patch.dict(m.powers, {11:[115]}):
-            with self.assertRaises(AssertionError):
-                m.run(3)
+        with (
+            patch.dict(m.powers, {11:[115]}),
+            self.assertRaises(AssertionError),
+        ):
+            m.run(3)

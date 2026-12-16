@@ -45,26 +45,16 @@ DEPRECATED_FONT_RE = re.compile(
 
 
 def discover_markdown_files(paths: list[str]) -> list[Path]:
-    if paths:
-        result: list[Path] = []
-        for raw in paths:
-            p = Path(raw)
-            if p.is_dir():
-                result.extend(
-                    sorted(
-                        f
-                        for f in p.rglob("*.md")
-                        if not any(part in SKIP_DIRS for part in f.parts)
-                    )
-                )
-            else:
-                result.append(p)
-        return sorted(dict.fromkeys(result))
-    return sorted(
-        f
-        for f in ROOT.rglob("*.md")
-        if not any(part in SKIP_DIRS for part in f.parts)
-    )
+    files = set()
+    for path in map(Path, paths or [ROOT]):
+        if path.is_dir():
+            files.update(
+                f for f in path.rglob("*.md")
+                if not SKIP_DIRS.intersection(f.relative_to(path).parts)
+            )
+        else:
+            files.add(path)
+    return sorted(files)
 
 
 def relpath(path: Path) -> str:
@@ -283,7 +273,6 @@ def fix_inline_line(line: str) -> str:
     if any("`" in value for kind, value in tokens if kind == "text"):
         return line
 
-    # Convert simple raw $...$ spans in plain text to $`...`$
     raw_inline_re = re.compile(r"(?<!\\)(?<!\$)\$(?!\$|\s)([^$\n]+?)(?<!\s)(?<!\\)\$(?!\$)")
     out_parts: list[str] = []
     for kind, chunk in tokens:
@@ -398,6 +387,8 @@ def lint_file(path: Path) -> tuple[list[str], list[tuple[str, str, int, str]]]:
             if not token[0].startswith("$"):
                 continue
             inner = token[0][2:-2]
+            if not inner:
+                issues.append(f"{rp}:{i}: empty inline math")
             if inner != inner.strip():
                 issues.append(f"{rp}:{i}: leading/trailing space in inline math {token[0]!r}")
             if "`" in inner:
@@ -457,6 +448,7 @@ process.stdout.write(JSON.stringify(errors));
         input=json.dumps(math_items),
         text=True,
         capture_output=True,
+        check=False,
     )
     if proc.returncode != 0:
         return [
@@ -492,6 +484,7 @@ def render_github_markdown(text: str, token: str | None) -> str:
         input=payload.decode("utf-8"),
         text=True,
         capture_output=True,
+        check=False,
     )
     if proc.returncode != 0:
         raise RuntimeError(proc.stderr.strip() or "gh api /markdown failed")
@@ -509,16 +502,19 @@ def validate_github_api(files: list[Path]) -> list[str]:
         except (urllib.error.URLError, RuntimeError) as exc:
             issues.append(f"{rp}: GitHub API render failed: {exc}")
             continue
+        if text.strip() and not rendered.strip():
+            issues.append(f"{rp}: GitHub returned empty HTML")
+            continue
         pre_math = re.findall(r'<pre lang="math"[^>]*>', rendered)
         if pre_math:
             issues.append(
                 f"{rp}: GitHub rendered {len(pre_math)} ```math block(s) as raw <pre lang=\"math\">"
             )
-        no_math = re.sub(r"<math-renderer[^>]*>.*?</math-renderer>", "", rendered, flags=re.S)
+        no_math = re.sub(r"<math-renderer[^>]*>.*?</math-renderer>", "", rendered, flags=re.DOTALL)
         if re.search(r"\$<code>|</code>\$", no_math):
             issues.append(f"{rp}: GitHub failed to parse $`...`$ inline math (saw $<code>)")
-        no_code = re.sub(r"<pre[^>]*>.*?</pre>", "", no_math, flags=re.S)
-        no_code = re.sub(r"<code[^>]*>.*?</code>", "", no_code, flags=re.S)
+        no_code = re.sub(r"<pre[^>]*>.*?</pre>", "", no_math, flags=re.DOTALL)
+        no_code = re.sub(r"<code[^>]*>.*?</code>", "", no_code, flags=re.DOTALL)
         plain = html.unescape(re.sub(r"<[^>]+>", "", no_code))
         if "$" in plain:
             issues.append(f"{rp}: GitHub rendered output has stray '$' outside math/code")
@@ -531,7 +527,6 @@ def main() -> int:
     mode.add_argument(
         "--check",
         action="store_true",
-        default=True,
         help="report issues without modifying files (default)",
     )
     mode.add_argument(
@@ -579,6 +574,8 @@ def main() -> int:
         all_math.extend(math_items)
 
     if args.mathjax:
+        if not all_math:
+            parser.error("no math expressions to validate with MathJax")
         all_issues.extend(validate_mathjax(all_math))
 
     if args.github_api:

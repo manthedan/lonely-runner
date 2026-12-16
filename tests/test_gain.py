@@ -127,9 +127,11 @@ class Gain(unittest.TestCase):
         boxes = scalar.prepare()
         self.assertEqual(scalar.work(boxes[233]), (132445,132355,90))
         source = (PACKAGE / "gain55/boxes.txt").read_text()
-        with patch.object(Path, "read_text", return_value=source.replace("0 40000", "1 40000", 1)):
-            with self.assertRaises(AssertionError):
-                scalar.read_boxes()
+        with (
+            patch.object(Path, "read_text", return_value=source.replace("0 40000", "1 40000", 1)),
+            self.assertRaises(AssertionError),
+        ):
+            scalar.read_boxes()
 
     def test_enclosures(self):
         for j in range(1, 57):
@@ -141,6 +143,6 @@ class Gain(unittest.TestCase):
     @unittest.skipUnless(FULL, "full CPU transcript and raw lattice digest")
     def test_primary(self):
         proc = subprocess.run(["bash", "gain55/verify.sh", "--check", "--jobs", "4"],
-                              cwd=PACKAGE, capture_output=True, text=True)
+                              cwd=PACKAGE, capture_output=True, text=True, check=False)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn("All finite checks passed and reproduced results.txt.", proc.stdout)

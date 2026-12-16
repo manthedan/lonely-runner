@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import unittest
 
-from test_arithmetic import ROOT, FULL
+from test_arithmetic import FULL, ROOT
 
 
 class Search(unittest.TestCase):
@@ -58,10 +58,10 @@ class Search(unittest.TestCase):
     def test_limits(self):
         for lo, hi in [(1,2), (5,5), (4,3), (126,128)]:
             self.assertEqual(subprocess.run([self.extrema, str(lo), str(hi)],
-                                            capture_output=True).returncode, 2)
+                                            capture_output=True, check=False).returncode, 2)
 
     def test_hall(self):
-        proc = subprocess.run([self.stress], text=True, capture_output=True)
+        proc = subprocess.run([self.stress], text=True, capture_output=True, check=False)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         got = [int(s) for s in proc.stdout.splitlines() if s.isdigit()]
         expected = []
@@ -76,7 +76,7 @@ class Search(unittest.TestCase):
 
     @unittest.skipUnless(FULL, "all translations through modulus 22")
     def test_stress(self):
-        proc = subprocess.run([self.stress, "all"], text=True, capture_output=True)
+        proc = subprocess.run([self.stress, "all"], text=True, capture_output=True, check=False)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         rows = re.findall(r"modulus (\d+) nontrivial translations (\d+) positive deficiencies (\d+) equalities (\d+)", proc.stdout)
         self.assertEqual([tuple(map(int, row)) for row in rows],

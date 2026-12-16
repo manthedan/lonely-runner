@@ -174,6 +174,16 @@ CHECKS = {
             "Checked 81512966 graphs with 1145 distinct matrices",
         ],
     ),
+    "seven-degrees/check.py": (
+        [],
+        [
+            "Sixth moment excluding seven checked at cutoff 20000",
+            "Five totient bands and both joint exceptional counts checked",
+            "Both repeated-block tests checked through 499999 interval excess 6794",
+            "Boundary margins checked",
+            "Small sign and discard checks 38948",
+        ],
+    ),
     "coprime-degrees/check.py": (
         [],
         [

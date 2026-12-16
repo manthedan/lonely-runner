@@ -65,6 +65,20 @@ class Certificates(unittest.TestCase):
                         with self.assertRaises(AssertionError):
                             check(*args)
 
+    def test_triple_rows(self):
+        # The two piecewise linear costs in the papers, scaled by 8 and 9.
+        for checker, unit, slope, intercept in [(self.odd,8,20,12), (self.six,9,18,9)]:
+            for d,h in checker.RANKS:
+                triples = [t for t in itertools.product(range(d), repeat=3) if sum(t)==h]
+                for cuts in itertools.combinations_with_replacement((0,d//2,d), 3):
+                    expected = []
+                    for t in triples:
+                        coeff = {a*d+i: slope if i >= cuts[a] else 5 for a,i in enumerate(t)}
+                        rhs = unit + intercept*sum(v == slope for v in coeff.values())
+                        expected.append((coeff, rhs))
+                    rows = checker.rank_rows(d,h,cuts)
+                    self.assertEqual([(c,b) for c,b in rows if len(c)==3], expected)
+
     def test_rank_constant(self):
         # Change only the constant of a used row. Coefficient equality still holds.
         for checker in (self.odd, self.six):
@@ -88,6 +102,14 @@ class Certificates(unittest.TestCase):
                          self.six.orbit(mask))
         # Increasing the denominator breaks the required coverage of the low label.
         cert[0] += 1
+        with self.assertRaises(AssertionError):
+            self.six.check_packing(mask, cert)
+        with self.assertRaises(AssertionError):
+            self.replay.verify_packing(self.six.TRIPLES, mask, cert)
+
+        # A larger repeated-entry weight violates only the high-label cap.
+        cert[0] -= 1
+        cert[1][-1][1] += 1
         with self.assertRaises(AssertionError):
             self.six.check_packing(mask, cert)
         with self.assertRaises(AssertionError):

@@ -24,6 +24,7 @@ The bound on the prime divisors is ineffective. We do not determine the supremum
 ## Proof and supporting results
 
 * [Stabilization theorem](finite-prefix.md) gives the precise prime-list condition, proves the result first with fixed exponents, and then removes the dependence on the exponents in Section 6.
+* [Geometric convergence](prime-powers.md) bounds the loss from truncating all exponents at $`a`$ by $`O(\rho^a)`$ for some $`\rho<1`$. It also gives a sufficient condition for exact attainment at finite order.
 * [Random multipliers](multipliers.md) proves an exact formula for the optimization on fractional labels that arises after passing to a quotient. The argument uses [weighted sum-free sampling](../weighted-sum-free/).
 * [A gap for sets omitting the units](units/) shows that any maximizer modulo an order prime to 30 contains at least $`cn/(1+\log P)^{10}-1/3`$ units, where $`P`$ is the largest prime divisor and $`c>0`$ is absolute. This uses the [rank lemma](../coprime-thirds/rank.md).
 * [Uniform removal](primitive-removal.md) shows that few primitive triples suffice to delete few points and obtain exact avoidance using only a bounded set of prime tests. This part allows arbitrary orders.

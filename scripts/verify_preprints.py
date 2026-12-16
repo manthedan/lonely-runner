@@ -48,6 +48,12 @@ CHECKS = {
     "bounded-height/five-progressions/check_01331.py": (
         [], ["Verified 10 maximal pairs and one additional pair."],
     ),
+    "bounded-height/five-progressions/six/check_six.py": (
+        [], ["Contexts 22 arcs 48", "Verified 245760 inequalities. Denominator 100000000000"],
+    ),
+    "bounded-height/five-progressions/six/cells.cpp": (
+        [], ["9 exclusions, 2018750 cases passed", "8 exclusions, 955000 cases passed"],
+    ),
     "bounded-height/five-progressions/descent/coefficients.cpp": (
         [],
         [
@@ -379,6 +385,8 @@ EXCLUDED = {
     *(f"bounded-height/{directory}/{name}"
       for directory in ("large-primes", "with-seven")
       for name in ("check.py", "reverse.py", "verify.cpp")),
+    # Replayed separately by the five-grids matrix in verify.yml.
+    *(f"bounded-height/five-progressions/cells/{name}.cpp" for name in ("coefficients", "grids")),
     "bounded-height/five-counts/count5.cpp",  # Built by both count drivers in verify.yml.
     "bounded-height/five-matches/verify.cpp",  # Built by the match driver.
     "bounded-height/order25/check.cpp",

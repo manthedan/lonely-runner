@@ -25,6 +25,12 @@ The normal covering number $`\gamma(G)`$ is the minimum number of proper subgrou
 | [Two more families of alternating groups](coprime-thirds/#1-statements) | For large odd $`n`$ with $`9\mid n,\ 5\nmid n`$, $`\gamma(A_n)=(5n+9)/18`$. For fixed least prime divisor $`q>3`$ other than three and large odd $`n`$ with $`3\parallel n`$, $`\gamma(A_n)=n(1-1/q)/3+2`$. | Preprint with classification of minimum covers by maximal subgroups |
 | [Symmetric groups of even degree](even-normal-coverings/) | $`\gamma(S_n)=n(1-1/q)/4+2`$ for all sufficiently large even $`n`$ with least odd prime factor $`q`$ and $`n\ne 2q`$ | Proposed theorem with [checked prime estimates](even-normal-coverings/primes.py) |
 
+## Additive combinatorics
+
+| Result | Statement | Status |
+| --- | --- | --- |
+| [Counting representations of sums](pollard/) | For two sets of given sizes, the exact minimum of the sum of representation counts capped at $`t`$ per output on every cyclic group of prime-power order. The same lower bound holds for every finite abelian group of that order. | Written proof with [checks](pollard/check.py) and [bounds for several projections](pollard/projections.md). A [search](pollard/noncyclic.cpp) finds a strict difference between the two groups of order 25. |
+
 ## Coprime sums and matchings
 
 | Result | Statement | Status |

@@ -3,11 +3,11 @@
 All odd sizes, including composite ones, from 7 through a supplied cutoff.
 The proof for arbitrary sizes is in rank.md. Python 3.10+.
 """
+import sys
 from collections import Counter
 from fractions import Fraction as F
 from itertools import combinations_with_replacement, permutations
 from math import lcm
-import sys
 
 if not __debug__:
     raise RuntimeError("Enable assertions")

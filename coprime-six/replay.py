@@ -7,7 +7,7 @@ incompatible vertices and pair closures.
 import gzip
 import json
 from collections import Counter
-from itertools import combinations_with_replacement, permutations, product
+from itertools import combinations_with_replacement, pairwise, permutations, product
 from math import gcd
 from pathlib import Path
 
@@ -41,7 +41,7 @@ def verify_ranks(d, total, cuts, proof):
         x = [(a,i) for i in range(d)]
         target[z] = 2000
         target[x[0]],target[x[-1]] = 1,-1
-        for left,right in zip(x,x[1:]):
+        for left,right in pairwise(x):
             rows.append({left:-1,right:1})
         if u:
             rows.extend(({x[0]:1},{None:9,x[u-1]:-13}))

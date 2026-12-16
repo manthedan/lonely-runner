@@ -1,7 +1,7 @@
 """Rigorous bounds in the many-form matching theorem."""
-from pathlib import Path
 import runpy
 from fractions import Fraction as F
+from pathlib import Path
 
 logs = runpy.run_path(str(Path(__file__).with_name("check_matching.py")))["logs"]
 steps = (43,41,37,31,29,23,19,17,13,11,7,5)

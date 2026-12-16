@@ -5,8 +5,8 @@ The lower test permits a primitive member to cover *all* the geometric
 series cases of Eberhard--Mellon, Lemma 3.2, even with non-prime-power
 bases. It does not assume the restricted-differences inequality.
 """
-from math import comb, gcd, isqrt
 import sys
+from math import comb, gcd, isqrt
 
 if not __debug__:
     raise RuntimeError("enable assertions")
@@ -121,7 +121,7 @@ def lower(q):
                     blocked[x][y] |= 1 << z
                     blocked[y][x] |= 1 << z
 
-        def visit(pool, graph, need):
+        def visit(pool, graph, need, trans=trans, blocked=blocked):
             nonlocal nodes
             nodes += 1
             if need == 0:

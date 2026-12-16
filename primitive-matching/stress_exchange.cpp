@@ -12,7 +12,8 @@ class Test {
   int n;
   unsigned all;
   int p;
-  int seen;
+  unsigned seen;
+  unsigned prim[32]{};
   unsigned neighbors[32]{};
   int mate[32]{};
 
@@ -34,10 +35,26 @@ class Test {
     while (n%p) ++p;
     for(int i=0;i<n;++i)
       for(int j=0;j<n;++j)
-        if(std::gcd(n,std::gcd(i,j))==1)neighbors[i]|=1u<<j;
+        if(std::gcd(n,std::gcd(i,j))==1)prim[i]|=1u<<j;
   }
+  int deficiency(unsigned E) {
+    unsigned w=E;
+    for (int i=0;i<n;++i) {
+      neighbors[i]=w&prim[i];
+      w=((w<<1)&all)|(w>>(n-1));
+    }
+    std::fill(mate,mate+n,-1);
+    int deficit=0;
+    for (int i=0;i<n;++i) {
+      seen=0;
+      deficit+=!augment(i);
+    }
+    return deficit;
+  }
+
   void run() {
-    unsigned prim[32]; std::copy(neighbors,neighbors+n,prim);
+    // The two endpoints have known deficiencies. The ratio is undefined at z=0.
+    if (deficiency(0)!=n || deficiency(all)!=0) std::abort();
     unsigned obvious=0;
     for(int i=0;i<n;i+=p)obvious|=1u<<i;
     unsigned both=obvious;
@@ -46,22 +63,12 @@ class Test {
     long double worst=0;
     int cases=0, ties=0;
     for (unsigned E=1;E<all;++E) {
-      unsigned w=E;
-      for (int i=0;i<n;++i) {
-        neighbors[i]=w&prim[i];
-        w=((w<<1)&all)|(w>>(n-1));
-      }
-      std::fill(mate,mate+n,-1);
-      int deficit=0;
-      for (int i=0;i<n;++i) {
-        seen=0;
-        deficit+=!augment(i);
-      }
+      int deficit=deficiency(E);
       if(!deficit)continue;
       ++cases;
       long double z=1-(long double)std::popcount(E)/n;
       long double ratio=(long double)deficit/n/powl(z,exponent);
-      if (ratio>1+1e-13L) std::abort();
+      if (!std::isfinite(ratio) || ratio>1+1e-13L) std::abort();
       if (fabsl(ratio-1)<1e-13L) {
         ++ties;
         if (E!=obvious && E!=both)std::abort();
@@ -76,4 +83,5 @@ class Test {
 
 int main() {
   for (int n:{3,5,6,7,10,15,21,22}) Test(n).run();
+  return 0;
 }

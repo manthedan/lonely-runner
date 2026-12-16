@@ -4,6 +4,7 @@ import runpy
 from fractions import Fraction as F
 
 logs = runpy.run_path(str(Path(__file__).with_name("check_matching.py")))["logs"]
+steps = (43,41,37,31,29,23,19,17,13,11,7,5)
 powers = {11:[114,95,84,75,69],7:[68,59,52,48,44],5:[38,33,30]}
 
 def upper(x):
@@ -18,7 +19,7 @@ def exponential_lower(x):
 
 def run(k):
     a=upper(logs(F(47,47-k))[1]/logs(47)[0])
-    for p in (43,41,37,31,29,23,19,17,13,11,7,5):
+    for p in steps:
         assert 0<a<=1
         d=min(k,p)
         L=logs(p)[0]

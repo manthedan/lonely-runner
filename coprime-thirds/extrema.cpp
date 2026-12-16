@@ -119,6 +119,10 @@ int main(int argc,char** argv) {
     int low=argc>1?stoi(argv[1]):2;
     int high=argc>2?stoi(argv[2]):63;
     if(low<2||high<low||high>127) return 2;
+    if (low==high && low%2 && low%3) {
+        cerr<<"No applicable order (expected a multiple of 2 or 3)\n";
+        return 2;
+    }
     for (int n=low;n<=high;++n) if(n%2==0 || n%3==0) {
         Test test(n);
         test.check();

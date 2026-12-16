@@ -40,7 +40,7 @@ DEPRECATED_FONT_MAP = {
 }
 
 DEPRECATED_FONT_RE = re.compile(
-    r"\{\\(rm|bf|it|tt|sf|cal)(?![a-zA-Z])\s*([^{}]+?)\s*\}"
+    r"(?<!\\)\{\\(rm|bf|it|tt|sf|cal)(?![a-zA-Z])\s*([^{}]+?)\s*\}"
 )
 
 
@@ -74,11 +74,15 @@ def relpath(path: Path) -> str:
         return str(path)
 
 
-def replace_deprecated_fonts(expr: str) -> str:
+def replace_deprecated_fonts(expr: str, *, inline: bool = False) -> str:
     def _sub(match: re.Match[str]) -> str:
         cmd = DEPRECATED_FONT_MAP[match.group(1)]
         inner = match.group(2)
-        return f"\\{cmd}{{{inner}}}"
+        updated = f"\\{cmd}{{{inner}}}"
+        # Braces may supply an argument to a macro on this or the previous line.
+        if inline and match.span() == (0, len(expr)):
+            return updated
+        return "{" + updated + "}"
 
     prev = None
     cur = expr
@@ -90,14 +94,14 @@ def replace_deprecated_fonts(expr: str) -> str:
 
 def clean_math_block(body: str) -> str:
     cleaned = []
-    for raw_line in body.splitlines():
+    for raw_line in body.split("\n"):
         line = replace_deprecated_fonts(raw_line.rstrip())
         line = re.sub(r"[ \t]{2,}(\\tag\{)", r" \1", line)
         line = re.sub(r"([^\\&\s]) +([.,])(?=(?: \\tag\{[^}]+\})?$)", r"\1\2", line)
         line = re.sub(r"([^\\&\s]) +([.,])(\}(?: \\tag\{[^}]+\})?$)", r"\1\2\3", line)
         cleaned.append(line)
 
-    has_env = any(re.search(r"\\begin\{(aligned|cases|array)\}", l) for l in cleaned)
+    has_env = any(re.search(r"\\begin\{(aligned|cases|array)\}", line) for line in cleaned)
     out: list[str] = []
     if has_env:
         depth = 0
@@ -185,13 +189,21 @@ def check_tex_syntax(expr: str) -> list[str]:
     if depth > 0:
         errors.append(f"unclosed brace(s) ({depth} unclosed '{{')")
 
-    n_left = len(re.findall(r"\\left(?![a-zA-Z])", expr))
-    n_right = len(re.findall(r"\\right(?![a-zA-Z])", expr))
+    # Count in order, ignoring pairs of backslashes (TeX row breaks).
+    commands = expr.replace(r"\\", " ")
+    n_left = n_right = 0
+    for command in re.findall(r"\\(left|right)(?![a-zA-Z])", commands):
+        if command == "left":
+            n_left += 1
+        else:
+            n_right += 1
+            if n_right > n_left:
+                break
     if n_left != n_right:
         errors.append(f"unbalanced \\left ({n_left}) and \\right ({n_right})")
 
     stack: list[str] = []
-    for kind, env in re.findall(r"\\(begin|end)\{([^}]+)\}", expr):
+    for kind, env in re.findall(r"\\(begin|end)\s*\{([^}]+)\}", commands):
         if kind == "begin":
             stack.append(env)
         else:
@@ -202,23 +214,65 @@ def check_tex_syntax(expr: str) -> list[str]:
     if stack:
         errors.append(f"unclosed \\begin{{{stack[-1]}}}")
 
-    if re.search(r"(?<!\\)\$", expr):
+    if re.search(r"(?<!\\)\$", commands):
         errors.append("unescaped '$' inside math expression")
 
     return errors
+
+
+INLINE = re.compile(r"(?<!\\)\$`.*?`\$|(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)")
+FONT_SWITCH = re.compile(r"(?<!\\)\\(?:rm|bf|it|tt|sf|cal)(?![a-zA-Z])")
+FENCE = re.compile(r"^((?: {0,3}>)* {0,3})(`{3,}|~{3,})(.*)$")
+
+
+def blocks(lines: list[str]):
+    """Yield half-open line ranges. Only a matching fence can end a block."""
+    i = 0
+    while i < len(lines):
+        match = FENCE.match(lines[i])
+        if match:
+            marker = match[2]
+            depth = match[1].count(">")
+            for j in range(i + 1, len(lines)):
+                close = FENCE.match(lines[j])
+                if (close and close[1].count(">") == depth
+                        and close[2].startswith(marker) and not close[3].strip()):
+                    kind = "math" if not depth and match[3].strip() == "math" else "code"
+                    yield kind, i, j + 1
+                    i = j + 1
+                    break
+            else:
+                yield "unclosed", i, len(lines)
+                return
+        elif lines[i].startswith(("    ", "\t")):
+            yield "code", i, i + 1
+            i += 1
+        elif lines[i].strip() == "$$":
+            j = i + 1
+            while j < len(lines) and not FENCE.match(lines[j]):
+                if lines[j].strip() == "$$":
+                    yield "raw", i, j + 1
+                    i = j + 1
+                    break
+                j += 1
+            else:
+                yield "text", i, i + 1
+                i += 1
+        else:
+            yield "text", i, i + 1
+            i += 1
 
 
 def fix_inline_line(line: str) -> str:
     # Protect existing $`...`$ and inline code spans while fixing raw $...$
     tokens: list[tuple[str, str]] = []
     pos = 0
-    token_re = re.compile(r"\$`.*?`\$|`[^`]+`")
-    for m in token_re.finditer(line):
+    for m in INLINE.finditer(line):
         if m.start() > pos:
             tokens.append(("text", line[pos : m.start()]))
         tok = m.group(0)
         if tok.startswith("$`") and tok.endswith("`$"):
-            inner = replace_deprecated_fonts(tok[2:-2].strip())
+            inner = replace_deprecated_fonts(tok[2:-2].strip(), inline=True)
             tokens.append(("math", f"$`{inner}`$"))
         else:
             tokens.append(("code", tok))
@@ -226,192 +280,133 @@ def fix_inline_line(line: str) -> str:
     if pos < len(line):
         tokens.append(("text", line[pos:]))
 
+    if any("`" in value for kind, value in tokens if kind == "text"):
+        return line
+
     # Convert simple raw $...$ spans in plain text to $`...`$
     raw_inline_re = re.compile(r"(?<!\\)(?<!\$)\$(?!\$|\s)([^$\n]+?)(?<!\s)(?<!\\)\$(?!\$)")
     out_parts: list[str] = []
     for kind, chunk in tokens:
         if kind == "text":
             chunk = raw_inline_re.sub(
-                lambda m: f"$`{replace_deprecated_fonts(m.group(1))}`$", chunk
+                lambda m: f"$`{replace_deprecated_fonts(m.group(1), inline=True)}`$", chunk
             )
         out_parts.append(chunk)
     return "".join(out_parts)
 
 
 def fix_markdown(text: str) -> str:
-    ends_with_nl = text.endswith("\n")
+    updated = format_once(text)
+    # Ambiguous adjacent delimiters can change tokenization after wrapping.
+    # Leave these for --check instead of making a different edit on each run.
+    if updated != text and format_once(updated) != updated:
+        return text
+    return updated
 
-    # 1. Convert standalone $$...$$ blocks (outside code fences) to ```math blocks
-    lines = text.splitlines()
-    stage1: list[str] = []
-    in_fence = False
-    i = 0
-    while i < len(lines):
-        line = lines[i]
-        if re.match(r"^ *```", line):
-            in_fence = not in_fence
-            stage1.append(line)
-            i += 1
-            continue
-        if not in_fence and line.strip() == "$$":
-            j = i + 1
-            while j < len(lines) and lines[j].strip() != "$$":
-                j += 1
-            if j < len(lines):
-                stage1.append("```math")
-                stage1.extend(lines[i + 1 : j])
-                stage1.append("```")
-                i = j + 1
-                continue
-        stage1.append(line)
-        i += 1
 
-    # 2. Clean ```math blocks, ensure blank lines around them, and fix inline math outside fences
+def format_once(text: str) -> str:
+    # Keep the source line endings, including the final newline. Leave mixed
+    # files alone rather than silently rewriting unrelated code or tables.
+    nl = "\r\n" if "\r\n" in text else "\n"
+    if "\r" in text.replace(nl, "") or "\n" in text.replace(nl, ""):
+        return text
+    lines = text.removesuffix(nl).split(nl)
     out: list[str] = []
-    in_fence = False
-    fence_lang = ""
-    math_buf: list[str] = []
-    for idx, line in enumerate(stage1):
-        m = re.match(r"^( *)```(.*)$", line)
-        if m:
-            if not in_fence:
-                in_fence = True
-                fence_lang = m.group(2).strip()
-                if fence_lang == "math":
-                    if out and out[-1] != "":
-                        out.append("")
-                    out.append("```math")
-                    math_buf = []
-                else:
-                    out.append(line)
-            else:
-                if fence_lang == "math":
-                    out.extend(clean_math_block("\n".join(math_buf)).splitlines())
-                    out.append("```")
-                    if idx + 1 < len(stage1) and stage1[idx + 1] != "":
-                        out.append("")
-                    math_buf = []
-                else:
-                    out.append(line)
-                in_fence = False
-                fence_lang = ""
-            continue
-
-        if in_fence:
-            if fence_lang == "math":
-                math_buf.append(line)
-            else:
-                out.append(line)
+    for kind, start, end in blocks(lines):
+        if kind == "text":
+            out.append(fix_inline_line(lines[start]))
+        elif kind in ("math", "raw"):
+            if out and out[-1].strip():
+                out.append("")
+            # Preserve long delimiters so embedded shorter runs stay inside.
+            marker = "```" if kind == "raw" else FENCE.match(lines[start])[2]
+            out.append(marker + "math")
+            body = "\n".join(lines[start + 1:end - 1])
+            if end > start + 2:
+                out.extend(clean_math_block(body).split("\n"))
+            out.append(marker)
+            if end < len(lines) and lines[end].strip():
+                out.append("")
         else:
-            out.append(fix_inline_line(line))
-
-    result = "\n".join(out)
-    if ends_with_nl:
-        result += "\n"
-    return result
+            out.extend(lines[start:end])
+    return nl.join(out) + (nl if text.endswith(nl) else "")
 
 
 def lint_file(path: Path) -> tuple[list[str], list[tuple[str, str, int, str]]]:
-    """Return (issues, extracted_math) for a single Markdown file.
-
-    extracted_math entries are (relpath, kind, line_number, tex_body).
-    """
+    """Return issues and (relpath, kind, line_number, tex_body) entries."""
     rp = relpath(path)
-    text = path.read_text(encoding="utf-8")
-    lines = text.splitlines()
+    lines = path.read_text(encoding="utf-8").splitlines()
     issues: list[str] = []
     math_items: list[tuple[str, str, int, str]] = []
     tags: list[tuple[str, int]] = []
 
-    in_fence = False
-    fence_lang = ""
-    fence_start = 0
-    fence_buf: list[str] = []
+    def record(kind, i, body):
+        for err in check_tex_syntax(body):
+            issues.append(f"{rp}:{i}: {err} in {kind} math")
+        for tag in re.findall(r"\\tag\s*\{([^}]+)\}", body):
+            tags.append((tag.strip(), i))
+        math_items.append((rp, kind, i, body))
 
-    for i, line in enumerate(lines, 1):
-        m = re.match(r"^( *)```(.*)$", line)
-        if m:
-            if not in_fence:
-                in_fence = True
-                fence_lang = m.group(2).strip()
-                fence_start = i
-                fence_buf = []
-                if fence_lang == "math":
-                    if m.group(1):
-                        issues.append(
-                            f"{rp}:{i}: indented ```math block (GitHub fails to render indented math inside list items with inline math)"
-                        )
-                    if i > 1 and lines[i - 2].strip() != "":
-                        issues.append(f"{rp}:{i}: missing blank line before ```math block")
-            else:
-                if fence_lang == "math":
-                    if m.group(1):
-                        issues.append(f"{rp}:{i}: indented closing ``` for math block")
-                    if i < len(lines) and lines[i].strip() != "":
-                        issues.append(f"{rp}:{i}: missing blank line after ```math block")
-                    body = "\n".join(fence_buf)
-                    if any(l.strip() == "" for l in fence_buf):
-                        issues.append(f"{rp}:{fence_start}: blank line inside ```math block")
-                    if DEPRECATED_FONT_RE.search(body):
-                        issues.append(
-                            f"{rp}:{fence_start}: deprecated TeX font switch inside ```math block"
-                        )
-                    cleaned = clean_math_block(body)
-                    if cleaned != body:
-                        issues.append(
-                            f"{rp}:{fence_start}: unformatted ```math block (run scripts/lint_math.py --fix)"
-                        )
-                    for err in check_tex_syntax(body):
-                        issues.append(f"{rp}:{fence_start}: {err} in ```math block")
-                    for tag in re.findall(r"\\tag\{([^}]+)\}", body):
-                        tags.append((tag, fence_start))
-                    math_items.append((rp, "display", fence_start, body))
-                in_fence = False
-                fence_lang = ""
+    in_table = False
+    for kind, start, end in blocks(lines):
+        i, line = start + 1, lines[start]
+        if kind != "text" or "|" not in line:
+            in_table = False
+        if kind == "unclosed":
+            issues.append(f"{rp}:{i}: unclosed fenced code block")
             continue
-
-        if in_fence:
-            if fence_lang == "math":
-                fence_buf.append(line)
+        if kind == "code":
             continue
-
-        # Non-fenced line checks
-        stripped_for_dd = re.sub(r"`[^`]*`", "", re.sub(r"\$`.*?`\$", "", line))
-        if line.strip() == "$$" or "$$" in stripped_for_dd:
+        if kind == "raw":
             issues.append(f"{rp}:{i}: use fenced ```math block instead of $$")
+            continue
+        if kind == "math":
+            if line.rstrip() != "```math":
+                issues.append(f"{rp}:{i}: expected unindented ```math block")
+            if start and lines[start - 1].strip():
+                issues.append(f"{rp}:{i}: missing blank line before ```math block")
+            if lines[end - 1].rstrip() != "```":
+                issues.append(f"{rp}:{end}: expected unindented closing ``` for math block")
+            if end < len(lines) and lines[end].strip():
+                issues.append(f"{rp}:{end}: missing blank line after ```math block")
+            buf = lines[i:end - 1]
+            body = "\n".join(buf)
+            if not buf or any(not part.strip() for part in buf):
+                issues.append(f"{rp}:{i}: blank line inside ```math block")
+            if FONT_SWITCH.search(body):
+                issues.append(f"{rp}:{i}: deprecated TeX font switch inside ```math block")
+            if clean_math_block(body) != body:
+                issues.append(f"{rp}:{i}: unformatted ```math block (run scripts/lint_math.py --fix)")
+            record("display", i, body)
+            continue
 
-        opens = len(re.findall(r"\$`", line))
-        closes = len(re.findall(r"`\$", line))
-        if opens != closes:
-            issues.append(f"{rp}:{i}: unbalanced inline math delimiters ($`={opens}, `$={closes})")
-
-        is_table = line.strip().startswith("|") and line.strip().endswith("|")
-        for m_in in re.finditer(r"\$`(.*?)`\$", line):
-            inner = m_in.group(1)
-            if inner != inner.strip():
-                issues.append(f"{rp}:{i}: leading/trailing space in inline math {m_in.group(0)!r}")
-            if "`" in inner:
-                issues.append(f"{rp}:{i}: backtick inside inline math {m_in.group(0)!r}")
-            if is_table and "|" in inner:
-                issues.append(
-                    f"{rp}:{i}: literal '|' inside table math {m_in.group(0)!r} (use \\mid or \\vert)"
-                )
-            if DEPRECATED_FONT_RE.search(inner):
-                issues.append(
-                    f"{rp}:{i}: deprecated TeX font switch in inline math {m_in.group(0)!r}"
-                )
-            for err in check_tex_syntax(inner):
-                issues.append(f"{rp}:{i}: {err} in inline math {m_in.group(0)!r}")
-            math_items.append((rp, "inline", i, inner))
-
-        # Strip $`...`$ and `...` to catch unprotected raw $
-        stripped = re.sub(r"\$`.*?`\$", "", line)
-        stripped = re.sub(r"`[^`]*`", "", stripped)
+        stripped = INLINE.sub(" ", line)
+        if "$$" in stripped:
+            issues.append(f"{rp}:{i}: use fenced ```math block instead of $$")
+        if "$`" in stripped or "`$" in stripped:
+            issues.append(f"{rp}:{i}: unbalanced inline math delimiters")
         if re.search(r"(?<!\\)\$", stripped):
             issues.append(f"{rp}:{i}: unprotected '$' outside $`...`$ inline math")
 
-    if in_fence:
-        issues.append(f"{rp}:{fence_start}: unclosed fenced code block")
+        # GFM permits omission of the outer pipes.
+        if "|" in stripped and i < len(lines) and re.fullmatch(
+            r"\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)+\|?\s*", lines[i]
+        ):
+            in_table = True
+        is_table = in_table or line.strip().startswith("|") and line.strip().endswith("|")
+        for token in INLINE.finditer(line):
+            if not token[0].startswith("$"):
+                continue
+            inner = token[0][2:-2]
+            if inner != inner.strip():
+                issues.append(f"{rp}:{i}: leading/trailing space in inline math {token[0]!r}")
+            if "`" in inner:
+                issues.append(f"{rp}:{i}: backtick inside inline math {token[0]!r}")
+            if is_table and "|" in inner:
+                issues.append(f"{rp}:{i}: literal '|' inside table math {token[0]!r} (use \\mid or \\vert)")
+            if FONT_SWITCH.search(inner):
+                issues.append(f"{rp}:{i}: deprecated TeX font switch in inline math {token[0]!r}")
+            record("inline", i, inner)
 
     counts = Counter(tag for tag, _ in tags)
     for tag, count in counts.items():
@@ -562,13 +557,15 @@ def main() -> int:
     args = parser.parse_args()
 
     files = discover_markdown_files(args.paths)
+    if not files:
+        parser.error("No Markdown files found")
     if args.fix:
         fixed = 0
         for path in files:
-            orig = path.read_text(encoding="utf-8")
+            orig = path.read_bytes().decode("utf-8")
             updated = fix_markdown(orig)
             if updated != orig:
-                path.write_text(updated, encoding="utf-8")
+                path.write_bytes(updated.encode("utf-8"))
                 print(f"Fixed {relpath(path)}")
                 fixed += 1
         if fixed:

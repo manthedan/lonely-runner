@@ -168,6 +168,8 @@ def coefficients(q):
 
 
 def main(limit):
+    if limit < 13:
+        raise SystemExit("Cutoff must be at least 13")
     for q in range(13,limit+1):
         if all(q % p for p in range(2,isqrt(q)+1)):
             coefficients(q)

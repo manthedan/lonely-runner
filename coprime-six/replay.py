@@ -118,30 +118,34 @@ def all_independent(triples):
     return visit([],0,(1<<35)-1)
 
 
+def verify_packing(triples,mask,proof):
+    assert type(mask) is int and 0<mask<(1<<35)
+    low = {i for i in range(35) if (mask>>i)&1}
+    scale,weights = coefficients(proof,len(triples))
+    # Calculate target minus sum of rows in the nonnegative variables
+    # d_low and s_high. Positivity is verified separately for each.
+    margin = [(-3 if i in low else 1)*scale for i in range(35)]
+    for w,t in zip(weights,triples):
+        if not w:
+            continue
+        k = sum(i in low for i in t)
+        assert k in (1,2)
+        for i in t:
+            if k==1:
+                margin[i] += (3 if i in low else -2)*w
+            else:
+                margin[i] += (1 if i in low else -1)*w
+    assert min(margin)>=0
+    return {sum(1<<(u*i%35) for i in low)
+             for u in range(1,35) if u%5 and u%7}
+
+
 def packing():
     triples = list(triples35())
     covered = set()
     count = 0
     for mask,proof in data('packing'):
-        assert type(mask) is int and 0<mask<(1<<35)
-        low = {i for i in range(35) if (mask>>i)&1}
-        scale,weights = coefficients(proof,len(triples))
-        # Calculate target minus sum of rows in the nonnegative variables
-        # d_low and s_high. Positivity is verified separately for each.
-        margin = [(-3 if i in low else 1)*scale for i in range(35)]
-        for w,t in zip(weights,triples):
-            if not w:
-                continue
-            k = sum(i in low for i in t)
-            assert k in (1,2)
-            for i in t:
-                if k==1:
-                    margin[i] += (3 if i in low else -2)*w
-                else:
-                    margin[i] += (1 if i in low else -1)*w
-        assert min(margin)>=0
-        orbit = {sum(1<<(u*i%35) for i in low)
-                 for u in range(1,35) if u%5 and u%7}
+        orbit = verify_packing(triples,mask,proof)
         assert covered.isdisjoint(orbit)
         covered.update(orbit)
         count += 1

@@ -211,6 +211,8 @@ def check(p, a, b, c):
 
 
 def main(n):
+    if n < 7:
+        raise SystemExit("Cutoff must be at least 7")
     cases = Counter()
     for p in range(7, n+1, 2):
         for c, b, a in combinations_with_replacement(range(p+1), 3):

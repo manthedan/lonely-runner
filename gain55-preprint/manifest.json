@@ -435,7 +435,7 @@
     "review/lattice_check.cpp": "76418b07f340dc513e56c0a17e1c7cc42e94bf40ebf3488433aceeaabc56b950",
     "review/profile_check.py": "148f7108db811f8d297e770ab489eb1cdf4914bf1f748a2a36b83e0ae84e2d2c",
     "scripts/build_paper.py": "6d61558b4021d5353541a2d511c832f3aebb8602d0ccdecf0160def5f6c9a126",
-    "scripts/check_package.py": "d1ac00b9c6b6444d25e28476ed8143b00c76b554645eb6ef3b5c9982358c92d1",
+    "scripts/check_package.py": "1eddb9d9bac19ec6b81e9c3973bd645d77a4c72cd4ea5a6099d7c0b49bf8e62d",
     "scripts/style.typ": "1ab654a29d150fafcc3b8e1ce80fa9428c831148214094eb8e5dd0652ac20e61"
   }
 }

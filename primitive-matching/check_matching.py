@@ -3,7 +3,11 @@ from fractions import Fraction as F
 from functools import lru_cache
 from math import isqrt, prod
 
+if not __debug__:
+    raise RuntimeError("Assertions must be enabled")
+
 D = 10**10
+moment_primes = [q for q in range(5, 98) if all(q%i for i in range(2,isqrt(q)+1))]
 rows = [
     # p, next p, inherited exponent, c, r0, strict margins in final table
     (3, 5, 7, ".898", ".62", ".063", ".00060", ".00049"),
@@ -110,8 +114,7 @@ def main():
         compare(*row)
     for p,m in [(3,76000), (5,300), (7,15), (11,F("5.1"))]:
         moment = prod(1 + (F(q,q-1)**32-1)/q
-                      for q in range(p+1,98)
-                      if all(q%i for i in range(2,isqrt(q)+1)))
+                      for q in moment_primes if q > p)
         assert moment < m
     assert logs(F("1.4"))[0] > F(".32")
     assert logs(F("1.23"))[0] > F(20,99)
@@ -121,6 +124,4 @@ def main():
 
 
 if __name__ == "__main__":
-    if not __debug__:
-        raise RuntimeError("Assertions must be enabled")
     main()

@@ -1,0 +1,88 @@
+"""Static source contracts and shell control flow. Lean CI checks elaboration."""
+import hashlib
+import json
+import os
+import re
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from test_arithmetic import ROOT
+
+GAIN = ROOT / "gain55-preprint/lean"
+AXIOMS = ["propext", "Classical.choice", "Quot.sound"]
+# Fingerprint each whitespace-normalized example, including its proof application.
+# Review the corresponding quantifiers and constants before changing a digest.
+STATEMENTS = {
+    ROOT: {
+        "LonelyRunner.uncovered_gap_double": "e62c146d1b442d5e67da8d6101a3a51bdda6c5005a75587f8896af02f7c61a47",
+        "LonelyRunner.universal_gap_double": "71737c64c7acb5b9e08c5fe5214ae510e2e977eef0b27f2159a1b34f98c8e1b7",
+        "IntegerRace.goodTimes": "417555f4b3212ea0499718bdf317841d28def70e052744ac7218f066c52bb895",
+        "IntegerRace.simultaneous": "6d0a752e8b287496f90868660a7fa3882fe5e796d4dcd255fb373e7e79935906",
+    },
+    GAIN: {
+        "LonelyRunner.Gain55.up_to_eight": "a3d3bf59a68ce96d0a58095ff2493dd4c431a45deb740712acd8e39e2bea5369",
+    },
+}
+
+
+class Guards(unittest.TestCase):
+    def test_statements(self):
+        for root, expected in STATEMENTS.items():
+            source = (root / "Verify.lean").read_text()
+            source = re.sub(r"^--.*$", "", source, flags=re.M)
+            prefix, *blocks = re.split(r"(?=^example |^/-- info:)", source, flags=re.M)
+            header = ("import IntegerRace open MeasureTheory" if root == ROOT
+                      else "import Gain55 open MeasureTheory LonelyRunner.Gain55")
+            self.assertEqual(" ".join(prefix.split()), header)
+            examples = [s for s in blocks if s.startswith("example ")]
+            self.assertEqual(len(examples), len(expected))
+            for block, (name, digest) in zip(examples, expected.items()):
+                normalized = " ".join(block.split())
+                self.assertEqual(hashlib.sha256(normalized.encode()).hexdigest(), digest, name)
+            names = list(expected)
+            if root == GAIN:
+                names.append("LonelyRunner.Gain55.necessary")
+                lean = json.loads((GAIN.parent / "manifest.json").read_text())["lean"]
+                self.assertEqual(lean["axioms"], AXIOMS)
+                self.assertEqual([t["name"] for t in lean["theorems"]], names)
+            self.assertEqual([s.strip() for s in blocks if s.startswith("/--")], [
+                f"/-- info: '{name}' depends on axioms: [{', '.join(AXIOMS)}] -/\n"
+                f"#guard_msgs in\n#print axioms {name}" for name in names
+            ])
+
+    def test_shell(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for program in ("lean", "lake"):
+                stub = Path(tmp) / program
+                stub.write_text("""#!/bin/sh
+echo "$*" >> "$TRACE"
+if [ "$*" = "$FAIL" ]; then exit 37; fi
+""")
+                stub.chmod(0o755)
+            trace = Path(tmp) / "trace"
+
+            def invoke(*args, fail=""):
+                trace.write_text("")
+                env = dict(os.environ, PATH=tmp+os.pathsep+os.environ["PATH"],
+                           TRACE=str(trace), FAIL=fail)
+                result = subprocess.run(["bash", script, *args], env=env, capture_output=True)
+                return result.returncode, trace.read_text().splitlines()
+
+            for script, target in [(ROOT / "scripts/verify.sh", "IntegerRace"),
+                                   (GAIN / "verify.sh", "Gain55")]:
+                initial = ["--version", "build", "env lean Verify.lean"]
+                replay = f"env leanchecker -v LonelyRunner DoubleGap {target}"
+                fresh = f"env leanchecker -v --fresh {target}"
+                self.assertEqual(invoke("--replay", "--fresh"), (2, []))
+                self.assertEqual(invoke("--skip-cache"), (0, initial))
+                self.assertEqual(invoke("--skip-cache", "--fresh"), (0, initial+[fresh]))
+                code, calls = invoke("--replay")
+                self.assertEqual(code, 0)
+                self.assertRegex(calls[1], r"^exe cache get Mathlib\.")
+                self.assertEqual(calls[:1]+calls[2:], initial+[replay])
+                for i, command in enumerate(calls):
+                    self.assertEqual(invoke("--replay", fail=command), (37, calls[:i+1]))
+                self.assertEqual(invoke("--skip-cache", "--fresh", fail=fresh),
+                                 (37, initial+[fresh]))

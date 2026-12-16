@@ -51,12 +51,13 @@ jobs:
           persist-credentials: false
       - name: Replay the prime tests and unit bounds
         run: |
-          for paper in coprime-three coprime-four coprime-five-plus coprime-eleven coprime-seventeen coprime-finite-primes/units; do
+          for paper in coprime-three coprime-four coprime-five-plus coprime-eleven coprime-seventeen coprime-twentythree coprime-finite-primes/units; do
             (cd "$paper" && python3 -IB check.py)
           done
           python3 -IB coprime-eleven/examples.py
           python3 -IB coprime-seventeen/examples.py
           python3 -IB coprime-seventeen/penalties.py
+          python3 -IB coprime-twentythree/penalties.py
           python3 -IB prime-normal-coverings/check.py
 
   finite-moduli:

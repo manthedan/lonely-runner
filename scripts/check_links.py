@@ -25,6 +25,7 @@ CHAPTERS = {
     "coprime-seventeen/bounds.md",
     "coprime-seventeen/lattice.md",
     "coprime-seventeen/split.md",
+    *(f"coprime-twentythree/{name}.md" for name in ("bounds", "lattice", "shifts", "split")),
     "pollard/exception.md",
     "pollard/rank.md",
     *(f"weighted-sum-free/{name}.md" for name in ("assignment", "collision", "dense", "one-step")),

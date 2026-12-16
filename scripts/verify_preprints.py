@@ -107,6 +107,23 @@ CHECKS = {
             "Checked 585156 graphs with 748 distinct matrices",
         ],
     ),
+    "coprime-twentythree/check.py": (
+        [],
+        [
+            "Intervals reaching each test",
+            "Cover A 815 weights 489 checks,",
+            "Cover B 15128 weights 756 checks,",
+            "Cover C 3019 weights 108 checks,",
+            "Cover D 3727 weights 4 checks,",
+        ],
+    ),
+    "coprime-twentythree/penalties.py": (
+        [],
+        [
+            "Minimum 135903/136850 from 81512966 graphs in 18165 classes",
+            "Checked 81512966 graphs with 1145 distinct matrices",
+        ],
+    ),
     "pollard/check.py": (
         [],
         [

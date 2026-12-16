@@ -20,6 +20,8 @@ The [verification workflow](../.github/workflows/verify.yml) checks the 183 larg
 
 The last step of the [application](application.md) gives a sufficient condition to drop the hypothesis on limiting densities. It is the finite question below, along a sequence of moduli. The known cases do not give such a sequence. Even a proof of that condition would leave the problem above height $`7N/3`$.
 
+Further sufficient conditions for the test below hold on [all powers of five](five-progressions/). On [all powers of seven](seven-powers/) the uniform averaging statement holds for arbitrary choices at the ranks.
+
 ## A finite question
 
 Take $`m`$ coprime to six and write $`G=\mathbb Z/m`$. For each nonempty $`E\subseteq G`$ consider laws $`w`$ on $`G`$ invariant under multiplication by 2 and 3. For $`A,B\subseteq G`$ use the pairs

@@ -74,11 +74,15 @@ def relpath(path: Path) -> str:
         return str(path)
 
 
-def replace_deprecated_fonts(expr: str) -> str:
+def replace_deprecated_fonts(expr: str, *, inline: bool = False) -> str:
     def _sub(match: re.Match[str]) -> str:
         cmd = DEPRECATED_FONT_MAP[match.group(1)]
         inner = match.group(2)
-        return f"\\{cmd}{{{inner}}}"
+        updated = f"\\{cmd}{{{inner}}}"
+        # Braces may supply an argument to a macro on this or the previous line.
+        if inline and match.span() == (0, len(expr)):
+            return updated
+        return "{" + updated + "}"
 
     prev = None
     cur = expr
@@ -97,7 +101,7 @@ def clean_math_block(body: str) -> str:
         line = re.sub(r"([^\\&\s]) +([.,])(\}(?: \\tag\{[^}]+\})?$)", r"\1\2\3", line)
         cleaned.append(line)
 
-    has_env = any(re.search(r"\\begin\{(aligned|cases|array)\}", l) for l in cleaned)
+    has_env = any(re.search(r"\\begin\{(aligned|cases|array)\}", line) for line in cleaned)
     out: list[str] = []
     if has_env:
         depth = 0
@@ -217,8 +221,8 @@ def check_tex_syntax(expr: str) -> list[str]:
 
 
 INLINE = re.compile(r"(?<!\\)\$`.*?`\$|(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)")
-FONT_SWITCH = re.compile(r"(?<!\\)\{\\(?:rm|bf|it|tt|sf|cal)(?![a-zA-Z])")
-FENCE = re.compile(r"^( {0,3})(`{3,}|~{3,})(.*)$")
+FONT_SWITCH = re.compile(r"(?<!\\)\\(?:rm|bf|it|tt|sf|cal)(?![a-zA-Z])")
+FENCE = re.compile(r"^((?: {0,3}>)* {0,3})(`{3,}|~{3,})(.*)$")
 
 
 def blocks(lines: list[str]):
@@ -228,10 +232,12 @@ def blocks(lines: list[str]):
         match = FENCE.match(lines[i])
         if match:
             marker = match[2]
-            close = re.compile(r" {0,3}" + marker[0] + "{%d,}" % len(marker) + r"[ \t]*")
+            depth = match[1].count(">")
             for j in range(i + 1, len(lines)):
-                if close.fullmatch(lines[j]):
-                    kind = "math" if match[3].strip() == "math" else "code"
+                close = FENCE.match(lines[j])
+                if (close and close[1].count(">") == depth
+                        and close[2].startswith(marker) and not close[3].strip()):
+                    kind = "math" if not depth and match[3].strip() == "math" else "code"
                     yield kind, i, j + 1
                     i = j + 1
                     break
@@ -266,7 +272,7 @@ def fix_inline_line(line: str) -> str:
             tokens.append(("text", line[pos : m.start()]))
         tok = m.group(0)
         if tok.startswith("$`") and tok.endswith("`$"):
-            inner = replace_deprecated_fonts(tok[2:-2].strip())
+            inner = replace_deprecated_fonts(tok[2:-2].strip(), inline=True)
             tokens.append(("math", f"$`{inner}`$"))
         else:
             tokens.append(("code", tok))
@@ -283,7 +289,7 @@ def fix_inline_line(line: str) -> str:
     for kind, chunk in tokens:
         if kind == "text":
             chunk = raw_inline_re.sub(
-                lambda m: f"$`{replace_deprecated_fonts(m.group(1))}`$", chunk
+                lambda m: f"$`{replace_deprecated_fonts(m.group(1), inline=True)}`$", chunk
             )
         out_parts.append(chunk)
     return "".join(out_parts)
@@ -365,7 +371,7 @@ def lint_file(path: Path) -> tuple[list[str], list[tuple[str, str, int, str]]]:
                 issues.append(f"{rp}:{end}: missing blank line after ```math block")
             buf = lines[i:end - 1]
             body = "\n".join(buf)
-            if not buf or any(not l.strip() for l in buf):
+            if not buf or any(not part.strip() for part in buf):
                 issues.append(f"{rp}:{i}: blank line inside ```math block")
             if FONT_SWITCH.search(body):
                 issues.append(f"{rp}:{i}: deprecated TeX font switch inside ```math block")

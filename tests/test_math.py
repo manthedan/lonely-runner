@@ -26,8 +26,9 @@ class Markdown(unittest.TestCase):
             ("| $a$ | `$b$` |", "| $`a`$ | `$b$` |"),
             ("$$\n  x  .\n$$", "```math\nx.\n```"),
             (r"$` {\rm A} `$", r"$`\mathrm{A}`$"),
+            (r"$\frac{\rm x}{y}$", r"$`\frac{\mathrm{x}}{y}`$"),
         ]
-        for code in ("~~~sh\n$x$\n~~~", "````md\n```math\n$x$\n```\n````",
+        for code in ("> ```sh\n> $x$\n> ```", "~~~sh\n$x$\n~~~", "````md\n```math\n$x$\n```\n````",
                      "`` $x$ ` $y$ ``", "    echo $x$", "    ```math\n    x\n    ```", "```sh\n$$\n$$\n```"):
             pieces.append((code, code))
         for pair in itertools.product(pieces, repeat=2):
@@ -72,6 +73,7 @@ class Markdown(unittest.TestCase):
             ("```math\n  x\n```", "unformatted"),
             ("$` x`$", "leading/trailing"),
             (r"$`{\rm x_{1}}`$", "deprecated TeX"),
+            (r"$`\bf x`$", "deprecated TeX"),
             (r"$`x}`$", "unmatched closing"),
             (r"$`{x`$", "unclosed brace"),
             (r"$`\right)\left(`$", "unbalanced \\left"),

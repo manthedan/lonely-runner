@@ -10,6 +10,7 @@
 | [Free denominators](bounded-height/branching.md) | At fixed height $`CN`$, one denominator near $`2N`$ or just above $`N`$ can certify the target if it divides no speed and its totient ratio is sufficiently close to one. | Written proof for independent review |
 | [Residue weights](bounded-height/) | Stability at height $`7N/3`$ under a hypothesis on the limiting speed density. The finite proofs allow full dependence modulo 25 or 35, respectively. The extension to unrestricted densities is open. | [Modulo 25](bounded-height/order25/) · [Modulo 35](bounded-height/order35/) · [Reduction](bounded-height/application.md) |
 | [All prime factors at least eleven](bounded-height/large-primes/) | The finite weighting argument works for every modulus coprime to $`210`$. At height $`7N/3`$ this removes all residue restrictions except at five and seven, where the limiting density may use divisibility. | Computational preprint with [183 checked tables](bounded-height/large-primes/check.py) and a [second verification](bounded-height/large-primes/reverse.py) |
+| [Adding a factor of seven](bounded-height/with-seven/) | At height $`7N/3`$ the residue argument permits the full residue modulo seven together with all digits at larger primes. At five it still requires dependence only on divisibility. | Preprint with [exact allocation and table checks](bounded-height/with-seven/check.py) |
 
 ## Normal covering numbers
 

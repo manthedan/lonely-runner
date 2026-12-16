@@ -37,24 +37,31 @@ struct Table {
         vector<int> c(q+K+1);
         c[0]=1;
         for (int j=1; j<=K; ++j)
-            for (int i=j; i>0; --i)
-                c[i]=(c[i]+c[i-1])%P;
-        auto first = [&](int i) { return 1+(i*n+q-1)/q; };
-        auto record = [&](int i, int j, int d) {
-            int a=first(i), b=first(j);
-            if (a>n || b>n) return;
-            int &v=coefficient[a*m+b];
-            v=max(v, d*n/q);
-        };
-        for (int d=0; d<q; ++d) {
-            for (int i=0; i<=K+d; ++i) if (c[i]) {
-                int j=K+d-i;
-                record(i,j,d);
-                record(i+1,j,d+1);
-                record(i,j+1,d+1);
+            for (int i=j; i>0; --i) {
+                int v=c[i]+c[i-1];
+                c[i]=v>=P ? v-P : v;
             }
-            for (int i=K+d+1; i>0; --i)
-                c[i]=(c[i]+P-c[i-1])%P;
+        vector<int> first(q+K+1);
+        for (int i=0; i<=q+K; ++i) first[i]=1+(i*n+q-1)/q;
+        for (int d=0; d<q; ++d) {
+            // Every nonzero at degree d+1 has a nonzero parent at d.
+            // Its box is thus covered by a shifted parent. When the
+            // rounded value stays flat the unshifted box already suffices.
+            int value=(d+1)*n/q;
+            if (value>d*n/q) {
+                auto record = [&](int a, int b) {
+                    if (a<=n && b<=n) coefficient[a*m+b]=value;
+                };
+                for (int i=0; i<=K+d; ++i) if (c[i]) {
+                    int j=K+d-i;
+                    record(first[i+1],first[j]);
+                    record(first[i],first[j+1]);
+                }
+            }
+            for (int i=K+d+1; i>0; --i) {
+                int v=c[i]-c[i-1];
+                c[i]=v<0 ? v+P : v;
+            }
         }
         for (int a=1; a<=n; ++a) for (int b=1; b<=n; ++b) {
             int i=a*m+b;
@@ -89,29 +96,67 @@ struct Table {
         }
     }
 
-    void verify() const {
-        vector<int> p(size), work(size);
-        // Find a candidate. No correctness claim depends on convergence.
-        for (int pass=0; pass<80; ++pass) {
-            std::fill(work.begin(),work.end(),0);
-            for (int i=0; i<size; ++i) {
-                int j=row[i].corner, l=swap_inputs(j);
-                work[j]=max(work[j],p[i]);
-                work[l]=max(work[l],p[i]);
+    vector<int> candidate() const {
+        // The corner scatter includes both orientations, so the closure
+        // and candidate are symmetric. Store only a<=b, with flags adjacent.
+        auto fold = [&](int j) {
+            int a=j%plane/m, b=j%m;
+            if (a>b) j=swap_inputs(j);
+            return 4*(j%plane)+j/plane;
+        };
+        struct Corners { int direct[2], reverse[2]; };
+        vector<Corners> dest(plane);
+        for (int a=0; a<=n; ++a) for (int b=a; b<=n; ++b)
+            for (int f=0; f<2; ++f) {
+                // The destination does not depend on the second flag.
+                dest[a*m+b].direct[f]=fold(row[index(a,b,f,0)].corner);
+                dest[a*m+b].reverse[f]=fold(row[index(b,a,f,0)].corner);
             }
+        vector<int> seeds(size), box(size), values(size);
+        for (int pass=0; pass<80; ++pass) {
             bool changed=false;
-            for (int i=size-1; i>=0; --i) {
-                int &x=work[i];
-                if (i%m<n) x=max(x,work[i+1]);
-                if ((i%plane)/m<n) x=max(x,work[i+m]);
-                if ((i/plane)%2==0) x=max(x,work[i+plane]);
-                if (i<2*plane) x=max(x,work[i+2*plane]);
-                int y=max(0,x+row[i].loss);
-                changed|=(y!=p[i]);
-                p[i]=y;
+            for (int a=n; a>=0; --a) for (int b=n; b>=a; --b) {
+                int i=4*(a*m+b);
+                int *x=&box[i];
+                for (int j=0; j<4; ++j) {
+                    int v=seeds[i+j];
+                    if (b<n) v=max(v,x[4+j]);
+                    if (a<b) v=max(v,x[4*m+j]);
+                    x[j]=v;
+                }
+                // Across the diagonal the two neighboring boxes are
+                // transposes. A diagonal seed also implies its transpose.
+                if (a==b) x[1]=x[2]=max(x[1],x[2]);
+                x[2]=max(x[2],x[3]);
+                x[1]=max(x[1],x[3]);
+                x[0]=max({x[0],x[1],x[2]});
+                int loss=a+b-n;
+                for (int j=0; j<4; ++j) {
+                    int v=max(0,x[j]+loss+(j==0 ? -t : j==3 ? t : 0));
+                    changed|=values[i+j]!=v;
+                    values[i+j]=v;
+                }
             }
             if (!changed) break;
+            // Iteration from zero is monotone; old seeds remain valid.
+            for (int a=0; a<=n; ++a) for (int b=a; b<=n; ++b) {
+                int i=a*m+b;
+                const int *v=&values[4*i];
+                for (int f=0; f<2; ++f) {
+                    int &u=seeds[dest[i].direct[f]];
+                    int &w=seeds[dest[i].reverse[f]];
+                    u=max({u,v[2*f],v[2*f+1]});
+                    w=max({w,v[f],v[f+2]});
+                }
+            }
         }
+        vector<int> p(size);
+        for (int i=0; i<size; ++i) p[i]=values[fold(i)];
+        return p;
+    }
+
+    void verify() const {
+        vector<int> p=candidate(), work(size);
         // Verify directly. Compute the minimum slack over each lower box.
         for (int i=0; i<size; ++i) {
             assert(p[i]==p[swap_inputs(i)]);

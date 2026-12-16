@@ -29,16 +29,31 @@ struct Step {
   int q=p<19?p*p:p,m=p*q,K=(k*q+h-1)/h;
   vector<int> c(K+m+1);c[0]=1;
   fill(poly.begin(),poly.end(),0);
-  for(int j=1;j<=K;++j)for(int i=j;i;--i)c[i]=(c[i]+c[i-1])%p;
+  for(int j=1;j<=K;++j)for(int i=j;i;--i){
+   int v=c[i]+c[i-1];
+   c[i]=v>=p?v-p:v;
+  }
+  vector<int> first(m),shifted(m);
+  for(int i=0;i<m;++i){
+   first[i]=i*h/q+1;
+   shifted[i]=((i+1)*h+q-1)/q;
+  }
   for(int d=0;d<m;++d){
-   for(int i=max(0,d+K-m+1);i<=min(d+K,m-1);++i){
-    if(!c[i])continue;
-    int j=d+K-i;
-    auto put=[&](int x,int y,int v){poly[idx(x,y)]=max(poly[idx(x,y)],v);};
-    int a=i*h/q+1,b=j*h/q+1,a1=((i+1)*h+q-1)/q,b1=((j+1)*h+q-1)/q;
-    put(a,b,d*h/q);put(a1,b,(d+1)*h/q);put(a,b1,(d+1)*h/q);
+   // first[i] <= shifted[i] <= first[i+1]. Every nonzero child
+   // has a nonzero parent, so after box closure only shifted terms
+   // where the rounded value increases can improve the bound.
+   int value=(d+1)*h/q;
+   if(value>d*h/q){
+    for(int i=max(0,d+K-m+1);i<=min(d+K,m-1);++i)if(c[i]){
+     int j=d+K-i;
+     poly[idx(shifted[i],first[j])]=value;
+     poly[idx(first[i],shifted[j])]=value;
+    }
    }
-   for(int j=d+K+1;j;--j)c[j]=(c[j]+p-c[j-1])%p;
+   for(int j=d+K+1;j;--j){
+    int v=c[j]-c[j-1];
+    c[j]=v<0?v+p:v;
+   }
   }
   for(int a=1;a<=n;++a)for(int b=1;b<=n;++b){
    int i=idx(a,b);poly[i]=max({poly[i],poly[i-1],poly[i-s]});
@@ -72,39 +87,44 @@ struct Step {
   }
  }
  bool test(int t){
-  prepare(t);fill(table.begin(),table.end(),0);
+  prepare(t);
+  fill(table.begin(),table.end(),0);
+  fill(temp.begin(),temp.end(),0);
+  // Two countdown rows. All transitions are monotone, so retain the
+  // previous closure and scatter both orientations of untagged modes.
+  assert(L==2);
   for(int round=0;round<70;++round){
-   fill(temp.begin(),temp.end(),0);
-   for(int i=0;i<R;++i){
+   for(int a=0;a<=n;++a)for(int b=0;b<=n;++b){
+    int i=idx(a,b),it=idx(b,a);
     auto [x,y,d,force,full]=edges[i];
-    int j=idx(x,y),l=idx(y,x),v;
-    auto put=[&](int r,int k,int v){int &z=temp[r*R+k];z=max(v,z);};
-    // first tag, first hole a and second b
-    if((v=table[i]))put(1,j,v);
-    if((v=table[R+i]))put(!force,j,v);
-    // second tag
-    v=max(table[sw(i)],table[R+sw(i)]);
-    if(v)put(2+L,j,v);
-    // free
-    v=table[2*R+i];
-    if(v)put(2,j,v),put(!full,l,v);
-    // countdown
-    for(int r=3;r<M;++r)if((v=table[r*R+i]))put(r-1,j,v);
+    int j=idx(x,y),l=idx(y,x);
+    auto put=[&](int r,int k,int v){
+     int &z=temp[r*R+k];
+     z=max(v,z);
+    };
+    put(1,j,table[i]);
+    put(!force,j,table[R+i]);
+    put(!full,l,table[2*R+i]);
+    auto both=[&](int r,int v){
+     put(r,j,v);
+     put(r,l,v);
+    };
+    both(4,max(table[it],table[R+it]));
+    both(3,table[4*R+i]);
+    both(2,max(table[2*R+i],table[3*R+i]));
    }
-   // symmetrize untagged modes; downward closure
-   for(int r=2;r<M;++r)for(int a=1;a<=n;++a)for(int b=0;b<a;++b){
-    int i=r*R+idx(a,b),j=r*R+idx(b,a);
-    temp[i]=temp[j]=max(temp[i],temp[j]);
+   for(int r=M-1;r>=0;--r)for(int a=n;a>=0;--a){
+    int *row=&temp[r*R+idx(a,0)];
+    if(a<n)for(int b=0;b<=n;++b)row[b]=max(row[b],row[b+s]);
+    if(!r)for(int b=0;b<=n;++b)row[b]=max(row[b],row[b+R]);
+    for(int b=n-1;b>=0;--b)row[b]=max(row[b],row[b+1]);
    }
    bool done=true;
-   for(int r=M-1;r>=0;--r)for(int a=n;a>=0;--a)for(int b=n;b>=0;--b){
-    int i=r*R+idx(a,b),&z=temp[i];
-    if(a<n)z=max(z,temp[i+s]);
-    if(b<n)z=max(z,temp[i+1]);
-    if(!r)z=max(z,temp[i+R]);
-    int value=max(0,z+loss[i]);
+   for(int i=0;i<M*R;++i){
+    int value=max(0,temp[i]+loss[i]);
     if(value>cap[i])return false;
-    done&=table[i]==value;table[i]=value;
+    done&=table[i]==value;
+    table[i]=value;
    }
    if(done)return true;
   }

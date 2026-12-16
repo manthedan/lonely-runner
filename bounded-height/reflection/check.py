@@ -121,30 +121,37 @@ def check():
 
 def replay(workers):
     with tempfile.TemporaryDirectory() as folder:
-        executables = {}
-        for name in ('ordinary', 'tag'):
+        def compile_table(name):
             exe = Path(folder)/name
             subprocess.run(['c++', '-O3', str(ROOT/(name+'.cpp')), '-o', str(exe)], check=True)
-            executables[name] = exe
-        rows = (ROOT/'ordinary.txt').read_text().splitlines()
-        jobs = min(workers, len(rows))
+            return exe
 
-        def verify(i):
-            if i == jobs:
-                command = [str(executables['tag']), str(ROOT/'tag-rates.txt')]
-                proc = subprocess.run(command, check=True, text=True, stdout=subprocess.PIPE)
-                assert proc.stdout.splitlines()[-1] == 'Total thresholds checked 586'
-                return 586
-            part = rows[i::jobs]
-            proc = subprocess.run([str(executables['ordinary'])], check=True, text=True,
+        rows = (ROOT/'ordinary.txt').read_text().splitlines()
+        tags = (ROOT/'tag-rates.txt').read_text().splitlines()
+        # Each tagged prime has its own monotonicity check, so keep its
+        # whole line intact. Small ordinary batches balance different grids.
+        def verify_tag(i):
+            path = Path(folder)/f'tag-{i}.txt'
+            path.write_text(tags[i]+'\n')
+            count = len(tags[i].split())-3
+            proc = subprocess.run([tag, path], check=True, text=True, stdout=subprocess.PIPE)
+            assert proc.stdout.splitlines()[-1] == f'Total thresholds checked {count}'
+            return count
+
+        def verify_rows(part):
+            proc = subprocess.run([ordinary], check=True, text=True,
                                   input='\n'.join(part)+'\n', stdout=subprocess.PIPE)
             assert proc.stdout.strip() == f'Verified {len(part)} rounded potentials.'
             return len(part)
 
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            counts = list(pool.map(verify, [jobs]+list(range(jobs))))
-        assert sum(counts) == 1020
-        print("Exact tables checked", sum(counts[1:]), "ordinary and", counts[0], "tagged")
+            ordinary, tag = pool.map(compile_table, ('ordinary', 'tag'))
+            tagged = [pool.submit(verify_tag, i) for i in range(len(tags))]
+            batches = (rows[i:i+8] for i in range(0, len(rows), 8))
+            ordinary_count = sum(pool.map(verify_rows, batches))
+            tag_count = sum(job.result() for job in tagged)
+        assert ordinary_count == 434 and tag_count == 586
+        print("Exact tables checked", ordinary_count, "ordinary and", tag_count, "tagged")
 
 
 if __name__ == '__main__':

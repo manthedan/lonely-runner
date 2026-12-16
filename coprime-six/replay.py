@@ -7,6 +7,7 @@ incompatible vertices and pair closures.
 import gzip
 import json
 from collections import Counter
+from functools import cache
 from itertools import combinations_with_replacement, pairwise, permutations, product
 from math import gcd
 from pathlib import Path
@@ -31,6 +32,12 @@ def coefficients(witness, length):
     return scale,weights
 
 
+@cache
+def rank_triples(d, total):
+    # Same lexicographic order for every cut in the block.
+    return [t for t in product(range(d), repeat=3) if sum(t) == total]
+
+
 def verify_ranks(d, total, cuts, proof):
     # A form is the signed constant at None plus a sum over (row,rank).
     # The symbolic 'z' on each row denotes its mean cost.
@@ -49,16 +56,15 @@ def verify_ranks(d, total, cuts, proof):
             rows.extend(({None:-9,x[u]:13},{None:1,x[-1]:-1}))
         rows.append({z:9*d} | dict.fromkeys(x,-5))
         rows.append({z:d,None:d} | dict.fromkeys(x,-2))
-    for t in product(range(d), repeat=3):
-        if sum(t)==total:
-            form = {None:-9}
-            for a,j in enumerate(t):
-                if j >= cuts[a]:
-                    form[a,j] = 18
-                    form[None] -= 9
-                else:
-                    form[a,j] = 5
-            rows.append(form)
+    for t in rank_triples(d, total):
+        form = {None:-9}
+        for a,j in enumerate(t):
+            if j >= cuts[a]:
+                form[a,j] = 18
+                form[None] -= 9
+            else:
+                form[a,j] = 5
+        rows.append(form)
     scale,weights = coefficients(proof,len(rows))
     residue = Counter({key:scale*val for key,val in target.items()})
     for w,row in zip(weights,rows):

@@ -63,6 +63,9 @@ class Test {
     long double worst=0;
     int cases=0, ties=0;
     for (unsigned E=1;E<all;++E) {
+      // A unit shift u in E supplies the perfect matching i -> i+u:
+      // gcd(n,i,i+u) = gcd(n,i,u) = 1. prim[0] is the unit mask.
+      if (E & prim[0]) continue;
       int deficit=deficiency(E);
       if(!deficit)continue;
       ++cases;

@@ -19,18 +19,24 @@ def cost(n, q, g, a, b, C):
     """Sum the lengths blocked by positive and negative nonzero residues.
     Directly intersect arcs in time, independently of the congruence bound.
     """
-    total = Q(0)
-    w = Q(a, b)
+    # Measure endpoints in units of 1/(a*C.denominator). The integer
+    # residue z*b*q-a*U replaces z-y after clearing its denominator.
     assert g % b == 0 and gcd(a, b) == 1
+    c, d = C.numerator, C.denominator
+    width = b*q
+    period = n*width
+    total = 0
     for U in range(g*q):
-        y = w*U/q
-        for z in range(ceil(y-Q(1,n)),floor(y+w*C/(q*n)+Q(1,n))+1):
-            if z == y:  # the zero residue is counted separately
-                continue
-            left = max(0, ((z-y)*n-1)*q/w)
-            right = min(C, ((z-y)*n+1)*q/w)
-            total += max(0,right-left)
-    return total/g
+        start = a*U*n
+        lo = -((width-start)//period)
+        hi = ((start+width)*d+a*c)//(period*d)
+        for z in range(lo, hi+1):
+            delta = z*period-start
+            if delta:
+                left = max(0, (delta-width)*d)
+                right = min(a*c, (delta+width)*d)
+                total += max(0, right-left)
+    return Q(total, g*a*d)
 
 def test_cost():
     for _ in range(2500):
@@ -67,15 +73,20 @@ def test_retained():
             d = n-q
             for Y in [max(Q(n,2),2*d)]+[k*d for k in range(2, n) if 2*k*d<n]:
                 C = Q(2*d)/Y
+                # Common denominator for both endpoints is 6*C.denominator*q*n.
+                step = 6*C.denominator*n
+                den = step*q
+                margin = den//n
                 for F in range(d,n):
                     if gcd(F,q)>1 or 4*F>3*Y: continue
                     p = (-pow(F,-1,q)) % q
                     for m in range(1,n):
                         if m==q: continue
                         # Check monotone motion stays inside a good interval.
-                        lo=Q(m*p,q)+m*(C/2)/(q*n)
-                        hi=Q(m*p,q)+m*(2*C/3)/(q*n)
-                        assert lo-floor(lo)>=Q(1,n) and hi-floor(lo)<=1-Q(1,n)
+                        lo = m*(p*step+3*C.numerator)
+                        hi = m*(p*step+4*C.numerator)
+                        base = lo//den*den
+                        assert lo-base >= margin and hi-base <= den-margin
                         count+=1
     return count
 

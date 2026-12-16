@@ -5,6 +5,7 @@ The proof for arbitrary sizes is in rank.md. Python 3.10+.
 """
 import sys
 from collections import Counter
+from functools import cache
 from fractions import Fraction as F
 from itertools import combinations_with_replacement, permutations
 from math import lcm
@@ -13,14 +14,45 @@ if not __debug__:
     raise RuntimeError("Enable assertions")
 
 
+def denominator(t, w, c, s):
+    return lcm(12*t*w.denominator, 10, 2, 2*max(c, 1)*max(s//2,1))
+
+
 def check(p, a, b, c):
+    d = a+b+c-p
+    if d <= 0:
+        return "trivial"
+    # For long and seven all three coordinates are depths below the cuts.
+    # Their sum test depends only on d, and every cut is at least ceil(d/2).
+    if d >= 6 and 2*c >= d:
+        m = (d+1)//2
+        assert m <= c <= b <= a <= p
+        # All loads and savings scale linearly, in units of scale/12.
+        # Check the actual case admits both these units and low capacities.
+        scale = denominator(p-1, 1, c, d-c)
+        assert scale % 12 == scale % (p-1) == 0
+        return translated(p, p+d-2*m, m, m)
+    # In the perm constructions the first two coordinates only use the
+    # last s positions below each cut. Translating those intervals in
+    # opposite directions preserves i+j, loads, weights and savings.
+    s = d-c
+    if s > c and (c == 0 or c >= 3 or s > c+1):
+        assert s <= b <= a <= p
+        return translated(p, p, s, c)
+    return packing(p, a, b, c)
+
+
+@cache
+def translated(p, a, b, c):
+    return packing(p, a, b, c)
+
+
+def packing(p, a, b, c):
     count = (a, b, c)
     t = p - 1
     d = a + b + c - p
     s = d - c
     w = F(1)
-    if d <= 0:
-        return "trivial"
     if 2*c < d:
         if c == 0:
             w = F(t)
@@ -32,7 +64,7 @@ def check(p, a, b, c):
             w = F(s - (1 if s <= p-2 else 2))
         else:
             w = F(s-1, 2)
-    scale = lcm(12*t*w.denominator, 10, 2, 2*max(c, 1)*max(s//2,1))
+    scale = denominator(t, w, c, s)
     # When spreading freely, use individual entries greedily up to capacity.
     assert 1 <= w <= t
     cap = []
@@ -137,8 +169,14 @@ def check(p, a, b, c):
                         yield a-s+start+i, b-1-start-(i-1)%m, m if i == 0 else 0
                 start += m
 
+        # All fills in a case use the same interval; exhausted entries
+        # stay exhausted. Avoid rescanning them for every pair.
+        cursor = 0
+
         def fill(i, j, begin, end, left):
-            for k in range(begin, end):
+            nonlocal cursor
+            for k in range(max(cursor, begin), end):
+                cursor = k
                 take = min(cap[2][k], left)
                 put(i, j, k, take)
                 left -= take

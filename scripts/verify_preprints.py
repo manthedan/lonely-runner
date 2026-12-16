@@ -5,6 +5,7 @@
 # ///
 """Run the finite checks in the preprint directories."""
 
+import os
 import re
 import subprocess
 import sys
@@ -290,8 +291,15 @@ def main():
             "Update CHECKS in scripts/verify_preprints.py with arguments and expected output "
             "or document a deliberate exclusion in EXCLUDED."
         )
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        list(pool.map(run, CHECKS))
+    # Start long searches first. Reflection also has four workers of its own.
+    long = {
+        "bounded-height/reflection/check.py", "primitive-differences/check.py",
+        "coprime-thirds/check.py", "coprime-thirds/extrema.cpp",
+        "coprime-six/replay.py", "coprime-seventeen/check.py",
+    }
+    workers = min(10, os.cpu_count() or 2)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        list(pool.map(run, sorted(CHECKS, key=lambda name: name not in long)))
     print(f"Verified {len(CHECKS)} preprint checks in {monotonic() - start:.2f}s.")
 
 

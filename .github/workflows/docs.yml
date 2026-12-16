@@ -1,0 +1,36 @@
+name: Check Markdown math and PDFs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install MathJax validator
+        run: |
+          mkdir -p /tmp/mj
+          npm --prefix /tmp/mj install --no-save --silent mathjax-full@3.2.2
+          echo "NODE_PATH=/tmp/mj/node_modules" >> "$GITHUB_ENV"
+      - name: Lint Markdown LaTeX and verify GitHub rendering
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/lint_math.py --check --mathjax --github-api
+      - name: Verify gain55 package manifest
+        run: python3 gain55-preprint/scripts/check_package.py
+      - name: Verify reproducible PDFs
+        run: |
+          python3 -m venv /tmp/uv-venv
+          /tmp/uv-venv/bin/pip install --quiet uv
+          /tmp/uv-venv/bin/uv run --script scripts/build_paper.py --check
+          /tmp/uv-venv/bin/uv run --script gain55-preprint/scripts/build_paper.py --check

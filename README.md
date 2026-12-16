@@ -1,15 +1,30 @@
 # Lonely Runner and normal coverings
 
+## Lonely Runner bounds
+
 | Result | Statement | Status |
 | --- | --- | --- |
 | [Lonely Runner, 2% gain](#a-two-percent-gain-in-the-lonely-runner-problem) | A two-percent gain over the elementary distance bound for integer velocities | [Verified in Lean 4](docs/verification.md) |
 | [Lonely Runner, 5.5% gain](gain55-preprint/) · [PDF](gain55-preprint/gain55.pdf) | For $`n\ge2`$ distinct positive integer speeds, simultaneous clearance from a stationary observer exceeds $`0.5275/n`$ for more than $`10^{-14}`$ of a unit period. | Computational preprint for independent review. [Lean](gain55-preprint/lean/) covers $`2\le n\le 8`$ and selected steps of the general argument. |
+
+## Normal covering numbers
+
+The normal covering number $`\gamma(G)`$ is the minimum number of proper subgroups whose conjugates cover $`G`$. These papers are written arguments for independent review. Their Python checks cover specific finite steps.
+
+| Result | Statement | Status |
+| --- | --- | --- |
 | [Alternating groups of odd degree](odd-normal-coverings/) | $`\liminf_{n\to\infty,\ n\ \mathrm{odd}}\gamma(A_n)/n=4/15`$ | Preprint with [1,265 checked inequalities](odd-normal-coverings/check.py) |
 | [Exact values for alternating groups](odd-normal-coverings-exact/) | $`\gamma(A_n)=4n/15+2`$ for all sufficiently large odd multiples of 15, with a classification of minimum covers by maximal subgroups | Preprint building on the odd-degree bound |
 | [Coprime sums and alternating groups](coprime-six/) | If $`\gcd(n,6)=1`$, a subset of $`\mathbb Z/n\mathbb Z`$ avoiding $`x,y,x+y`$ with $`\gcd(x,y,n)=1`$ has density at most $`2/5`$. For all sufficiently large $`n`$ with least prime divisor 5, $`\gamma(A_n)=(3n+5)/10`$. | Computational preprint with an [integer checker](coprime-six/check.py) and an [independent replay](coprime-six/replay.py) |
 | [Symmetric groups of even degree](even-normal-coverings/) | $`\gamma(S_n)=n(1-1/q)/4+2`$ for all sufficiently large even $`n`$ with least odd prime factor $`q`$ and $`n\ne 2q`$ | Proposed theorem with [checked prime estimates](even-normal-coverings/primes.py) |
 
-The normal covering number $`\gamma(G)`$ is the minimum number of proper subgroups whose conjugates cover $`G`$. The covering preprints are open for independent review. The arguments are written proofs without Lean verification. The Python checks cover specific finite steps.
+## Coprime sums and matchings
+
+| Result | Statement | Status |
+| --- | --- | --- |
+| [A sharp matching bound](primitive-matching/) | Match two copies of the residues modulo $`n`$ with differences in a set of density $`\alpha`$, requiring $`\gcd(x,y,n)=1`$. At most a fraction $`(1-\alpha)^{\log P/\log(P/(P-1))}`$ need go unmatched, where $`P`$ is the smallest prime divisor. | Preprint with [rational checks](primitive-matching/check_matching.py) |
+| [Sharp stability](primitive-matching/matching-stability.md) | Near the maximum density $`2/3`$, the fraction of a coprime-sum-free set outside the multiples of two or three is doubly exponentially small in the reciprocal of the deficit. | Written proof |
+| [Tests on integers](primitive-matching/matching-local.md) · [Many linear forms](primitive-matching/matching-many.md) | Extensions to local densities in arithmetic progressions and to simultaneous constraints on several translates. | Written proofs with [checked example exponents](primitive-matching/check_matching_many.py) |
 
 ## A two-percent gain in the Lonely Runner problem
 
@@ -56,4 +71,4 @@ The script fetches the needed Mathlib cache, builds the project, checks the four
 
 AI systems generated the argument, formalization and exposition under human direction. The two-percent proof builds on [Hu and Jing](https://arxiv.org/abs/2610.23790) and uses [Ali Uyar's Lean modules](LonelyRunner/) under their [original MIT license](LonelyRunner/LICENSE). We welcome independent review of the paper and its correspondence with the formal statements.
 
-The [MIT license](LICENSE) covers the project’s code only. The manuscript, PDF, README and prose documentation are outside that grant. The 5.5% preprint includes its own [code license](gain55-preprint/LICENSE) and [credits](gain55-preprint/docs/provenance.md).
+The [MIT license](LICENSE) covers the project’s code only. The manuscripts, PDFs, READMEs and prose documentation are outside that grant. The 5.5% preprint includes its own [code license](gain55-preprint/LICENSE) and [credits](gain55-preprint/docs/provenance.md).

@@ -41,21 +41,24 @@ struct Compatibility {
             found(chosen,pool);
             return;
         }
-        if (pop(pool)<left) return;
-        int order[128], color[128], used=0, groups=0;
+        int spare=pop(pool)-left;
+        if (spare<0) return;
+        int order[128], used=0, groups=0;
         for (Bits rest=pool;rest;) {
             ++groups;
+            ++spare;
             // Greedy coloring. One vertex per color at most in a clique.
             Bits eligible=rest;
             do {
                 int j=first(eligible);
-                rest^=one<<j;
-                order[used]=j;
-                color[used++]=groups;
-                eligible&=rest&~g[j];
+                // Even one new color per remaining vertex would not suffice.
+                if (--spare<0) return;
+                rest^=eligible & -eligible;
+                if (groups>=left) order[used++]=j;
+                eligible=(eligible & (eligible-1)) & ~g[j];
             } while (eligible);
         }
-        for(int k=used-1;k>=0 && color[k]>=left;--k) {
+        for(int k=used-1;k>=0;--k) {
             int x=order[k];
             pool^=one<<x;
             Bits sub=pool&g[x];

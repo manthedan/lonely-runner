@@ -119,7 +119,7 @@ def check():
     print("Certified below", BOUND)
 
 
-def replay(workers):
+def check_and_replay(workers):
     with tempfile.TemporaryDirectory() as folder:
         def compile_table(name):
             exe = Path(folder)/name
@@ -145,7 +145,10 @@ def replay(workers):
             return len(part)
 
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            ordinary, tag = pool.map(compile_table, ('ordinary', 'tag'))
+            # Overlap the prime budget sieve with the two fresh builds.
+            builds = pool.map(compile_table, ('ordinary', 'tag'))
+            pool.submit(check).result()
+            ordinary, tag = builds
             tagged = [pool.submit(verify_tag, i) for i in range(len(tags))]
             batches = (rows[i:i+8] for i in range(0, len(rows), 8))
             ordinary_count = sum(pool.map(verify_rows, batches))
@@ -163,5 +166,4 @@ if __name__ == '__main__':
     if args.workers <= 0:
         parser.error('Use a positive worker count')
     price_check()
-    check()
-    replay(args.workers)
+    check_and_replay(args.workers)

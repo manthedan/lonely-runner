@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["markdown-it-py==3.0.0", "mdurl==0.1.2"]
 # ///
-"""Run the finite checks in the top-level preprint directories."""
+"""Run the finite checks in the preprint directories."""
 
 import re
 import subprocess
@@ -19,6 +19,111 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "bounded-height/reflection/check.py": (
+        ["--workers", "4"],
+        [
+            "Price and cutoff inequalities passed",
+            "Certified below 13/20",
+            "Exact tables checked 434 ordinary and 586 tagged",
+        ],
+    ),
+    "bounded-height/five-progressions/check_transversal.py": (
+        [], ["Verified 1007 exponent vectors and 8 exceptional orbits"],
+    ),
+    "bounded-height/five-progressions/check_history.py": (
+        [], ["Contexts 88 arcs 192", "Verified 491520 inequalities."],
+    ),
+    "bounded-height/five-progressions/check_unit_history.py": (
+        [],
+        [
+            "Verified 2780 digit tests and 46 fine tests",
+            "Contexts 22 arcs 48",
+            "Verified 61440 inequalities.",
+        ],
+    ),
+    "bounded-height/seven-powers/check.py": (
+        [], ["Prime 7, center 3. Verified 53760 monotonicity tests and 86016 inequalities."],
+    ),
+    "coprime-eleven/check.py": (
+        [],
+        [
+            "Intervals reaching each test",
+            "Cover A 147 weights 466 checks,",
+            "Cover B 1000 weights 213 checks,",
+            "Cover C 327 weights 43 checks,",
+            "Cover D 655 weights 20 checks,",
+            "Cover E 288 weights 53 checks,",
+        ],
+    ),
+    "coprime-eleven/examples.py": (
+        [], ["All checks passed on 16 covers and 2767 triple partitions."],
+    ),
+    "coprime-finite-primes/units/check.py": (
+        [],
+        [
+            "mask14.dat upper bound 0.2548058645",
+            "mask15.dat upper bound 0.2828499777",
+            *(f"through {p} lower gap" for p in (113, 251, 547, 1201, 2647, 5351, 10000)),
+        ],
+    ),
+    "coprime-five-plus/check.py": (
+        [],
+        [
+            *(f"Mask bounds {p}" for p in (11, 17, 23, 29)),
+            "Cover Z 138 weights 448 checks,",
+            "Cover A 456 weights 1904 checks,",
+            "Cover B 1069 weights 7416 checks,",
+            "Cover C 258 weights 2300 checks,",
+            "Cover D 516 weights 1344 checks,",
+            "Cover E 104 weights 444 checks,",
+            "Cover F 276 weights 512 checks,",
+        ],
+    ),
+    "coprime-four/check.py": (
+        [],
+        [
+            *(f"Mask thresholds {p}" for p in (11, 17, 23, 29)),
+            "Cover A 331 largest ratio",
+            "Cover B 352 largest ratio",
+            "Cover C 269 largest ratio",
+        ],
+    ),
+    "coprime-seventeen/check.py": (
+        [],
+        [
+            "Intervals reaching each test",
+            "Cover A 441 weights 1256 checks,",
+            "Cover B 4693 weights 930 checks,",
+        ],
+    ),
+    "coprime-seventeen/examples.py": (
+        [], ["Checked 1686 cycle partitions requiring transitive members."],
+    ),
+    "coprime-seventeen/penalties.py": (
+        [],
+        [
+            "Minimum 226/231 from 110550 graphs",
+            "Minimum 4707/4760 from 474606 graphs",
+            "Checked 585156 graphs with 748 distinct matrices",
+        ],
+    ),
+    "pollard/check.py": (
+        [],
+        [
+            *(f"{n} cyclic, all" for n in (2, 4, 8, 3, 9, 5, 7, 11)),
+            "38729 construction checks with determinant tests in range",
+        ],
+    ),
+    "pollard/exception.cpp": ([], ["366 representatives, 735471 second sets, minimum 9"]),
+    "pollard/noncyclic.cpp": ([], ["492 representatives, 2496144 second sets, minimum 109"]),
+    "prime-normal-coverings/check.py": (
+        [],
+        [
+            "Small cases passed, including explicit degree-17 permutations.",
+            "Checked 5867 projective parameter pairs and 970 normalized patterns.",
+        ],
+    ),
+    "weighted-sum-free/check.py": ([], ["Verified 51 groups, 524787 search nodes"]),
     "bounded-height/check_bounded_height.py": (
         [],
         [
@@ -133,8 +238,10 @@ def run(name):
     with TemporaryDirectory() as tmp:
         if source.suffix == ".cpp":
             binary = Path(tmp) / source.stem
+            # The order-25 searches use hardware population counts (pollard/README.md).
+            flags = ["-march=native", "-funroll-loops"] if name.startswith("pollard/") else []
             subprocess.run(
-                ["g++", "-std=c++20", "-O3", "-Wall", "-Wextra", source, "-o", binary], check=True
+                ["g++", "-std=c++20", "-O3", "-Wall", "-Wextra", *flags, source, "-o", binary], check=True
             )
             command = [binary]
         else:
@@ -149,19 +256,40 @@ def run(name):
     print(f"Verified {' '.join([name, *args])} ({monotonic() - start:.2f}s)", flush=True)
 
 
+# Keep exclusions explicit so new nested checkers also need registration.
+EXCLUDED = {
+    "coprime-middle/small.py",  # Optional search requiring python-sat.
+    "coprime-six/generate.py",
+    "odd-normal-coverings/generate.py",
+    # Compiled and checked by reflection/check.py.
+    "bounded-height/reflection/ordinary.cpp",
+    "bounded-height/reflection/tag.cpp",
+    # Separate residue-table jobs and manual modulus replays in verify.yml.
+    *(f"bounded-height/{directory}/{name}"
+      for directory in ("large-primes", "with-seven")
+      for name in ("check.py", "reverse.py", "verify.cpp")),
+    "bounded-height/order25/check.cpp",
+    "bounded-height/order25/check.py",
+    *(f"bounded-height/order35/{name}"
+      for name in ("audit.py", "compile_inputs.py", "dense.cpp", "lines.cpp", "separate.cpp")),
+}
+
+
 def main():
     start = monotonic()
     check_links()
     sources = {
         str(path.relative_to(ROOT))
         for directory in preprint_directories()
-        for path in directory.iterdir()
-        if path.suffix in (".cpp", ".py") and path.name != "generate.py"
-        # Optional SAT search, outside the proof and dependent on python-sat.
-        and path != ROOT / "coprime-middle/small.py"
-    }
+        for path in directory.rglob("*")
+        if path.suffix in (".cpp", ".py") and path.is_file()
+    } - EXCLUDED
     if sources != CHECKS.keys():
-        raise SystemExit(f"Update CHECKS for {sorted(sources ^ CHECKS.keys())}")
+        raise SystemExit(
+            f"Checker registry mismatch: {sorted(sources ^ CHECKS.keys())}. "
+            "Update CHECKS in scripts/verify_preprints.py with arguments and expected output "
+            "or document a deliberate exclusion in EXCLUDED."
+        )
     with ThreadPoolExecutor(max_workers=2) as pool:
         list(pool.map(run, CHECKS))
     print(f"Verified {len(CHECKS)} preprint checks in {monotonic() - start:.2f}s.")

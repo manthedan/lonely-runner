@@ -7,10 +7,27 @@ from lint_math import ROOT, discover_markdown_files
 from markdown_it import MarkdownIt
 
 # These chapters are indexed in their preprint's README. The preprint
-# itself and all other top-level papers must appear in the root table.
+# itself and all other papers must appear in the root table.
 CHAPTERS = {
     "bounded-height/rows.md",
+    "bounded-height/reflection/rows.md",
+    "bounded-height/reflection/tail.md",
+    *(f"bounded-height/five-progressions/{name}.md" for name in ("history", "transversal", "unit-history")),
+    "coprime-eleven/bounds.md",
+    "coprime-eleven/lattice.md",
+    "coprime-finite-primes/finite-prefix.md",
+    "coprime-finite-primes/multipliers.md",
+    "coprime-finite-primes/primitive-removal.md",
+    "coprime-five-plus/initial.md",
+    "coprime-five-plus/triangles.md",
+    "coprime-four/triangles.md",
     "coprime-middle/compact.md",
+    "coprime-seventeen/bounds.md",
+    "coprime-seventeen/lattice.md",
+    "coprime-seventeen/split.md",
+    "pollard/exception.md",
+    "pollard/rank.md",
+    *(f"weighted-sum-free/{name}.md" for name in ("assignment", "collision", "dense", "one-step")),
     *(f"coprime-three/{name}.md" for name in ("grid", "levels", "mixed", "punctured", "type-I", "type-III")),
 }
 
@@ -95,7 +112,7 @@ def check_links():
 
     required = {ROOT / "gain55-preprint/README.md"}
     for directory in preprint_directories():
-        required.update(directory.glob("*.md"))
+        required.update(directory.rglob("*.md"))
     required_chapters = {ROOT / name for name in CHAPTERS}
     if required_chapters - chapters:
         raise SystemExit(f"Missing chapter links in preprint indexes: {sorted(required_chapters - chapters)}")

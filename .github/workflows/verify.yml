@@ -10,6 +10,44 @@ permissions:
   contents: read
 
 jobs:
+  residue-tables:
+    name: Check residue tables (${{ matrix.directory }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        directory: [large-primes, with-seven]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Compile and replay the exact checker
+        working-directory: bounded-height/${{ matrix.directory }}
+        run: python3 -IB check.py
+
+  finite-moduli:
+    name: Replay modulus ${{ matrix.modulus }}
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        modulus: [25, 35]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check all 186 tables modulo 25
+        if: matrix.modulus == 25
+        working-directory: bounded-height/order25
+        run: python3 -IB check.py --workers 2
+      - name: Rebuild the projection and separation checks modulo 35
+        if: matrix.modulus == 35
+        working-directory: bounded-height/order35
+        run: OMP_NUM_THREADS=2 bash check.sh
+
   proofs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45

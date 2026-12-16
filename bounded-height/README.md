@@ -14,6 +14,8 @@ Let $`N`$ include the stationary observer. For a list $`V`$ of $`N-1`$ distinct 
 * [Every modulus prime to 210](large-primes/). The two balancing estimates hold for **all** products of arbitrary powers of primes from eleven up. In the runner application this allows unrestricted joint dependence on all the corresponding prime coordinates. The coordinates at five and seven may enter via divisibility. This is a separate case from the results modulo 25 and 35.
 * [Including one factor of seven](with-seven/). Both estimates also hold for every modulus $`7m`$ with $`\gcd(m,210)=1`$. This allows the density to use its entire residue modulo seven in addition to the data above. The proof allocates different ranges of the missing fraction to different primes. Run `python3 -IB check.py` in that directory to check the allocation and potentials.
 
+The [verification workflow](../.github/workflows/verify.yml) checks the 183 large-prime tables and, in parallel, the 66 tables and 21 laws for the extension at seven. A manual run of the same workflow also replays the longer computations modulo 25 and 35. These programs check finite parts of the arguments. They do not certify the mathematical reductions.
+
 The last step of the [application](application.md) gives a sufficient condition to drop the hypothesis on limiting densities. It is the finite question below, along a sequence of moduli. The known cases do not give such a sequence. Even a proof of that condition would leave the problem above height $`7N/3`$.
 
 ## A finite question

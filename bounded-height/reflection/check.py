@@ -1,13 +1,13 @@
 """Exact price, tail and finite-table checks using only Python 3 and a C++ compiler."""
 import argparse
+import subprocess
+import tempfile
 from bisect import bisect_right
 from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction as F
 from itertools import combinations
 from math import isqrt
 from pathlib import Path
-import subprocess
-import tempfile
 
 ROOT = Path(__file__).resolve().parent
 GRID = 720

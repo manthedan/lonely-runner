@@ -3,7 +3,6 @@ from gzip import open as gzip_open
 from itertools import product
 from pathlib import Path
 
-
 SITES = range(-2, 3)
 DELTAS = range(-1, 2)
 LABELS = range(-4, 5)
@@ -104,7 +103,7 @@ def replay(p, e, sums, weights, filename):
             t = ((r+delta if o % 2 == 0 else e-r-delta) * pow(2, -1, p)) % p
             child[o] += resources[t, o, delta][b]
 
-        def section(start):
+        def section(start, present=present):
             return sum(1 << (4*role+i) for role, i in product(ROLES, range(4))
                        if (role, start+i) in present)
 

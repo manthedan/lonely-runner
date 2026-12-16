@@ -37,7 +37,8 @@ def small_primes(include_eleven):
 def finite_blocks():
     gap = F(78, 1000)
     cutoffs = (61, 113, 251, 547, 1201, 2647, 5351, 10000)
-    for a, b in zip(cutoffs, cutoffs[1:]):
+    for i, b in enumerate(cutoffs[1:]):
+        a = cutoffs[i]
         primes = [q for q in PRIMES if a < q <= b]
         unit = prod(1 - F(1, q) for q in primes)
         h = primes[0]

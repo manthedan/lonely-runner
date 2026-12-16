@@ -100,7 +100,7 @@ def example(ell, g, choice):
         for rem in range(1, g // 2 + 1):
             left = sorted(y for y in edges if y % g == rem)
 
-            def cover(mask):
+            def cover(mask, left=left):
                 h = set()
                 for j, y in enumerate(left):
                     h.update({y} if mask >> j & 1 else edges[y])

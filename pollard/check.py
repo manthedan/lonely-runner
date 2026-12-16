@@ -38,7 +38,7 @@ def construct(n, p, a, b, t):
     gap = interval(n, p, a, b, t)
     if t <= a + b - n or not gap:
         return range(a), range(b)
-    Q, l, r = gap
+    Q, _l, _r = gap
     step = n // Q
     swap = a % Q > b % Q
     if swap:

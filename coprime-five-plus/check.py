@@ -94,7 +94,7 @@ def check_masks():
             if 0 not in s:
                 assert outside[s] <= F(rates[len(s) - 1], 10000), (ell, P, s, outside[s])
 
-        def mass(delete):
+        def mass(delete, w=w, P=P, order=order, masks=masks):
             return sum(w[s] * P[0] / order[s] for s in masks
                        if 0 in s and delete(s - {0}))
 
@@ -108,7 +108,7 @@ def check_masks():
                        lambda s: not s <= {1, 2} or len(s) >= 2):
             thresholds.append(F(1, ell) - 3 * mass(delete) / (P[0] - 1))
         for j in range(2, m):
-            thresholds.append(F(1, ell) - 3 * mass(lambda s: len(s) >= j) / (P[0] - 1))
+            thresholds.append(F(1, ell) - 3 * mass(lambda s, j=j: len(s) >= j) / (P[0] - 1))
         assert len(thresholds) == len(levels) and levels == tuple(sorted(levels))
         assert all(z >= F(t, 100000) for z, t in zip(thresholds, levels)), (ell, P, thresholds)
         print("Mask bounds", ell, P)
@@ -154,7 +154,7 @@ def points(name):
 @cache
 def shape(name, i):
     """Linear images at successive vertices and the explicit anchor windows."""
-    g, K, _ = TEMPLATES[name]
+    _g, K, _ = TEMPLATES[name]
     V = tuple((y, x, x - y) for x, y in SHAPES[i])
     windows = []
     for col in zip(*V):
@@ -194,7 +194,7 @@ def incidences(name, point):
 def key(name, index, anchor):
     if index == -1:
         return anchor
-    V, windows = shape(name, index)
+    _V, windows = shape(name, index)
     return tuple((len(w), len(a)) for a, w in zip(anchor, windows))
 
 
@@ -208,7 +208,7 @@ def count(ps, width, size):
 
 def tests(name):
     """Each box is specified by three disjoint groups of indices and a remainder."""
-    g, K, types = TEMPLATES[name]
+    g, _K, types = TEMPLATES[name]
     for ell, P, levels, rates in ROWS:
         for ty in types:
             if sum(ty) >= len(P):

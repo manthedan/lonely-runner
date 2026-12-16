@@ -22,7 +22,7 @@ def typeset(path):
     label, size, leading = "INTERVALS AND PRIME POWERS  /  LEAN 4", "10.8pt", ".55em"
     source = path.read_text(encoding="utf-8")
     # Undo GitHub's Markdown protection before Pandoc reads the original TeX.
-    source = re.sub(r"^```math\n(.*?)\n```$", r"$$\n\1\n$$", source, flags=re.M | re.S)
+    source = re.sub(r"^```math\n(.*?)\n```$", r"$$\n\1\n$$", source, flags=re.MULTILINE | re.DOTALL)
     source = source.replace("$`", "$").replace("`$", "$")
     title = source.partition("\n")[0].removeprefix("# ")
     # GitHub resolves links relative to the repository. Keep local references as

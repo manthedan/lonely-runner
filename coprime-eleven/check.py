@@ -111,7 +111,7 @@ def ordinary():
         exterior = [0 if s & bit else ceildiv(q * x[s], q - 1)
                     for s in range(ALL + 1)]
 
-        def excess(c):
+        def excess(c, q=q):
             return (3 * (q * 359 * UNIT - c)) // (q - 1) - SCALE
 
         if q == 7:
@@ -199,7 +199,7 @@ def points(name):
 @cache
 def shape(name, i):
     """Linear images at successive vertices and the explicit anchor windows."""
-    g, K, _ = TEMPLATES[name]
+    _g, K, _ = TEMPLATES[name]
     V = tuple((y, x, x - y) for x, y in SHAPES[i])
     windows = []
     for col in zip(*V):
@@ -239,7 +239,7 @@ def incidences(name, point):
 def key(name, index, anchor):
     if index == -1:
         return anchor
-    V, windows = shape(name, index)
+    _V, windows = shape(name, index)
     return tuple((len(w), len(a)) for a, w in zip(anchor, windows))
 
 
@@ -267,7 +267,7 @@ def assignments():
             groups = tuple(tuple(p for p, t in zip(P, tags) if t == k) for k in range(3))
             flags = [0] * 8
             for s, v in enumerate(mass):
-                z = sum(1 << t for t in set(tags[j] for j in indices(s)) if t < 3)
+                z = sum(1 << t for t in {tags[j] for j in indices(s)} if t < 3)
                 flags[z] += v
             result.setdefault(ty, []).append((groups, tuple(flags), threshold, name))
     return result

@@ -41,7 +41,7 @@ def check_masks():
                 updated[s] = min(w[s], max(T, cap))
             w = updated
 
-        def mass(delete):
+        def mass(delete, w=w, P=P, order=order):
             return sum(w[s] * P[0] / order[s] for s in masks
                        if 0 in s and delete(s - {0}))
 

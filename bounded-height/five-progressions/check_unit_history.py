@@ -70,7 +70,7 @@ def replay(name, k, past, future, terms, target=16, unit=11, radius=1):
         bank = []
         for r, bits in product(digits, product(range(2), repeat=2*k)):
             A, B = dict(zip(sites, bits[:k])), dict(zip(sites, bits[k:]))
-            def cut(s):
+            def cut(s, A=A, B=B):
                 return sum(vals[s+j] << ((k-1)*t+j)
                            for t, vals in enumerate((A, B)) for j in range(k-1))
             suffix, prefix = cut(sites[1]), cut(sites[0])

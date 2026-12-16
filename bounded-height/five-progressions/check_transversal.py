@@ -29,5 +29,5 @@ if __name__ == "__main__":
             if obstruction(h):
                 assert sum(h) == 8
                 bad.add(canonical(h))
-    assert bad == set("01223 01331 10133 10322 20213 20231 30122 30311".split())
+    assert bad == {"01223", "01331", "10133", "10322", "20213", "20231", "30122", "30311"}
     print("Verified", count, "exponent vectors and", len(bad), "exceptional orbits")

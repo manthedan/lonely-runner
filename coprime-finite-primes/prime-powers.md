@@ -11,7 +11,7 @@ Let $`M(n)`$ be the largest size of a subset of $`\mathbf Z/n`$ avoiding $`x,y,x
   \qquad (a\to\infty).
 ```
 
-The same holds for the analogous supremum after excluding an additional fixed finite set of primes above five. The constants and the prime list are ineffective. Whether a finite order attains $`T_*`$ remains open here.
+The same holds for the analogous supremum after excluding an additional fixed finite set of primes above five. The constants and the prime list are ineffective. A [subsequent proof](../coprime-eleven/) gives $`T_*=4/11`$ at order eleven. Geometric convergence here also applies after excluding eleven.
 
 The proof uses an extremal set in a product of $`p`$-adic groups. Every time a quotient leaves a substantial part of its membership undecided, a bounded further refinement determines a fixed fraction of that uncertainty. Section 3 proves the rate. Sections 4–7 study exact descent and the boundary of the extremal set.
 

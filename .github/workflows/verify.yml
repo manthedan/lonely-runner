@@ -36,9 +36,10 @@ jobs:
           persist-credentials: false
       - name: Replay the prime tests and unit bounds
         run: |
-          for paper in coprime-three coprime-four coprime-five-plus coprime-finite-primes/units; do
+          for paper in coprime-three coprime-four coprime-five-plus coprime-eleven coprime-finite-primes/units; do
             (cd "$paper" && python3 -IB check.py)
           done
+          python3 -IB coprime-eleven/examples.py
 
   finite-moduli:
     name: Replay modulus ${{ matrix.modulus }}

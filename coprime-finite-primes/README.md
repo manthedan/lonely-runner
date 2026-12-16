@@ -19,7 +19,7 @@ The underlying theorem is stronger for orders formed by taking every prime from 
 
 The conclusion for the supremum over arbitrary orders follows by lifting to a larger order of this form. A set avoiding primitive triples continues to do so when pulled back to a multiple of its order. For orders omitting arbitrary primes we make no claim about the structure of every maximizer.
 
-The bound on the prime divisors is ineffective. We do not determine the supremum, which is at least $`4/11`$ by taking $`4,5,6,7`$ modulo eleven. In the unrestricted case the exponents on the finitely many remaining primes are still unbounded.
+The finite-list argument is ineffective. A [subsequent proof](../coprime-eleven/) determines this supremum exactly as $`4/11`$, attained at order eleven. The stabilization theorem here also applies to lists omitting eleven.
 
 ## Proof and supporting results
 

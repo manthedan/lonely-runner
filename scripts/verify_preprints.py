@@ -158,6 +158,21 @@ CHECKS = {
             "Checked 81512966 graphs with 1145 distinct matrices",
         ],
     ),
+    "sum-free-stability/check.py": (
+        [],
+        [
+            "Sector bounds and four small grids verified",
+            "Five harmonic vertices and the endpoint comparison verified",
+            "Collision and prime-index constants verified",
+        ],
+    ),
+    "sum-free-stability/small.cpp": (
+        [],
+        [
+            "155 group-size cases, 74895814 unordered translation pairs, 21 sharp cases",
+            "35937 extra triples, 7986 minimizers",
+        ],
+    ),
     "pollard/check.py": (
         [],
         [

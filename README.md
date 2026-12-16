@@ -41,6 +41,14 @@ The normal covering number $`\gamma(G)`$ is the minimum number of proper subgrou
 | [Weighted sum-free sets](weighted-sum-free/) | The exact fraction of any nonnegative weighting on nonzero elements captured by a sum-free set in every finite abelian group. On cyclic groups it is at least one third, with equality exactly when a prime divisor is $`1\bmod 3`$. | Written proof and [exact checks](weighted-sum-free/check.py) on 51 groups |
 | [Counting representations of sums](pollard/) | For two sets of given sizes, the exact minimum of the sum of representation counts capped at $`t`$ per output on every cyclic group of prime-power order. The same lower bound holds for every finite abelian group of that order. | Written proof with [checks](pollard/check.py) and [bounds for several projections](pollard/projections.md). A [search](pollard/noncyclic.cpp) finds a strict difference between the two groups of order 25. |
 
+## Sum-free sets and additive triples
+
+| Result | Statement | Status |
+| --- | --- | --- |
+| [Almost sum-free sets](sum-free-stability/) | In any finite abelian group, sets near the comparison density with few Schur triples lie within an explicit distance of a sum-free interval in a cyclic quotient. The error is linear in the density deficit and the square root of the triple density. Both orders are sharp. | Preprint with [rational estimates](sum-free-stability/check.py) |
+| [Three sets above the threshold](sum-free-stability/supersaturation.md) | For type I groups of order $`n`$ where $`p`$ is the least prime divisor congruent to two modulo three, the exact minimum number of zero-sum triples from three sets of size $`(p+1)n/(3p)+h`$ for $`0\le h\le n/(10p)`$ is $`3nh/p+\mathbf 1_{p\ne 2}h^2`$. Includes all extremizers and the Schur triple case. | Written proof and [independent finite checks](sum-free-stability/small.cpp) |
+| [An exceptional subgroup](sum-free-stability/collisions.md) | A bound on triple density that allows one exceptional subgroup of prime index. For cyclic orders prime to 30 it gives an explicit criterion for the coprime-sum-free maximum and classification. | Written proof for independent review |
+
 ## Coprime sums and matchings
 
 | Result | Statement | Status |

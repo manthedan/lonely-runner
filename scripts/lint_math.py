@@ -449,6 +449,7 @@ process.stdout.write(JSON.stringify(errors));
         input=json.dumps(math_items),
         text=True,
         capture_output=True,
+        check=False,
     )
     if proc.returncode != 0:
         return [
@@ -484,6 +485,7 @@ def render_github_markdown(text: str, token: str | None) -> str:
         input=payload.decode("utf-8"),
         text=True,
         capture_output=True,
+        check=False,
     )
     if proc.returncode != 0:
         raise RuntimeError(proc.stderr.strip() or "gh api /markdown failed")
@@ -501,16 +503,19 @@ def validate_github_api(files: list[Path]) -> list[str]:
         except (urllib.error.URLError, RuntimeError) as exc:
             issues.append(f"{rp}: GitHub API render failed: {exc}")
             continue
+        if text.strip() and not rendered.strip():
+            issues.append(f"{rp}: GitHub returned empty HTML")
+            continue
         pre_math = re.findall(r'<pre lang="math"[^>]*>', rendered)
         if pre_math:
             issues.append(
                 f"{rp}: GitHub rendered {len(pre_math)} ```math block(s) as raw <pre lang=\"math\">"
             )
-        no_math = re.sub(r"<math-renderer[^>]*>.*?</math-renderer>", "", rendered, flags=re.S)
+        no_math = re.sub(r"<math-renderer[^>]*>.*?</math-renderer>", "", rendered, flags=re.DOTALL)
         if re.search(r"\$<code>|</code>\$", no_math):
             issues.append(f"{rp}: GitHub failed to parse $`...`$ inline math (saw $<code>)")
-        no_code = re.sub(r"<pre[^>]*>.*?</pre>", "", no_math, flags=re.S)
-        no_code = re.sub(r"<code[^>]*>.*?</code>", "", no_code, flags=re.S)
+        no_code = re.sub(r"<pre[^>]*>.*?</pre>", "", no_math, flags=re.DOTALL)
+        no_code = re.sub(r"<code[^>]*>.*?</code>", "", no_code, flags=re.DOTALL)
         plain = html.unescape(re.sub(r"<[^>]+>", "", no_code))
         if "$" in plain:
             issues.append(f"{rp}: GitHub rendered output has stray '$' outside math/code")

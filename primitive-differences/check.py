@@ -8,9 +8,9 @@ bases. It does not assume the restricted-differences inequality.
 """
 import subprocess
 import sys
+from math import comb, gcd, isqrt
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from math import comb, gcd, isqrt
 
 if not __debug__:
     raise RuntimeError("enable assertions")

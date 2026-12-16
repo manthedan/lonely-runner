@@ -319,7 +319,7 @@ def main():
         "coprime-thirds/check.py", "coprime-thirds/extrema.cpp",
         "coprime-six/replay.py", "coprime-seventeen/check.py",
         "coprime-six/check.py", "coprime-five-plus/check.py",
-        "bounded-height/check_rows.py",
+        "bounded-height/check_rows.py", "coprime-twentythree/check.py",
     }
     workers = min(10, os.cpu_count() or 2)
     with ThreadPoolExecutor(max_workers=workers) as pool:

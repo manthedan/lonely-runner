@@ -3,7 +3,6 @@ These checks stress the local estimates and do not constitute a proof of the
 asymptotic matching theorem. Run with python3 check_dense.py.
 """
 from fractions import Fraction as Q
-from itertools import product
 from math import gcd, prod
 from random import Random
 

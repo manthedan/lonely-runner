@@ -48,4 +48,4 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/preprints"
           "$RUNNER_TEMP/preprints/bin/pip" install --quiet uv==0.13.4
-          "$RUNNER_TEMP/preprints/bin/uv" run --python pypy-3.11.15 --script scripts/verify_preprints.py
+          "$RUNNER_TEMP/preprints/bin/uv" run --script scripts/verify_preprints.py

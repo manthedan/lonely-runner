@@ -5,8 +5,8 @@ The proof for arbitrary sizes is in rank.md. Python 3.10+.
 """
 import sys
 from collections import Counter
-from functools import cache
 from fractions import Fraction as F
+from functools import cache
 from itertools import combinations_with_replacement, permutations
 from math import lcm
 

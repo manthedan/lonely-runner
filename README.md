@@ -20,6 +20,7 @@ The normal covering number $`\gamma(G)`$ is the minimum number of proper subgrou
 
 | Result | Statement | Status |
 | --- | --- | --- |
+| [All prime degrees](prime-normal-coverings/) | For every prime $`p\ge5`$, $`\gamma(A_p)=\lfloor(p+1)/3\rfloor`$ except at $`p=17`$, where it is five. The proof includes the projective degrees. | Written proof, [classification for large primes](prime-normal-coverings/minimum.md) and [example checks](prime-normal-coverings/check.py) |
 | [Multiples of eleven](coprime-eleven/alternating.md) | For every sufficiently large $`n`$ prime to 30 and divisible by eleven, $`\gamma(A_n)=(7n+11)/22`$. The first omission outside the optimal pattern costs at least $`(27e^{-\gamma_E}/176-o(1))n/\log\log n`$ extra subgroups. This is sharp along a sequence. | Preprint with [two sharp constructions](coprime-eleven/alternating.md#5-sharp-examples) and [example checks](coprime-eleven/examples.py) |
 | [All large odd degrees divisible by three](primitive-differences/alternating.md#1-result) | A four-case formula for $`\gamma(A_n)`$. For every prime $`q>3`$, $`\gamma(A_{3q})=q-1`$. For large odd $`n=3m`$ with $`m`$ composite and prime to three, $`\gamma(A_n)=m-m/q+2`$ where $`q`$ is the least prime divisor of $`m`$. | Preprint, with a [finite check](primitive-differences/small.py) in degrees 15, 21 and 33 |
 | [Alternating groups of odd degree](odd-normal-coverings/) | $`\liminf_{n\to\infty,\ n\ \mathrm{odd}}\gamma(A_n)/n=4/15`$ | Preprint with [1,265 checked inequalities](odd-normal-coverings/check.py) |

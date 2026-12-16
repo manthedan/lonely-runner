@@ -40,6 +40,7 @@ jobs:
             (cd "$paper" && python3 -IB check.py)
           done
           python3 -IB coprime-eleven/examples.py
+          python3 -IB prime-normal-coverings/check.py
 
   finite-moduli:
     name: Replay modulus ${{ matrix.modulus }}

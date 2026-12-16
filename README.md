@@ -6,9 +6,10 @@
 | [Lonely Runner, 5.5% gain](gain55-preprint/) · [PDF](gain55-preprint/gain55.pdf) | For $`n\ge2`$ distinct positive integer speeds, simultaneous clearance from a stationary observer exceeds $`0.5275/n`$ for more than $`10^{-14}`$ of a unit period. | Computational preprint for independent review. [Lean](gain55-preprint/lean/) covers $`2\le n\le 8`$ and selected steps of the general argument. |
 | [Alternating groups of odd degree](odd-normal-coverings/) | $`\liminf_{n\to\infty,\ n\ \mathrm{odd}}\gamma(A_n)/n=4/15`$ | Preprint with [1,265 checked inequalities](odd-normal-coverings/check.py) |
 | [Exact values for alternating groups](odd-normal-coverings-exact/) | $`\gamma(A_n)=4n/15+2`$ for all sufficiently large odd multiples of 15, with a classification of minimum covers by maximal subgroups | Preprint building on the odd-degree bound |
+| [Coprime sums and alternating groups](coprime-six/) | If $`\gcd(n,6)=1`$, a subset of $`\mathbb Z/n\mathbb Z`$ avoiding $`x,y,x+y`$ with $`\gcd(x,y,n)=1`$ has density at most $`2/5`$. For all sufficiently large $`n`$ with least prime divisor 5, $`\gamma(A_n)=(3n+5)/10`$. | Computational preprint with an [integer checker](coprime-six/check.py) and an [independent replay](coprime-six/replay.py) |
 | [Symmetric groups of even degree](even-normal-coverings/) | $`\gamma(S_n)=n(1-1/q)/4+2`$ for all sufficiently large even $`n`$ with least odd prime factor $`q`$ and $`n\ne 2q`$ | Proposed theorem with [checked prime estimates](even-normal-coverings/primes.py) |
 
-The normal covering number $`\gamma(G)`$ is the minimum number of proper subgroups whose conjugates cover $`G`$. The three covering preprints are open for independent review. The arguments are written proofs without Lean verification. The Python checks cover specific finite steps.
+The normal covering number $`\gamma(G)`$ is the minimum number of proper subgroups whose conjugates cover $`G`$. The covering preprints are open for independent review. The arguments are written proofs without Lean verification. The Python checks cover specific finite steps.
 
 ## A two-percent gain in the Lonely Runner problem
 

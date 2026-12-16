@@ -6,6 +6,9 @@
 | --- | --- | --- |
 | [Lonely Runner, 2% gain](#a-two-percent-gain-in-the-lonely-runner-problem) | A two-percent gain over the elementary distance bound for integer velocities | [Verified in Lean 4](docs/verification.md) |
 | [Lonely Runner, 5.5% gain](gain55-preprint/) · [PDF](gain55-preprint/gain55.pdf) | For $`n\ge2`$ distinct positive integer speeds, simultaneous clearance from a stationary observer exceeds $`0.5275/n`$ for more than $`10^{-14}`$ of a unit period. | Computational preprint for independent review. [Lean](gain55-preprint/lean/) covers $`2\le n\le 8`$ and selected steps of the general argument. |
+| [Translated progressions](bounded-height/replacement.md) | With $`N`$ runners including the observer, the conjectured $`1/N`$ holds for all large $`N`$ if all but $`\eta N`$ positive speeds lie in $`h+g\{0,\dots,L\}`$ with $`h\ge0`$, $`g\ge1`$ and $`L\le(2+\eta)N`$, for an absolute $`\eta>0`$. The outliers can be arbitrarily large. | Preprint using [Dumitru and Nacu's stability theorem](https://hexagonmath.org/pdf/2612.01658v1#page=2) |
+| [Free denominators](bounded-height/branching.md) | At fixed height $`CN`$, one denominator near $`2N`$ or just above $`N`$ can certify the target if it divides no speed and its totient ratio is sufficiently close to one. | Written proof for independent review |
+| [Residue weights](bounded-height/) | Stability at height $`7N/3`$ under a hypothesis on the limiting speed density. The finite proofs allow full dependence modulo 25 or 35, respectively. The extension to unrestricted densities is open. | [Modulo 25](bounded-height/order25/) · [Modulo 35](bounded-height/order35/) · [Reduction](bounded-height/application.md) |
 
 ## Normal covering numbers
 

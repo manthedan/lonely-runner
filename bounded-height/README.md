@@ -1,0 +1,73 @@
+# Residue weights and bounded-height Lonely Runner
+
+**AI-assisted preprints for independent review, 16 December 2026.** These arguments have been checked in writing and in part by exact computation. None of the results in this directory has a Lean proof here. The general Lonely Runner Conjecture remains open in this work.
+
+Let $`N`$ include the stationary observer. For a list $`V`$ of $`N-1`$ distinct positive integer speeds the goal is a common time $`t`$ at which every $`\|vt\|\ge1/N`$, where the double bars denote distance to the nearest integer.
+
+## Results
+
+* [Replacements and translated progressions](replacement.md). For some absolute $`\eta>0`$ and all sufficiently large $`N`$, the target holds if all but $`\eta N`$ speeds lie in $`h+g\{0,\ldots,\lfloor(2+\eta)N\rfloor\}`$ for any integers $`h\ge0`$, $`g\ge1`$. The outliers are unrestricted. In the case of equality there is a rigid matching of missing speeds with their multiples. The proof uses the stability theorem of [Dumitru and Nacu](https://hexagonmath.org/pdf/2612.01658v1#page=2) and develops the inverse-residue method of [Alvarez](https://github.com/Gusanidas/lonely-runner-classification).
+* [Free denominators](branching.md). At any fixed height $`CN`$, one integer $`q`$ dividing no speed is enough if $`\varphi(q)/q`$ is sufficiently close to one and $`q`$ is sufficiently close to $`2N`$ on either side or to $`N`$ from above. The tolerances depend only on $`C`$.
+* [Counting the entire upper interval](rows.md). At height $`7N/3`$, if the measure of times when every runner clears $`1/N`$ strictly tends to zero, a missing denominator above $`2N`$ costs at least the mass of **all** the appropriate speeds above $`2N`$, with an additional contribution from just below $`2N`$. See Theorem A for the quantifiers and the precise inequality.
+* [From residues to runners](application.md). We prove stability at height $`7N/3`$ under a hypothesis about the limiting speed density, and hence the target for $`N-1`$ speeds. At primes from five up, the density can use the entire residue **modulo 25** or the entire residue **modulo 35**, and divisibility by each remaining prime. These are two separate cases. Full dependence on the real position, the $`2`$-adic and $`3`$-adic labels and the extra Fourier coordinates is allowed, as are $`o(N)`$ unrestricted outliers.
+* [Modulo 25](order25/) and [modulo 35](order35/). Two finite theorems supply the weights for that application. The first handles carries between digits. The second handles the interaction of two distinct primes. Each proof includes a CPU checker using integer arithmetic.
+
+The last step of the [application](application.md) gives a sufficient condition to drop the hypothesis on limiting densities. It is the finite question below, along a sequence of moduli. The known cases do not give such a sequence. Even a proof of that condition would leave the problem above height $`7N/3`$.
+
+## A finite question
+
+Take $`m`$ coprime to six and write $`G=\mathbb Z/m`$. For each nonempty $`E\subseteq G`$ consider laws $`w`$ on $`G`$ invariant under multiplication by 2 and 3. For $`A,B\subseteq G`$ use the pairs
+
+```math
+a\in A,\quad b\in B,\quad a+b\in E,\quad \gcd(a,b,m)=1.
+```
+
+Write $`D`$ for their differences $`b-a`$ and $`U`$ for their doubles $`2a`$. Use fourteen indices $`i=0,\ldots,13`$. In indices below 4 or at least 11 enlarge $`U`$ to $`2A`$. Put $`L(A,B)=w(A)+w(B)-1`$.
+
+Call $`w`$ feasible at $`E`$ if there is a nonnegative table $`P_i(A,B)\ge L(A,B)`$ with the following inequalities.
+
+* At $`i\ge12`$, $`P_i(A,B)\le w(D)`$.
+* At $`i<7`$ let $`j=2i`$ or $`2i+1`$ and take $`A'\subseteq U^c,B'\subseteq D^c`$.
+* At $`i\ge7`$ let $`j=26-2i`$ or $`27-2i`$ and take $`A'\subseteq D^c,B'\subseteq U^c`$.
+
+In both transition rules require
+
+```math
+P_i(A,B)\le P_j(A',B')-L(A',B').
+```
+
+Including extra transitions from terminal indices makes the test stronger. Feasibility is a rational linear system. Increasing $`E`$ preserves feasibility. For fixed $`w`$, the least possible values come from the maximum of zero and sums of $`L`$ along paths ending at each state. A positive cycle obstructs feasibility. Without one it suffices to take paths without repeated states, then check the terminal bounds.
+
+**Conjecture F.** Along some sequence $`m\to\infty`$ eventually divisible by every fixed integer prime to six, the following holds. Choose arbitrary $`E_1,\ldots,E_m`$ of cardinalities $`1,\ldots,m`$ respectively. There exist laws $`w_k`$ feasible at $`E_k`$ such that
+
+1. $`m^{-1}\sum_k w_k`$ is uniform on $`G`$.
+2. For each fixed $`0<\delta<1`$, there is a constant $`b_\delta>0`$ independent of the family and of large $`m`$ with
+
+```math
+\frac1m\sum_{k>(1-\delta)m}
+w_k\{r:1-\prod_{p\mid (r,m)}(1-1/p)<\delta\}\ \ge\ b_\delta.
+```
+
+The sets at different ranks can be chosen independently. This matters since gaps can move to different labels as their total number increases. For the first clause alone an equivalent form by convex separation is
+
+```math
+\frac1m\sum_{k=1}^m\ \min_{|E|=k}\ \max_{w\ \mathrm{feasible\ at}\ E}
+\mathbb E_w f \ \ge\ \mathbb E_{\mathrm{uniform}} f
+```
+
+for every real $`f`$ on $`G`$, provided each system is nonempty. Indeed a finite Minkowski sum of the projected polytopes is compact and convex. Any failure gives a separating price vector. The variables $`w`$ are bounded and feasibility is the projection of a polyhedron.
+
+## Finite theorems and checks
+
+At each of $`m=25,35`$ the uniform average exists for every family. Moreover every law in the construction gives mass at least $`2/3`$ to units for $`m=25`$ and at least $`12/25`$ for $`m=35`$. Thus the second inequality holds at these moduli with $`b_\delta=12\delta/25`$.
+
+For the two full replays, start in this directory and run
+
+```sh
+(cd order25 && python3 -IB check.py --workers 3)
+(cd order35 && bash check.sh)
+```
+
+The first check covers 186 tables. The second covers six large projections, 200 laws on lines, and the separation argument for all prices. Run [the row tests](check_rows.py), [the replacement tests](check_dense.py) and [the branching tests](check_bounded_height.py) with Python 3 and assertions enabled. They test finite estimates and examples. The limiting arguments require mathematical review.
+
+Code in this directory is covered by the [repository's code license](../LICENSE). The written mathematics is excluded from that license.

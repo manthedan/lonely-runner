@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="212" viewBox="0 0 960 212" role="img" aria-labelledby="title desc">
+  <title id="title">An inside point and its partner outside the primary interval</title>
+  <desc id="desc">The primary interval is centered at zero. The second interval begins just before the primary right endpoint. The inside point lies only in the primary interval and the outside point lies only in the second.</desc>
+  <rect width="960" height="212" fill="#ffffff"/>
+  <!-- In units of 1/(2L), map a displacement z to 301 + 192z.
+       v = 9, w = 11, n = 10, j = 1. The two centers are 0 and 2. -->
+  <g font-family="Libertinus Serif, Georgia, serif" font-size="22" fill="#173946">
+    <path d="M78.184,78 H523.816" stroke="#136566" stroke-width="8"/>
+    <path d="M502.696,134 H867.304" stroke="#93431f" stroke-width="8"/>
+    <g fill="none" stroke-width="2.5">
+      <path d="M78.184,62 V94 M523.816,62 V94 M301,69 V87" stroke="#136566"/>
+      <path d="M502.696,118 V150 M867.304,118 V150 M685,125 V143" stroke="#93431f"/>
+    </g>
+    <g fill="none" stroke="#47616c" stroke-width="1.7" stroke-dasharray="5 5">
+      <path d="M412.408,43 V158 M746.632,43 V158"/>
+    </g>
+    <path d="M420,46 C500,10 650,10 738,46" fill="none" stroke="#254657" stroke-width="2"/>
+    <path d="M724,45 L738,46 L728,36" fill="none" stroke="#254657" stroke-width="2.3"/>
+    <g fill="#162f3b" stroke="#fff" stroke-width="2">
+      <circle cx="412.408" cy="78" r="8.5"/>
+      <circle cx="746.632" cy="134" r="8.5"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="372" y="31">Inside</text>
+      <text x="789" y="31">Outside</text>
+      <text x="78.184" y="48" font-style="italic">−x</text>
+      <text x="301" y="109">0</text>
+      <text x="523.816" y="59" font-style="italic">x</text>
+      <text x="502.696" y="178" font-style="italic">2j − y</text>
+      <text x="685" y="165" font-style="italic">2j</text>
+      <text x="867.304" y="178" font-style="italic">2j + y</text>
+    </g>
+    <text x="78" y="145" fill="#136566">Primary interval  <tspan font-style="italic">v</tspan></text>
+    <text x="78" y="181" fill="#93431f">Partner interval  <tspan font-style="italic">w</tspan></text>
+  </g>
+</svg>

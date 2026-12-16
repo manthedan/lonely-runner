@@ -2,7 +2,8 @@
 
 | Result | Statement | Status |
 | --- | --- | --- |
-| [Lonely Runner](#a-two-percent-gain-in-the-lonely-runner-problem) | A two-percent gain over the elementary distance bound for integer velocities | [Verified in Lean 4](docs/verification.md) |
+| [Lonely Runner, 2% gain](#a-two-percent-gain-in-the-lonely-runner-problem) | A two-percent gain over the elementary distance bound for integer velocities | [Verified in Lean 4](docs/verification.md) |
+| [Lonely Runner, 5.5% gain](gain55-preprint/) · [PDF](gain55-preprint/gain55.pdf) | For $`n\ge2`$ distinct positive integer speeds, simultaneous clearance from a stationary observer exceeds $`0.5275/n`$ for more than $`10^{-14}`$ of a unit period. | Computational preprint for independent review. [Lean](gain55-preprint/lean/) covers $`2\le n\le 8`$ and selected steps of the general argument. |
 | [Alternating groups of odd degree](odd-normal-coverings/) | $`\liminf_{n\to\infty,\ n\ \mathrm{odd}}\gamma(A_n)/n=4/15`$ | Preprint with [1,265 checked inequalities](odd-normal-coverings/check.py) |
 | [Exact values for alternating groups](odd-normal-coverings-exact/) | $`\gamma(A_n)=4n/15+2`$ for all sufficiently large odd multiples of 15, with a classification of minimum covers by maximal subgroups | Preprint building on the odd-degree bound |
 | [Symmetric groups of even degree](even-normal-coverings/) | $`\gamma(S_n)=n(1-1/q)/4+2`$ for all sufficiently large even $`n`$ with least odd prime factor $`q`$ and $`n\ne 2q`$ | Proposed theorem with [checked prime estimates](even-normal-coverings/primes.py) |
@@ -52,6 +53,6 @@ The script fetches the needed Mathlib cache, builds the project, checks the four
 
 ## Credit and license
 
-AI systems generated the argument, formalization and exposition under human direction. The Lonely Runner proof builds on [Hu and Jing](https://arxiv.org/abs/2610.23790) and uses [Ali Uyar's Lean modules](LonelyRunner/) under their [original MIT license](LonelyRunner/LICENSE). We welcome independent review of the paper and its correspondence with the formal statements.
+AI systems generated the argument, formalization and exposition under human direction. The two-percent proof builds on [Hu and Jing](https://arxiv.org/abs/2610.23790) and uses [Ali Uyar's Lean modules](LonelyRunner/) under their [original MIT license](LonelyRunner/LICENSE). We welcome independent review of the paper and its correspondence with the formal statements.
 
-The [MIT license](LICENSE) covers the project’s code only. The manuscript, PDF, README and prose documentation are outside that grant.
+The [MIT license](LICENSE) covers the project’s code only. The manuscript, PDF, README and prose documentation are outside that grant. The 5.5% preprint includes its own [code license](gain55-preprint/LICENSE) and [credits](gain55-preprint/docs/provenance.md).

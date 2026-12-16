@@ -1,0 +1,58 @@
+import Gain55.Bounds
+
+/-!
+Partial formal companion for the 5.5 percent computational preprint.
+
+The conclusion for at most eight speeds is unconditional. For larger sets
+we prove necessary conditions for a putative counterexample. The analytic
+profiles, lattice estimates and Euler comparison remain outside this library.
+-/
+
+open MeasureTheory
+noncomputable section
+namespace LonelyRunner.Gain55
+open DoubleGap DoubleGap.CommonShift
+
+variable {V : Finset ℕ}
+
+/-- The actual radius, with no defined abbreviation for distance or good time. -/
+theorem up_to_eight (h2 : 2 ≤ V.card) (h8 : V.card ≤ 8) (hp : ∀ v ∈ V, 0 < v) :
+    1/100000000000000 <
+      volume.real {t ∈ Set.Icc (0:ℝ) 1 | ∀ v ∈ V,
+        211/(400*V.card) < |(v:ℝ)*t - (round ((v:ℝ)*t) : ℝ)|} :=
+  small_case h2 h8 hp
+
+/-- Equations (10) and (13), including the retained overlap, for every power.
+In this file n is the real scale N in the paper. -/
+def power_estimates (n : ℝ) (V : Finset ℕ) (p k : ℕ) : Prop :=
+  let A := mult (p^(k+1)) V
+  let C := charge n V A
+  let q := fracN n A
+  let a := fracN n (exc (p^(k+1)) V)
+  let R := S n V p (k+1)
+  a - 0.055 + excess n A - 2 * holes n V ≤ R ∧
+  R ≤ p / ((p:ℝ)-1) * a^2 ∧
+  a + 0.055 - min (2*C + 2*J n V) (C + 2*J n V + p*q/(4*((p:ℝ)-1))) -
+    4*holes n V ≤ R ∧
+  max 0 (C - 0.055 + J n V - holes n V) ≤ excess n A
+
+/-- What follows from the small-measure hypothesis in §§2,4.
+This is a necessary condition. It does not assert that the hypothesis
+is impossible for arbitrary cardinality. -/
+theorem necessary (hv : 2 ≤ V.card) (hp : ∀ v ∈ V, 0 < v)
+    (hl : volume.real {t ∈ Set.Icc (0:ℝ) 1 | ∀ v ∈ V,
+      211/(400*V.card) < |(v:ℝ)*t - (round ((v:ℝ)*t) : ℝ)|} ≤ 1/100000000000000) :
+    let n := scale V
+    9 ≤ V.card ∧ Almost n V ∧
+      (∃ G : ℕ, Core n V G ∧ ∀ p : ℕ, p.Prime →
+        ∃ k : ℕ, p^k ∣ G ∧ fracN n (exc (p^k) V) ≤ 0.063 ∧
+          fracN n (mult (p^(k+1)) V) < 1/(p:ℝ) + 0.118) ∧
+      (∀ p k : ℕ, p.Prime → power_estimates n V p k) := by
+  have H := almost_of_small hv hp hl
+  obtain ⟨G,hG⟩ := H.core
+  refine ⟨?_,H,⟨G,hG,fun _ h => H.first_power hG h⟩,fun p k h => ?_⟩
+  · by_contra! h
+    exact (not_lt.mpr hl) (up_to_eight hv (by omega) hp)
+  · exact ⟨H.shift_lower h k,H.shift_upper h k,H.shift_retained h k,H.mult_excess _⟩
+
+end LonelyRunner.Gain55

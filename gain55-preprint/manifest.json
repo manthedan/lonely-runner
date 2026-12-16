@@ -1,0 +1,441 @@
+{
+  "format_version": 1,
+  "title": "A 5.5 percent gain in the Lonely Runner problem",
+  "date": "2026-12-16",
+  "credit": "Lonely Runner project",
+  "publication_type": "computational preprint",
+  "status": "for independent review",
+  "ai_generated_under_human_direction": true,
+  "independent_peer_review": false,
+  "fully_formalized": false,
+  "priority_claim": false,
+  "entrypoints": {
+    "summary": "README.md",
+    "manuscript": "gain55.md",
+    "pdf": "gain55.pdf",
+    "review": "docs/referee-guide.md",
+    "provenance": "docs/provenance.md",
+    "code_license": "LICENSE",
+    "third_party_license": "lean/LonelyRunner/LICENSE"
+  },
+  "claim": {
+    "domain": "V is a finite set of n distinct positive integer speeds. The stationary observer is excluded. All positions coincide at t=0.",
+    "n_min": 2,
+    "time": "R/Z with normalized Lebesgue measure",
+    "distance": "minimum distance of v*t to an integer",
+    "quantifier": "for all V",
+    "event": "min_{v in V} ||v*t|| > 211/(400*n)",
+    "radius_times_n": {
+      "numerator": 211,
+      "denominator": 400
+    },
+    "event_measure": {
+      "operator": ">",
+      "numerator": 1,
+      "denominator": 100000000000000
+    },
+    "gain_over_one_over_2n": {
+      "numerator": 211,
+      "denominator": 200
+    },
+    "solves_full_conjecture": false
+  },
+  "commands_from_package_root": {
+    "integrity": [
+      "python3",
+      "scripts/check_package.py"
+    ],
+    "primary": [
+      "bash",
+      "gain55/verify.sh",
+      "--check"
+    ],
+    "alternative_geometry": [
+      "bash",
+      "review/check.sh"
+    ],
+    "alternative_scalar": [
+      "uv",
+      "run",
+      "--no-project",
+      "review/arb_check.py"
+    ],
+    "critical_row": [
+      "uv",
+      "run",
+      "--no-project",
+      "review/arb_check.py",
+      "--row",
+      "234"
+    ],
+    "lean_replay": [
+      "bash",
+      "lean/verify.sh",
+      "--replay"
+    ],
+    "lean_fresh_after_replay": [
+      "bash",
+      "lean/verify.sh",
+      "--skip-cache",
+      "--fresh"
+    ],
+    "pdf_check": [
+      "uv",
+      "run",
+      "--no-project",
+      "scripts/build_paper.py",
+      "--check"
+    ],
+    "parallel_primary": [
+      "bash",
+      "gain55/verify.sh",
+      "--check",
+      "--jobs",
+      "8"
+    ],
+    "gpu_primary": [
+      "bash",
+      "gain55/verify.sh",
+      "--check",
+      "--jobs",
+      "12",
+      "--gpu"
+    ],
+    "gpu_audit": [
+      "bash",
+      "gain55/verify.sh",
+      "--check",
+      "--jobs",
+      "12",
+      "--gpu-audit"
+    ]
+  },
+  "primary": {
+    "scope": "Finite inequalities and coverage of parameter rectangles. The mathematical reductions are proof obligations outside this computation.",
+    "parameters": "gain55/boxes.txt",
+    "profiles": "gain55/data.py",
+    "transcript": "gain55/results.txt",
+    "transcript_line_count": 510,
+    "arithmetic": "Integers, rationals and directed rational enclosures. Signed overflow traps and assertions required.",
+    "expected": {
+      "profile_tests": 19,
+      "point_line_incidences": 19154624,
+      "rising_edges": 8408840,
+      "finite_integer_range_inclusive": [
+        9,
+        2215
+      ],
+      "continuous_N_min": 2100,
+      "mixed_continuous_upper_millionths": [
+        9247,
+        4085,
+        1387,
+        239,
+        7435
+      ],
+      "low_continuous_upper_millionths": 401410,
+      "low_finite_upper_millionths": 398650,
+      "rectangles": 472,
+      "comparisons": 463,
+      "geometric_exclusions": 9,
+      "minimum_gap_millionths": 90,
+      "critical_row_1_based": 234,
+      "critical_rectangle_millionths": {
+        "J": [
+          23125,
+          23437
+        ],
+        "low_mass": [
+          20000,
+          25000
+        ]
+      },
+      "critical_lower_millionths": 132445,
+      "critical_upper_millionths": 132355
+    },
+    "raw_lattice_totals": {
+      "count": 13242,
+      "rows": 2207,
+      "row_format": "n mixed_0 mixed_1 mixed_2 mixed_3 mixed_4 low_numerator, ascending n, ASCII integers separated by one space, LF",
+      "sha256": "edd1b8e615bf044d675976e6d24f98aeeb70c7f0596a3d6791dfbda471e84c6f",
+      "checksum_path": "gain55/lattice.sha256"
+    },
+    "optional_cuda": {
+      "source": "gain55/lattice.cu",
+      "scope": "Finite lattice sums in (20a,b). The CPU performs the outer low sort, continuous bounds, profile tests and scalar checks.",
+      "comparison": "CPU and GPU equal on every unrounded total",
+      "required_for_paper": false
+    }
+  },
+  "alternative": {
+    "scope": "Same project and mathematical reductions. Separate numerical implementations use the shared profile and parameter data.",
+    "arb": {
+      "path": "review/arb_check.py",
+      "dependency": "python-flint==0.8.0",
+      "precision_bits": 160,
+      "comparisons_confirmed": 463,
+      "critical_upper_before_rounding": "0.132354497824275983281404452135361056838067052 +/- 2.32e-46"
+    },
+    "geometry": {
+      "mesh_denominator": 4200,
+      "profile_tests": 19,
+      "finite_integer_range_inclusive": [
+        9,
+        2215
+      ],
+      "mixed_continuous_upper_millionths": [
+        9191,
+        4055,
+        1374,
+        235,
+        7388
+      ],
+      "low_continuous_upper_millionths": 402236,
+      "mixed_finite_correction_millionths": [
+        40822,
+        20584,
+        4926,
+        2210,
+        30749
+      ],
+      "low_finite_upper_millionths": 394759
+    }
+  },
+  "lean": {
+    "formalization": "partial",
+    "version": "4.34.0",
+    "mathlib": "5ed2965256430c3649e86755f9576b54eca72435",
+    "entry": "lean/Gain55.lean",
+    "statement_tests": "lean/Verify.lean",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_replay": "passed",
+    "fresh_kernel_replay": "passed",
+    "theorems": [
+      {
+        "name": "LonelyRunner.Gain55.up_to_eight",
+        "scope": "measure conclusion for 2 <= n <= 8"
+      },
+      {
+        "name": "LonelyRunner.Gain55.necessary",
+        "scope": "necessary conditions assuming event measure <= 10^(-14), including (10), (11), (13)"
+      }
+    ],
+    "outside_scope": [
+      "general interval pairing and profile inequalities",
+      "weighted prime caps",
+      "lattice computations",
+      "graph selection and Euler product argument",
+      "general contradiction"
+    ]
+  },
+  "tested": {
+    "platform": "Linux x86_64",
+    "primary_compilers": [
+      "GCC 13.3.0 with OpenMP and UBSan",
+      "Clang 22.1.4 without OpenMP"
+    ],
+    "python": [
+      "3.11.15",
+      "3.12.3"
+    ],
+    "pdf_toolchain": [
+      "pypandoc-binary==1.17",
+      "typst==0.15.2"
+    ],
+    "cuda": {
+      "model": "NVIDIA GeForce RTX 3090",
+      "toolkit": "12.8.93",
+      "compute_sanitizer": [
+        "memcheck",
+        "synccheck",
+        "initcheck"
+      ]
+    }
+  },
+  "dependencies": [
+    {
+      "output": "(4),(4a),(5)",
+      "sections": [
+        2,
+        3
+      ],
+      "inputs": [
+        "(1)",
+        "(2)",
+        "interval pairing"
+      ]
+    },
+    {
+      "output": "(6),(7),(16),(18)",
+      "sections": [
+        3,
+        5,
+        9
+      ],
+      "inputs": [
+        "(3)",
+        "(36)",
+        "(37)",
+        "(38)",
+        "gain55/data.py"
+      ]
+    },
+    {
+      "output": "(10),(11),(13)",
+      "sections": [
+        2,
+        4
+      ],
+      "inputs": [
+        "(1)",
+        "(8)",
+        "unit shifts"
+      ]
+    },
+    {
+      "output": "(14),(17),(19)",
+      "sections": [
+        4,
+        5
+      ],
+      "inputs": [
+        "(4)",
+        "(5)",
+        "(9)",
+        "(10)",
+        "(13)",
+        "(16)",
+        "(18)"
+      ]
+    },
+    {
+      "output": "(20a),(20b)",
+      "sections": [
+        10
+      ],
+      "inputs": [
+        "(6)",
+        "(7)",
+        "lattice transport"
+      ]
+    },
+    {
+      "output": "(26)",
+      "sections": [
+        6
+      ],
+      "inputs": [
+        "(4)",
+        "(6)",
+        "(7)",
+        "(11)",
+        "(14)",
+        "(19)",
+        "(20a)",
+        "(20b)"
+      ]
+    },
+    {
+      "output": "(29),(34)",
+      "sections": [
+        7
+      ],
+      "inputs": [
+        "(26)",
+        "(27)",
+        "(28)",
+        "Euler product comparison"
+      ]
+    },
+    {
+      "output": "contradiction",
+      "sections": [
+        8
+      ],
+      "inputs": [
+        "(29)",
+        "(34)",
+        "(35)",
+        "gain55/boxes.txt"
+      ]
+    }
+  ],
+  "hash_scope": "SHA-256 of each bundled file except manifest.json, relative to the package root.",
+  "sha256": {
+    ".gitattributes": "3131783d82f971e1a661deab7c0888410a6cdf225968b5a0989816e70a1878c6",
+    ".gitignore": "0e1b71d3d7444178bd3d7bbe609f6b8876f068ed7d632113421fd235bb8087f8",
+    "LICENSE": "db174ddfbb67d8e8e3fd7dcaf9ac8fb5c3d81899feb588032569351e2b56017d",
+    "README.md": "eda6aceac362a902bc980e3fec0c529b1b9d75f24e4d4cd39c39540a050e8fd5",
+    "docs/overlap.md": "fdb7975a743ea140d2a99a685eccb0c6b85d50bf941b51b5cc440f0b21a9eb73",
+    "docs/provenance.md": "0a9166feafb1e2bfa0a87ca73cd52ff6e7bcaf02138483a21dc94d1451c5c669",
+    "docs/referee-guide.md": "950ab48180ef59f7430d69c98200c73863bb7c7cc1fb9253dc4f83d7d848387c",
+    "figures/pairing.svg": "3e26acda9afee1d1e9c9976c759bde85275efebb0b238fd7a756dc315d8b2c2d",
+    "gain55/README.md": "0d47274cce25e011c2ea16bb74084785f3255ef6fa3f4140a3d4a76f24bfb6e8",
+    "gain55/boxes.txt": "9010765aabd4e0888eb4627860e2086bde95c6ecdb1ee26dd5f6250e351eca07",
+    "gain55/data.py": "6ddf7a70d857e3bb9de7d2c67aa0c14e7abcca0450d6a2d4eb0c8779b42da046",
+    "gain55/grids.cpp": "797a24d5624460efa080e16277cdc74af9a09d038091cf05470950460dddd0bc",
+    "gain55/lattice.cu": "29ebc9d503b22fd34d82204c376187400ec6f54a1029fadad9b355e9cd66672b",
+    "gain55/lattice.sha256": "53a2f388ceff73a18a1bb77ad8a6c66af72484fa4b2f37bb7afb07f09da7285a",
+    "gain55/low.cpp": "de16cbc171b17658fffe9e67c9afa5c5ae70672b393c078a63591699b4bd013c",
+    "gain55/parallel.py": "4b950fe04622f94d27dc1b65f5ba2875e1b2c0031fa57741f97a78240bd00fe4",
+    "gain55/profiles.cpp": "ebbc538689df434496543e172d9db1455630ce4e6579e208f45e41e7466c6b50",
+    "gain55/profiles.py": "78c95aaced0ca2d57693636160e78dd394ab5227582ead12a5b4ba10998084b3",
+    "gain55/results.txt": "1b418764ddd8f5b8cf3b79b7f0cbbe623df012b2bb60b8e63f46612351b2e2ca",
+    "gain55/scalar.py": "c9a814d26d1b84617c671f62f695272a26cc0b6b5a4fcc9ea485e8d279a25ce5",
+    "gain55/sizes.hpp": "434b8c75c18c2ff2ef4a64f636f08840cadc417924f83a71522d240444af80c6",
+    "gain55/verify.sh": "7374a866688f5501d50ab2a78b032a40cd1a1bf126fe9b6329466189e0dd8f2a",
+    "gain55.md": "f75e3d274d7229a7259c98887df29da4acdf4ba44d5aab84616359b2753a3014",
+    "gain55.pdf": "a480e6981833a9eb3d91028f98c370b22bfe6bcbb5aecd62e47345c7ad141c4f",
+    "lean/DoubleGap/ArithCore.lean": "2b2a3fddeb9b7069967f9fa084b2e651d5d23db214246f7ef0a0cf3ff7f1bda8",
+    "lean/DoubleGap/ArithMerge.lean": "9b5b64fa7a8af8d2961e3c4e76ad8095cf394ea69ed272cf56ef78d2f03655b7",
+    "lean/DoubleGap/ArithShift.lean": "ac8a149561d35309a8f0dc81d287a04d660a85f97c17616e336ca09bec95af21",
+    "lean/DoubleGap/Expansion.lean": "78da8b4b9dd10f363fde0829448ebbed4860bf35a42c9c85acb0113ffa865354",
+    "lean/DoubleGap/Grid.lean": "0e9a97c89daa3c7ed1d37d33a5726f6844052ed32289cd0f975796b20ccc0417",
+    "lean/DoubleGap/Saw.lean": "1e42efc5fc267b5b0c16170fa009bed4d55f56c267ede1b93c3d0b4ffcd3f811",
+    "lean/DoubleGap/Setup.lean": "7ef817d196244237ddd49be44a258b3191bc64622b8b0770c5f8e86d1f0afa57",
+    "lean/DoubleGap/Shift.lean": "e6fdb30b0569a0a146f24475c1466687de355c1df77cdbf647237f2dc1ac2990",
+    "lean/DoubleGap/ShiftCore.lean": "710b0130ddc9942cfc1d11649b6a0692540e84992db816f6f9a73311618cf289",
+    "lean/DoubleGap/ShiftGrid.lean": "5cc432ace6acdc97067b1ea654b7297954316d3056d6606022188bef8ae45cd0",
+    "lean/DoubleGap/ShiftMeasure.lean": "e218a395474598dcc0368384ea56b68b3089ab9693b90dd9b32b4e63915fee6b",
+    "lean/DoubleGap/Tents.lean": "6c5c08af4f2edaf9bd9e355a2514b16777df7de8d2d15bbd9f9a75a7aa648994",
+    "lean/Gain55/Bounds.lean": "f65035fd2475022cebc4452e0ecfa8247476b462f782fd943272c55db10fc346",
+    "lean/Gain55/Core.lean": "ad5088c3a9d4941207164668c3eefa827abfbff0c2ea824b869be753eb8e273a",
+    "lean/Gain55/Merge.lean": "f6c30d3135eeeda857bbf952c4daee62686df19ed13db5aa7d2f60baf1ac5cff",
+    "lean/Gain55/Overlap.lean": "c6fb1332882ec4bf79f5980a6636e458b2cc873feedb9cb01e00a61588137133",
+    "lean/Gain55/Projection.lean": "8d55581faf60593fb9155bf6c1eb0042db9b09e03137f3826247f0814dd7ea5d",
+    "lean/Gain55/Setup.lean": "78f66767c490b96f55b6892c17fe3740f9fa636d46b2c0081483bb48b2ff2f3b",
+    "lean/Gain55/Small.lean": "a48e4807063e52cc79a45ba25fcdc9a373d2a621a54ef665cde8a013e64c6ed1",
+    "lean/Gain55/Statistic.lean": "ec0ce7ac8eea2d5ce8113e37a5c299e40c5f1af3b82215476772ab98c37e1fbf",
+    "lean/Gain55.lean": "af6a7ada4b9825e12280b521aab35a611e5efb8f5ef8ef427170dd105d5bb815",
+    "lean/LonelyRunner/Bounds.lean": "087990b850cc2f5e20efc69c097a86eb9bbd7df95208ad63271ed8a6bef18a7b",
+    "lean/LonelyRunner/Circle.lean": "c504962302d26d6370aa7fc9f92f95a561b444cb860421a433d0470fda640b23",
+    "lean/LonelyRunner/Dilation.lean": "244c2bd6cfc2e5b8af7a013d3cddc6fc7c8b4d11c0783b427d07f824dc97789e",
+    "lean/LonelyRunner/Fourier.lean": "c116abb2ad4d13c516d51890dd864c54b6ca6617b7eedc7a9b71ffbd53cc2876",
+    "lean/LonelyRunner/LICENSE": "6a0e2377289c131710aafb8a45f6b487c393bf97a425261bc1c23dd50a5b66de",
+    "lean/LonelyRunner/Multiplicity.lean": "c34675691505a55bec775e3eb49dbe137424e8e8e7dbc956cb60be476e2bc30b",
+    "lean/LonelyRunner/Overlap.lean": "db6b0241534ba4e92429b9e26de323ba3f1afa7658c0cd215a712b5fd25e548e",
+    "lean/LonelyRunner/Periodization.lean": "0eec3dd18949f0f84619720246c6b0b06822c4489f1a88dd24eef458168b092f",
+    "lean/LonelyRunner/Sawtooth.lean": "8c4c303d7bddf6c8749d783189cbee821f22e00e46f27c5302d91908341cf46c",
+    "lean/LonelyRunner/SparseCertificate.lean": "759e29f42927ebf0eb0b3109dd6c5e552419f4789f5b38ace540e6e3524c6709",
+    "lean/LonelyRunner/TwoRadius.lean": "e5d93254e0c4d5d89d9d97955f56ed61630425ad175d49f62d443345d3201330",
+    "lean/README.md": "319bac46c57e58f414e4560aa9eca12a908ea98b16338b9565bae0275356336c",
+    "lean/Verify.lean": "dc9398469ef3887ed22c7fe1bd1e05619cb0d94a65f04e6fcf8994845ebe4822",
+    "lean/lake-manifest.json": "ea86b94d6c4b2f3e3de5f1d707304a512443a071e7ca731caab442bc37393c6a",
+    "lean/lakefile.toml": "8bd4ed67cf3dd7e47f5f162b060f47c643c4f4233021e0919197919fd3588fad",
+    "lean/lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lean/verify.sh": "e76c0cb9976c6046694358a17deaa57ba7e3a0dc22238b7682d6909cda061d4a",
+    "review/README.md": "cb9a3433db2e287185e1ce6c1f56b713d0afcbea3c6d11f76436a208d9f6d97d",
+    "review/arb_check.py": "241bf667018ba7c664ba5aca1ed1a68a74a54fedb1e140871e8c188758044ae1",
+    "review/arrangement_check.cpp": "31ffb6555ffc502cdda0295361dfe1fbf7932605de8f8e9d2573a186b410090a",
+    "review/check.sh": "e43afb86b1f595ec4a150e179da50a10656ffa6810bb55b1c9e310765010db97",
+    "review/lattice_check.cpp": "76418b07f340dc513e56c0a17e1c7cc42e94bf40ebf3488433aceeaabc56b950",
+    "review/profile_check.py": "148f7108db811f8d297e770ab489eb1cdf4914bf1f748a2a36b83e0ae84e2d2c",
+    "scripts/build_paper.py": "6d61558b4021d5353541a2d511c832f3aebb8602d0ccdecf0160def5f6c9a126",
+    "scripts/check_package.py": "d1ac00b9c6b6444d25e28476ed8143b00c76b554645eb6ef3b5c9982358c92d1",
+    "scripts/style.typ": "1ab654a29d150fafcc3b8e1ce80fa9428c831148214094eb8e5dd0652ac20e61"
+  }
+}

@@ -23,6 +23,7 @@ CHAPTERS = {
     "coprime-five-plus/triangles.md",
     "coprime-four/triangles.md",
     "coprime-middle/compact.md",
+    *(f"coprime-rough/{name}.md" for name in ("local", "estimates")),
     "coprime-seventeen/bounds.md",
     "coprime-seventeen/lattice.md",
     "coprime-seventeen/split.md",

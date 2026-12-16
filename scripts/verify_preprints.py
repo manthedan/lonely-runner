@@ -158,6 +158,16 @@ CHECKS = {
             "Checked 81512966 graphs with 1145 distinct matrices",
         ],
     ),
+    "coprime-rough/check.py": (
+        [],
+        [
+            "Checked triple costs 312084547863/36176000000",
+            "Checked triple costs 819/160",
+            "Checked seven iterations, prime sum below 169/20000 target 1/10000000",
+            "Checked seven iterations, prime sum below 21/5000 target 3/100000000",
+            "Checked local and near-equality bounds",
+        ],
+    ),
     "sum-free-stability/check.py": (
         [],
         [

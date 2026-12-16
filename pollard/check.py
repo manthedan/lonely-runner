@@ -1,7 +1,6 @@
 """Exact consistency checks for the capped convolution theorem."""
-from functools import cache
 from itertools import combinations_with_replacement
-from math import comb, factorial, prod
+from math import comb, prod
 from random import Random
 
 
@@ -83,13 +82,12 @@ def score(counts, t):
     return sum(min(t, v) for v in counts)
 
 
-fact = cache(factorial)
-
-
 def determinant(a, b, t):
     k, m = a - t, b - t
-    num = prod(fact(k+m+i)*fact(i) for i in range(t))
-    den = prod(fact(k+i)*fact(m+i) for i in range(t))
+    # Cancel k! term by term before forming the two large products:
+    # (k+m+i)! i! / ((k+i)! (m+i)!) = C(k+m+i,k) / C(k+i,k).
+    num = prod(comb(k+m+i, k) for i in range(t))
+    den = prod(comb(k+i, k) for i in range(t))
     result, rem = divmod(num, den)
     assert rem == 0
     return result

@@ -34,7 +34,7 @@ struct Table {
     void polynomial() {
         const int q=P*P*(P<17 ? P : 1), K=(k*q+n-1)/n;
         assert(0<K && K<q);
-        vector<int> c(q+K+1);
+        vector<short> c(q+K+1);  // 0 <= c[i] < P < 67
         c[0]=1;
         for (int j=1; j<=K; ++j)
             for (int i=j; i>0; --i) {
@@ -112,17 +112,18 @@ struct Table {
                 dest[a*m+b].direct[f]=fold(row[index(a,b,f,0)].corner);
                 dest[a*m+b].reverse[f]=fold(row[index(b,a,f,0)].corner);
             }
-        vector<int> seeds(size), box(size), values(size);
+        vector<int> box(size);
+        // Relax in place. Starting at zero, every update only increases
+        // a lower bound; the full verification below is independent of
+        // both update order and convergence.
         for (int pass=0; pass<80; ++pass) {
             bool changed=false;
             for (int a=n; a>=0; --a) for (int b=n; b>=a; --b) {
-                int i=4*(a*m+b);
-                int *x=&box[i];
+                int i=a*m+b;
+                int *x=&box[4*i];
                 for (int j=0; j<4; ++j) {
-                    int v=seeds[i+j];
-                    if (b<n) v=max(v,x[4+j]);
-                    if (a<b) v=max(v,x[4*m+j]);
-                    x[j]=v;
+                    if (b<n) x[j]=max(x[j],x[4+j]);
+                    if (a<b) x[j]=max(x[j],x[4*m+j]);
                 }
                 // Across the diagonal the two neighboring boxes are
                 // transposes. A diagonal seed also implies its transpose.
@@ -131,43 +132,43 @@ struct Table {
                 x[1]=max(x[1],x[3]);
                 x[0]=max({x[0],x[1],x[2]});
                 int loss=a+b-n;
-                for (int j=0; j<4; ++j) {
-                    int v=max(0,x[j]+loss+(j==0 ? -t : j==3 ? t : 0));
-                    changed|=values[i+j]!=v;
-                    values[i+j]=v;
-                }
+                int u=x[0]+loss-t, v=x[1]+loss, w=x[2]+loss, z=x[3]+loss+t;
+                auto put = [&](int j, int value) {
+                    assert(value<=n+t);
+                    changed|=box[j]<value;
+                    box[j]=max(box[j],value);
+                };
+                put(dest[i].direct[0],max(u,v));
+                put(dest[i].direct[1],max(w,z));
+                put(dest[i].reverse[0],max(u,w));
+                put(dest[i].reverse[1],max(v,z));
             }
             if (!changed) break;
-            // Iteration from zero is monotone; old seeds remain valid.
-            for (int a=0; a<=n; ++a) for (int b=a; b<=n; ++b) {
-                int i=a*m+b;
-                const int *v=&values[4*i];
-                for (int f=0; f<2; ++f) {
-                    int &u=seeds[dest[i].direct[f]];
-                    int &w=seeds[dest[i].reverse[f]];
-                    u=max({u,v[2*f],v[2*f+1]});
-                    w=max({w,v[f],v[f+2]});
-                }
-            }
         }
         vector<int> p(size);
-        for (int i=0; i<size; ++i) p[i]=values[fold(i)];
+        for (int a=0; a<=n; ++a) for (int b=a; b<=n; ++b)
+            for (int f=0; f<2; ++f) for (int g=0; g<2; ++g) {
+                int i=index(a,b,f,g);
+                p[i]=p[index(b,a,g,f)]=max(0,box[4*(a*m+b)+2*f+g]+row[i].loss);
+            }
         return p;
     }
 
     void verify() const {
         vector<int> p=candidate(), work(size);
         // Verify directly. Compute the minimum slack over each lower box.
-        for (int i=0; i<size; ++i) {
-            assert(p[i]==p[swap_inputs(i)]);
-            assert(max(0,row[i].loss)<=p[i] && p[i]<=row[i].ceiling);
-            int &x=work[i];
-            x=p[i]-row[i].loss;
-            if (i%m>0) x=min(x,work[i-1]);
-            if ((i%plane)/m>0) x=min(x,work[i-m]);
-            if ((i/plane)%2) x=min(x,work[i-plane]);
-            if (i>=2*plane) x=min(x,work[i-2*plane]);
-        }
+        for (int f=0; f<2; ++f) for (int g=0; g<2; ++g)
+            for (int a=0; a<=n; ++a) for (int b=0; b<=n; ++b) {
+                int i=index(a,b,f,g);
+                assert(p[i]==p[index(b,a,g,f)]);
+                assert(max(0,row[i].loss)<=p[i] && p[i]<=row[i].ceiling);
+                int &x=work[i];
+                x=p[i]-row[i].loss;
+                if (b) x=min(x,work[i-1]);
+                if (a) x=min(x,work[i-m]);
+                if (g) x=min(x,work[i-plane]);
+                if (f) x=min(x,work[i-2*plane]);
+            }
         for (int i=0; i<size; ++i) {
             int j=row[i].corner;
             assert(p[i]<=work[j] && p[i]<=work[swap_inputs(j)]);

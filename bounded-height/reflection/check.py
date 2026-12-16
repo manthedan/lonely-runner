@@ -123,7 +123,7 @@ def replay(workers):
     with tempfile.TemporaryDirectory() as folder:
         def compile_table(name):
             exe = Path(folder)/name
-            subprocess.run(['c++', '-O3', str(ROOT/(name+'.cpp')), '-o', str(exe)], check=True)
+            subprocess.run(['c++', '-O3', '-march=native', str(ROOT/(name+'.cpp')), '-o', str(exe)], check=True)
             return exe
 
         rows = (ROOT/'ordinary.txt').read_text().splitlines()

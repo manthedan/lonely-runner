@@ -26,6 +26,20 @@ jobs:
         working-directory: bounded-height/${{ matrix.directory }}
         run: python3 -IB check.py
 
+  coprime-sums:
+    name: Check coprime-sum certificates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Replay the prime tests and unit bounds
+        run: |
+          for paper in coprime-three coprime-four coprime-five-plus coprime-finite-primes/units; do
+            (cd "$paper" && python3 -IB check.py)
+          done
+
   finite-moduli:
     name: Replay modulus ${{ matrix.modulus }}
     if: github.event_name == 'workflow_dispatch'

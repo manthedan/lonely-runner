@@ -13,6 +13,7 @@ The normal covering number $`\gamma(G)`$ is the minimum number of proper subgrou
 
 | Result | Statement | Status |
 | --- | --- | --- |
+| [All large odd degrees divisible by three](primitive-differences/alternating.md#1-result) | A four-case formula for $`\gamma(A_n)`$. For every prime $`q>3`$, $`\gamma(A_{3q})=q-1`$. For large odd $`n=3m`$ with $`m`$ composite and prime to three, $`\gamma(A_n)=m-m/q+2`$ where $`q`$ is the least prime divisor of $`m`$. | Preprint, with a [finite check](primitive-differences/small.py) in degrees 15, 21 and 33 |
 | [Alternating groups of odd degree](odd-normal-coverings/) | $`\liminf_{n\to\infty,\ n\ \mathrm{odd}}\gamma(A_n)/n=4/15`$ | Preprint with [1,265 checked inequalities](odd-normal-coverings/check.py) |
 | [Exact values for alternating groups](odd-normal-coverings-exact/) | $`\gamma(A_n)=4n/15+2`$ for all sufficiently large odd multiples of 15, with a classification of minimum covers by maximal subgroups | Preprint building on the odd-degree bound |
 | [Coprime sums and alternating groups](coprime-six/) | If $`\gcd(n,6)=1`$, a subset of $`\mathbb Z/n\mathbb Z`$ avoiding $`x,y,x+y`$ with $`\gcd(x,y,n)=1`$ has density at most $`2/5`$. For all sufficiently large $`n`$ with least prime divisor 5, $`\gamma(A_n)=(3n+5)/10`$. | Computational preprint with an [integer checker](coprime-six/check.py) and an [independent replay](coprime-six/replay.py) |
@@ -23,6 +24,7 @@ The normal covering number $`\gamma(G)`$ is the minimum number of proper subgrou
 
 | Result | Statement | Status |
 | --- | --- | --- |
+| [Primitive differences](primitive-differences/) | For composite order $`m`$ with least prime factor $`q\to\infty`$, write $`k=m/q`$. When $`s/k\to\infty`$ and $`s/m`$ stays below one half by a fixed amount, an $`s`$-element set gives at least $`2s-k-o(k)`$ distinct primitive differences. | Preprint with a matching example and an inverse theorem |
 | [Orders divisible by two or three](coprime-thirds/) | Exact maximum sizes and all maximizers among sets avoiding $`x,y,x+y`$ with $`\gcd(x,y,n)=1`$. At order 63 the largest have 28 elements and come from four classes modulo nine. | Preprint with [averaging lemma](coprime-thirds/rank.md) and [exhaustive checks](coprime-thirds/extrema.cpp) through order 127 |
 | [A sharp matching bound](primitive-matching/) | Match two copies of the residues modulo $`n`$ with differences in a set of density $`\alpha`$, requiring $`\gcd(x,y,n)=1`$. At most a fraction $`(1-\alpha)^{\log P/\log(P/(P-1))}`$ need go unmatched, where $`P`$ is the smallest prime divisor. | Preprint with [rational checks](primitive-matching/check_matching.py) |
 | [Sharp stability](primitive-matching/matching-stability.md) | Near the maximum density $`2/3`$, the fraction of a coprime-sum-free set outside the multiples of two or three is doubly exponentially small in the reciprocal of the deficit. | Written proof |

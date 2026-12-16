@@ -40,6 +40,28 @@ jobs:
           python3 -IB check_transversal.py
           python3 -IB check_history.py
           python3 -IB check_unit_history.py
+          python3 -IB check_pair_history.py
+
+  five-counts:
+    name: Replay five-adic tables (${{ matrix.family }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [upper, missing, 01331-profile]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Run the count proof
+        if: matrix.family != '01331-profile'
+        working-directory: bounded-height/five-counts
+        run: python3 -IB check.py --replay ${{ matrix.family }} --workers 3
+      - name: Run the exceptional profile
+        if: matrix.family == '01331-profile'
+        working-directory: bounded-height/five-progressions
+        run: python3 -IB check_01331.py --replay
 
   coprime-sums:
     name: Check coprime-sum certificates

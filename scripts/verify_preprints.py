@@ -42,6 +42,39 @@ CHECKS = {
             "Verified 61440 inequalities.",
         ],
     ),
+    "bounded-height/five-progressions/check_pair_history.py": (
+        [], ["Contexts 44 arcs 96", "Verified 983040 inequalities. Denominator 110000000000000"],
+    ),
+    "bounded-height/five-progressions/check_01331.py": (
+        [], ["Verified 10 maximal pairs and one additional pair."],
+    ),
+    "bounded-height/five-progressions/descent/coefficients.cpp": (
+        [],
+        [
+            "20384 binary reductions",
+            "5000 omitted-cell patterns",
+            "462 degree profiles, prefix counts 94526 1063066 1484377 1232025 860623",
+            "1564606 row arrays, F 202064, U 130634",
+            "PASS",
+        ],
+    ),
+    "bounded-height/five-progressions/descent/grids.cpp": (
+        [],
+        [
+            "50 ordinary covers, 1200 extended",
+            "328 normalized transversals, 20043968 primary assignments",
+            "495735 terminal branches, 330796 inconsistent branches",
+            "20505533 direct packings, 1365 reordered packings, 4 congestion tests",
+            "PASS",
+        ],
+    ),
+    "bounded-height/five-counts/check.py": (
+        [],
+        [
+            "Verified 216 local minima and 25 digit tests.",
+            "Counts of sparse, ordinary, split upper and split missing profiles 4 56 3762 1600",
+        ],
+    ),
     "bounded-height/seven-powers/check.py": (
         [], ["Prime 7, center 3. Verified 53760 monotonicity tests and 86016 inequalities."],
     ),
@@ -291,6 +324,7 @@ EXCLUDED = {
     *(f"bounded-height/{directory}/{name}"
       for directory in ("large-primes", "with-seven")
       for name in ("check.py", "reverse.py", "verify.cpp")),
+    "bounded-height/five-counts/count5.cpp",  # Built by both count drivers in verify.yml.
     "bounded-height/order25/check.cpp",
     "bounded-height/order25/check.py",
     *(f"bounded-height/order35/{name}"

@@ -12,7 +12,8 @@ CHAPTERS = {
     "bounded-height/rows.md",
     "bounded-height/reflection/rows.md",
     "bounded-height/reflection/tail.md",
-    *(f"bounded-height/five-progressions/{name}.md" for name in ("history", "transversal", "unit-history")),
+    *(f"bounded-height/five-progressions/{name}.md"
+      for name in ("history", "transversal", "unit-history", "pair-history", "residual-01331")),
     "coprime-eleven/bounds.md",
     "coprime-eleven/lattice.md",
     "coprime-finite-primes/finite-prefix.md",

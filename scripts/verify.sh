@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Build the exact Lean statements. Optional checks replay the proofs.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -23,16 +22,16 @@ done
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 lean --version
 if [[ "$cache" == yes ]]; then
-  # Fetch just the transitive dependencies used by the two libraries and corollary.
-  modules=()
-  while IFS= read -r module; do
-    modules+=("$module")
-  done < <(awk '$1 == "import" && $2 ~ /^Mathlib\./ {print $2}' \
+  imports=$(awk '$1 == "import" && $2 ~ /^Mathlib\./ {print $2}' \
     ./*.lean DoubleGap/*.lean LonelyRunner/*.lean | LC_ALL=C sort -u)
-  if (( ${#modules[@]} == 0 )); then
+  if [[ -z "$imports" ]]; then
     echo "No Mathlib imports found." >&2
     exit 1
   fi
+  modules=()
+  while IFS= read -r module; do
+    modules+=("$module")
+  done <<< "$imports"
   lake exe cache get "${modules[@]}"
 fi
 

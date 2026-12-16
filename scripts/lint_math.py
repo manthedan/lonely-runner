@@ -45,26 +45,16 @@ DEPRECATED_FONT_RE = re.compile(
 
 
 def discover_markdown_files(paths: list[str]) -> list[Path]:
-    if paths:
-        result: list[Path] = []
-        for raw in paths:
-            p = Path(raw)
-            if p.is_dir():
-                result.extend(
-                    sorted(
-                        f
-                        for f in p.rglob("*.md")
-                        if not any(part in SKIP_DIRS for part in f.parts)
-                    )
-                )
-            else:
-                result.append(p)
-        return sorted(dict.fromkeys(result))
-    return sorted(
-        f
-        for f in ROOT.rglob("*.md")
-        if not any(part in SKIP_DIRS for part in f.parts)
-    )
+    files = set()
+    for path in map(Path, paths or [ROOT]):
+        if path.is_dir():
+            files.update(
+                f for f in path.rglob("*.md")
+                if not SKIP_DIRS.intersection(f.relative_to(path).parts)
+            )
+        else:
+            files.add(path)
+    return sorted(files)
 
 
 def relpath(path: Path) -> str:
@@ -226,7 +216,6 @@ def fix_inline_line(line: str) -> str:
     if pos < len(line):
         tokens.append(("text", line[pos:]))
 
-    # Convert simple raw $...$ spans in plain text to $`...`$
     raw_inline_re = re.compile(r"(?<!\\)(?<!\$)\$(?!\$|\s)([^$\n]+?)(?<!\s)(?<!\\)\$(?!\$)")
     out_parts: list[str] = []
     for kind, chunk in tokens:
@@ -241,7 +230,6 @@ def fix_inline_line(line: str) -> str:
 def fix_markdown(text: str) -> str:
     ends_with_nl = text.endswith("\n")
 
-    # 1. Convert standalone $$...$$ blocks (outside code fences) to ```math blocks
     lines = text.splitlines()
     stage1: list[str] = []
     in_fence = False
@@ -266,7 +254,6 @@ def fix_markdown(text: str) -> str:
         stage1.append(line)
         i += 1
 
-    # 2. Clean ```math blocks, ensure blank lines around them, and fix inline math outside fences
     out: list[str] = []
     in_fence = False
     fence_lang = ""
@@ -305,6 +292,8 @@ def fix_markdown(text: str) -> str:
         else:
             out.append(fix_inline_line(line))
 
+    if in_fence:
+        raise ValueError("unclosed fence")
     result = "\n".join(out)
     if ends_with_nl:
         result += "\n"
@@ -350,7 +339,7 @@ def lint_file(path: Path) -> tuple[list[str], list[tuple[str, str, int, str]]]:
                     if i < len(lines) and lines[i].strip() != "":
                         issues.append(f"{rp}:{i}: missing blank line after ```math block")
                     body = "\n".join(fence_buf)
-                    if any(l.strip() == "" for l in fence_buf):
+                    if not fence_buf or any(not line.strip() for line in fence_buf):
                         issues.append(f"{rp}:{fence_start}: blank line inside ```math block")
                     if DEPRECATED_FONT_RE.search(body):
                         issues.append(
@@ -375,9 +364,8 @@ def lint_file(path: Path) -> tuple[list[str], list[tuple[str, str, int, str]]]:
                 fence_buf.append(line)
             continue
 
-        # Non-fenced line checks
-        stripped_for_dd = re.sub(r"`[^`]*`", "", re.sub(r"\$`.*?`\$", "", line))
-        if line.strip() == "$$" or "$$" in stripped_for_dd:
+        plain = re.sub(r"`[^`]*`", "", re.sub(r"\$`.*?`\$", "", line))
+        if "$$" in plain:
             issues.append(f"{rp}:{i}: use fenced ```math block instead of $$")
 
         opens = len(re.findall(r"\$`", line))
@@ -388,6 +376,8 @@ def lint_file(path: Path) -> tuple[list[str], list[tuple[str, str, int, str]]]:
         is_table = line.strip().startswith("|") and line.strip().endswith("|")
         for m_in in re.finditer(r"\$`(.*?)`\$", line):
             inner = m_in.group(1)
+            if not inner:
+                issues.append(f"{rp}:{i}: empty inline math")
             if inner != inner.strip():
                 issues.append(f"{rp}:{i}: leading/trailing space in inline math {m_in.group(0)!r}")
             if "`" in inner:
@@ -404,10 +394,7 @@ def lint_file(path: Path) -> tuple[list[str], list[tuple[str, str, int, str]]]:
                 issues.append(f"{rp}:{i}: {err} in inline math {m_in.group(0)!r}")
             math_items.append((rp, "inline", i, inner))
 
-        # Strip $`...`$ and `...` to catch unprotected raw $
-        stripped = re.sub(r"\$`.*?`\$", "", line)
-        stripped = re.sub(r"`[^`]*`", "", stripped)
-        if re.search(r"(?<!\\)\$", stripped):
+        if re.search(r"(?<!\\)\$", plain):
             issues.append(f"{rp}:{i}: unprotected '$' outside $`...`$ inline math")
 
     if in_fence:
@@ -536,7 +523,6 @@ def main() -> int:
     mode.add_argument(
         "--check",
         action="store_true",
-        default=True,
         help="report issues without modifying files (default)",
     )
     mode.add_argument(
@@ -562,11 +548,16 @@ def main() -> int:
     args = parser.parse_args()
 
     files = discover_markdown_files(args.paths)
+    if not files:
+        parser.error("no Markdown files found")
     if args.fix:
         fixed = 0
         for path in files:
             orig = path.read_text(encoding="utf-8")
-            updated = fix_markdown(orig)
+            try:
+                updated = fix_markdown(orig)
+            except ValueError as exc:
+                parser.error(f"{relpath(path)}: cannot format: {exc}")
             if updated != orig:
                 path.write_text(updated, encoding="utf-8")
                 print(f"Fixed {relpath(path)}")
@@ -582,6 +573,8 @@ def main() -> int:
         all_math.extend(math_items)
 
     if args.mathjax:
+        if not all_math:
+            parser.error("no math expressions to validate with MathJax")
         all_issues.extend(validate_mathjax(all_math))
 
     if args.github_api:

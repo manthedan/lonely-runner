@@ -43,7 +43,7 @@ class Test {
       neighbors[i]=w&prim[i];
       w=((w<<1)&all)|(w>>(n-1));
     }
-    std::fill(mate,mate+n,-1);
+    std::ranges::fill(mate,-1);
     int deficit=0;
     for (int i=0;i<n;++i) {
       seen=0;

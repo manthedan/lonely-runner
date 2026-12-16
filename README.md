@@ -9,6 +9,7 @@
 | [Translated progressions](bounded-height/replacement.md) | With $`N`$ runners including the observer, the conjectured $`1/N`$ holds for all large $`N`$ if all but $`\eta N`$ positive speeds lie in $`h+g\{0,\dots,L\}`$ with $`h\ge0`$, $`g\ge1`$ and $`L\le(2+\eta)N`$, for an absolute $`\eta>0`$. The outliers can be arbitrarily large. | Preprint using [Dumitru and Nacu's stability theorem](https://hexagonmath.org/pdf/2612.01658v1#page=2) |
 | [Free denominators](bounded-height/branching.md) | At fixed height $`CN`$, one denominator near $`2N`$ or just above $`N`$ can certify the target if it divides no speed and its totient ratio is sufficiently close to one. | Written proof for independent review |
 | [Residue weights](bounded-height/) | Stability at height $`7N/3`$ under a hypothesis on the limiting speed density. The finite proofs allow full dependence modulo 25 or 35, respectively. The extension to unrestricted densities is open. | [Modulo 25](bounded-height/order25/) · [Modulo 35](bounded-height/order35/) · [Reduction](bounded-height/application.md) |
+| [All prime factors at least eleven](bounded-height/large-primes/) | The finite weighting argument works for every modulus coprime to $`210`$. At height $`7N/3`$ this removes all residue restrictions except at five and seven, where the limiting density may use divisibility. | Computational preprint with [183 checked tables](bounded-height/large-primes/check.py) and a [second verification](bounded-height/large-primes/reverse.py) |
 
 ## Normal covering numbers
 

@@ -168,6 +168,14 @@ CHECKS = {
             "Checked 81512966 graphs with 1145 distinct matrices",
         ],
     ),
+    "coprime-degrees/check.py": (
+        [],
+        [
+            "Sixth moments checked at cutoff 20000",
+            "Repeated intervals checked through 19999 total excess 156",
+            "Boundary margins checked",
+        ],
+    ),
     "coprime-42/check.py": (
         [],
         [

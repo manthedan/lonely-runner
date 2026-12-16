@@ -168,6 +168,18 @@ CHECKS = {
             "Checked 81512966 graphs with 1145 distinct matrices",
         ],
     ),
+    "coprime-42/check.py": (
+        [],
+        [
+            "Two layers passed, 3493 boxes",
+            "Score tables passed, 9 rows",
+            "Local product passed",
+            *(f"Cutoff {p} {d} passed after {k} rounds," for p, d, k in (
+                (29, 23, 76), (29, 29, 94), (41, 41, 59), (47, 59, 62),
+                (59, 101, 60), (101, 0, 334), (100001, 0, 388),
+            )),
+        ],
+    ),
     "coprime-rough/check.py": (
         [],
         [

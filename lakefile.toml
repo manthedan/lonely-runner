@@ -1,0 +1,17 @@
+name = "DoubleGap"
+version = "0.1.0"
+defaultTargets = ["DoubleGap", "IntegerRace"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.0"
+
+[[lean_lib]]
+name = "LonelyRunner"
+
+[[lean_lib]]
+name = "DoubleGap"
+
+[[lean_lib]]
+name = "IntegerRace"

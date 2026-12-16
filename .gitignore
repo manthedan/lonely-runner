@@ -1,0 +1,27 @@
+# Lean and Lake
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.trace
+*.c.o
+
+# Local build and editor files
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.tmp
+*.log
+.env
+.env.*
+build/
+dist/
+*.zip
+*.bundle

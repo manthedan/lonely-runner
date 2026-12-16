@@ -1,11 +1,15 @@
 """Independent finite checks for the three-times-a-prime result.
 
-Run with Python 3.10 or later. Uses only the standard library.
+Run with Python 3.10 or later. Standalone use needs only the standard library.
+The preprint runner requests the compiled compatibility search.
 The lower test permits a primitive member to cover *all* the geometric
 series cases of Eberhard--Mellon, Lemma 3.2, even with non-prime-power
 bases. It does not assume the restricted-differences inequality.
 """
+import subprocess
 import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from math import comb, gcd, isqrt
 
 if not __debug__:
@@ -87,7 +91,7 @@ def supply(n, a, b, c, geo):
     return mask
 
 
-def lower(q):
+def lower(q, solver=None):
     n = 3*q
     geo = set(geometric(n))
     # Vertices are complementary pairs of labels omitted by the
@@ -100,6 +104,19 @@ def lower(q):
             edges.append((sorted(edge), supply(n,a,b,c,geo)))
     nodes = 0
     v = n//2
+    if solver is not None and v < 128:
+        # Send exactly the same edges and thresholds to the shared DFS.
+        # Each row contains a supply mask and one to three vertex indices.
+        lines = [f"{v} {len(edges)}"]
+        lines.extend(" ".join(map(str, [mask, len(edge), *edge])) for edge, mask in edges)
+        lines.extend(str(v + trans.bit_count() - (q-2)) for trans in range(1,8))
+        result = subprocess.check_output([solver], input="\n".join(lines)+"\n", text=True)
+        counts = list(map(int, result.split()))
+        assert len(counts) == 7
+        for trans, count in enumerate(counts, 1):
+            assert count > 0, (q,trans,"lower test failed")
+        return sum(counts)
+
     allbits = (1 << v)-1
     for trans in range(1,8):
         need = v + trans.bit_count() - (q-2)
@@ -167,15 +184,24 @@ def coefficients(q):
         assert value*(size-1) == (-1)**k*comb(2*k,k)*(size+3)
 
 
-def main(limit):
+def main(limit, solver=None):
     if limit < 13:
         raise SystemExit("Cutoff must be at least 13")
     for q in range(13,limit+1):
         if all(q % p for p in range(2,isqrt(q)+1)):
             coefficients(q)
-            print(f"q={q}  survivors={upper(q)}  search_nodes={lower(q)}",
+            print(f"q={q}  survivors={upper(q)}  search_nodes={lower(q, solver)}",
                   flush=True)
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 31)
+    limit = int(sys.argv[1]) if len(sys.argv) > 1 else 31
+    if sys.argv[2:] == ["--native"]:
+        with TemporaryDirectory() as folder:
+            solver = Path(folder)/"lower"
+            source = Path(__file__).with_name("lower.cpp")
+            subprocess.run(["g++", "-std=c++20", "-O3", "-Wall", "-Wextra",
+                            "-march=native", source, "-o", solver], check=True)
+            main(limit, solver)
+    else:
+        main(limit)

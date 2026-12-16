@@ -241,12 +241,16 @@ def run(name):
             binary = Path(tmp) / source.stem
             # The order-25 searches use hardware population counts (pollard/README.md).
             flags = ["-march=native", "-funroll-loops"] if name.startswith("pollard/") else []
+            if name == "coprime-thirds/extrema.cpp":
+                flags = ["-march=native"]
             subprocess.run(
                 ["g++", "-std=c++20", "-O3", "-Wall", "-Wextra", *flags, source, "-o", binary], check=True
             )
             command = [binary]
         else:
             command = [sys.executable, "-IB", source]
+            if name == "primitive-differences/check.py":
+                args = [*args, "--native"]
         result = subprocess.run(
             command + args, cwd=source.parent, text=True, stdout=subprocess.PIPE, check=False
         )
@@ -254,11 +258,12 @@ def run(name):
             print(result.stdout, file=sys.stderr)
             raise SystemExit(f"{name} failed (exit {result.returncode})")
     check_output(name, result.stdout)
-    print(f"Verified {' '.join([name, *args])} ({monotonic() - start:.2f}s)", flush=True)
+    print(f"Verified {' '.join([name, *CHECKS[name][0]])} ({monotonic() - start:.2f}s)", flush=True)
 
 
 # Keep exclusions explicit so new nested checkers also need registration.
 EXCLUDED = {
+    "primitive-differences/lower.cpp",  # Compiled for primitive-differences/check.py.
     "coprime-middle/small.py",  # Optional search requiring python-sat.
     "coprime-six/generate.py",
     "odd-normal-coverings/generate.py",

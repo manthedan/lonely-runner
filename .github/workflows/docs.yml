@@ -34,3 +34,16 @@ jobs:
           /tmp/uv-venv/bin/pip install --quiet uv
           /tmp/uv-venv/bin/uv run --script scripts/build_paper.py --check
           /tmp/uv-venv/bin/uv run --script gain55-preprint/scripts/build_paper.py --check
+
+  preprints:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check local links, README indexes and finite preprint results
+        run: |
+          python3 -m venv "$RUNNER_TEMP/preprints"
+          "$RUNNER_TEMP/preprints/bin/pip" install --quiet uv==0.13.4
+          "$RUNNER_TEMP/preprints/bin/uv" run --python pypy-3.11.15 --script scripts/verify_preprints.py

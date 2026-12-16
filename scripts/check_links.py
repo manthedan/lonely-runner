@@ -1,0 +1,104 @@
+"""Check local Markdown destinations and the root preprint and theorem indexes."""
+
+import re
+from urllib.parse import unquote, urlsplit
+
+from lint_math import ROOT, discover_markdown_files
+from markdown_it import MarkdownIt
+
+
+def check_theorem(target, fragment, name, where):
+    match = re.fullmatch(r"L([1-9]\d*)", fragment)
+    lines = target.read_text().splitlines()
+    line = int(match[1]) if match else 0
+    theorem = re.escape(name.split(".")[-1])
+    if not 1 <= line <= len(lines) or not re.match(rf"theorem {theorem}\b", lines[line - 1]):
+        raise SystemExit(f"{where}: expected theorem {name}")
+
+
+def page_links(parser, page, anchors):
+    blocks = parser.parse(page.read_text(encoding="utf-8"))
+    for i, block in enumerate(blocks):
+        if block.type != "inline":
+            continue
+        children = block.children
+        if blocks[i - 1].type == "heading_open":
+            title = "".join(t.content for t in children if t.type in ("text", "code_inline"))
+            base = re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
+            slug = base
+            suffix = 0
+            while slug in anchors:
+                suffix += 1
+                slug = f"{base}-{suffix}"
+            anchors.add(slug)
+        for j, token in enumerate(children):
+            if token.type not in ("link_open", "image"):
+                continue
+            href = token.attrGet("href" if token.type == "link_open" else "src")
+            url = urlsplit(href)
+            if url.scheme or url.netloc:
+                continue
+            target = (page.parent / unquote(url.path)).resolve() if url.path else page
+            where = f"{page.relative_to(ROOT)}:{block.map[0] + 1}: {href}"
+            if not target.is_relative_to(ROOT) or not target.exists():
+                raise SystemExit(f"{where}: missing or outside repository")
+            if target.is_dir() and (target / "README.md").is_file():
+                target /= "README.md"
+            label = children[j + 1].content if token.type == "link_open" else None
+            in_table = blocks[i - 1].type == "td_open"
+            yield where, target, unquote(url.fragment), label, in_table
+
+
+def preprint_directories():
+    return [
+        path.parent
+        for path in ROOT.glob("*/README.md")
+        if not path.parent.name.startswith(".") and path.parent.name != "gain55-preprint"
+    ]
+
+
+def check_links():
+    parser = MarkdownIt().enable("table")
+    headings = {}
+    links = []
+    indexed = set()
+    declarations = set()
+    for page in discover_markdown_files([]):
+        headings[page] = set()
+        for where, target, fragment, label, in_table in page_links(parser, page, headings[page]):
+            links.append((where, target, fragment))
+            if page == ROOT / "README.md" and in_table and label:
+                if target.name != "README.md" or not fragment:
+                    indexed.add(target)
+                if target.suffix == ".lean":
+                    check_theorem(target, fragment, label, where)
+                    declarations.add(label)
+
+    for where, target, fragment in links:
+        if (
+            fragment
+            and (target.suffix == ".md" or target.is_dir())
+            and fragment not in headings.get(target, set())
+        ):
+            raise SystemExit(f"{where}: missing heading")
+
+    required = {ROOT / "gain55-preprint/README.md"}
+    for directory in preprint_directories():
+        required.update(directory.glob("*.md"))
+    missing = sorted(str(p.relative_to(ROOT)) for p in required - indexed)
+    if missing:
+        raise SystemExit(f"README.md: missing preprints: {missing}")
+    verified = re.findall(
+        r"^#guard_msgs in\n#print axioms (\S+)$", (ROOT / "Verify.lean").read_text(), re.MULTILINE
+    )
+    if len(verified) != 4 or len(declarations) != 4 or set(verified) != declarations:
+        raise SystemExit("README.md: theorem index must match the four axiom checks in Verify.lean")
+    print(
+        f"Verified {len(links)} local links in {len(headings)} files "
+        f"and {len(required)} preprint entries.",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    check_links()

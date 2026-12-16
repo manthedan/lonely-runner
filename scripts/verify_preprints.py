@@ -68,6 +68,16 @@ CHECKS = {
             "PASS",
         ],
     ),
+    "bounded-height/five-matches/check.py": (
+        [],
+        [
+            "Verified both sharpness paths and the averaging calculation",
+            "Verified 5 price tables, 73 flags and 7776 terminal bounds",
+            "Verified 895 offers and generated earlier charges",
+            "Verified 604661760 source and step pairs",
+            "Detailed checks 6263 with 14688 mask assignments",
+        ],
+    ),
     "bounded-height/five-counts/check.py": (
         [],
         [
@@ -350,6 +360,7 @@ EXCLUDED = {
       for directory in ("large-primes", "with-seven")
       for name in ("check.py", "reverse.py", "verify.cpp")),
     "bounded-height/five-counts/count5.cpp",  # Built by both count drivers in verify.yml.
+    "bounded-height/five-matches/verify.cpp",  # Built by the match driver.
     "bounded-height/order25/check.cpp",
     "bounded-height/order25/check.py",
     *(f"bounded-height/order35/{name}"

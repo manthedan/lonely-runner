@@ -2,6 +2,8 @@
 
 **AI-assisted computational preprint for independent review, 16 December 2026.** This note gives weight bounds for the [finite question](../README.md#a-finite-question). It also gives a way to transfer calculations on words of length five to every power of five. The main theorem concerns individual ranks. The final section combines them without requiring nesting.
 
+**Update.** [A sharp jump at four fifths](../five-matches/) improves the upper rows of the density range to $`1/3`$ for all $`x>4/5`$. It also [improves the averaging result](../five-matches/README.md#6-what-this-buys-across-ranks) to $`r\le29/165`$. The bounds here show what follows from the count tables alone and supply part of the stronger proof.
+
 **Theorem.** Let $`G=\mathbb Z/5^e`$, with $`e\ge1`$, and $`x=|E|/|G|`$. Give mass $`\lambda`$ uniformly to $`5G`$ and $`1-\lambda`$ uniformly to the units. The following laws are feasible.
 
 | Hypothesis | $`\lambda`$ |

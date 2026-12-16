@@ -39,6 +39,10 @@ The script fetches the needed Mathlib cache, builds the project, checks the four
 * [Rebuild the PDF from its source](docs/verification.md#rebuilding-the-paper)
 * [Prior results, attribution and suggested citation](docs/provenance.md)
 
+## Companion results
+
+[Normal coverings of alternating groups of odd degree](odd-normal-coverings/) is a separate computational preprint with an exact Python checker for 1,265 finite inequalities.
+
 ## Credit and license
 
 AI systems generated the argument, formalization and exposition under human direction. The proof builds on [Hu and Jing](https://arxiv.org/abs/2610.23790) and uses [Ali Uyar's Lean modules](LonelyRunner/) under their [original MIT license](LonelyRunner/LICENSE). We welcome independent review of the paper and its correspondence with the formal statements.

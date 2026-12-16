@@ -1,4 +1,15 @@
-# A two-percent gain in the Lonely Runner problem
+# Lonely Runner and normal coverings
+
+| Result | Statement | Status |
+| --- | --- | --- |
+| [Lonely Runner](#a-two-percent-gain-in-the-lonely-runner-problem) | A two-percent gain over the elementary distance bound for integer velocities | [Verified in Lean 4](docs/verification.md) |
+| [Alternating groups of odd degree](odd-normal-coverings/) | $`\liminf_{n\to\infty,\ n\ \mathrm{odd}}\gamma(A_n)/n=4/15`$ | Preprint with [1,265 checked inequalities](odd-normal-coverings/check.py) |
+| [Exact values for alternating groups](odd-normal-coverings-exact/) | $`\gamma(A_n)=4n/15+2`$ for all sufficiently large odd multiples of 15, with a classification of minimum covers by maximal subgroups | Preprint building on the odd-degree bound |
+| [Symmetric groups of even degree](even-normal-coverings/) | $`\gamma(S_n)=n(1-1/q)/4+2`$ for all sufficiently large even $`n`$ with least odd prime factor $`q`$ and $`n\ne 2q`$ | Proposed theorem with [checked prime estimates](even-normal-coverings/primes.py) |
+
+The normal covering number $`\gamma(G)`$ is the minimum number of proper subgroups whose conjugates cover $`G`$. The three covering preprints are open for independent review. The arguments are written proofs without Lean verification. The Python checks cover specific finite steps.
+
+## A two-percent gain in the Lonely Runner problem
 
 [Read the paper (PDF)](paper/two-percent.pdf) · [View the source](paper/two-percent.md) · [Check the theorem statements](Verify.lean) · [Reproduce the proof](docs/verification.md)
 
@@ -6,7 +17,7 @@ Take $`n+1`$ runners with distinct integer velocities on a circle of circumferen
 
 The elementary bound is $`0.5/n`$, so this is a relative gain of two percent. The conjecture asks for $`1/(n+1)`$. This is a partial result.
 
-## The theorem
+### The theorem
 
 Write $`V`$ for a set of $`n\ge 2`$ distinct positive integer speeds relative to a stationary observer. Let $`\|x\|`$ denote distance to the nearest integer. With Lebesgue measure on $`[0,1]`$, the Lean proof gives
 
@@ -23,7 +34,7 @@ In particular $`\max_t\min_{v\in V}\|vt\|>51/(100n)`$. There is no restriction o
 | Any chosen runner with signed integer velocities | [`IntegerRace.goodTimes`](IntegerRace.lean#L36) |
 | At one time, more than $`(n+1)/10^6`$ runners have this clearance | [`IntegerRace.simultaneous`](IntegerRace.lean#L74) |
 
-## Check it locally
+### Check it locally
 
 Install [Elan](https://github.com/leanprover/elan) and run the following from the repository root with Bash.
 
@@ -33,18 +44,14 @@ bash scripts/verify.sh --replay
 
 The script fetches the needed Mathlib cache, builds the project, checks the four statements and their transitive axioms, and replays the 68 local modules through Lean's kernel. Lean and Mathlib are pinned to v4.34.0. The [verification guide](docs/verification.md) explains the individual commands, resource use, and which modules prove each part of the paper.
 
-## Guide for reviewers
+### Guide for reviewers
 
 * [Proof outline and formalization map](docs/verification.md#proof-map)
 * [Rebuild the PDF from its source](docs/verification.md#rebuilding-the-paper)
 * [Prior results, attribution and suggested citation](docs/provenance.md)
 
-## Companion results
-
-[Normal coverings of alternating groups of odd degree](odd-normal-coverings/) is a separate computational preprint with an exact Python checker for 1,265 finite inequalities.
-
 ## Credit and license
 
-AI systems generated the argument, formalization and exposition under human direction. The proof builds on [Hu and Jing](https://arxiv.org/abs/2610.23790) and uses [Ali Uyar's Lean modules](LonelyRunner/) under their [original MIT license](LonelyRunner/LICENSE). We welcome independent review of the paper and its correspondence with the formal statements.
+AI systems generated the argument, formalization and exposition under human direction. The Lonely Runner proof builds on [Hu and Jing](https://arxiv.org/abs/2610.23790) and uses [Ali Uyar's Lean modules](LonelyRunner/) under their [original MIT license](LonelyRunner/LICENSE). We welcome independent review of the paper and its correspondence with the formal statements.
 
 The [MIT license](LICENSE) covers the project’s code only. The manuscript, PDF, README and prose documentation are outside that grant.

@@ -28,7 +28,7 @@ The last command rechecks declarations in the 68 local modules against their imp
 
 [Verify.lean](../Verify.lean) repeats the four statements in terms of standard types and functions. Two use the absolute difference from the nearest integer. The race statements quantify over **every** integer translate. For the simultaneous version `R` contains all velocities and `S` is the subset isolated at the same time. All start together.
 
-Each `#guard_msgs` block checks the output of `#print axioms`. A successful invocation of `lake env lean Verify.lean` is silent. The expected axiom list for each theorem is `[propext, Classical.choice, Quot.sound]`. The checks reject an unexpected axiom, including a proof placeholder. The [GitHub workflow](../.github/workflows/verify.yml) runs the same local module replay on pushes to main and pull requests.
+Each `#guard_msgs` block checks the output of `#print axioms`. A successful invocation of `lake env lean Verify.lean` is silent. The expected axiom list for each theorem is `[propext, Classical.choice, Quot.sound]`. The checks reject an unexpected axiom, including a proof placeholder. The [GitHub workflow](../.github/workflows/lean.yml) runs the same local module replay when Lean proof or build files change and on manual dispatch.
 
 ## Proof map
 

@@ -1,0 +1,47 @@
+name: Verify Lean proofs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.lean"
+      - "DoubleGap/**"
+      - "LonelyRunner/**"
+      - "lakefile.toml"
+      - "lake-manifest.json"
+      - "lean-toolchain"
+      - "scripts/verify.sh"
+      - ".github/workflows/lean.yml"
+  pull_request:
+    paths:
+      - "*.lean"
+      - "DoubleGap/**"
+      - "LonelyRunner/**"
+      - "lakefile.toml"
+      - "lake-manifest.json"
+      - "lean-toolchain"
+      - "scripts/verify.sh"
+      - ".github/workflows/lean.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proofs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install Elan
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Build, check statements and replay the project
+        run: bash scripts/verify.sh --replay

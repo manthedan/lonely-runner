@@ -1,4 +1,5 @@
 """Exact certificate for the bound 6/17. Run python3 -IB check.py from this directory."""
+from bisect import bisect_left
 from collections import Counter
 from fractions import Fraction as F
 from functools import cache
@@ -36,13 +37,27 @@ def measure(zero, nonzero):
             * prod(P[j] - 1 for j in indices(nonzero)))
 
 
+def short_bounds(denom, short):
+    # For floor(d*a/denom) = k, the last possible integer a is
+    # ((k+1)*denom-1)//d. Each bound decreases in k. Thus the maximum
+    # over terms whose last a is >= the query is exactly the desired
+    # maximum. Nonpositive terms cannot raise the long bound.
+    terms = [(((k+1)*denom-1)//d, ceildiv((d-1-2*k)*factor, d))
+             for d, factor in short for k in range((d-1)//2)]
+    ends, values = [], [0]
+    for end, value in sorted(terms, reverse=True):
+        if value > values[-1]:
+            ends.append(end)
+            values.append(value)
+    return ends[::-1], values[::-1]
+
+
 @cache
 def profile(tested, cutoff):
     """Fixed integer constants for each set of tested primes."""
     masks = tuple(s for s in range(ALL + 1) if subset(s, tested))
     data = {}
     for s in masks:
-        hits = [j for j in masks if j & s]
         denom = measure(0, s)
         subgroup = measure(s, 0)
         short = []
@@ -51,7 +66,7 @@ def profile(tested, cutoff):
                 break
             nonzero = sum(1 << j for j in indices(tested ^ s) if d % P[j])
             short.append((d, measure(s, nonzero)))
-        data[s] = (hits, denom, subgroup, short)
+        data[s] = (denom, subgroup, short_bounds(denom, short) if cutoff == 211 else short)
     return masks, data
 
 
@@ -64,19 +79,33 @@ def improve(tested, target, lower, source, cutoff=211):
     """Given density > lower/SCALE, use differences to cap each target mask."""
     masks, data = profile(tested, cutoff)
     new = target.copy()
+    # Subset sums give the disjoint mass for every s in one transform.
+    sums = source.copy()
+    for j in indices(tested):
+        bit = 1 << j
+        for m in masks:
+            if m & bit:
+                sums[m] += sums[m ^ bit]
     for s in masks:
-        hits, denom, subgroup, short = data[s]
-        a = lower - sum(source[j] for j in hits)
+        if not target[s]:
+            continue
+        denom, subgroup, short = data[s]
+        a = lower - (sums[tested] - sums[tested ^ s])
         if a <= 0:
             continue
         if 2 * a >= denom:
             new[s] = 0
             continue
         upper = ceildiv(subgroup * ((cutoff + 1) * denom - 2 * cutoff * a), cutoff * denom)
-        for d, factor in short:
-            v = (d - 1 - 2 * (d * a // denom)) * factor
-            if v > d * upper:
-                upper = ceildiv(v, d)
+        if cutoff == 211:
+            ends, values = short
+            upper = max(upper, values[bisect_left(ends, a)])
+        else:
+            # The larger one-off profile has too few queries to tabulate.
+            for d, factor in short:
+                v = (d - 1 - 2 * (d * a // denom)) * factor
+                if v > d * upper:
+                    upper = ceildiv(v, d)
         new[s] = min(new[s], upper)
     return new
 

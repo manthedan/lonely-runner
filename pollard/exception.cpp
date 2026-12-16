@@ -60,10 +60,30 @@ int main() {
     }
     require(choices.size()==735471 && representatives.size()==366);
     require(score(make_masks(63),511)==9);
+    // Translating B permutes all 25 counts for every A. Enumerate
+    // every second set above, then score each translation orbit once.
+    // A nonzero translation has cycles of length 5 or 25, so it cannot
+    // stabilize a set of size 9. Exactly 9 translates contain zero.
+    std::fill(seen.begin(),seen.end(),false);
+    std::vector<Mask> distinct;
+    for (Mask B : choices) if (!seen[B]) {
+        distinct.push_back(B);
+        for (Mask bases=B; bases; bases&=bases-1) {
+            int base=__builtin_ctz(bases);
+            Mask image=0;
+            for (Mask bits=B; bits; bits&=bits-1) {
+                int i=__builtin_ctz(bits);
+                image |= Mask(1) << ((i+25-base)%25);
+            }
+            require((image&1) && !seen[image]);
+            seen[image]=true;
+        }
+    }
+    require(distinct.size()*9==choices.size());
     int best=54;
     for (Mask A : representatives) {
         Row m=make_masks(A);
-        for (Mask B : choices)
+        for (Mask B : distinct)
             best=std::min(best,score(m,B));
     }
     std::cout << representatives.size() << " representatives, "

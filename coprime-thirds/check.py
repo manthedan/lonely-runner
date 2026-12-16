@@ -5,6 +5,7 @@ The proof for arbitrary sizes is in rank.md. Python 3.10+.
 """
 import sys
 from collections import Counter
+from functools import cache
 from fractions import Fraction as F
 from itertools import combinations_with_replacement, permutations
 from math import lcm
@@ -13,32 +14,64 @@ if not __debug__:
     raise RuntimeError("Enable assertions")
 
 
+def denominator(t, w, c, s):
+    return lcm(12*t*w.denominator, 10, 2, 2*max(c, 1)*max(s//2,1))
+
+
 def check(p, a, b, c):
+    d = a+b+c-p
+    if d <= 0:
+        return "trivial"
+    # For long and seven all three coordinates are depths below the cuts.
+    # Their sum test depends only on d, and every cut is at least ceil(d/2).
+    if d >= 6 and 2*c >= d:
+        m = (d+1)//2
+        assert m <= c <= b <= a <= p
+        # All loads and savings scale linearly, in units of scale/12.
+        # Check the actual case admits both these units and low capacities.
+        scale = denominator(p-1, 1, c, d-c)
+        assert scale % 12 == scale % (p-1) == 0
+        return translated(p, p+d-2*m, m, m)
+    # In the perm constructions the first two coordinates only use the
+    # last s positions below each cut. Translating those intervals in
+    # opposite directions preserves i+j, loads, weights and savings.
+    s = d-c
+    if s > c and (c == 0 or c >= 3 or s > c+1):
+        assert s <= b <= a <= p
+        return translated(p, p, s, c)
+    return packing(p, a, b, c)
+
+
+@cache
+def translated(p, a, b, c):
+    return packing(p, a, b, c)
+
+
+def packing(p, a, b, c):
     count = (a, b, c)
     t = p - 1
     d = a + b + c - p
     s = d - c
-    w = F(1)
-    if d <= 0:
-        return "trivial"
+    w = 1
     if 2*c < d:
         if c == 0:
-            w = F(t)
+            w = t
         elif c >= 3:
             w = F(s, c)
         elif s == c + 1:
             w = F(t, p-2)
         elif c == 1:
-            w = F(s - (1 if s <= p-2 else 2))
+            w = s - (1 if s <= p-2 else 2)
         else:
             w = F(s-1, 2)
-    scale = lcm(12*t*w.denominator, 10, 2, 2*max(c, 1)*max(s//2,1))
+    scale = denominator(t, w, c, s)
     # When spreading freely, use individual entries greedily up to capacity.
     assert 1 <= w <= t
+    scaled, rem = divmod(scale*w.numerator, w.denominator)
+    assert not rem
     cap = []
-    for n, mult in zip(count, (F(1), F(1), w)):
-        v = int(scale*mult)
-        assert v == scale*mult and v%t == 0
+    for n, v in zip(count, (scale, scale, scaled)):
+        assert v%t == 0
         cap.append([v]*n + [v//t]*(p-n))
     saving = 0
 
@@ -46,7 +79,7 @@ def check(p, a, b, c):
         nonlocal saving
         assert 0 <= amount and isinstance(amount, int)
         assert i+j+k >= p
-        assert 0 <= min(i, j, k) and max(i, j, k) < p
+        assert 0 <= i < p and 0 <= j < p and 0 <= k < p
         cap[0][i] -= amount
         cap[1][j] -= amount
         cap[2][k] -= amount
@@ -65,14 +98,23 @@ def check(p, a, b, c):
             k = 3*n-i-j if m%2 else 3*n-i-j-(2 if i < n else 1)
             depth(i, j, k)
 
-    def pair(r, ell, x, y, amt):
-        i = [None]*3
+    def pair_run(r, start, stop, x, y, amt):
+        # One coordinate runs through consecutive low entries. Its first
+        # index gives the smallest sum; the other two loads are constant.
+        nonlocal saving
+        if start == stop:
+            return
         h, k = (r+1)%3, (r+2)%3
         assert 0 <= x < count[h] and 0 <= y < count[k]
-        i[r] = count[r]+ell
-        i[h] = count[h]-1-x
-        i[k] = count[k]-1-y
-        put(*i, amt)
+        i, j = count[h]-1-x, count[k]-1-y
+        lo, hi = count[r]+start, count[r]+stop
+        assert count[r] <= lo < hi <= p and lo+i+j >= p
+        assert isinstance(amt, int) and amt >= 0
+        cap[r][lo:hi] = [v-amt for v in cap[r][lo:hi]]
+        total = (hi-lo)*amt
+        cap[h][i] -= total
+        cap[k][j] -= total
+        saving += total
 
     def run():
         if c*2 >= d:
@@ -89,26 +131,27 @@ def check(p, a, b, c):
                 regular(n)
                 left = t
                 for r in range(3):
-                    for ell in range(1, p-count[r]):
-                        if left:
-                            pair(r, ell, n, n, scale//t)
-                            left -= 1
+                    take = min(left, max(0, p-count[r]-1))
+                    pair_run(r, 1, 1+take, n, n, scale//t)
+                    left -= take
                 assert not left
                 return "odd-small"
             if d == 2 and c >= 2:
                 for r in range(3):
-                    for ell in range(p-count[r]):
+                    stop = p-count[r]
+                    if stop:
+                        pair_run(r, 0, 1, 0, 0, 2*(scale//(2*t)))
                         for h in (0,1):
-                            pair(r, ell, h if ell else 0, 1-h if ell else 0, scale//(2*t))
+                            pair_run(r, 1, stop, h, 1-h, scale//(2*t))
                 return "two"
             if d == 2 and c == 1:
                 for ell in range(p-a):
-                    pair(0, ell, ell, 0, scale//t)
+                    pair_run(0, ell, ell+1, ell, 0, scale//t)
                 for ell in range(p-b):
-                    pair(1, ell, 0, ell, scale//t)
+                    pair_run(1, ell, ell+1, 0, ell, scale//t)
                 for ell in range(p-c):
                     x, y = (0,0) if not ell else ((0,1) if ell == 1 and b > 1 else (1,0))
-                    pair(2, ell, x, y, scale//t)
+                    pair_run(2, ell, ell+1, x, y, scale//t)
                 return "two-short"
             assert d == 4
             depth(0, 0, 0, (t-4)*(scale//t))
@@ -118,13 +161,18 @@ def check(p, a, b, c):
             assert min(sizes) >= 0
             replace = [max(0, sum(sizes)-n-(p-3)) for n in sizes]
             for r in range(3):
-                for ell in range(sizes[r]):
-                    dep = []
-                    for h in ((r+1)%3, (r+2)%3):
-                        use = int(ell >= 2 and replace[h] > 0)
-                        replace[h] -= use
-                        dep.append(1+use)
-                    pair(r, ell, *dep, scale//t)
+                # Each neighboring depth increases for its first
+                # replace[h] eligible entries, starting at offset two.
+                stop = sizes[r]
+                first = min(2, stop)
+                h, k = (r+1)%3, (r+2)%3
+                u, v = min(stop, first+replace[h]), min(stop, first+replace[k])
+                pair_run(r, 0, first, 1, 1, scale//t)
+                pair_run(r, first, min(u, v), 2, 2, scale//t)
+                pair_run(r, min(u, v), max(u, v), 1+(u>v), 1+(v>u), scale//t)
+                pair_run(r, max(u, v), stop, 1, 1, scale//t)
+                replace[h] -= u-first
+                replace[k] -= v-first
             assert sum(replace) == 0
             return "four"
 
@@ -137,8 +185,14 @@ def check(p, a, b, c):
                         yield a-s+start+i, b-1-start-(i-1)%m, m if i == 0 else 0
                 start += m
 
+        # All fills in a case use the same interval; exhausted entries
+        # stay exhausted. Avoid rescanning them for every pair.
+        cursor = 0
+
         def fill(i, j, begin, end, left):
-            for k in range(begin, end):
+            nonlocal cursor
+            for k in range(max(cursor, begin), end):
+                cursor = k
                 take = min(cap[2][k], left)
                 put(i, j, k, take)
                 left -= take
@@ -156,8 +210,8 @@ def check(p, a, b, c):
             return "zero"
         if c >= 3:
             pairs = s//2
-            amt = int(scale*w/pairs)
-            assert amt*pairs == scale*w
+            amt, rem = divmod(scaled, pairs)
+            assert not rem
             # Zero and two on swapped pairs. Fill the unit-sum pairs afterwards.
             for i, j, m in perm([2]*pairs+[1]*(s%2)):
                 if m != 1:
@@ -206,7 +260,7 @@ def check(p, a, b, c):
 
     case = run()
     assert min(min(row) for row in cap) >= 0
-    assert saving >= (a+b+w*c-p)*scale
+    assert saving >= (a+b-p)*scale + scaled*c
     return case
 
 

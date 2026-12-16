@@ -43,16 +43,17 @@ def initial_29(P, w, tau, small):
     assert tau + (F(1, 3) + F(1, 100)) * u < c0
     assert P[1] * P[2] > 100
     # At most one residual prime divides d if d<100.
-    for d in small:
-        if d >= 100:
-            continue
-        for s in range(1, d // 2 + 1):
-            t = F(d + 1 - 2 * s, d)
-            for X in product(*[(F(1, p), F(0)) for p in P[1:]]):
-                z = sum(v * prod(X[i - 1] for i in J if i)
-                        for J, v in w.items() if 0 in J and len(J) > 1)
-                for j in range(4):
-                    a = z + t * prod(1 - x for i, x in enumerate(X) if i != j)
+    for X in product(*[(F(1, p), F(0)) for p in P[1:]]):
+        z = sum(v * prod(X[i - 1] for i in J if i)
+                for J, v in w.items() if 0 in J and len(J) > 1)
+        slopes = [prod(1 - x for i, x in enumerate(X) if i != j) for j in range(4)]
+        for d in small:
+            if d >= 100:
+                continue
+            for s in range(1, d // 2 + 1):
+                t = F(d + 1 - 2 * s, d)
+                for j, slope in enumerate(slopes):
+                    a = z + t * slope
                     assert a <= c0 or a + 6 * F(s, d) <= 7 * T, (d, s, X, j)
 
 
@@ -68,10 +69,12 @@ def check_masks():
         short = [d for d in range(2, 211) if all(d % p for p in forbidden)]
         w = {s: F(1) for s in masks}
         Q = F(P[0], P[0] - 1)
+        hits = {s: [t for t in masks if t & s] for s in masks}
         for _ in range(15):
+            masses = {t: w[t] / order[t] for t in masks}
             updated, outside = {}, {}
             for s in masks:
-                lower = (T - sum(w[t] / order[t] for t in masks if t & s)) / nonzero[s]
+                lower = (T - sum(masses[t] for t in hits[s])) / nonzero[s]
                 if lower <= 0:
                     updated[s] = w[s]
                     outside[s] = Q * w[s]
@@ -238,7 +241,10 @@ def flags_cost(groups, rates):
     cost = [0] * 8
     for size in range(1, len(primes) + 1):
         for mask in combinations(primes, size):
-            flags = sum(1 << j for j in range(3) if any(i == j for p, i in mask))
+            flags = 0
+            for _, i in mask:
+                if i < 3:
+                    flags |= 1 << i
             if flags:
                 cost[flags] += (D // prod(p for p, i in mask)) * rates[size - 1]
     return cost
@@ -247,8 +253,9 @@ def flags_cost(groups, rates):
 def charge(K, groups, rates):
     if isinstance(K, int):
         return flags_cost(groups, rates)[K]
-    return 10000 * prod(groups[3]) * prod(count(ps, w, a)
-                                          for ps, (w, a) in zip(groups, K))
+    (w, a), (x, b), (y, c) = K
+    return (10000 * prod(groups[3]) * count(groups[0], w, a)
+            * count(groups[1], x, b) * count(groups[2], y, c))
 
 
 def covers():

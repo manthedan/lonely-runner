@@ -5,6 +5,7 @@
 # ///
 """Run the finite checks in the preprint directories."""
 
+import os
 import re
 import subprocess
 import sys
@@ -257,12 +258,16 @@ def run(name):
             binary = Path(tmp) / source.stem
             # The order-25 searches use hardware population counts (pollard/README.md).
             flags = ["-march=native", "-funroll-loops"] if name.startswith("pollard/") else []
+            if name == "coprime-thirds/extrema.cpp":
+                flags = ["-march=native"]
             subprocess.run(
                 ["g++", "-std=c++20", "-O3", "-Wall", "-Wextra", *flags, source, "-o", binary], check=True
             )
             command = [binary]
         else:
             command = [sys.executable, "-IB", source]
+            if name == "primitive-differences/check.py":
+                args = [*args, "--native"]
         result = subprocess.run(
             command + args, cwd=source.parent, text=True, stdout=subprocess.PIPE, check=False
         )
@@ -270,11 +275,12 @@ def run(name):
             print(result.stdout, file=sys.stderr)
             raise SystemExit(f"{name} failed (exit {result.returncode})")
     check_output(name, result.stdout)
-    print(f"Verified {' '.join([name, *args])} ({monotonic() - start:.2f}s)", flush=True)
+    print(f"Verified {' '.join([name, *CHECKS[name][0]])} ({monotonic() - start:.2f}s)", flush=True)
 
 
 # Keep exclusions explicit so new nested checkers also need registration.
 EXCLUDED = {
+    "primitive-differences/lower.cpp",  # Compiled for primitive-differences/check.py.
     "coprime-middle/small.py",  # Optional search requiring python-sat.
     "coprime-six/generate.py",
     "odd-normal-coverings/generate.py",
@@ -307,8 +313,17 @@ def main():
             "Update CHECKS in scripts/verify_preprints.py with arguments and expected output "
             "or document a deliberate exclusion in EXCLUDED."
         )
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        list(pool.map(run, CHECKS))
+    # Start long searches first. Reflection also has four workers of its own.
+    long = {
+        "bounded-height/reflection/check.py", "primitive-differences/check.py",
+        "coprime-thirds/check.py", "coprime-thirds/extrema.cpp",
+        "coprime-six/replay.py", "coprime-seventeen/check.py",
+        "coprime-six/check.py", "coprime-five-plus/check.py",
+        "bounded-height/check_rows.py",
+    }
+    workers = min(10, os.cpu_count() or 2)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        list(pool.map(run, sorted(CHECKS, key=lambda name: name not in long)))
     print(f"Verified {len(CHECKS)} preprint checks in {monotonic() - start:.2f}s.")
 
 

@@ -1,6 +1,6 @@
 """Exact consistency checks for the capped convolution theorem."""
 from itertools import combinations_with_replacement
-from math import comb, factorial, prod
+from math import comb, prod
 from random import Random
 
 
@@ -58,6 +58,19 @@ def construct(n, p, a, b, t):
 
 
 def convolution(n, A, B):
+    # Multiply indicator polynomials in base 2**bits. Each coefficient
+    # is at most min(len(A),len(B)), so no digit carries are possible.
+    bits = min(len(A), len(B)).bit_length()
+    x = sum(1 << (bits*a) for a in A)
+    y = sum(1 << (bits*b) for b in B)
+    low = (1 << (bits*n))-1
+    z = x*y
+    z = (z & low) + (z >> (bits*n))
+    mask = (1 << bits)-1
+    return [(z >> (bits*i)) & mask for i in range(n)]
+
+
+def direct_convolution(n, A, B):
     counts = [0] * n
     for a in A:
         for b in B:
@@ -71,8 +84,10 @@ def score(counts, t):
 
 def determinant(a, b, t):
     k, m = a - t, b - t
-    num = prod(factorial(k+m+i)*factorial(i) for i in range(t))
-    den = prod(factorial(k+i)*factorial(m+i) for i in range(t))
+    # Cancel k! term by term before forming the two large products:
+    # (k+m+i)! i! / ((k+i)! (m+i)!) = C(k+m+i,k) / C(k+i,k).
+    num = prod(comb(k+m+i, k) for i in range(t))
+    den = prod(comb(k+i, k) for i in range(t))
     result, rem = divmod(num, den)
     assert rem == 0
     return result
@@ -97,12 +112,18 @@ def check(n, p, a, b, t):
 
 def search(n, p):
     # Independent translations put zero in both sets. Swap the sets freely.
-    sets = [[i for i in range(n) if mask >> i & 1]
-            for mask in range(1, 1 << n, 2)]
+    sets = []
+    seen = set()
+    for mask in range(1, 1 << n, 2):
+        if mask not in seen:
+            A = [i for i in range(n) if mask >> i & 1]
+            sets.append(A)
+            seen.update(sum(1 << ((i-j) % n) for i in A) for j in A)
+    assert len(seen) == 1 << (n-1)
     best = {}
     for A, B in combinations_with_replacement(sets, 2):
         a, b = sorted((len(A), len(B)))
-        counts = convolution(n, A, B)
+        counts = direct_convolution(n, A, B)
         hist = [0] * (a+1)
         for z in counts:
             hist[z] += 1

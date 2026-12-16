@@ -24,21 +24,36 @@ struct Step {
  Step(int pp,int hh,int cooldown,bool un):p(pp),h(hh),n(p*h),s(n+1),R(s*s),L(cooldown),M(3+L),uniform(un),
  poly(R),table(M*R),temp(M*R),cap(M*R),loss(M*R),edges(R){}
  int idx(int a,int b){return a*s+b;}
- int sw(int i){return (i%s)*s+i/s;}
  void buildpoly(){
   int q=p<19?p*p:p,m=p*q,K=(k*q+h-1)/h;
-  vector<int> c(K+m+1);c[0]=1;
+  vector<short> c(K+m+1); // 0 <= c[i] < p < 67
+  c[0]=1;
   fill(poly.begin(),poly.end(),0);
-  for(int j=1;j<=K;++j)for(int i=j;i;--i)c[i]=(c[i]+c[i-1])%p;
+  for(int j=1;j<=K;++j)for(int i=j;i;--i){
+   int v=c[i]+c[i-1];
+   c[i]=v>=p?v-p:v;
+  }
+  vector<int> first(m),shifted(m);
+  for(int i=0;i<m;++i){
+   first[i]=i*h/q+1;
+   shifted[i]=((i+1)*h+q-1)/q;
+  }
   for(int d=0;d<m;++d){
-   for(int i=max(0,d+K-m+1);i<=min(d+K,m-1);++i){
-    if(!c[i])continue;
-    int j=d+K-i;
-    auto put=[&](int x,int y,int v){poly[idx(x,y)]=max(poly[idx(x,y)],v);};
-    int a=i*h/q+1,b=j*h/q+1,a1=((i+1)*h+q-1)/q,b1=((j+1)*h+q-1)/q;
-    put(a,b,d*h/q);put(a1,b,(d+1)*h/q);put(a,b1,(d+1)*h/q);
+   // first[i] <= shifted[i] <= first[i+1]. Every nonzero child
+   // has a nonzero parent, so after box closure only shifted terms
+   // where the rounded value increases can improve the bound.
+   int value=(d+1)*h/q;
+   if(value>d*h/q){
+    for(int i=max(0,d+K-m+1);i<=min(d+K,m-1);++i)if(c[i]){
+     int j=d+K-i;
+     poly[idx(shifted[i],first[j])]=value;
+     poly[idx(first[i],shifted[j])]=value;
+    }
    }
-   for(int j=d+K+1;j;--j)c[j]=(c[j]+p-c[j-1])%p;
+   for(int j=d+K+1;j;--j){
+    int v=c[j]-c[j-1];
+    c[j]=v<0?v+p:v;
+   }
   }
   for(int a=1;a<=n;++a)for(int b=1;b<=n;++b){
    int i=idx(a,b);poly[i]=max({poly[i],poly[i-1],poly[i-s]});
@@ -72,39 +87,46 @@ struct Step {
   }
  }
  bool test(int t){
-  prepare(t);fill(table.begin(),table.end(),0);
+  prepare(t);
+  fill(temp.begin(),temp.end(),0);
+  // Relax the box maxima in place. A scatter can only increase them;
+  // already visited boxes receive its effect by the next sweep.
+  assert(L==2);
   for(int round=0;round<70;++round){
-   fill(temp.begin(),temp.end(),0);
-   for(int i=0;i<R;++i){
-    auto [x,y,d,force,full]=edges[i];
-    int j=idx(x,y),l=idx(y,x),v;
-    auto put=[&](int r,int k,int v){int &z=temp[r*R+k];z=max(v,z);};
-    // first tag, first hole a and second b
-    if((v=table[i]))put(1,j,v);
-    if((v=table[R+i]))put(!force,j,v);
-    // second tag
-    v=max(table[sw(i)],table[R+sw(i)]);
-    if(v)put(2+L,j,v);
-    // free
-    v=table[2*R+i];
-    if(v)put(2,j,v),put(!full,l,v);
-    // countdown
-    for(int r=3;r<M;++r)if((v=table[r*R+i]))put(r-1,j,v);
-   }
-   // symmetrize untagged modes; downward closure
-   for(int r=2;r<M;++r)for(int a=1;a<=n;++a)for(int b=0;b<a;++b){
-    int i=r*R+idx(a,b),j=r*R+idx(b,a);
-    temp[i]=temp[j]=max(temp[i],temp[j]);
-   }
    bool done=true;
-   for(int r=M-1;r>=0;--r)for(int a=n;a>=0;--a)for(int b=n;b>=0;--b){
-    int i=r*R+idx(a,b),&z=temp[i];
-    if(a<n)z=max(z,temp[i+s]);
-    if(b<n)z=max(z,temp[i+1]);
-    if(!r)z=max(z,temp[i+R]);
-    int value=max(0,z+loss[i]);
-    if(value>cap[i])return false;
-    done&=table[i]==value;table[i]=value;
+   for(int a=n;a>=0;--a)for(int b=n;b>=0;--b){
+    int i=idx(a,b);
+    int v[5];
+    for(int r=4;r>=0;--r){
+     int k=r*R+i;
+     int &z=temp[k];
+     if(a<n)z=max(z,temp[k+s]);
+     if(b<n)z=max(z,temp[k+1]);
+     if(!r)z=max(z,temp[k+R]);
+     v[r]=max(0,z+loss[k]);
+     if(v[r]>cap[k])return false;
+     table[k]=v[r];
+    }
+    auto [x,y,d,force,full]=edges[i];
+    int j=idx(x,y),l=idx(y,x);
+    auto put=[&](int r,int k,int value){
+     int &z=temp[r*R+k];
+     done&=value<=z;
+     z=max(value,z);
+    };
+    put(1,j,v[0]);
+    put(!force,j,v[1]);
+    put(!full,l,v[2]);
+    // Scatter both orientations for the symmetric untagged modes.
+    auto both=[&](int r,int k,int kt,int value){
+     put(r,k,value);
+     put(r,kt,value);
+    };
+    both(2,j,l,max(v[2],v[3]));
+    both(3,j,l,v[4]);
+    // The second tag uses the edge at the transposed source.
+    auto &rev=edges[idx(b,a)];
+    both(4,idx(rev.a,rev.b),idx(rev.b,rev.a),max(v[0],v[1]));
    }
    if(done)return true;
   }

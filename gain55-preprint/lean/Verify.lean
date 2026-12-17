@@ -181,3 +181,87 @@ example {V : Finset ℕ} (h2 : 2 ≤ V.card) (h8 : V.card ≤ 8) (hp : ∀ v ∈
 /-- info: 'LonelyRunner.Gain55.Almost.large_prime_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LonelyRunner.Gain55.Almost.large_prime_cap
+
+/-- info: 'LonelyRunner.Gain55.Almost.charge_total_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.charge_total_eq
+
+/-- info: 'LonelyRunner.Gain55.Almost.test_paid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.test_paid
+
+/-- info: 'LonelyRunner.Gain55.Almost.test_slower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.test_slower
+
+/-- info: 'LonelyRunner.Gain55.Almost.symmetric_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.symmetric_bound
+
+/-- info: 'LonelyRunner.Gain55.Almost.joint_test_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.joint_test_one
+
+/-- info: 'LonelyRunner.Gain55.Almost.joint_test_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.joint_test_two
+
+/-- info: 'LonelyRunner.Gain55.Almost.table_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.table_symmetric
+
+/-- info: 'LonelyRunner.Gain55.Almost.joint_inequality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.joint_inequality
+
+/-- info: 'LonelyRunner.Gain55.Almost.joint_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.joint_cap
+
+/-- info: 'LonelyRunner.Gain55.Almost.strip_weighted_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.strip_weighted_cap
+
+/-- info: 'LonelyRunner.Gain55.ext_row_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.ext_row_le
+
+/-- info: 'LonelyRunner.Gain55.ext_shiftKernel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.ext_shiftKernel_le
+
+/-- info: 'LonelyRunner.Gain55.ext_main_kernel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.ext_main_kernel
+
+/-- info: 'LonelyRunner.Gain55.ext_aux_kernel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.ext_aux_kernel
+
+/-- info: 'LonelyRunner.Gain55.JointTable.ext_shifted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.JointTable.ext_shifted
+
+/-- info: 'LonelyRunner.Gain55.JointTable.ext_mixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.JointTable.ext_mixed
+
+/-- info: 'LonelyRunner.Gain55.LargeTable.ext_shifted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.LargeTable.ext_shifted
+
+/-- info: 'LonelyRunner.Gain55.EulerProduct.euler_comparison' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.EulerProduct.euler_comparison
+
+/-- info: 'LonelyRunner.Gain55.EulerProduct.omegaLe_tail' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.EulerProduct.omegaLe_tail
+
+/-- info: 'LonelyRunner.Gain55.EulerProduct.tail_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.EulerProduct.tail_sum_le
+
+/-- info: 'LonelyRunner.Gain55.EulerParams.omegaLe_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.EulerParams.omegaLe_of_cover

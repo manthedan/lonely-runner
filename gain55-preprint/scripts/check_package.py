@@ -67,7 +67,7 @@ def main():
                           object_pairs_hook=unique_keys)
     hashes = manifest["sha256"]
     # Count separately so deleting both a file and its entry also fails.
-    require(len(hashes) == 99 and hashes.keys() == inventory(), "Package inventory")
+    require(len(hashes) == 120 and hashes.keys() == inventory(), "Package inventory")
     for name, digest in hashes.items():
         path = ROOT / name
         require(path.resolve().is_relative_to(ROOT), f"Outside package: {name}")

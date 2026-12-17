@@ -105,3 +105,31 @@ example {V : Finset ℕ} (h2 : 2 ≤ V.card) (h8 : V.card ≤ 8) (hp : ∀ v ∈
 /-- info: 'LonelyRunner.Gain55.Almost.pairing_row_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LonelyRunner.Gain55.Almost.pairing_row_bound
+
+/-- info: 'LonelyRunner.Gain55.quad_variation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.quad_variation
+
+/-- info: 'LonelyRunner.Gain55.quad_trapezoid_error' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.quad_trapezoid_error
+
+/-- info: 'LonelyRunner.Gain55.quad_error_row' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.quad_error_row
+
+/-- info: 'LonelyRunner.Gain55.quad_error_plus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.quad_error_plus
+
+/-- info: 'LonelyRunner.Gain55.pairingR_error' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.pairingR_error
+
+/-- info: 'LonelyRunner.Gain55.pairingRPlus_error' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.pairingRPlus_error
+
+/-- info: 'LonelyRunner.Gain55.Almost.pairing_integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.pairing_integral_bound

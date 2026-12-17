@@ -306,6 +306,34 @@
       {
         "name": "LonelyRunner.Gain55.Almost.pairing_row_bound",
         "scope": "ordinary row with the generalized inverse under the small-hole hypothesis"
+      },
+      {
+        "name": "LonelyRunner.Gain55.quad_variation",
+        "scope": "identify slope jumps with variation of the right derivative"
+      },
+      {
+        "name": "LonelyRunner.Gain55.quad_trapezoid_error",
+        "scope": "global trapezoid bound for piecewise linear functions of compact support"
+      },
+      {
+        "name": "LonelyRunner.Gain55.quad_error_row",
+        "scope": "two-sided (37) for an ordinary row"
+      },
+      {
+        "name": "LonelyRunner.Gain55.quad_error_plus",
+        "scope": "two-sided (37) for a reverse plus row"
+      },
+      {
+        "name": "LonelyRunner.Gain55.pairingR_error",
+        "scope": "ordinary row in (4) on the full grid"
+      },
+      {
+        "name": "LonelyRunner.Gain55.pairingRPlus_error",
+        "scope": "reverse plus row in (4) on the full grid"
+      },
+      {
+        "name": "LonelyRunner.Gain55.Almost.pairing_integral_bound",
+        "scope": "ordinary pairing inequality with the full-grid quadrature bound"
       }
     ],
     "outside_scope": [
@@ -454,7 +482,7 @@
     ".gitattributes": "3131783d82f971e1a661deab7c0888410a6cdf225968b5a0989816e70a1878c6",
     ".gitignore": "0e1b71d3d7444178bd3d7bbe609f6b8876f068ed7d632113421fd235bb8087f8",
     "LICENSE": "db174ddfbb67d8e8e3fd7dcaf9ac8fb5c3d81899feb588032569351e2b56017d",
-    "README.md": "eda6aceac362a902bc980e3fec0c529b1b9d75f24e4d4cd39c39540a050e8fd5",
+    "README.md": "8c3e0df8320645c316ac4196495872bdac7bc5804a17313a6f32d910a796709c",
     "docs/overlap.md": "6eb3e454684b665dda640238d7825f8a3b1b26d072afad389400a544e1f3f1c3",
     "docs/provenance.md": "0a9166feafb1e2bfa0a87ca73cd52ff6e7bcaf02138483a21dc94d1451c5c669",
     "docs/referee-guide.md": "826734fb78e089394d20b3100336a3094f4ac08ca0b2362c2f69fdc5ed6edf7c",
@@ -487,7 +515,7 @@
     "lean/DoubleGap/ShiftGrid.lean": "5cc432ace6acdc97067b1ea654b7297954316d3056d6606022188bef8ae45cd0",
     "lean/DoubleGap/ShiftMeasure.lean": "e218a395474598dcc0368384ea56b68b3089ab9693b90dd9b32b4e63915fee6b",
     "lean/DoubleGap/Tents.lean": "6c5c08af4f2edaf9bd9e355a2514b16777df7de8d2d15bbd9f9a75a7aa648994",
-    "lean/Gain55.lean": "8421c087b593a0523d27f3a3bb125d9c246e9ddb49d3e42af347b1218101913b",
+    "lean/Gain55.lean": "7e9edffe7422004598172489219fa606b3c2ed3e360ddd03fa634ed880494da6",
     "lean/Gain55/Bounds.lean": "f65035fd2475022cebc4452e0ecfa8247476b462f782fd943272c55db10fc346",
     "lean/Gain55/BoxData.lean": "3a18802aa41668549b44c6191532afda9c58d42067f784adabd4cd889f1cde9f",
     "lean/Gain55/Core.lean": "ad5088c3a9d4941207164668c3eefa827abfbff0c2ea824b869be753eb8e273a",
@@ -502,7 +530,9 @@
     "lean/Gain55/PairCost.lean": "6cac55fab33e7821a905e47b1b41c09d154bea4db7e752f8bb09cfb9aa0f2637",
     "lean/Gain55/PairingCharge.lean": "35d945e22a5e4493bebdf66298f8285e0931ea279606d49c53b24441433a3c5d",
     "lean/Gain55/PairingGeometry.lean": "dee42f284c713fb339d5fc097112cfa67ad4533a7da78ca8b0beab10f923d7ce",
+    "lean/Gain55/PairingQuadrature.lean": "892c092c6ccd9bcc950aff83b6874fef6141ee43ea248268a2d48b49a810287a",
     "lean/Gain55/Projection.lean": "8d55581faf60593fb9155bf6c1eb0042db9b09e03137f3826247f0814dd7ea5d",
+    "lean/Gain55/Quadrature.lean": "439b62a704c65adde47b726b549eb15f442be98f3c696afdcaa0298fb18f20f9",
     "lean/Gain55/Rectangles.lean": "0bec0779cebd76ea663cf108602c556b8e4ff0d9edaea3e1de453348ea7b4bc1",
     "lean/Gain55/SelectedBounds.lean": "1d5e18f8d3624d553777d39fd5daf5c2dbf27451ae10db780de9898b03a6877f",
     "lean/Gain55/Selection.lean": "5ff7205cb216ec55d6470f783ac2f3278bab0cfbe439b9e6e9195c9d87ee696c",
@@ -523,8 +553,8 @@
     "lean/LonelyRunner/Sawtooth.lean": "8c4c303d7bddf6c8749d783189cbee821f22e00e46f27c5302d91908341cf46c",
     "lean/LonelyRunner/SparseCertificate.lean": "759e29f42927ebf0eb0b3109dd6c5e552419f4789f5b38ace540e6e3524c6709",
     "lean/LonelyRunner/TwoRadius.lean": "e5d93254e0c4d5d89d9d97955f56ed61630425ad175d49f62d443345d3201330",
-    "lean/README.md": "2ec465fc29e81c72a6b2c5ab2dbcc8d1edb8964461c5e6d4321f858d126c9cd8",
-    "lean/Verify.lean": "4b3c36da6c351d1f3c0cef3e3632b63f7532856a40cbb3a6eaf2e8966448a746",
+    "lean/README.md": "d9b095655aaaab737b467a10f6e4dc6cd80948f3b4f28e9489f414f9605c3ba4",
+    "lean/Verify.lean": "742b00d0c7288db8d44d2fe11255816aa4847eaebd4ae7a9465a3a24683a89fa",
     "lean/lake-manifest.json": "ea86b94d6c4b2f3e3de5f1d707304a512443a071e7ca731caab442bc37393c6a",
     "lean/lakefile.toml": "8bd4ed67cf3dd7e47f5f162b060f47c643c4f4233021e0919197919fd3588fad",
     "lean/lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
@@ -536,7 +566,7 @@
     "review/lattice_check.cpp": "76418b07f340dc513e56c0a17e1c7cc42e94bf40ebf3488433aceeaabc56b950",
     "review/profile_check.py": "148f7108db811f8d297e770ab489eb1cdf4914bf1f748a2a36b83e0ae84e2d2c",
     "scripts/build_paper.py": "6d61558b4021d5353541a2d511c832f3aebb8602d0ccdecf0160def5f6c9a126",
-    "scripts/check_package.py": "5acec20d7f6a43f87f48da63bdcbb39ec812d14f2f7ccfa4481e39473510b68a",
+    "scripts/check_package.py": "c1a4478bab17e52445c502e7461856aaf7dedcffaf5617472fd5864e67ae787f",
     "scripts/generate_rectangles.py": "a73fc5e0407328930c7f50ebbcc4e50f9f5a8c2de2ee23fa5ba38ab248d33d73",
     "scripts/style.typ": "1ab654a29d150fafcc3b8e1ce80fa9428c831148214094eb8e5dd0652ac20e61"
   }

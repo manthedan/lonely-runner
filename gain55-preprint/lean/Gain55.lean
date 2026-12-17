@@ -1,3 +1,5 @@
+import Gain55.PairingQuadrature
+import Gain55.Quadrature
 import Gain55.PairingCharge
 import Gain55.PairingGeometry
 import Gain55.Discount

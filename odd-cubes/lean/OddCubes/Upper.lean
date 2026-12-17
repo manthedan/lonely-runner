@@ -59,7 +59,7 @@ theorem upper_cover {n : ℕ} (hn : 5 ≤ n) (ho : Odd n) (h3 : 3 ∣ n)
     ((card_union_le ..).trans (Nat.add_le_add (hcard.trans (selected_card ..)) hi)) _))
 
 /-- Arbitrarily large odd degrees have covering ratio at most 1/6 + ε. -/
-theorem odd_symmetric_upper (ε : ℝ) (hε : 0 < ε) :
+theorem upper_along_odd_degrees (ε : ℝ) (hε : 0 < ε) :
     ∃ᶠ n : ℕ in atTop, Odd n ∧ (gamma (Perm (Fin n)) : ℝ) ≤ (1 / 6 + ε) * n := by
   apply frequently_atTop.mpr
   intro N

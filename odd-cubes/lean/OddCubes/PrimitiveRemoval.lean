@@ -6,7 +6,7 @@ public import OddCubes.Valuation
 /-! # From three deletion sets to a cleaned link
 
 The uniform primitive removal theorem for three copies of the same set
-is an explicit input. All residue representatives of the link are positive.
+is proved in UniformRemovalProof. All link representatives are positive.
 -/
 
 @[expose] public section

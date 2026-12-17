@@ -49,7 +49,7 @@ theorem profiles_unmarked (ho : Odd M) (hf : F ⊆ eligibleClasses M)
   · exact Or.inr (mem_lift.mpr (hy y (mem_filter.mp hyt).1 hle h))
   · exact Or.inl (mem_lift.mpr (mem_nonunitRows.mpr h))
 
-/-- The part of §§4–5 still required after cleaning the links.
+/-- The conclusion of §§4–5 for cleaned links.
 The bound on bad links can be made arbitrarily small for each fixed cutoff. -/
 def ProfileConstruction : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ L₀ : ℕ, ∀ L : ℕ, L₀ ≤ L →

@@ -1,15 +1,13 @@
 # Four cycles and the lower limit for symmetric groups of odd degree
 
-This is a **partial formalization** of the [preprint](../README.md). Of the
-three declarations in [Challenge.lean](Challenge.lean), only `OddCubes.sharp`
-is proved in [Solution.lean](Solution.lean). The signature check fails on
-the other two. The project is not ready for registry submission.
-
-The library proves the upper half of the lower-limit statement
-(`OddCubes.odd_symmetric_upper`) unconditionally. The proof chooses a fixed
-finite set of odd primes for each error tolerance. It uses set stabilizers,
-the alternating group and centralizers of permutations with equal-length
-cycles. This avoids estimating the number of distinct prime factors.
+[Solution.lean](Solution.lean) proves all four statements in
+[Challenge.lean](Challenge.lean) for the [preprint](../README.md).
+The density theorem, the equality examples, and the upper bound along
+odd degrees are unconditional. The two-sided lower-limit theorem takes
+one argument, [PrimitiveFourCycleTypes](OddCubes/PrimitiveTypes.lean).
+It states [Eberhard and Mellon, Lemma 3.2, cases 6–10](https://arxiv.org/pdf/2410.06999#page=8)
+for primitive subgroups in degrees above 36. The classification itself
+is outside this development.
 
 ## Build and check
 
@@ -29,27 +27,47 @@ bodies. It returns a nonzero exit code on missing declarations. A successful
 Lake build by itself does not verify correspondence. The full list of
 targets is retained in [comparator.json](comparator.json).
 
-## Proof boundaries
+## Proof guide
 
 [PaperIndex.lean](OddCubes/PaperIndex.lean) lists the declarations by section.
-[Reduction.lean](OddCubes/Reduction.lean) gives a conditional proof of the
-lower limit. Its three hypotheses are propositions with explicit quantifiers.
+The proof uses finite estimates throughout. In particular it does not need a
+subsequence on which all profiles converge.
 
-* [UniformRemoval](OddCubes/PrimitiveRemoval.lean) is the common-set case of
-  [primitive removal](../../coprime-finite-primes/primitive-removal.md).
-  The transition from three deletion sets to a symmetric cleaned link is
-  proved. The uniform cutoff and deletion theorem remains open.
-* [ProfileConstruction](OddCubes/AdditiveMain.lean) requires constructing the
-  profiles for the marked representatives. The CRT prefix estimate, Kneser
-  step, cycle matching, profile inequalities, earlier-link estimates and
-  final counting argument are available. The overlap and missing-lift
-  estimates must still be derived from the actual link counts, with the
-  prefix and deletion errors controlled simultaneously.
-* [TransitiveTypes](OddCubes/Transitive.lean) isolates the structural use of
-  [Eberhard and Mellon, Lemmas 3.1–3.2](https://arxiv.org/abs/2410.06999).
-  The cell shapes, repeated parts and singleton parts have proved cardinal
-  bounds. The rectangular case also admits a two-cell partition. The
-  permutation group argument ensuring this list suffices is missing.
+* [UniformRemovalProof](OddCubes/UniformRemovalProof.lean) proves the symmetric
+  common-set case of [primitive removal](../../coprime-finite-primes/primitive-removal.md).
+  A direct application of ordinary removal after fixing a cutoff would
+  introduce a dependence of the removal threshold on that cutoff. Instead
+  the partition used for Mathlib’s triangle counting lemma controls prime
+  residues. In each part the residue modulo p is fixed or each fiber has
+  relative size at most p^(-2/3). With two diffuse parts a collision costs
+  at most p^(-4/3). With two fixed parts the proof charges the edge between
+  them. The minimum part size bounds every prime fixed in all three parts.
+  [UniformTransfer](OddCubes/UniformTransfer.lean) converts deleted edges
+  in the cyclic Cayley graph to deleted labels.
+* [ProfileConstruction](OddCubes/ProfileConstruction.lean) proves the profile
+  assertion at every required marking. For y ≤ x the proof counts pairs
+  (v,v+y) with x < v+y < n. The first entry omits a prefix of length x-y
+  and a tail of length y. Reflection and CRT give the same baseline as
+  the length-x prefix omitted by the second entry. This single calculation
+  in [HolePairs](OddCubes/HolePairs.lean) handles both the current and
+  earlier links. Adding ε/100 to every normalized hole weight covers the
+  finite errors while retaining a strict mean bound.
+* [Imprimitive](OddCubes/Imprimitive.lean) groups cycles by their orbits
+  on blocks, proving the necessary decomposition of Lemma 3.1 for any
+  cycle count. [Transitive](OddCubes/Transitive.lean) applies that result
+  and treats the classification argument separately. Cases 6–8 have fixed
+  points, case 10 repeats a part, and case 9 has a two-cell partition.
+  [Reduction](OddCubes/Reduction.lean) combines the resulting subcubic
+  count with the density theorem. [Upper](OddCubes/Upper.lean) constructs
+  covers independently of the classification.
+
+## Reusing primitive removal
+
+Import `OddCubes.UniformRemovalProof` for `OddCubes.uniformRemoval` and
+`OddCubes.Removal.graphRemoval`. The latter applies to arbitrary simple
+graphs on a cyclic group. Its prime tests compare the three vertex
+residues. The additive specialization takes a symmetric set of positive
+representatives in a cyclic group of any positive order.
 
 ## Reusing Kneser's theorem
 

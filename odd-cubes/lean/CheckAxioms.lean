@@ -2,7 +2,19 @@ module
 
 import Solution
 
+#print axioms OddCubes.Symmetric
+#print axioms OddCubes.cubes
+#print axioms OddCubes.NormalCover
+#print axioms OddCubes.gamma
+#print axioms OddCubes.PrimitiveFourCycleTypes
+#print axioms OddCubes.odd_cube_density
 #print axioms OddCubes.sharp
+#print axioms OddCubes.odd_symmetric_liminf
+#print axioms OddCubes.uniformRemoval
+#print axioms OddCubes.profileConstruction
+#print axioms OddCubes.imprimitive_partition
+#print axioms OddCubes.imprimitive_cells
+#print axioms OddCubes.transitiveTypes
 #print axioms OddCubes.Kneser.kneser
 #print axioms OddCubes.Profile.shifts_sum_free
 #print axioms OddCubes.Profile.support_bound

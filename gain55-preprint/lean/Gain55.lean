@@ -1,4 +1,7 @@
 import Gain55.Bounds
+import Gain55.SelectedBounds
+import Gain55.PairCost
+import Gain55.SmallPrime
 
 /-!
 Partial formal companion for the 5.5 percent computational preprint.

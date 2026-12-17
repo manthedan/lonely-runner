@@ -1,4 +1,8 @@
-import Gain55.LogComparison
+module
+
+public import Gain55.LogComparison
+
+@[expose] public section
 
 /-!
 For (33), subtract the constant lower value at the previous level.

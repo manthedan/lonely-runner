@@ -1,5 +1,9 @@
-import Gain55.GraphSelection
-import Gain55.LogComparison
+module
+
+public import Gain55.GraphSelection
+public import Gain55.LogComparison
+
+@[expose] public section
 
 namespace LonelyRunner.Gain55
 

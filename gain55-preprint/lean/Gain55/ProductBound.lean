@@ -1,6 +1,10 @@
-import Gain55.LocalCost
-import Gain55.Discount
-import Gain55.EulerProduct
+module
+
+public import Gain55.LocalCost
+public import Gain55.Discount
+public import Gain55.EulerProduct
+
+@[expose] public section
 
 /-! Summing the ordered pairs in (31), charging their costs to vertices as in (32),
 and choosing the large-prime tilts in (33) to obtain (34). -/

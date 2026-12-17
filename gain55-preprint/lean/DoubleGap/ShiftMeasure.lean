@@ -1,4 +1,8 @@
-import DoubleGap.ShiftGrid
+module
+
+public import DoubleGap.ShiftGrid
+
+@[expose] public section
 
 /-! Averaging translations over a full grid, before removing nonunits. -/
 open MeasureTheory MeasureTheory.Measure Set

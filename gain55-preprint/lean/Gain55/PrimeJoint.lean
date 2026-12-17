@@ -1,4 +1,8 @@
-import Gain55.TableTests
+module
+
+public import Gain55.TableTests
+
+@[expose] public section
 
 /-!
 Section 5 for p ∈ {2,3,5,7}: the inequality (17) from the joint test of a table, and the bound

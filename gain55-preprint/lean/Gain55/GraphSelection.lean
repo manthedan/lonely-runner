@@ -1,4 +1,8 @@
-import Gain55.Interfaces
+module
+
+public import Gain55.Interfaces
+
+@[expose] public section
 
 /-!
 The weighted graph bound (26), first inequality, and the selection (29).

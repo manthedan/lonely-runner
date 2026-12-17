@@ -1,7 +1,11 @@
-import Mathlib.Data.Int.CardIntervalMod
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Data.Int.CardIntervalMod
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 Lemma 1 of §3, the pairing of inside and outside points. The inequalities (4) are
@@ -285,7 +289,7 @@ private theorem pairing_tsum {v : ℕ} (hv : 0 < v) (w : ℕ) (f : ℤ → ℝ�
         exact hj (ite_eq_right hn)
       exact ⟨m, by rw [pairingIndex]; linarith⟩
   simp_rw [h]
-  rw [← Summable.tsum_finsetSum fun _ _ => ENNReal.summable, ← ENNReal.tsum_mul_left]
+  rw [← Summable.tsum_finsetSum fun _ _ => CompleteLattice.summable, ← ENNReal.tsum_mul_left]
   refine tsum_congr fun j => ?_
   have hc := pairing_residues ha hab (v.gcd w) j
   rw [hv'] at hc
@@ -597,9 +601,9 @@ theorem pairingCharge_eq {P : ℤ → ℝ → Prop} (hN : 1 < N) (hv : 0 < v)
       push_cast at hl hu
       exact ⟨⟨i,h,h'⟩, by linarith, by linarith⟩
   rw [pairingCharge, ofReal_measureReal (by
-      exact ((measure_mono (fun _ h => h.1)).trans_lt measure_Icc_lt_top).ne), hleft]
+      exact measure_ne_top_of_subset (s := Icc (0 : ℝ) 1) (fun _ h => h.1) measure_Icc_lt_top.ne), hleft]
   have hends : volume (E ∩ Icc (0:ℝ) 1) = volume (E ∩ Ioc (0:ℝ) 1) :=
-    measure_congr (ae_eq_set_inter Filter.EventuallyEq.rfl Ioc_ae_eq_Icc.symm)
+    measure_congr (ae_eq_set_inter .rfl Ioc_ae_eq_Icc.symm)
   rw [zero_add] at hfd
   rw [hends, hfd, htile]
   refine measure_biUnion_finset (f := fun i : ℕ => I i) ?_ fun i _ => hI i
@@ -833,7 +837,9 @@ private theorem pairing_cover {P E : ℕ → ℝ → Prop} {W : Finset ℕ}
   simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one] at hsum
   rw [ENNReal.ofReal_sum_of_nonneg fun _ _ => measureReal_nonneg]
   refine hsum.trans_eq (congrArg₂ _ (congrArg _ (Finset.sum_congr rfl fun i _ => ?_)) rfl)
-  exact (ofReal_measureReal ((measure_mono (fun _ h => h.1)).trans_lt measure_Icc_lt_top).ne).symm
+  symm
+  apply ofReal_measureReal
+  exact measure_ne_top_of_subset (s := Icc (0 : ℝ) 1) (fun _ h => h.1) measure_Icc_lt_top.ne
 
 theorem pairingR_nonneg (hx : 0 < x) (hy : 0 < y) : 0 ≤ pairingR F α r x y :=
   div_nonneg (tsum_nonneg fun _ => pairingH_nonneg hx) (mul_pos hx hy).le

@@ -1,6 +1,10 @@
-import Gain55.HighGraph
-import Gain55.HighMass
-import Gain55.PrimeCapRows
+module
+
+public import Gain55.HighGraph
+public import Gain55.HighMass
+public import Gain55.PrimeCapRows
+
+@[expose] public section
 
 /-!
 The results of Sections 2 through 6 combined: (26), (29) and (30) for one selected set, with the

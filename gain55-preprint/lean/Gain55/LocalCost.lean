@@ -1,4 +1,8 @@
-import Gain55.EulerProductLocal
+module
+
+public import Gain55.EulerProductLocal
+
+@[expose] public section
 
 /-! The endpoint prices and the pair inequality (31). -/
 open Finset

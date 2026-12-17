@@ -1,6 +1,10 @@
-import Gain55.EulerProductLocal
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import Gain55.EulerProductLocal
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+@[expose] public section
 
 /-!
 The spatial weight W(x) = exp(-d₀L(x) - TB(x)) and the integral Z₀ in (33). The weight is

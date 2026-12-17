@@ -1,5 +1,9 @@
-import Gain55.ScalarVolumeExp
-import Gain55.EulerProductLocal
+module
+
+public import Gain55.ScalarVolumeExp
+public import Gain55.EulerProductLocal
+
+@[expose] public section
 
 /-!
 The step function that bounds one factor V_p(x), p ≤ P_s, and the residual term at p: soundness

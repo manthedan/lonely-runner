@@ -1,5 +1,9 @@
-import Gain55.ScalarLocalData
-import Gain55.ScalarLocalRow
+module
+
+public import Gain55.ScalarLocalData
+public import Gain55.ScalarLocalRow
+
+@[expose] public section
 
 /-!
 Kernel checks of the generated tables: the exponentials, the data of each block, and the fact that
@@ -22,7 +26,7 @@ theorem exps_ok : ExpOK (pack exps) := by
   have h' : (10:ℝ)^144*27182818286^i ≤ (e:ℝ)^16*10^(10*i) := by exact_mod_cast h
   refine le_of_pow_le_pow_left₀ (n := 16) (by norm_num) (Nat.cast_nonneg e) ?_
   have h₁ : Real.exp (i/16)^16 = Real.exp 1^i := by
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring

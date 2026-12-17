@@ -1,4 +1,8 @@
-import Gain55.SelectionProfile
+module
+
+public import Gain55.SelectionProfile
+
+@[expose] public section
 
 /-! Shared statements for the finite selection and prime-cost arguments of §§6–7.
 Each proposition must be proved in its own module. -/

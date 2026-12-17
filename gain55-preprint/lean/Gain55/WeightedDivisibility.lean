@@ -1,5 +1,9 @@
-import Gain55.Bounds
-import Gain55.Selection
+module
+
+public import Gain55.Bounds
+public import Gain55.Selection
+
+@[expose] public section
 
 /-! Weighted divisibility (14) and the transfer of prime-power caps to (26).
 The transfer also works on any selected subset of the high integers. -/

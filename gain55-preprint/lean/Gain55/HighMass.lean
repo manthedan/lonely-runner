@@ -1,5 +1,9 @@
-import Gain55.HighDefs
-import Gain55.TableTests
+module
+
+public import Gain55.HighDefs
+public import Gain55.TableTests
+
+@[expose] public section
 
 /-!
 Section 6, the mass of the high speeds: (21), (22) and the cutoffs h > 1/2 and ℓ < 0.46. The

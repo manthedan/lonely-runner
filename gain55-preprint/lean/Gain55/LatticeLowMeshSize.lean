@@ -1,6 +1,11 @@
-import Gain55.LatticeLow
-import Gain55.LatticeLowMeshData
-import Gain55.LatticeLowMeshSizeA
+module
+
+import all Mathlib.Data.List.Sort
+public import Gain55.LatticeLow
+public import Gain55.LatticeLowMeshData
+public import Gain55.LatticeLowMeshSizeA
+
+@[expose] public section
 
 /-!
 The estimate (20a) at the sizes 329 ≤ m ≤ 632, checked in the kernel with the certificate of

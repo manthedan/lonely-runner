@@ -1,5 +1,9 @@
-import Gain55.WeightedDivisibility
-import Gain55.SmallPrime
+module
+
+public import Gain55.WeightedDivisibility
+public import Gain55.SmallPrime
+
+@[expose] public section
 
 /-! The summed small-prime contribution to (32), using the Section 6 discount. -/
 open Finset

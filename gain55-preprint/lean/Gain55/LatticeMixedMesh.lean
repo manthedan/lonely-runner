@@ -1,5 +1,9 @@
-import Gain55.LatticeMixedTree
-import Gain55.LatticeMixed
+module
+
+public import Gain55.LatticeMixedTree
+public import Gain55.LatticeMixed
+
+@[expose] public section
 
 /-!
 Kernel proof of the four main columns of `MixedContinuous`, the comparison of grids.cpp at

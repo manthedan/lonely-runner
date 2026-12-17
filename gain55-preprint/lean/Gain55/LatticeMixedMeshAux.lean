@@ -1,4 +1,8 @@
-import Gain55.LatticeMixedMesh
+module
+
+public import Gain55.LatticeMixedMesh
+
+@[expose] public section
 
 /-!
 Kernel proof of the auxiliary column of `MixedContinuous`, and the full comparison. With it the

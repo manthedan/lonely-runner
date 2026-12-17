@@ -1,6 +1,10 @@
-import Gain55.Kernels
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Nat.Prime.Int
+module
+
+public import Gain55.Kernels
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Data.Nat.Prime.Int
+
+@[expose] public section
 
 /-!
 The displacement count behind the joint rows of §5. Let the prime p divide the primary speed v.
@@ -152,7 +156,7 @@ private theorem charge_tsum (hv : 0 < v) (w : ℕ) (I : Finset ℕ) (f : ℤ →
         exact hj (ite_eq_right hn)
       exact ⟨m, by rw [pairingIndex]; linarith⟩
   simp_rw [h]
-  rw [← Summable.tsum_finsetSum fun _ _ => ENNReal.summable]
+  rw [← Summable.tsum_finsetSum fun _ _ => CompleteLattice.summable]
   refine tsum_congr fun j => ?_
   rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
 

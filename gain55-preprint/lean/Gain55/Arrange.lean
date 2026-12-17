@@ -1,5 +1,9 @@
-import Gain55.ArrangeTables
-import Gain55.ExteriorTables
+module
+
+public import Gain55.ArrangeTables
+public import Gain55.ExteriorTables
+
+@[expose] public section
 
 /-!
 A finite check for the bounded boxes of §9, by subdivision into triangles.

@@ -1,4 +1,8 @@
-import Gain55.Statistic
+module
+
+public import Gain55.Statistic
+
+@[expose] public section
 
 /-!
 The upper bound of (10), the overlap charge used in (17), and the
@@ -49,13 +53,13 @@ theorem Almost.mult_excess (H : Almost n V) (A : Finset ℕ) :
   have h : av (X n A * multi n V) ≤ av (surplus n A + multi n V) := by
     apply av_mono
     intro t
-    rw [SimpleFunc.mul_apply,SimpleFunc.add_apply]
+    rw [mul_apply,add_apply]
     have hs := surplus_nn n A t
     have hi : cov n A t ≤ 1 := min_le_left _ _
     rcases multi_cases n V t with ⟨_,ht⟩|⟨_,ht⟩|⟨_,ht⟩
     · rw [ht,mul_zero,add_zero]; exact hs
     · rw [ht,mul_zero,add_zero]; exact hs
-    · rw [ht,mul_one,surplus,SimpleFunc.sub_apply]; linarith
+    · rw [ht,mul_one,surplus,sub_apply]; linarith
   have hm := H.J_bounds.2.2.1
   rw [third,map_sub,H.sur] at hm
   rw [map_add,av_surplus] at h

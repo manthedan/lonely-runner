@@ -1,4 +1,8 @@
-import Gain55.LatticeMixedSizeLanes
+module
+
+public import Gain55.LatticeMixedSizeLanes
+
+@[expose] public section
 
 /-!
 A kernel evaluation of the quadratic forms for the finite sizes of (20b). The mesh has 432 cells of

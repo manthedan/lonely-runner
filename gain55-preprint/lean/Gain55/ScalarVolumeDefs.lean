@@ -1,4 +1,8 @@
-import Gain55.ScalarDefs
+module
+
+public import Gain55.ScalarDefs
+
+@[expose] public section
 
 /-!
 The checker for `BoxRow.VolumeOK`, the bounds on Z₀ and on the residual terms. It computes with

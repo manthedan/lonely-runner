@@ -1,6 +1,10 @@
-import Gain55.ProfileTables
-import Gain55.ExteriorRows
-import Gain55.ExteriorShift
+module
+
+public import Gain55.ProfileTables
+public import Gain55.ExteriorRows
+public import Gain55.ExteriorShift
+
+@[expose] public section
 
 /-!
 The unbounded part of §9 as a finite check on rational numbers.

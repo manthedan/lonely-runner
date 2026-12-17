@@ -1,4 +1,8 @@
-import Gain55.Interfaces
+module
+
+public import Gain55.Interfaces
+
+@[expose] public section
 
 /-!
 The finite final step of display (33). Put `s = selMass N w S` and

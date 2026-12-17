@@ -1,4 +1,8 @@
-import DoubleGap.Tents
+module
+
+public import DoubleGap.Tents
+
+@[expose] public section
 
 /-! Upper bounds for the two-grid difference in a pair intersection. -/
 

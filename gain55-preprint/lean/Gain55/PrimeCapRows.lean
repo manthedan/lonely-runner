@@ -1,6 +1,10 @@
-import Gain55.PrimeCapData
-import Gain55.BoxData
-import Gain55.WeightedDivisibility
+module
+
+public import Gain55.PrimeCapData
+public import Gain55.BoxData
+public import Gain55.WeightedDivisibility
+
+@[expose] public section
 
 /-!
 The caps α_p on each strip of the parameter file. For p ≤ 7 the eight inequalities of (17) are

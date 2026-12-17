@@ -1,4 +1,8 @@
-import Gain55.Core
+module
+
+public import Gain55.Core
+
+@[expose] public section
 
 /-!
 A projection argument for §4. The full-grid sum of the correlations of
@@ -65,7 +69,7 @@ theorem grid_quarter (hp : p.Prime) (h : ℕ) {A F : SF}
     apply sub_nonneg.mpr
     apply av_mono
     intro t
-    rw [SimpleFunc.mul_apply, shift_apply]
+    rw [mul_apply, shift_apply]
     exact mul_le_of_le_one_right (hf t).1 ((hf _).2.trans (by rcases hb (t+offset p h j) with
       h|h <;> simp [h]))
   have hA : A * A = A := by
@@ -75,7 +79,7 @@ theorem grid_quarter (hp : p.Prime) (h : ℕ) {A F : SF}
   have hF : A * F = F := by
     apply SimpleFunc.ext
     intro t
-    rw [SimpleFunc.mul_apply]
+    rw [mul_apply]
     rcases hb t with h|h
     · rw [h,zero_mul]; linarith [(hf t).1,(hf t).2]
     · rw [h,one_mul]

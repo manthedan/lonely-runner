@@ -1,5 +1,9 @@
-import Gain55.Interfaces
-import Mathlib.Data.Nat.Factorization.Basic
+module
+
+public import Gain55.Interfaces
+public import Mathlib.Data.Nat.Factorization.Basic
+
+@[expose] public section
 
 open Finset
 namespace LonelyRunner.Gain55

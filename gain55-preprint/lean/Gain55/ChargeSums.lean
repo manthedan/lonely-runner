@@ -1,4 +1,8 @@
-import Gain55.PairingCharge
+module
+
+public import Gain55.PairingCharge
+
+@[expose] public section
 
 /-!
 The charge identities (1). At a covered time exactly one hit has no slower hit beside it, and
@@ -54,7 +58,8 @@ private theorem charge_total {P : ℕ → ℤ → ℝ → Prop}
       measureReal_def, Measure.restrict_apply (hE v hv), pairingCharge, measureReal_def]
     congr 1
     rw [inter_comm]
-    exact measure_congr (ae_eq_set_inter Ioc_ae_eq_Icc.symm Filter.EventuallyEq.rfl)
+    change volume (Icc (0:ℝ) 1 ∩ E v) = _
+    exact measure_congr (ae_eq_set_inter Ioc_ae_eq_Icc.symm .rfl)
   have hpt (t : ℝ) : ∑ v ∈ V, (E v).indicator (fun _ => (1:ℝ)) t =
       surplus n V (t : UnitAddCircle) := by
     have h₁ : ∑ v ∈ V, (E v).indicator (fun _ => (1:ℝ)) t =
@@ -66,7 +71,7 @@ private theorem charge_total {P : ℕ → ℤ → ℝ → Prop}
       rw [X, sf_sum_apply, Finset.card_filter, Nat.cast_sum]
       refine Finset.sum_congr rfl fun v _ => ?_
       simp [arc_apply, Set.indicator_apply, charge_hit_arc]
-    rw [h₁, surplus, SimpleFunc.sub_apply, cov_apply, h₂]
+    rw [h₁, surplus, sub_apply, cov_apply, h₂]
     rcases Nat.eq_zero_or_pos (V.filter fun v => ∃ i, PairingHit n v i t).card with h|h
     · simp [h]
     · rw [Nat.cast_sub h, min_eq_left (by exact_mod_cast h), Nat.cast_one]
@@ -145,7 +150,7 @@ theorem Almost.charge_later_sum (H : Almost n V) :
 theorem pairingCharge_mono {P Q : ℤ → ℝ → Prop} (h : ∀ i t, P i t → Q i t) :
     pairingCharge n v P ≤ pairingCharge n v Q :=
   measureReal_mono (fun _ ⟨ht,i,hi,hp⟩ => ⟨ht,i,hi,h i _ hp⟩)
-    ((measure_mono fun _ h => h.1).trans_lt measure_Icc_lt_top).ne
+    (measure_ne_top_of_subset (s := Icc (0 : ℝ) 1) (fun _ h => h.1) measure_Icc_lt_top.ne)
 
 theorem pairingCharge_nonneg {P : ℤ → ℝ → Prop} : 0 ≤ pairingCharge n v P := measureReal_nonneg
 

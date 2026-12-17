@@ -1,4 +1,8 @@
-import Gain55.Overlap
+module
+
+public import Gain55.Overlap
+
+@[expose] public section
 
 /-!
 The shift statistic S of §4. The statements use the first positive power
@@ -70,7 +74,7 @@ theorem Almost.shift_lower (H : Almost n V) (hp : p.Prime) (k : ℕ) :
       av (X n W * shift z (X n W)) := by
     apply av_mono
     intro t
-    simp only [SimpleFunc.sub_apply,SimpleFunc.add_apply,SimpleFunc.mul_apply,shift_apply,one_sf]
+    simp only [sub_apply,add_apply,mul_apply,shift_apply,one_sf]
     have h₁ : cov n V t ≤ 1 := min_le_left _ _
     have h₂ : cov n V (t+z) ≤ 1 := min_le_left _ _
     have h₃ : cov n V t - cov n A t ≤ X n W t := diff_le n Q V t

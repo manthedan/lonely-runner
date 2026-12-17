@@ -1,6 +1,10 @@
-import Gain55.Small
-import DoubleGap.ArithMerge
-import DoubleGap.Shift
+module
+
+public import Gain55.Small
+public import DoubleGap.ArithMerge
+public import DoubleGap.Shift
+
+@[expose] public section
 
 /-!
 The exact radius and the small-hole hypothesis. Throughout this package n is
@@ -74,7 +78,7 @@ theorem multi_cases (n : ℝ) (V : Finset ℕ) (t) :
     (X n V t = 0 ∧ multi n V t = 0) ∨
     (X n V t = 1 ∧ multi n V t = 0) ∨
     (2 ≤ X n V t ∧ multi n V t = 1) := by
-  simp only [multi_eq, surplus, SimpleFunc.sub_apply, cov_apply, X_apply]
+  simp only [multi_eq, surplus, sub_apply, cov_apply, X_apply]
   rcases Nat.lt_or_ge (hitCount V (rad n) t) 2 with h|h
   · interval_cases h' : hitCount V (rad n) t <;> norm_num
   · have h' : (2:ℝ) ≤ hitCount V (rad n) t := by exact_mod_cast h
@@ -141,7 +145,7 @@ theorem charge_identity (n : ℝ) (V : Finset ℕ) :
   have eq : X n V * multi n V = surplus n V + multi n V := by
     apply SimpleFunc.ext
     intro t
-    simp only [SimpleFunc.mul_apply, SimpleFunc.add_apply, surplus, SimpleFunc.sub_apply, cov_apply]
+    simp only [mul_apply, add_apply, surplus, sub_apply, cov_apply]
     rcases multi_cases n V t with ⟨h,h'⟩|⟨h,h'⟩|⟨h,h'⟩
     · norm_num [h,h']
     · norm_num [h,h']

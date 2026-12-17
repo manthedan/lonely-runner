@@ -1,6 +1,10 @@
-import Gain55.ChargeCount
-import Gain55.ExteriorTables
-import Gain55.ProfileData
+module
+
+public import Gain55.ChargeCount
+public import Gain55.ExteriorTables
+public import Gain55.ProfileData
+
+@[expose] public section
 
 /-!
 The unbounded part of §9 for the concrete tables. The finite checks of ExteriorTables run in the

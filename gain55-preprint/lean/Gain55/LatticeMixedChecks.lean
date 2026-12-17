@@ -1,4 +1,8 @@
-import Gain55.LatticeMixedDefs
+module
+
+public import Gain55.LatticeMixedDefs
+
+@[expose] public section
 
 /-!
 Kernel evaluation of the finite comparison of §10 at the smallest sizes. The remaining sizes up to

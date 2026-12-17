@@ -1,4 +1,8 @@
-import Gain55.LatticeMixedSizeCheck
+module
+
+public import Gain55.LatticeMixedSizeCheck
+
+@[expose] public section
 
 /-!
 The table for the finite sizes of (20b) on the mesh 1/216, and its check. Generated, with long lines:

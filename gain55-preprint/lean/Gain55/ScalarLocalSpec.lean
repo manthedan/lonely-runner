@@ -1,4 +1,8 @@
-import Gain55.ScalarLocalEval
+module
+
+public import Gain55.ScalarLocalEval
+
+@[expose] public section
 
 /-!
 The functions of ScalarLocalEval in ordinary notation. A step with ends S₀ and S₁ treats both ends

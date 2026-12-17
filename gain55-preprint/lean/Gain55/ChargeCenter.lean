@@ -1,4 +1,8 @@
-import Gain55.ChargeCount
+module
+
+public import Gain55.ChargeCount
+
+@[expose] public section
 
 /-!
 The interval argument of (4) on an arbitrary set of primary centers. Section 5 needs it on
@@ -39,7 +43,7 @@ def chargeHit (N : ℝ) (v : ℕ) (P : ℤ → ℝ → Prop) (i : ℤ) : ℝ :=
   volume.real {t | PairingHit N v i t ∧ P i t}
 
 private theorem charge_unit_ne {Q : ℝ → Prop} : volume {b ∈ Icc (0:ℝ) 1 | Q b} ≠ ∞ :=
-  ((measure_mono fun _ h => h.1).trans_lt measure_Icc_lt_top).ne
+  (measure_ne_top_of_subset (s := Icc (0 : ℝ) 1) (fun _ h => h.1) measure_Icc_lt_top.ne)
 
 /-- On a set I of centers: paid inside points, uncovered outside points and partners
 account for the whole unit of every center. -/
@@ -152,7 +156,7 @@ theorem chargePaid_one (hN : 0 < N) (hv : 0 < v) (P : ℤ → ℝ → Prop) (i :
     chargePaid N v i 1 1 P + chargePaid N v i 1 (-1) P ≤ 2*N*v*chargeHit N v P i := by
   rw [← charge_segment hN hv]
   let A : Set ℝ := {s ∈ Icc (-1:ℝ) 1 | P i (pairingPoint N v i s)}
-  have hfin : volume A ≠ ∞ := ((measure_mono fun _ h => h.1).trans_lt measure_Icc_lt_top).ne
+  have hfin : volume A ≠ ∞ := (measure_ne_top_of_subset (s := Icc (-1 : ℝ) 1) (fun _ h => h.1) measure_Icc_lt_top.ne)
   have h₁ := charge_affine (by norm_num : (-1:ℝ) ≠ 0) 1 (A ∩ Ici 0)
   have h₂ := charge_affine (one_ne_zero (α := ℝ)) (-1) (A ∩ Iic 0)
   have e₁ : {b ∈ Icc (0:ℝ) 1 | P i (pairingPoint N v i (((1:ℤ):ℝ)*(1-1*b)))} =

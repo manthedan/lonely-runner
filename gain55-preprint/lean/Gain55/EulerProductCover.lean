@@ -1,4 +1,8 @@
-import Gain55.EulerProductLocal
+module
+
+public import Gain55.EulerProductLocal
+
+@[expose] public section
 
 /-!
 Finite upper bounds for Ω_p(s) at the primes up to 2048 (Section 8, "Finite calculation").

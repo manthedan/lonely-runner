@@ -1,4 +1,8 @@
-import DoubleGap.Setup
+module
+
+public import DoubleGap.Setup
+
+@[expose] public section
 
 /-!
 Elementary estimates for the periodic quadratic used in the two grids.

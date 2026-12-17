@@ -1,10 +1,14 @@
-import Gain55.ArrangeCaps
-import Gain55.ArrangeMain
-import Gain55.HighEntry
-import Gain55.LatticeLowMeshSize
-import Gain55.LatticeMixedSize
-import Gain55.RowsCover
-import Mathlib.Algebra.Order.Floor.Semifield
+module
+
+public import Gain55.ArrangeCaps
+public import Gain55.ArrangeMain
+public import Gain55.HighEntry
+public import Gain55.LatticeLowMeshSize
+public import Gain55.LatticeMixedSize
+public import Gain55.RowsCover
+public import Mathlib.Algebra.Order.Floor.Semifield
+
+@[expose] public section
 
 /-! Reduction to a selection on one of the parameter rows. Comparison.lean
 proves the required row comparison using (34), (35) and the scalar bounds. -/

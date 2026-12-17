@@ -1,6 +1,10 @@
-import Gain55.ChargeJoint
-import Gain55.TransportError
-import Gain55.PrimeCaps
+module
+
+public import Gain55.ChargeJoint
+public import Gain55.TransportError
+public import Gain55.PrimeCaps
+
+@[expose] public section
 
 /-!
 The summed tests for the actual profiles. The slopes of every table satisfy the bound 9

@@ -1,4 +1,8 @@
-import LonelyRunner.Periodization
+module
+
+public import LonelyRunner.Periodization
+
+@[expose] public section
 
 open MeasureTheory Set
 

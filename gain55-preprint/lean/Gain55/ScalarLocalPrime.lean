@@ -1,5 +1,9 @@
-import Gain55.EulerProductCover
-import Gain55.ScalarLocalSound
+module
+
+public import Gain55.EulerProductCover
+public import Gain55.ScalarLocalSound
+
+@[expose] public section
 
 /-!
 From the data of a block to a bound on Ω_p(s) at each of its primes. The cap, G_{p1}, B_p and

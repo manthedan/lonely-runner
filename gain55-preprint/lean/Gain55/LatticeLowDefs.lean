@@ -1,4 +1,8 @@
-import Gain55.HighDefs
+module
+
+public import Gain55.HighDefs
+
+@[expose] public section
 
 /-!
 The two finite computations of Section 10 behind (20a), as functions on the natural numbers. They

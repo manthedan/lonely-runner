@@ -1,4 +1,8 @@
-import Gain55.ScalarLocalPrime
+module
+
+public import Gain55.ScalarLocalPrime
+
+@[expose] public section
 
 /-!
 From a verified row to the comparison of Section 8. On each step the sum over the primes above P_s

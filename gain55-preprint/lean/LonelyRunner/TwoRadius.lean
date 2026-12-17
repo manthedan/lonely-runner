@@ -1,4 +1,8 @@
-import LonelyRunner.Multiplicity
+module
+
+public import LonelyRunner.Multiplicity
+
+@[expose] public section
 
 open MeasureTheory Set
 

@@ -1,4 +1,8 @@
-import Gain55.LatticeMixedKernel
+module
+
+public import Gain55.LatticeMixedKernel
+
+@[expose] public section
 
 /-!
 Section 10, "Mixed pairs": the range of the divisor g, the reduction to coprime pairs and the sizes

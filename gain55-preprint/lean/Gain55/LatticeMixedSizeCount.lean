@@ -1,4 +1,8 @@
-import Gain55.LatticeMixedSizeForm
+module
+
+public import Gain55.LatticeMixedSizeForm
+
+@[expose] public section
 
 /-!
 The finite sizes of (20b) from a table of upper bounds on the cells of the mesh 1/216. A pair (a,b)

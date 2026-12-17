@@ -1,4 +1,8 @@
-import Gain55.LatticeLowTree
+module
+
+public import Gain55.LatticeLowTree
+
+@[expose] public section
 
 /-!
 The certificate of `LatticeLowTree` and its matrix. A mesh cuts (0,4/3] into blocks of b cells of

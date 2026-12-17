@@ -1,4 +1,8 @@
-import Gain55.RowsData
+module
+
+public import Gain55.RowsData
+
+@[expose] public section
 
 /-!
 Section 8, "Lower bound". Each row of the parameter file is checked in ℚ: the lower bound z₀ for

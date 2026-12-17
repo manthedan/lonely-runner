@@ -1,5 +1,9 @@
-import Gain55.LatticeMixedSizeCount
-import Gain55.LatticeMixedMeshAux
+module
+
+public import Gain55.LatticeMixedSizeCount
+public import Gain55.LatticeMixedMeshAux
+
+@[expose] public section
 
 /-!
 A kernel evaluation that proves `SizeTable`: for each cell of the mesh 1/216 the entry of the table

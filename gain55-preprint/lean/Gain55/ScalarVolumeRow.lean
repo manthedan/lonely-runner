@@ -1,4 +1,8 @@
-import Gain55.ScalarVolumeTables
+module
+
+public import Gain55.ScalarVolumeTables
+
+@[expose] public section
 
 /-!
 Soundness of the check of one row: `svMul` multiplies the bounds at the breakpoints, `svLoop`

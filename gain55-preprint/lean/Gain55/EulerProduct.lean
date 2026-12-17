@@ -1,5 +1,9 @@
-import Gain55.EulerProductVolume
-import Gain55.DivisorComparison
+module
+
+public import Gain55.EulerProductVolume
+public import Gain55.DivisorComparison
+
+@[expose] public section
 
 /-!
 Display (33), the comparison of the selected integers with an Euler product. The finite

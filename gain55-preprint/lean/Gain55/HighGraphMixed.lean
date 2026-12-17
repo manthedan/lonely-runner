@@ -1,4 +1,8 @@
-import Gain55.HighGraphRow
+module
+
+public import Gain55.HighGraphRow
+
+@[expose] public section
 
 /-!
 The saving (24) for the pairs across the cutoff 4N/3. A low partner with R > 0.40 shares with u

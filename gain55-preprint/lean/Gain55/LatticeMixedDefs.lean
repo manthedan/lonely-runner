@@ -1,4 +1,8 @@
-import Gain55.HighDefs
+module
+
+public import Gain55.HighDefs
+
+@[expose] public section
 
 /-!
 The finite computations of §10 for mixed pairs, with the same integer arithmetic as grids.cpp.

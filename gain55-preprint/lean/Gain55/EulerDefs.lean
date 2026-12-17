@@ -1,5 +1,9 @@
-import Gain55.SelectionProfile
-import Gain55.PairCost
+module
+
+public import Gain55.SelectionProfile
+public import Gain55.PairCost
+
+@[expose] public section
 
 /-!
 Shared definitions for §§7 and 8: the parameters of one row, the local prices of a prime

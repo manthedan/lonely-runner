@@ -1,4 +1,8 @@
-import Gain55.Selection
+module
+
+public import Gain55.Selection
+
+@[expose] public section
 
 /-! Section 6 profiles used in the selection bound (30). -/
 noncomputable section

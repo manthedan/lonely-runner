@@ -1,4 +1,8 @@
-import Gain55.LatticeLowCells
+module
+
+public import Gain55.LatticeLowCells
+
+@[expose] public section
 
 /-!
 The sizes N ≥ R₀ of (20a). As in Section 10 an integer u becomes the interval

@@ -1,4 +1,8 @@
-import Gain55.PairingQuadrature
+module
+
+public import Gain55.PairingQuadrature
+
+@[expose] public section
 
 /-!
 Shared definitions for §§3, 5, 6 and 9. A profile table lists ordinates in millionths

@@ -1,4 +1,8 @@
-import Gain55.ProfileTables
+module
+
+public import Gain55.ProfileTables
+
+@[expose] public section
 
 /-!
 Convex and concave line tables for the bounded boxes of §9.

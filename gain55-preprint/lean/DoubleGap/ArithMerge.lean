@@ -1,4 +1,8 @@
-import DoubleGap.ArithShift
+module
+
+public import DoubleGap.ArithShift
+
+@[expose] public section
 
 /-!
 Combining exceptional sets.  For each prime power, choose a single translation
@@ -30,14 +34,14 @@ theorem cov_zero {n : ℝ} {V : Finset ℕ} {t} (h : cov n V t = 0) :
 
 theorem diff_int {A B : Finset ℕ} (n : ℝ) (hs : B ⊆ A) (t) :
     (cov n A - cov n B) t = 0 ∨ (cov n A - cov n B) t = 1 := by
-  rw [SimpleFunc.sub_apply]
+  rw [sub_apply]
   rcases cov_int n A t with h | h <;> rcases cov_int n B t with k | k <;>
     first | solve | simp [h, k] | linarith [cov_mono n hs t]
 
 theorem diff_le (n : ℝ) (Q : ℕ) (V : Finset ℕ) (t) :
     (cov n V - cov n (mult Q V)) t ≤ X n (exc Q V) t := by
   have h := split_X n Q V t
-  rw [SimpleFunc.sub_apply]
+  rw [sub_apply]
   rcases cov_int n (mult Q V) t with h0 | h1
   · linarith [cov_zero h0, cov_le n V t]
   · have h2 : cov n V t ≤ 1 := min_le_left _ _
@@ -60,7 +64,7 @@ theorem budget_trans {n : ℝ} {V A B C : Finset ℕ}
   obtain ⟨hCB, G, hG, hGo, hGe, hGc⟩ := h₂
   refine ⟨hCB.trans hBA, F+G, ?_, ?_, ?_, ?_⟩
   · intro z hz t
-    rw [MeasureTheory.SimpleFunc.add_apply, MeasureTheory.SimpleFunc.add_apply, hF z hz,
+    rw [add_apply, add_apply, hF z hz,
       inv_subset hBA hG z hz]
   · intro R hR
     rw [mul_add, map_add, hFo R (inv_subset hCB hR), hGo R hR, zero_add]
@@ -92,57 +96,57 @@ theorem budget_step {n : ℝ} {p h : ℕ} {V A : Finset ℕ} (hn : 1 ≤ n)
   let Y := cov n A - cov n B
   have hYi : invariant A Y := by
     intro s hs t
-    simp only [Y, MeasureTheory.SimpleFunc.sub_apply, inv_cov n A s hs,
+    simp only [Y, sub_apply, inv_cov n A s hs,
       inv_subset hBA (inv_cov n B) s hs]
   have hY (t) : Y t = 0 ∨ Y t = 1 := diff_int n hBA t
   have hY0 (t) : 0 ≤ Y t := by rcases hY t with h | h <;> simp [h]
   have hYr (t) : Y t ≤ X n R t := diff_le n Q A t
   refine ⟨hBA, shift z Y - Y, ?_, ?_, ?_, ?_⟩
   · intro s hs t
-    simp only [MeasureTheory.SimpleFunc.sub_apply, shift_apply, add_right_comm t s z, hYi s hs]
+    simp only [sub_apply, shift_apply, add_right_comm t s z, hYi s hs]
   · intro F hF
     rw [mul_sub, map_sub, av_mul_shift Y (hF z hzB), sub_self]
   · have hle : av ((shift z Y - Y) * (shift z Y - Y)) ≤ av (shift z Y + Y) := by
       apply av_mono
       intro t
-      simp only [MeasureTheory.SimpleFunc.mul_apply, MeasureTheory.SimpleFunc.sub_apply,
-        MeasureTheory.SimpleFunc.add_apply, shift_apply]
+      simp only [mul_apply, sub_apply,
+        add_apply, shift_apply]
       rcases hY t with h | h <;> rcases hY (t+z) with k | k <;> norm_num [h, k]
     rw [map_add, av_shift, ← two_mul] at hle
     exact hle
   · have hYV : cov n V * Y = Y := by
       apply MeasureTheory.SimpleFunc.ext
       intro t
-      rw [MeasureTheory.SimpleFunc.mul_apply]
+      rw [mul_apply]
       rcases hY t with h0 | h1
       · rw [h0, mul_zero]
       have hv1 : cov n V t ≤ 1 := min_le_left _ _
       have hb0 : 0 ≤ cov n B t := le_min zero_le_one (X_nn n B t)
       have heq : cov n V t = 1 := by
         unfold Y at h1
-        rw [MeasureTheory.SimpleFunc.sub_apply] at h1
+        rw [sub_apply] at h1
         linarith [cov_mono n ha t]
       rw [heq, one_mul]
     have hsur : av (cov n C * Y) ≤ av (surplus n V * Y) := by
       apply av_mono
       intro t
-      simp only [MeasureTheory.SimpleFunc.mul_apply]
+      simp only [mul_apply]
       rcases hY t with h0 | h1
       · simp [h0]
       rw [h1, mul_one, mul_one]
       have hX : 1 ≤ X n W t := h1.symm.trans_le ((hYr t).trans (X_mono n hRW t))
       have hs : X n C t + X n W t = X n V t := split_X n Q V t
       have hv1 : cov n V t ≤ 1 := min_le_left _ _
-      rw [surplus, MeasureTheory.SimpleFunc.sub_apply]
+      rw [surplus, sub_apply]
       linarith [cov_le n C t]
     have hpoint : av (cov n V * shift z Y) ≤
         av (X n W * shift z (X n R) + cov n C * shift z Y) := by
       apply av_mono
       intro t
-      simp only [MeasureTheory.SimpleFunc.mul_apply, MeasureTheory.SimpleFunc.add_apply, shift_apply]
+      simp only [mul_apply, add_apply, shift_apply]
       have hV : cov n V t ≤ X n W t + cov n C t := by
         have h := diff_le n Q V t
-        rw [MeasureTheory.SimpleFunc.sub_apply] at h
+        rw [sub_apply] at h
         change cov n V t - cov n C t ≤ X n W t at h
         linarith
       refine (mul_le_mul_of_nonneg_right hV (hY0 (t+z))).trans ?_

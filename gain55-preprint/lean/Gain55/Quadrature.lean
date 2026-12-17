@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.Topology.EMetricSpace.BoundedVariation
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
+
+@[expose] public section
 
 /-!
 The trapezoid estimate of Section 9, up to and including the error bound (37).
@@ -738,7 +742,7 @@ private theorem scaled_finsum {F : ℝ → ℝ} (hF : QuadPL F) {x : ℝ} (hx : 
   refine finsum_comp (g := fun t => g (quadJump F t)) (fun z => (z + c) / x) ⟨?_, ?_⟩
   · intro a b h
     have : (a + c) / x = (b + c) / x := h
-    rw [div_left_inj' hx.ne'] at this
+    rw [div_left_inj₀ hx.ne'] at this
     linarith
   · intro t
     exact ⟨x * t - c, by field_simp; ring⟩

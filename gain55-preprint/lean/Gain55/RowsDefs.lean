@@ -1,7 +1,11 @@
-import Gain55.BoxData
-import Gain55.EulerProductTail
-import Gain55.HighDefs
-import Gain55.PrimeCapRows
+module
+
+public import Gain55.BoxData
+public import Gain55.EulerProductTail
+public import Gain55.HighDefs
+public import Gain55.PrimeCapRows
+
+@[expose] public section
 
 /-!
 The rows of the parameter file of Section 8. A row keeps the ten integers of the file and the

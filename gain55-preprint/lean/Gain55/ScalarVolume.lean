@@ -1,12 +1,16 @@
-import Gain55.ScalarVolumeRow
-import Gain55.ScalarVolumeRows0
-import Gain55.ScalarVolumeRows1
-import Gain55.ScalarVolumeRows2
-import Gain55.ScalarVolumeRows3
-import Gain55.ScalarVolumeRows4
-import Gain55.ScalarVolumeRows5
-import Gain55.ScalarVolumeRows6
-import Gain55.ScalarVolumeRows7
+module
+
+public import Gain55.ScalarVolumeRow
+public import Gain55.ScalarVolumeRows0
+public import Gain55.ScalarVolumeRows1
+public import Gain55.ScalarVolumeRows2
+public import Gain55.ScalarVolumeRows3
+public import Gain55.ScalarVolumeRows4
+public import Gain55.ScalarVolumeRows5
+public import Gain55.ScalarVolumeRows6
+public import Gain55.ScalarVolumeRows7
+
+@[expose] public section
 
 /-!
 The first half of the numerical comparison of Section 8: the bounds of `scalarCert` on Z₀ in (33)

@@ -1,4 +1,8 @@
-import Gain55.ScalarLocalSpec
+module
+
+public import Gain55.ScalarLocalSpec
+
+@[expose] public section
 
 /-!
 Soundness of the functions of ScalarLocalSpec at one prime. From the data of a block at its first

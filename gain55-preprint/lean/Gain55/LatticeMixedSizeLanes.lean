@@ -1,4 +1,8 @@
-import Gain55.LatticeMixedTree
+module
+
+public import Gain55.LatticeMixedTree
+
+@[expose] public section
 
 /-!
 Arithmetic with a vector of natural numbers packed into one number, in lanes of s bits. A product

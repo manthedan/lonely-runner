@@ -1,8 +1,14 @@
-import LonelyRunner.Circle
-import Mathlib.Tactic.Linarith
+module
+
+public import LonelyRunner.Circle
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 open MeasureTheory Set
 open scoped ENNReal
+
+noncomputable section
 
 namespace LonelyRunner
 

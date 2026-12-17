@@ -1,6 +1,10 @@
-import Gain55.ArrangeCertMain
-import Gain55.ExteriorChecks
-import Gain55.HighDefs
+module
+
+public import Gain55.ArrangeCertMain
+public import Gain55.ExteriorChecks
+public import Gain55.HighDefs
+
+@[expose] public section
 
 /-!
 The bounds (6) for the main profile and (7) for the auxiliary profile. The bounded boxes of §9 are

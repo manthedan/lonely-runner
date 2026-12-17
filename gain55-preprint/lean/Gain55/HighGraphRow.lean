@@ -1,5 +1,9 @@
-import Gain55.HighDefs
-import Gain55.ExteriorChecks
+module
+
+public import Gain55.HighDefs
+public import Gain55.ExteriorChecks
+
+@[expose] public section
 
 /-!
 The row bound (23) for a high primary integer and low partners. At most two values of the gcd

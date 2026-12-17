@@ -1,5 +1,9 @@
-import DoubleGap.ShiftMeasure
-import DoubleGap.Expansion
+module
+
+public import DoubleGap.ShiftMeasure
+public import DoubleGap.Expansion
+
+@[expose] public section
 
 /-!
 For a prime power, a sum over unit shifts is the difference of the two

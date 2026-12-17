@@ -1,4 +1,9 @@
-import Gain55.LatticeLowTransport
+module
+
+import all Mathlib.Data.List.Sort
+public import Gain55.LatticeLowTransport
+
+@[expose] public section
 
 /-!
 The estimate (20a) for the auxiliary profile. The hypotheses are the two integer comparisons of

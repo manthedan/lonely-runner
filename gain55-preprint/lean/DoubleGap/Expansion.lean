@@ -1,4 +1,8 @@
-import DoubleGap.Grid
+module
+
+public import DoubleGap.Grid
+
+@[expose] public section
 
 /-! A lower bound on dilation gain, including all multiplicity layers. -/
 

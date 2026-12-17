@@ -1,4 +1,8 @@
-import Gain55.LatticeMixedSizeEval
+module
+
+public import Gain55.LatticeMixedSizeEval
+
+@[expose] public section
 
 /-!
 The meaning of the evaluation in `LatticeMixedSizeEval`: if `sizeRange` is true, then the signed

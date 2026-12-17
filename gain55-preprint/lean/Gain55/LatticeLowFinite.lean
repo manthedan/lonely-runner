@@ -1,4 +1,8 @@
-import Gain55.LatticeLowBasic
+module
+
+public import Gain55.LatticeLowBasic
+
+@[expose] public section
 
 /-!
 The sizes 9 ≤ m ≤ 2215 of (20a). The matrix of *finite(m)* bounds the kernel at every pair of

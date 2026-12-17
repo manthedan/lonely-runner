@@ -1,5 +1,10 @@
-import Gain55.PairingGeometry
-import Mathlib.MeasureTheory.Measure.Haar.Unique
+module
+
+public import Mathlib.Algebra.Order.Interval.Set.Group
+public import Gain55.PairingGeometry
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+
+@[expose] public section
 
 /-!
 Two measure facts used for (4a) of §3. The first unfolds a periodic sum of functions on
@@ -34,8 +39,8 @@ theorem transport_unfold {w : ℕ} (hw : 0 < w) (k : ℤ → ℝ → ℝ≥0∞)
       push_cast
       ring_nf
   rw [lintegral_tsum fun m => (hk m).aemeasurable, ← (Int.divModEquiv w).symm.tsum_eq,
-    ENNReal.tsum_prod (f := fun l i => ∫⁻ t in Ioc (0:ℝ) 1, k ((Int.divModEquiv w).symm (l,i)) t),
-    ENNReal.tsum_comm, tsum_fintype,
+    tsum_prod (f := fun l i => ∫⁻ t in Ioc (0:ℝ) 1, k ((Int.divModEquiv w).symm (l,i)) t),
+    tsum_comm, tsum_fintype,
     Finset.sum_range fun i => ∫⁻ t, k i t]
   refine Finset.sum_congr rfl fun i _ => ?_
   have hs (l : ℤ) : ∫⁻ t in Ioc (0:ℝ) 1, k ((Int.divModEquiv w).symm (l,i)) t =
@@ -141,7 +146,7 @@ theorem transport_grid {h : ℝ → ℝ≥0∞} (hm : Measurable h) (he : ∀ z,
       norm_cast at h₁ h₂
       omega
     rw [← ENNReal.tsum_mul_left]
-    refine (ENNReal.tsum_le_tsum hs).trans ?_
+    refine (tsum_le_tsum hs).trans ?_
     rw [← lintegral_iUnion (fun _ => measurableSet_Ioc) hd]
     refine lintegral_mono_set (iUnion_subset fun k z hz => ?_)
     exact (mul_nonneg hc.le (Nat.cast_nonneg k)).trans_lt hz.1
@@ -152,8 +157,8 @@ theorem transport_grid {h : ℝ → ℝ≥0∞} (hm : Measurable h) (he : ∀ z,
     rw [setLIntegral_congr (Iio_ae_eq_Iic (a := (0:ℝ))).symm,
       ← hmp.setLIntegral_comp_preimage measurableSet_Iio hm]
     simp [he]
-  rw [tsum_of_nat_of_neg_add_one ENNReal.summable ENNReal.summable,
-    tsum_eq_zero_add' ENNReal.summable, hsplit, mul_add]
+  rw [tsum_of_nat_of_neg_add_one CompleteLattice.summable CompleteLattice.summable,
+    tsum_eq_zero_add' CompleteLattice.summable, hsplit, mul_add]
   refine add_le_add ((le_of_eq ?_).trans hhalf) ((le_of_eq ?_).trans hhalf)
   · simp only [Nat.cast_zero, ite_true, zero_add]
     refine congrArg _ (tsum_congr fun k => ?_)
@@ -235,7 +240,7 @@ private theorem transport_index_sum {v : ℕ} (hv : 0 < v) (w : ℕ) (f : ℤ �
         exact hj (ite_eq_right hn)
       exact ⟨m, by rw [pairingIndex]; linarith⟩
   simp_rw [h]
-  rw [← Summable.tsum_finsetSum fun _ _ => ENNReal.summable, ← ENNReal.tsum_mul_left]
+  rw [← Summable.tsum_finsetSum fun _ _ => CompleteLattice.summable, ← ENNReal.tsum_mul_left]
   refine tsum_congr fun j => ?_
   have hc := transport_residues ha hab (v.gcd w) j
   rw [hv'] at hc

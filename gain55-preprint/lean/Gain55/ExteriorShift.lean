@@ -1,5 +1,9 @@
-import Gain55.Kernels
-import DoubleGap.ShiftCore
+module
+
+public import Gain55.Kernels
+public import DoubleGap.ShiftCore
+
+@[expose] public section
 
 /-!
 The shift bound (38) of §9, for the kernel (9) of a translation of denominator p.

@@ -1,4 +1,8 @@
-import DoubleGap.ArithCore
+module
+
+public import DoubleGap.ArithCore
+
+@[expose] public section
 
 /-! A single translation chosen by averaging, and a lower bound for weighted hits. -/
 
@@ -26,7 +30,7 @@ theorem av_WX {n : ℝ} {V : Finset ℕ} (hn : 1 ≤ n) (hp : posSpeeds V) (w : 
 
 theorem WX_range {V : Finset ℕ} {w : ℕ → ℝ} (n : ℝ)
     (hw : ∀ v ∈ V, 0 ≤ w v ∧ w v ≤ 1) (t) : 0 ≤ WX n V w t ∧ WX n V w t ≤ X n V t := by
-  simp only [WX, X, sf_sum_apply, SimpleFunc.smul_apply, smul_eq_mul]
+  simp only [WX, X, sf_sum_apply, smul_apply, smul_eq_mul]
   exact ⟨Finset.sum_nonneg fun v hv => mul_nonneg (hw v hv).1 (arc_nn n v t),
     Finset.sum_le_sum fun v hv => mul_le_of_le_one_left (arc_nn n v t) (hw v hv).2⟩
 
@@ -110,7 +114,7 @@ theorem lower_shift {n : ℝ} {Q : ℕ} {V U : Finset ℕ} {w : ℕ → ℝ} {z 
   have hpt : av F ≤ av (F * shift z (X n W) + surplus n V + (1 - shift z (cov n V))) := by
     apply av_mono
     intro t
-    simp only [SimpleFunc.sub_apply, SimpleFunc.add_apply, SimpleFunc.mul_apply, shift_apply, one_sf]
+    simp only [sub_apply, add_apply, mul_apply, shift_apply, one_sf]
     have hx : cov n V (t + z) ≤ 1 := min_le_left _ _
     rcases X_int n W (t+z) with h | h
     · have h1 := cov_le n V (t+z)
@@ -119,7 +123,7 @@ theorem lower_shift {n : ℝ} {Q : ℕ} {V U : Finset ℕ} {w : ℕ → ℝ} {z 
       have h4 := split_X n Q V (t+z)
       rw [hi] at h4
       have h5 : F t ≤ X n W t := (WX_range n hw t).2.trans (X_mono n hu t)
-      rw [h,mul_zero,surplus,SimpleFunc.sub_apply]
+      rw [h,mul_zero,surplus,sub_apply]
       unfold W at *
       linarith
     · have hm := le_mul_of_one_le_right (show 0 ≤ F t from (WX_range n hw t).1) h

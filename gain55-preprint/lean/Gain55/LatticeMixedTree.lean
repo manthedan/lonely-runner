@@ -1,4 +1,8 @@
-import Gain55.LatticeMixedFinite
+module
+
+public import Gain55.LatticeMixedFinite
+
+@[expose] public section
 
 /-!
 A block tree for the comparison `MixedContinuous`. The bound on a rectangle is monotone under

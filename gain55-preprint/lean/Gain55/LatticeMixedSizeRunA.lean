@@ -1,4 +1,8 @@
-import Gain55.LatticeMixedSizeData
+module
+
+public import Gain55.LatticeMixedSizeData
+
+@[expose] public section
 
 /-!
 The finite sizes 17 ≤ m < 1117 of (20b), by kernel evaluation of the signed quadratic forms of the

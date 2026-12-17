@@ -1,4 +1,8 @@
-import DoubleGap.Grid
+module
+
+public import DoubleGap.Grid
+
+@[expose] public section
 
 /-! The single-row estimate adapted from DoubleGap.Small, with the radius
 range enlarged to cover the 5.5 percent threshold, including the case

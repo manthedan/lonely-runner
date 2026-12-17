@@ -1,8 +1,12 @@
-import LonelyRunner.Circle
-import Mathlib.Analysis.Fourier.AddCircle
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import LonelyRunner.Circle
+public import Mathlib.Analysis.Fourier.AddCircle
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 open MeasureTheory MeasureTheory.Measure Set Real
 
@@ -16,7 +20,7 @@ private theorem phase_add (k : ℕ) (x y : UnitAddCircle) :
   simp [phase, smul_add, AddCircle.toCircle_add]
 
 private theorem continuous_phase (k : ℕ) : Continuous (phase k) :=
-  continuous_subtype_val.comp (AddCircle.continuous_toCircle.comp (continuous_id.nsmul k))
+  continuous_subtypeVal.comp (AddCircle.continuous_toCircle.comp (continuous_id.nsmul k))
 
 private theorem integral_of_shift {f : UnitAddCircle → ℂ} {u : UnitAddCircle} {c : ℂ}
     (hc : c ≠ 1) (hf : ∀ t, f (t + u) = c * f t) : ∫ t, f t = 0 := by
@@ -67,7 +71,7 @@ private theorem integral_badArc_phase_self {v : ℕ} (hv : 0 < v) {d : ℝ}
   let f : UnitAddCircle → ℝ := B.indicator (fun z => (AddCircle.toCircle z : ℂ).re)
   have hB : MeasurableSet B := (isClosed_le continuous_norm continuous_const).measurableSet
   have hf : Measurable f := (Complex.continuous_re.comp
-    (continuous_subtype_val.comp AddCircle.continuous_toCircle)).measurable.indicator hB
+    (continuous_subtypeVal.comp AddCircle.continuous_toCircle)).measurable.indicator hB
   have hex : ∀ t, (badArc v d).indicator (fun z => (phase v z).re) t = f (v • t) := by
     intro t
     by_cases h : v • t ∈ B

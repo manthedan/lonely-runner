@@ -1,4 +1,8 @@
-import Gain55.ScalarLocalTable
+module
+
+public import Gain55.ScalarLocalTable
+
+@[expose] public section
 
 /-!
 The kernel check of the comparison for the primes above P_s on the rows of boxRows4 to boxRows7.

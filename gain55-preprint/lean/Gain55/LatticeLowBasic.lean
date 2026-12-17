@@ -1,5 +1,9 @@
-import Gain55.LatticeLowDefs
-import Mathlib.Data.List.GetD
+module
+
+public import Gain55.LatticeLowDefs
+public import Mathlib.Data.List.GetD
+
+@[expose] public section
 
 /-!
 Correctness of the parts shared by the two computations of `LatticeLowDefs`. The function

@@ -1,6 +1,10 @@
-import Gain55.HighGraphMixed
-import Gain55.TableTests
-import Gain55.SelectedBounds
+module
+
+public import Gain55.HighGraphMixed
+public import Gain55.TableTests
+public import Gain55.SelectedBounds
+
+@[expose] public section
 
 /-!
 The graph on the high integers: the edge bounds (25), the edge inequality from the first test of

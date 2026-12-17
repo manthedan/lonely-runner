@@ -1,4 +1,8 @@
-import Gain55.Kernels
+module
+
+public import Gain55.Kernels
+
+@[expose] public section
 
 /-!
 Facts about the profiles given by tables, as used in §§3 and 9. The interpolation is a

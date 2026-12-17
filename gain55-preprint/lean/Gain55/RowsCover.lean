@@ -1,5 +1,9 @@
-import Gain55.RowsGeometry
-import Gain55.RowsValid
+module
+
+public import Gain55.RowsGeometry
+public import Gain55.RowsValid
+
+@[expose] public section
 
 /-!
 The rows of the parameter file, collected: every point (J, ℓ) of the domain of Section 8, with an

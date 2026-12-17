@@ -1,4 +1,8 @@
-import Gain55.ChargeCenter
+module
+
+public import Gain55.ChargeCenter
+
+@[expose] public section
 
 /-!
 The joint row of one primary speed divisible by p (§5). The profile B is used at the centers

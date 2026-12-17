@@ -1,6 +1,10 @@
-import Gain55.EulerProductVolume
-import Gain55.ScalarLocalChecksA
-import Gain55.ScalarLocalChecksB
+module
+
+public import Gain55.EulerProductVolume
+public import Gain55.ScalarLocalChecksA
+public import Gain55.ScalarLocalChecksB
+
+@[expose] public section
 
 /-!
 The second half of the numerical comparison of Section 8 on all rows that are not excluded: for

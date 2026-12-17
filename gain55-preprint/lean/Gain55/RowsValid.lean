@@ -1,4 +1,8 @@
-import Gain55.RowsData
+module
+
+public import Gain55.RowsData
+
+@[expose] public section
 
 /-!
 The conditions (27) on every row of the parameter file, at every prime, and the comparisons at

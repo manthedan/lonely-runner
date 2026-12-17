@@ -1,5 +1,9 @@
-import LonelyRunner.Dilation
-import LonelyRunner.Bounds
+module
+
+public import LonelyRunner.Dilation
+public import LonelyRunner.Bounds
+
+@[expose] public section
 
 open MeasureTheory Set
 
@@ -134,7 +138,7 @@ private theorem badMass_eq (V : Finset ℕ) (d : ℝ) :
   let B := I ∩ badTimes V d
   have hgood : uncovered V d = I \ B := by ext t; simp [uncovered, I, B, badTimes]
   have heq : volume (Ioc (0:ℝ) 1 ∩ badTimes V d) = volume B :=
-    measure_congr (Ioc_ae_eq_Icc.inter (Filter.EventuallyEq.rfl : badTimes V d =ᵐ[volume] badTimes V d))
+    measure_congr (Ioc_ae_eq_Icc.inter (.rfl : badTimes V d =ᵐ[volume] badTimes V d))
   rw [hgood]
   change _ = 1 - volume.real (I \ B)
   rw [measureReal_sdiff (show B ⊆ I from inter_subset_left) (measurableSet_Icc.inter (measurable_badTimes V d))

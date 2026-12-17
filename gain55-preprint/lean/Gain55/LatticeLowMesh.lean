@@ -1,5 +1,9 @@
-import Gain55.LatticeLowTransport
-import Gain55.LatticeLowTreeCert
+module
+
+public import Gain55.LatticeLowTransport
+public import Gain55.LatticeLowTreeCert
+
+@[expose] public section
 
 /-!
 The certificate of `LatticeLowTreeCert` applied to (20a). At one size m the points are the

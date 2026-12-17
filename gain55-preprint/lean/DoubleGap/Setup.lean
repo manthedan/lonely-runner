@@ -1,5 +1,9 @@
-import LonelyRunner.Overlap
-import LonelyRunner.TwoRadius
+module
+
+public import LonelyRunner.Overlap
+public import LonelyRunner.TwoRadius
+
+@[expose] public section
 
 /-! Definitions for the two-percent bound. -/
 

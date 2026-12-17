@@ -1,5 +1,9 @@
-import Gain55.Bounds
-import Gain55.Kernels
+module
+
+public import Gain55.Bounds
+public import Gain55.Kernels
+
+@[expose] public section
 
 /-!
 The exact form (9) of a prime shift, and the resulting upper bound on S_Q. A pair is

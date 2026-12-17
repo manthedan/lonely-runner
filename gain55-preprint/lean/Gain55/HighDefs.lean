@@ -1,8 +1,12 @@
-import Gain55.ChargeTests
-import Gain55.ProfileData
-import Gain55.WeightedDivisibility
-import Gain55.SelectionProfile
-import Gain55.Core
+module
+
+public import Gain55.ChargeTests
+public import Gain55.ProfileData
+public import Gain55.WeightedDivisibility
+public import Gain55.SelectionProfile
+public import Gain55.Core
+
+@[expose] public section
 
 /-!
 Shared statements for Section 6. The profile bounds (6) and (7) and the lattice estimates

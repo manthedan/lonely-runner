@@ -1,5 +1,9 @@
-import Gain55.Setup
-import Gain55.PairingGeometry
+module
+
+public import Gain55.Setup
+public import Gain55.PairingGeometry
+
+@[expose] public section
 
 /-! Identify the ordinary charge in (4) with the row used for the prime-power estimates. -/
 open MeasureTheory Set
@@ -28,7 +32,7 @@ theorem pairingCharge_eq_row {V : Finset ℕ} {v : ℕ} (hv : v ∈ V) (n : ℝ)
     grind
   have pointwise (t : UnitAddCircle) :
       (arc n v * multi n V) t = B.indicator (fun _ => (1:ℝ)) t := by
-    rw [SimpleFunc.mul_apply, arc_apply]
+    rw [mul_apply, arc_apply]
     by_cases hh : t ∈ badArc v (rad n)
     · rw [indicator_of_mem hh, one_mul]
       by_cases hu : ∃ u ∈ V.erase v, t ∈ badArc u (rad n)

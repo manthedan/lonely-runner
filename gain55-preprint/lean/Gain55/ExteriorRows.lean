@@ -1,4 +1,8 @@
-import Gain55.Kernels
+module
+
+public import Gain55.Kernels
+
+@[expose] public section
 
 /-!
 The counting bounds (36) of §9 and the normalized integrals of the rows in (3).
@@ -71,6 +75,8 @@ private theorem inv_area (hF : PairingProfile F α) {t : ℝ} (ht : t ∈ Icc (0
     ((extInv_inverse hF).maps b ⟨hb.1, hb.2.trans hu1⟩).1
   let E : Set (ℝ × ℝ) := {z | z.2 ∈ Icc (0:ℝ) u ∧ 0 ≤ z.1 ∧ z.1 < extInv F α z.2}
   have hE : MeasurableSet E := by
+    change MeasurableSet (Prod.snd ⁻¹' Icc (0:ℝ) u ∩
+      ({z : ℝ × ℝ | 0 ≤ z.1} ∩ {z : ℝ × ℝ | z.1 < extInv F α z.2}))
     refine (measurable_snd measurableSet_Icc).inter (MeasurableSet.inter ?_ ?_)
     · exact measurableSet_le measurable_const measurable_fst
     · exact measurableSet_lt measurable_fst (hq.measurable.comp measurable_snd)
@@ -459,10 +465,10 @@ private theorem grid_count {w : ℤ → ℝ} (hw : ExtGrid w δ) {a b : ℝ} (ha
       ∑ j ∈ Finset.Ico m M, ENNReal.ofReal (w ((j:ℤ)+1)) := by
     rw [gridMeasure, Measure.sum_apply _ measurableSet_Icc, tsum_eq_sum (s := Finset.Ico m M)]
     · refine Finset.sum_le_sum fun j _ => ?_
-      rw [Measure.smul_apply, smul_eq_mul]
+      rw [smul_apply, smul_eq_mul]
       exact mul_le_of_le_one_right zero_le prob_le_one
     · intro j hj
-      rw [Measure.smul_apply, Measure.dirac_apply' _ measurableSet_Icc,
+      rw [smul_apply, Measure.dirac_apply' _ measurableSet_Icc,
         indicator_of_notMem fun h => hj (key j h), smul_zero]
   refine hsum.trans ?_
   rw [← ENNReal.ofReal_sum_of_nonneg fun j _ => hw0 _]

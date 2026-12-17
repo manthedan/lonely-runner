@@ -1,5 +1,9 @@
-import Gain55.LatticeMixedFinite
-import Gain55.LatticeMixedTransport
+module
+
+public import Gain55.LatticeMixedFinite
+public import Gain55.LatticeMixedTransport
+
+@[expose] public section
 
 /-!
 The estimates (20b) of §6 for every m ≥ 9, from the profile bounds (6), (7) and the two finite

@@ -1,6 +1,10 @@
-import Gain55.PrimeShift
-import Gain55.WeightedDivisibility
-import Gain55.ProfileData
+module
+
+public import Gain55.PrimeShift
+public import Gain55.WeightedDivisibility
+public import Gain55.ProfileData
+
+@[expose] public section
 
 /-!
 Section 5 for primes p ≥ 11: the upper bound on S_Q from a symmetric kernel with the two

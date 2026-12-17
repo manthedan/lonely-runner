@@ -1,5 +1,9 @@
-import Gain55.TransportCount
-import Mathlib.MeasureTheory.Measure.Hausdorff
+module
+
+public import Gain55.TransportCount
+public import Mathlib.MeasureTheory.Measure.Hausdorff
+
+@[expose] public section
 
 /-!
 The transported error (4a) of §3. Only the slowest speed at a repeated center has unpaid

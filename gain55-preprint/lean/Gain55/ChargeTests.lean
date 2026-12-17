@@ -1,5 +1,9 @@
-import Gain55.ChargeSums
-import Gain55.Kernels
+module
+
+public import Gain55.ChargeSums
+public import Gain55.Kernels
+
+@[expose] public section
 
 /-!
 The tests (4) summed over a subset S of primary speeds, and the symmetric inequality (5).
@@ -160,7 +164,7 @@ private theorem charge_xy_order (hn : 0 < n) (hv : 0 < v) :
   unfold pairingX pairingY
   constructor
   · rw [div_lt_div_iff_of_pos_right (by positivity), Nat.cast_lt]
-  · rw [div_left_inj' (by positivity), Nat.cast_inj]
+  · rw [div_left_inj₀ (by positivity), Nat.cast_inj]
 
 /-- Grouping reverse orientations turns R into K. -/
 theorem kernelSum_kernelK (n : ℝ) (F : ℝ → ℝ) (r : ℝ) (A : Finset ℕ) :
@@ -184,7 +188,7 @@ theorem kernelSum_kernelKPlus (hF : PairingProfile F 1) (hn : 2 ≤ n) (A : Fins
         rw [(Nat.gcd_eq_zero_iff.mp h).1, (Nat.gcd_eq_zero_iff.mp h).2])
     have hn' : 0 < n := by linarith
     unfold pairingX pairingY
-    rw [Ne, div_left_inj' (by positivity), Nat.cast_inj]
+    rw [Ne, div_left_inj₀ (by positivity), Nat.cast_inj]
     exact fun h => hvw h.symm
   rcases lt_or_gt_of_ne hxy with h|h
   · simp only [rowSlower, kernelKPlus, ite_eq_left h.le, ite_eq_right (not_le.mpr h)]

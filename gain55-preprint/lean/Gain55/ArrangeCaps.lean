@@ -1,17 +1,21 @@
-import Gain55.ArrangeCertLargeA
-import Gain55.ArrangeCertLargeB
-import Gain55.ArrangeCertLargeC
-import Gain55.ArrangeCertLargeD
-import Gain55.ArrangeCertLargeE
-import Gain55.ArrangeCertLargeF
-import Gain55.ArrangeCertLargeG
-import Gain55.ArrangeCertJoint2
-import Gain55.ArrangeCertJoint3a
-import Gain55.ArrangeCertJoint3b
-import Gain55.ArrangeCertJoint5A
-import Gain55.ArrangeCertJoint5B
-import Gain55.ArrangeCertJoint7A
-import Gain55.ArrangeCertJoint7B
+module
+
+public import Gain55.ArrangeCertLargeA
+public import Gain55.ArrangeCertLargeB
+public import Gain55.ArrangeCertLargeC
+public import Gain55.ArrangeCertLargeD
+public import Gain55.ArrangeCertLargeE
+public import Gain55.ArrangeCertLargeF
+public import Gain55.ArrangeCertLargeG
+public import Gain55.ArrangeCertJoint2
+public import Gain55.ArrangeCertJoint3a
+public import Gain55.ArrangeCertJoint3b
+public import Gain55.ArrangeCertJoint5A
+public import Gain55.ArrangeCertJoint5B
+public import Gain55.ArrangeCertJoint7A
+public import Gain55.ArrangeCertJoint7B
+
+@[expose] public section
 
 /-! The bounds (18) at the primes 11 to 47 and the bounds (16) of the six joint tables. -/
 

@@ -1,4 +1,8 @@
-import Gain55.LatticeLowMesh
+module
+
+public import Gain55.LatticeLowMesh
+
+@[expose] public section
 
 /-!
 The estimate (20a) at the sizes 24 ≤ m ≤ 328, checked in the kernel. One certificate on a mesh of

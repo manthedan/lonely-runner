@@ -1,7 +1,11 @@
-import LonelyRunner.Multiplicity
-import LonelyRunner.Sawtooth
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Int.Interval
+module
+
+public import LonelyRunner.Multiplicity
+public import LonelyRunner.Sawtooth
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Int.Interval
+
+@[expose] public section
 
 open MeasureTheory Set
 

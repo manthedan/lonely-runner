@@ -1,4 +1,8 @@
-import Gain55
+module
+
+public import Gain55
+
+@[expose] public section
 
 open MeasureTheory LonelyRunner.Gain55
 
@@ -18,7 +22,7 @@ example {V : Finset ℕ} (h2 : 2 ≤ V.card) (hp : ∀ v ∈ V, 0 < v) :
         211/(400*V.card) < |(v:ℝ)*t - (round ((v:ℝ)*t) : ℝ)|} :=
   general h2 hp
 
--- No external decision procedure or additional axiom is used.
+-- Only the three standard axioms are used.
 /-- info: 'LonelyRunner.Gain55.up_to_eight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LonelyRunner.Gain55.up_to_eight

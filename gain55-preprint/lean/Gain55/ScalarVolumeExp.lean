@@ -1,4 +1,8 @@
-import Gain55.ScalarVolumeDefs
+module
+
+public import Gain55.ScalarVolumeDefs
+
+@[expose] public section
 
 /-!
 Evaluation lemmas for the checker of `ScalarVolumeDefs`, and its bounds on the exponential.
@@ -67,7 +71,7 @@ private theorem pos_core (c m : ℕ) (h : 2^44 ≤ c) :
 
 private theorem exp_split (x : ℕ) :
     Real.exp (x/10^9) = Real.exp (x/1024000000000)^1024 := by
-  rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+  rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
 
 /-- `svUp x` bounds Q exp(x/Q) from above. -/
 theorem svUp_ge (x : ℕ) : 10^9*Real.exp (x/10^9) ≤ svUp x := by
@@ -99,7 +103,7 @@ theorem svUp_ge (x : ℕ) : 10^9*Real.exp (x/10^9) ≤ svUp x := by
             rw [mul_one]
             refine Real.exp_le_exp.mpr (le_trans (le_of_eq ?_) h₁)
             norm_num
-        _ = Real.exp 1^(x/1000000000+1) := Real.exp_nat_mul _ _
+        _ = Real.exp 1^(x/1000000000+1) := Real.exp_natCast_mul _ _
         _ ≤ _ := pow_le_pow_left₀ (Real.exp_pos _).le Real.exp_one_lt_three.le _
     have e : Nat.mul 1000000000 (Nat.pow 3 (Nat.succ (Nat.div x 1000000000))) =
         1000000000*3^(x/1000000000+1) := rfl

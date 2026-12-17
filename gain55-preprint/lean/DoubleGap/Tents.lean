@@ -1,4 +1,8 @@
-import DoubleGap.Saw
+module
+
+public import DoubleGap.Saw
+
+@[expose] public section
 
 /-!
 The narrow tent gives an additional bound by the distance to the nearest

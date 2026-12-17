@@ -1,5 +1,9 @@
-import Gain55.EulerDefs
-import Gain55.LocalExpansion
+module
+
+public import Gain55.EulerDefs
+public import Gain55.LocalExpansion
+
+@[expose] public section
 
 /-!
 The local factors of the Euler product in (33). The expansion at a prime p has the
@@ -233,7 +237,7 @@ theorem low1_nonneg (hE : E.Valid a) (p : ℕ) : 0 ≤ E.low1 p :=
 
 theorem exp_cap_mul (hp : 0 < p) (c : ℝ) (n : ℕ) :
     Real.exp (c*(n*(E.gam*Real.log p))) = ((p:ℝ)^(E.gam*c))^n := by
-  rw [Real.rpow_def_of_pos (by exact_mod_cast hp), ← Real.exp_nat_mul]
+  rw [Real.rpow_def_of_pos (by exact_mod_cast hp), ← Real.exp_natCast_mul]
   ring_nf
 
 /-- The terms of the series in V_p(x) are nonnegative, with a geometric bound. -/

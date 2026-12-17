@@ -1,5 +1,9 @@
-import Gain55.PairingCharge
-import Gain55.Quadrature
+module
+
+public import Gain55.PairingCharge
+public import Gain55.Quadrature
+
+@[expose] public section
 
 /-! Apply the full-grid estimate (37) to the rows in (4). -/
 open MeasureTheory

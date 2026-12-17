@@ -1,5 +1,9 @@
-import Gain55.ChargeRow
-import Gain55.ChargeTests
+module
+
+public import Gain55.ChargeRow
+public import Gain55.ChargeTests
+
+@[expose] public section
 
 /-!
 The joint row test of §5 with the charge bound (15). Here Q = p^(k+1), 𝒜 = mult Q V,

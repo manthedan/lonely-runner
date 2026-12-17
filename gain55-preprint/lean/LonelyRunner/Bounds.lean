@@ -1,4 +1,8 @@
-import LonelyRunner.Fourier
+module
+
+public import LonelyRunner.Fourier
+
+@[expose] public section
 
 open MeasureTheory Set Real
 

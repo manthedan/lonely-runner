@@ -1,6 +1,10 @@
-import Gain55.ScalarVolumeDensity
-import Gain55.ScalarVolumeFactor
-import Gain55.ScalarDefs
+module
+
+public import Gain55.ScalarVolumeDensity
+public import Gain55.ScalarVolumeFactor
+public import Gain55.ScalarDefs
+
+@[expose] public section
 
 /-!
 The tables of `ScalarVolumeDefs` and the constants of one row: the logarithms of the primes, the

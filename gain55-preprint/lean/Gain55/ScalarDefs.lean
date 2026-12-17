@@ -1,4 +1,8 @@
-import Gain55.RowsCover
+module
+
+public import Gain55.RowsCover
+
+@[expose] public section
 
 /-!
 The numerical side of Section 8. For each row that is not excluded the upper bound of the scalar

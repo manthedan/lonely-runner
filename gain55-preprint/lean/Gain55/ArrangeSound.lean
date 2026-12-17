@@ -1,4 +1,8 @@
-import Gain55.Arrange
+module
+
+public import Gain55.Arrange
+
+@[expose] public section
 
 /-!
 Soundness of the check of `Arrange`: the shift term of (9), the test of a triangle, the cuts, and

@@ -1,4 +1,8 @@
-import DoubleGap.Setup
+module
+
+public import DoubleGap.Setup
+
+@[expose] public section
 
 /-! Simple functions and translations for the prime-power argument. -/
 
@@ -46,7 +50,7 @@ theorem av_mul_shift {z : UnitAddCircle} {f : SF} (g : SF)
     (hf : ∀ t, f (t + z) = f t) : av (f * shift z g) = av (f * g) := by
   rw [← av_shift z (f * g)]
   congr 1
-  exact SimpleFunc.ext fun t => by simp only [SimpleFunc.mul_apply, shift_apply, hf]
+  exact SimpleFunc.ext fun t => by simp only [mul_apply, shift_apply, hf]
 
 def arc (n : ℝ) (v : ℕ) : SF :=
   SimpleFunc.piecewise (badArc v (rad n)) (measurableSet_badArc _ _) 1 0
@@ -85,7 +89,7 @@ theorem av_arc_mul (n : ℝ) (p h v u j : ℕ) :
       (measurable_id.add_const (offset p h j)))
   have he (t : UnitAddCircle) : (arc n v * shift (offset p h j) (arc n u)) t =
       L.indicator (fun _ => (1 : ℝ)) t := by
-    simp only [SimpleFunc.mul_apply, shift_apply, arc_apply]
+    simp only [mul_apply, shift_apply, arc_apply]
     by_cases hv : t ∈ badArc v (rad n) <;>
       by_cases hu : t + offset p h j ∈ badArc u (rad n) <;>
       simp [hv, hu, L, show move p h j t = t + offset p h j from rfl]
@@ -176,7 +180,7 @@ theorem surplus_nn (n : ℝ) (V : Finset ℕ) (t) : 0 ≤ surplus n V t :=
 theorem av_surplus (n : ℝ) (V : Finset ℕ) :
     av (surplus n V) = excess n V := by
   have he (t) : surplus n V t = ((hitCount V (rad n) t - 1 : ℕ) : ℝ) := by
-    simp only [surplus, SimpleFunc.sub_apply, cov_apply, X_apply]
+    simp only [surplus, sub_apply, cov_apply, X_apply]
     rcases Nat.eq_zero_or_pos (hitCount V (rad n) t) with h | h
     · simp [h]
     · rw [min_eq_left (by exact_mod_cast h : (1:ℝ) ≤ _), Nat.cast_sub h, Nat.cast_one]

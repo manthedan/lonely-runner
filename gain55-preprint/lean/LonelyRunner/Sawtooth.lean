@@ -1,5 +1,9 @@
-import LonelyRunner.SparseCertificate
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import LonelyRunner.SparseCertificate
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+
+@[expose] public section
 
 open MeasureTheory Set
 

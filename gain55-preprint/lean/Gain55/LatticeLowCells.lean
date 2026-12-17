@@ -1,4 +1,8 @@
-import Gain55.LatticeLowFinite
+module
+
+public import Gain55.LatticeLowFinite
+
+@[expose] public section
 
 /-!
 "Bounding the kernels on rectangles" in Section 10, for the low pairs. The integers of

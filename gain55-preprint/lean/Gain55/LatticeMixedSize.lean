@@ -1,6 +1,10 @@
-import Gain55.LatticeMixedSizeRunA
-import Gain55.LatticeMixedSizeRunB
-import Gain55.LatticeMixedChecks
+module
+
+public import Gain55.LatticeMixedSizeRunA
+public import Gain55.LatticeMixedSizeRunB
+public import Gain55.LatticeMixedChecks
+
+@[expose] public section
 
 /-!
 The lattice estimate (20b) for every m ≥ 9, without the hypothesis `MixedFinite`. The sizes

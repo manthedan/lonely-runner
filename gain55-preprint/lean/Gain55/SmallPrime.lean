@@ -1,4 +1,8 @@
-import Gain55.Interfaces
+module
+
+public import Gain55.Interfaces
+
+@[expose] public section
 
 open Finset
 namespace LonelyRunner.Gain55

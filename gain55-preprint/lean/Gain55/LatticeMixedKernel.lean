@@ -1,5 +1,9 @@
-import Gain55.LatticeMixedDefs
-import Gain55.TableTests
+module
+
+public import Gain55.LatticeMixedDefs
+public import Gain55.TableTests
+
+@[expose] public section
 
 /-!
 Soundness of the integer kernels of §10, part "Bounding the kernels on rectangles". The exact row

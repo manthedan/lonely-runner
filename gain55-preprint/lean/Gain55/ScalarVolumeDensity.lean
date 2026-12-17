@@ -1,5 +1,9 @@
-import Gain55.ScalarVolumeExp
-import Gain55.EulerProductVolume
+module
+
+public import Gain55.ScalarVolumeExp
+public import Gain55.EulerProductVolume
+
+@[expose] public section
 
 /-!
 The integral of exp(-d₀L) up to t, and the sum over breakpoints that bounds the integral of a

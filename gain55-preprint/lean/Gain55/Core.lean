@@ -1,4 +1,8 @@
-import Gain55.Merge
+module
+
+public import Gain55.Merge
+
+@[expose] public section
 
 /-!
 From the translation estimate to the common divisor and the charge cap (11).
@@ -18,7 +22,7 @@ theorem unique_identity (hn : 1 ≤ n) (hv : posSpeeds V) (h : B ⊆ V) :
       X n V - X n B - (X n V - X n B) * multi n V := by
     apply SimpleFunc.ext
     intro t
-    simp only [SimpleFunc.mul_apply, SimpleFunc.sub_apply, cov_apply]
+    simp only [mul_apply, sub_apply, cov_apply]
     have ht := X_mono n h t
     rcases multi_cases n V t with ⟨h1,h2⟩|⟨h1,h2⟩|⟨_,h2⟩
     · rw [h2, min_eq_right (by linarith),min_eq_right (by linarith),zero_mul,mul_zero]
@@ -37,8 +41,8 @@ theorem Almost.joint_charge (H : Almost n V) (h : JointBudget n V V B) :
       av ((1/10000000 : ℝ) • (F*F) + (2500000 : ℝ) • (1 - cov n V)) := by
     apply av_mono
     intro t
-    simp only [SimpleFunc.mul_apply, SimpleFunc.add_apply, SimpleFunc.sub_apply,
-      SimpleFunc.smul_apply, smul_eq_mul, one_sf]
+    simp only [mul_apply, add_apply, sub_apply,
+      smul_apply, smul_eq_mul, one_sf]
     rcases cov_int n V t with h | h
     · rw [h]; nlinarith [sq_nonneg (F t - 5000000)]
     · rw [h]; nlinarith [sq_nonneg (F t)]

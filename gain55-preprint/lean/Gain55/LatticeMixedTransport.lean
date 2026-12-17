@@ -1,6 +1,10 @@
-import Gain55.LatticeMixedDefs
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+module
+
+public import Gain55.LatticeMixedDefs
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+@[expose] public section
 
 /-!
 The transport of §10 for mixed pairs. In each 6 by 6 block of positive integers the 24 points with

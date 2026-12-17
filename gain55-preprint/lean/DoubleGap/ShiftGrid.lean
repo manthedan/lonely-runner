@@ -1,4 +1,8 @@
-import DoubleGap.ShiftCore
+module
+
+public import DoubleGap.ShiftCore
+
+@[expose] public section
 
 /-! A complete set of residues in the product of two coprime grids. -/
 open MeasureTheory Set

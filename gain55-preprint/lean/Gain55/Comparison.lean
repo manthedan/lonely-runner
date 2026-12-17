@@ -1,7 +1,11 @@
-import Gain55.ProductBound
-import Gain55.Reduction
-import Gain55.ScalarLocal
-import Gain55.ScalarVolume
+module
+
+public import Gain55.ProductBound
+public import Gain55.Reduction
+public import Gain55.ScalarLocal
+public import Gain55.ScalarVolume
+
+@[expose] public section
 
 /-! The selected set satisfies (34). The scalar comparison and (35) then contradict (29). -/
 

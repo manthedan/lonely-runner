@@ -1,6 +1,10 @@
-import Gain55.TransportGrid
-import Gain55.Setup
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
+module
+
+public import Gain55.TransportGrid
+public import Gain55.Setup
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+
+@[expose] public section
 
 /-!
 The count Y of outer regions in the proof of (4a), §3. A center i/v of speed v is retained
@@ -40,6 +44,8 @@ private theorem transport_indicator {A B : Set ℝ} {s t : ℝ} (h : s ∈ A ↔
 
 theorem transportRegion_meas (N : ℝ) (V : Finset ℕ) (v : ℕ) (i : ℤ) :
     MeasurableSet (transportRegion N V v i) := by
+  change MeasurableSet ({_t : ℝ | TransportRetained V v i} ∩
+    ({t : ℝ | 1/(2*N) ≤ |v*t - i|} ∩ {t : ℝ | |v*t - i| ≤ 3/(2*N)}))
   refine (MeasurableSet.const _).inter (MeasurableSet.inter ?_ ?_)
   · exact measurableSet_le (f := fun _ : ℝ => 1/(2*N)) (g := fun t => |v*t - i|)
       (by fun_prop) (by fun_prop)
@@ -72,7 +78,7 @@ theorem transportMiss_shift (N : ℝ) (V : Finset ℕ) (t : ℝ) :
 theorem transportMiss_volume (N : ℝ) (V : Finset ℕ) :
     volume (transportMiss N V ∩ Ioc 0 1) = ENNReal.ofReal (holes N V) := by
   have hfin : volume (uncovered V (rad N)) ≠ ⊤ :=
-    ((measure_mono fun _ h => h.1).trans_lt measure_Icc_lt_top).ne
+    (measure_ne_top_of_subset (s := Icc (0 : ℝ) 1) (fun _ h => h.1) measure_Icc_lt_top.ne)
   rw [holes, ofReal_measureReal hfin]
   apply measure_congr
   filter_upwards [Ioc_ae_eq_Icc (μ := (volume : Measure ℝ)) (a := 0) (b := 1)] with t ht
@@ -81,7 +87,7 @@ theorem transportMiss_volume (N : ℝ) (V : Finset ℕ) :
     rw [pairing_hit_iff_round, not_le]
     rfl
   simp only [uncovered, mem_inter_iff, mem_ofPred_eq, e, ht]
-  exact propext and_comm
+  exact and_comm
 
 theorem transportCount_meas (N : ℝ) (V S : Finset ℕ) : Measurable (transportCount N V S) :=
   Finset.measurable_fun_sum _ fun w _ => .tsum fun m =>
@@ -211,7 +217,7 @@ theorem transportCount_sq (hN : 3 < N) (hV : ∀ u ∈ V, 0 < u) (hS : S ⊆ V) 
           ∑' m, volume (transportRegion N V w m ∩ transportRegion N V v i) ≤
             ENNReal.ofReal (9/N^2) := by
         obtain ⟨hne,hw⟩ := Finset.mem_erase.mp hw
-        refine (Finset.sum_le_sum fun i _ => ENNReal.tsum_le_tsum fun m => ?_).trans
+        refine (Finset.sum_le_sum fun i _ => tsum_le_tsum fun m => ?_).trans
           (transport_pair hN' hv₀ (hV w (hS hw)))
         split_ifs with h
         · rw [transportRegion_distinct (hS hv) (hS hw) hne h, measure_empty]

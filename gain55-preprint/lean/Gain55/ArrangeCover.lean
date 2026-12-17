@@ -1,6 +1,10 @@
-import Gain55.ArrangeSound
-import Gain55.ExteriorChecks
-import Gain55.PrimeJoint
+module
+
+public import Gain55.ArrangeSound
+public import Gain55.ExteriorChecks
+public import Gain55.PrimeJoint
+
+@[expose] public section
 
 /-!
 The bounds (18) and (16) from finite checks. The bounded boxes of §9 are cut into four triangles.

@@ -1,4 +1,8 @@
-import Gain55.LatticeLowMesh
+module
+
+public import Gain55.LatticeLowMesh
+
+@[expose] public section
 
 /-!
 The estimate (20a) for N ≥ 600, checked in the kernel. This replaces the computation

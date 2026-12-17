@@ -1,4 +1,8 @@
-import Gain55.Projection
+module
+
+public import Gain55.Projection
+
+@[expose] public section
 
 /-!
 A pointwise proof of the two alternatives in (13). Here the score on
@@ -26,7 +30,7 @@ theorem overlap_range (n : ℝ) (V : Finset ℕ) (Q : ℕ) (t) :
   have ha := cov_int n (mult Q V) t
   have hw := cov_int n (exc Q V) t
   have hle := cov_le n (exc Q V) t
-  rw [overlap,SimpleFunc.mul_apply]
+  rw [overlap,mul_apply]
   rcases ha with h|h <;> rcases hw with k|k <;> rw [h,k] <;> constructor <;>
     first | constructor <;> linarith | linarith
 
@@ -34,7 +38,7 @@ theorem overlap_charge (n : ℝ) (V : Finset ℕ) (Q : ℕ) :
     av (overlap n V Q) ≤ charge n V (mult Q V) := by
   apply av_mono
   intro t
-  rw [overlap,SimpleFunc.mul_apply,SimpleFunc.mul_apply]
+  rw [overlap,mul_apply,mul_apply]
   have hn := mul_nonneg (X_nn n (mult Q V) t) (multi_nn n V t)
   have he := split_X n Q V t
   have ha := cov_le n (mult Q V) t
@@ -54,9 +58,9 @@ theorem score_inside {t} (h : 1 ≤ X n (mult Q V) t) :
   have he := split_X n Q V t
   have hw := X_nn n (exc Q V) t
   have hf := (overlap_range n V Q t).1
-  rw [score,SimpleFunc.sub_apply,SimpleFunc.sub_apply,SimpleFunc.sub_apply,
-    SimpleFunc.add_apply,SimpleFunc.smul_apply,SimpleFunc.smul_apply,SimpleFunc.smul_apply,
-    one_sf,smul_eq_mul,smul_eq_mul,smul_eq_mul,SimpleFunc.mul_apply]
+  rw [score,sub_apply,sub_apply,sub_apply,
+    add_apply,smul_apply,smul_apply,smul_apply,
+    one_sf,smul_eq_mul,smul_eq_mul,smul_eq_mul,mul_apply]
   rw [cov_apply,min_eq_left (by linarith : 1 ≤ X n V t)]
   rcases multi_cases n V t with ⟨ht,_⟩|⟨ht,hm⟩|⟨ht,hm⟩
   · linarith
@@ -64,7 +68,7 @@ theorem score_inside {t} (h : 1 ≤ X n (mult Q V) t) :
   rw [hm,mul_one]
   rcases X_int n (exc Q V) t with hw0|hw1
   · linarith
-  rw [overlap,SimpleFunc.mul_apply,cov_apply,cov_apply,min_eq_left h,min_eq_left hw1]
+  rw [overlap,mul_apply,cov_apply,cov_apply,min_eq_left h,min_eq_left hw1]
   linarith
 
 theorem score_outside {t} (h : X n (mult Q V) t = 0) :
@@ -75,9 +79,9 @@ theorem score_outside {t} (h : X n (mult Q V) t = 0) :
   have he := split_X n Q V t
   rw [h,zero_add] at he
   constructor
-  · rw [overlap,SimpleFunc.mul_apply,cov_apply,h,min_eq_right zero_le_one,zero_mul]
-  simp only [score,SimpleFunc.sub_apply,SimpleFunc.add_apply,SimpleFunc.mul_apply,
-    SimpleFunc.smul_apply,smul_eq_mul,one_sf,h,he,cov_apply]
+  · rw [overlap,mul_apply,cov_apply,h,min_eq_right zero_le_one,zero_mul]
+  simp only [score,sub_apply,add_apply,mul_apply,
+    smul_apply,smul_eq_mul,one_sf,h,he,cov_apply]
   rcases multi_cases n V t with ⟨ht,hm⟩|⟨ht,hm⟩|⟨ht,hm⟩
   · norm_num [ht,hm]
   · norm_num [ht,hm]
@@ -120,8 +124,8 @@ theorem score_integral (n : ℝ) (V : Finset ℕ) (Q : ℕ) {z : UnitAddCircle}
       av ((2:ℝ) • (W * shift z W)) := by
     apply av_mono
     intro t
-    simp only [T,F,W,SimpleFunc.add_apply,SimpleFunc.sub_apply,SimpleFunc.smul_apply,
-      smul_eq_mul,SimpleFunc.mul_apply,shift_apply]
+    simp only [T,F,W,add_apply,sub_apply,smul_apply,
+      smul_eq_mul,mul_apply,shift_apply]
     exact score_pair (Q:=Q) (V:=V) (X_invariant n
       (fun v hv => hz v (Finset.mem_filter.mp hv).2 : ∀ v ∈ mult Q V, v • z = 0) t)
   simp only [map_add,map_sub,map_smul,smul_eq_mul,av_shift] at h

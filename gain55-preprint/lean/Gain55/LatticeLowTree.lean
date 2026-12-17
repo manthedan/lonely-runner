@@ -1,4 +1,8 @@
-import Gain55.LatticeLowCells
+module
+
+public import Gain55.LatticeLowCells
+
+@[expose] public section
 
 /-!
 A sharper certificate for (20a). The double optimization of low.cpp lets the partners of a row be

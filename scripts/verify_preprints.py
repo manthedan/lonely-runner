@@ -20,6 +20,17 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "speed-energy/check.py": ([], ["determinant matches 1092 triples, 350 with positive measure", "unit lift matches 42925 tests"]),
+    "speed-energy/check_paths.py": ([], [
+        "121271 edge decompositions including 86496 overlaps",
+        "5677 path steps including 2378 modulus reductions",
+        "7159 lattice points in slope checks",
+        "22620 nearest-integer comparisons",
+        "70265 path exponent and 83559 short branch comparisons",
+    ]),
+    "speed-energy/check_range.py": ([], [
+        "2533986 mixed square comparisons", "169169 two-central comparisons", "336141 continuous tail comparisons",
+    ]),
     "rank-three/check.py": ([], [
         "All slope multiplicity lists for p = 2, 3, 5: 8424 with all degree-(3p-2) coefficients missing: 213",
         "Tuples for linear-label rank and p^2 lifts: 4380 admitting a nontrivial lift: 716",

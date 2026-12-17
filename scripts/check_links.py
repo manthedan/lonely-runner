@@ -9,6 +9,13 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "speed-energy/paths.md",
+    "speed-energy/projection.md",
+    "speed-energy/minor.md",
+    "speed-energy/operators.md",
+    "speed-energy/rational.md",
+    "speed-energy/hybrid.md",
+    "speed-energy/scales.md",
     "rank-three/labels.md",
     "rank-three/lifting.md",
     "rank-three/cancel.md",

@@ -129,6 +129,40 @@ jobs:
         working-directory: bounded-height/five-paired
         run: python3 -IB check.py --only ${{ matrix.family }}
 
+  five-ring:
+    name: Check right-step matching (${{ matrix.family }})
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [ordinary, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Run the exact checks
+        working-directory: bounded-height/five-ring
+        run: python3 -IB check.py --only ${{ matrix.family }}
+
+  five-quarter:
+    name: Check quarter-weight counts (${{ matrix.family }})
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [loose, strict, alternating]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Run the exact checks
+        working-directory: bounded-height/five-quarter
+        run: python3 -IB check.py --only ${{ matrix.family }}
+
   finite-moduli:
     name: Replay modulus ${{ matrix.modulus }}
     if: github.event_name == 'workflow_dispatch'

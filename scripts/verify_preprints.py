@@ -107,6 +107,21 @@ CHECKS = {
             "Detailed checks 6263 with 14688 mask assignments",
         ],
     ),
+    "bounded-height/five-quarter/check.py": (
+        ["--only", "coverage"], ["70 floor words, 8 reserved for the progression argument"],
+    ),
+    "bounded-height/five-quarter/averaging.py": (
+        [], ["Verified the two-row obstruction and both averaging bounds."],
+    ),
+    "bounded-height/five-quarter/windows/check.py": (
+        [], ["Verified 983040 inequalities.", "Verified 245760 inequalities."],
+    ),
+    "bounded-height/five-quarter/windows/carry.cpp": (
+        [], ["48567 states, 14890 final tests."],
+    ),
+    "bounded-height/five-ring/check.py": (
+        ["--only", "cover"], ["Covered 5540 omission patterns including 96 special cases"],
+    ),
     "bounded-height/five-paired/check.py": (
         ["--only", "cover"], ["Covered 7380 omission patterns"],
     ),
@@ -480,10 +495,13 @@ EXCLUDED = {
       for name in ("check.py", "reverse.py", "verify.cpp")),
     # Replayed separately by the five-grids matrix in verify.yml.
     *(f"bounded-height/five-progressions/cells/{name}.cpp" for name in ("coefficients", "grids")),
+    # Built by the five-ring manual replay matrix.
+    "bounded-height/five-ring/ring.cpp",
+    "bounded-height/five-ring/projections.py",
     # Built by the five-paired manual replay matrix.
     "bounded-height/five-paired/digits.py",
     "bounded-height/five-paired/paired.cpp",
-    "bounded-height/five-counts/count5.cpp",  # Built by both count drivers in verify.yml.
+    "bounded-height/five-counts/count5.cpp",  # Built by the count drivers in verify.yml.
     "bounded-height/five-matches/verify.cpp",  # Built by the match driver.
     "bounded-height/order25/check.cpp",
     "bounded-height/order25/check.py",

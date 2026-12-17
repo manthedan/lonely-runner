@@ -6,13 +6,21 @@ This note treats a class of cyclic orders in the question of [Eberhard and Mello
 
 ## 1. Results
 
-Let $`G=\mathbf Z/n`$, where $`n=7h`$ and all prime divisors of $`n`$ are one modulo three. We allow any positive exponent at seven.
+Let $`G=\mathbf Z/n`$, where $`n=7h`$ and each prime divisor of $`n`$ is either seven or at least thirteen. Write $`q`$ for the exact power of seven dividing $`n`$. If a prime factor two modulo three exists, let $`\ell`$ be the least and set $`d=q\ell`$. Otherwise set $`d=\infty`$, with $`1/d=0`$.
 
 A subset $`A`$ is **coprime-sum-free** if there are no $`a,b,a+b\in A`$ with $`\gcd(a,b,n)=1`$. Equal summands are allowed.
 
 **Theorem.** Suppose $`A=-A\subseteq G`$ is coprime-sum-free and every residue class modulo $`h`$ contains at least two elements of $`A`$.
 
-Then $`|A|\le(n-1)/3`$. For $`h\ge1000`$ the maximum is attained precisely by the following sets, up to multiplication by a unit. Write $`n=3k+1`$, $`I=[k+1,2k]`$, $`P_i=\{k+1+i,2k-i\}`$, $`Q_b=\{k-b,2k+1+b\}`$. The list is
+Then the sharp bound is
+
+```math
+|A|\le \left\lfloor\frac n3\left(1+\frac1d\right)\right\rfloor.
+```
+
+If $`d`$ is finite, the maximizers are precisely the inverse images of the open middle third of $`\mathbf Z/d`$ under surjective homomorphisms. Such a set is ordinary sum-free and has the indicated size. On each coset of order seven its labels are equally spaced around the circle, since the quotient kernel has order prime to seven. Thus every coset contributes at least two points.
+
+If $`d=\infty`$, the bound is $`(n-1)/3`$. For $`h\ge1000`$ the maximum is attained precisely by the following sets, up to multiplication by a unit. Write $`n=3k+1`$, $`I=[k+1,2k]`$, $`P_i=\{k+1+i,2k-i\}`$, $`Q_b=\{k-b,2k+1+b\}`$. The list is
 
 ```math
 \begin{gathered}
@@ -23,14 +31,16 @@ I,\qquad (I\setminus P_0)\cup Q_0,\qquad
 \end{gathered}
 ```
 
-There is also a quantitative stability statement. If $`\zeta=1/3-|A|/n\le1/20000`$, there is a surjective character $`\theta:G\to\frac1m\mathbf Z/\mathbf Z`$ of order $`m`$ divisible by seven with
+For $`d=\infty`$ there is also a quantitative stability statement. If $`\zeta=1/3-|A|/n\le1/20000`$, there is a surjective character $`\theta:G\to\frac1m\mathbf Z/\mathbf Z`$ of order $`m`$ divisible by seven with
 
 ```math
 |A\mathbin{\triangle}\theta^{-1}((1/3,2/3))|\le1900\zeta n,
   \qquad m>1/(39\zeta).
 ```
 
-The interval $`I`$ has at least two points in every fiber since $`k=2h+(h-1)/3`$. The listed sets are coprime-sum-free by the [verification of the examples](../coprime-middle/#2-the-examples). For $`h\ge1000`$, each of the six positions in $`P_0,P_1,P_2`$ is in a different fiber of size three in $`I`$. Thus the listed deletions preserve the required minimum.
+The [stability supplement](robust.md) allows a vanishing proportion of deficient fibers and a vanishing density of forbidden triples. One consequence is that the same sharp bound and equality lists hold with an absolute positive fraction of deficient fibers allowed. The fraction is ineffective.
+
+For $`d=\infty`$, the interval $`I`$ has at least two points in every fiber since $`k=2h+(h-1)/3`$. The listed sets are coprime-sum-free by the [verification of the examples](../coprime-middle/#2-the-examples). For $`h\ge1000`$, each of the six positions in $`P_0,P_1,P_2`$ is in a different fiber of size three in $`I`$. Thus the listed deletions preserve the required minimum.
 
 We use the [rank averaging lemma](../coprime-thirds/rank.md) and the [local argument at the middle third](../coprime-middle/local.md), with its associated numerical estimates. The new part constructs the character from arbitrary pairs in the rows at units and bounds the position of each occupied point. Run `python3 -IB verify.py` for the finite checks described below. They use only integers, rational arithmetic and finite sets. There is no proof-assistant verification.
 
@@ -43,7 +53,7 @@ G=\mathbf Z/7\times H,\qquad H=\mathbf Z/h,\qquad
 B_t=\{j\in\mathbf Z/7:(j,t)\in A\}.
 ```
 
-Thus $`|B_t|\ge2`$ for every $`t\in H`$. Throughout we assume $`\zeta\le1/20000`$. This suffices for the sharp bound and also for equality when $`h\ge1000`$. At $`h=1`$, any row containing zero and another element violates coprime-sum-freeness. With zero absent the usual sum-free bound in $`\mathbf Z/7`$ gives size at most two by Cauchy–Davenport. Thus we may take $`h>1`$. All its prime divisors are at least thirteen.
+Thus $`|B_t|\ge2`$ for every $`t\in H`$. Except in the statement and Section 6, symbols such as $`d,q`$ have local meanings. Throughout the argument we assume $`\zeta=1/3-|A|/n\le1/20000`$. This suffices for the sharp bound and also for equality when $`h\ge1000`$. At $`h=1`$, any row containing zero and another element violates coprime-sum-freeness. With zero absent the usual sum-free bound in $`\mathbf Z/7`$ gives size at most two by Cauchy–Davenport. Thus we may take $`h>1`$. All its prime divisors are at least thirteen.
 
 ## 2. Finding a three-point progression
 
@@ -76,14 +86,16 @@ G_t=\{v:\gcd(v,t,h)=1\},\qquad
 \rho_t=\mu G_t=\prod_{q\mid\gcd(t,h)}(1-1/q)
 ```
 
-with the product over primes. Two estimates used below are
+with the product over primes. The estimates used below are
 
 ```math
-\Pr(\rho_t\le0.9)<0.04,\qquad
-\Pr(\rho_t\le0.8)<10^{-5}. \tag{2}
+\begin{array}{c|rrrr}
+  c&0.90&0.89&0.77&0.72\\\hline
+  \Pr(\rho_t\le c)\text{ is less than}&0.047&0.032&2\cdot10^{-5}&10^{-5}
+\end{array} \tag{2}
 ```
 
-Here and below decimals denote exact rationals. For completeness the procedure `moments` verifies these inequalities. Dominate $`1/\rho_t`$ by the independent product of $`p/(p-1)`$ with probability $`1/p`$ and one otherwise for each prime $`p\ge13`$ one modulo three. Enumerate the factors at thirteen and nineteen, writing $`z`$ for their product. Conditional on them the probability of $`\rho_t\le c`$ is bounded by $`\min(1,M(cz)^{100})`$ where $`M`$ is an upper bound for the hundredth moment of the remaining product. Multiply the factors
+Here and below decimals denote exact rationals. For completeness the procedure `moments` verifies these inequalities. Dominate $`1/\rho_t`$ by the independent product of $`p/(p-1)`$ with probability $`1/p`$ and one otherwise for each prime $`p\ge13`$. Enumerate the factors from thirteen through forty-seven, writing $`z`$ for their product. Conditional on them the probability of $`\rho_t\le c`$ is bounded by $`\min(1,M(cz)^{100})`$ where $`M`$ is an upper bound for the hundredth moment of the remaining product. Multiply the factors
 
 ```math
 1+\frac{(p/(p-1))^{100}-1}{p}
@@ -100,27 +112,26 @@ The procedure `shape_check` verifies the following seven-point observations by e
 P=\{0,1,6\},\qquad N=\{0,2,3\}.
 ```
 
-Every row has size at most four by pairing with a unit. Let $`T=\{t:|B_t|\ge3\}`$ and $`Q=\{t:|B_t|=4\}`$. Since $`\mu T+\mu Q\ge1/3-7/20000`$, we have $`\mu T>0.16`$. Each $`x\in Q`$ has $`T\cap G_x=\varnothing`$, so (2) gives $`\mu Q<0.04`$, then $`\mu T>0.29`$. Applying (2) again gives
+Every row has size at most four by pairing with a unit. Let $`T=\{t:|B_t|\ge3\}`$ and $`Q=\{t:|B_t|=4\}`$. Since $`\mu T+\mu Q\ge1/3-7/20000`$, we have $`\mu T>0.16`$. Each $`x\in Q`$ has $`T\cap G_x=\varnothing`$, so (2) gives $`\mu Q<0.047`$, then $`\mu T>0.28`$. Applying (2) again gives
 
 ```math
 \mu Q<10^{-5},\qquad\mu T>0.33297. \tag{3}
 ```
 
-Suppose no row contains the required progression. By (2) choose $`t\in T`$ with $`\rho_t>0.9`$. Its row has size three, and the positions in $`T\cap G_t`$ have mass greater than $`0.23`$ and rows compatible with this row. By the classification, after a common dilation all these rows and $`B_t`$ belong to $`\{P,N,-N\}`$. Every row in $`T`$ outside these three types is incompatible with all the rows at those positions. Indeed the other dilates of this family are disjoint from it, and size four is excluded by compatibility. Such indices therefore have $`\rho_x<0.8`$. Write $`p`$ for the mass of rows $`P`$, $`w`$ for that of $`N,-N`$ together. Thus
+Suppose no row contains the required progression. By (2) choose $`t\in T`$ with $`\rho_t>0.9`$. Its row has size three, and the positions in $`T\cap G_t`$ have mass greater than $`0.23`$ and rows compatible with this row. By the classification, after a common dilation all these rows and $`B_t`$ belong to $`\{P,N,-N\}`$. Every row in $`T`$ outside these three types is incompatible with all the rows at those positions. Indeed the other dilates of this family are disjoint from it, and size four is excluded by compatibility. Such indices therefore have $`\rho_x<0.77`$. Write $`p`$ for the mass of rows $`P`$, $`w`$ for that of $`N,-N`$ together. Thus
 
 ```math
-p+w>0.33296.
+p+w>0.33295.
 ```
 
 Any two positions counted by $`w`$ share a prime divisor of $`h`$. In thirteen consecutive positions at most one can occur, so $`w\le1/13`$ and $`p>0.256`$.
 
-Put $`D=\{3,4\}`$ and let $`d`$ be the mass of rows equal to $`D`$, $`a`$ that of rows contained in $`P`$. Since $`F(P,P)=D`$, (1) gives $`d\ge2p-2/13`$. Since $`F(P,D)=P`$, the same argument gives $`a\ge p+d-2/13`$. The complement conditions of (1) hold by disjointness of the types. Thus $`1\ge a+d\ge5p-6/13`$, so $`p\le19/65`$. We conclude $`w>0.04`$.
+Put $`D=\{3,4\}`$ and let $`d_0`$ be the mass of rows equal to $`D`$, $`a`$ that of rows contained in $`P`$. Since $`F(P,P)=D`$, (1) gives $`d_0\ge2p-2/13`$. Since $`F(P,D)=P`$, the same argument gives $`a\ge p+d_0-2/13`$. The complement conditions of (1) hold by disjointness of the types. Thus $`1\ge a+d_0\ge5p-6/13`$, so $`p\le19/65`$. We conclude $`w>0.04`$.
 
-By (2) and symmetry choose $`y`$ with $`B_y=N`$ and $`\rho_y>0.9`$. Each position $`t`$ of type $`P`$ in $`G_y`$ has $`B_{t+y}=F(P,N)=\{0,5\}`$. This gives mass at least $`p-0.1`$ of this type, and by reflection as much of type $`\{0,2\}`$. The disjoint types now give
+If $`w>0.047`$, put $`b=0.1`$. Otherwise $`p>0.285`$ and we put $`b=0.11`$. In either case by (2) and symmetry choose $`y`$ with $`B_y=N`$ and $`\rho_y>1-b`$. Each position $`t`$ of type $`P`$ in $`G_y`$ has $`B_{t+y}=F(P,N)=\{0,5\}`$. This gives mass at least $`p-b`$ of this type, and by reflection as much of type $`\{0,2\}`$. The disjoint types now give
 
 ```math
-1\ge \mu T+d+2(p-0.1)
-  >0.33297+4\cdot0.256-2/13-0.2>1,
+1\ge \mu T+d_0+2(p-b)>0.33297+4p-2/13-2b>1,
 ```
 
 a contradiction. Hence there are $`y\in H`$ and $`Y\subseteq B_y`$ with, after a dilation in the first coordinate,
@@ -338,7 +349,7 @@ The following elementary bounds are checked by `orbit_counts`.
 * $`C(k,s,d)<2.183`$ except possibly at $`(k,s)=(13,3),(31,7)`$ with $`d\ne0`$.
 * At these two exceptional pairs, $`L_j\ge2s`$ for $`j\ne0`$. The lower bounds for $`C`$ valid at all offsets are respectively $`2`$ and $`65/31`$.
 
-For $`13\le k<500`$ enumerate $`k`$ one modulo six and prime to five and seven, using the breakpoints of the floors and ceilings in $`d`$ and one midpoint between each two consecutive breakpoints. In $`s`$ the function is convex, so for the upper bound it suffices to use the first and last allowed integers. At $`k=13,31`$ there is just one allowed integer. For $`k\ge500`$ use
+For $`13\le k<500`$ enumerate odd $`k`$ prime to three, five, seven and eleven, using the breakpoints of the floors and ceilings in $`d`$ and one midpoint between each two consecutive breakpoints. In $`s`$ the function is convex, so for the upper bound it suffices to use the first and last allowed integers. At $`k=13,31`$ there is just one allowed integer. For $`k\ge500`$ use
 
 ```math
 C(k,s,d)\le 1-2a_0+\sum_{j=1}^6
@@ -374,7 +385,23 @@ This excludes both exceptions and proves (15).
 
 ## 6. Applying the local argument
 
-We explain how [the local proof](../coprime-middle/local.md) applies with this character. Use its notation $`m=3k+1`$, $`D`$ the sum of vacancies on the middle third and $`L`$ the sum of masses outside it, in units of one fiber of the quotient modulo $`m`$. Thus
+We explain how [the local proof](../coprime-middle/local.md) applies with this character. Its quotient order $`m`$ contains the full factor $`q`$. Write $`m=3k+\epsilon`$, $`\epsilon=1,2`$. Denote by $`D`$ and $`L`$ the total vacancy in the open middle third and the mass outside, respectively, in units of one quotient fiber. Put $`\Delta=L-D`$.
+
+### A finite comparison prime
+
+Suppose $`d<\infty`$ and $`|A|\ge n(1+1/d)/3`$. Then
+
+```math
+\Delta\ge 1-2\epsilon/3+m/(3d).
+```
+
+For $`\epsilon=1`$ this gives $`\Delta\ge1/3`$. For $`\epsilon=2`$ it gives $`\Delta\ge0`$, since $`m`$ must have a prime divisor two modulo three as well as $`q`$, so $`m\ge d`$. These are exactly the lower bounds in (1) of the local proof, even though our target can be smaller than the ordinary sum-free maximum.
+
+If an occupied good lift is at positive distance, take the largest such distance $`M`$. By (15) we have $`(M+\epsilon/3)/m\le1/12`$, hence $`4M\le k-\epsilon`$. As $`m`$ is odd, $`k-\epsilon`$ is odd, so $`4M\le k-\epsilon-1`$. This supplies (7) of the local proof. That is the only use there of a bound on the initial vacancy. All the estimates in its §§1–4 now apply, using its full list of possible primes and the cutoff $`0.7`$. They exclude $`L>0`$. Hence $`\Delta=D=L=0`$, forcing $`\epsilon=2`$ and $`m=d`$. This proves the first bound and classification.
+
+### All primes one modulo three
+
+Now take $`d=\infty`$. Use the notation $`m=3k+1`$, $`D`$ the sum of vacancies on the middle third and $`L`$ the sum of masses outside it, in units of one fiber of the quotient modulo $`m`$. Thus
 
 ```math
 \Delta=L-D=1/3-m\zeta.

@@ -239,6 +239,7 @@ CHECKS = {
             "Marker [0, 1, 2] pair transitions 667",
             "Marker [1, 2, 3] pair transitions 659",
             "Marker [2, 3, 4] pair transitions 661",
+            "Verified extended moments and orbit bounds from 13 on.",
             "All checks passed.",
         ],
     ),

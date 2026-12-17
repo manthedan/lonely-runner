@@ -66,12 +66,13 @@ def shape_check():
 
 
 def moments():
-    # Separate 13 and 19, bounding the hundredth moment on all other
+    # Separate the first ten primes from 13 on, bounding all other
     # possible primes and rounding upwards after each multiplication.
     R = 10000
     scale = 10**12
     t = scale
-    for p in range(25, R + 1, 6):
+    small = (13, 17, 19, 23, 29, 31, 37, 41, 43, 47)
+    for p in range(53, R + 1, 2):
         if any(p % i == 0 for i in range(2, isqrt(p) + 1)):
             continue
         a, b = p**100, (p - 1) ** 100
@@ -80,9 +81,9 @@ def moments():
 
     def bound(c):
         s = 0
-        for bits in product((0, 1), repeat=2):
+        for bits in product((0, 1), repeat=len(small)):
             z = w = Q(1)
-            for bit, p in zip(bits, (13, 19)):
+            for bit, p in zip(bits, small):
                 if bit:
                     w /= p
                     z *= Q(p, p - 1)
@@ -91,12 +92,19 @@ def moments():
             s += w * min(1, M * (c * z) ** 100)
         return s
 
-    assert bound(Q(9, 10)) < Q(4, 100)
-    assert bound(Q(4, 5)) < Q(1, 100000)
-    assert Q(1, 3) - Q(7, 20000) - Q(1, 100000) > Q(33297, 100000)
-    assert Q(33296, 100000) - Q(1, 13) > Q(256, 1000)
-    assert Q(33296, 100000) - Q(19, 65) > Q(4, 100)
-    assert Q(33297, 100000) + 4 * Q(256, 1000) - Q(2, 13) - Q(2, 10) > 1
+    assert bound(Q(90, 100)) < Q(47, 1000)
+    assert bound(Q(89, 100)) < Q(32, 1000)
+    assert bound(Q(77, 100)) < Q(2, 100000)
+    assert bound(Q(72, 100)) < Q(1, 100000)
+    third = Q(1, 3) - Q(7, 20000)
+    assert third / 2 > Q(16, 100)
+    assert third - Q(47, 1000) > Q(28, 100)
+    assert third - Q(1, 100000) > Q(33297, 100000)
+    assert Q(33295, 100000) - Q(1, 13) > Q(256, 1000)
+    assert Q(33295, 100000) - Q(19, 65) > Q(4, 100)
+    assert Q(33295, 100000) - Q(47, 1000) > Q(285, 1000)
+    for p, loss in [(Q(256, 1000), Q(1, 10)), (Q(285, 1000), Q(11, 100))]:
+        assert Q(33297, 100000) + 4 * p - Q(2, 13) - 2 * loss > 1
 
 
 # Use doubled units for centers and defects. A pair has a unique shorter arc.
@@ -283,8 +291,8 @@ def orbit_counts():
     mean_min = Q(7, 3) - Q(7, 20000)
     a = [u / 7 for u in LOWER]
     assert 7 - 2 * sum(a) == Q(436, 125)
-    for k in range(13, 500, 6):
-        if not k % 5 or not k % 7:
+    for k in range(13, 500, 2):
+        if any(k % p == 0 for p in (3, 5, 7, 11)):
             continue
         left = [(a[j] - Q(j, 7)) * k for j in range(7)]
         right = [(1 - a[-j] - Q(j, 7)) * k for j in range(7)]
@@ -323,4 +331,5 @@ if __name__ == "__main__":
     for y in MARKERS:
         verify_translates(y)
     orbit_counts()
+    print("Verified extended moments and orbit bounds from 13 on.")
     print("All checks passed.")

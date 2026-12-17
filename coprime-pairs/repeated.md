@@ -4,7 +4,7 @@
 
 ## 1. Moving the origin of each row
 
-Write $`G=\mathbb Z/n`$, $`n=7h`$, $`7\mid h`$, with all prime factors one modulo three. Let $`A=-A`$ be coprime-sum-free and meet every coset of the order-seven subgroup in at least two elements. Assume
+Write $`G=\mathbb Z/n`$, $`n=7h`$, $`7\mid h`$, with all prime factors other than seven at least thirteen. Let $`A=-A`$ be coprime-sum-free and meet every coset of the order-seven subgroup in at least two elements. Assume
 
 ```math
 \zeta=1/3-|A|/n\le1/20000.
@@ -162,7 +162,7 @@ For any $`j\in X`$, the class of $`7\theta(x+jz)`$ modulo seven is $`j-c(X)+b_X`
 7\|\theta(x+jz)\|\ge 7/2-d/2-L_d-2/11=20/11>7/4.
 ```
 
-Every occupied point occurs this way. In particular the position estimate (15) of the [first case](README.md#5-good-points-lie-in-the-middle-half) holds for every good point, and we already have $`7\nmid n/m`$. The [local conclusion](README.md#6-applying-the-local-argument) now proves all three assertions without change. In the equality case the alternative $`n/m=7`$ is excluded by the kernel argument here.
+Every occupied point occurs this way. In particular the position estimate (15) of the [first case](README.md#5-good-points-lie-in-the-middle-half) holds for every good point, and we already have $`7\nmid n/m`$. The [local conclusion](README.md#6-applying-the-local-argument) now proves the assertions without change. In the all-primes-one-modulo-three equality case the alternative $`n/m=7`$ is excluded by the kernel argument here.
 
 The [short verifier](distances.py) checks the table and the defect bounds by enumerating the distances and the allowed defects. The written proof does not require a search over groups.
 

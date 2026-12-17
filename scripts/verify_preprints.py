@@ -20,6 +20,16 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "common-periods/check.py": ([], [
+        "All exact return checks passed.", "aligned center laws 31892",
+        "conditional residue bounds 213", "external prescriptions 891",
+        "lift comparisons 10262", "nonzero shift bounds 10716", "pattern bounds 2756",
+        "projected congruences 7003", "simultaneous multiples 12344", "strict merges 4845",
+    ]),
+    "common-periods/check_gcd.py": ([], [
+        "All translated gcd checks passed.", "determinants 254694",
+        "graph_edges 30000", "prime powers 1000", "truncations 3328",
+    ]),
     "triple-heights/check.py": ([], [
         "All height and path checks passed.", "  crossing exponents  47840",
         "  distinct-center witnesses  11416", "  pairs of minima  8096", "  sliding averages  240",

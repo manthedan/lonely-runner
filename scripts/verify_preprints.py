@@ -20,6 +20,10 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "sparse-pairs/check.py": ([], [
+        "determinant cases 7830", "signed congruence cases 23520", "inverse branches 30968",
+        "winner mask cases 130", "valuation sorting cases 7168", "two-window cases 16710",
+    ]),
     "speed-energy/check.py": ([], ["determinant matches 1092 triples, 350 with positive measure", "unit lift matches 42925 tests"]),
     "speed-energy/check_paths.py": ([], [
         "121271 edge decompositions including 86496 overlaps",

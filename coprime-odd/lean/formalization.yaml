@@ -1,8 +1,9 @@
 version: v0.4
 project:
-  name: Symmetric coprime-sum-free sets and odd alternating covers, second wave
+  name: Symmetric coprime-sum-free sets and odd alternating covers, third wave
   description: >-
-    Constructions at all cyclic orders, exact maxima for several families,
+    Constructions at all cyclic orders, exact maxima for all orders with
+    at most two distinct prime factors and for further families,
     primitive removal, stability for a family of multiples of five, and
     the covering table as an upper bound at every odd degree at least five.
   authors: ["Daniel Dubats"]
@@ -42,6 +43,11 @@ sources:
     location: https://github.com/manthedan/lonely-runner/blob/9226ca4d36f98fcb9b8cd975664f58b18c07a818/coprime-finite-primes/primitive-removal.md
     relationship: adapts
     note: Symmetric common-set removal.
+  - title: A tested prime congruent to two modulo three
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/9226ca4d36f98fcb9b8cd975664f58b18c07a818/coprime-three/type-I.md
+    relationship: adapts
+    note: The adjacent-row argument of section 5.2.
   - title: A short proof of Kneser's addition theorem for abelian groups
     authors: [Matt DeVos]
     type: paper
@@ -58,7 +64,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Nineteen registered theorems, including the full odd-degree upper table
+    Twenty-four registered theorems, including the full odd-degree upper table
     from degree five. The general cyclic maximum, unrestricted stability
     and matching alternating lower bounds remain open in this project.
   sorry_count: 0
@@ -163,6 +169,31 @@ status:
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
+    - declaration: CoprimeOdd.coprime_sum_free_max_two_primes
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeOdd.coprime_sum_free_max_thirds_extra
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeOdd.coprime_sum_free_max_comparison_extra
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeOdd.coprime_sum_free_two_tests
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeOdd.coprime_sum_free_thin_support
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
 automation:
   methods:
     - method: agent
@@ -175,8 +206,10 @@ fidelity:
   divergences: >-
     The even proof uses independent divisibility tests and a translation
     estimate. The proof at multiples of three uses difference sets.
-    Comparison at a prime two modulo three uses a reciprocal-sum hypothesis
-    or the separate five-seven case. Sparse stability is proved for ThinFive
+    The extension at multiples of three counts labels with at least
+    two prime divisors other than three. The arguments away from three
+    use two primes covering all triples or bounds on sums of reciprocals
+    of the other primes. Sparse stability is proved for ThinFive
     and reduced to free-set stability in general. The odd lower
     limit is proved assuming the eventual formula. The upper half is
     unconditional. The minimum of an empty set of cover sizes is zero.

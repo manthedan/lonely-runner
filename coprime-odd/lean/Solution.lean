@@ -129,4 +129,40 @@ theorem odd_alternating_table_upper (n : ℕ) (hn : 5 ≤ n) (ho : Odd n) :
     gamma n ≤ coverSize n := by
   exact cover_table hn ho
 
+theorem coprime_sum_free_max_two_primes (n : ℕ) [NeZero n] (h : #n.primeFactors ≤ 2) :
+    IsGreatest {k : ℕ | ∃ A : Finset (ZMod n), Symmetric A ∧ Free A ∧ A.card = k}
+      (bound n) := by
+  refine ⟨attain n,?_⟩
+  rintro k ⟨A,hs,hf,rfl⟩
+  exact two_prime_upper h hs hf
+
+theorem coprime_sum_free_max_thirds_extra (n : ℕ) [NeZero n] (hd : 3 ∣ n) (h : ThirdsExtra n) :
+    IsGreatest {k : ℕ | ∃ A : Finset (ZMod n), Symmetric A ∧ Free A ∧ A.card = k}
+      (bound n) := by
+  refine ⟨attain n,?_⟩
+  rintro k ⟨A,hs,hf,rfl⟩
+  exact thirds_extra_upper hd h hs hf
+
+theorem coprime_sum_free_max_comparison_extra (n : ℕ) [NeZero n] (hc : n.Coprime 6)
+    (h : ComparisonExtra n) :
+    IsGreatest {k : ℕ | ∃ A : Finset (ZMod n), Symmetric A ∧ Free A ∧ A.card = k}
+      (bound n) := by
+  refine ⟨attain n,?_⟩
+  rintro k ⟨A,_,hf,rfl⟩
+  obtain ⟨l,hl,he⟩ := h
+  exact comparison_cut hc hl he hf
+
+theorem coprime_sum_free_two_tests {n p q : ℕ} [NeZero n] (hc : n.Coprime 6)
+    (hp : p ∈ n.primeFactors) (hq : q ∈ n.primeFactors) (hne : p ≠ q)
+    {A : Finset (ZMod n)} (hs : Symmetric A) (hf : Free A) (h : TwoBlocks A p q) :
+    #A ≤ bound n := by
+  exact two_block_upper hc hp hq hne hs hf h
+
+theorem coprime_sum_free_thin_support {n : ℕ} [NeZero n] (hc : n.Coprime 6)
+    {A : Finset (ZMod n)} (hf : Free A)
+    (ht : ∀ z ∈ A, ∀ p ∈ n.primeFactors, ∀ q ∈ n.primeFactors,
+      p ∣ z.val → q ∣ z.val → p = q) :
+    #A ≤ bound n := by
+  exact thin_support_upper hc hf ht
+
 end CoprimeOdd

@@ -89,7 +89,7 @@ private lemma one_translation (hd : 3 ∣ n) (hf : Free A) {B C : Finset (ZMod n
   have hz' := obstruct (p := p) hd hf (hb _ hx).1 (hb _ hz).1 (hc _ hw).1 (hb _ hx).2
   exact mem_inter.mpr ⟨hz,(hz'.resolve_right fun h => hnr h.1).2.1⟩
 
-private lemma occupied_difference (hd : 3 ∣ n) (ho : Odd n) (hf : Free A)
+lemma occupied_difference (hd : 3 ∣ n) (ho : Odd n) (hf : Free A)
     {S B T : Finset (ZMod n)}
     (hs : ∀ x ∈ S, x ∈ A ∧ ZMod.castHom hd (ZMod 3) x = 0)
     (hb : ∀ x ∈ B, x ∈ A ∧ ZMod.castHom hd (ZMod 3) x = 1)

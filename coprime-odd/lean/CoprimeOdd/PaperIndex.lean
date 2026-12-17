@@ -8,9 +8,12 @@ public import CoprimeOdd.ThreeCells
 public import CoprimeOdd.CoverTable
 public import CoprimeOdd.FiveStability
 public import CoprimeOdd.WaveCases
+public import CoprimeOdd.TwoTests
+public import CoprimeOdd.ThirdsCombined
+public import CoprimeOdd.WaveSmallTail
 
 /-!
-# Symmetric coprime-sum-free sets. Second wave
+# Symmetric coprime-sum-free sets. Third wave
 
 The registered statements are in Solution. The structures below specify
 the remaining proofs and have no supplied inhabitants.
@@ -24,6 +27,11 @@ the remaining proofs and have no supplied inhabitants.
   uses `difference_overlap` and `difference_size`. The two-test and
   pair counts give `thirds_cases_upper`. The heaviest-row argument and
   the separate five-seven case give `comparison_cases_upper`.
+  `thirds_all_four_upper` uses the exact double-hit count and restores
+  occupied labels at indices three and five. `two_block_upper` applies
+  to two primes covering all triples, using `mixed_budget` and `good_row`
+  when neither prime is two modulo three. `comparison_cut` uses a
+  minimal family of tests and two separate reciprocal budgets.
 * B. `uniformRemoval` is the finite graph theorem for positive
   representatives, `removal` restores the cyclic convention, and
   `sparse_on` transfers free-set stability to sparse sets.
@@ -46,58 +54,92 @@ open Finset Filter
 def SmallComparison (n : ℕ) : Prop :=
   5 ∣ n ∨ 11 ∣ n ∨ 17 ∣ n ∨ 23 ∣ n
 
-/-- At orders prime to six we need only exclude nonordinary competitors
-outside the already settled orders. -/
+/-- Further sufficient conditions at multiples of three. -/
+def ThirdsExtra (n : ℕ) [NeZero n] : Prop :=
+  #(n.primeFactors.erase 3) ≤ 4 ∨
+  (15 ∣ n ∧ 100 * #(ThirdsSplit.doubleHits n) ≤ 8*n ∧ 5 * budget n ≤ 3*(n/3)) ∨
+  n/3 + #(ThirdsSplit.doubleHits n) +
+    (if 9 ∣ n then max (n/15) (budget n / 3) else (n/3)/(n/3).minFac) ≤ bound n ∨
+  (9 ∣ n ∧ n/3 + 3 * ThirdsSplit.pairBudget n + max (n/15) (budget n / 3) ≤ bound n)
+
+theorem thirds_extra_upper {n : ℕ} [NeZero n] (hd : 3 ∣ n) (he : ThirdsExtra n)
+    {A : Finset (ZMod n)} (hs : Symmetric A) (hf : Free A) : #A ≤ bound n := by
+  rcases he with h|⟨h₅,hb,hc⟩|h|⟨h₉,h⟩
+  · exact thirds_all_four_upper hd h hs hf
+  · exact fifteen_budget_upper h₅ hb hc hs hf
+  · exact thirds_distinct_upper hd h hs hf
+  · exact thirds_nine_upper h₉ h hs hf
+
+def ComparisonExtra (n : ℕ) : Prop :=
+  ∃ l ∈ secondPrimes n,
+    (l+3) * (∑ q ∈ n.primeFactors.erase l, n/q) ≤ n ∨ SplitComparison n l
+
+/-- The remaining competitors at orders prime to six need at least
+three primes to account for all their ordinary triples. -/
 def RemainingUpper (P : ℕ → Prop) : Prop :=
-  ∀ (n : ℕ) [NeZero n], P n → Odd n → 1 < n → ¬n.Prime →
-    (¬ ∃ p k : ℕ, p.Prime ∧ p % 3 = 2 ∧ n = p^k) →
+  ∀ (n : ℕ) [NeZero n], n.Coprime 6 → P n → 2 < #n.primeFactors →
+    ¬ComparisonCases n → ¬ComparisonExtra n →
     ∀ A : Finset (ZMod n), Symmetric A → Free A →
-      (3 ∣ n ∨ ∃ x ∈ A, ∃ y ∈ A, x+y ∈ A) → A.card ≤ bound n
+      (∃ x ∈ A, ∃ y ∈ A, x+y ∈ A) →
+      (∃ z ∈ A, ∃ p ∈ n.primeFactors, ∃ q ∈ n.primeFactors,
+        p ∣ z.val ∧ q ∣ z.val ∧ p ≠ q) →
+      (∀ p ∈ n.primeFactors, ∀ q ∈ n.primeFactors, p ≠ q → ¬TwoBlocks A p q) →
+      A.card ≤ bound n
 
 structure UpperInputs : Prop where
-  thirds : RemainingUpper fun n => 3 ∣ n ∧ ¬ThirdsCases n ∧
-    bound n < n/3 + max (2*budget n) ((n/3)/(n/3).minFac)
-  small : RemainingUpper fun n => n.Coprime 6 ∧ ¬ComparisonCases n ∧ SmallComparison n
-  away : RemainingUpper fun n => n.Coprime 6 ∧ ¬ComparisonCases n ∧ ¬SmallComparison n ∧ ¬7 ∣ n
-  seven : RemainingUpper fun n => n.Coprime 6 ∧ ¬ComparisonCases n ∧ ¬SmallComparison n ∧ 7 ∣ n
+  thirds : ∀ (n : ℕ) [NeZero n], Odd n → 3 ∣ n → ¬ThirdsCases n → ¬ThirdsExtra n →
+    bound n < n/3 + max (2*budget n) ((n/3)/(n/3).minFac) →
+    ∀ A : Finset (ZMod n), Symmetric A → Free A → A.card ≤ bound n
+  small : RemainingUpper SmallComparison
+  away : RemainingUpper fun n => ¬SmallComparison n ∧ ¬7 ∣ n
+  seven : RemainingUpper fun n => ¬SmallComparison n ∧ 7 ∣ n
 
 theorem maximum_of_inputs (h : UpperInputs) (n : ℕ) [NeZero n] :
     IsGreatest {k : ℕ | ∃ A : Finset (ZMod n), Symmetric A ∧ Free A ∧ A.card = k}
       (bound n) := by
   refine ⟨attain n,?_⟩
   rintro k ⟨A,hs,hf,rfl⟩
-  by_cases sp : n = 1 ∨ n.Prime ∨ 2 ∣ n ∨ (3 ∣ n ∧ (n.primeFactors.erase 3).card ≤ 1) ∨
-      (∃ p k : ℕ, p.Prime ∧ p % 3 = 2 ∧ n = p^k)
-  · exact special_upper sp hs hf
-  obtain ⟨hn,hp,h2,h3,hpow⟩ := show n ≠ 1 ∧ ¬ n.Prime ∧ ¬ 2 ∣ n ∧
-      ¬(3 ∣ n ∧ (other n).card ≤ 1) ∧ ¬(∃ p k : ℕ, p.Prime ∧ p % 3 = 2 ∧ n = p^k) by
-    unfold other
-    simp only [not_or] at sp
-    exact sp
+  by_cases h2 : 2 ∣ n
+  · exact even_upper h2 hf
+  rcases le_or_gt #n.primeFactors 2 with hcard|hcard
+  · exact two_prime_upper hcard hs hf
   have ho : Odd n := by rw [Nat.odd_iff]; omega
-  have hn' : 1 < n := by have := NeZero.pos n; omega
   by_cases hd : 3 ∣ n
   · rcases le_or_gt (n/3 + max (2*budget n) ((n/3)/(n/3).minFac)) (bound n) with hle|hlt
     · exact (third_bound hd hs hf).trans hle
     by_cases hno : ThirdsCases n
     · exact thirds_cases_upper hd hno hs hf
-    exact h.thirds n ⟨hd,hno,hlt⟩ ho hn' hp hpow A hs hf (.inl hd)
+    by_cases hex : ThirdsExtra n
+    · exact thirds_extra_upper hd hex hs hf
+    exact h.thirds n ho hd hno hex hlt A hs hf
   have hc : n.Coprime 6 := by
     rw [show 6 = 2*3 by decide,Nat.coprime_mul_iff_right]
     exact ⟨(Nat.prime_two.coprime_iff_not_dvd.mpr h2).symm,
       (Nat.prime_three.coprime_iff_not_dvd.mpr hd).symm⟩
   by_cases hcomp : ComparisonCases n
   · exact comparison_cases_upper hc hcomp hs hf
+  by_cases he : ComparisonExtra n
+  · obtain ⟨l,hl,hcut⟩ := he
+    exact comparison_cut hc hl hcut hf
   by_cases hsum : ∃ x ∈ A, ∃ y ∈ A, x+y ∈ A
-  · have use_case {P : ℕ → Prop} (hu : RemainingUpper P) (hh : P n) :=
-      hu n hh ho hn' hp hpow A hs hf (.inr hsum)
-    by_cases hsm : SmallComparison n
-    · exact use_case h.small ⟨hc,hcomp,hsm⟩
-    by_cases h7 : 7 ∣ n
-    · exact use_case h.seven ⟨hc,hcomp,hsm,h7⟩
-    exact use_case h.away ⟨hc,hcomp,hsm,h7⟩
+  swap
   · push Not at hsum
     exact ordinary_upper hc hsum
+  by_cases hthin : ∀ z ∈ A, ∀ p ∈ n.primeFactors, ∀ q ∈ n.primeFactors,
+      p ∣ z.val → q ∣ z.val → p = q
+  · exact thin_support_upper hc hf hthin
+  push Not at hthin
+  by_cases ht : ∃ p ∈ n.primeFactors, ∃ q ∈ n.primeFactors, p ≠ q ∧ TwoBlocks A p q
+  · obtain ⟨p,hp,q,hq,hne,hb⟩ := ht
+    exact two_block_upper hc hp hq hne hs hf hb
+  have use_case {P : ℕ → Prop} (hu : RemainingUpper P) (hh : P n) :=
+    hu n hc hh hcard hcomp he A hs hf hsum hthin
+      (fun p hp q hq hn hb => ht ⟨p,hp,q,hq,hn,hb⟩)
+  by_cases hsm : SmallComparison n
+  · exact use_case h.small hsm
+  by_cases h7 : 7 ∣ n
+  · exact use_case h.seven ⟨hsm,h7⟩
+  exact use_case h.away ⟨hsm,h7⟩
 
 structure StabilityInputs : Prop where
   small : StableOn fun n => SmallComparison n ∧ ¬ThinFive n

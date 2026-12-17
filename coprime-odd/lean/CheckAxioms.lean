@@ -21,6 +21,11 @@ import Solution
 #print axioms CoprimeOdd.coprime_sum_free_five_stability
 #print axioms CoprimeOdd.odd_alternating_blocks
 #print axioms CoprimeOdd.odd_alternating_table_upper
+#print axioms CoprimeOdd.coprime_sum_free_max_two_primes
+#print axioms CoprimeOdd.coprime_sum_free_max_thirds_extra
+#print axioms CoprimeOdd.coprime_sum_free_max_comparison_extra
+#print axioms CoprimeOdd.coprime_sum_free_two_tests
+#print axioms CoprimeOdd.coprime_sum_free_thin_support
 
 /- Include the public library as well as the registered results above.
 Definitions and auxiliary lemmas can use a subset of the allowed axioms. -/

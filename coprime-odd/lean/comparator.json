@@ -20,7 +20,12 @@
     "CoprimeOdd.coprime_sum_free_five_rigidity",
     "CoprimeOdd.coprime_sum_free_five_stability",
     "CoprimeOdd.odd_alternating_blocks",
-    "CoprimeOdd.odd_alternating_table_upper"
+    "CoprimeOdd.odd_alternating_table_upper",
+    "CoprimeOdd.coprime_sum_free_max_two_primes",
+    "CoprimeOdd.coprime_sum_free_max_thirds_extra",
+    "CoprimeOdd.coprime_sum_free_max_comparison_extra",
+    "CoprimeOdd.coprime_sum_free_two_tests",
+    "CoprimeOdd.coprime_sum_free_thin_support"
   ],
   "definition_names": [],
   "permitted_axioms": [

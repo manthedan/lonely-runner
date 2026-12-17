@@ -198,4 +198,64 @@ theorem odd_alternating_blocks {n p : ℕ} (hp : 2 ≤ p) (hd : p ∣ n) (hlt : 
 theorem odd_alternating_table_upper (n : ℕ) (hn : 5 ≤ n) (ho : Odd n) :
     gamma n ≤ coverSize n := by sorry
 
+def other (n : ℕ) := n.primeFactors.erase 3
+
+def budget (n : ℕ) := ∑ p ∈ other n, n / (3*p)
+
+def hits (n : ℕ) [NeZero n] (p : ℕ) := univ.filter fun x : ZMod n => p ∣ x.val
+
+namespace ThirdsSplit
+
+def pairBudget (n : ℕ) :=
+  ∑ p ∈ other n, ∑ r ∈ (other n).filter (p < ·), n / (3 * (p*r))
+
+def doubleHits (n : ℕ) [NeZero n] :=
+  (other n).biUnion fun p => ((other n).filter (p < ·)).biUnion fun q =>
+    hits n p ∩ hits n q
+
+end ThirdsSplit
+
+def ThirdsExtra (n : ℕ) [NeZero n] : Prop :=
+  #(n.primeFactors.erase 3) ≤ 4 ∨
+  (15 ∣ n ∧ 100 * #(ThirdsSplit.doubleHits n) ≤ 8*n ∧ 5 * budget n ≤ 3*(n/3)) ∨
+  n/3 + #(ThirdsSplit.doubleHits n) +
+    (if 9 ∣ n then max (n/15) (budget n / 3) else (n/3)/(n/3).minFac) ≤ bound n ∨
+  (9 ∣ n ∧ n/3 + 3 * ThirdsSplit.pairBudget n + max (n/15) (budget n / 3) ≤ bound n)
+
+def SplitComparison (n l : ℕ) : Prop :=
+  ∃ U ⊆ n.primeFactors.erase l,
+    (2*l+1) * (∑ q ∈ U, n/q) ≤ n ∧
+    (2*l+1) * (∑ q ∈ n.primeFactors.erase l \ U, n/q) ≤ n
+
+def ComparisonExtra (n : ℕ) : Prop :=
+  ∃ l ∈ secondPrimes n,
+    (l+3) * (∑ q ∈ n.primeFactors.erase l, n/q) ≤ n ∨ SplitComparison n l
+
+def TwoBlocks {n : ℕ} (A : Finset (ZMod n)) (p q : ℕ) : Prop :=
+  ∀ x ∈ A, ∀ y ∈ A, x+y ∈ A → (p ∣ x.val ∧ p ∣ y.val) ∨ (q ∣ x.val ∧ q ∣ y.val)
+
+theorem coprime_sum_free_max_two_primes (n : ℕ) [NeZero n] (h : #n.primeFactors ≤ 2) :
+    IsGreatest {k : ℕ | ∃ A : Finset (ZMod n), Symmetric A ∧ Free A ∧ A.card = k}
+      (bound n) := by sorry
+
+theorem coprime_sum_free_max_thirds_extra (n : ℕ) [NeZero n] (hd : 3 ∣ n) (h : ThirdsExtra n) :
+    IsGreatest {k : ℕ | ∃ A : Finset (ZMod n), Symmetric A ∧ Free A ∧ A.card = k}
+      (bound n) := by sorry
+
+theorem coprime_sum_free_max_comparison_extra (n : ℕ) [NeZero n] (hc : n.Coprime 6)
+    (h : ComparisonExtra n) :
+    IsGreatest {k : ℕ | ∃ A : Finset (ZMod n), Symmetric A ∧ Free A ∧ A.card = k}
+      (bound n) := by sorry
+
+theorem coprime_sum_free_two_tests {n p q : ℕ} [NeZero n] (hc : n.Coprime 6)
+    (hp : p ∈ n.primeFactors) (hq : q ∈ n.primeFactors) (hne : p ≠ q)
+    {A : Finset (ZMod n)} (hs : Symmetric A) (hf : Free A) (h : TwoBlocks A p q) :
+    #A ≤ bound n := by sorry
+
+theorem coprime_sum_free_thin_support {n : ℕ} [NeZero n] (hc : n.Coprime 6)
+    {A : Finset (ZMod n)} (hf : Free A)
+    (ht : ∀ z ∈ A, ∀ p ∈ n.primeFactors, ∀ q ∈ n.primeFactors,
+      p ∣ z.val → q ∣ z.val → p = q) :
+    #A ≤ bound n := by sorry
+
 end CoprimeOdd

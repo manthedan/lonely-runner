@@ -20,6 +20,15 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "return-history/check.py": (
+        [],
+        [
+            "Reconstructed 574785 marks at anchors, 53018 simultaneous centers",
+            "Checked 34128 mark refinements",
+            "Checked 96 prime-pair incidence identities",
+            "Checked prime-block reversal through 4095",
+        ],
+    ),
     "coprime-sparse-seven/orbits.cpp": ([], ["All 27808 grid and marker cases passed."]),
     "coprime-sparse-seven/rows.py": ([], ["All row checks passed."]),
     "coprime-sparse-seven/spectrum.py": ([], ["All arithmetic checks passed."]),

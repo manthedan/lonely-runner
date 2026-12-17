@@ -20,6 +20,25 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "tangent-rank/check_circuits.py": ([], [
+        "Beta 9317864/3414235 cost bounds 36034072/37556585 6473887/6828470",
+        "Smith kernels 400 candidate lifts 355484",
+        "Local rank checks 155",
+        "Support patterns 842 missing/reference pairs 44050",
+    ]),
+    "tangent-rank/check_score.py": ([], [
+        "Endpoint 9317864/3414235 coefficient slope 3414235/440853",
+        "epsilon 2^-52, K 46, 32T <= 9707110119546319477/100000000000000000000 < 2427/25000",
+        "ordered pair constant 3/12500, weighted triple constant 1/1000000",
+        "epsilon 2^-60, K 54, 32T <= 5138167360754988363/100000000000000000000 < 5139/100000",
+        "ordered pair constant 33/20000, weighted triple constant 1/100000",
+        "epsilon 2^-77, K 71, 32T <= 1398964867236817313/100000000000000000000 < 7/500",
+        "ordered pair constant 283/100000, weighted triple constant 17/1000000",
+        "Uniform tail constant 51",
+    ]),
+    "tangent-rank/check_walk.py": ([], [
+        "Consecutive minimum identities 7812",
+    ]),
     "turnover/check_clipping.py": ([], [
         "label masks 7280, surviving center images 174090",
         "source and image displacement comparisons 600",

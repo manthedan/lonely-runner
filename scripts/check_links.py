@@ -9,6 +9,10 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "tangent-rank/circuits.md",
+    "tangent-rank/local.md",
+    "tangent-rank/sliding.md",
+    "tangent-rank/endpoint.md",
     "turnover/clipping.md",
     "turnover/three-times.md",
     "turnover/endpoint.md",

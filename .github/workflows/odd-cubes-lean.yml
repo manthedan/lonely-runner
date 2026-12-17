@@ -1,0 +1,75 @@
+name: Verify the odd-cubes Lean proof
+
+on:
+  push:
+    branches: [main, formalize-odd-cubes]
+    paths: ["odd-cubes/lean/**", ".github/workflows/odd-cubes-lean.yml"]
+  pull_request:
+    paths: ["odd-cubes/lean/**", ".github/workflows/odd-cubes-lean.yml"]
+
+concurrency:
+  group: odd-cubes-lean-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  odd-cubes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: odd-cubes/lean
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Validate formalization.yaml against the v0.4 schema
+        run: |
+          python3 -m venv "$RUNNER_TEMP/metadata"
+          "$RUNNER_TEMP/metadata/bin/pip" install --quiet PyYAML==6.0.3 jsonschema==4.25.1
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json -o "$RUNNER_TEMP/schema.json"
+          "$RUNNER_TEMP/metadata/bin/python" - "$RUNNER_TEMP/schema.json" <<'PY'
+          import json, sys, jsonschema, yaml
+          from pathlib import Path
+          jsonschema.validate(yaml.safe_load(Path("formalization.yaml").read_text()),
+                              json.loads(Path(sys.argv[1]).read_text()))
+          PY
+      - name: Install Elan
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Build from a clean checkout
+        run: |
+          lake exe cache get
+          lake build
+      - name: Compare Challenge and Solution declarations
+        run: lake env lean --run CheckSignatures.lean
+      - name: Audit proof axioms
+        run: |
+          lake env lean CheckAxioms.lean > "$RUNNER_TEMP/axioms"
+          cat "$RUNNER_TEMP/axioms"
+          python3 - "$RUNNER_TEMP/axioms" <<'PY'
+          import json, re, sys
+          from pathlib import Path
+          config = json.loads(Path("comparator.json").read_text())
+          report = Path(sys.argv[1]).read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          targets = set(config["theorem_names"] + config["definition_names"])
+          audited = set(re.findall(r"^#print axioms (\S+)$", Path("CheckAxioms.lean").read_text(), re.M))
+          if targets - audited:
+              sys.exit(f"Missing audit targets: {targets - audited}")
+          for name in sorted(audited):
+              match = re.search(rf"'{re.escape(name)}' depends on axioms:\s*\[([^\]]*)\]", report)
+              if not match:
+                  if f"'{name}' does not depend on any axioms" in report:
+                      continue
+                  sys.exit(f"Missing axiom report for {name}")
+              if not set(re.split(r",\s*", match[1])) <= allowed:
+                  sys.exit(f"Unexpected axioms for {name}: {match[1]}")
+          PY

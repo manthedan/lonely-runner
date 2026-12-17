@@ -71,6 +71,22 @@ class Markdown(unittest.TestCase):
             self.file.write_text("")
             self.assertEqual(lint.validate_github_api([self.file]), [])
 
+    def test_github_paces_starts_and_stops_on_rate_limit(self):
+        self.file.write_text("test")
+        limit = lint.urllib.error.HTTPError(
+            "https://api.github.com/markdown", 403, "Forbidden", {"Retry-After": "30"}, None
+        )
+        with (patch.object(lint, "render_github_markdown",
+                           side_effect=["first", "second", limit]) as render,
+              patch.object(lint.time, "monotonic",
+                           side_effect=[2, 2, 2.125, 2.5, 4, 4]),
+              patch.object(lint.time, "sleep") as delay):
+            issues = lint.validate_github_api([self.file] * 4)
+        delay.assert_called_once_with(0.375)
+        self.assertEqual(render.call_count, 3)
+        self.assertIn("HTTP Error 403", issues[0])
+        self.assertIn("Retry-After: 30", issues[1])
+
     def test_check_cli(self):
         violations = [
             ("$``$", "empty inline math"),

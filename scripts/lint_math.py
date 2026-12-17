@@ -22,6 +22,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from collections import Counter
@@ -494,11 +495,28 @@ def render_github_markdown(text: str, token: str | None) -> str:
 def validate_github_api(files: list[Path]) -> list[str]:
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     issues: list[str] = []
+    next_start = 0.0
     for path in files:
         rp = relpath(path)
         text = path.read_text(encoding="utf-8")
+        # Render each document separately. At two POSTs per second even a
+        # fast runner leaves headroom under GitHub's per-endpoint limit.
+        remaining = next_start - time.monotonic()
+        if remaining > 0:
+            time.sleep(remaining)
+        next_start = time.monotonic() + 0.5
         try:
             rendered = render_github_markdown(text, token)
+        except urllib.error.HTTPError as exc:
+            issues.append(f"{rp}: GitHub API render failed: {exc}")
+            if exc.code in (403, 429):
+                issues.append(
+                    "Stopping API checks. "
+                    f"Retry-After: {exc.headers.get('Retry-After', 'unspecified')}, "
+                    f"rate limit remaining: {exc.headers.get('X-RateLimit-Remaining', 'unknown')}"
+                )
+                break
+            continue
         except (urllib.error.URLError, RuntimeError) as exc:
             issues.append(f"{rp}: GitHub API render failed: {exc}")
             continue

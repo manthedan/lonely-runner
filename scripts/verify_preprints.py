@@ -20,6 +20,20 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "translated/check_boolean.py": ([], [
+        "r 1 m 1 shells 4 labels 9 max second moment / mass 75626/395395",
+        "r 1 m 2 shells 3 labels 9 max second moment / mass 878/49049",
+        "r 2 m 1 shells 3 labels 9 max second moment / mass 10742/65351",
+        "r 2 m 2 shells 4 labels 9 max second moment / mass 1468/69069",
+        "r 1 m 1 shells 4 labels 32 max second moment / mass 37073839094699/907064795515762",
+        "r 1 m 2 shells 6 labels 112 max second moment / mass 2976356234994157803793762712005/2919732535040535562467242544209763",
+        "r 2 m 1 shells 5 labels 48 max second moment / mass 57825582860513/1379921382812438",
+        "r 2 m 2 shells 6 labels 168 max second moment / mass 501491781731680438173098195013/525393938080717788385442390713394",
+    ]),
+    "translated/check_grid.py": ([], [
+        "Determinant fibers 27512",
+        "Local valuation kernels 1784",
+    ]),
     "period-grid/check_pairs.py": ([], [
         "Triangular integrals and lifted pair identities 800 500",
         "Affine determinant progressions 17575",

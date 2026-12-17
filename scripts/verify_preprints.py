@@ -20,6 +20,25 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "fixed-cofactor/check_flags.py": ([], [
+        "Mixed-order flag counts [284, 212, 11520, 8672, 6496, 58974, 36915]",
+        "The uncapped example has 31 projected zeros and no marked zero.",
+    ]),
+    "fixed-cofactor/check_full.py": ([], [
+        "p=3 full-stock counts by depth [6, 38, 43, 0]",
+        "p=5 full-stock counts by depth [24, 861, 4435, 4266, 935, 0]",
+        "p=7 full-stock counts by depth [61, 6388, 92975, 248748, 135518, 34643, 7104, 0]",
+    ]),
+    "fixed-cofactor/check_moments.py": ([], [
+        "Absolute augmented minors and quadratic determinant [1, 2, 512]",
+        "Length rule and binomial defect passed for 166 primes.",
+    ]),
+    "fixed-cofactor/check_scalar.py": ([], [
+        "p=3 scalar counts by depth [1, 4, 3]",
+        "p=5 scalar counts by depth [1, 36, 225, 142, 13]",
+        "p=7 scalar counts by depth [1, 140, 4063, 13988, 3954, 890, 13]",
+        "Half-residue patterns and diagonal obstruction passed for 166 primes.",
+    ]),
     "sparse-pairs/check.py": ([], [
         "determinant cases 7830", "signed congruence cases 23520", "inverse branches 30968",
         "winner mask cases 130", "valuation sorting cases 7168", "two-window cases 16710",

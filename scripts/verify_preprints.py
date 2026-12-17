@@ -20,6 +20,16 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "rank-three/check.py": ([], [
+        "All slope multiplicity lists for p = 2, 3, 5: 8424 with all degree-(3p-2) coefficients missing: 213",
+        "Tuples for linear-label rank and p^2 lifts: 4380 admitting a nontrivial lift: 716",
+        "Fiber-polynomial leading coefficients: 660",
+        "Weighted binomial/Boolean monomial checks: 28137 on 17 tuples",
+        "Signed edges verified after cycle correction: 67050",
+        "Critical extensions of basis tuples: 12575",
+        "All finite checks passed.",
+    ]),
+    "rank-three/criterion.py": ([], ["Signed intervals checked: 81551"]),
     "progressions/check.py": ([], [
         "p=2, 3072 singular level-p² frames verified", "p=3, 1889568 singular level-p² frames verified",
         "p=5, 72000 blocks split equally among 6 kernels", "274210 primitive preimage counts passed.",

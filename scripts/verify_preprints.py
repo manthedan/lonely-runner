@@ -20,6 +20,11 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "parity-planes/check.py": ([], ["four-coefficient exact relation checks 12391","odd cubic expansions 3996"]),
+    "parity-planes/check_carries.py": ([], ["reciprocal series: 2400 nonzero: 442","center pairs: 19600 ties: 1104 triples: 90000 generator pairs: 38916"]),
+    "parity-planes/check_finite.py": ([], ["rank-two geometric examples 2400 proper sublattices 357 long primitive segments 1793","actual determinant checks 3 11 136 span 34"]),
+    "parity-planes/check_transfer.py": ([], ["lattice cuts 800 changed zero-reference residues 493 with horizontal vectors 211","collinear cuts with prescribed total residues 4624"]),
+    "parity-planes/check_layers.py": ([], ["layer residues 80199 positive slopes 160398","restricted sums 72927"]),
     "common-periods/check.py": ([], [
         "All exact return checks passed.", "aligned center laws 31892",
         "conditional residue bounds 213", "external prescriptions 891",

@@ -9,6 +9,19 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "parity-planes/affine-gap.md",
+    "parity-planes/affine.md",
+    "parity-planes/conditional-phases.md",
+    "parity-planes/cubic.md",
+    "parity-planes/four-stocks.md",
+    "parity-planes/four.md",
+    "parity-planes/mixed-pair.md",
+    "parity-planes/phases.md",
+    "parity-planes/plane.md",
+    "parity-planes/pointed.md",
+    "parity-planes/symmetric.md",
+    "parity-planes/three.md",
+    "parity-planes/tools.md",
     "common-periods/transfer.md",
     "common-periods/returns.md",
     "common-periods/gcd.md",

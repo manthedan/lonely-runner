@@ -9,6 +9,15 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "index-colors/observations.md",
+    "index-colors/period.md",
+    "index-colors/quadratic.md",
+    "index-colors/shifts.md",
+    "index-colors/divisors.md",
+    "index-colors/blockers.md",
+    "index-colors/lines.md",
+    "index-colors/wide.md",
+    "index-colors/obstruction.md",
     "grid-pairs/outer.md",
     "grid-pairs/middle.md",
     "grid-pairs/sieve.md",

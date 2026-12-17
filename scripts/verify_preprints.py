@@ -20,6 +20,11 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "index-colors/check.py": ([], [
+        "projections 5582", "projected_overlaps (1000, 780, 768)", "local_covariance 1926",
+        "translated_cells 49", "alignment 92742", "blocker_influence 2104",
+        "poisson_support 3293", "divisor_conditioning (280, 14)",
+    ]),
     "grid-pairs/check.py": ([], [
         "pair_parameters 29040", "direction_tests 36750", "average_tests 66528",
         "lift_tests 18828", "conductor_tests 10215", "sign_tests 1968", "reassembly_tests 46",

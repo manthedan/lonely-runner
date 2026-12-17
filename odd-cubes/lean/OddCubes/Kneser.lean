@@ -112,7 +112,7 @@ theorem kneser (hA : A.Nonempty) (hB : B.Nonempty) :
     this _ A B hA hB rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro X Y hx hy he
     let H := period (X+Y)
     have e : (X+H) + (Y+H) = X+Y := by

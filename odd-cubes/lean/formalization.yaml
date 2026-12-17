@@ -7,11 +7,9 @@ project:
     and the upper bound for the symmetric-group lower limit. The matching
     lower bound assumes the primitive four-cycle classification in
     Eberhard–Mellon, Lemma 3.2, cases 6–10.
-  authors:
-    - OpenAI Codex
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
   license: MIT
-  responsible_maintainers:
-    - manthedan
 classification:
   arxiv: [math.CO, math.GR]
   msc2020: [11B13, 20B30]
@@ -76,11 +74,10 @@ automation:
   methods:
     - method: agent
       models: [gpt-6.3-astra]
-      framework: Codex
-      tool_setup: Lean 4.34.0, Mathlib v4.34.0, Lake, parallel proof agents
-      prompting_notes: Implement the two headline results and reusable intermediate lemmas.
+      tool_setup: >-
+        Automated Lean 4 / Mathlib v4.37.0 formalization and independent
+        blind read-back audit of Challenge.lean under the author's direction.
   spend_usd: not tracked
-  notes: The revised challenge was checked by a fresh-context agent.
 fidelity:
   divergences: >-
     The density theorem uses uniform positive excess. The liminf uses
@@ -93,12 +90,11 @@ fidelity:
     primitive classification input explicitly.
 review:
   status: self-assessed
-  reviewers: [OpenAI Codex]
   notes: >-
     A fresh-context agent read only Challenge.lean in the project, compared the
     classification with the published lemma, and checked quantifiers,
     domains and edge cases. No human endorsement or registry acceptance is
-    claimed. The maintainer field identifies the repository owner.
+    claimed.
 alignment:
   namespace: OddCubes
   statements:

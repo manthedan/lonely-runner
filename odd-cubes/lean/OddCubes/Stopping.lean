@@ -25,7 +25,8 @@ noncomputable def time (G : Finset ℕ) (r : ZMod M) : ℕ :=
 omit [NeZero M] in
 theorem time_mem {G : Finset ℕ} {r : ZMod M} (hr : r ∈ marked E G) :
     time G r ∈ G ∧ ((time G r : ZMod M) = r ∨ -(time G r : ZMod M) = r) :=
-  Nat.sInf_mem (mem_filter.mp hr).2
+  Nat.sInf_mem (s := {x : ℕ | x ∈ G ∧ ((x : ZMod M) = r ∨ -(x : ZMod M) = r)})
+    (mem_filter.mp hr).2
 
 omit [NeZero M] in
 theorem time_le {G : Finset ℕ} {r : ZMod M} {x : ℕ} (hx : x ∈ G)

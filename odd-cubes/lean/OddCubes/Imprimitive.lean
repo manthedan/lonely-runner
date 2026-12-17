@@ -58,21 +58,21 @@ variable {α : Type} [Fintype α] [DecidableEq α] (p : Perm α)
 
 /-- The cycle factors count only the moving cycles. Add the fixed points as
 a second summand so that the lengths give all parts of the partition. -/
-private def cycles : Finset (Perm α ⊕ α) := p.cycleFactorsFinset.disjSum p.supportᶜ
+private def cycles : Finset (Perm α ⊕ α) := p.cycleFactorsFinset.disjSum p.supportFinsetᶜ
 
-private def pts : Perm α ⊕ α → Finset α := Sum.elim support (fun x => {x})
+private def pts : Perm α ⊕ α → Finset α := Sum.elim supportFinset (fun x => {x})
 
 private theorem cycle_data {i : Perm α ⊕ α} (hi : i ∈ cycles p) :
     (pts i).Nonempty ∧ p.IsCycleOn (pts i) := by
   rcases mem_disjSum.mp hi with ⟨c,hc,rfl⟩ | ⟨x,hx,rfl⟩
-  · exact ⟨(mem_cycleFactorsFinset_iff.mp hc).1.nonempty_support,
-      isCycleOn_support_of_mem_cycleFactorsFinset hc⟩
+  · exact ⟨(mem_cycleFactorsFinset_iff.mp hc).1.nonempty_supportFinset,
+      isCycleOn_supportFinset_of_mem_cycleFactorsFinset hc⟩
   · exact ⟨singleton_nonempty _, by
-      simpa [pts] using isCycleOn_singleton.mpr (notMem_support.mp (mem_compl.mp hx))⟩
+      simpa [pts] using isCycleOn_singleton.mpr (notMem_supportFinset_iff.mp (mem_compl.mp hx))⟩
 
 private theorem cycles_cover (x : α) : ∃ i ∈ cycles p, x ∈ pts i := by
-  by_cases hx : x ∈ p.support
-  · obtain ⟨c,hc,hx⟩ := mem_support_iff_mem_support_of_mem_cycleFactorsFinset.mp hx
+  by_cases hx : x ∈ p.supportFinset
+  · obtain ⟨c,hc,hx⟩ := mem_supportFinset_iff_mem_supportFinset_of_mem_cycleFactorsFinset.mp hx
     exact ⟨.inl c,inl_mem_disjSum.mpr hc,hx⟩
   · exact ⟨.inr x,inr_mem_disjSum.mpr (mem_compl.mpr hx),mem_singleton_self _⟩
 
@@ -80,11 +80,11 @@ private theorem cycles_disjoint : (cycles p : Set (Perm α ⊕ α)).PairwiseDisj
   intro i hi j hj h
   rcases mem_disjSum.mp hi with ⟨c,hc,rfl⟩ | ⟨x,hx,rfl⟩ <;>
     rcases mem_disjSum.mp hj with ⟨d,hd,rfl⟩ | ⟨y,hy,rfl⟩
-  · exact (p.cycleFactorsFinset_pairwise_disjoint hc hd (mt (congrArg Sum.inl) h)).disjoint_support
+  · exact (p.cycleFactorsFinset_pairwise_disjoint hc hd (mt (congrArg Sum.inl) h)).disjoint_supportFinset
   · exact disjoint_singleton_right.mpr
-      (fun hcy => mem_compl.mp hy (mem_cycleFactorsFinset_support_le hc hcy))
+      (fun hcy => mem_compl.mp hy (mem_cycleFactorsFinset_supportFinset_le hc hcy))
   · exact disjoint_singleton_left.mpr
-      (fun hdx => mem_compl.mp hx (mem_cycleFactorsFinset_support_le hd hdx))
+      (fun hdx => mem_compl.mp hx (mem_cycleFactorsFinset_supportFinset_le hd hdx))
   · exact disjoint_singleton.mpr (mt (congrArg Sum.inr) h)
 
 private theorem lengths : (cycles p).val.map (fun i => (pts i).card) = p.partition.parts := by

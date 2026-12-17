@@ -7,13 +7,7 @@
     "OddCubes.odd_symmetric_upper",
     "OddCubes.odd_symmetric_liminf"
   ],
-  "definition_names": [
-    "OddCubes.Symmetric",
-    "OddCubes.cubes",
-    "OddCubes.NormalCover",
-    "OddCubes.gamma",
-    "OddCubes.PrimitiveFourCycleTypes"
-  ],
+  "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
   "enable_nanoda": true
 }

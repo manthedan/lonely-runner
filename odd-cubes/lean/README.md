@@ -1,7 +1,7 @@
 # Four cycles and the lower limit for symmetric groups of odd degree
 
 [Solution.lean](Solution.lean) proves all four statements in
-[Challenge.lean](Challenge.lean) for the [preprint](../README.md).
+[Challenge.lean](Challenge.lean) for the [preprint](https://github.com/manthedan/lonely-runner/blob/4abafa47bb4d57b1d31453d43538ea5c6be6bba5/odd-cubes/README.md).
 The density theorem, the equality examples, and the upper bound along
 odd degrees are unconditional. The two-sided lower-limit theorem takes
 one argument, [PrimitiveFourCycleTypes](OddCubes/PrimitiveTypes.lean).
@@ -11,7 +11,7 @@ is outside this development.
 
 ## Build and check
 
-Use Lean and Mathlib v4.34.0 in this directory. On a fresh checkout with
+Use Lean and Mathlib v4.37.0 in this directory. On a fresh checkout with
 elan and Lake installed, fetch the pinned Mathlib cache before building.
 
 ```sh
@@ -24,8 +24,9 @@ lake env lean --run CheckSignatures.lean
 The last command loads each module into its own Lean environment. It compares
 universe parameters, elaborated types up to binder renaming and definition
 bodies. It returns a nonzero exit code on missing declarations. A successful
-Lake build by itself does not verify correspondence. The full list of
-targets is retained in [comparator.json](comparator.json).
+Lake build by itself does not verify correspondence. [comparator.json](comparator.json)
+lists the four theorem targets. The local signature check also discovers
+and compares the five definitions in the challenge.
 
 ## Proof guide
 
@@ -34,7 +35,7 @@ The proof uses finite estimates throughout. In particular it does not need a
 subsequence on which all profiles converge.
 
 * [UniformRemovalProof](OddCubes/UniformRemovalProof.lean) proves the symmetric
-  common-set case of [primitive removal](../../coprime-finite-primes/primitive-removal.md).
+  common-set case of [primitive removal](https://github.com/manthedan/lonely-runner/blob/4abafa47bb4d57b1d31453d43538ea5c6be6bba5/coprime-finite-primes/primitive-removal.md).
   A direct application of ordinary removal after fixing a cutoff would
   introduce a dependence of the removal threshold on that cutoff. Instead
   the partition used for Mathlib’s triangle counting lemma controls prime

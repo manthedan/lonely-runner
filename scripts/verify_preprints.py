@@ -20,6 +20,11 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "progressions/check.py": ([], [
+        "p=2, 3072 singular level-p² frames verified", "p=3, 1889568 singular level-p² frames verified",
+        "p=5, 72000 blocks split equally among 6 kernels", "274210 primitive preimage counts passed.",
+        "5184 distinct-center overlaps passed.",
+    ]),
     "davenport/check.py": ([], ["Cyclic exchange bounds passed. 176", "Padding systems passed. 9626", "Positive defect examples and gcd laws passed.", "Regular subset patterns passed. 2750"]),
     "zero-sums/check.py": ([], ["Small cube counts and all 560 triples of omissions at order 16 passed.", "Order 64 and the three-omission formula passed.", "Entropy comparisons and rotation bounds passed.", "Projection multiplicities and long cyclic tuple checks passed."]),
     "two-groups/check.py": ([], ["quaternion passed", "All signed extrema and pair profiles passed."]),

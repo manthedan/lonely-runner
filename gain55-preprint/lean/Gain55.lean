@@ -45,13 +45,20 @@ import Gain55.HighGraphRow
 import Gain55.HighGraphMixed
 import Gain55.HighGraph
 import Gain55.HighEntry
+import Gain55.RowsDefs
+import Gain55.RowsData
+import Gain55.RowsGeometry
+import Gain55.RowsValid
+import Gain55.RowsCover
+import Gain55.Reduction
 
 /-!
 Partial formal companion for the 5.5 percent computational preprint.
 
 The conclusion for at most eight speeds is unconditional. For larger sets
-we prove necessary conditions for a putative counterexample. The full analytic
-profile bounds, lattice estimates and Euler product bound are still incomplete.
+we prove necessary conditions for a putative counterexample. The bounded profile
+checks, the lattice estimates and the final comparison are still incomplete. In
+Gain55/Reduction.lean they are the hypotheses of a conditional general bound.
 -/
 
 open MeasureTheory

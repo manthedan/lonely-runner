@@ -518,14 +518,42 @@
       {
         "name": "LonelyRunner.Gain55.Almost.selection_with_caps",
         "scope": "(26), (29) and (30) with the prime caps of a strip, given (6), (7), (16), (18), (20a), (20b) and (28)"
+      },
+      {
+        "name": "LonelyRunner.Gain55.boxRows_geometry",
+        "scope": "rational checks of the geometric certificate of all 472 rows"
+      },
+      {
+        "name": "LonelyRunner.Gain55.BoxRow.lower_bound",
+        "scope": "(28) on each row, given the first bound of (22)"
+      },
+      {
+        "name": "LonelyRunner.Gain55.BoxRow.valid",
+        "scope": "(27) at every prime for all 472 rows"
+      },
+      {
+        "name": "LonelyRunner.Gain55.BoxRow.tailOK",
+        "scope": "comparisons at 2048 required by (35), for all 472 rows"
+      },
+      {
+        "name": "LonelyRunner.Gain55.rows_cover",
+        "scope": "(27), (28), (29) and the comparisons at 2048 on some row at every point of the domain of Section 8, given the first bound of (22)"
+      },
+      {
+        "name": "LonelyRunner.Gain55.Almost.row_selection",
+        "scope": "a putative counterexample gives a selection on one of the 463 rows, given (6), (7), (16), (18), (20a) and (20b)"
+      },
+      {
+        "name": "LonelyRunner.Gain55.general_of_comparison",
+        "scope": "CONDITIONAL: the general bound assuming (6), (7), (16), (18), (20a), (20b) and the unproved comparison RowComparison of Sections 7 and 8"
       }
     ],
     "outside_scope": [
       "bounds (6), (7), (16), (18) inside the bounded boxes of Section 9",
       "lattice estimates (20a), (20b)",
       "cost distribution (31), (32) and the final inequality (34)",
-      "numerical bounds on the individual parameter rectangles",
-      "general contradiction"
+      "comparison of (34) with the lower bound on the 463 parameter rows",
+      "general contradiction without these hypotheses"
     ]
   },
   "tested": {
@@ -698,7 +726,7 @@
     "lean/DoubleGap/ShiftGrid.lean": "5cc432ace6acdc97067b1ea654b7297954316d3056d6606022188bef8ae45cd0",
     "lean/DoubleGap/ShiftMeasure.lean": "e218a395474598dcc0368384ea56b68b3089ab9693b90dd9b32b4e63915fee6b",
     "lean/DoubleGap/Tents.lean": "6c5c08af4f2edaf9bd9e355a2514b16777df7de8d2d15bbd9f9a75a7aa648994",
-    "lean/Gain55.lean": "d3c81d95cc64a1e8e3bd826ada4c28e093aba669cbb8a02be090229d4000e2ac",
+    "lean/Gain55.lean": "8b7fc495e53ebacf27dff642720793a53401b10078a0f90711043dae7ca05f27",
     "lean/Gain55/Bounds.lean": "f65035fd2475022cebc4452e0ecfa8247476b462f782fd943272c55db10fc346",
     "lean/Gain55/BoxData.lean": "3a18802aa41668549b44c6191532afda9c58d42067f784adabd4cd889f1cde9f",
     "lean/Gain55/ChargeCenter.lean": "790944df4805baf2727f4bea2c7a681ba0202707e07cc54499ac671ce0e424bc",
@@ -747,6 +775,12 @@
     "lean/Gain55/Projection.lean": "8d55581faf60593fb9155bf6c1eb0042db9b09e03137f3826247f0814dd7ea5d",
     "lean/Gain55/Quadrature.lean": "439b62a704c65adde47b726b549eb15f442be98f3c696afdcaa0298fb18f20f9",
     "lean/Gain55/Rectangles.lean": "0bec0779cebd76ea663cf108602c556b8e4ff0d9edaea3e1de453348ea7b4bc1",
+    "lean/Gain55/Reduction.lean": "dc835509ca3d90117576496a89a11b88c0b04abd568e23e3fcb0fe82da4795a2",
+    "lean/Gain55/RowsCover.lean": "a2290a7832ee06420a01d35d3dbcabae0e764e863fb3f8ee487f515a71bd82ad",
+    "lean/Gain55/RowsData.lean": "45cebaa2a0a3223991a3ac2d61d32a5e47c1ca442543b6c142ab6edee72fc0db",
+    "lean/Gain55/RowsDefs.lean": "c392701cc5fd2268cfaa3d2a906c8fe73e612b4d2a00e1b5664c766334d54cab",
+    "lean/Gain55/RowsGeometry.lean": "b773ea9fb8ab2c2ebff841201e386019f7803ca542bafe4ef53842b7e4ac0262",
+    "lean/Gain55/RowsValid.lean": "7ac82cdc4009fc1e0268ffde24c5ac237359f2362ab44441aa21fe1830655c59",
     "lean/Gain55/SelectedBounds.lean": "1d5e18f8d3624d553777d39fd5daf5c2dbf27451ae10db780de9898b03a6877f",
     "lean/Gain55/Selection.lean": "5ff7205cb216ec55d6470f783ac2f3278bab0cfbe439b9e6e9195c9d87ee696c",
     "lean/Gain55/SelectionProfile.lean": "18a7330637a61a96edd3852218ffbe2af97c433f3c2fd3499abc4593208c13f6",
@@ -770,8 +804,8 @@
     "lean/LonelyRunner/Sawtooth.lean": "8c4c303d7bddf6c8749d783189cbee821f22e00e46f27c5302d91908341cf46c",
     "lean/LonelyRunner/SparseCertificate.lean": "759e29f42927ebf0eb0b3109dd6c5e552419f4789f5b38ace540e6e3524c6709",
     "lean/LonelyRunner/TwoRadius.lean": "e5d93254e0c4d5d89d9d97955f56ed61630425ad175d49f62d443345d3201330",
-    "lean/README.md": "34cda673276c6c540f4a173bc463e29bf0dc2ea74946feae9490b1c7126b6ef0",
-    "lean/Verify.lean": "99803b8c93774f48750f8b316e9da395d88553c65c8af9d59f16b8c632a35abe",
+    "lean/README.md": "cef3d346aa0938ff2a8acd856f2447efae886cc6607f8822d8d3e0c4ab870892",
+    "lean/Verify.lean": "fc79deafee4044df669d10f9b770a21272a4fe2543fcf952a37b78f1accbe362",
     "lean/lake-manifest.json": "ea86b94d6c4b2f3e3de5f1d707304a512443a071e7ca731caab442bc37393c6a",
     "lean/lakefile.toml": "8bd4ed67cf3dd7e47f5f162b060f47c643c4f4233021e0919197919fd3588fad",
     "lean/lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
@@ -783,10 +817,11 @@
     "review/lattice_check.cpp": "76418b07f340dc513e56c0a17e1c7cc42e94bf40ebf3488433aceeaabc56b950",
     "review/profile_check.py": "148f7108db811f8d297e770ab489eb1cdf4914bf1f748a2a36b83e0ae84e2d2c",
     "scripts/build_paper.py": "6d61558b4021d5353541a2d511c832f3aebb8602d0ccdecf0160def5f6c9a126",
-    "scripts/check_package.py": "d3b2adab3236730846c617d0c58a0ae22084d1f6ef72d3331564bb573a1e5912",
+    "scripts/check_package.py": "74f5bd54a409b44803eced2d7c3c2641964b1f9df2a6d03ced4bbe078833ae59",
     "scripts/generate_caps.py": "d1abeca0f90f021b6f16f7be39291bfddd0807b9afbed710cbd2f29f468fc476",
     "scripts/generate_profiles.py": "a404d1df2a937bd602860e5bc9b4d6156adba0507b659ec20ee22dfcfa64a86e",
     "scripts/generate_rectangles.py": "a73fc5e0407328930c7f50ebbcc4e50f9f5a8c2de2ee23fa5ba38ab248d33d73",
+    "scripts/generate_rows.py": "65030ae8c181906c3cb052965bde4cdae1cf75e8e4c54bc43d683eec80c9135e",
     "scripts/style.typ": "1ab654a29d150fafcc3b8e1ce80fa9428c831148214094eb8e5dd0652ac20e61"
   }
 }

@@ -104,6 +104,13 @@ GAIN_AXIOM_ONLY = (
     "Almost.highGraph_edge",
     "Almost.high_selection",
     "Almost.selection_with_caps",
+    "boxRows_geometry",
+    "BoxRow.lower_bound",
+    "BoxRow.valid",
+    "BoxRow.tailOK",
+    "rows_cover",
+    "Almost.row_selection",
+    "general_of_comparison",
 )
 
 

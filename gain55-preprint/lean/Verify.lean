@@ -313,3 +313,31 @@ example {V : Finset ℕ} (h2 : 2 ≤ V.card) (h8 : V.card ≤ 8) (hp : ∀ v ∈
 /-- info: 'LonelyRunner.Gain55.Almost.selection_with_caps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LonelyRunner.Gain55.Almost.selection_with_caps
+
+/-- info: 'LonelyRunner.Gain55.boxRows_geometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.boxRows_geometry
+
+/-- info: 'LonelyRunner.Gain55.BoxRow.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.BoxRow.lower_bound
+
+/-- info: 'LonelyRunner.Gain55.BoxRow.valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.BoxRow.valid
+
+/-- info: 'LonelyRunner.Gain55.BoxRow.tailOK' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.BoxRow.tailOK
+
+/-- info: 'LonelyRunner.Gain55.rows_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.rows_cover
+
+/-- info: 'LonelyRunner.Gain55.Almost.row_selection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.row_selection
+
+/-- info: 'LonelyRunner.Gain55.general_of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.general_of_comparison

@@ -42,10 +42,18 @@
 ## Numerical certificates
 
 * [Rectangle coverage](Gain55/Rectangles.lean) proves that every successful subdivision covers its parent rectangle. [BoxData](Gain55/BoxData.lean) checks the subdivision of the closed domain in Section 8 with 472 leaves using kernel reduction. From the package root, run `python3 scripts/generate_rectangles.py --check` to match the row labels and four endpoints to [boxes.txt](../gain55/boxes.txt). This check does not establish the numerical bounds inside the rectangles.
+* [Parameter rows](Gain55/RowsCover.lean) check the ten integers of every row of [boxes.txt](../gain55/boxes.txt) in rational arithmetic. `rows_cover` gives a row with (27), (28), (29) and the conditions at 2048 for (35) at every point of the domain, assuming the first bound of (22). Exactly nine rows have an empty interval for $`s`$. Run `python3 scripts/generate_rows.py --check` to compare the rows. The comparison of (34) with $`b_0`$ on the other 463 rows is not proved.
+
+## What remains
+
+[Reduction](Gain55/Reduction.lean) combines these results. `general_of_comparison` is the general bound under two hypotheses, so it is not a proof of the 5.5% theorem.
+
+* `ProfileInputs` consists of (6), (7), (16), (18), (20a) and (20b). Outside the bounded boxes the first four are proved.
+* `RowComparison` says that none of the 463 rows admits a selected set with the properties proved in `Almost.row_selection`. In the paper this follows from (31) through (35) and the scalar calculation of Section 8. In Lean, (33) and (35) are proved. The bounds (31) and (32), the inequality (34) and the calculation are open.
 
 ## Scope and replay
 
-There is no Lean proof here of the contradiction for all sizes. The numerical profile bounds inside the bounded boxes, the lattice estimates (20a) and (20b), the cost distribution (31) and (32), the inequality (34) and the numerical bounds on the parameter rectangles remain open in Lean.
+There is no Lean proof here of the contradiction for all sizes. The numerical profile bounds inside the bounded boxes, the lattice estimates (20a) and (20b), the cost distribution (31) and (32), the inequality (34) and its numerical comparison on the parameter rows remain open in Lean.
 
 From the package root with Lean 4.34.0 available through elan, run
 

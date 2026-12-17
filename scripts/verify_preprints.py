@@ -20,6 +20,21 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "composite-energy/check_composite.py": ([], [
+        "Exponent reductions and completion comparisons 19460 3696",
+        "Gcd decompositions, mergers and signed bands 2080 140 2112",
+        "Lattice squares and shortest vectors with common factors 1246654 146",
+    ]),
+    "composite-energy/check_mixed.py": ([], [
+        "Bands, distinct outputs and terms 80 141747 368670",
+        "Prime-power outputs and modified levels 1517 98",
+        "Pairs of end ranges 9717",
+    ]),
+    "composite-energy/check_orders.py": ([], [
+        "Prime power levels and coset forms 380 220",
+        "Product orders and dilation averages 12879 25758",
+        "Primorial rows and largest size 7 510510",
+    ]),
     "bounded-height/height-gap/check_gap.py": ([], [
         "Normalizing product >= 2180467243443/500000000000000",
         "All exact checks passed.",

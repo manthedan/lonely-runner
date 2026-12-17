@@ -92,6 +92,11 @@ GAIN_AXIOM_ONLY = (
     "EulerProduct.omegaLe_tail",
     "EulerProduct.tail_sum_le",
     "EulerParams.omegaLe_of_cover",
+    "Almost.highMass_low_lt",
+    "Almost.high_mass_first",
+    "Almost.high_mass_second",
+    "Almost.high_cutoffs",
+    "Almost.exc_lower",
 )
 
 

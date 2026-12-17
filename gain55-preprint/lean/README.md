@@ -19,6 +19,11 @@
 * [Joint tests](Gain55/ChargeJoint.lean) count the representations at multiples and nonmultiples of $`p`$ and prove the weighted test of Section 5 with the charge bound (15).
 * [Exterior bounds](Gain55/ExteriorChecks.lean) prove (36), (38) and, by rational checks in the kernel, the bounds (6), (7), (16) and (18) outside the bounded boxes of Section 9, for all tables. The bounds inside the boxes remain open.
 
+## High speeds
+
+* [HighDefs](Gain55/HighDefs.lean) states the bounds (6) and (7) and the lattice estimates (20a) and (20b) as propositions. They are hypotheses of the results below and are not proved here.
+* [Mass of the high speeds](Gain55/HighMass.lean) proves (21), both bounds of (22), the cutoffs $`h>1/2`$ and $`\ell<0.46`$ and the lower bound on $`z`$ used in Section 8. The hypotheses are the small hole, the divisor of Section 4, (7), (20a) and the auxiliary line of (20b).
+
 ## Divisibility, selection and the Euler product
 
 * [Prime shifts](Gain55/PrimeShift.lean) proves the exact formula (9) and bounds the shift statistic using (8) only on the exceptional pairs.
@@ -38,7 +43,7 @@
 
 ## Scope and replay
 
-There is no Lean proof here of the contradiction for all sizes. The numerical profile bounds inside the bounded boxes, the lattice estimates (20a) and (20b), the high-speed estimates (21) through (25), the cost distribution (31) and (32), the inequality (34) and the numerical bounds on the parameter rectangles remain open in Lean.
+There is no Lean proof here of the contradiction for all sizes. The numerical profile bounds inside the bounded boxes, the lattice estimates (20a) and (20b), the mixed saving (23) and (24), the graph (25), the cost distribution (31) and (32), the inequality (34) and the numerical bounds on the parameter rectangles remain open in Lean.
 
 From the package root with Lean 4.34.0 available through elan, run
 

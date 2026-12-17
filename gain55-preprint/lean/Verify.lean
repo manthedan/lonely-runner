@@ -265,3 +265,23 @@ example {V : Finset ℕ} (h2 : 2 ≤ V.card) (h8 : V.card ≤ 8) (hp : ∀ v ∈
 /-- info: 'LonelyRunner.Gain55.EulerParams.omegaLe_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LonelyRunner.Gain55.EulerParams.omegaLe_of_cover
+
+/-- info: 'LonelyRunner.Gain55.Almost.highMass_low_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.highMass_low_lt
+
+/-- info: 'LonelyRunner.Gain55.Almost.high_mass_first' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.high_mass_first
+
+/-- info: 'LonelyRunner.Gain55.Almost.high_mass_second' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.high_mass_second
+
+/-- info: 'LonelyRunner.Gain55.Almost.high_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.high_cutoffs
+
+/-- info: 'LonelyRunner.Gain55.Almost.exc_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.exc_lower

@@ -39,6 +39,8 @@ import Gain55.EulerProductVolume
 import Gain55.EulerProduct
 import Gain55.EulerProductTail
 import Gain55.EulerProductCover
+import Gain55.HighDefs
+import Gain55.HighMass
 
 /-!
 Partial formal companion for the 5.5 percent computational preprint.

@@ -9,6 +9,12 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "prime-pairs/mixed.md",
+    "prime-pairs/pair-sums.md",
+    "prime-pairs/quotient.md",
+    "prime-pairs/short-slopes.md",
+    "prime-pairs/single.md",
+    "prime-pairs/zero.md",
     "mixed-energy/completion.md",
     "mixed-energy/intervals.md",
     "mixed-energy/powers.md",

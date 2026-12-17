@@ -20,6 +20,30 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "prime-pairs/check_mixed.py": ([], [
+        "Mixed eliminations {'cell': 7200, 'distinct': 9753, 'equal': 1047, 'prefix': 2534}",
+        "Cell paths {'path': 116471, 'spacing': 104672}",
+        "Thresholds 773161",
+        "Greedy examples 150",
+    ]),
+    "prime-pairs/check_single.py": ([], [
+        "Quotient cells {'pairs': 600724, 'zero': 189544, 'nontrivial_F': 226734, 'common_labels': 20412, 'exact_gcds': 172646}",
+        "Recovery {'settings': 121800, 'multiple_residues': 14844, 'equations': 355010, 'nonunit_b': 117822}",
+        "Normalized pair restrictions 13974",
+        "Divisor exponent windows 5838540",
+    ]),
+    "prime-pairs/check_slopes.py": ([], [
+        "extraction {'accepted': 4452, 'blocked_divisors': 646, 'common_prime_kept': 1128, 'shortened': 4446}",
+        "walks {'different_losses': 27116, 'endpoint_loss': 4868, 'interior_loss': 7896, 'nontrivial_modulus': 8080, 'separated': 50320, 'walks': 8400}",
+        "weighted_recovery {'cofactor': 24336, 'marginals': 40500, 'prime': 8812}",
+        "endpoints {'pair_grid': 16232, 'prime_grid': 20723, 'walk_grid': 160656}",
+    ]),
+    "prime-pairs/check_sums.py": ([], [
+        "Exponents {'crossing': 52436, 'pair': 319837}",
+        "Walks {'even': 2209, 'odd': 1791}",
+        "Eliminations {'cofactor': 6000, 'cross': 2161, 'nontrivial_gcd': 4439, 'prime': 3975}",
+        "Normalized pairings 34512",
+    ]),
     "mixed-energy/check_energy_completion.py": ([], [
         "Fourier exponent tests 102960",
         "Parseval, zero and signed frequency checks {'interval': 3000, 'zero': 1849, 'band': 17118}",

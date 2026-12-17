@@ -20,6 +20,39 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "coprime-odd/phase.py": ([], ["Bound in millionths rounded up: 129465"]),
+    "coprime-odd/axis/margin.py": ([], ["324 ordered pairs of shape counts passed."]),
+    "coprime-odd/axis/orientation.py": ([], ["96 orientation checks passed."]),
+    "coprime-odd/axis/profile.py": ([], ["310 profile certificates and the continuous Fourier bound passed."]),
+    "coprime-odd/axis/rank.py": ([], ["96 nested symmetric rank checks passed."]),
+    "coprime-odd/axis/tail.py": ([], ["All six tail checks and progression tests passed."]),
+    "coprime-odd/axis/small/arithmetic.py": ([], ["Supplementary reciprocal estimates passed."]),
+    "coprime-odd/axis/small/lift19.py": ([], ["Endpoint inequalities at nineteen passed."]),
+    "coprime-odd/axis/small/rank2.py": ([], ["448 symmetric difference checks passed."]),
+    "coprime-odd/second/check.py": (
+        [], ["All three rank sums, the block margin, the moment and Fourier bounds passed."]
+    ),
+    "coprime-odd/seven/check.py": (
+        [], ["Seven ranks, both tail tables, shapes, 512 matching tests and angular margins passed."]
+    ),
+    "coprime-odd/all-primes/verify.py": (
+        [], ["Prime tails, marker iterations, price comparisons and vacancy margins passed."]
+    ),
+    "coprime-odd/axis/triangle.cpp": ([], ["All triangle checks at 31 passed."]),
+    "coprime-odd/axis/small/check13.cpp": (
+        [], ["933 large ordered faces. Tetrahedra passed.", "368 certificates passed. Coverage passed."]
+    ),
+    "coprime-odd/axis/small/geometry.cpp": (
+        [],
+        [
+            "Cycle bounds at 13 passed for 40, 14, 2 markers.",
+            "Cycle bounds at 19 passed for 21, 30, 3 markers.",
+        ],
+    ),
+    "coprime-odd/axis/hidden/synthetic.cpp": (
+        [], ["933 large ordered faces. Tetrahedra passed.", "281 certificates passed. Coverage passed."]
+    ),
+
     "poisson-gaps/lower.py": (
         [],
         [

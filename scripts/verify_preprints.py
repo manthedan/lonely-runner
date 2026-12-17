@@ -20,6 +20,19 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "energy-exponent/check.py": ([], [
+        "6000 translations, 5034 with cancellation, 966 exact recoveries",
+        "2757 inverse-branch iterations",
+        "10100 path-length comparisons",
+        "29331 projected comparisons including 70 equalities",
+        "238140 mixed-square coefficient comparisons",
+    ]),
+    "energy-exponent/check_ratios.py": ([], [
+        "384 signed ratio tests, 67328 equations",
+        "6419 block equations and primitive-height tests",
+        "128 exact block energies",
+        "200 weighted energy identities",
+    ]),
     "polynomial-marks/check.py": ([], [
         "Shear and inverse sums 18474", "Determinant pairs 47760", "Polynomial periods 6726",
         "Replacements and correlations 8904", "Polynomial test checks passed.",

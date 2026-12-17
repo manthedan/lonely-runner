@@ -20,6 +20,14 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "lattice-trace/check_trace.py": ([], [
+        "trace ranks 0 to 3 by required dimension 0 to 3 [[0, 0, 0, 20], [0, 4, 206, 396], [0, 0, 938, 1788], [0, 0, 0, 2480]]",
+        "Fermat quotient checks 2612",
+        "Laurent coefficient checks 20 nonzero traces 20",
+    ]),
+    "lattice-trace/check_moments.py": ([], [
+        "Totals {'eligible': 414, 'full': 166, 'partial span': 101, 'proper': 46, 'target vectors': 1011, 'translates': 636, 'zero K': 202}",
+    ]),
     "parity-fibers/check_compact.py": ([], [
         "First width bound  724185 cases  725 equalities",
         "Second width bound  82782 cases  85 equalities at W=2",

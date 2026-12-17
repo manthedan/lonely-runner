@@ -66,14 +66,35 @@ import Gain55.LatticeMixedChecks
 import Gain55.LatticeMixedTree
 import Gain55.LatticeMixedMesh
 import Gain55.LatticeMixedMeshAux
+import Gain55.ArrangeTables
+import Gain55.Arrange
+import Gain55.ArrangeSound
+import Gain55.ArrangeCertMain
+import Gain55.ArrangeCover
+import Gain55.ArrangeMain
+import Gain55.ArrangeCertLargeA
+import Gain55.ArrangeCertLargeB
+import Gain55.ArrangeCertLargeC
+import Gain55.ArrangeCertLargeD
+import Gain55.ArrangeCertLargeE
+import Gain55.ArrangeCertLargeF
+import Gain55.ArrangeCertLargeG
+import Gain55.ArrangeCertJoint2
+import Gain55.ArrangeCertJoint3a
+import Gain55.ArrangeCertJoint3b
+import Gain55.ArrangeCertJoint5A
+import Gain55.ArrangeCertJoint5B
+import Gain55.ArrangeCertJoint7A
+import Gain55.ArrangeCertJoint7B
+import Gain55.ArrangeCaps
 
 /-!
 Partial formal companion for the 5.5 percent computational preprint.
 
 The conclusion for at most eight speeds is unconditional. For larger sets
-we prove necessary conditions for a putative counterexample. The bounded profile
-checks, the lattice estimates and the final comparison are still incomplete. In
-Gain55/Reduction.lean they are the hypotheses of a conditional general bound.
+we prove necessary conditions for a putative counterexample. The lattice
+estimates and the final comparison are still incomplete. In Gain55/Reduction.lean
+they are the hypotheses of a conditional general bound.
 -/
 
 open MeasureTheory

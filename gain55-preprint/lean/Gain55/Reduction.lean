@@ -1,3 +1,5 @@
+import Gain55.ArrangeCaps
+import Gain55.ArrangeMain
 import Gain55.HighEntry
 import Gain55.LatticeLow
 import Gain55.LatticeMixedMeshAux
@@ -5,10 +7,11 @@ import Gain55.RowsCover
 import Mathlib.Algebra.Order.Floor.Semifield
 
 /-!
-A conditional form of the general theorem. `ProfileInputs` collects the numerical estimates of
-Sections 9 and 10 that are used as hypotheses. `RowComparison` is the remaining step of the paper:
-the inequality (34) and its comparison with b₀ on the 463 rows. Neither is proved in this file, so
-`general_of_comparison` is not a proof of the general bound.
+A conditional form of the general theorem. The profile bounds (6), (7), (16) and (18) are theorems.
+`LatticeInputs` collects the integer computations of Section 10 that are used as hypotheses.
+`RowComparison` is the remaining step of the paper: the inequality (34) and its comparison with b₀
+on the 463 rows. Neither is proved here, so `general_of_comparison` is not a proof of the general
+bound.
 -/
 
 open MeasureTheory Finset
@@ -18,21 +21,26 @@ open DoubleGap DoubleGap.CommonShift
 
 variable {n : ℝ} {V : Finset ℕ}
 
-/-- The profile bounds (6), (7), (16) and (18), and the integer computations of Section 10 behind
-(20a) and (20b) that are not carried out in Lean. -/
-structure ProfileInputs : Prop where
-  main : MainBounds mainF
-  aux : AuxBounds auxF
-  joint : ∀ t ∈ jointTables, t.Bounds
-  large : ∀ t ∈ largeTables, t.Bounds
+/-- The second inequality of (26) at every prime, for the caps of the strip containing J. -/
+theorem Almost.weighted_caps {G : ℕ} (H : Almost n V) (HG : Core n V G) {J₀ J₁ : ℕ}
+    (h₀ : J₀ ∈ capStarts) (hJ₀ : (J₀:ℝ)/1000000 ≤ J n V) (hJ₁ : J n V ≤ (J₁:ℝ)/1000000)
+    {S : Finset ℕ} (hS : S ⊆ highQuotients n V G) {w : ℕ → ℝ}
+    (hw : ∀ u ∈ S, w u ≤ weight n V (G*u)) (cutoff : ℕ) {p : ℕ} (hp : p.Prime) :
+    selMass n w (mult p S) + (if p ≤ cutoff then lowPrimeMass n V G p else 0) ≤
+      stripCap J₀ J₁ p :=
+  H.strip_weighted_cap HG jointBounds largeBounds h₀ hJ₀ hJ₁ hS hw cutoff hp
+
+/-- The integer computations of Section 10 behind (20a) and (20b) that are not carried out in
+Lean. -/
+structure LatticeInputs : Prop where
   lowFinite : LowFinite
   lowContinuous : LowContinuous
   mixedFinite : MixedFinite
 
 /-- The lattice estimates (20a) and (20b) from the three computations. -/
-theorem ProfileInputs.lattice (N : ProfileInputs) : LatticeBounds mainF auxF :=
-  latticeBounds_of_low N.mixedFinite N.main N.aux
-    (lattice_low N.lowFinite N.lowContinuous N.aux)
+theorem LatticeInputs.lattice (N : LatticeInputs) : LatticeBounds mainF auxF :=
+  latticeBounds_of_low N.mixedFinite mainBounds auxBounds
+    (lattice_low N.lowFinite N.lowContinuous auxBounds)
 
 /-- What Sections 2 to 6 and the choice of a row provide for a putative counterexample: weights w
 on the high integers and a selected set S with (26), (29) and (30), the caps α_p of the row, its
@@ -63,14 +71,14 @@ theorem cutoffRho_eq (E : EulerParams) : cutoffRho E.Y E.Ps = E.reserve := by
   rw [cutoffRho, EulerParams.reserve, h]
 
 /-- A putative counterexample gives a selection on one of the rows. -/
-theorem Almost.row_selection (N : ProfileInputs) (H : Almost n V) :
+theorem Almost.row_selection (N : LatticeInputs) (H : Almost n V) :
     ∃ G c w S, ∃ r ∈ boxRows, RowSelection n V G r c w S := by
   obtain ⟨G, HG⟩ := H.core
   obtain ⟨_, hl, hz⟩ := H.highMass_nonneg G
-  have hcut := (H.high_cutoffs HG N.aux N.lattice).2
+  have hcut := (H.high_cutoffs HG auxBounds N.lattice).2
   have hJ := H.J_bounds
   obtain ⟨r, hr, F⟩ := rows_cover hJ.1 hJ.2.1 hl hcut.le hz HG.small fun h => by
-    have h' := H.exc_lower HG N.aux N.lattice h
+    have h' := H.exc_lower HG auxBounds N.lattice h
     rwa [add_assoc (_ : ℝ) 0.055 0.0075, show (0.055:ℝ) + 0.0075 = 0.0625 by norm_num] at h'
   obtain ⟨c, hc, hb⟩ := F.lower
   have hm : highMass n V G - coreCost n V G = rowMass (J n V) (lowMass n V G) (excMass n V G) := by
@@ -81,15 +89,16 @@ theorem Almost.row_selection (N : ProfileInputs) (H : Almost n V) :
   have hden := F.valid.den_pos
   rw [EulerParams.B, ← cutoffRho_eq] at hden
   obtain ⟨hb₁, hb₂, hb₃, -⟩ := F.contains
-  obtain ⟨w, S, hs, hcap⟩ := H.selection_with_caps HG N.main N.aux N.lattice N.joint N.large
+  obtain ⟨w, S, hs, hcap⟩ := H.selection_with_caps HG mainBounds auxBounds N.lattice jointBounds
+    largeBounds
     F.start hb₁ hb₂ hP.1 hY.1 F.valid.ell_nonneg hb₃ hc F.b0_pos hden (by
       rw [hm]; linarith)
   have hmass := F.mass _ hs.mass_pos.le hs.square (by
     rw [rowMass_eq]; linarith [hs.mass_le])
   exact ⟨G, c, w, S, r, hr, H, HG, F, hmass.1, hc, hs, hcap, hmass.2⟩
 
-/-- The general bound, assuming the numerical estimates and the open comparison. -/
-theorem general_of_comparison (N : ProfileInputs) (C : RowComparison) (h2 : 2 ≤ V.card)
+/-- The general bound, assuming the lattice computations and the open comparison. -/
+theorem general_of_comparison (N : LatticeInputs) (C : RowComparison) (h2 : 2 ≤ V.card)
     (hp : ∀ v ∈ V, 0 < v) :
     1/100000000000000 <
       volume.real {t ∈ Set.Icc (0:ℝ) 1 | ∀ v ∈ V,

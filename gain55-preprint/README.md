@@ -4,7 +4,7 @@
 
 For $`n\ge2`$ runners with distinct positive integer speeds starting beside a stationary observer, we propose that all runners are simultaneously farther than $`0.5275/n`$ from the observer for more than $`10^{-14}`$ of a unit period. That is a 5.5 percent gain over the elementary separation bound. The conjecture asks for $`1/(n+1)`$.
 
-Two implementations pass the numerical checks. Lean verifies the claim through eight speeds. For larger sets the [formal supplement](lean/) includes interval pairing, weighted selection, quadrature error bounds and coverage of the parameter domain by all 472 rectangles. The numerical estimates within those rectangles still require separate verification. The full argument awaits independent review. AI systems generated the work under human direction.
+Two implementations pass the numerical checks. Lean verifies the claim through eight speeds. For larger sets the [formal supplement](lean/) proves the interval tests, all profile bounds of Section 9, the prime caps, the Euler product comparison and coverage of the parameter domain by 472 rectangles. The finite lattice sums of Section 10, the cost bounds (31), (32) and (34) and the final comparison within the rectangles are not verified in Lean. The full argument awaits independent review. AI systems generated the work under human direction.
 
 [PDF](gain55.pdf) · [Source](gain55.md) · [Machine-readable manifest](manifest.json) · [Referee guide](docs/referee-guide.md)
 

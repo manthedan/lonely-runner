@@ -1,6 +1,6 @@
 # Partial Lean supplement
 
-[Gain55.lean](Gain55.lean) proves the measure bound through eight speeds. For larger sets the package proves intermediate results, including the interval pairing inequalities (4) with the transported error (4a), their sums (5) and (15), the shift identity (9), the passage from kernel bounds to the prime caps in (26), the Euler product comparison (33), the profile bounds outside bounded boxes and coverage of the parameter domain. The general 5.5% theorem remains open in Lean.
+[Gain55.lean](Gain55.lean) proves the measure bound through eight speeds. For larger sets the package proves intermediate results, including the interval pairing inequalities (4) with the transported error (4a), their sums (5) and (15), the shift identity (9), the passage from kernel bounds to the prime caps in (26), the profile bounds (6), (7), (16) and (18), the Euler product comparison (33) and coverage of the parameter domain. The general 5.5% theorem remains open in Lean.
 
 ## Small cases and necessary conditions
 
@@ -17,26 +17,27 @@
 * [Tabulated profiles](Gain55/ProfileTables.lean) are profiles in the sense of (4) and (37). Their Lipschitz constants and slope variations are finite expressions in the table. [ProfileData](Gain55/ProfileData.lean) holds the 31 tables of [data.py](../gain55/data.py). Run `python3 scripts/generate_profiles.py --check` to compare them.
 * [Summed tests](Gain55/ChargeTests.lean) prove the charge identities (1), the tests (4) summed over any set of primary speeds, and (5). [TableTests](Gain55/TableTests.lean) applies (5) to every table, with its errors inside the allowance $`\Delta`$.
 * [Joint tests](Gain55/ChargeJoint.lean) count the representations at multiples and nonmultiples of $`p`$ and prove the weighted test of Section 5 with the charge bound (15).
-* [Exterior bounds](Gain55/ExteriorChecks.lean) prove (36), (38) and, by rational checks in the kernel, the bounds (6), (7), (16) and (18) outside the bounded boxes of Section 9, for all tables. The bounds inside the boxes remain open.
+* [Exterior bounds](Gain55/ExteriorChecks.lean) prove (36), (38) and, by rational checks in the kernel, the bounds (6), (7), (16) and (18) outside the bounded boxes of Section 9, for all tables.
+* [Bounded boxes](Gain55/ArrangeSound.lean) cut each box into rational triangles on which every term is at most an affine function. The kernel checks integer inequalities at the vertices of about 43,000 triangles. This replaces the sweep along break lines in [profiles.cpp](../gain55/profiles.cpp). [ArrangeMain](Gain55/ArrangeMain.lean) proves (6) and (7) and [ArrangeCaps](Gain55/ArrangeCaps.lean) proves (16) and (18), all without hypotheses. Run `python3 scripts/generate_arrange.py --check` to compare the certificate modules with their stored trees.
 
 ## High speeds
 
-* [HighDefs](Gain55/HighDefs.lean) states the bounds (6) and (7) and the lattice estimates (20a) and (20b) as propositions. The results of Section 6 take them as hypotheses.
+* [HighDefs](Gain55/HighDefs.lean) states the bounds (6) and (7) and the lattice estimates (20a) and (20b) as propositions. The results of Section 6 take them as hypotheses. The first two are now theorems, so only (20a) and (20b) are open.
 * [Mass of the high speeds](Gain55/HighMass.lean) proves (21), both bounds of (22), the cutoffs $`h>1/2`$ and $`\ell<0.46`$ and the lower bound on $`z`$ used in Section 8. The hypotheses are the small hole, the divisor of Section 4, (7), (20a) and the auxiliary line of (20b).
 * [The graph on the high integers](Gain55/HighGraph.lean) proves (23) without hypotheses in [HighGraphRow](Gain55/HighGraphRow.lean), and (24), (25) and the edge inequality before (26) from (6) and (20b). `Almost.high_selection` gives the weights and the selected set with (26), (29) and (30), assuming (28) for one column of (20b).
-* [HighEntry](Gain55/HighEntry.lean) adds the prime caps of [boxes.txt](../gain55/boxes.txt) for the same set. Beyond the small hole and (28) it assumes exactly (6), (7), (16), (18), (20a) and (20b).
+* [HighEntry](Gain55/HighEntry.lean) adds the prime caps of [boxes.txt](../gain55/boxes.txt) for the same set. Beyond the small hole and (28) it assumes (6), (7), (16) and (18), which are proved, and (20a) and (20b).
 
 ## Lattice estimates
 
 * [LatticeLow](Gain55/LatticeLow.lean) proves (20a) for every size from two integer comparisons, `LowFinite` for 9 through 2215 speeds and `LowContinuous` for $`N\ge2100`$. [LatticeLowDefs](Gain55/LatticeLowDefs.lean) defines them following [low.cpp](../gain55/low.cpp). The kernel checks the sizes 9 through 20.
-* [LatticeMixed](Gain55/LatticeMixed.lean) proves both lines of (20b) for every size from `MixedFinite` and `MixedContinuous`, which follow [grids.cpp](../gain55/grids.cpp) in [LatticeMixedDefs](Gain55/LatticeMixedDefs.lean). [LatticeMixedMeshAux](Gain55/LatticeMixedMeshAux.lean) proves `MixedContinuous` in the kernel with a block subdivision, so (20b) holds for $`N\ge2100`$ given (6) and (7). `MixedFinite` is checked for 9 through 16 speeds.
+* [LatticeMixed](Gain55/LatticeMixed.lean) proves both lines of (20b) for every size from `MixedFinite` and `MixedContinuous`, which follow [grids.cpp](../gain55/grids.cpp) in [LatticeMixedDefs](Gain55/LatticeMixedDefs.lean). [LatticeMixedMeshAux](Gain55/LatticeMixedMeshAux.lean) proves `MixedContinuous` in the kernel with a block subdivision, so (20b) holds for $`N\ge2100`$. `MixedFinite` is checked for 9 through 16 speeds.
 * `LowFinite`, `LowContinuous` and `MixedFinite` remain hypotheses. Compiled programs evaluate all three to true, which is not a Lean proof.
 
 ## Divisibility, selection and the Euler product
 
 * [Prime shifts](Gain55/PrimeShift.lean) proves the exact formula (9) and bounds the shift statistic using (8) only on the exceptional pairs.
-* [Prime caps](Gain55/PrimeCaps.lean) proves (19) for every prime $`p\ge53`$ under the small-hole hypothesis. For $`11\le p\le47`$ it derives (19) from the kernel bounds (18), which are hypotheses.
-* [Caps at 2, 3, 5 and 7](Gain55/PrimeJoint.lean) derive (17) from the kernel bounds (16) and bound $`q-C`$ by concavity from eight strict inequalities. [PrimeCapRows](Gain55/PrimeCapRows.lean) decides these inequalities in rational arithmetic for all 224 pairs of a prime and a strip in [boxes.txt](../gain55/boxes.txt). Together with (19) this gives the second inequality of (26) at every prime, with (16) and (18) as the only hypotheses beyond the small hole. Run `python3 scripts/generate_caps.py --check` to compare the proposed caps.
+* [Prime caps](Gain55/PrimeCaps.lean) proves (19) for every prime $`p\ge53`$ under the small-hole hypothesis. For $`11\le p\le47`$ it derives (19) from the kernel bounds (18).
+* [Caps at 2, 3, 5 and 7](Gain55/PrimeJoint.lean) derive (17) from the kernel bounds (16) and bound $`q-C`$ by concavity from eight strict inequalities. [PrimeCapRows](Gain55/PrimeCapRows.lean) decides these inequalities in rational arithmetic for all 224 pairs of a prime and a strip in [boxes.txt](../gain55/boxes.txt). Together with (19) this gives the second inequality of (26) at every prime. `Almost.weighted_caps` states it under the small-hole hypothesis alone. Run `python3 scripts/generate_caps.py --check` to compare the proposed caps.
 * [Weighted divisibility](Gain55/WeightedDivisibility.lean) proves (14), transfers a prime-power cap to the second part of (26), and constructs the high weights from (11). It also gives the coarse cap.
 * `graph_selection` derives the first part of (26) and (29) given the unweighted estimate and (28). `selected_bounds` combines this with (30) and the finite logarithm step of (33) for the same positive-mass subset.
 * `LonelyRunner.Gain55.exists_selection` supplies a maximizing subset. `LonelyRunner.Gain55.selection_cost_profile` proves (30) for a maximizing subset with the Section 6 penalty and cutoff. The weights, edge function and small-prime data are parameters. This does not prove the later Euler product bound.
@@ -54,12 +55,12 @@
 
 [Reduction](Gain55/Reduction.lean) combines these results. `general_of_comparison` is the general bound under two hypotheses, so it is not a proof of the 5.5% theorem.
 
-* `ProfileInputs` consists of (6), (7), (16) and (18), which are proved outside the bounded boxes, and the computations `LowFinite`, `LowContinuous` and `MixedFinite`.
+* `LatticeInputs` consists of the computations `LowFinite`, `LowContinuous` and `MixedFinite` behind (20a) and (20b).
 * `RowComparison` says that none of the 463 rows admits a selected set with the properties proved in `Almost.row_selection`. In the paper this follows from (31) through (35) and the scalar calculation of Section 8. In Lean, (33) and (35) are proved. The bounds (31) and (32), the inequality (34) and the calculation are open.
 
 ## Scope and replay
 
-There is no Lean proof here of the contradiction for all sizes. The numerical profile bounds inside the bounded boxes, the three lattice computations above, the cost distribution (31) and (32), the inequality (34) and its numerical comparison on the parameter rows remain open in Lean.
+There is no Lean proof here of the contradiction for all sizes. The three lattice computations above, the cost distribution (31) and (32), the inequality (34) and its numerical comparison on the parameter rows remain open in Lean.
 
 From the package root with Lean 4.34.0 available through elan, run
 

@@ -118,6 +118,12 @@ GAIN_AXIOM_ONLY = (
     "lattice_mixed",
     "lattice_auxMixed",
     "mixedFinite_small",
+    "ArrTest.value_le",
+    "mainBounds",
+    "auxBounds",
+    "largeBounds",
+    "jointBounds",
+    "Almost.weighted_caps",
 )
 
 

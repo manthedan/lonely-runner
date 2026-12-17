@@ -369,3 +369,27 @@ example {V : Finset ℕ} (h2 : 2 ≤ V.card) (h8 : V.card ≤ 8) (hp : ∀ v ∈
 /-- info: 'LonelyRunner.Gain55.mixedFinite_small' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LonelyRunner.Gain55.mixedFinite_small
+
+/-- info: 'LonelyRunner.Gain55.ArrTest.value_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.ArrTest.value_le
+
+/-- info: 'LonelyRunner.Gain55.mainBounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.mainBounds
+
+/-- info: 'LonelyRunner.Gain55.auxBounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.auxBounds
+
+/-- info: 'LonelyRunner.Gain55.largeBounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.largeBounds
+
+/-- info: 'LonelyRunner.Gain55.jointBounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.jointBounds
+
+/-- info: 'LonelyRunner.Gain55.Almost.weighted_caps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.weighted_caps

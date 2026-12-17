@@ -20,6 +20,18 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "parity-limit/check_zonotopes.py": ([], [
+        "translated full dimensional zonotopes 1500 closed/interior/boundary quadruples 5190 3978 3942",
+        "one-parity sets by affine dimension [1412, 592, 255] odd boundary sites at affine dimension two 128",
+        "half-open boxes 1200 nonempty one-parity sets 964 strict surplus checks 4354",
+    ]),
+    "parity-limit/check_support.py": ([], [
+        "Binary  column sets 29  lists 18327  marked lists 1646528  requiring proper support 15834",
+        "Mixed scales  column sets 1190  lists 109116  marked lists 9559872  requiring proper support 24918",
+    ]),
+    "parity-limit/check_transfer.py": ([], [
+        "Marked exchange spans: 1500", "Digit-box gain inequalities: 836", "Boundary-packet allocations: 6192",
+    ]),
     "high-primes/check_main.py": ([], [
         "Path exponent tuples 150340",
         "Paths grouped by absence of modulus loss Counter({False: 1860, True: 1140})",

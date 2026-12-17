@@ -9,6 +9,10 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "bounded-height/height-gap/isolation.md",
+    "bounded-height/height-gap/sampling.md",
+    "bounded-height/height-gap/spread.md",
+    "bounded-height/height-gap/propagation.md",
     "high-order/harmonics.md",
     "high-order/high-transfer.md",
     "modular-lifts/determinant.md",

@@ -20,6 +20,14 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "bounded-height/height-gap/check_gap.py": ([], [
+        "Normalizing product >= 2180467243443/500000000000000",
+        "All exact checks passed.",
+    ]),
+    "bounded-height/height-gap/check_isolation.py": ([], [
+        "Excluded positive masses through 75 / 1000",
+        "Excluded positive masses through 100 / 1000",
+    ]),
     "high-order/check_harmonics.py": ([], [
         "Modulus, cutoff, class pairs and nonprimitive shortest vectors 3600 4 780 208",
         "Proper solutions, nonunit reductions and differences 23676 21012 6880",

@@ -233,6 +233,18 @@ CHECKS = {
             "Boundary margins checked",
         ],
     ),
+    "coprime-pairs/verify.py": (
+        [],
+        [
+            "Marker [0, 1, 2] pair transitions 667",
+            "Marker [1, 2, 3] pair transitions 659",
+            "Marker [2, 3, 4] pair transitions 661",
+            "All checks passed.",
+        ],
+    ),
+    "coprime-pairs/distances.py": (
+        [], ["Verified 27 distance triples and the two-step estimate."],
+    ),
     "coprime-42/check.py": (
         [],
         [

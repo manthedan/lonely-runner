@@ -20,6 +20,18 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "supported/check_bounds.py": ([], [
+        "Strict and weak inequalities verified 101",
+    ]),
+    "supported/check_boxes.py": ([], [
+        "Sharp examples 3",
+        "Lattice enumeration {'lists': 175, 'global sites': 11216, 'unsupported sites': 2335, 'two-mark tests': 136242, 'three-color tests': 3132, 'boundary-only successes': 339}",
+    ]),
+    "supported/check_supported.py": ([], [
+        "rectangles {'splits': 43680, 'diagonal splits': 14632, 'rectangles': 339886}",
+        "faces {'diagonal thirds': 8332, 'ray thirds': 4401, 'reserved widths': 252, 'heavy ray exclusions': 10}",
+        "removals {'heavy removals': 253664, 'small heights': 49675, 'first third': 1840}",
+    ]),
     "light-grid/check_spans.py": ([], [
         "Table rows and minimum certified margin in billionths 10 1479",
         "Integrated pair identities 3456",

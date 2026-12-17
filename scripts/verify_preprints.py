@@ -20,6 +20,14 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "grid-pairs/check.py": ([], [
+        "pair_parameters 29040", "direction_tests 36750", "average_tests 66528",
+        "lift_tests 18828", "conductor_tests 10215", "sign_tests 1968", "reassembly_tests 46",
+    ]),
+    "grid-pairs/check_middle.py": ([], [
+        "orbit_test 3314", "winner_cap_test 984", "center_test 1152",
+        "harmonic_mark_test 23667", "sieve_weight_test 10", "log_divisor_test 1024", "flag_test 2511",
+    ]),
     "fixed-height/check.py": ([], [
         "Merging base points, active congruences, duplicates (2096, 20987, 5412)",
         "Sequential tests, residue cells, large-grid cases (720, 698328, 4138)",

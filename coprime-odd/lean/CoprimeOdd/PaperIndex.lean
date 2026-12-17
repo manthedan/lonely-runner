@@ -5,10 +5,12 @@ public import CoprimeOdd.Stability
 public import CoprimeOdd.Liminf
 public import CoprimeOdd.Types
 public import CoprimeOdd.ThreeCells
-public import CoprimeOdd.CoverRows
+public import CoprimeOdd.CoverTable
+public import CoprimeOdd.FiveStability
+public import CoprimeOdd.WaveCases
 
 /-!
-# Symmetric coprime-sum-free sets. First wave
+# Symmetric coprime-sum-free sets. Second wave
 
 The registered statements are in Solution. The structures below specify
 the remaining proofs and have no supplied inhabitants.
@@ -19,15 +21,19 @@ the remaining proofs and have no supplied inhabitants.
   `special_upper` combines `prime_upper`, `even_upper`, `third_bound` and
   `prime_power_bound`. The even proof uses `small_intersection` in place
   of the stronger matching theorem. The proof for multiples of three
-  uses `difference_overlap` and `difference_size`; the remaining cases
-  need a better estimate than summing all exceptional classes.
+  uses `difference_overlap` and `difference_size`. The two-test and
+  pair counts give `thirds_cases_upper`. The heaviest-row argument and
+  the separate five-seven case give `comparison_cases_upper`.
 * B. `uniformRemoval` is the finite graph theorem for positive
   representatives, `removal` restores the cyclic convention, and
-  `sparse_of_free` transfers free-set stability to sparse sets.
+  `sparse_on` transfers free-set stability to sparse sets.
+  `five_rigidity` supplies stability in the family `ThinFive`.
 * D. `block_partition` and `imprimitive_three` give the imprimitive
   restrictions used in the paper. `PrimitiveTypes` is the separate
   literature input. `constructed_upper` uses `upper_two_primes` and
-  `cover_ordinary`. `upper_liminf` has no hypothesis about classification
+  `cover_ordinary`. `cover_table` adds the remaining four constructions
+  using `nine_upper`, `prime_cover_upper`, `type_three_upper`,
+  `three_prime_upper` and `alt_blocks`. `upper_liminf` has no hypothesis about classification
   or lower bounds. `liminf_from_formula` supplies the numerical limit
   when the eventual formula is known.
 -/
@@ -49,11 +55,11 @@ def RemainingUpper (P : ℕ → Prop) : Prop :=
       (3 ∣ n ∨ ∃ x ∈ A, ∃ y ∈ A, x+y ∈ A) → A.card ≤ bound n
 
 structure UpperInputs : Prop where
-  thirds : RemainingUpper fun n => 3 ∣ n ∧ 1 < (other n).card ∧
+  thirds : RemainingUpper fun n => 3 ∣ n ∧ ¬ThirdsCases n ∧
     bound n < n/3 + max (2*budget n) ((n/3)/(n/3).minFac)
-  small : RemainingUpper fun n => n.Coprime 6 ∧ SmallComparison n
-  away : RemainingUpper fun n => n.Coprime 6 ∧ ¬SmallComparison n ∧ ¬7 ∣ n
-  seven : RemainingUpper fun n => n.Coprime 6 ∧ ¬SmallComparison n ∧ 7 ∣ n
+  small : RemainingUpper fun n => n.Coprime 6 ∧ ¬ComparisonCases n ∧ SmallComparison n
+  away : RemainingUpper fun n => n.Coprime 6 ∧ ¬ComparisonCases n ∧ ¬SmallComparison n ∧ ¬7 ∣ n
+  seven : RemainingUpper fun n => n.Coprime 6 ∧ ¬ComparisonCases n ∧ ¬SmallComparison n ∧ 7 ∣ n
 
 theorem maximum_of_inputs (h : UpperInputs) (n : ℕ) [NeZero n] :
     IsGreatest {k : ℕ | ∃ A : Finset (ZMod n), Symmetric A ∧ Free A ∧ A.card = k}
@@ -73,31 +79,28 @@ theorem maximum_of_inputs (h : UpperInputs) (n : ℕ) [NeZero n] :
   by_cases hd : 3 ∣ n
   · rcases le_or_gt (n/3 + max (2*budget n) ((n/3)/(n/3).minFac)) (bound n) with hle|hlt
     · exact (third_bound hd hs hf).trans hle
-    have hno : 1 < (other n).card := lt_of_not_ge (fun h => h3 ⟨hd,h⟩)
+    by_cases hno : ThirdsCases n
+    · exact thirds_cases_upper hd hno hs hf
     exact h.thirds n ⟨hd,hno,hlt⟩ ho hn' hp hpow A hs hf (.inl hd)
   have hc : n.Coprime 6 := by
     rw [show 6 = 2*3 by decide,Nat.coprime_mul_iff_right]
     exact ⟨(Nat.prime_two.coprime_iff_not_dvd.mpr h2).symm,
       (Nat.prime_three.coprime_iff_not_dvd.mpr hd).symm⟩
+  by_cases hcomp : ComparisonCases n
+  · exact comparison_cases_upper hc hcomp hs hf
   by_cases hsum : ∃ x ∈ A, ∃ y ∈ A, x+y ∈ A
   · have use_case {P : ℕ → Prop} (hu : RemainingUpper P) (hh : P n) :=
       hu n hh ho hn' hp hpow A hs hf (.inr hsum)
     by_cases hsm : SmallComparison n
-    · exact use_case h.small ⟨hc,hsm⟩
+    · exact use_case h.small ⟨hc,hcomp,hsm⟩
     by_cases h7 : 7 ∣ n
-    · exact use_case h.seven ⟨hc,hsm,h7⟩
-    exact use_case h.away ⟨hc,hsm,h7⟩
+    · exact use_case h.seven ⟨hc,hcomp,hsm,h7⟩
+    exact use_case h.away ⟨hc,hcomp,hsm,h7⟩
   · push Not at hsum
     exact ordinary_upper hc hsum
 
-/-- Free-set stability restricted to a family of orders. -/
-def StableOn (P : ℕ → Prop) : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∀ K : ℕ, ∃ δ : ℝ, 0 < δ ∧ ∃ N : ℕ,
-    ∀ (n : ℕ) [NeZero n], N ≤ n → n.Coprime 6 → P n → ∀ A : Finset (ZMod n),
-      Symmetric A → Free A → (bound n : ℝ) ≤ A.card + δ * n → Close A ε K
-
 structure StabilityInputs : Prop where
-  small : StableOn SmallComparison
+  small : StableOn fun n => SmallComparison n ∧ ¬ThinFive n
   away : StableOn fun n => ¬SmallComparison n ∧ ¬7 ∣ n
   seven : StableOn fun n => ¬SmallComparison n ∧ 7 ∣ n
 
@@ -117,26 +120,21 @@ private lemma stable_split {P Q : ℕ → Prop} (h : StableOn P) (g : StableOn Q
 theorem stability_of_inputs (h : StabilityInputs) : Stability true := by
   apply sparse_of_free
   intro ε he K
-  obtain ⟨δ,hδ,N,hN⟩ := stable_split h.small (stable_split h.away h.seven) ε he K
+  obtain ⟨δ,hδ,N,hN⟩ :=
+    stable_split thin_five_stable (stable_split h.small (stable_split h.away h.seven)) ε he K
   refine ⟨δ,hδ,N,?_⟩
   intro n inst hn hc A hs hf hd
   exact hN n hn hc (by tauto) A hs (by simpa using hf) hd
 
-/-- In the open upper rows, the only degrees needed are multiples of nine
-without five, three times a prime, primes, and orders prime to six with
-no comparison prime. The lower bound is open in every family. -/
+/-- Only the lower bound remains. It needs counting for omitted sizes
+and the local exclusions, in addition to the two indicated inputs. -/
 structure CoverInputs : Prop where
-  upper : ∀ᶠ n : ℕ in atTop, Odd n → ¬Constructed n → gamma n ≤ coverSize n
   lower : PrimitiveTypes → Stability true →
     ∀ᶠ n : ℕ in atTop, Odd n → coverSize n ≤ gamma n
 
 theorem formula_of_inputs (h : CoverInputs) (hs : StabilityInputs) (hp : PrimitiveTypes) :
     ∀ᶠ n : ℕ in atTop, Odd n → gamma n = coverSize n := by
-  filter_upwards [h.upper,h.lower hp (stability_of_inputs hs),eventually_gt_atTop 3]
-    with n hu hl hn ho
-  refine le_antisymm ?_ (hl ho)
-  by_cases hc : Constructed n
-  · exact constructed_upper hn ho hc
-  exact hu ho hc
+  filter_upwards [h.lower hp (stability_of_inputs hs),eventually_ge_atTop 5] with n hl hn ho
+  exact le_antisymm (cover_table hn ho) (hl ho)
 
 end CoprimeOdd

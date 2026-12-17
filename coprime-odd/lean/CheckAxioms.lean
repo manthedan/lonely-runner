@@ -14,3 +14,27 @@ import Solution
 #print axioms CoprimeOdd.odd_alternating_ordinary_upper
 #print axioms CoprimeOdd.odd_alternating_liminf_upper
 #print axioms CoprimeOdd.odd_alternating_liminf_of_formula
+#print axioms CoprimeOdd.coprime_sum_free_max_thirds
+#print axioms CoprimeOdd.coprime_sum_free_max_comparison
+#print axioms CoprimeOdd.coprime_sum_free_triangle
+#print axioms CoprimeOdd.coprime_sum_free_five_rigidity
+#print axioms CoprimeOdd.coprime_sum_free_five_stability
+#print axioms CoprimeOdd.odd_alternating_blocks
+#print axioms CoprimeOdd.odd_alternating_table_upper
+
+/- Include the public library as well as the registered results above.
+Definitions and auxiliary lemmas can use a subset of the allowed axioms. -/
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let mut checked : Nat := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    if (`CoprimeOdd).isPrefixOf mod || mod == `Solution then
+      for d in data.constants do
+        unless d.name.isInternal || isPrivateName d.name do
+          let deps ← collectAxioms d.name
+          for dep in deps do
+            unless #[`propext, `Classical.choice, `Quot.sound].contains dep do
+              throwError "{d.name} uses disallowed dependency {dep}"
+          checked := checked + 1
+  logInfo m!"Checked dependencies of {checked} public declarations"

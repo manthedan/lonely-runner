@@ -13,7 +13,14 @@
     "CoprimeOdd.odd_alternating_upper",
     "CoprimeOdd.odd_alternating_ordinary_upper",
     "CoprimeOdd.odd_alternating_liminf_upper",
-    "CoprimeOdd.odd_alternating_liminf_of_formula"
+    "CoprimeOdd.odd_alternating_liminf_of_formula",
+    "CoprimeOdd.coprime_sum_free_max_thirds",
+    "CoprimeOdd.coprime_sum_free_max_comparison",
+    "CoprimeOdd.coprime_sum_free_triangle",
+    "CoprimeOdd.coprime_sum_free_five_rigidity",
+    "CoprimeOdd.coprime_sum_free_five_stability",
+    "CoprimeOdd.odd_alternating_blocks",
+    "CoprimeOdd.odd_alternating_table_upper"
   ],
   "definition_names": [],
   "permitted_axioms": [

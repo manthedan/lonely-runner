@@ -147,4 +147,55 @@ theorem odd_alternating_liminf_of_formula
     (∀ ε : ℝ, 0 < ε → ∃ᶠ n : ℕ in atTop, Odd n ∧
       (gamma n : ℝ) ≤ (4 / 15 + ε) * n) := by sorry
 
+def ThirdsCases (n : ℕ) : Prop :=
+  (n.primeFactors.erase 3).card ≤ 2 ∨
+  (¬9 ∣ n ∧ (n.primeFactors.erase 3).card ≤ 3) ∨
+  (∃ p ∈ n.primeFactors.erase 3,
+    (p+2) * (∑ r ∈ (n.primeFactors.erase 3).erase p, n / (3*r)) ≤ p * (n / (3*p))) ∨
+  n / 3 + (n / 3) / (n / 3).minFac + 3 *
+    (∑ p ∈ n.primeFactors.erase 3, ∑ r ∈ (n.primeFactors.erase 3).filter (p < ·),
+      n / (3 * (p*r))) ≤ bound n
+
+def ComparisonCases (n : ℕ) : Prop :=
+  (5 ∣ n ∧ n.primeFactors.erase 5 = {7}) ∨
+    ∃ p ∈ secondPrimes n, 2 * (∑ q ∈ n.primeFactors.erase p, n/q) ≤ n/p
+
+def ThinFive (n : ℕ) : Prop :=
+  5 ∣ n ∧ 11 * (∑ q ∈ n.primeFactors.erase 5, n/q) ≤ n
+
+theorem coprime_sum_free_max_thirds (n : ℕ) [NeZero n] (hd : 3 ∣ n) (hc : ThirdsCases n) :
+    IsGreatest {k : ℕ | ∃ A : Finset (ZMod n), Symmetric A ∧ Free A ∧ A.card = k}
+      (bound n) := by sorry
+
+theorem coprime_sum_free_max_comparison (n : ℕ) [NeZero n] (hn : n.Coprime 6)
+    (hc : ComparisonCases n) :
+    IsGreatest {k : ℕ | ∃ A : Finset (ZMod n), Symmetric A ∧ Free A ∧ A.card = k}
+      (bound n) := by sorry
+
+theorem coprime_sum_free_triangle {n p : ℕ} [NeZero n] {A : Finset (ZMod n)}
+    (hf : Free A) {x y : ZMod n} (hx : x ∈ A) (hy : y ∈ A) (hz : x+y ∈ A)
+    (hpx : ¬p ∣ x.val) (hpy : ¬p ∣ y.val) (hpz : ¬p ∣ (x+y).val) :
+    3 * #A ≤ n + 2 * ∑ q ∈ n.primeFactors.erase p, n / q := by sorry
+
+theorem coprime_sum_free_five_rigidity (n : ℕ) [NeZero n] (hp : ThinFive n)
+    (A : Finset (ZMod n)) (hs : Symmetric A) (hf : Free A) (ha : 3999*n ≤ 10000*#A) :
+    ∃ ψ : ZMod n →+ ZMod 5, Function.Surjective ψ ∧
+      ∀ x ∈ A, 5 < 3 * (ψ x).val ∧ 3 * (ψ x).val < 10 := by sorry
+
+theorem coprime_sum_free_five_stability :
+    ∀ ε : ℝ, 0 < ε → ∀ K : ℕ, ∃ δ : ℝ, 0 < δ ∧ ∃ N : ℕ,
+      ∀ (n : ℕ) [NeZero n], N ≤ n → n.Coprime 6 → ThinFive n → ∀ A : Finset (ZMod n),
+        Symmetric A → ((triples A).card : ℝ) < δ * n^2 →
+        (bound n : ℝ) ≤ A.card + δ * n → Close A ε K := by sorry
+
+theorem odd_alternating_blocks {n p : ℕ} (hp : 2 ≤ p) (hd : p ∣ n) (hlt : p < n) :
+    ∃ P : Subgroup (alternatingGroup (Fin n)), P ≠ ⊤ ∧
+      ∀ σ : alternatingGroup (Fin n),
+        (let s := (σ : Perm (Fin n)).partition.parts
+         (∀ i ∈ s, p ∣ i) ∨ (∀ i ∈ s, n / p ∣ i) ∨ n-p ∈ s) →
+        ∃ g : alternatingGroup (Fin n), g * σ * g⁻¹ ∈ P := by sorry
+
+theorem odd_alternating_table_upper (n : ℕ) (hn : 5 ≤ n) (ho : Odd n) :
+    gamma n ≤ coverSize n := by sorry
+
 end CoprimeOdd

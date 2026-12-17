@@ -32,26 +32,39 @@ private lemma restore_points {n K : ℕ} [NeZero n] {A B : Finset (ZMod n)}
     rw [abs_le] at hsize ⊢
     constructor <;> linarith
 
-/-- Uniform stability for sets with no primitive sums suffices to
-handle symmetric sets with few primitive sums. -/
-theorem sparse_of_free (h : Stability false) : Stability true := by
+/-- Free-set stability restricted to a family of orders. -/
+def StableOn (P : ℕ → Prop) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∀ K : ℕ, ∃ δ : ℝ, 0 < δ ∧ ∃ N : ℕ,
+    ∀ (n : ℕ) [NeZero n], N ≤ n → n.Coprime 6 → P n → ∀ A : Finset (ZMod n),
+      Symmetric A → Free A → (bound n : ℝ) ≤ A.card + δ * n → Close A ε K
+
+theorem sparse_on {P : ℕ → Prop} (h : StableOn P) :
+    ∀ ε : ℝ, 0 < ε → ∀ K : ℕ, ∃ δ : ℝ, 0 < δ ∧ ∃ N : ℕ,
+      ∀ (n : ℕ) [NeZero n], N ≤ n → n.Coprime 6 → P n → ∀ A : Finset (ZMod n),
+        Symmetric A → ((triples A).card : ℝ) < δ * n^2 →
+        (bound n : ℝ) ≤ A.card + δ * n → Close A ε K := by
   intro ε he K
   obtain ⟨δ,hδ,N,hfree⟩ := h (ε / 2) (by positivity) K
   let η := min (δ / 2) (ε / 2)
   obtain ⟨ρ,hρ,M,hrem⟩ := removal η (by unfold η; positivity)
   refine ⟨min ρ (δ / 2), by positivity, max N M, ?_⟩
-  intro n inst hn hn6 A hs ht hsize
+  intro n inst hn hn6 hp A hs ht hsize
   obtain ⟨hnN,hnM⟩ := max_le_iff.mp hn
   change (#(triples A) : ℝ) < min ρ (δ / 2) * n^2 at ht
   obtain ⟨B,hB,hBs,hBf,hloss⟩ := hrem n hnM A hs
     (ht.trans_le (mul_le_mul_of_nonneg_right (min_le_left ..) (by positivity)))
   have hn' : (0 : ℝ) ≤ n := by positivity
   refine restore_points hB (hloss.trans (mul_le_mul_of_nonneg_right (min_le_right ..) hn')) ?_
-  apply hfree n hnN hn6 B hBs hBf
+  apply hfree n hnN hn6 hp B hBs hBf
   have hcard : (#(A \ B) : ℝ) + #B = #A := by
     exact_mod_cast card_sdiff_add_card_eq_card hB
   have h₁ := hloss.trans (mul_le_mul_of_nonneg_right (min_le_left ..) hn')
   have h₂ := mul_le_mul_of_nonneg_right (min_le_right ρ (δ / 2)) hn'
   linarith
+
+/-- Uniform stability for sets with no primitive sums suffices to
+handle symmetric sets with few primitive sums. -/
+theorem sparse_of_free (h : Stability false) : Stability true := by
+  simpa [Stability] using sparse_on (P := fun _ => True) (by simpa [StableOn,Stability] using h)
 
 end CoprimeOdd

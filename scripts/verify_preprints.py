@@ -20,6 +20,15 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "prime-cells/check_cells.py": ([], [
+        "Cell exponents 36803",
+        "Product cell checks {'cell': 1164, 'path': 340981, 'separation': 148600}",
+    ]),
+    "prime-cells/check_pairing.py": ([], [
+        "Exponent checks {'determinant': 5143, 'difference': 16022, 'iteration': 100953, 'prime': 3571, 'residual': 4477}",
+        "Projected caps 32884",
+        "Pairs by zero determinant {False: 20232, True: 14468}",
+    ]),
     "parity-exact/check_balanced.py": ([], [
         "Scaled lattice grid Counter({'closed': 779010, 'mixed': 303816, 'targets': 152328, 'zero_y_residues': 16632, 'residual_missing': 840, 'uniform': 840, 'multiple': 840, 'excluded_endpoint': 420, 'lists': 210})",
         "Integer subset sums Counter({'sums': 1311418, 'mixed': 650102, 'uniform': 18218, 'lists': 288, 'ordinary_odd': 168})",

@@ -229,6 +229,33 @@ CHECKS = {
             "35937 extra triples, 7986 minimizers",
         ],
     ),
+    "minimum-carries/check.cpp": (
+        [],
+        [
+            f"Base {m} order {q} pairs {k} minimum {v} optimal pairs {p} triples {t}"
+            for m, q, k, v, p, t in (
+                (2, 4, 2, 1, 2, 4), (3, 9, 9, 2, 3, 3),
+                (4, 16, 192, 4, 4, 8), (5, 25, 5000, 6, 5, 5),
+                (6, 36, 940896, 9, 6, 12), (7, 49, 48353739, 12, 7, 7),
+                (3, 18, 108, 2, 6, 6), (4, 8, 8, 4, 4, 8),
+                (4, 24, 2160, 4, 8, 16), (5, 50, 1060000, 6, 10, 10),
+                (6, 12, 128, 9, 22, 42), (6, 18, 2430, 8, 3, 3),
+                (6, 24, 31744, 9, 22, 42), (8, 16, 384, 16, 8, 16),
+                (9, 27, 295245, 20, 9, 9), (10, 20, 6656, 25, 76, 148),
+                (12, 24, 63488, 36, 44, 84),
+            )
+        ],
+    ),
+    "universal-sampling/check.py": (
+        [], ["Two-set comparisons 341435", "Three-set comparisons 33090"],
+    ),
+    "partial-tables/check.cpp": (
+        [],
+        [
+            ("Ordered profiles 147763 linear systems 3011946 consistent 115116 "
+            "odd implications 40460"),
+        ],
+    ),
     "lifts/check.py": (
         [],
         [

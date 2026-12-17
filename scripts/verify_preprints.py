@@ -20,6 +20,19 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "mixed-energy/check_energy_completion.py": ([], [
+        "Fourier exponent tests 102960",
+        "Parseval, zero and signed frequency checks {'interval': 3000, 'zero': 1849, 'band': 17118}",
+    ]),
+    "mixed-energy/check_energy_intervals.py": ([], [
+        "Shifted lattice cases at or above lambda, below lambda, worst ratio: 113004 10542 63/37",
+        "Complementary interval cases: 3680",
+    ]),
+    "mixed-energy/check_energy_powers.py": ([], [
+        "Exponent cells, moment costs, sharp ranges: 600 7200 634",
+        "Gram cases: 4095",
+        "Smooth interval cases: 94206",
+    ]),
     "three-colors/check_colors.py": ([], [
         "five-output certificates: 7 matrices, 42 row pairs, 80 sign patterns",
         "scalar and vector identities: 46109 choices",

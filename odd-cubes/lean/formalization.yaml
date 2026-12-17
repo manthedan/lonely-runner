@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Four cycles and the lower limit for symmetric groups of odd degree
+  description: >-
+    Partial Lean formalization. The odd-degree upper bound for the lower
+    limit, sharpness of the additive constant, Kneser's theorem for finite
+    abelian groups and several intermediate estimates are proved. The
+    additive density theorem and the lower bound remain conditional.
+  authors:
+    - OpenAI Codex
+  license: MIT
+  responsible_maintainers:
+    - manthedan
+classification:
+  arxiv: [math.CO, math.GR]
+  msc2020: [11B13, 20B30]
+sources:
+  - title: Four cycles and the lower limit for symmetric groups of odd degree
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/4abafa47bb4d57b1d31453d43538ea5c6be6bba5/odd-cubes/README.md
+    relationship: formalizes
+    note: Partial development of the 17 December 2026 preprint.
+  - title: Removing primitive triples with a bounded number of prime tests
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/4abafa47bb4d57b1d31453d43538ea5c6be6bba5/coprime-finite-primes/primitive-removal.md
+    relationship: background
+    note: The needed special case is an explicit hypothesis.
+  - title: A short proof of Kneser's addition theorem for abelian groups
+    authors: [Matt DeVos]
+    type: paper
+    id: arXiv:1303.3539
+    location: https://arxiv.org/abs/1303.3539
+    relationship: adapts
+    note: Finite ambient group. Induction on thickened summands avoids quotient types.
+  - title: Normal covering numbers for S_n and A_n and additive combinatorics
+    authors: [Sean Eberhard, Connor Mellon]
+    type: paper
+    id: arXiv:2410.06999
+    location: https://arxiv.org/abs/2410.06999
+    relationship: adapts
+    note: The upper bound follows the method of Proposition 2.5. The structural use of Lemmas 3.1 and 3.2 remains open.
+related_formalizations: []
+status:
+  scope: >-
+    Of the three challenge statements, only OddCubes.sharp is discharged.
+    The proof library also establishes OddCubes.odd_symmetric_upper.
+    OddCubes.liminf_of_inputs assumes UniformRemoval, ProfileConstruction
+    and TransitiveTypes. The complete Comparator configuration cannot pass.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      framework: Codex
+      tool_setup: Lean 4.34.0, Mathlib v4.34.0, Lake, parallel proof agents
+      prompting_notes: Implement the two headline results and reusable intermediate lemmas.
+  spend_usd: not tracked
+  notes: The challenge was independently read back before the proof modules were written.
+fidelity:
+  divergences: >-
+    The density theorem uses uniform positive excess. The liminf uses
+    eventual lower and frequent upper inequalities with denominators cleared.
+    The upper construction uses a fixed finite set of odd primes for each
+    tolerance. Zero is the default for gamma if no finite cover exists.
+    Two unconditional proofs remain missing.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    A fresh-context agent read only Challenge.lean and checked all quantifiers,
+    domains and edge cases. No human endorsement or registry acceptance is
+    claimed. The maintainer field identifies the repository owner.
+alignment:
+  namespace: OddCubes
+  statements:
+    - source: Additive theorem
+      lean: OddCubes.odd_cube_density
+      module: Challenge
+      status: partial
+      note: See OddCubes.density_of_profiles for the conditional proof.
+    - source: Equality example
+      lean: OddCubes.sharp
+      module: Solution
+      status: proved
+    - source: Section 7
+      lean: OddCubes.odd_symmetric_liminf
+      module: Challenge
+      status: partial
+      note: See OddCubes.odd_symmetric_upper and OddCubes.liminf_of_inputs.
+acknowledgements: Lean and Mathlib contributors.

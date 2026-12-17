@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OddCubes.odd_cube_density",
+    "OddCubes.sharp",
+    "OddCubes.odd_symmetric_liminf"
+  ],
+  "definition_names": [
+    "OddCubes.Symmetric",
+    "OddCubes.cubes",
+    "OddCubes.NormalCover",
+    "OddCubes.gamma"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

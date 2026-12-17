@@ -9,6 +9,8 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "short-relations/moments.md",
+    "short-relations/phases.md",
     *(f"coprime-sparse-seven/{name}.md"
       for name in ("cycles", "lifts", "orbits", "rank", "singletons", "spectrum")),
     "bounded-height/rows.md",

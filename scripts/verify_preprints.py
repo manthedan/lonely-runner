@@ -20,6 +20,15 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "short-relations/check.py": (
+        [],
+        [
+            "Checked three integer inequalities on 999801 positive count configurations",
+            "Verified polynomial identities and majorant constant",
+            "Checked oriented scores on 13209 exact time cells",
+            "Checked 27908 lifted triples for short directions",
+        ],
+    ),
     "return-history/check.py": (
         [],
         [

@@ -28,6 +28,22 @@ CHECKS = {
             "Exact tables checked 434 ordinary and 586 tagged",
         ],
     ),
+    "bounded-height/five-four/order125.cpp": (
+        [], ["32073 witnesses", "251 ideals", "minimum 50", "PASS"],
+    ),
+    "bounded-height/five-four/check.py": (
+        [],
+        [
+            "Verified 245760 inequalities. Denominator 3000000000000",
+            "Checked 130200 pattern exclusions and averaging margin 1/206250",
+        ],
+    ),
+    "bounded-height/five-four/moments/moments.py": (
+        [], ["Verified 113 profiles and 369 integer inequalities"],
+    ),
+    "bounded-height/five-four/moments/spectral.py": (
+        [], ["Verified 32 column masks and 18592 matrix bounds"],
+    ),
     "bounded-height/five-progressions/check_transversal.py": (
         [], ["Verified 1007 exponent vectors and 8 exceptional orbits"],
     ),

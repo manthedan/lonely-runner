@@ -20,6 +20,29 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "poisson-gaps/lower.py": (
+        [],
+        [
+            "Verified all 37 kernel values, the marking bounds and the gap constants",
+            "Checked the finite pair inequality on 65536 lists",
+        ],
+    ),
+    "poisson-gaps/upper.py": (
+        [],
+        [
+            "Verified 1083 equations with 514 positive weights and rank 514",
+            "Cluster squared norm 570 and number of sites per block 216",
+            "All checks passed for gap 19/12",
+        ],
+    ),
+    "poisson-gaps/triple.py": (
+        [],
+        [
+            "Verified the cubic identities and expectation -192/60835",
+            "Verified 118 positive word probabilities and rank 118",
+            "Verified 741 factorial moment patterns for gap 14/5",
+        ],
+    ),
     "short-relations/check.py": (
         [],
         [

@@ -25,6 +25,12 @@
 | [Five sums in progression](bounded-height/seven-powers/) | More than two thirds of the units modulo $`7^j`$ force five terms in arithmetic progression with unit step. This sharp threshold gives a solution of the finite weighting question for every power of seven. | Computational preprint with [integer certificate](bounded-height/seven-powers/check.py) |
 | [Adding a factor of seven](bounded-height/with-seven/) | At height $`7N/3`$ the residue argument permits the full residue modulo seven together with all digits at larger primes. At five it still requires dependence only on divisibility. | Preprint with [exact allocation and table checks](bounded-height/with-seven/check.py) |
 
+## Gaps under Poisson correlations
+
+| Result | Statement | Status |
+| --- | --- | --- |
+| [How small can the largest gaps be?](poisson-gaps/) | With mean gap one the least limsup gap for Poisson pairs lies between $`1.51004`$ and $`19/12`$. For pairs and triples together it lies strictly between $`50/23`$ and $`14/5`$. The optimum is computable and attained at every finite order. | [Computational preprint](poisson-gaps/#results) · [Finite checks](poisson-gaps/#replay) · [Applications to difference sets and runners](poisson-gaps/applications.md) |
+
 ## Normal covering numbers
 
 The normal covering number $`\gamma(G)`$ is the minimum number of proper subgroups whose conjugates cover $`G`$. These papers are written arguments for independent review. The accompanying programs check specific finite steps.

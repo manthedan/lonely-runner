@@ -9,6 +9,12 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "poisson-gaps/algorithm.md",
+    "poisson-gaps/applications.md",
+    "poisson-gaps/lower.md",
+    "poisson-gaps/upper.md",
+    "poisson-gaps/triple.md",
+    "poisson-gaps/finite.md",
     "short-relations/moments.md",
     "short-relations/phases.md",
     *(f"coprime-sparse-seven/{name}.md"

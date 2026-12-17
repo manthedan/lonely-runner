@@ -29,6 +29,8 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - name: Check theorem inventory and axiom guards
+        run: python3 -B -m unittest discover -s tests -p test_guards.py
       - name: Verify package inventory and recorded results
         run: python3 gain55-preprint/scripts/check_package.py
       - name: Compare Lean subdivision with all 472 parameter rows

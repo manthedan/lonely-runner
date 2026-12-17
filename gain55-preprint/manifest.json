@@ -224,6 +224,10 @@
         "scope": "necessary conditions assuming event measure <= 10^(-14), including (10), (11), (13)"
       },
       {
+        "name": "LonelyRunner.Gain55.exists_selection",
+        "scope": "existence of a subset maximizing the weighted selection objective"
+      },
+      {
         "name": "LonelyRunner.Gain55.selection_cost_profile",
         "scope": "(30) with Section 6 profile"
       },

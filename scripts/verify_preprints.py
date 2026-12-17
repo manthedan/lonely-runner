@@ -20,6 +20,10 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "polynomial-marks/check.py": ([], [
+        "Shear and inverse sums 18474", "Determinant pairs 47760", "Polynomial periods 6726",
+        "Replacements and correlations 8904", "Polynomial test checks passed.",
+    ]),
     "fixed-cofactor/check_flags.py": ([], [
         "Mixed-order flag counts [284, 212, 11520, 8672, 6496, 58974, 36915]",
         "The uncapped example has 31 projected zeros and no marked zero.",

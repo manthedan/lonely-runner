@@ -20,6 +20,7 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "two-groups/check.py": ([], ["quaternion passed", "All signed extrema and pair profiles passed."]),
     "group-cubes/check.py": ([], ["Link thresholds and quotient supports passed.", "All 603 quotient triples passed."]),
     "even-cubes/check.py": ([], ["Projection and profile inequalities passed.", "The weighted integral is less than 0.24."]),
     "interval-cubes/check.py": (

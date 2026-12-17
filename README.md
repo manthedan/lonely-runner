@@ -40,6 +40,7 @@ The normal covering number $`\gamma(G)`$ is the minimum number of proper subgrou
 
 | Result | Statement | Status |
 | --- | --- | --- |
+| [Four cycles in odd symmetric groups](odd-cubes/) | $`\liminf_{n\to\infty,\,n\ \mathrm{odd}}\gamma(S_n)/n=1/6`$. The same lower limit follows over all degrees. The proof bounds symmetric sets with few primitive cubes at odd orders by $`(2/3+o(1))n`$. | [Group argument](odd-cubes/#7-the-group-application) · [Exact tail calculation](odd-cubes/tail.py) |
 | [All sufficiently large odd degrees](coprime-odd/alternating.md) | Exact formula for $`\gamma(A_n)`$ with one absolute threshold. In particular $`\liminf_{n\text{ odd}}\gamma(A_n)/n=4/15`$. | [Six cases](coprime-odd/alternating.md#1-formula) · [Additive input](coprime-odd/) |
 | [Degrees divisible by seven](seven-degrees/) | The formula below extends to sufficiently large degrees coprime to six with at most three distinct prime divisors below an absolute threshold. In particular $`\gamma(A_{7^k})=(7^k-1)/3`$ for all sufficiently large $`k`$. | [Proof from concentration](seven-degrees/#1-results) · [Joint moment and interval checks](seven-degrees/check.py) |
 | [A necessary condition at seven](coprime-pairs/robust.md#12-consequences) | In sufficiently large degrees $`n=7h`$ prime to six, any minimum cover beating the proposed formula must omit fewer than two subset sizes in each of a positive proportion of the classes modulo $`h`$. | [Stability argument](coprime-pairs/robust.md#1-statement-and-notation) |

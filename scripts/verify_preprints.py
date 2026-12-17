@@ -20,6 +20,7 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "odd-cubes/tail.py": ([], ["64 masks verified. The tail probability is less than 1/10."]),
     "polynomial-height/check.py": (
         [], ["Projection with extra digits agrees", "Displacement inequalities and finite constants agree."]
     ),

@@ -59,6 +59,18 @@ GAIN_AXIOM_ONLY = (
     "pairingR_error",
     "pairingRPlus_error",
     "Almost.pairing_integral_bound",
+    "tableProfile_quad",
+    "tableProfile_lipschitz",
+    "tableProfile_var",
+    "transport_error_one",
+    "transport_error_two",
+    "Almost.pairing_error_paid",
+    "Almost.pairing_error_slower",
+    "Almost.pairing_error_later",
+    "shift_exact",
+    "Almost.shift_regular",
+    "Almost.cap_far",
+    "Almost.large_prime_cap",
 )
 
 

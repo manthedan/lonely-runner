@@ -11,13 +11,21 @@ import Gain55.BoxData
 import Gain55.WeightedDivisibility
 import Gain55.DivisorComparison
 import Gain55.LocalExpansion
+import Gain55.Kernels
+import Gain55.ProfileTables
+import Gain55.ProfileData
+import Gain55.TransportGrid
+import Gain55.TransportCount
+import Gain55.TransportError
+import Gain55.PrimeShift
+import Gain55.PrimeCaps
 
 /-!
 Partial formal companion for the 5.5 percent computational preprint.
 
 The conclusion for at most eight speeds is unconditional. For larger sets
 we prove necessary conditions for a putative counterexample. The full analytic
-profiles, lattice estimates and Euler product bound are still incomplete.
+profile bounds, lattice estimates and Euler product bound are still incomplete.
 -/
 
 open MeasureTheory

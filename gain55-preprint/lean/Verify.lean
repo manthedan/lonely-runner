@@ -133,3 +133,51 @@ example {V : Finset ℕ} (h2 : 2 ≤ V.card) (h8 : V.card ≤ 8) (hp : ∀ v ∈
 /-- info: 'LonelyRunner.Gain55.Almost.pairing_integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LonelyRunner.Gain55.Almost.pairing_integral_bound
+
+/-- info: 'LonelyRunner.Gain55.tableProfile_quad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.tableProfile_quad
+
+/-- info: 'LonelyRunner.Gain55.tableProfile_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.tableProfile_lipschitz
+
+/-- info: 'LonelyRunner.Gain55.tableProfile_var' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.tableProfile_var
+
+/-- info: 'LonelyRunner.Gain55.transport_error_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.transport_error_one
+
+/-- info: 'LonelyRunner.Gain55.transport_error_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.transport_error_two
+
+/-- info: 'LonelyRunner.Gain55.Almost.pairing_error_paid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.pairing_error_paid
+
+/-- info: 'LonelyRunner.Gain55.Almost.pairing_error_slower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.pairing_error_slower
+
+/-- info: 'LonelyRunner.Gain55.Almost.pairing_error_later' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.pairing_error_later
+
+/-- info: 'LonelyRunner.Gain55.shift_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.shift_exact
+
+/-- info: 'LonelyRunner.Gain55.Almost.shift_regular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.shift_regular
+
+/-- info: 'LonelyRunner.Gain55.Almost.cap_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.cap_far
+
+/-- info: 'LonelyRunner.Gain55.Almost.large_prime_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.large_prime_cap

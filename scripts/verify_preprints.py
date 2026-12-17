@@ -20,6 +20,33 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "prime-windows/check_transport.py": ([], [
+        "bad-prime pair tests 53655",
+        "branches 1016",
+        "divisibility tests 147114",
+        "gcd identities 49038",
+        "largest observed pair load 857/288",
+        "multiple options 342",
+        "non-unit triple gcd 108",
+        "nontrivial gcd 216",
+        "nonzero lift 897",
+        "one-speed inverses 3048",
+        "triple integrals 115",
+        "unequal pair gcds 100",
+        "wrapped time 585",
+    ]),
+    "prime-windows/check_windows.py": ([], [
+        "cells 66855",
+        "displacements 2367",
+        "integrals 30",
+        "nonzero cap 10",
+        "nonzero pairs 10",
+        "nonzero triples 9",
+        "overlaps 15684",
+        "pair bounds 1257",
+        "pair cells 356",
+        "pair plus new 418",
+    ]),
     "height-cap/check_determinant.py": ([], [
         "Layer ranks 39, exact determinants 51, nonunit examples 25",
     ]),

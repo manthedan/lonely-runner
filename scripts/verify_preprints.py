@@ -20,6 +20,14 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "fixed-height/check.py": ([], [
+        "Merging base points, active congruences, duplicates (2096, 20987, 5412)",
+        "Sequential tests, residue cells, large-grid cases (720, 698328, 4138)",
+        "Ordering and prefix changes 75000",
+    ]),
+    "fixed-height/extract.py": ([], [
+        "Divisibility order statistics 57344", "Canonical list checks 666",
+    ]),
     "energy-exponent/check.py": ([], [
         "6000 translations, 5034 with cancellation, 966 exact recoveries",
         "2757 inverse-branch iterations",

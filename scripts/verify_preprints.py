@@ -252,6 +252,17 @@ CHECKS = {
     "universal-sampling/check.py": (
         [], ["Two-set comparisons 341435", "Three-set comparisons 33090"],
     ),
+    "prime-power-tables/check.cpp": (
+        [],
+        [
+            f"Order {n} pairs {k} sizes {m} odd equality triples {t}"
+            for n, k, m, t in (
+                (2, 2, 2, 1), (3, 12, 12, 5), (4, 28, 36, 5),
+                (5, 4275, 5650, 131), (7, 30116086, 43684137, 16820),
+                (8, 14336, 29168, 32), (9, 3294594, 7389144, 752),
+            )
+        ],
+    ),
     "partial-tables/check.cpp": (
         [],
         [

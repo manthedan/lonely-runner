@@ -2,6 +2,8 @@
 
 **AI-assisted computational preprint for independent review, 17 December 2026.** Suppose three subsets of residues modulo $`N=5^j`$ can each be lifted by one more digit. We measure agreement with addition only on the part of the table where both inputs and their sum are prescribed. For every triple of sizes, we find the smallest possible number of errors. A second conclusion about the locations of equality cases is essential to the induction. The only numerical input is a finite calculation in five classes.
 
+**Update.** A [proof for every prime power](../prime-power-tables/) now gives the sharp error count without a finite enumeration. The argument below provides a separate verification at five.
+
 ## 1. The theorem
 
 Put $`G_N=\mathbb Z/(5N)`$ and call any subset projecting injectively modulo $`N`$ a section. Let $`A,B,C`$ be sections with sizes $`a,b,c`$. Use the symmetric form of addition and put

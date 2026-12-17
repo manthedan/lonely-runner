@@ -20,6 +20,17 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "height-frontier/check_frontier.py": ([], [
+        "row thresholds 5, affine pieces 10, integral comparisons 5050",
+        "height endpoint 11366405/4097082, maximum second exponent 66/37",
+        "turnover surplus 9461/640000, weight constants 1/25000000, 1/1000000",
+    ]),
+    "height-frontier/check_poisson.py": ([], [
+        "cyclic shifts and inserted counts on 97655 paths",
+        "epsilon 2^-74, K 71, 32T <= 1449577427736098737/100000000000000000000 < 29/2000",
+        "epsilon 2^-80, K 77, 32T <= 926717538053894267/100000000000000000000 < 927/100000",
+        "uniform bounds C <= 192/(K+2)^(3/2), E <= 32/(K+2)^(3/2), tail constant 28",
+    ]),
     "cyclic-colors/check_growth.py": ([], [
         "short planar proof {'generating triples': 248982, 'two removals': 10656, 'three removals': 111925, 'subgroup reversals': 67}",
         "four-color base {'even': 59733, 'odd progressions': 3000, 'odd reflected': 71604, 'order-three collisions': 1392}",

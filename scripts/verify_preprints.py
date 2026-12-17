@@ -84,6 +84,9 @@ CHECKS = {
             "Detailed checks 6263 with 14688 mask assignments",
         ],
     ),
+    "bounded-height/five-paired/check.py": (
+        ["--only", "cover"], ["Covered 7380 omission patterns"],
+    ),
     "bounded-height/five-counts/check.py": (
         [],
         [
@@ -443,6 +446,9 @@ EXCLUDED = {
       for name in ("check.py", "reverse.py", "verify.cpp")),
     # Replayed separately by the five-grids matrix in verify.yml.
     *(f"bounded-height/five-progressions/cells/{name}.cpp" for name in ("coefficients", "grids")),
+    # Built by the five-paired manual replay matrix.
+    "bounded-height/five-paired/digits.py",
+    "bounded-height/five-paired/paired.cpp",
     "bounded-height/five-counts/count5.cpp",  # Built by both count drivers in verify.yml.
     "bounded-height/five-matches/verify.cpp",  # Built by the match driver.
     "bounded-height/order25/check.cpp",

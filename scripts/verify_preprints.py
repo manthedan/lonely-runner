@@ -20,6 +20,16 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "height-cap/check_determinant.py": ([], [
+        "Layer ranks 39, exact determinants 51, nonunit examples 25",
+    ]),
+    "height-cap/check_recovery.py": ([], [
+        "Parameter cases 58080 beta 11366405/4097082",
+        "Determinants, nonzero, nontrivial cancellation 450 450 314",
+        "Singular normalized pivot specializations 12600",
+        "Footprint monomials, extremal classes 401280 1568",
+        "Reduced-ratio determinants, nontrivial modulus losses 15900 7254",
+    ]),
     "prime-cells/check_cells.py": ([], [
         "Cell exponents 36803",
         "Product cell checks {'cell': 1164, 'path': 340981, 'separation': 148600}",

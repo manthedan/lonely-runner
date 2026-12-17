@@ -130,7 +130,7 @@ Put $`m=\lfloor Ms\rfloor`$ and $`n=\lfloor Mt\rfloor`$. In the opposite rule pu
   \qquad [Z^m]\,(1-Z)^n(1+Z)^k\ne0\pmod5. \tag{4}
 ```
 
-The size bound follows since $`k=\lfloor M\kappa(s)\rfloor`$ in the alternating case, by truncating an allowed expansion or extending a finite one by zeros.
+For the size bound in the opposite rule, if $`\phi_i<s`$ then $`M\phi_i`$ is an integer at most $`m`$. In the alternating rule, truncate an allowed expansion of $`\kappa(s)`$ after $`\log_5 M`$ places. Its numerator over $`M`$ has only even digits and is at most $`m`$, hence at most $`k`$. The remaining tail gives $`M\kappa(s)\le k+1`$. Thus if $`\phi_i<\kappa(s)`$ the integer $`M\phi_i`$ is at most $`k`$, as required. Equality $`M\kappa(s)=k+1`$ is possible, for instance at $`M=5`$, $`s=3/10`$ and $`k=0`$.
 
 For the opposite rule $`n=M-1-m`$. The coefficient is $`\sum_j(-1)^j\binom n j\binom m j`$, a product of the corresponding one-digit sums modulo five by Frobenius. A one-digit sum vanishes only when the digits coincide and are odd, as checked in [check.py](check.py). Complementary digits avoid this case.
 

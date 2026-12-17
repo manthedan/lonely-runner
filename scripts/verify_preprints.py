@@ -20,6 +20,18 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "triple-heights/check.py": ([], [
+        "All height and path checks passed.", "  crossing exponents  47840",
+        "  distinct-center witnesses  11416", "  pairs of minima  8096", "  sliding averages  240",
+    ]),
+    "triple-heights/check_gcd.py": ([], [
+        "All exact gcd checks passed.", "  cells  3326", "  lifts  16547",
+        "  moment pairs  3025", "  priority triples  43308", "  rare triples  10152",
+    ]),
+    "triple-heights/check_central.py": ([], [
+        "All exact central slice checks passed.", "  direct time integrals  50",
+        "  layers  6322", "  pair divisors  3804", "  speed triples  288",
+    ]),
     "index-colors/check.py": ([], [
         "projections 5582", "projected_overlaps (1000, 780, 768)", "local_covariance 1926",
         "translated_cells 49", "alignment 92742", "blocker_influence 2104",

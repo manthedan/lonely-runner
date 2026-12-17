@@ -9,6 +9,12 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "triple-heights/central.md",
+    "triple-heights/fast.md",
+    "triple-heights/low.md",
+    "triple-heights/gcd.md",
+    "triple-heights/modular.md",
+    "triple-heights/divisors.md",
     "index-colors/observations.md",
     "index-colors/period.md",
     "index-colors/quadratic.md",

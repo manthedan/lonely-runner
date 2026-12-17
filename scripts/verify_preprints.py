@@ -20,6 +20,15 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "scale-mass/check.py": (
+        [],
+        [
+            "Checked 672400 determinant and gcd records",
+            "Checked 524800 common clipping integrals",
+            "Checked 2000 circular chains, derivatives and boundary errors",
+            "Majority contradiction margin exceeds 1/6250",
+        ],
+    ),
     "bounded-height/reflection/check.py": (
         ["--workers", "4"],
         [

@@ -20,6 +20,16 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "modular-boxes/check_lifts.py": ([], [
+        "Residue groups and unchosen lifts 1933 19627",
+        "Two-anchor decompositions, negative, nonminimal 24876 12438 14784",
+        "Products and repeated lifts under enlargement 12656 9712",
+    ]),
+    "modular-boxes/check_orders.py": ([], [
+        "Witnessed pairs, nonunit cancellations, merged classes 313600 131712 369",
+        "Normalizations and noncoprime scales 23805 8970",
+        "Extremal partitions and label pairs 117 14391",
+    ]),
     "translated/check_boolean.py": ([], [
         "r 1 m 1 shells 4 labels 9 max second moment / mass 75626/395395",
         "r 1 m 2 shells 3 labels 9 max second moment / mass 878/49049",

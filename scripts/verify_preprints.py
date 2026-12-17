@@ -20,6 +20,17 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "parity-fibers/check_compact.py": ([], [
+        "First width bound  724185 cases  725 equalities",
+        "Second width bound  82782 cases  85 equalities at W=2",
+        "Correction intervals  84930 targets  2050328 strict choices",
+        "Unequal pairs  32767 multiplicity compositions",
+    ]),
+    "parity-fibers/check_parallel.py": ([], [
+        "Geometry 567 bodies 613 planes 10376 other fibers",
+        "Coplanarity 43412 interior points 30896 matching boundary points",
+        "Alternation 99 lists 480 groups 331 nonzero group moments",
+    ]),
     "two-stocks/check_first.py": ([], [
         "grid pairs with offsets 2133668 one-carry cases 12",
         "compatible unit comparisons 4787808 negative odd weights 11696",

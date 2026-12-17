@@ -81,3 +81,27 @@ example {V : Finset ℕ} (h2 : 2 ≤ V.card) (h8 : V.card ≤ 8) (hp : ∀ v ∈
 /-- info: 'LonelyRunner.Gain55.small_prime_total' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LonelyRunner.Gain55.small_prime_total
+
+/-- info: 'LonelyRunner.Gain55.PairingProfile.inverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.PairingProfile.inverse
+
+/-- info: 'LonelyRunner.Gain55.interval_pairing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.interval_pairing
+
+/-- info: 'LonelyRunner.Gain55.interval_pairing_slower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.interval_pairing_slower
+
+/-- info: 'LonelyRunner.Gain55.interval_pairing_later' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.interval_pairing_later
+
+/-- info: 'LonelyRunner.Gain55.pairingCharge_eq_row' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.pairingCharge_eq_row
+
+/-- info: 'LonelyRunner.Gain55.Almost.pairing_row_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.pairing_row_bound

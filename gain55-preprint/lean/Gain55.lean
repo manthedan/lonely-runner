@@ -1,3 +1,5 @@
+import Gain55.PairingCharge
+import Gain55.PairingGeometry
 import Gain55.Discount
 import Gain55.Bounds
 import Gain55.SelectedBounds

@@ -282,10 +282,34 @@
       {
         "name": "LonelyRunner.Gain55.small_prime_total",
         "scope": "small-prime sum in (32) from local caps and lower prices"
+      },
+      {
+        "name": "LonelyRunner.Gain55.PairingProfile.inverse",
+        "scope": "generalized inverse for continuous monotone profiles"
+      },
+      {
+        "name": "LonelyRunner.Gain55.interval_pairing",
+        "scope": "(4) with r = 1 and the ordinary charge"
+      },
+      {
+        "name": "LonelyRunner.Gain55.interval_pairing_slower",
+        "scope": "(4) with payment by a slower speed"
+      },
+      {
+        "name": "LonelyRunner.Gain55.interval_pairing_later",
+        "scope": "(4) with r = 2 and endpoint precedence"
+      },
+      {
+        "name": "LonelyRunner.Gain55.pairingCharge_eq_row",
+        "scope": "ordinary payment agrees with the existing circle average"
+      },
+      {
+        "name": "LonelyRunner.Gain55.Almost.pairing_row_bound",
+        "scope": "ordinary row with the generalized inverse under the small-hole hypothesis"
       }
     ],
     "outside_scope": [
-      "general interval pairing and profile inequalities",
+      "transported error (4a), summed inequality (5) and numerical profile bounds",
       "weighted prime caps",
       "lattice computations",
       "remaining local cost estimates, divisor expansion and full Euler product argument",
@@ -463,7 +487,7 @@
     "lean/DoubleGap/ShiftGrid.lean": "5cc432ace6acdc97067b1ea654b7297954316d3056d6606022188bef8ae45cd0",
     "lean/DoubleGap/ShiftMeasure.lean": "e218a395474598dcc0368384ea56b68b3089ab9693b90dd9b32b4e63915fee6b",
     "lean/DoubleGap/Tents.lean": "6c5c08af4f2edaf9bd9e355a2514b16777df7de8d2d15bbd9f9a75a7aa648994",
-    "lean/Gain55.lean": "00829e65e6f8616df0164d4c635481ca39759a49939dd62b73112317268dd7cc",
+    "lean/Gain55.lean": "8421c087b593a0523d27f3a3bb125d9c246e9ddb49d3e42af347b1218101913b",
     "lean/Gain55/Bounds.lean": "f65035fd2475022cebc4452e0ecfa8247476b462f782fd943272c55db10fc346",
     "lean/Gain55/BoxData.lean": "3a18802aa41668549b44c6191532afda9c58d42067f784adabd4cd889f1cde9f",
     "lean/Gain55/Core.lean": "ad5088c3a9d4941207164668c3eefa827abfbff0c2ea824b869be753eb8e273a",
@@ -476,6 +500,8 @@
     "lean/Gain55/Merge.lean": "f6c30d3135eeeda857bbf952c4daee62686df19ed13db5aa7d2f60baf1ac5cff",
     "lean/Gain55/Overlap.lean": "c6fb1332882ec4bf79f5980a6636e458b2cc873feedb9cb01e00a61588137133",
     "lean/Gain55/PairCost.lean": "6cac55fab33e7821a905e47b1b41c09d154bea4db7e752f8bb09cfb9aa0f2637",
+    "lean/Gain55/PairingCharge.lean": "35d945e22a5e4493bebdf66298f8285e0931ea279606d49c53b24441433a3c5d",
+    "lean/Gain55/PairingGeometry.lean": "dee42f284c713fb339d5fc097112cfa67ad4533a7da78ca8b0beab10f923d7ce",
     "lean/Gain55/Projection.lean": "8d55581faf60593fb9155bf6c1eb0042db9b09e03137f3826247f0814dd7ea5d",
     "lean/Gain55/Rectangles.lean": "0bec0779cebd76ea663cf108602c556b8e4ff0d9edaea3e1de453348ea7b4bc1",
     "lean/Gain55/SelectedBounds.lean": "1d5e18f8d3624d553777d39fd5daf5c2dbf27451ae10db780de9898b03a6877f",
@@ -497,8 +523,8 @@
     "lean/LonelyRunner/Sawtooth.lean": "8c4c303d7bddf6c8749d783189cbee821f22e00e46f27c5302d91908341cf46c",
     "lean/LonelyRunner/SparseCertificate.lean": "759e29f42927ebf0eb0b3109dd6c5e552419f4789f5b38ace540e6e3524c6709",
     "lean/LonelyRunner/TwoRadius.lean": "e5d93254e0c4d5d89d9d97955f56ed61630425ad175d49f62d443345d3201330",
-    "lean/README.md": "543cd927b713eb78489ca90810c6dfecf5baeae3afadc27ff6606bf355440ed4",
-    "lean/Verify.lean": "32d6623f51fc4f335e9f1a940187c934b7631746bbcedc4f54d27ed9c3d3b0d8",
+    "lean/README.md": "2ec465fc29e81c72a6b2c5ab2dbcc8d1edb8964461c5e6d4321f858d126c9cd8",
+    "lean/Verify.lean": "4b3c36da6c351d1f3c0cef3e3632b63f7532856a40cbb3a6eaf2e8966448a746",
     "lean/lake-manifest.json": "ea86b94d6c4b2f3e3de5f1d707304a512443a071e7ca731caab442bc37393c6a",
     "lean/lakefile.toml": "8bd4ed67cf3dd7e47f5f162b060f47c643c4f4233021e0919197919fd3588fad",
     "lean/lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
@@ -510,7 +536,7 @@
     "review/lattice_check.cpp": "76418b07f340dc513e56c0a17e1c7cc42e94bf40ebf3488433aceeaabc56b950",
     "review/profile_check.py": "148f7108db811f8d297e770ab489eb1cdf4914bf1f748a2a36b83e0ae84e2d2c",
     "scripts/build_paper.py": "6d61558b4021d5353541a2d511c832f3aebb8602d0ccdecf0160def5f6c9a126",
-    "scripts/check_package.py": "a4ea5fcf738fdf94e9f8bc99ec28976d256679b25474fc0f6fc3bdf9b10d8f37",
+    "scripts/check_package.py": "5acec20d7f6a43f87f48da63bdcbb39ec812d14f2f7ccfa4481e39473510b68a",
     "scripts/generate_rectangles.py": "a73fc5e0407328930c7f50ebbcc4e50f9f5a8c2de2ee23fa5ba38ab248d33d73",
     "scripts/style.typ": "1ab654a29d150fafcc3b8e1ce80fa9428c831148214094eb8e5dd0652ac20e61"
   }

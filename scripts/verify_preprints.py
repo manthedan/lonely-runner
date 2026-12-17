@@ -20,6 +20,18 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "two-stocks/check_first.py": ([], [
+        "grid pairs with offsets 2133668 one-carry cases 12",
+        "compatible unit comparisons 4787808 negative odd weights 11696",
+        "exact height corrections 16376 nonintegral centers 13202",
+    ]),
+    "two-stocks/check_second.py": ([], [
+        "open lattice slices 37656 proper subgroups 4344 hits only outside subgroup 36",
+        "uniform row swaps 381568", "overlapping second sums 5532",
+        "zero-cost endpoints 62252 closed half-interval joins 73560",
+        "one-sided integer medians 663 additive offset triples 559",
+        "coupled median configurations 16215", "exact height corrections by divisible counts 120084",
+    ]),
     "parity-limit/check_zonotopes.py": ([], [
         "translated full dimensional zonotopes 1500 closed/interior/boundary quadruples 5190 3978 3942",
         "one-parity sets by affine dimension [1412, 592, 255] odd boundary sites at affine dimension two 128",

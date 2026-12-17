@@ -45,3 +45,39 @@ example {V : Finset ℕ} (h2 : 2 ≤ V.card) (h8 : V.card ≤ 8) (hp : ∀ v ∈
 /-- info: 'LonelyRunner.Gain55.selected_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LonelyRunner.Gain55.selected_bounds
+
+/-- info: 'LonelyRunner.Gain55.weighted_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.weighted_divisibility
+
+/-- info: 'LonelyRunner.Gain55.weighted_cap_transfer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.weighted_cap_transfer
+
+/-- info: 'LonelyRunner.Gain55.Almost.coarse_weighted_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.coarse_weighted_cap
+
+/-- info: 'LonelyRunner.Gain55.Almost.high_weights' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.high_weights
+
+/-- info: 'LonelyRunner.Gain55.priceIncrement_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.priceIncrement_bounds
+
+/-- info: 'LonelyRunner.Gain55.priceFactor_le_expansion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.priceFactor_le_expansion
+
+/-- info: 'LonelyRunner.Gain55.log_comparison_of_divisors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.log_comparison_of_divisors
+
+/-- info: 'LonelyRunner.Gain55.boxes_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.boxes_cover
+
+/-- info: 'LonelyRunner.Gain55.small_prime_total' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.small_prime_total

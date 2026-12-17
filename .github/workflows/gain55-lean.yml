@@ -31,6 +31,8 @@ jobs:
           persist-credentials: false
       - name: Verify package inventory and recorded results
         run: python3 gain55-preprint/scripts/check_package.py
+      - name: Compare Lean subdivision with all 472 parameter rows
+        run: python3 gain55-preprint/scripts/generate_rectangles.py --check
       - name: Install Elan
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:

@@ -38,7 +38,7 @@ fi
 
 lake build
 lake env lean Verify.lean
-echo "Small cases, conditional estimates and finite selection and cost lemmas passed the axiom checks."
+echo "The partial 5.5% proof passed the axiom checks."
 case "$replay" in
   --replay) lake env leanchecker -v LonelyRunner DoubleGap Gain55 ;;
   --fresh) lake env leanchecker -v --fresh Gain55 ;;

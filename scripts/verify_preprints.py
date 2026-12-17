@@ -20,6 +20,14 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "grid-inverse/check.py": ([], [
+        "Uniform margins for d = 1, 2 and relation exponents for k = 3 through 1002",
+        "Product moments {'distributions': 140, 'moments': 560, 'products': 420}",
+        "Small difference sets {'endpoint pairs': 11301, 'instances': 150}",
+        "Geometric checks {'planar': 800, 'grid': 6096}",
+        "Lattice lifts {'first quotient': 45684, 'second quotient': 16032, 'rank drops': 72}",
+        "Short relations {'convolution powers': 32, 'support checks': 40, 'grid tuples': 582, 'reciprocal grids': 7289}",
+    ]),
     "nine-rows/forest_signs.py": (["7", "2"], ["threshold 7 2 393 1854 167 30841/10122"]),
     "nine-rows/check_nine.py": ([], [
         "2 rows, 4 compatible matrices, 2 orbits",

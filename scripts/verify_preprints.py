@@ -20,6 +20,27 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "cyclic-colors/check_growth.py": ([], [
+        "short planar proof {'generating triples': 248982, 'two removals': 10656, 'three removals': 111925, 'subgroup reversals': 67}",
+        "four-color base {'even': 59733, 'odd progressions': 3000, 'odd reflected': 71604, 'order-three collisions': 1392}",
+        "residual quotient-growth checks 226680",
+        "supported mark growth checks 196519",
+    ]),
+    "cyclic-colors/check_slices.py": ([], [
+        "witness triples 216 accepted 7",
+        "cyclic distance checks 2000",
+        "central slice partition checks 30272",
+        "primitive segment absorptions 45961",
+        "heavy plane reservations 5530",
+        "plane label checks 40401",
+        "proper parity flats with at least three points 14",
+    ]),
+    "cyclic-colors/check_uniform.py": ([], [
+        "contact check: 58 denominator averages, 27 direction triples, 7 allowed",
+        "height check: 1512 central slices, 788544 plane-overlap bounds",
+        "sharpness: 123410 triples in 40 examples",
+        "translated check: 36 exact boxes, 48759 sites, 2520 cyclic tests",
+    ]),
     "one-anchor/check_anchor.py": ([], [
         "One-anchor crossings {'long': 60105, 'negative': 94240, 'two': 349300, 'zero': 3786}",
         "Divisor and assignment windows {'different': 25482, 'same': 2718, 'split': 865, 'triple': 14144, 'window': 774}",

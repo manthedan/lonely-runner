@@ -22,7 +22,7 @@ permissions:
 jobs:
   gain55:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       LEAN_NUM_THREADS: "2"
     steps:
@@ -43,6 +43,8 @@ jobs:
         run: python3 gain55-preprint/scripts/generate_rows.py --check
       - name: Compare Lean kernel certificates with their stored trees
         run: python3 gain55-preprint/scripts/generate_arrange.py --check
+      - name: Compare Lean certificates for the primes up to 2048 with their generator
+        run: python3 gain55-preprint/scripts/generate_scalar_local.py --check
       - name: Install Elan
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:

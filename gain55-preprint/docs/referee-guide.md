@@ -16,7 +16,7 @@ The question for review is whether the reductions below prove the claimed measur
 | §7 | Select a subset of high speeds, pay for each pair with shared prime powers | Euler product bound (34) | Written argument, especially (30), (31) and (33) |
 | §8 | Lower bound (29), upper bound (34), parameter choices | Contradiction on every rectangle | [Parameters](../gain55/boxes.txt), [primary checks](../gain55/scalar.py), [Arb recheck](../review/arb_check.py) |
 
-For larger sets Lean also proves (14)–(30), (33) and (35). It does not prove the bounds (31), (32) and (34) or the comparison on the rectangles. The [Lean supplement](../lean/README.md#what-remains) states the open hypothesis.
+For larger sets Lean also proves (14)–(30), (33), (35) and the scalar comparison of §8 on the 463 rectangles where the interval for $`s`$ is nonempty. It does not prove the bounds (31), (32) and (34). The [Lean supplement](../lean/README.md#what-remains) states (34) as the one open hypothesis.
 
 ## Points worth trying to break
 

@@ -9,8 +9,8 @@ import Mathlib.Algebra.Order.Floor.Semifield
 /-!
 A conditional form of the general theorem. The profile bounds (6), (7), (16) and (18) and the
 lattice estimates (20a) and (20b) are theorems. `RowComparison` is the remaining step of the paper:
-the inequality (34) and its comparison with b₀ on the 463 rows. It is not proved here, so
-`general_of_comparison` is not a proof of the general bound.
+the inequality (34) and its comparison with b₀ on the 463 rows. Comparison.lean derives it from
+(34) alone, which is not proved. So `general_of_comparison` is not a proof of the general bound.
 -/
 
 open MeasureTheory Finset
@@ -49,8 +49,9 @@ structure RowSelection (n : ℝ) (V : Finset ℕ) (G : ℕ) (r : BoxRow) (c : �
     selMass n w (mult p S) + (if p ≤ r.Ps then lowPrimeMass n V G p else 0) ≤ r.cap p
   mass : (r.sLo:ℝ)/1000000 ≤ selMass n w S ∧ selMass n w S ≤ (r.sHi:ℝ)/1000000
 
-/-- The open step: no selection exists on any of the 463 rows that are not excluded. The paper
-derives this from (31) to (35) and the numerical comparisons of Section 8. -/
+/-- The remaining step: no selection exists on any of the 463 rows that are not excluded. The paper
+derives this from (31) to (35) and the numerical comparisons of Section 8. `rowComparison_of` in
+Comparison.lean derives it from (34). -/
 def RowComparison : Prop :=
   ∀ (n : ℝ) (V : Finset ℕ) (G : ℕ) (c : ℝ × ℝ) (w : ℕ → ℝ) (S : Finset ℕ), ∀ r ∈ boxRows,
     ¬ RowSelection n V G r c w S
@@ -87,7 +88,7 @@ theorem Almost.row_selection (H : Almost n V) :
     rw [rowMass_eq]; linarith [hs.mass_le])
   exact ⟨G, c, w, S, r, hr, H, HG, F, hmass.1, hc, hs, hcap, hmass.2⟩
 
-/-- The general bound, assuming the open comparison. -/
+/-- The general bound, assuming `RowComparison`. -/
 theorem general_of_comparison (C : RowComparison) (h2 : 2 ≤ V.card) (hp : ∀ v ∈ V, 0 < v) :
     1/100000000000000 <
       volume.real {t ∈ Set.Icc (0:ℝ) 1 | ∀ v ∈ V,

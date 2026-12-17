@@ -1,6 +1,6 @@
 # Partial Lean supplement
 
-[Gain55.lean](Gain55.lean) proves the measure bound through eight speeds. For larger sets the package proves intermediate results, including the interval pairing inequalities (4) with the transported error (4a), their sums (5) and (15), the shift identity (9), the passage from kernel bounds to the prime caps in (26), the profile bounds (6), (7), (16) and (18), the lattice estimates (20a) and (20b), the Euler product comparison (33) and coverage of the parameter domain. The general 5.5% theorem remains open in Lean.
+[Gain55.lean](Gain55.lean) proves the measure bound through eight speeds. For larger sets the package proves intermediate results, including the interval pairing inequalities (4) with the transported error (4a), their sums (5) and (15), the shift identity (9), the passage from kernel bounds to the prime caps in (26), the profile bounds (6), (7), (16) and (18), the lattice estimates (20a) and (20b), the Euler product comparison (33), coverage of the parameter domain and the scalar comparison of Section 8. The general 5.5% theorem remains open in Lean.
 
 ## Small cases and necessary conditions
 
@@ -45,22 +45,23 @@
 * `pair_cost` proves the prime-factor summation in (31) assuming the local price bounds and the single-prime estimate. `small_prime` proves the small-prime inequality used in (32). `log_comparison` proves the final step of (33) given the finite exponential sum estimate.
 * [Small-prime sum](Gain55/Discount.lean) bounds the Section 6 discount and sums the small-prime estimate of (32) using the transferred caps.
 * [Local expansion](Gain55/LocalExpansion.lean) bounds a small-prime factor by a telescoping sum. Its coefficients decrease with position under the stated price hypotheses. [Divisor comparison](Gain55/DivisorComparison.lean) proves the sum–integral step and derives the finite form of (33) given a pointwise divisor expansion and an integral bound.
-* [Euler product](Gain55/EulerProduct.lean) proves (33) for the local factors and the integral of Section 7, for any parameters satisfying (27). [EulerProductTail](Gain55/EulerProductTail.lean) proves (35) from explicit conditions on the parameters at 2048. [EulerProductCover](Gain55/EulerProductCover.lean) reduces each smaller prime to finitely many comparisons. These comparisons are not carried out.
+* [Euler product](Gain55/EulerProduct.lean) proves (33) for the local factors and the integral of Section 7, for any parameters satisfying (27). [EulerProductTail](Gain55/EulerProductTail.lean) proves (35) from explicit conditions on the parameters at 2048. [EulerProductCover](Gain55/EulerProductCover.lean) reduces each smaller prime to finitely many comparisons.
 
 ## Numerical certificates
 
 * [Rectangle coverage](Gain55/Rectangles.lean) proves that every successful subdivision covers its parent rectangle. [BoxData](Gain55/BoxData.lean) checks the subdivision of the closed domain in Section 8 with 472 leaves using kernel reduction. From the package root, run `python3 scripts/generate_rectangles.py --check` to match the row labels and four endpoints to [boxes.txt](../gain55/boxes.txt). This check does not establish the numerical bounds inside the rectangles.
-* [Parameter rows](Gain55/RowsCover.lean) check the ten integers of every row of [boxes.txt](../gain55/boxes.txt) in rational arithmetic. `rows_cover` gives a row with (27), (28), (29) and the conditions at 2048 for (35) at every point of the domain, assuming the first bound of (22). Exactly nine rows have an empty interval for $`s`$. Run `python3 scripts/generate_rows.py --check` to compare the rows. The comparison of (34) with $`b_0`$ on the other 463 rows is not proved.
+* [Parameter rows](Gain55/RowsCover.lean) check the ten integers of every row of [boxes.txt](../gain55/boxes.txt) in rational arithmetic. `rows_cover` gives a row with (27), (28), (29) and the conditions at 2048 for (35) at every point of the domain, assuming the first bound of (22). Exactly nine rows have an empty interval for $`s`$. Run `python3 scripts/generate_rows.py --check` to compare the rows. The other 463 rows are treated next.
+* [Scalar comparison](Gain55/ScalarDefs.lean) is the calculation of Section 8 on these 463 rows. [ScalarVolume](Gain55/ScalarVolume.lean) bounds the integral $`Z_0`$ of (33) and the residual terms by step functions and summation by parts. [ScalarLocal](Gain55/ScalarLocal.lean) bounds the contribution of every prime $`P_s<p\le2048`$ at all masses $`s`$ of the row. Together with (35) the right side of (34) is below $`Tb_0`$ on each row. The kernel checks all inequalities in integers. `generate_scalar_volume.py` and `generate_scalar_local.py` in [scripts](../scripts/) wrote the hints, which need no trust.
 
 ## What remains
 
-[Reduction](Gain55/Reduction.lean) combines these results. `general_of_comparison` is the general bound under one hypothesis, `RowComparison`, so it is not a proof of the 5.5% theorem.
+[Reduction](Gain55/Reduction.lean) combines these results. [Comparison](Gain55/Comparison.lean) adds (35) and the scalar comparison. `general_of_product` is the general bound under one hypothesis, `ProductBound`, so it is not a proof of the 5.5% theorem.
 
-`RowComparison` says that none of the 463 rows admits a selected set with the properties proved in `Almost.row_selection`. In the paper this follows from (31) through (35) and the scalar calculation of Section 8. In Lean, (33) and (35) are proved. The bounds (31) and (32), the inequality (34) and the calculation are open.
+`ProductBound` is the inequality (34) for the selected sets that `Almost.row_selection` provides. In the paper it follows from (31), (32) and (33). In Lean, (33) is proved. The cost bounds (31) and (32) and the step from them to (34) are open.
 
 ## Scope and replay
 
-There is no Lean proof here of the contradiction for all sizes. The cost distribution (31) and (32), the inequality (34) and its numerical comparison on the parameter rows remain open in Lean.
+There is no Lean proof here of the contradiction for all sizes. The cost distribution (31) and (32) and the inequality (34) remain open in Lean.
 
 From the package root with Lean 4.34.0 available through elan, run
 

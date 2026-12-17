@@ -132,6 +132,13 @@ GAIN_AXIOM_ONLY = (
     "mixedSmall",
     "lattice_mixed_all",
     "lattice_auxMixed_all",
+    "svRow_sound",
+    "volumeOK",
+    "ScalarLocal.localOK_of_rowE",
+    "localOK",
+    "scalarOK",
+    "rowComparison_of",
+    "general_of_product",
 )
 
 

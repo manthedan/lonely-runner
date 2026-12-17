@@ -102,14 +102,41 @@ import Gain55.LatticeMixedSizeData
 import Gain55.LatticeMixedSizeRunA
 import Gain55.LatticeMixedSizeRunB
 import Gain55.LatticeMixedSize
+import Gain55.ScalarDefs
+import Gain55.ScalarVolumeDefs
+import Gain55.ScalarVolumeExp
+import Gain55.ScalarVolumeDensity
+import Gain55.ScalarVolumeFactor
+import Gain55.ScalarVolumeTables
+import Gain55.ScalarVolumeRow
+import Gain55.ScalarVolumeRows0
+import Gain55.ScalarVolumeRows1
+import Gain55.ScalarVolumeRows2
+import Gain55.ScalarVolumeRows3
+import Gain55.ScalarVolumeRows4
+import Gain55.ScalarVolumeRows5
+import Gain55.ScalarVolumeRows6
+import Gain55.ScalarVolumeRows7
+import Gain55.ScalarVolume
+import Gain55.ScalarLocalEval
+import Gain55.ScalarLocalSpec
+import Gain55.ScalarLocalSound
+import Gain55.ScalarLocalPrime
+import Gain55.ScalarLocalRow
+import Gain55.ScalarLocalData
+import Gain55.ScalarLocalTable
+import Gain55.ScalarLocalChecksA
+import Gain55.ScalarLocalChecksB
+import Gain55.ScalarLocal
+import Gain55.Comparison
 
 /-!
 Partial formal companion for the 5.5 percent computational preprint.
 
 The conclusion for at most eight speeds is unconditional. For larger sets
 we prove necessary conditions for a putative counterexample. The inequality (34)
-and its final comparison are still open. In Gain55/Reduction.lean they are the one
-hypothesis of a conditional general bound.
+is still open. In Gain55/Comparison.lean it is the one hypothesis of a conditional
+general bound.
 -/
 
 open MeasureTheory

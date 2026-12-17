@@ -425,3 +425,31 @@ example {V : Finset ℕ} (h2 : 2 ≤ V.card) (h8 : V.card ≤ 8) (hp : ∀ v ∈
 /-- info: 'LonelyRunner.Gain55.lattice_auxMixed_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LonelyRunner.Gain55.lattice_auxMixed_all
+
+/-- info: 'LonelyRunner.Gain55.svRow_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.svRow_sound
+
+/-- info: 'LonelyRunner.Gain55.volumeOK' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.volumeOK
+
+/-- info: 'LonelyRunner.Gain55.ScalarLocal.localOK_of_rowE' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.ScalarLocal.localOK_of_rowE
+
+/-- info: 'LonelyRunner.Gain55.localOK' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.localOK
+
+/-- info: 'LonelyRunner.Gain55.scalarOK' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.scalarOK
+
+/-- info: 'LonelyRunner.Gain55.rowComparison_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.rowComparison_of
+
+/-- info: 'LonelyRunner.Gain55.general_of_product' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.general_of_product

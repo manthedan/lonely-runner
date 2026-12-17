@@ -20,6 +20,19 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "high-order/check_harmonics.py": ([], [
+        "Modulus, cutoff, class pairs and nonprimitive shortest vectors 3600 4 780 208",
+        "Proper solutions, nonunit reductions and differences 23676 21012 6880",
+        "Determinants, common neighbors and nonzero harmonics 23316 736 42",
+        "Modulus, cutoff, class pairs and nonprimitive shortest vectors 7560 5 1556 648",
+        "Proper solutions, nonunit reductions and differences 40032 36776 11424",
+        "Determinants, common neighbors and nonzero harmonics 36256 1251 58",
+        "Modulus, cutoff, class pairs and nonprimitive shortest vectors 20160 6 1952 932",
+        "Proper solutions, nonunit reductions and differences 58288 54984 15520",
+        "Determinants, common neighbors and nonzero harmonics 53188 1398 68",
+        "Normalization cases and strict increases 280917 212787",
+        "Outside fraction threshold 55/98",
+    ]),
     "modular-lifts/check_lifting.py": ([], [
         "Threshold, stage schedules and order comparisons 3804367766993658379340179206368224/1401767278142590296989514612025615 220 6561",
         "Perturbation determinants, nonzero and nonzero with reused columns 840 786 228",

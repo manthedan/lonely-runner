@@ -176,6 +176,8 @@ This proves the matching theorem. Finally $`k_q q=k_q n-k_q(n-q)`$ is never a mu
 
 ## 8. Consequence for the bounded-speed stability theorem
 
+**Related result.** [Fei Peng, *Reflections and lonely runners*, Theorem 1.1](https://arxiv.org/pdf/2612.20846#page=1), dated 13 December 2026, proves the clearance bound for all sufficiently large numbers $`m`$ of moving speeds up to $`(2+\epsilon)m`$ for an absolute $`\epsilon>0`$. In our notation $`m=n-1`$. His proof uses reflections in moduli just above twice the number of moving speeds. The argument here also allows arbitrary dilations and a positive fraction of unrestricted exceptions. Section 9 treats translations.
+
 Combining this with the stability theorem [Dumitru and Nacu, Theorem 1.2](https://hexagonmath.org/pdf/2612.01658v1#page=2) gives a wider class.
 
 **Corollary.** There are absolute $`\eta>0`$ and $`n_0`$ such that for $`n\ge n_0`$, if at most $`\eta n`$ speeds lie outside

@@ -20,6 +20,13 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "tight-divisor/check_fibers.py": ([], [
+        "Projected hits 2317392 active reduced centers 3333576",
+        "Individual residue bounds 16408",
+    ]),
+    "tight-divisor/check_order.py": ([], [
+        "Orders and lifetime vectors 75000 changes 61536 prefix checks 1350000",
+    ]),
     "tangent-rank/check_circuits.py": ([], [
         "Beta 9317864/3414235 cost bounds 36034072/37556585 6473887/6828470",
         "Smith kernels 400 candidate lifts 355484",

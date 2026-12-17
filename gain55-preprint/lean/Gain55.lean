@@ -1,11 +1,23 @@
+import Gain55.PairingQuadrature
+import Gain55.Quadrature
+import Gain55.PairingCharge
+import Gain55.PairingGeometry
+import Gain55.Discount
 import Gain55.Bounds
+import Gain55.SelectedBounds
+import Gain55.PairCost
+import Gain55.SmallPrime
+import Gain55.BoxData
+import Gain55.WeightedDivisibility
+import Gain55.DivisorComparison
+import Gain55.LocalExpansion
 
 /-!
 Partial formal companion for the 5.5 percent computational preprint.
 
 The conclusion for at most eight speeds is unconditional. For larger sets
-we prove necessary conditions for a putative counterexample. The analytic
-profiles, lattice estimates and Euler comparison remain outside this library.
+we prove necessary conditions for a putative counterexample. The full analytic
+profiles, lattice estimates and Euler product bound are still incomplete.
 -/
 
 open MeasureTheory

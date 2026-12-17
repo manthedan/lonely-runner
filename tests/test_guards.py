@@ -26,6 +26,41 @@ STATEMENTS = {
     },
 }
 
+# Keep an independent ordered inventory so dropping a theorem from both
+# Verify.lean and the manifest still fails this test.
+GAIN_AXIOM_ONLY = (
+    "necessary",
+    "exists_selection",
+    "selection_cost_profile",
+    "graph_selection",
+    "pair_cost",
+    "small_prime",
+    "log_comparison",
+    "selected_bounds",
+    "weighted_divisibility",
+    "weighted_cap_transfer",
+    "Almost.coarse_weighted_cap",
+    "Almost.high_weights",
+    "priceIncrement_bounds",
+    "priceFactor_le_expansion",
+    "log_comparison_of_divisors",
+    "boxes_cover",
+    "small_prime_total",
+    "PairingProfile.inverse",
+    "interval_pairing",
+    "interval_pairing_slower",
+    "interval_pairing_later",
+    "pairingCharge_eq_row",
+    "Almost.pairing_row_bound",
+    "quad_variation",
+    "quad_trapezoid_error",
+    "quad_error_row",
+    "quad_error_plus",
+    "pairingR_error",
+    "pairingRPlus_error",
+    "Almost.pairing_integral_bound",
+)
+
 
 class Guards(unittest.TestCase):
     def test_statements(self):
@@ -43,7 +78,7 @@ class Guards(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(normalized.encode()).hexdigest(), digest, name)
             names = list(expected)
             if root == GAIN:
-                names.append("LonelyRunner.Gain55.necessary")
+                names.extend(f"LonelyRunner.Gain55.{name}" for name in GAIN_AXIOM_ONLY)
                 lean = json.loads((GAIN.parent / "manifest.json").read_text())["lean"]
                 self.assertEqual(lean["axioms"], AXIOMS)
                 self.assertEqual([t["name"] for t in lean["theorems"]], names)

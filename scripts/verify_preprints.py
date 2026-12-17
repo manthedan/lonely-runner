@@ -20,6 +20,12 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "modular-lifts/check_lifting.py": ([], [
+        "Threshold, stage schedules and order comparisons 3804367766993658379340179206368224/1401767278142590296989514612025615 220 6561",
+        "Perturbation determinants, nonzero and nonzero with reused columns 840 786 228",
+        "Column factorizations, merged edges and lifted edges 540 360 540",
+        "Rectangular residue groups and nonminimal lifts 5224 37726",
+    ]),
     "modular-boxes/check_lifts.py": ([], [
         "Residue groups and unchosen lifts 1933 19627",
         "Two-anchor decompositions, negative, nonminimal 24876 12438 14784",

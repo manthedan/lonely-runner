@@ -65,13 +65,14 @@ Enumerating (1), including all three upgrade statuses on the four represented cl
 
 * For a stationary upper bound on both words use
   $`00325,00523,00532,11145,11253,11451,11522,31125,31152,31251,41115`$.
-  We also reuse $`11235,11352,21135,21153,21351`$ from the [count theorem](../five-counts/README.md), whose point-weight ratio $`16/11`$ is stronger than $`7/5`$.
-  Reduction toward the uniform law may be done **at the rounded level** here. Indeed every word on this list has an omitted-size bound zero, one or two in some unit class. For a primitive first pair in that sum class both local count minima are at least $`(a+b-5)_+`$ by matching a single allowed sum on the five-point grid. This gives the uniform path bound by following matched counts as in the next paragraph.
+  Include also $`11235,11352,21135,21153,21351`$ at the same ratio $`7/5`$.
 * For alternating upper bounds $`P/Q`$ use $`11325/00215,11523/00512,11532/00521,12225/01115,21252/10151,21522/10511,21225/10115`$.
 * Use paired upper bounds $`11154/00053`$ or $`d54/d53`$ for $`d=001,010,100`$ (concatenating the displayed digits).
 * The remaining actual pairs are $`d54/00054`$ with the same three choices of $`d`$, and $`00054/00054`$.
 
-For the first two bullets the ordinary count verifier applies to both starting phases for this fixed $`s`$. In the five reused stationary calculations the uniform bound on the rounded graph follows by taking the potential $`R=\sum_i(a_i+b_{e-i}-5)_+`$, where $`e`$ is an allowed unit sum digit on the coarse grid. Each matched pair of classes forces both projection counts to be at least the respective positive part. Thus for the next row $`R'-L'`$ is at least $`R`$ with unit prices, since $`R'-L'=\sum_i(5-a'_i-b'_{e-i})_+`$ and the two forbidden positions again sum to $`e`$. Also the last difference price bounds $`R`$ from above. Summing gives the assertion. Both starting phases together bound the paired score by zero.
+For the first two bullets the ordinary count verifier applies to both starting phases for this fixed $`s`$. Both starting phases together bound the paired score by zero.
+
+**Correction, 17 December 2026.** An earlier argument for five stationary words interpolated toward uniform prices on the graph of rounded counts. Its potential required control of matching positions that the two projection counts do not retain. For example, with one omitted sum on the five-point grid and input sizes $`1,5`$, the two projections can have sizes $`1,4`$. Their counts alone do not force the intersection of size one used there. The [driver](check.py) now checks all sixteen stationary words directly at $`7/5`$.
 
 The third bullet is tested directly by the paired method below. In the fourth bullet $`t_4<4`$ and $`t_4\ge3+\kappa(1-s)\ge3.5`$. In the three cases with a nonzero $`d`$, some class other than 3 or 4 has omitted size at least $`\kappa(s)`$, hence
 
@@ -331,7 +332,7 @@ python3 -IB check.py
 
 The options following `--only` are `cover`, `ordinary`, `high`, `low` and `plain`. Each choice runs the coverage calculation, with the other calculations separated as follows.
 
-* The ordinary tests invoke [count5.cpp](../five-counts/count5.cpp) on the eleven stationary and seven alternating jobs in Section 2. The five cited stationary tests are already covered by the earlier proof.
+* The ordinary tests invoke [count5.cpp](../five-counts/count5.cpp) on the sixteen stationary and seven alternating jobs in Section 2.
 * The high tests use $`00054/00054`$ on the three intervals above $`1/5`$, with rates $`0,-1,-6`$. The low test uses $`11154/00054`$ below $`1/5`$ with rate four.
 * The plain tests use the four pairs ending in $`54/53`$ and the three pairs with the improved $`4-\kappa(s)`$ omission bound from Section 2. The latter use the extra successive-row calculation only. All seven use zero rate.
 

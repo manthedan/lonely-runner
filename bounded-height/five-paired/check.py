@@ -8,7 +8,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 PREVIOUS = BASE.parent / "five-counts"
 
-PUBLISHED = ["11235", "11352", "21135", "21153", "21351"]
+EXTRA = ["11235", "11352", "21135", "21153", "21351"]
 STATIONARY = ["00325", "00523", "00532", "11145", "11253", "11451", "11522", "31125", "31152", "31251", "41115"]
 ALTERNATING = ["11325", "00215", "11523", "00512", "11532", "00521", "12225", "01115", "21252", "10151", "21522", "10511", "21225", "10115"]
 PREFIXES = ("001", "010", "100")
@@ -22,7 +22,7 @@ def rotations(a, b):
 
 
 def cover():
-    regular = [(x, x) for x in PUBLISHED+STATIONARY]
+    regular = [(x, x) for x in STATIONARY+EXTRA]
     regular += list(zip(ALTERNATING[::2], ALTERNATING[1::2]))
     regular += PLAIN
     bounds = []
@@ -84,7 +84,7 @@ def main():
         if args.only in (None, "ordinary"):
             prog = work/"ordinary"
             run(*compiler, PREVIOUS/"count5.cpp", "-o", prog)
-            run(prog, 7, 5, 5, "s", 0, *STATIONARY)
+            run(prog, 7, 5, 5, "s", 0, *STATIONARY, *EXTRA)
             run(prog, 7, 5, 5, "a", 0, *ALTERNATING)
             if args.only:
                 return

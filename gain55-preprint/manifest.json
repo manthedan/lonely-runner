@@ -541,11 +541,11 @@
       },
       {
         "name": "LonelyRunner.Gain55.Almost.row_selection",
-        "scope": "a putative counterexample gives a selection on one of the 463 rows, given LatticeInputs: the open computations of Section 10"
+        "scope": "a putative counterexample gives a selection on one of the 463 rows, given MixedFinite, the open computation of Section 10"
       },
       {
         "name": "LonelyRunner.Gain55.general_of_comparison",
-        "scope": "CONDITIONAL: the general bound assuming LatticeInputs and the unproved comparison RowComparison of Sections 7 and 8"
+        "scope": "CONDITIONAL: the general bound assuming MixedFinite and the unproved comparison RowComparison of Sections 7 and 8"
       },
       {
         "name": "LonelyRunner.Gain55.lattice_low",
@@ -598,10 +598,26 @@
       {
         "name": "LonelyRunner.Gain55.Almost.weighted_caps",
         "scope": "second inequality of (26) at every prime with the caps of a strip, under the small-hole hypothesis"
+      },
+      {
+        "name": "LonelyRunner.Gain55.treeTotal_bound",
+        "scope": "soundness of the block certificates for the quadratic form in (20a)"
+      },
+      {
+        "name": "LonelyRunner.Gain55.low_scale",
+        "scope": "(20a) at every scale N >= 600, given the cap in (7)"
+      },
+      {
+        "name": "LonelyRunner.Gain55.lattice_low_kernel",
+        "scope": "(20a) for every size, given the cap in (7)"
+      },
+      {
+        "name": "LonelyRunner.Gain55.latticeBounds_of_finite",
+        "scope": "(20a), and (20b) given the finite computation of grids.cpp"
       }
     ],
     "outside_scope": [
-      "finite computations behind (20a) and (20b) for sizes up to 2215, and the computation of (20a) at mesh 1/2100",
+      "finite computation behind (20b) for 17 to 2215 speeds",
       "cost distribution (31), (32) and the final inequality (34)",
       "comparison of (34) with the lower bound on the 463 parameter rows",
       "general contradiction without these hypotheses"
@@ -744,10 +760,10 @@
     ".gitattributes": "3131783d82f971e1a661deab7c0888410a6cdf225968b5a0989816e70a1878c6",
     ".gitignore": "0e1b71d3d7444178bd3d7bbe609f6b8876f068ed7d632113421fd235bb8087f8",
     "LICENSE": "db174ddfbb67d8e8e3fd7dcaf9ac8fb5c3d81899feb588032569351e2b56017d",
-    "README.md": "c56530bf42d4b5788307b7e6dcca72dd88ea0e2af2e51c0ba2d7a711be3c909f",
+    "README.md": "8203a0cc0f92ce00f44e5fcbb7733dd2ddd182a49c58297c5d5c19a79438b5f5",
     "docs/overlap.md": "6eb3e454684b665dda640238d7825f8a3b1b26d072afad389400a544e1f3f1c3",
     "docs/provenance.md": "0a9166feafb1e2bfa0a87ca73cd52ff6e7bcaf02138483a21dc94d1451c5c669",
-    "docs/referee-guide.md": "d0eb2243c2cb91592505b7f612c23ae9527c444589577a99855b6082e85f567e",
+    "docs/referee-guide.md": "55d749670aca5b73067750b5d2acc9b8cf93e0da3772b0cbeeeeddb81109c296",
     "figures/pairing.svg": "3e26acda9afee1d1e9c9976c759bde85275efebb0b238fd7a756dc315d8b2c2d",
     "gain55.md": "c8ca701fd25b11951c4a7ce0377ef4ce7b2767dff2c142ee030a43fb22599de8",
     "gain55.pdf": "a480e6981833a9eb3d91028f98c370b22bfe6bcbb5aecd62e47345c7ad141c4f",
@@ -777,7 +793,7 @@
     "lean/DoubleGap/ShiftGrid.lean": "5cc432ace6acdc97067b1ea654b7297954316d3056d6606022188bef8ae45cd0",
     "lean/DoubleGap/ShiftMeasure.lean": "e218a395474598dcc0368384ea56b68b3089ab9693b90dd9b32b4e63915fee6b",
     "lean/DoubleGap/Tents.lean": "6c5c08af4f2edaf9bd9e355a2514b16777df7de8d2d15bbd9f9a75a7aa648994",
-    "lean/Gain55.lean": "2ebf797713b525d0bca7e4d78f374afe984d77bc2107ec4747d50e4cadd2b90f",
+    "lean/Gain55.lean": "beb0b3b380f5625979492a8c60531c1b70aaa8283186f36d1fc3ebe0dae0fab6",
     "lean/Gain55/Arrange.lean": "627c6a7d44ea625b5ebf5354f1256d135d57ae40e7f4c23981b9ffa53eb954e3",
     "lean/Gain55/ArrangeCaps.lean": "1024523398890d233aa1ddcdaba982112cc94b674d412a7fd7acb7b5425465cd",
     "lean/Gain55/ArrangeCertJoint2.lean": "d5564b1e055aa40f38219e35dedd4352d1047434f48b60616809a8a2f7e01e5b",
@@ -834,7 +850,13 @@
     "lean/Gain55/LatticeLowCells.lean": "a408362a9dc5440495052cd196e5785959c84c8ce0ca1ed71608cf7285307e07",
     "lean/Gain55/LatticeLowDefs.lean": "35193bd6c4a7aa7e00d317bf2cd48e0841b6452364a7a6374eac79172b0086e9",
     "lean/Gain55/LatticeLowFinite.lean": "7add7a5ed071e49aab0172f6ea80b5c618a341a8b1a0395208c8397699af869e",
+    "lean/Gain55/LatticeLowMesh.lean": "bc892330a77622222866a0dd7711b93f5d1c40d42fa915c3a7b42a3a2e6c961c",
+    "lean/Gain55/LatticeLowMeshData.lean": "b2486f0a8dc4d8701c6c5f7f88f2761872aee3844b27d8dc18915a9a50626fd2",
+    "lean/Gain55/LatticeLowMeshSize.lean": "1a0a28efec8576867b17891865757e0d3d267721133c898aff2c2c9351967f91",
+    "lean/Gain55/LatticeLowMeshSizeA.lean": "56456bfed19082f459366116ae8eeacce1a0790badedaa8f7a785593b4fa9966",
     "lean/Gain55/LatticeLowTransport.lean": "252b795c546eb8e1927060717d00d023b0bed2ef9b277285b21af671f57f28c0",
+    "lean/Gain55/LatticeLowTree.lean": "4f50fc1caf2d28f77189b848650ea0a78ecfb19afc6cd1fd2421f9166a9bd98e",
+    "lean/Gain55/LatticeLowTreeCert.lean": "801e86adbfbdea4fe788d2af543109101e694ab11c7faa537135773de80964b0",
     "lean/Gain55/LatticeMixed.lean": "f8758b0bbe80e7fd658e9e2832f4c3790bfe5126cb22872fc4555e943e4b39c0",
     "lean/Gain55/LatticeMixedChecks.lean": "6af4b078cf45f201a83dd5185d10c988a492095538fea3f5f93a2b3facf3256d",
     "lean/Gain55/LatticeMixedDefs.lean": "ee25ba136e7739008af615e9219897e91284657258b613e7be429519b85091bd",
@@ -862,7 +884,7 @@
     "lean/Gain55/Projection.lean": "8d55581faf60593fb9155bf6c1eb0042db9b09e03137f3826247f0814dd7ea5d",
     "lean/Gain55/Quadrature.lean": "439b62a704c65adde47b726b549eb15f442be98f3c696afdcaa0298fb18f20f9",
     "lean/Gain55/Rectangles.lean": "0bec0779cebd76ea663cf108602c556b8e4ff0d9edaea3e1de453348ea7b4bc1",
-    "lean/Gain55/Reduction.lean": "2b9d1da77b4a02616483cdabf3132af25f43700881df5b5cb349bf9dcd7d5cf6",
+    "lean/Gain55/Reduction.lean": "e3bf59c6b3e514bac710ecae17e6946bc0605f0c0c92ff1d8c2720c4126e04cd",
     "lean/Gain55/RowsCover.lean": "a2290a7832ee06420a01d35d3dbcabae0e764e863fb3f8ee487f515a71bd82ad",
     "lean/Gain55/RowsData.lean": "45cebaa2a0a3223991a3ac2d61d32a5e47c1ca442543b6c142ab6edee72fc0db",
     "lean/Gain55/RowsDefs.lean": "c392701cc5fd2268cfaa3d2a906c8fe73e612b4d2a00e1b5664c766334d54cab",
@@ -891,8 +913,8 @@
     "lean/LonelyRunner/Sawtooth.lean": "8c4c303d7bddf6c8749d783189cbee821f22e00e46f27c5302d91908341cf46c",
     "lean/LonelyRunner/SparseCertificate.lean": "759e29f42927ebf0eb0b3109dd6c5e552419f4789f5b38ace540e6e3524c6709",
     "lean/LonelyRunner/TwoRadius.lean": "e5d93254e0c4d5d89d9d97955f56ed61630425ad175d49f62d443345d3201330",
-    "lean/README.md": "725806a007cff5271cafa05949f955ace6292a9bae8da73aba1b55bd64cfdd0e",
-    "lean/Verify.lean": "918c85d0dfa34245d698c71bc15369c2b3dcaf8a0e41f43e63ec810f8ac0cfa8",
+    "lean/README.md": "d5ad2fe35312da20f3fb83770eaa8615d451a8cece2ac0210564dda515167c8b",
+    "lean/Verify.lean": "570dcbc842aeb4507ee6378ac7161f17f26a0ac008e14e3cf3b6a39f9f305f39",
     "lean/lake-manifest.json": "ea86b94d6c4b2f3e3de5f1d707304a512443a071e7ca731caab442bc37393c6a",
     "lean/lakefile.toml": "8bd4ed67cf3dd7e47f5f162b060f47c643c4f4233021e0919197919fd3588fad",
     "lean/lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
@@ -904,7 +926,7 @@
     "review/lattice_check.cpp": "76418b07f340dc513e56c0a17e1c7cc42e94bf40ebf3488433aceeaabc56b950",
     "review/profile_check.py": "148f7108db811f8d297e770ab489eb1cdf4914bf1f748a2a36b83e0ae84e2d2c",
     "scripts/build_paper.py": "6d61558b4021d5353541a2d511c832f3aebb8602d0ccdecf0160def5f6c9a126",
-    "scripts/check_package.py": "c8123ce22a4d91330f06acbb72047033759b63d1c216fffc41d8ffecc08f6580",
+    "scripts/check_package.py": "b8076209b790b913a6676da4159ce48059ea6ac3f7146b3bcc7f4aa97b2edcd5",
     "scripts/generate_arrange.py": "c1042e079fbc7ddf14248a0774ee99680a11a8f2add0f80b693cafd82375edc8",
     "scripts/generate_caps.py": "d1abeca0f90f021b6f16f7be39291bfddd0807b9afbed710cbd2f29f468fc476",
     "scripts/generate_profiles.py": "a404d1df2a937bd602860e5bc9b4d6156adba0507b659ec20ee22dfcfa64a86e",

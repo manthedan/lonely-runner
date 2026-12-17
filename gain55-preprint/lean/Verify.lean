@@ -393,3 +393,19 @@ example {V : Finset ℕ} (h2 : 2 ≤ V.card) (h8 : V.card ≤ 8) (hp : ∀ v ∈
 /-- info: 'LonelyRunner.Gain55.Almost.weighted_caps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LonelyRunner.Gain55.Almost.weighted_caps
+
+/-- info: 'LonelyRunner.Gain55.treeTotal_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.treeTotal_bound
+
+/-- info: 'LonelyRunner.Gain55.low_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.low_scale
+
+/-- info: 'LonelyRunner.Gain55.lattice_low_kernel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.lattice_low_kernel
+
+/-- info: 'LonelyRunner.Gain55.latticeBounds_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.latticeBounds_of_finite

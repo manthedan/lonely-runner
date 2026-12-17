@@ -87,14 +87,20 @@ import Gain55.ArrangeCertJoint5B
 import Gain55.ArrangeCertJoint7A
 import Gain55.ArrangeCertJoint7B
 import Gain55.ArrangeCaps
+import Gain55.LatticeLowTree
+import Gain55.LatticeLowTreeCert
+import Gain55.LatticeLowMesh
+import Gain55.LatticeLowMeshData
+import Gain55.LatticeLowMeshSizeA
+import Gain55.LatticeLowMeshSize
 
 /-!
 Partial formal companion for the 5.5 percent computational preprint.
 
 The conclusion for at most eight speeds is unconditional. For larger sets
-we prove necessary conditions for a putative counterexample. The lattice
-estimates and the final comparison are still incomplete. In Gain55/Reduction.lean
-they are the hypotheses of a conditional general bound.
+we prove necessary conditions for a putative counterexample. One lattice
+computation and the final comparison are still open. In Gain55/Reduction.lean they
+are the hypotheses of a conditional general bound.
 -/
 
 open MeasureTheory

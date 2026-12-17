@@ -124,6 +124,10 @@ GAIN_AXIOM_ONLY = (
     "largeBounds",
     "jointBounds",
     "Almost.weighted_caps",
+    "treeTotal_bound",
+    "low_scale",
+    "lattice_low_kernel",
+    "latticeBounds_of_finite",
 )
 
 

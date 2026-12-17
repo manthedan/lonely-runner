@@ -93,14 +93,23 @@ import Gain55.LatticeLowMesh
 import Gain55.LatticeLowMeshData
 import Gain55.LatticeLowMeshSizeA
 import Gain55.LatticeLowMeshSize
+import Gain55.LatticeMixedSizeLanes
+import Gain55.LatticeMixedSizeEval
+import Gain55.LatticeMixedSizeForm
+import Gain55.LatticeMixedSizeCount
+import Gain55.LatticeMixedSizeCheck
+import Gain55.LatticeMixedSizeData
+import Gain55.LatticeMixedSizeRunA
+import Gain55.LatticeMixedSizeRunB
+import Gain55.LatticeMixedSize
 
 /-!
 Partial formal companion for the 5.5 percent computational preprint.
 
 The conclusion for at most eight speeds is unconditional. For larger sets
-we prove necessary conditions for a putative counterexample. One lattice
-computation and the final comparison are still open. In Gain55/Reduction.lean they
-are the hypotheses of a conditional general bound.
+we prove necessary conditions for a putative counterexample. The inequality (34)
+and its final comparison are still open. In Gain55/Reduction.lean they are the one
+hypothesis of a conditional general bound.
 -/
 
 open MeasureTheory

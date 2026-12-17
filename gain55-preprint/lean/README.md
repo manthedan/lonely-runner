@@ -1,6 +1,6 @@
 # Partial Lean supplement
 
-[Gain55.lean](Gain55.lean) proves the measure bound through eight speeds. For larger sets the package proves intermediate results, including the interval pairing inequalities (4) with the transported error (4a), their sums (5) and (15), the shift identity (9), the passage from kernel bounds to the prime caps in (26), the profile bounds (6), (7), (16) and (18), the lattice estimate (20a), the Euler product comparison (33) and coverage of the parameter domain. The general 5.5% theorem remains open in Lean.
+[Gain55.lean](Gain55.lean) proves the measure bound through eight speeds. For larger sets the package proves intermediate results, including the interval pairing inequalities (4) with the transported error (4a), their sums (5) and (15), the shift identity (9), the passage from kernel bounds to the prime caps in (26), the profile bounds (6), (7), (16) and (18), the lattice estimates (20a) and (20b), the Euler product comparison (33) and coverage of the parameter domain. The general 5.5% theorem remains open in Lean.
 
 ## Small cases and necessary conditions
 
@@ -22,16 +22,17 @@
 
 ## High speeds
 
-* [HighDefs](Gain55/HighDefs.lean) states the bounds (6) and (7) and the lattice estimates (20a) and (20b) as propositions. The results of Section 6 take them as hypotheses. Only (20b) is still open among them.
+* [HighDefs](Gain55/HighDefs.lean) states the bounds (6) and (7) and the lattice estimates (20a) and (20b) as propositions. The results of Section 6 take them as hypotheses. All of them are proved, by `mainBounds`, `auxBounds` and `latticeBounds`.
 * [Mass of the high speeds](Gain55/HighMass.lean) proves (21), both bounds of (22), the cutoffs $`h>1/2`$ and $`\ell<0.46`$ and the lower bound on $`z`$ used in Section 8. The hypotheses are the small hole, the divisor of Section 4, (7), (20a) and the auxiliary line of (20b).
 * [The graph on the high integers](Gain55/HighGraph.lean) proves (23) without hypotheses in [HighGraphRow](Gain55/HighGraphRow.lean), and (24), (25) and the edge inequality before (26) from (6) and (20b). `Almost.high_selection` gives the weights and the selected set with (26), (29) and (30), assuming (28) for one column of (20b).
-* [HighEntry](Gain55/HighEntry.lean) adds the prime caps of [boxes.txt](../gain55/boxes.txt) for the same set. Beyond the small hole and (28) it assumes (6), (7), (16), (18) and (20a), which are proved, and (20b).
+* [HighEntry](Gain55/HighEntry.lean) adds the prime caps of [boxes.txt](../gain55/boxes.txt) for the same set. Beyond the small hole and (28) it assumes (6), (7), (16), (18) and (20), which are proved.
 
 ## Lattice estimates
 
 * [LatticeLowMeshSize](Gain55/LatticeLowMeshSize.lean) proves (20a) for every size in the kernel, using from (7) only $`K^+\le1.001`$. [LatticeLowTreeCert](Gain55/LatticeLowTreeCert.lean) replaces the row by row optimization of [low.cpp](../gain55/low.cpp) with one certificate for the symmetric quadratic form on blocks of cells. One certificate covers every scale $`N\ge600`$ and another the sizes 24 through 632. Sizes 9 through 23 are checked as in the paper.
 * [LatticeLow](Gain55/LatticeLow.lean) follows the paper and derives (20a) from the two comparisons of low.cpp, `LowFinite` and `LowContinuous`. They are not proved in Lean and the theorems above do not need them.
-* [LatticeMixed](Gain55/LatticeMixed.lean) proves both lines of (20b) for every size from `MixedFinite` and `MixedContinuous`, which follow [grids.cpp](../gain55/grids.cpp) in [LatticeMixedDefs](Gain55/LatticeMixedDefs.lean). [LatticeMixedMeshAux](Gain55/LatticeMixedMeshAux.lean) proves `MixedContinuous` in the kernel with a block subdivision, so (20b) holds for $`N\ge2100`$. `MixedFinite` is checked for 9 through 16 speeds and remains a hypothesis for the other sizes up to 2215. A compiled program evaluates it to true, which is not a Lean proof.
+* [LatticeMixed](Gain55/LatticeMixed.lean) proves both lines of (20b) for every size from `MixedFinite` and `MixedContinuous`, which follow [grids.cpp](../gain55/grids.cpp) in [LatticeMixedDefs](Gain55/LatticeMixedDefs.lean). [LatticeMixedMeshAux](Gain55/LatticeMixedMeshAux.lean) proves `MixedContinuous` in the kernel with a block subdivision, so (20b) holds for $`N\ge2100`$. `MixedFinite` is checked for 9 through 16 speeds.
+* [LatticeMixedSize](Gain55/LatticeMixedSize.lean) proves (20b) for the other sizes up to 2215 by a different computation and does not need `MixedFinite`. One table bounds the excess on a mesh of side 1/216 for both profiles. For each size the kernel multiplies it by the exact number of pairs in each cell that have no common factor 2, 3 or 5.
 
 ## Divisibility, selection and the Euler product
 
@@ -53,14 +54,13 @@
 
 ## What remains
 
-[Reduction](Gain55/Reduction.lean) combines these results. `general_of_comparison` is the general bound under two hypotheses, so it is not a proof of the 5.5% theorem.
+[Reduction](Gain55/Reduction.lean) combines these results. `general_of_comparison` is the general bound under one hypothesis, `RowComparison`, so it is not a proof of the 5.5% theorem.
 
-* `MixedFinite` is the computation behind (20b) for at most 2215 speeds.
-* `RowComparison` says that none of the 463 rows admits a selected set with the properties proved in `Almost.row_selection`. In the paper this follows from (31) through (35) and the scalar calculation of Section 8. In Lean, (33) and (35) are proved. The bounds (31) and (32), the inequality (34) and the calculation are open.
+`RowComparison` says that none of the 463 rows admits a selected set with the properties proved in `Almost.row_selection`. In the paper this follows from (31) through (35) and the scalar calculation of Section 8. In Lean, (33) and (35) are proved. The bounds (31) and (32), the inequality (34) and the calculation are open.
 
 ## Scope and replay
 
-There is no Lean proof here of the contradiction for all sizes. The lattice computation `MixedFinite`, the cost distribution (31) and (32), the inequality (34) and its numerical comparison on the parameter rows remain open in Lean.
+There is no Lean proof here of the contradiction for all sizes. The cost distribution (31) and (32), the inequality (34) and its numerical comparison on the parameter rows remain open in Lean.
 
 From the package root with Lean 4.34.0 available through elan, run
 

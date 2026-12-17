@@ -127,7 +127,11 @@ GAIN_AXIOM_ONLY = (
     "treeTotal_bound",
     "low_scale",
     "lattice_low_kernel",
-    "latticeBounds_of_finite",
+    "latticeBounds",
+    "mixed_of_size",
+    "mixedSmall",
+    "lattice_mixed_all",
+    "lattice_auxMixed_all",
 )
 
 

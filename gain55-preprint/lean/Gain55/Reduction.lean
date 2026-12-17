@@ -2,16 +2,15 @@ import Gain55.ArrangeCaps
 import Gain55.ArrangeMain
 import Gain55.HighEntry
 import Gain55.LatticeLowMeshSize
-import Gain55.LatticeMixedMeshAux
+import Gain55.LatticeMixedSize
 import Gain55.RowsCover
 import Mathlib.Algebra.Order.Floor.Semifield
 
 /-!
 A conditional form of the general theorem. The profile bounds (6), (7), (16) and (18) and the
-lattice estimate (20a) are theorems. `MixedFinite` is the computation behind (20b) for at most 2215
-speeds. `RowComparison` is the remaining step of the paper: the inequality (34) and its comparison
-with b₀ on the 463 rows. Neither is proved here, so `general_of_comparison` is not a proof of the
-general bound.
+lattice estimates (20a) and (20b) are theorems. `RowComparison` is the remaining step of the paper:
+the inequality (34) and its comparison with b₀ on the 463 rows. It is not proved here, so
+`general_of_comparison` is not a proof of the general bound.
 -/
 
 open MeasureTheory Finset
@@ -30,9 +29,9 @@ theorem Almost.weighted_caps {G : ℕ} (H : Almost n V) (HG : Core n V G) {J₀ 
       stripCap J₀ J₁ p :=
   H.strip_weighted_cap HG jointBounds largeBounds h₀ hJ₀ hJ₁ hS hw cutoff hp
 
-/-- The lattice estimates (20a) and (20b) from the finite computation for mixed pairs. -/
-theorem latticeBounds_of_finite (M : MixedFinite) : LatticeBounds mainF auxF :=
-  latticeBounds_of_low M mainBounds auxBounds (lattice_low_kernel auxBounds)
+/-- The lattice estimates (20a) and (20b) for every size. -/
+theorem latticeBounds : LatticeBounds mainF auxF :=
+  latticeBounds_of_low_all mainBounds auxBounds (lattice_low_kernel auxBounds)
 
 /-- What Sections 2 to 6 and the choice of a row provide for a putative counterexample: weights w
 on the high integers and a selected set S with (26), (29) and (30), the caps α_p of the row, its
@@ -63,14 +62,14 @@ theorem cutoffRho_eq (E : EulerParams) : cutoffRho E.Y E.Ps = E.reserve := by
   rw [cutoffRho, EulerParams.reserve, h]
 
 /-- A putative counterexample gives a selection on one of the rows. -/
-theorem Almost.row_selection (M : MixedFinite) (H : Almost n V) :
+theorem Almost.row_selection (H : Almost n V) :
     ∃ G c w S, ∃ r ∈ boxRows, RowSelection n V G r c w S := by
   obtain ⟨G, HG⟩ := H.core
   obtain ⟨_, hl, hz⟩ := H.highMass_nonneg G
-  have hcut := (H.high_cutoffs HG auxBounds (latticeBounds_of_finite M)).2
+  have hcut := (H.high_cutoffs HG auxBounds latticeBounds).2
   have hJ := H.J_bounds
   obtain ⟨r, hr, F⟩ := rows_cover hJ.1 hJ.2.1 hl hcut.le hz HG.small fun h => by
-    have h' := H.exc_lower HG auxBounds (latticeBounds_of_finite M) h
+    have h' := H.exc_lower HG auxBounds latticeBounds h
     rwa [add_assoc (_ : ℝ) 0.055 0.0075, show (0.055:ℝ) + 0.0075 = 0.0625 by norm_num] at h'
   obtain ⟨c, hc, hb⟩ := F.lower
   have hm : highMass n V G - coreCost n V G = rowMass (J n V) (lowMass n V G) (excMass n V G) := by
@@ -81,22 +80,20 @@ theorem Almost.row_selection (M : MixedFinite) (H : Almost n V) :
   have hden := F.valid.den_pos
   rw [EulerParams.B, ← cutoffRho_eq] at hden
   obtain ⟨hb₁, hb₂, hb₃, -⟩ := F.contains
-  obtain ⟨w, S, hs, hcap⟩ := H.selection_with_caps HG mainBounds auxBounds (latticeBounds_of_finite M) jointBounds
-    largeBounds
-    F.start hb₁ hb₂ hP.1 hY.1 F.valid.ell_nonneg hb₃ hc F.b0_pos hden (by
+  obtain ⟨w, S, hs, hcap⟩ := H.selection_with_caps HG mainBounds auxBounds latticeBounds jointBounds
+    largeBounds F.start hb₁ hb₂ hP.1 hY.1 F.valid.ell_nonneg hb₃ hc F.b0_pos hden (by
       rw [hm]; linarith)
   have hmass := F.mass _ hs.mass_pos.le hs.square (by
     rw [rowMass_eq]; linarith [hs.mass_le])
   exact ⟨G, c, w, S, r, hr, H, HG, F, hmass.1, hc, hs, hcap, hmass.2⟩
 
-/-- The general bound, assuming the computation for mixed pairs and the open comparison. -/
-theorem general_of_comparison (M : MixedFinite) (C : RowComparison) (h2 : 2 ≤ V.card)
-    (hp : ∀ v ∈ V, 0 < v) :
+/-- The general bound, assuming the open comparison. -/
+theorem general_of_comparison (C : RowComparison) (h2 : 2 ≤ V.card) (hp : ∀ v ∈ V, 0 < v) :
     1/100000000000000 <
       volume.real {t ∈ Set.Icc (0:ℝ) 1 | ∀ v ∈ V,
         211/(400*V.card) < |(v:ℝ)*t - (round ((v:ℝ)*t) : ℝ)|} := by
   by_contra! h
-  obtain ⟨G, c, w, S, r, hr, hs⟩ := (almost_of_small h2 hp h).row_selection M
+  obtain ⟨G, c, w, S, r, hr, hs⟩ := (almost_of_small h2 hp h).row_selection
   exact C _ V G c w S r hr hs
 
 end LonelyRunner.Gain55

@@ -541,11 +541,11 @@
       },
       {
         "name": "LonelyRunner.Gain55.Almost.row_selection",
-        "scope": "a putative counterexample gives a selection on one of the 463 rows, given MixedFinite, the open computation of Section 10"
+        "scope": "a putative counterexample gives a selection on one of the 463 rows"
       },
       {
         "name": "LonelyRunner.Gain55.general_of_comparison",
-        "scope": "CONDITIONAL: the general bound assuming MixedFinite and the unproved comparison RowComparison of Sections 7 and 8"
+        "scope": "CONDITIONAL: the general bound assuming the unproved comparison RowComparison of Sections 7 and 8"
       },
       {
         "name": "LonelyRunner.Gain55.lattice_low",
@@ -612,12 +612,27 @@
         "scope": "(20a) for every size, given the cap in (7)"
       },
       {
-        "name": "LonelyRunner.Gain55.latticeBounds_of_finite",
-        "scope": "(20a), and (20b) given the finite computation of grids.cpp"
+        "name": "LonelyRunner.Gain55.latticeBounds",
+        "scope": "(20a) and (20b) for every size, without hypotheses"
+      },
+      {
+        "name": "LonelyRunner.Gain55.mixed_of_size",
+        "scope": "soundness of the table and the evaluation used for the finite sizes of (20b)"
+      },
+      {
+        "name": "LonelyRunner.Gain55.mixedSmall",
+        "scope": "the finite sizes of (20b), 9 through 2215 speeds"
+      },
+      {
+        "name": "LonelyRunner.Gain55.lattice_mixed_all",
+        "scope": "first line of (20b) for every size, given (6)"
+      },
+      {
+        "name": "LonelyRunner.Gain55.lattice_auxMixed_all",
+        "scope": "second line of (20b) for every size, given (7)"
       }
     ],
     "outside_scope": [
-      "finite computation behind (20b) for 17 to 2215 speeds",
       "cost distribution (31), (32) and the final inequality (34)",
       "comparison of (34) with the lower bound on the 463 parameter rows",
       "general contradiction without these hypotheses"
@@ -760,10 +775,10 @@
     ".gitattributes": "3131783d82f971e1a661deab7c0888410a6cdf225968b5a0989816e70a1878c6",
     ".gitignore": "0e1b71d3d7444178bd3d7bbe609f6b8876f068ed7d632113421fd235bb8087f8",
     "LICENSE": "db174ddfbb67d8e8e3fd7dcaf9ac8fb5c3d81899feb588032569351e2b56017d",
-    "README.md": "8203a0cc0f92ce00f44e5fcbb7733dd2ddd182a49c58297c5d5c19a79438b5f5",
+    "README.md": "9cb7a4936ffaf710f7c94143c33f6aea1efd6738ea124155042be15399a091d6",
     "docs/overlap.md": "6eb3e454684b665dda640238d7825f8a3b1b26d072afad389400a544e1f3f1c3",
     "docs/provenance.md": "0a9166feafb1e2bfa0a87ca73cd52ff6e7bcaf02138483a21dc94d1451c5c669",
-    "docs/referee-guide.md": "55d749670aca5b73067750b5d2acc9b8cf93e0da3772b0cbeeeeddb81109c296",
+    "docs/referee-guide.md": "4d29fc091524aee591b524c317b92fd03e6bb0324ae976175f1ce392bde89b41",
     "figures/pairing.svg": "3e26acda9afee1d1e9c9976c759bde85275efebb0b238fd7a756dc315d8b2c2d",
     "gain55.md": "c8ca701fd25b11951c4a7ce0377ef4ce7b2767dff2c142ee030a43fb22599de8",
     "gain55.pdf": "a480e6981833a9eb3d91028f98c370b22bfe6bcbb5aecd62e47345c7ad141c4f",
@@ -793,7 +808,7 @@
     "lean/DoubleGap/ShiftGrid.lean": "5cc432ace6acdc97067b1ea654b7297954316d3056d6606022188bef8ae45cd0",
     "lean/DoubleGap/ShiftMeasure.lean": "e218a395474598dcc0368384ea56b68b3089ab9693b90dd9b32b4e63915fee6b",
     "lean/DoubleGap/Tents.lean": "6c5c08af4f2edaf9bd9e355a2514b16777df7de8d2d15bbd9f9a75a7aa648994",
-    "lean/Gain55.lean": "beb0b3b380f5625979492a8c60531c1b70aaa8283186f36d1fc3ebe0dae0fab6",
+    "lean/Gain55.lean": "6571cecc915787e2f06ce95951f021e94b317e3f5548e883e65553b84f04bc59",
     "lean/Gain55/Arrange.lean": "627c6a7d44ea625b5ebf5354f1256d135d57ae40e7f4c23981b9ffa53eb954e3",
     "lean/Gain55/ArrangeCaps.lean": "1024523398890d233aa1ddcdaba982112cc94b674d412a7fd7acb7b5425465cd",
     "lean/Gain55/ArrangeCertJoint2.lean": "d5564b1e055aa40f38219e35dedd4352d1047434f48b60616809a8a2f7e01e5b",
@@ -864,6 +879,15 @@
     "lean/Gain55/LatticeMixedKernel.lean": "24cd350e931c69dd6a88e87d21876ceaa3dc31e37eeec9f325096403494dc475",
     "lean/Gain55/LatticeMixedMesh.lean": "6102bbf03a3236a32a3190f00a43bb875aed9d08d986300282b5b1ce79162bd8",
     "lean/Gain55/LatticeMixedMeshAux.lean": "ef036778577f233960f4285d7a5fb3e05f614f2a950658c83aa7bbd1387d6f76",
+    "lean/Gain55/LatticeMixedSize.lean": "d105a486b9c68535a40e92bb6272456692392e80e740a68583051ae92f12a32a",
+    "lean/Gain55/LatticeMixedSizeCheck.lean": "4d87a18c79bff5cda3eb8d78ae56d336940a0f32bfb00ac22ce6b07931b02d0c",
+    "lean/Gain55/LatticeMixedSizeCount.lean": "a56ae229a1929b60c09433346abafcf03b2b4c1328d54d34808c33614d14bd29",
+    "lean/Gain55/LatticeMixedSizeData.lean": "45f64751a964a380e014e736ed3f65d4855c0e85e257bd389da050cb2ac8ff71",
+    "lean/Gain55/LatticeMixedSizeEval.lean": "e1c7fdad3bc7de0e8759f9616b0eaba16b473f0a6cc2cd3216d37391d7ce0471",
+    "lean/Gain55/LatticeMixedSizeForm.lean": "95cf3431f0ecd0da1e97c5b6397acab7b3cf3af1306e1524bcd9140d0deef892",
+    "lean/Gain55/LatticeMixedSizeLanes.lean": "21acade28adf18bee38628f5a3d3ca4e7ef754393c1f797a4a66a23c1543aa3e",
+    "lean/Gain55/LatticeMixedSizeRunA.lean": "4f16ef658f1e1fea1c4237169d863fc161ab5c121eb3867e747341f83e381097",
+    "lean/Gain55/LatticeMixedSizeRunB.lean": "9a9a8d5261f0f012df0e8d191263abb1ce8c549ef0af24af4191dbcd64786247",
     "lean/Gain55/LatticeMixedTransport.lean": "51cea4f2f1d48c04cbe464a833b687f125f267e8d21c2d6c994645ef5af414d5",
     "lean/Gain55/LatticeMixedTree.lean": "79029f6fff95d09dd6714f229f1ee532517efac18cf844c072999a664acdc8c9",
     "lean/Gain55/LocalExpansion.lean": "4ca3fec654482db0c41e246c89d97f6aaaea4e778c3946a0d838abba0c7f0757",
@@ -884,7 +908,7 @@
     "lean/Gain55/Projection.lean": "8d55581faf60593fb9155bf6c1eb0042db9b09e03137f3826247f0814dd7ea5d",
     "lean/Gain55/Quadrature.lean": "439b62a704c65adde47b726b549eb15f442be98f3c696afdcaa0298fb18f20f9",
     "lean/Gain55/Rectangles.lean": "0bec0779cebd76ea663cf108602c556b8e4ff0d9edaea3e1de453348ea7b4bc1",
-    "lean/Gain55/Reduction.lean": "e3bf59c6b3e514bac710ecae17e6946bc0605f0c0c92ff1d8c2720c4126e04cd",
+    "lean/Gain55/Reduction.lean": "00b0f2b0dc10c9f0362f29ee3e1ba61f4b93877841405e6155deab823e74b5e3",
     "lean/Gain55/RowsCover.lean": "a2290a7832ee06420a01d35d3dbcabae0e764e863fb3f8ee487f515a71bd82ad",
     "lean/Gain55/RowsData.lean": "45cebaa2a0a3223991a3ac2d61d32a5e47c1ca442543b6c142ab6edee72fc0db",
     "lean/Gain55/RowsDefs.lean": "c392701cc5fd2268cfaa3d2a906c8fe73e612b4d2a00e1b5664c766334d54cab",
@@ -913,8 +937,8 @@
     "lean/LonelyRunner/Sawtooth.lean": "8c4c303d7bddf6c8749d783189cbee821f22e00e46f27c5302d91908341cf46c",
     "lean/LonelyRunner/SparseCertificate.lean": "759e29f42927ebf0eb0b3109dd6c5e552419f4789f5b38ace540e6e3524c6709",
     "lean/LonelyRunner/TwoRadius.lean": "e5d93254e0c4d5d89d9d97955f56ed61630425ad175d49f62d443345d3201330",
-    "lean/README.md": "d5ad2fe35312da20f3fb83770eaa8615d451a8cece2ac0210564dda515167c8b",
-    "lean/Verify.lean": "570dcbc842aeb4507ee6378ac7161f17f26a0ac008e14e3cf3b6a39f9f305f39",
+    "lean/README.md": "baa29c9cde2964f57f6e037771f2ad85546fa12814e64031bf083c27624f7300",
+    "lean/Verify.lean": "22a6f95f42b68a4bb8a09ff5a7c123e95c3265c65727f98e3595f5275e21c019",
     "lean/lake-manifest.json": "ea86b94d6c4b2f3e3de5f1d707304a512443a071e7ca731caab442bc37393c6a",
     "lean/lakefile.toml": "8bd4ed67cf3dd7e47f5f162b060f47c643c4f4233021e0919197919fd3588fad",
     "lean/lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
@@ -926,7 +950,7 @@
     "review/lattice_check.cpp": "76418b07f340dc513e56c0a17e1c7cc42e94bf40ebf3488433aceeaabc56b950",
     "review/profile_check.py": "148f7108db811f8d297e770ab489eb1cdf4914bf1f748a2a36b83e0ae84e2d2c",
     "scripts/build_paper.py": "6d61558b4021d5353541a2d511c832f3aebb8602d0ccdecf0160def5f6c9a126",
-    "scripts/check_package.py": "b8076209b790b913a6676da4159ce48059ea6ac3f7146b3bcc7f4aa97b2edcd5",
+    "scripts/check_package.py": "8ac540ad6a29bd29537c7cca3d6340dbe12be236f50ba5b693ba05a0dad74abe",
     "scripts/generate_arrange.py": "c1042e079fbc7ddf14248a0774ee99680a11a8f2add0f80b693cafd82375edc8",
     "scripts/generate_caps.py": "d1abeca0f90f021b6f16f7be39291bfddd0807b9afbed710cbd2f29f468fc476",
     "scripts/generate_profiles.py": "a404d1df2a937bd602860e5bc9b4d6156adba0507b659ec20ee22dfcfa64a86e",

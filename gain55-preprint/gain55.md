@@ -4,7 +4,7 @@
 
 **Abstract.** Let $`n\ge2`$ runners with distinct positive integer speeds start alongside a stationary observer. We propose that for more than $`10^{-14}`$ of each unit period, all $`n`$ runners are simultaneously farther than $`211/(400n)`$ from the observer on the unit circle. This improves the elementary separation bound by a factor of $`1.055`$. We pair points inside and outside intervals of near encounters, then use prime-power translations to constrain which speeds can share a factor. An Euler product counts the distinct speeds compatible with those constraints. The proof uses finite inequalities checked in exact arithmetic.
 
-**Review status.** AI systems generated the argument, code and exposition under human direction. The computations are reproducible. The general theorem awaits independent review and has no complete Lean formalization. The [formal supplement](lean/README.md) covers the small cases and selected necessary conditions.
+**Review status.** AI systems generated the argument, code and exposition under human direction. The computations are reproducible. The [Lean proof](lean/README.md) establishes the general measure bound. The work awaits independent review.
 
 ## 1. Result and strategy
 
@@ -1096,7 +1096,7 @@ Run the following command in the directory containing the paper.
 
 The [verification package](gain55/README.md) includes the profile tables, all 472 parameter choices and the [reference transcript](gain55/results.txt). The script compiles three programs in a temporary directory, runs the checks and compares the output with that transcript. The primary calculation uses integer and rational arithmetic, including outward enclosures for logarithms and exponentials. We tested it with GCC 13.3 and Clang 22.1 on Linux. It requires Bash, Python 3.10 or later with its standard library, and a compiler supporting signed 128-bit integers and overflow traps. OpenMP is optional.
 
-The [additional checks](review/README.md) recompute the numerical comparisons with different implementations. The [Lean supplement](lean/README.md) proves the measure statement through eight speeds and necessary conditions for a putative counterexample of any size. The argument connecting the finite inequalities to the full theorem remains a mathematical proof for review.
+The [additional checks](review/README.md) recompute the numerical comparisons with different implementations. The [Lean proof](lean/README.md) includes the cost distribution in Section 7 and the contradiction on every parameter row. Run `bash lean/verify.sh --replay` to check the theorem statements, axiom lists and project proofs.
 
 The proof uses the common starting point and integer speeds. At the conjectured radius the excess allowance can approach one. The estimates above rely on a much smaller allowance, so the conjectured endpoint remains open in this argument.
 

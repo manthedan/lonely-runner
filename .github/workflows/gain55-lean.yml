@@ -1,8 +1,8 @@
-name: Verify the partial 5.5% Lean proof
+name: Verify the 5.5% Lean proof
 
 on:
   push:
-    branches: [main, formalize-gain55]
+    branches: [main, formalize-gain55, formalize-gain55-close34]
     paths:
       - "gain55-preprint/**"
       - ".github/workflows/gain55-lean.yml"
@@ -22,7 +22,7 @@ permissions:
 jobs:
   gain55:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       LEAN_NUM_THREADS: "2"
     steps:
@@ -35,6 +35,16 @@ jobs:
         run: python3 gain55-preprint/scripts/check_package.py
       - name: Compare Lean subdivision with all 472 parameter rows
         run: python3 gain55-preprint/scripts/generate_rectangles.py --check
+      - name: Compare Lean profile tables with data.py
+        run: python3 gain55-preprint/scripts/generate_profiles.py --check
+      - name: Compare Lean prime caps with the scalar certificate
+        run: python3 gain55-preprint/scripts/generate_caps.py --check
+      - name: Compare Lean parameter rows with boxes.txt
+        run: python3 gain55-preprint/scripts/generate_rows.py --check
+      - name: Compare Lean kernel certificates with their stored trees
+        run: python3 gain55-preprint/scripts/generate_arrange.py --check
+      - name: Compare Lean certificates for the primes up to 2048 with their generator
+        run: python3 gain55-preprint/scripts/generate_scalar_local.py --check
       - name: Install Elan
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:

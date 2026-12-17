@@ -9,12 +9,14 @@ The question for review is whether the reductions below prove the claimed measur
 | Step | Input | Output | Where to check |
 |---|---|---|---|
 | §2 | Assume uncovered measure $`\delta\le 10^{-14}`$ | Excess $`0.055+\delta`$, charge identities (1), $`n\ge9`$ | [Small cases](../lean/Gain55/Small.lean) and [accounting](../lean/Gain55/Setup.lean) |
-| §§3 and 9 | Interval tests (4), exterior estimates (36)–(38), finite line arrangements | Error (4a), symmetric lower bound (5), kernel bounds (6), (7), (16), (18) | [Profiles](../gain55/profiles.py) and [bounded regions](../gain55/profiles.cpp) |
+| §§3 and 9 | Interval tests (4), exterior estimates (36)–(38), finite line arrangements | Error (4a), symmetric lower bound (5), kernel bounds (6), (7), (16), (18) | [Profiles](../gain55/profiles.py), [bounded regions](../gain55/profiles.cpp) and the [Lean proofs](../lean/README.md#interval-pairing-and-profile-estimates) of all these steps |
 | §4 | Translate by units modulo prime powers | A common divisor on most speeds, residual charge (11), shift bounds (10) and (13) | [Formal statement](../lean/Gain55.lean) and [second proof of (13)](overlap.md) |
 | §5 | Pairing at selected centers and the shift bounds | Caps $`\alpha_p`$ on weighted prime multiples | `joint`, `unselected` and `pcap` in [scalar.py](../gain55/scalar.py) |
 | §§6 and 10 | Profile bounds on the integers after division | Low and mixed estimates (20a,b), $`h>1/2`$, $`\ell<0.46`$, weighted graph bound (26) | [Low rows](../gain55/low.cpp), [mixed rows](../gain55/grids.cpp), `prelim` in [scalar.py](../gain55/scalar.py) |
-| §7 | Select a subset of high speeds, pay for each pair with shared prime powers | Euler product bound (34) | Written argument, especially (30), (31) and (33) |
+| §7 | Select a subset of high speeds, pay for each pair with shared prime powers | Euler product bound (34) | [Pair prices](../lean/Gain55/LocalCost.lean), [cost summation and tilts](../lean/Gain55/ProductBound.lean), [Euler comparison](../lean/Gain55/EulerProduct.lean) |
 | §8 | Lower bound (29), upper bound (34), parameter choices | Contradiction on every rectangle | [Parameters](../gain55/boxes.txt), [primary checks](../gain55/scalar.py), [Arb recheck](../review/arb_check.py) |
+
+The [Lean proof](../lean/README.md#general-bound) applies (34) to the selection on each of the 463 nonempty rows. [Verify.lean](../lean/Verify.lean) checks the measure statement for arbitrary finite sets of at least two positive integer speeds and guards the axiom lists of `productBound` and `general`.
 
 ## Points worth trying to break
 

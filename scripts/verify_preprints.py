@@ -20,6 +20,7 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "zero-sums/check.py": ([], ["Small cube counts and all 560 triples of omissions at order 16 passed.", "Order 64 and the three-omission formula passed.", "Entropy comparisons and rotation bounds passed.", "Projection multiplicities and long cyclic tuple checks passed."]),
     "two-groups/check.py": ([], ["quaternion passed", "All signed extrema and pair profiles passed."]),
     "group-cubes/check.py": ([], ["Link thresholds and quotient supports passed.", "All 603 quotient triples passed."]),
     "even-cubes/check.py": ([], ["Projection and profile inequalities passed.", "The weighted integral is less than 0.24."]),

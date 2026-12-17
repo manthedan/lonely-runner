@@ -1,8 +1,8 @@
-name: Verify the partial 5.5% Lean proof
+name: Verify the 5.5% Lean proof
 
 on:
   push:
-    branches: [main, formalize-gain55]
+    branches: [main, formalize-gain55, formalize-gain55-close34]
     paths:
       - "gain55-preprint/**"
       - ".github/workflows/gain55-lean.yml"

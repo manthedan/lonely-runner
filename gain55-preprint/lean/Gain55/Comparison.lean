@@ -1,13 +1,9 @@
+import Gain55.ProductBound
 import Gain55.Reduction
 import Gain55.ScalarLocal
 import Gain55.ScalarVolume
 
-/-!
-The end of the argument. `ProductBound` is the inequality (34) of the paper, for the selections of
-`Almost.row_selection`. It is not proved here. With (35) and the numerical comparison of Section 8,
-which are proved, it contradicts (29). Since `general_of_product` assumes (34), it is not a proof of
-the general bound.
--/
+/-! The selected set satisfies (34). The scalar comparison and (35) then contradict (29). -/
 
 open MeasureTheory Finset
 noncomputable section
@@ -15,7 +11,7 @@ namespace LonelyRunner.Gain55
 
 variable {n : ℝ} {V : Finset ℕ}
 
-/-- The inequality (34), an open hypothesis: for every selection on a row, every finite set Q of
+/-- The inequality (34) for the row data: for every selection on a row, every finite set Q of
 primes above P_s that contains those dividing a selected integer, and all upper bounds ω on Ω_p(s)
 at the mass s of the selection. The left side is T(𝓗 - 𝓑 - λs). -/
 def ProductBound : Prop :=
@@ -28,6 +24,51 @@ def ProductBound : Prop :=
         (highEdge mainF n) S ≤
       selMass n w S*(Real.log (r.params.volume r.tilt r.cap/selMass n w S) -
         r.params.T*r.params.lam) + r.residualSum + ∑ p ∈ Q, ω p
+
+/-- The high graph on the selected vertices satisfies the hypotheses of (31). -/
+private theorem selected_edges {G : ℕ} {S : Finset ℕ} (hn : 0 < n)
+    (hS : S ⊆ highQuotients n V G) (hu : ∀ u ∈ S, 0 < u) :
+    EdgeBounds n (highEdge mainF n) S := by
+  have pos (u : ℕ) (h : u ∈ S) := (mem_filter.mp (hS h)).2
+  refine ⟨fun _ _ _ _ => highEdge_nonneg _ _ _ _,
+    fun u h v h' => (highEdge_mem mainBounds hn (hu u h) (hu v h')).2,
+    fun u h v h' hf => (highEdge_pos mainBounds hn (pos u h) (pos v h') hf).1, ?_, ?_⟩
+  · intro u h v h' hf
+    rw [Nat.cast_max, div_lt_iff₀ hn]
+    linarith [(highEdge_pos mainBounds hn (pos u h) (pos v h') hf).2.1]
+  · intro u h v h' hm
+    rw [Nat.cast_max, le_div_iff₀ hn] at hm
+    rcases le_or_gt (highEdge mainF n u v) 0 with hf|hf
+    · linarith
+    exact ((highEdge_pos mainBounds hn (pos u h) (pos v h') hf).2.2
+      (by linarith)).trans (by norm_num)
+
+/-- Identify the graph penalty with the Euler parameters of the row. -/
+private theorem penalty_eq (n : ℝ) (V : Finset ℕ) (G : ℕ) (E : EulerParams) :
+    highPenalty n V G E.Y E.Ps E.ell = E.penalty n (lowPrimeMass n V G) := by
+  have hp : (range (E.Ps+1)).filter Nat.Prime = E.smallPrimes := by
+    ext p
+    rw [mem_filter, mem_range, EulerProduct.mem_smallPrimes]
+    rw [Nat.lt_succ_iff, and_comm]
+  funext u
+  rw [highPenalty, hp, cutoffRho_eq]
+  rfl
+
+/-- Inequality (34) for every selection produced by the reduction. -/
+theorem productBound : ProductBound := by
+  intro n V G c w S r _ H Q ω hQ hd hω
+  have hn := H.almost.nz
+  have hS := H.selection.subset
+  have hu (u : ℕ) (h : u ∈ S) : 0 < u :=
+    (H.almost.quotient_pos (mem_filter.mp (hS h)).1).1
+  have hc := H.selection.cost r.params.d0 (by linarith [H.facts.valid.d0_gt])
+  rw [show cutoffRho r.Y r.Ps = r.params.reserve from cutoffRho_eq r.params] at hc
+  rw [show highPenalty n V G r.Y r.Ps r.params.ell =
+    r.params.penalty n (lowPrimeMass n V G) from penalty_eq n V G r.params]
+  exact EulerProduct.product_estimate H.facts.valid hn (selected_edges hn hS hu) hu
+    (fun u h => H.selection.unit u (hS h)) H.selection.mass_pos
+    (fun p _ => H.almost.highGraph_prime_nonneg G p) H.caps hc hQ hd hω
+    r.tilt (fun p => by unfold BoxRow.tilt; positivity)
 
 /-- The numerical comparison of Section 8 on each of the 463 rows. -/
 theorem scalarOK : ∀ r ∈ boxRows, ¬ r.Excluded → r.ScalarOK :=
@@ -80,5 +121,12 @@ theorem general_of_product (P : ProductBound) (h2 : 2 ≤ V.card) (hp : ∀ v �
       volume.real {t ∈ Set.Icc (0:ℝ) 1 | ∀ v ∈ V,
         211/(400*V.card) < |(v:ℝ)*t - (round ((v:ℝ)*t) : ℝ)|} :=
   general_of_comparison (rowComparison_of P) h2 hp
+
+/-- The general 5.5% bound for every finite set of at least two positive speeds. -/
+theorem general (h2 : 2 ≤ V.card) (hp : ∀ v ∈ V, 0 < v) :
+    1/100000000000000 <
+      volume.real {t ∈ Set.Icc (0:ℝ) 1 | ∀ v ∈ V,
+        211/(400*V.card) < |(v:ℝ)*t - (round ((v:ℝ)*t) : ℝ)|} :=
+  general_of_product productBound h2 hp
 
 end LonelyRunner.Gain55

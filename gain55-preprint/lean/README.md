@@ -1,6 +1,6 @@
-# Partial Lean supplement
+# Lean proof of the 5.5 percent gain
 
-[Gain55.lean](Gain55.lean) proves the measure bound through eight speeds. For larger sets the package proves intermediate results, including the interval pairing inequalities (4) with the transported error (4a), their sums (5) and (15), the shift identity (9), the passage from kernel bounds to the prime caps in (26), the profile bounds (6), (7), (16) and (18), the lattice estimates (20a) and (20b), the Euler product comparison (33), coverage of the parameter domain and the scalar comparison of Section 8. The general 5.5% theorem remains open in Lean.
+[Gain55.lean](Gain55.lean) exports `LonelyRunner.Gain55.general`. For every finite set of at least two distinct positive integer speeds, the measure of times in the unit interval when every runner has distance strictly greater than $`211/(400n)`$ from the observer is strictly greater than $`10^{-14}`$.
 
 ## Small cases and necessary conditions
 
@@ -41,7 +41,7 @@
 * [Caps at 2, 3, 5 and 7](Gain55/PrimeJoint.lean) derive (17) from the kernel bounds (16) and bound $`q-C`$ by concavity from eight strict inequalities. [PrimeCapRows](Gain55/PrimeCapRows.lean) decides these inequalities in rational arithmetic for all 224 pairs of a prime and a strip in [boxes.txt](../gain55/boxes.txt). Together with (19) this gives the second inequality of (26) at every prime. `Almost.weighted_caps` states it under the small-hole hypothesis alone. Run `python3 scripts/generate_caps.py --check` to compare the proposed caps.
 * [Weighted divisibility](Gain55/WeightedDivisibility.lean) proves (14), transfers a prime-power cap to the second part of (26), and constructs the high weights from (11). It also gives the coarse cap.
 * `graph_selection` derives the first part of (26) and (29) given the unweighted estimate and (28). `selected_bounds` combines this with (30) and the finite logarithm step of (33) for the same positive-mass subset.
-* `LonelyRunner.Gain55.exists_selection` supplies a maximizing subset. `LonelyRunner.Gain55.selection_cost_profile` proves (30) for a maximizing subset with the Section 6 penalty and cutoff. The weights, edge function and small-prime data are parameters. This does not prove the later Euler product bound.
+* `LonelyRunner.Gain55.exists_selection` supplies a maximizing subset. `LonelyRunner.Gain55.selection_cost_profile` proves (30) for a maximizing subset with the Section 6 penalty and cutoff. The weights, edge function and small-prime data are parameters.
 * `pair_cost` proves the prime-factor summation in (31) assuming the local price bounds and the single-prime estimate. `small_prime` proves the small-prime inequality used in (32). `log_comparison` proves the final step of (33) given the finite exponential sum estimate.
 * [Small-prime sum](Gain55/Discount.lean) bounds the Section 6 discount and sums the small-prime estimate of (32) using the transferred caps.
 * [Local expansion](Gain55/LocalExpansion.lean) bounds a small-prime factor by a telescoping sum. Its coefficients decrease with position under the stated price hypotheses. [Divisor comparison](Gain55/DivisorComparison.lean) proves the sum–integral step and derives the finite form of (33) given a pointwise divisor expansion and an integral bound.
@@ -53,15 +53,13 @@
 * [Parameter rows](Gain55/RowsCover.lean) check the ten integers of every row of [boxes.txt](../gain55/boxes.txt) in rational arithmetic. `rows_cover` gives a row with (27), (28), (29) and the conditions at 2048 for (35) at every point of the domain, assuming the first bound of (22). Exactly nine rows have an empty interval for $`s`$. Run `python3 scripts/generate_rows.py --check` to compare the rows. The other 463 rows are treated next.
 * [Scalar comparison](Gain55/ScalarDefs.lean) is the calculation of Section 8 on these 463 rows. [ScalarVolume](Gain55/ScalarVolume.lean) bounds the integral $`Z_0`$ of (33) and the residual terms by step functions and summation by parts. [ScalarLocal](Gain55/ScalarLocal.lean) bounds the contribution of every prime $`P_s<p\le2048`$ at all masses $`s`$ of the row. Together with (35) the right side of (34) is below $`Tb_0`$ on each row. The kernel checks all inequalities in integers. `generate_scalar_volume.py` and `generate_scalar_local.py` in [scripts](../scripts/) wrote the hints, which need no trust.
 
-## What remains
+## General bound
 
-[Reduction](Gain55/Reduction.lean) combines these results. [Comparison](Gain55/Comparison.lean) adds (35) and the scalar comparison. `general_of_product` is the general bound under one hypothesis, `ProductBound`, so it is not a proof of the 5.5% theorem.
+[Reduction](Gain55/Reduction.lean) produces a selection on a parameter row from the small-measure hypothesis. [LocalCost](Gain55/LocalCost.lean) proves (31), including the case of a single prime divisor of the gcd. [ProductBound](Gain55/ProductBound.lean) sums (31) over ordered pairs of multiples and uses (30) to pay for the heights. For large primes the first endpoint bounds the minimum, and the cap on multiples pays for the price above the first increment. This gives the cost estimate (32). Choosing a tilt for each actual mass of multiples and applying (33) gives (34).
 
-`ProductBound` is the inequality (34) for the selected sets that `Almost.row_selection` provides. In the paper it follows from (31), (32) and (33). In Lean, (33) is proved. The cost bounds (31) and (32) and the step from them to (34) are open.
+[Comparison](Gain55/Comparison.lean) proves `productBound : ProductBound` for these selections. The scalar bounds and (35) now contradict (29). Applying `general_of_product` to `productBound` gives the unconditional theorem `general`.
 
-## Scope and replay
-
-There is no Lean proof here of the contradiction for all sizes. The cost distribution (31) and (32) and the inequality (34) remain open in Lean.
+## Replay
 
 From the package root with Lean 4.34.0 available through elan, run
 

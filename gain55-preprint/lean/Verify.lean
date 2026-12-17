@@ -9,10 +9,27 @@ example {V : Finset ℕ} (h2 : 2 ≤ V.card) (h8 : V.card ≤ 8) (hp : ∀ v ∈
         211/(400*V.card) < |(v:ℝ)*t - (round ((v:ℝ)*t) : ℝ)|} :=
   up_to_eight h2 h8 hp
 
+-- Check (34) and the general theorem without a product hypothesis or upper size limit.
+example : ProductBound := productBound
+
+example {V : Finset ℕ} (h2 : 2 ≤ V.card) (hp : ∀ v ∈ V, 0 < v) :
+    1/100000000000000 <
+      volume.real {t ∈ Set.Icc (0:ℝ) 1 | ∀ v ∈ V,
+        211/(400*V.card) < |(v:ℝ)*t - (round ((v:ℝ)*t) : ℝ)|} :=
+  general h2 hp
+
 -- No external decision procedure or additional axiom is used.
 /-- info: 'LonelyRunner.Gain55.up_to_eight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LonelyRunner.Gain55.up_to_eight
+
+/-- info: 'LonelyRunner.Gain55.productBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.productBound
+
+/-- info: 'LonelyRunner.Gain55.general' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.general
 
 /-- info: 'LonelyRunner.Gain55.necessary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

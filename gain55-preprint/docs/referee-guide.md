@@ -13,10 +13,10 @@ The question for review is whether the reductions below prove the claimed measur
 | §4 | Translate by units modulo prime powers | A common divisor on most speeds, residual charge (11), shift bounds (10) and (13) | [Formal statement](../lean/Gain55.lean) and [second proof of (13)](overlap.md) |
 | §5 | Pairing at selected centers and the shift bounds | Caps $`\alpha_p`$ on weighted prime multiples | `joint`, `unselected` and `pcap` in [scalar.py](../gain55/scalar.py) |
 | §§6 and 10 | Profile bounds on the integers after division | Low and mixed estimates (20a,b), $`h>1/2`$, $`\ell<0.46`$, weighted graph bound (26) | [Low rows](../gain55/low.cpp), [mixed rows](../gain55/grids.cpp), `prelim` in [scalar.py](../gain55/scalar.py) |
-| §7 | Select a subset of high speeds, pay for each pair with shared prime powers | Euler product bound (34) | Written argument, especially (30), (31) and (33) |
+| §7 | Select a subset of high speeds, pay for each pair with shared prime powers | Euler product bound (34) | [Pair prices](../lean/Gain55/LocalCost.lean), [cost summation and tilts](../lean/Gain55/ProductBound.lean), [Euler comparison](../lean/Gain55/EulerProduct.lean) |
 | §8 | Lower bound (29), upper bound (34), parameter choices | Contradiction on every rectangle | [Parameters](../gain55/boxes.txt), [primary checks](../gain55/scalar.py), [Arb recheck](../review/arb_check.py) |
 
-For larger sets Lean also proves (14)–(30), (33), (35) and the scalar comparison of §8 on the 463 rectangles where the interval for $`s`$ is nonempty. It does not prove the bounds (31), (32) and (34). The [Lean supplement](../lean/README.md#what-remains) states (34) as the one open hypothesis.
+The [Lean proof](../lean/README.md#general-bound) applies (34) to the selection on each of the 463 nonempty rows. [Verify.lean](../lean/Verify.lean) checks the measure statement for arbitrary finite sets of at least two positive integer speeds and guards the axiom lists of `productBound` and `general`.
 
 ## Points worth trying to break
 

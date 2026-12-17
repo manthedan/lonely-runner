@@ -23,6 +23,8 @@ STATEMENTS = {
     },
     GAIN: {
         "LonelyRunner.Gain55.up_to_eight": "a3d3bf59a68ce96d0a58095ff2493dd4c431a45deb740712acd8e39e2bea5369",
+        "LonelyRunner.Gain55.productBound": "9e18e52f9a9877c3e9cace72221bf265f9e1f1a9684e1b64a2ee1b2e0c5a0e02",
+        "LonelyRunner.Gain55.general": "5d6729c74ae0d78b0f52223e317773bfa9ef853ac97cca179c2c82de4030be6b",
     },
 }
 

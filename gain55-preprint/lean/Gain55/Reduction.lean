@@ -6,12 +6,8 @@ import Gain55.LatticeMixedSize
 import Gain55.RowsCover
 import Mathlib.Algebra.Order.Floor.Semifield
 
-/-!
-A conditional form of the general theorem. The profile bounds (6), (7), (16) and (18) and the
-lattice estimates (20a) and (20b) are theorems. `RowComparison` is the remaining step of the paper:
-the inequality (34) and its comparison with b₀ on the 463 rows. Comparison.lean derives it from
-(34) alone, which is not proved. So `general_of_comparison` is not a proof of the general bound.
--/
+/-! Reduction to a selection on one of the parameter rows. Comparison.lean
+proves the required row comparison using (34), (35) and the scalar bounds. -/
 
 open MeasureTheory Finset
 noncomputable section

@@ -23,7 +23,7 @@ done
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 lean --version
 if [[ "$cache" == yes ]]; then
-  # Fetch just the transitive dependencies used by the partial proof.
+  # Fetch just the transitive dependencies used by the proof.
   modules=()
   while IFS= read -r module; do
     modules+=("$module")
@@ -38,7 +38,7 @@ fi
 
 lake build
 lake env lean Verify.lean
-echo "The partial 5.5% proof passed the axiom checks."
+echo "The 5.5% proof passed the axiom checks."
 case "$replay" in
   --replay) lake env leanchecker -v LonelyRunner DoubleGap Gain55 ;;
   --fresh) lake env leanchecker -v --fresh Gain55 ;;

@@ -128,16 +128,12 @@ import Gain55.ScalarLocalTable
 import Gain55.ScalarLocalChecksA
 import Gain55.ScalarLocalChecksB
 import Gain55.ScalarLocal
+import Gain55.LocalCost
+import Gain55.ProductBound
 import Gain55.Comparison
 
-/-!
-Partial formal companion for the 5.5 percent computational preprint.
-
-The conclusion for at most eight speeds is unconditional. For larger sets
-we prove necessary conditions for a putative counterexample. The inequality (34)
-is still open. In Gain55/Comparison.lean it is the one hypothesis of a conditional
-general bound.
--/
+/-! Lean proof of the 5.5 percent gain. The unconditional measure bound is
+`LonelyRunner.Gain55.general` in Gain55/Comparison.lean. -/
 
 open MeasureTheory
 noncomputable section

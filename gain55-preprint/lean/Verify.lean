@@ -341,3 +341,31 @@ example {V : Finset ℕ} (h2 : 2 ≤ V.card) (h8 : V.card ≤ 8) (hp : ∀ v ∈
 /-- info: 'LonelyRunner.Gain55.general_of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LonelyRunner.Gain55.general_of_comparison
+
+/-- info: 'LonelyRunner.Gain55.lattice_low' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.lattice_low
+
+/-- info: 'LonelyRunner.Gain55.lowFinite_small' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.lowFinite_small
+
+/-- info: 'LonelyRunner.Gain55.mixed_transport' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.mixed_transport
+
+/-- info: 'LonelyRunner.Gain55.mixedContinuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.mixedContinuous
+
+/-- info: 'LonelyRunner.Gain55.lattice_mixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.lattice_mixed
+
+/-- info: 'LonelyRunner.Gain55.lattice_auxMixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.lattice_auxMixed
+
+/-- info: 'LonelyRunner.Gain55.mixedFinite_small' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.mixedFinite_small

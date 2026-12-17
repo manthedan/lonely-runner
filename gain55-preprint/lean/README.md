@@ -21,10 +21,16 @@
 
 ## High speeds
 
-* [HighDefs](Gain55/HighDefs.lean) states the bounds (6) and (7) and the lattice estimates (20a) and (20b) as propositions. They are hypotheses of the results below and are not proved here.
+* [HighDefs](Gain55/HighDefs.lean) states the bounds (6) and (7) and the lattice estimates (20a) and (20b) as propositions. The results of Section 6 take them as hypotheses.
 * [Mass of the high speeds](Gain55/HighMass.lean) proves (21), both bounds of (22), the cutoffs $`h>1/2`$ and $`\ell<0.46`$ and the lower bound on $`z`$ used in Section 8. The hypotheses are the small hole, the divisor of Section 4, (7), (20a) and the auxiliary line of (20b).
 * [The graph on the high integers](Gain55/HighGraph.lean) proves (23) without hypotheses in [HighGraphRow](Gain55/HighGraphRow.lean), and (24), (25) and the edge inequality before (26) from (6) and (20b). `Almost.high_selection` gives the weights and the selected set with (26), (29) and (30), assuming (28) for one column of (20b).
 * [HighEntry](Gain55/HighEntry.lean) adds the prime caps of [boxes.txt](../gain55/boxes.txt) for the same set. Beyond the small hole and (28) it assumes exactly (6), (7), (16), (18), (20a) and (20b).
+
+## Lattice estimates
+
+* [LatticeLow](Gain55/LatticeLow.lean) proves (20a) for every size from two integer comparisons, `LowFinite` for 9 through 2215 speeds and `LowContinuous` for $`N\ge2100`$. [LatticeLowDefs](Gain55/LatticeLowDefs.lean) defines them following [low.cpp](../gain55/low.cpp). The kernel checks the sizes 9 through 20.
+* [LatticeMixed](Gain55/LatticeMixed.lean) proves both lines of (20b) for every size from `MixedFinite` and `MixedContinuous`, which follow [grids.cpp](../gain55/grids.cpp) in [LatticeMixedDefs](Gain55/LatticeMixedDefs.lean). [LatticeMixedMeshAux](Gain55/LatticeMixedMeshAux.lean) proves `MixedContinuous` in the kernel with a block subdivision, so (20b) holds for $`N\ge2100`$ given (6) and (7). `MixedFinite` is checked for 9 through 16 speeds.
+* `LowFinite`, `LowContinuous` and `MixedFinite` remain hypotheses. Compiled programs evaluate all three to true, which is not a Lean proof.
 
 ## Divisibility, selection and the Euler product
 
@@ -48,12 +54,12 @@
 
 [Reduction](Gain55/Reduction.lean) combines these results. `general_of_comparison` is the general bound under two hypotheses, so it is not a proof of the 5.5% theorem.
 
-* `ProfileInputs` consists of (6), (7), (16), (18), (20a) and (20b). Outside the bounded boxes the first four are proved.
+* `ProfileInputs` consists of (6), (7), (16) and (18), which are proved outside the bounded boxes, and the computations `LowFinite`, `LowContinuous` and `MixedFinite`.
 * `RowComparison` says that none of the 463 rows admits a selected set with the properties proved in `Almost.row_selection`. In the paper this follows from (31) through (35) and the scalar calculation of Section 8. In Lean, (33) and (35) are proved. The bounds (31) and (32), the inequality (34) and the calculation are open.
 
 ## Scope and replay
 
-There is no Lean proof here of the contradiction for all sizes. The numerical profile bounds inside the bounded boxes, the lattice estimates (20a) and (20b), the cost distribution (31) and (32), the inequality (34) and its numerical comparison on the parameter rows remain open in Lean.
+There is no Lean proof here of the contradiction for all sizes. The numerical profile bounds inside the bounded boxes, the three lattice computations above, the cost distribution (31) and (32), the inequality (34) and its numerical comparison on the parameter rows remain open in Lean.
 
 From the package root with Lean 4.34.0 available through elan, run
 

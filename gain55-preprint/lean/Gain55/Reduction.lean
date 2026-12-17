@@ -1,4 +1,6 @@
 import Gain55.HighEntry
+import Gain55.LatticeLow
+import Gain55.LatticeMixedMeshAux
 import Gain55.RowsCover
 import Mathlib.Algebra.Order.Floor.Semifield
 
@@ -16,13 +18,21 @@ open DoubleGap DoubleGap.CommonShift
 
 variable {n : ℝ} {V : Finset ℕ}
 
-/-- The numerical estimates (6), (7), (16), (18), (20a) and (20b). -/
+/-- The profile bounds (6), (7), (16) and (18), and the integer computations of Section 10 behind
+(20a) and (20b) that are not carried out in Lean. -/
 structure ProfileInputs : Prop where
   main : MainBounds mainF
   aux : AuxBounds auxF
   joint : ∀ t ∈ jointTables, t.Bounds
   large : ∀ t ∈ largeTables, t.Bounds
-  lattice : LatticeBounds mainF auxF
+  lowFinite : LowFinite
+  lowContinuous : LowContinuous
+  mixedFinite : MixedFinite
+
+/-- The lattice estimates (20a) and (20b) from the three computations. -/
+theorem ProfileInputs.lattice (N : ProfileInputs) : LatticeBounds mainF auxF :=
+  latticeBounds_of_low N.mixedFinite N.main N.aux
+    (lattice_low N.lowFinite N.lowContinuous N.aux)
 
 /-- What Sections 2 to 6 and the choice of a row provide for a putative counterexample: weights w
 on the high integers and a selected set S with (26), (29) and (30), the caps α_p of the row, its

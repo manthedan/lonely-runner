@@ -51,6 +51,21 @@ import Gain55.RowsGeometry
 import Gain55.RowsValid
 import Gain55.RowsCover
 import Gain55.Reduction
+import Gain55.LatticeLowDefs
+import Gain55.LatticeLowBasic
+import Gain55.LatticeLowFinite
+import Gain55.LatticeLowCells
+import Gain55.LatticeLowTransport
+import Gain55.LatticeLow
+import Gain55.LatticeMixedDefs
+import Gain55.LatticeMixedKernel
+import Gain55.LatticeMixedFinite
+import Gain55.LatticeMixedTransport
+import Gain55.LatticeMixed
+import Gain55.LatticeMixedChecks
+import Gain55.LatticeMixedTree
+import Gain55.LatticeMixedMesh
+import Gain55.LatticeMixedMeshAux
 
 /-!
 Partial formal companion for the 5.5 percent computational preprint.

@@ -111,6 +111,13 @@ GAIN_AXIOM_ONLY = (
     "rows_cover",
     "Almost.row_selection",
     "general_of_comparison",
+    "lattice_low",
+    "lowFinite_small",
+    "mixed_transport",
+    "mixedContinuous",
+    "lattice_mixed",
+    "lattice_auxMixed",
+    "mixedFinite_small",
 )
 
 

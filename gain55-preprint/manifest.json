@@ -541,16 +541,44 @@
       },
       {
         "name": "LonelyRunner.Gain55.Almost.row_selection",
-        "scope": "a putative counterexample gives a selection on one of the 463 rows, given (6), (7), (16), (18), (20a) and (20b)"
+        "scope": "a putative counterexample gives a selection on one of the 463 rows, given ProfileInputs: (6), (7), (16), (18) and the open computations of Section 10"
       },
       {
         "name": "LonelyRunner.Gain55.general_of_comparison",
-        "scope": "CONDITIONAL: the general bound assuming (6), (7), (16), (18), (20a), (20b) and the unproved comparison RowComparison of Sections 7 and 8"
+        "scope": "CONDITIONAL: the general bound assuming ProfileInputs and the unproved comparison RowComparison of Sections 7 and 8"
+      },
+      {
+        "name": "LonelyRunner.Gain55.lattice_low",
+        "scope": "(20a) for every size, given the two integer computations of low.cpp and the cap in (7)"
+      },
+      {
+        "name": "LonelyRunner.Gain55.lowFinite_small",
+        "scope": "the computation of low.cpp for 9 through 20 speeds"
+      },
+      {
+        "name": "LonelyRunner.Gain55.mixed_transport",
+        "scope": "transport of a sum over coprime pairs to an integral in Section 10"
+      },
+      {
+        "name": "LonelyRunner.Gain55.mixedContinuous",
+        "scope": "the computation of grids.cpp for the scales N >= 2100, all five columns"
+      },
+      {
+        "name": "LonelyRunner.Gain55.lattice_mixed",
+        "scope": "first line of (20b) for every size, given (6) and the finite computation of grids.cpp"
+      },
+      {
+        "name": "LonelyRunner.Gain55.lattice_auxMixed",
+        "scope": "second line of (20b) for every size, given (7) and the finite computation of grids.cpp"
+      },
+      {
+        "name": "LonelyRunner.Gain55.mixedFinite_small",
+        "scope": "the computation of grids.cpp for 9 through 16 speeds"
       }
     ],
     "outside_scope": [
       "bounds (6), (7), (16), (18) inside the bounded boxes of Section 9",
-      "lattice estimates (20a), (20b)",
+      "finite computations behind (20a) and (20b) for sizes up to 2215, and the computation of (20a) at mesh 1/2100",
       "cost distribution (31), (32) and the final inequality (34)",
       "comparison of (34) with the lower bound on the 463 parameter rows",
       "general contradiction without these hypotheses"
@@ -726,7 +754,7 @@
     "lean/DoubleGap/ShiftGrid.lean": "5cc432ace6acdc97067b1ea654b7297954316d3056d6606022188bef8ae45cd0",
     "lean/DoubleGap/ShiftMeasure.lean": "e218a395474598dcc0368384ea56b68b3089ab9693b90dd9b32b4e63915fee6b",
     "lean/DoubleGap/Tents.lean": "6c5c08af4f2edaf9bd9e355a2514b16777df7de8d2d15bbd9f9a75a7aa648994",
-    "lean/Gain55.lean": "8b7fc495e53ebacf27dff642720793a53401b10078a0f90711043dae7ca05f27",
+    "lean/Gain55.lean": "40d1df887ca05deab7e0220986ff96ae726d8a6e5cfe7a7b66fa1a2a8c920aa4",
     "lean/Gain55/Bounds.lean": "f65035fd2475022cebc4452e0ecfa8247476b462f782fd943272c55db10fc346",
     "lean/Gain55/BoxData.lean": "3a18802aa41668549b44c6191532afda9c58d42067f784adabd4cd889f1cde9f",
     "lean/Gain55/ChargeCenter.lean": "790944df4805baf2727f4bea2c7a681ba0202707e07cc54499ac671ce0e424bc",
@@ -757,6 +785,21 @@
     "lean/Gain55/HighMass.lean": "ce59ba31f2971c76d172e3d25198cce2d32359cd0ca030d143fbba45a236bad0",
     "lean/Gain55/Interfaces.lean": "76eff1e5c0c8f756601d803d8dcb9e91d6dffdf82d3ce2265e6c657ed4a9d3d2",
     "lean/Gain55/Kernels.lean": "5c2b5d18e2284209ddff4827447e0b6b9af971247e71b977df89d21ea43ec6f6",
+    "lean/Gain55/LatticeLow.lean": "1acb491d2b79056d91543c0c0041033bcc884036e29a16dadd7883ba9327c804",
+    "lean/Gain55/LatticeLowBasic.lean": "a24994ee6fe3731c13b3c7a602287f11c9e9eb0c2500a1d9b9cc7fb6612e9479",
+    "lean/Gain55/LatticeLowCells.lean": "a408362a9dc5440495052cd196e5785959c84c8ce0ca1ed71608cf7285307e07",
+    "lean/Gain55/LatticeLowDefs.lean": "35193bd6c4a7aa7e00d317bf2cd48e0841b6452364a7a6374eac79172b0086e9",
+    "lean/Gain55/LatticeLowFinite.lean": "7add7a5ed071e49aab0172f6ea80b5c618a341a8b1a0395208c8397699af869e",
+    "lean/Gain55/LatticeLowTransport.lean": "252b795c546eb8e1927060717d00d023b0bed2ef9b277285b21af671f57f28c0",
+    "lean/Gain55/LatticeMixed.lean": "f8758b0bbe80e7fd658e9e2832f4c3790bfe5126cb22872fc4555e943e4b39c0",
+    "lean/Gain55/LatticeMixedChecks.lean": "6af4b078cf45f201a83dd5185d10c988a492095538fea3f5f93a2b3facf3256d",
+    "lean/Gain55/LatticeMixedDefs.lean": "ee25ba136e7739008af615e9219897e91284657258b613e7be429519b85091bd",
+    "lean/Gain55/LatticeMixedFinite.lean": "cc2b15c83b4996efd7fd811969eb71ab6c0e9d9c7f9cc11e04db7e6c8d966186",
+    "lean/Gain55/LatticeMixedKernel.lean": "24cd350e931c69dd6a88e87d21876ceaa3dc31e37eeec9f325096403494dc475",
+    "lean/Gain55/LatticeMixedMesh.lean": "6102bbf03a3236a32a3190f00a43bb875aed9d08d986300282b5b1ce79162bd8",
+    "lean/Gain55/LatticeMixedMeshAux.lean": "ef036778577f233960f4285d7a5fb3e05f614f2a950658c83aa7bbd1387d6f76",
+    "lean/Gain55/LatticeMixedTransport.lean": "51cea4f2f1d48c04cbe464a833b687f125f267e8d21c2d6c994645ef5af414d5",
+    "lean/Gain55/LatticeMixedTree.lean": "79029f6fff95d09dd6714f229f1ee532517efac18cf844c072999a664acdc8c9",
     "lean/Gain55/LocalExpansion.lean": "4ca3fec654482db0c41e246c89d97f6aaaea4e778c3946a0d838abba0c7f0757",
     "lean/Gain55/LogComparison.lean": "4dc59679680e523d0bc3656f47d66cdb010fa38ce3629e179077473a6e5777dc",
     "lean/Gain55/Merge.lean": "f6c30d3135eeeda857bbf952c4daee62686df19ed13db5aa7d2f60baf1ac5cff",
@@ -775,7 +818,7 @@
     "lean/Gain55/Projection.lean": "8d55581faf60593fb9155bf6c1eb0042db9b09e03137f3826247f0814dd7ea5d",
     "lean/Gain55/Quadrature.lean": "439b62a704c65adde47b726b549eb15f442be98f3c696afdcaa0298fb18f20f9",
     "lean/Gain55/Rectangles.lean": "0bec0779cebd76ea663cf108602c556b8e4ff0d9edaea3e1de453348ea7b4bc1",
-    "lean/Gain55/Reduction.lean": "dc835509ca3d90117576496a89a11b88c0b04abd568e23e3fcb0fe82da4795a2",
+    "lean/Gain55/Reduction.lean": "964952eb89cd68d8bbfc8012796322775228bf0e3f7d498c56a285ac621a30ee",
     "lean/Gain55/RowsCover.lean": "a2290a7832ee06420a01d35d3dbcabae0e764e863fb3f8ee487f515a71bd82ad",
     "lean/Gain55/RowsData.lean": "45cebaa2a0a3223991a3ac2d61d32a5e47c1ca442543b6c142ab6edee72fc0db",
     "lean/Gain55/RowsDefs.lean": "c392701cc5fd2268cfaa3d2a906c8fe73e612b4d2a00e1b5664c766334d54cab",
@@ -804,8 +847,8 @@
     "lean/LonelyRunner/Sawtooth.lean": "8c4c303d7bddf6c8749d783189cbee821f22e00e46f27c5302d91908341cf46c",
     "lean/LonelyRunner/SparseCertificate.lean": "759e29f42927ebf0eb0b3109dd6c5e552419f4789f5b38ace540e6e3524c6709",
     "lean/LonelyRunner/TwoRadius.lean": "e5d93254e0c4d5d89d9d97955f56ed61630425ad175d49f62d443345d3201330",
-    "lean/README.md": "cef3d346aa0938ff2a8acd856f2447efae886cc6607f8822d8d3e0c4ab870892",
-    "lean/Verify.lean": "fc79deafee4044df669d10f9b770a21272a4fe2543fcf952a37b78f1accbe362",
+    "lean/README.md": "6c3e6df809048c5d3164cbd4ee213d444b43fe199b8c7cb0161d033f9f19f497",
+    "lean/Verify.lean": "a79b6ffdfb579aed8cc01670e0d7372105a9825a33d18807bd7e9bdcfc2a945e",
     "lean/lake-manifest.json": "ea86b94d6c4b2f3e3de5f1d707304a512443a071e7ca731caab442bc37393c6a",
     "lean/lakefile.toml": "8bd4ed67cf3dd7e47f5f162b060f47c643c4f4233021e0919197919fd3588fad",
     "lean/lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
@@ -817,7 +860,7 @@
     "review/lattice_check.cpp": "76418b07f340dc513e56c0a17e1c7cc42e94bf40ebf3488433aceeaabc56b950",
     "review/profile_check.py": "148f7108db811f8d297e770ab489eb1cdf4914bf1f748a2a36b83e0ae84e2d2c",
     "scripts/build_paper.py": "6d61558b4021d5353541a2d511c832f3aebb8602d0ccdecf0160def5f6c9a126",
-    "scripts/check_package.py": "74f5bd54a409b44803eced2d7c3c2641964b1f9df2a6d03ced4bbe078833ae59",
+    "scripts/check_package.py": "21d91ed8d75ddc0e2927fd51bf2bb34f394e1c6cdd7d08b77ea9a54a5ce9a3ec",
     "scripts/generate_caps.py": "d1abeca0f90f021b6f16f7be39291bfddd0807b9afbed710cbd2f29f468fc476",
     "scripts/generate_profiles.py": "a404d1df2a937bd602860e5bc9b4d6156adba0507b659ec20ee22dfcfa64a86e",
     "scripts/generate_rectangles.py": "a73fc5e0407328930c7f50ebbcc4e50f9f5a8c2de2ee23fa5ba38ab248d33d73",

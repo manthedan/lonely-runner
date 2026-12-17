@@ -20,6 +20,61 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "parity-exact/check_balanced.py": ([], [
+        "Scaled lattice grid Counter({'closed': 779010, 'mixed': 303816, 'targets': 152328, 'zero_y_residues': 16632, 'residual_missing': 840, 'uniform': 840, 'multiple': 840, 'excluded_endpoint': 420, 'lists': 210})",
+        "Integer subset sums Counter({'sums': 1311418, 'mixed': 650102, 'uniform': 18218, 'lists': 288, 'ordinary_odd': 168})",
+        "Planar comparisons Counter({'four_directions': 6468, 'signed_pairs': 840, 'hollow': 210})",
+    ]),
+    "parity-exact/check_compress.py": ([], [
+        "Seed, systems, midpoint closure, unsigned norm, pointed, balanced",
+        "((1, 0, 0), (0, 1, 0), (0, 0, 1)) 0 0 0 0 0",
+        "((1, 0, 0), (1, 2, 0), (0, 0, 1)) 39 39 39 800 32",
+        "((1, 0, 0), (0, 1, 0), (1, 1, 2)) 34 34 34 696 48",
+        "((1, 0, 0), (0, 1, 0), (-1, -1, 3)) 95 84 3 63 0",
+        "((1, 0, 0), (-1, 4, -2), (0, 0, 1)) 766 24 0 0 0",
+        "((1, 0, 0), (1, 2, 0), (1, 0, 2)) 2783 7 7 144 0",
+        "Only one oriented class. Its required contact rows are [(-1, 0, -1), (-1, 0, 1), (0, -2, -1), (2, 2, 1)]",
+    ]),
+    "parity-exact/check_large_normal.py": ([], [
+        "Integer interpolation inequalities 132858",
+        "Counter({'nonzero levels': 5660, 'pairing': 1484})",
+    ]),
+    "parity-exact/check_nearest.py": ([], [
+        "sites spanning bodies chamber0 chamber1",
+        "4 58 58 0 0",
+        "5 56 96 17 19",
+        "6 28 556 4 4",
+        "7 8 32 0 0",
+        "8 1 206 0 0",
+        "Distinct oriented configurations 32",
+        "Short equality rows by multiplier {1: 52, 2: 36}",
+        "SHA-256 of sorted Python tuple keys 9fdf69ba5ca77da4abf57a0c5ebe0f8fffc871289da073b6bd04134b37ef499c",
+    ]),
+    "parity-exact/check_norm.py": ([], [
+        "Hermite forms, valid, inequivalent 56 16 6",
+        "Global counts with both signs (3717, 188, 83, 3406, 160)",
+        "Contact triples, jointly feasible 264 2",
+    ]),
+    "parity-exact/check_one.py": ([], [
+        "Counter({('targets', 1): 64191, ('mixed parity', 1): 54703, ('same parity closed', 1): 14943, ('consistent', 1): 9488, ('targets', 2): 7310, ('mixed parity', 2): 6752, ('endpoint', 1): 5455, ('endpoint comparisons', 0): 5259, ('endpoint comparisons', 1): 4239, ('same parity closed', 2): 1648, ('carry two', 1): 1086, ('endpoint', 2): 816, ('consistent', 2): 558, ('configurations', 1): 254, ('carry two', 2): 242, ('configurations', 2): 31})",
+    ]),
+    "parity-exact/check_pairs.py": ([], [
+        "Pair comparisons 290137",
+        "Counter({'rows': 3385, 'higher labels': 1981, 'sharp': 170, 'integral endpoint': 50})",
+    ]),
+    "parity-exact/check_shell.py": ([], [
+        "Nearest sites 4 spanning sets 58 direction sets 58 forced midpoints 0",
+        "Nearest sites 5 spanning sets 56 direction sets 96 forced midpoints 36",
+        "Nearest sites 6 spanning sets 28 direction sets 556 forced midpoints 8",
+        "Nearest sites 7 spanning sets 8 direction sets 32 forced midpoints 0",
+        "Nearest sites 8 spanning sets 1 direction sets 206 forced midpoints 0",
+    ]),
+    "parity-exact/check_three_planes.py": ([], [
+        "Checked 375732 slice sums, 75650 with two levels, 60 sharp",
+        "Checked 642 matching arc families, 642 sharp maxima",
+        "Checked 1133 three-direction plane coefficients",
+        "Checked 23 prime-square products, 18 nonzero matrices, 61455 shifts",
+    ]),
     "lattice-trace/check_trace.py": ([], [
         "trace ranks 0 to 3 by required dimension 0 to 3 [[0, 0, 0, 20], [0, 4, 206, 396], [0, 0, 938, 1788], [0, 0, 0, 2480]]",
         "Fermat quotient checks 2612",

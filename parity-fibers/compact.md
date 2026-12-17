@@ -45,7 +45,7 @@ If no finite nontrivial nonnegative dependence exists, call this the pointed cas
 
 ## 3. The pointed case and compression
 
-The supported selection theorem on sufficiently many columns gives $`K=1`$, since otherwise the mass of nonzero columns exceeds three. The actual kernel positions form an ordinarily zero-sum-free list of $`p-o(p)`$ positions in a cyclic group. Hence some even term $`(B,0)`$ occurs on $`p-o(p)`$ positions. Its projection spans $`\ker F`$. Each nonzero type has mass strictly below two by the plane gap applied together with the kernel stock.
+The supported selection theorem on sufficiently many columns gives $`K=1`$, since otherwise the mass of nonzero columns exceeds three. The retained kernel positions, all of mark zero, form an ordinarily zero-sum-free list of $`p-o(p)`$ positions in a cyclic group. Hence some even term $`(B,0)`$ occurs on $`p-o(p)`$ positions. Its projection spans $`\ker F`$. Each nonzero type has mass strictly below two by the plane gap applied together with the kernel stock.
 
 Here is the useful flag consequence. Two independent odd planar columns cannot have masses summing to more than two if the larger exceeds one. Take the even $`B`$ stock first, the heavier odd coset second and the other coset last. Each coset is modulo $`\langle B\rangle`$. The second capacity is $`2p-1`$ and the last is $`p-1`$, since the odd generator already supplies the mark. If the heavier mass is $`b<2`$ and the other $`a`$, then $`1+b+\min(1,a)>3`$, giving a zero sum.
 

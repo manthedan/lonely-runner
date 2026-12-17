@@ -9,6 +9,15 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "parity-exact/balanced.md",
+    "parity-exact/endpoint.md",
+    "parity-exact/finite.md",
+    "parity-exact/no_line.md",
+    "parity-exact/one.md",
+    "parity-exact/perturb.md",
+    "parity-exact/planar.md",
+    "parity-exact/shell.md",
+    "parity-exact/three_planes.md",
     "lattice-trace/trace.md",
     "lattice-trace/moments.md",
     "parity-fibers/compact.md",

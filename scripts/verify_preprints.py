@@ -20,6 +20,12 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "ratio-boxes/check_boxes.py": ([], [
+        "Anchor tests 2187 integer common neighbors 8003",
+        "Sharp proportion tests 4082",
+        "Valuation tuples 19551 with nontrivial common subtraction 72",
+        "Tuple heights 70224 exact moments 175 tail comparisons 140",
+    ]),
     "grid-inverse/check.py": ([], [
         "Uniform margins for d = 1, 2 and relation exponents for k = 3 through 1002",
         "Product moments {'distributions': 140, 'moments': 560, 'products': 420}",

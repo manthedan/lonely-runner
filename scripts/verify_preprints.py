@@ -119,6 +119,18 @@ CHECKS = {
     "bounded-height/five-quarter/windows/carry.cpp": (
         [], ["48567 states, 14890 final tests."],
     ),
+    "bounded-height/five-tiers/check.py": (
+        [], ["Verified all ten certificates and 8601600 word inequalities."],
+    ),
+    "bounded-height/five-tiers/average.py": (
+        [], ["Integral 1114364051/27857878125 margin 48926/27857878125"],
+    ),
+    "bounded-height/five-tenths/check.py": (
+        ["--only", "coverage"], ["Covered 10 profiles."],
+    ),
+    "bounded-height/five-balanced/check.py": (
+        ["--only", "cover"], ["55 floor words, 19 separate, 2116 offset cases"],
+    ),
     "bounded-height/five-ring/check.py": (
         ["--only", "cover"], ["Covered 5540 omission patterns including 96 special cases"],
     ),
@@ -508,6 +520,11 @@ EXCLUDED = {
       for name in ("check.py", "reverse.py", "verify.cpp")),
     # Replayed separately by the five-grids matrix in verify.yml.
     *(f"bounded-height/five-progressions/cells/{name}.cpp" for name in ("coefficients", "grids")),
+    # These files are loaded or compiled by the five-adic averaging drivers.
+    "bounded-height/five-tenths/coverage.py",
+    "bounded-height/five-tenths/half.py",
+    "bounded-height/five-balanced/balanced.cpp",
+    "bounded-height/five-balanced/projections.py",
     # Built by the five-ring manual replay matrix.
     "bounded-height/five-ring/ring.cpp",
     "bounded-height/five-ring/projections.py",

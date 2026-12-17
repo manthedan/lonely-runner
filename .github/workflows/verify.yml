@@ -129,6 +129,28 @@ jobs:
         working-directory: bounded-height/five-paired
         run: python3 -IB check.py --only ${{ matrix.family }}
 
+  five-averaging:
+    name: Replay averaging at five (${{ matrix.directory }}, ${{ matrix.family }})
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {directory: five-balanced, family: ordinary}
+          - {directory: five-balanced, family: '0022'}
+          - {directory: five-balanced, family: '0202'}
+          - {directory: five-tenths, family: ordinary}
+          - {directory: five-tenths, family: paired}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Run the exact checks
+        working-directory: bounded-height/${{ matrix.directory }}
+        run: python3 -IB check.py --only "${{ matrix.family }}"
+
   five-ring:
     name: Check right-step matching (${{ matrix.family }})
     if: github.event_name == 'workflow_dispatch'

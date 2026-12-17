@@ -9,6 +9,11 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "torus-lines/normalization.md",
+    "torus-lines/contacts.md",
+    "torus-lines/walls.md",
+    "torus-lines/volume.md",
+    "torus-lines/packing.md",
     "short-span/slopes.md",
     "short-span/dilate.md",
     "short-span/paths.md",

@@ -43,6 +43,7 @@ The normal covering number $`\gamma(G)`$ is the minimum number of proper subgrou
 | Result | Statement | Status |
 | --- | --- | --- |
 | [Weighted sum-free sets](weighted-sum-free/) | The exact fraction of any nonnegative weighting on nonzero elements captured by a sum-free set in every finite abelian group. On cyclic groups it is at least one third, with equality exactly when a prime divisor is $`1\bmod 3`$. | Written proof and [exact checks](weighted-sum-free/check.py) on 51 groups |
+| [Possible last digits of a sum](lifts/) | In $`\mathbb Z/(pN)`$ for $`N`$ a power of $`p`$, if one residue modulo $`N`$ has exactly $`k`$ lifts in a sumset, $`0<k<p`$, then the summands' projected sizes minus one sum to at most $`(k+1)N-2`$. Includes all equality cases. | [Proof](lifts/#1-the-result) · [Addition tables](lifts/check.py) · [Any number of summands](lifts/families.cpp) |
 | [Counting representations of sums](pollard/) | For two sets of given sizes, the exact minimum of the sum of representation counts capped at $`t`$ per output on every cyclic group of prime-power order. The same lower bound holds for every finite abelian group of that order. | Written proof with [checks](pollard/check.py) and [bounds for several projections](pollard/projections.md). A [search](pollard/noncyclic.cpp) finds a strict difference between the two groups of order 25. |
 
 ## Sum-free sets and additive triples

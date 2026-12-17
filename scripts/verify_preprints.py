@@ -229,6 +229,25 @@ CHECKS = {
             "35937 extra triples, 7986 minimizers",
         ],
     ),
+    "lifts/check.py": (
+        [],
+        [
+            f"Addition tables {n} checked {cnt} liftable {lift}"
+            for n, cnt, lift in (
+                (2, 1, 0), (3, 2, 1), (4, 9, 2), (5, 25, 6),
+                (7, 493, 18), (8, 2506, 14), (9, 11030, 27),
+            )
+        ],
+    ),
+    "lifts/families.cpp": (
+        [],
+        [
+            "Order 8 atoms 9 reached 19 equality 1",
+            "Order 9 atoms 6 reached 19 equality 3 1",
+            "Order 16 atoms 409 reached 2119 equality 1",
+            "Order 25 atoms 310 reached 63670 equality 75 10 10 1",
+        ],
+    ),
     "pollard/check.py": (
         [],
         [

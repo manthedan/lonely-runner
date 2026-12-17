@@ -20,6 +20,17 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "near-half/check_congruence.py": ([], [
+        "times 11, lower bound on hole measure 47/500 > 1/11",
+        "times 8, lower bound on hole measure 955127/7320500 > 1/8",
+        "times 7, lower bound on hole measure 147181/1024000 > 1/7",
+        "nonresonant label pairs 1294, vanished characters 93168",
+    ]),
+    "near-half/check_transfer.py": ([], [
+        "departure count states 343, weighted sum 105989290209852450/40935318152729 < 2590",
+        "projection comparisons 390, lifts 9165",
+        "lifts with coincident centers 3465",
+    ]),
     "tight-divisor/check_fibers.py": ([], [
         "Projected hits 2317392 active reduced centers 3333576",
         "Individual residue bounds 16408",

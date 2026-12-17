@@ -20,6 +20,25 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "one-anchor/check_anchor.py": ([], [
+        "One-anchor crossings {'long': 60105, 'negative': 94240, 'two': 349300, 'zero': 3786}",
+        "Divisor and assignment windows {'different': 25482, 'same': 2718, 'split': 865, 'triple': 14144, 'window': 774}",
+        "Projected pairs {'double_given': 2500, 'modulus_one': 762, 'negative': 3759, 'opposite_pair': 2500, 'single_given': 2500}",
+        "Conditional entropy {'chain': 192, 'conditional': 576}",
+        "Assignment resampling {'inverse': 5868, 'opposite_projection': 5169}",
+    ]),
+    "one-anchor/check_anchor_models.py": ([], [
+        "Path inequalities {'length_2': 127640, 'length_later': 36040, 'negative': 35960, 'prime_interval': 64}",
+        "Monotone self-dual families and survivors {3: (1, 1), 4: (8, 0), 5: (76, 0), 6: (2640, 0)}",
+        "D/S exponent patterns and survivors (72960, 36)",
+        "Equal exponents and strict thresholds 1764",
+        "Finite transitions {'D': 98304, 'S': 98304}",
+    ]),
+    "one-anchor/check_anchor_sums.py": ([], [
+        "Unweighted record pairs {'lost_factor': 1866, 'modulus_one': 2569, 'multiple_lifts': 4566, 'projection': 6000}",
+        "Prime collisions {'distinct_q': 4800, 'equal_q': 4800, 'nonunit_s': 4635, 'repeated_factor': 1569}",
+        "Prime bounds {'below_half': 206, 'equality': 19, 'product_excluded': 19160, 'uniform_bound': 5916}",
+    ]),
     "common-lifts/check_affine.py": ([], [
         "affine cells 21800",
         "changed individual sums 156",

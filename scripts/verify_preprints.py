@@ -20,6 +20,11 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "light-grid/check_spans.py": ([], [
+        "Table rows and minimum certified margin in billionths 10 1479",
+        "Integrated pair identities 3456",
+        "Exact union comparisons 2880",
+    ]),
     "composite-energy/check_composite.py": ([], [
         "Exponent reductions and completion comparisons 19460 3696",
         "Gcd decompositions, mergers and signed bands 2080 140 2112",

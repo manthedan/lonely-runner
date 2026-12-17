@@ -23,6 +23,8 @@
 
 * [HighDefs](Gain55/HighDefs.lean) states the bounds (6) and (7) and the lattice estimates (20a) and (20b) as propositions. They are hypotheses of the results below and are not proved here.
 * [Mass of the high speeds](Gain55/HighMass.lean) proves (21), both bounds of (22), the cutoffs $`h>1/2`$ and $`\ell<0.46`$ and the lower bound on $`z`$ used in Section 8. The hypotheses are the small hole, the divisor of Section 4, (7), (20a) and the auxiliary line of (20b).
+* [The graph on the high integers](Gain55/HighGraph.lean) proves (23) without hypotheses in [HighGraphRow](Gain55/HighGraphRow.lean), and (24), (25) and the edge inequality before (26) from (6) and (20b). `Almost.high_selection` gives the weights and the selected set with (26), (29) and (30), assuming (28) for one column of (20b).
+* [HighEntry](Gain55/HighEntry.lean) adds the prime caps of [boxes.txt](../gain55/boxes.txt) for the same set. Beyond the small hole and (28) it assumes exactly (6), (7), (16), (18), (20a) and (20b).
 
 ## Divisibility, selection and the Euler product
 
@@ -43,7 +45,7 @@
 
 ## Scope and replay
 
-There is no Lean proof here of the contradiction for all sizes. The numerical profile bounds inside the bounded boxes, the lattice estimates (20a) and (20b), the mixed saving (23) and (24), the graph (25), the cost distribution (31) and (32), the inequality (34) and the numerical bounds on the parameter rectangles remain open in Lean.
+There is no Lean proof here of the contradiction for all sizes. The numerical profile bounds inside the bounded boxes, the lattice estimates (20a) and (20b), the cost distribution (31) and (32), the inequality (34) and the numerical bounds on the parameter rectangles remain open in Lean.
 
 From the package root with Lean 4.34.0 available through elan, run
 

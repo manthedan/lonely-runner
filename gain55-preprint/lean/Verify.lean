@@ -285,3 +285,31 @@ example {V : Finset ℕ} (h2 : 2 ≤ V.card) (h8 : V.card ≤ 8) (hp : ∀ v ∈
 /-- info: 'LonelyRunner.Gain55.Almost.exc_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LonelyRunner.Gain55.Almost.exc_lower
+
+/-- info: 'LonelyRunner.Gain55.highGraph_row' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.highGraph_row
+
+/-- info: 'LonelyRunner.Gain55.Almost.highGraph_row_saving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.highGraph_row_saving
+
+/-- info: 'LonelyRunner.Gain55.Almost.highGraph_mixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.highGraph_mixed
+
+/-- info: 'LonelyRunner.Gain55.highEdge_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.highEdge_pos
+
+/-- info: 'LonelyRunner.Gain55.Almost.highGraph_edge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.highGraph_edge
+
+/-- info: 'LonelyRunner.Gain55.Almost.high_selection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.high_selection
+
+/-- info: 'LonelyRunner.Gain55.Almost.selection_with_caps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LonelyRunner.Gain55.Almost.selection_with_caps

@@ -41,6 +41,10 @@ import Gain55.EulerProductTail
 import Gain55.EulerProductCover
 import Gain55.HighDefs
 import Gain55.HighMass
+import Gain55.HighGraphRow
+import Gain55.HighGraphMixed
+import Gain55.HighGraph
+import Gain55.HighEntry
 
 /-!
 Partial formal companion for the 5.5 percent computational preprint.

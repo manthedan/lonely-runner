@@ -97,6 +97,13 @@ GAIN_AXIOM_ONLY = (
     "Almost.high_mass_second",
     "Almost.high_cutoffs",
     "Almost.exc_lower",
+    "highGraph_row",
+    "Almost.highGraph_row_saving",
+    "Almost.highGraph_mixed",
+    "highEdge_pos",
+    "Almost.highGraph_edge",
+    "Almost.high_selection",
+    "Almost.selection_with_caps",
 )
 
 

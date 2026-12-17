@@ -490,12 +490,39 @@
       {
         "name": "LonelyRunner.Gain55.Almost.exc_lower",
         "scope": "lower bound on the exceptional mass used in Section 8, given (7), (20a) and the auxiliary line of (20b)"
+      },
+      {
+        "name": "LonelyRunner.Gain55.highGraph_row",
+        "scope": "(23)"
+      },
+      {
+        "name": "LonelyRunner.Gain55.Almost.highGraph_row_saving",
+        "scope": "row saving before (24), given the bounds (6)"
+      },
+      {
+        "name": "LonelyRunner.Gain55.Almost.highGraph_mixed",
+        "scope": "(24), given (6) and the lattice estimate (20b)"
+      },
+      {
+        "name": "LonelyRunner.Gain55.highEdge_pos",
+        "scope": "(25), given (6)"
+      },
+      {
+        "name": "LonelyRunner.Gain55.Almost.highGraph_edge",
+        "scope": "edge inequality before (26) at unit weights, given (6) and (20b)"
+      },
+      {
+        "name": "LonelyRunner.Gain55.Almost.high_selection",
+        "scope": "(26) first part, (29) and (30) for one selected set, given (6), (20b) and the comparison (28)"
+      },
+      {
+        "name": "LonelyRunner.Gain55.Almost.selection_with_caps",
+        "scope": "(26), (29) and (30) with the prime caps of a strip, given (6), (7), (16), (18), (20a), (20b) and (28)"
       }
     ],
     "outside_scope": [
       "bounds (6), (7), (16), (18) inside the bounded boxes of Section 9",
       "lattice estimates (20a), (20b)",
-      "mixed saving (23), (24) and the graph (25)",
       "cost distribution (31), (32) and the final inequality (34)",
       "numerical bounds on the individual parameter rectangles",
       "general contradiction"
@@ -671,7 +698,7 @@
     "lean/DoubleGap/ShiftGrid.lean": "5cc432ace6acdc97067b1ea654b7297954316d3056d6606022188bef8ae45cd0",
     "lean/DoubleGap/ShiftMeasure.lean": "e218a395474598dcc0368384ea56b68b3089ab9693b90dd9b32b4e63915fee6b",
     "lean/DoubleGap/Tents.lean": "6c5c08af4f2edaf9bd9e355a2514b16777df7de8d2d15bbd9f9a75a7aa648994",
-    "lean/Gain55.lean": "50c65bd85f20a99879bea0abaf2aa09748a2dd9df7487c00255f345edf655c54",
+    "lean/Gain55.lean": "d3c81d95cc64a1e8e3bd826ada4c28e093aba669cbb8a02be090229d4000e2ac",
     "lean/Gain55/Bounds.lean": "f65035fd2475022cebc4452e0ecfa8247476b462f782fd943272c55db10fc346",
     "lean/Gain55/BoxData.lean": "3a18802aa41668549b44c6191532afda9c58d42067f784adabd4cd889f1cde9f",
     "lean/Gain55/ChargeCenter.lean": "790944df4805baf2727f4bea2c7a681ba0202707e07cc54499ac671ce0e424bc",
@@ -695,6 +722,10 @@
     "lean/Gain55/ExteriorTables.lean": "deb0b92ff38a02029f582f63bce8e6b334ce12176172c00a845e6f789a35f4e0",
     "lean/Gain55/GraphSelection.lean": "50078aabda1b306f15de72afe33907e71a79f44d7ca9948f10e51d0aa0166024",
     "lean/Gain55/HighDefs.lean": "b275e9977011d90826f1f7c93c31dd0e4e41181e41ca9c3aa226843aaaa7c751",
+    "lean/Gain55/HighEntry.lean": "0112ce21c06ac835121d0827444f7da0ae1c2f0c0e5df03e70a45e5aa4a0bea5",
+    "lean/Gain55/HighGraph.lean": "1c9209294374e59988ae0238a583cfda87bfd329b293c15c45944f305fd06bdd",
+    "lean/Gain55/HighGraphMixed.lean": "f17614101c64b282a4f1eef7f70f3cdc176b93d7e7b9f8b8ca657786f9fffb35",
+    "lean/Gain55/HighGraphRow.lean": "0f35bcf83238a30e7a373b6dc3f101187abe7d98413525198409eb119ff65c2c",
     "lean/Gain55/HighMass.lean": "ce59ba31f2971c76d172e3d25198cce2d32359cd0ca030d143fbba45a236bad0",
     "lean/Gain55/Interfaces.lean": "76eff1e5c0c8f756601d803d8dcb9e91d6dffdf82d3ce2265e6c657ed4a9d3d2",
     "lean/Gain55/Kernels.lean": "5c2b5d18e2284209ddff4827447e0b6b9af971247e71b977df89d21ea43ec6f6",
@@ -739,8 +770,8 @@
     "lean/LonelyRunner/Sawtooth.lean": "8c4c303d7bddf6c8749d783189cbee821f22e00e46f27c5302d91908341cf46c",
     "lean/LonelyRunner/SparseCertificate.lean": "759e29f42927ebf0eb0b3109dd6c5e552419f4789f5b38ace540e6e3524c6709",
     "lean/LonelyRunner/TwoRadius.lean": "e5d93254e0c4d5d89d9d97955f56ed61630425ad175d49f62d443345d3201330",
-    "lean/README.md": "44323aa3e20d4c073cfb811b389b1ea5ed4ddff882961924fae5e31647edbdc6",
-    "lean/Verify.lean": "b484e956f073c0c0c574de9907a802baa3a4aa223db4ffebd48b241404882b5c",
+    "lean/README.md": "34cda673276c6c540f4a173bc463e29bf0dc2ea74946feae9490b1c7126b6ef0",
+    "lean/Verify.lean": "99803b8c93774f48750f8b316e9da395d88553c65c8af9d59f16b8c632a35abe",
     "lean/lake-manifest.json": "ea86b94d6c4b2f3e3de5f1d707304a512443a071e7ca731caab442bc37393c6a",
     "lean/lakefile.toml": "8bd4ed67cf3dd7e47f5f162b060f47c643c4f4233021e0919197919fd3588fad",
     "lean/lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
@@ -752,7 +783,7 @@
     "review/lattice_check.cpp": "76418b07f340dc513e56c0a17e1c7cc42e94bf40ebf3488433aceeaabc56b950",
     "review/profile_check.py": "148f7108db811f8d297e770ab489eb1cdf4914bf1f748a2a36b83e0ae84e2d2c",
     "scripts/build_paper.py": "6d61558b4021d5353541a2d511c832f3aebb8602d0ccdecf0160def5f6c9a126",
-    "scripts/check_package.py": "285ee8741bc27a188fe095a0b67d3cb254eb37a4ae4462b6af176c22a04cf81d",
+    "scripts/check_package.py": "d3b2adab3236730846c617d0c58a0ae22084d1f6ef72d3331564bb573a1e5912",
     "scripts/generate_caps.py": "d1abeca0f90f021b6f16f7be39291bfddd0807b9afbed710cbd2f29f468fc476",
     "scripts/generate_profiles.py": "a404d1df2a937bd602860e5bc9b4d6156adba0507b659ec20ee22dfcfa64a86e",
     "scripts/generate_rectangles.py": "a73fc5e0407328930c7f50ebbcc4e50f9f5a8c2de2ee23fa5ba38ab248d33d73",

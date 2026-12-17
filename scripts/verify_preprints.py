@@ -20,6 +20,31 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "branches/check_cases.py": ([], [
+        "check_packing {'dependencies': 720, 'recovered': 720, 'rank_drop_primes': 300, 'nontrivial_d_kernels': 172, 'nontrivial_e_kernels': 143, 'zeros': 144}",
+        "check_boolean {'three_slot_systems': 165, 'four_slot_systems': 4169}",
+        "check_initial {'patterns': 247, 'pivot_tests': 903, 'sliding': 264}",
+        "check_middle {'common_fillers': 21, 'external_cases': 84, 'final_supports': 48360, 'extra_record': 372}",
+        "check_parameters {'rows_9': 1061, 'rows_6': 7073, 'rows_7': 2284, 'rows_8': 710}",
+    ]),
+    "branches/check_clipping.py": ([], [
+        "Direct clipping examples 272",
+        "7 rows, width 160 word 000111 maximum 576095161483666 threshold 8528094367435635/3010511040874706",
+        "8 rows, width 160 word 0000111 maximum 76470199109661295 threshold 1019577625654783815/372499488388604182",
+        "Height bound 3804367766993658379340179206368224/1401767278142590296989514612025615",
+    ]),
+    "branches/check_score.py": ([], [
+        "Endpoint 3804367766993658379340179206368224/1401767278142590296989514612025615 coefficient slope 1401767278142590296989514612025615/720479755079959725963247059911871",
+        "epsilon 2^-51, K 47, 32T <= 4793853821072143911/50000000000000000000 < 2397/25000",
+        "ordered pair constant 27/100000, weighted triple constant 17/10000000",
+        "epsilon 2^-59, K 55, 32T <= 1271900033613614323/25000000000000000000 < 159/3125",
+        "ordered pair constant 21/12500, weighted triple constant 1/100000",
+        "epsilon 2^-76, K 72, 32T <= 695200101432318093/50000000000000000000 < 1391/100000",
+        "ordered pair constant 71/25000, weighted triple constant 7/400000",
+        "epsilon 2^-80, K 76, 32T <= 1032460409644586379/100000000000000000000 < 1033/100000",
+        "ordered pair constant 59/20000, weighted triple constant 91/5000000",
+        "Uniform tail constant 40",
+    ]),
     "near-half/check_congruence.py": ([], [
         "times 11, lower bound on hole measure 47/500 > 1/11",
         "times 8, lower bound on hole measure 955127/7320500 > 1/8",

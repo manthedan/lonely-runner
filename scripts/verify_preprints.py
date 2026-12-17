@@ -20,6 +20,32 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "nine-rows/forest_signs.py": (["7", "2"], ["threshold 7 2 393 1854 167 30841/10122"]),
+    "nine-rows/check_nine.py": ([], [
+        "2 rows, 4 compatible matrices, 2 orbits",
+        "3 rows, 32 compatible matrices, 5 orbits",
+        "4 rows, 400 compatible matrices, 15 orbits",
+        "5 rows, D=2, 3 direct clipping comparisons",
+        "6 rows, D=1, 35 direct clipping comparisons",
+        "7 rows, D=2, 263 direct clipping comparisons",
+        "8 rows, D=1, 1584 direct clipping comparisons",
+        "6 rows, J2=13903/101376, J1=137/990, T2=412621/141475, T1=28193/9665",
+        "7 rows, J2=5000/41209, J1=22487/188384, T2=1665778/593469, T1=7619797/2715222",
+        "Nine-row recovery choices 52416",
+        "beta=78718438967/28679389425 (2.744773879265)",
+        "7 rows, D=20, 263 forests, M=333465193, T=32519229251/11154704016",
+        "8 rows, D=20, 1584 forests, M=5723961673, T=882143104665/314578533311",
+    ]),
+    "nine-rows/check_nine_constants.py": ([], [
+        "endpoint 78718438967/28679389425 slope 28679389425/15623782232",
+        "epsilon 2^-77, K 73, 32T <= 705762104741188519/50000000000000000000 < 353/25000",
+        "epsilon 2^-83, K 79, 32T <= 452259076942242889/50000000000000000000 < 181/20000",
+        "uniform bounds C <= 192/(K+2)^(3/2), E <= 32/(K+2)^(3/2), tail constant 38",
+    ]),
+    "nine-rows/check_tangent.py": ([], [
+        "Directional determinants {'lifts': 39, 'radial': 333, 'determinants': 12}",
+        "Omitted factors 2972",
+    ]),
     "jet-height/check_constants.py": ([], [
         "endpoint 48969588/17784445 slope 17784445/13400698",
         "epsilon 2^-76, K 72, 32T <= 142072651779440953/10000000000000000000 < 1421/100000",

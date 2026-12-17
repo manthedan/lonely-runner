@@ -20,6 +20,23 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "turnover/check_clipping.py": ([], [
+        "label masks 7280, surviving center images 174090",
+        "source and image displacement comparisons 600",
+        "separated scale comparison 270029459/30000000000 > 97/12000",
+    ]),
+    "turnover/check_score.py": ([], [
+        "epsilon 2^-52, K 48, 32T <= 606298346867388489/6250000000000000000 < 9701/100000",
+        "ordered pair constant 3/12500, weighted triple constant 1/1000000",
+        "epsilon 2^-60, K 56, 32T <= 1030885369530787129/20000000000000000000 < 1031/20000",
+        "ordered pair constant 33/20000, weighted triple constant 1/100000",
+        "epsilon 2^-77, K 73, 32T <= 705762104741188519/50000000000000000000 < 353/25000",
+        "ordered pair constant 283/100000, weighted triple constant 17/1000000",
+    ]),
+    "turnover/check_turnover.py": ([], [
+        "states 7560, all positive 7206, tight 30, worst exceptional slack -96",
+        "endpoint surplus 13/124 other excess 171/215264",
+    ]),
     "ratio-boxes/check_boxes.py": ([], [
         "Anchor tests 2187 integer common neighbors 8003",
         "Sharp proportion tests 4082",

@@ -9,6 +9,17 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "bounded-height/below-two/averaging.md",
+    "bounded-height/below-two/cap.md",
+    "bounded-height/below-two/odd.md",
+    "bounded-height/below-two/partners.md",
+    "bounded-height/below-two/polynomial.md",
+    "bounded-height/below-two/residual.md",
+    "bounded-height/below-two/rows.md",
+    "bounded-height/below-two/split-weights.md",
+    "bounded-height/below-two/split.md",
+    "bounded-height/below-two/weights.md",
+    "bounded-height/below-two/widths.md",
     "branches/branches.md",
     "branches/endpoint.md",
     "branches/extra.md",

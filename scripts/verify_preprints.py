@@ -20,6 +20,53 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "bounded-height/below-two/check.py": ([], [
+        "check_constants.py",
+        "Shift 420/773 and lower coefficients 25460/30147 40736/70343",
+        "Partner and tail constants passed",
+        "Missing width bounds 3/40 and 1/8",
+        "Two-interval lower bound on H/D 38651/38500",
+        "check_affine.py",
+        "Strict affine inequalities 143",
+        "Affine subdivision 13 breakpoints; maxima 13/300 1/18",
+        "check_geometry.py",
+        "Split pairs in I, J, K and the two even ranges (2083, 50172, 6769, 9150, 5566) at N = 3000",
+        "Odd third positions, retained partner labels and exceptions (10497, 56143, 13309) at N = 3000",
+        "Partner rows low, high and remaining triples (5874, 1485, 13071) at N = 3000",
+        "Uniform partner rows 24551 at N = 3000",
+        "check_endpoint.py",
+        "Prime 5 states 10240 passes 3",
+        "Prime 7 states 163840 passes 6",
+        "Excess factors bounded by 1/30 and 18/125",
+        "Lower bound on H/D 1635457844/1620166625",
+        "check_reverse.cpp",
+        "Prime 5 rounds 4 states 10240 edges 1459996",
+        "Prime 7 rounds 7 states 163840 edges 91760764",
+        "check_gap.cpp",
+        "p 5, n 5, triples 270, maximum gap 3 of 3",
+        "p 7, n 7, triples 2590, maximum gap 3 of 3",
+        "p 11, n 11, triples 37620, maximum gap 3 of 3",
+        "p 13, n 13, triples 95810, maximum gap 3 of 3",
+        "p 17, n 17, triples 414120, maximum gap 3 of 3",
+        "p 19, n 19, triples 751944, maximum gap 3 of 3",
+        "p 23, n 23, triples 2072070, maximum gap 3 of 3",
+        "p 29, n 29, triples 6982794, maximum gap 3 of 3",
+        "p 5, n 25, triples 22734, maximum gap 15 of 15",
+        "p 7, n 49, triples 686750, maximum gap 21 of 21",
+        "p 5, n 125, triples 2561694, maximum gap 75 of 75",
+        "p 7, n 343, triples 22508883, maximum gap 147 of 147",
+        "check_tables.cpp",
+        "Seven rates 6",
+        "Ordinary rates 434",
+        "Tagged rates 586",
+        "Total states 336244642",
+        "../reflection/check.py",
+        "Price and cutoff inequalities passed",
+        "Nodes 106 Groups 18",
+        "Budget upper bound 11950011207600440626329497001/18386079570724851990365000000",
+        "Certified below 13/20",
+        "Exact tables checked 434 ordinary and 586 tagged",
+    ]),
     "branches/check_cases.py": ([], [
         "check_packing {'dependencies': 720, 'recovered': 720, 'rank_drop_primes': 300, 'nontrivial_d_kernels': 172, 'nontrivial_e_kernels': 143, 'zeros': 144}",
         "check_boolean {'three_slot_systems': 165, 'four_slot_systems': 4169}",
@@ -1189,6 +1236,10 @@ def run(name):
 
 # Keep exclusions explicit so new nested checkers also need registration.
 EXCLUDED = {
+    # Compiled or launched by bounded-height/below-two/check.py.
+    *(f"bounded-height/below-two/{name}"
+      for name in ("check_affine.py", "check_constants.py", "check_endpoint.py", "check_gap.cpp",
+                   "check_geometry.py", "check_reverse.cpp", "check_tables.cpp")),
     "primitive-differences/lower.cpp",  # Compiled for primitive-differences/check.py.
     "coprime-middle/small.py",  # Optional search requiring python-sat.
     "coprime-six/generate.py",
@@ -1239,6 +1290,7 @@ def main():
         )
     # Start long searches first. Reflection also has four workers of its own.
     long = {
+        "bounded-height/below-two/check.py",
         "bounded-height/reflection/check.py", "primitive-differences/check.py",
         "coprime-thirds/check.py", "coprime-thirds/extrema.cpp",
         "coprime-six/replay.py", "coprime-seventeen/check.py",

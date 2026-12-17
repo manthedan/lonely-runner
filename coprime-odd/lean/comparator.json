@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CoprimeOdd.coprime_sum_free_lower",
+    "CoprimeOdd.coprime_sum_free_max_special",
+    "CoprimeOdd.ordinary_sum_free_max",
+    "CoprimeOdd.symmetric_removal",
+    "CoprimeOdd.stability_of_free",
+    "CoprimeOdd.imprimitive_partition",
+    "CoprimeOdd.imprimitive_three_parts",
+    "CoprimeOdd.transitive_three_parts",
+    "CoprimeOdd.odd_alternating_upper",
+    "CoprimeOdd.odd_alternating_ordinary_upper",
+    "CoprimeOdd.odd_alternating_liminf_upper",
+    "CoprimeOdd.odd_alternating_liminf_of_formula"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

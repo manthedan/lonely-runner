@@ -1,0 +1,148 @@
+version: v0.4
+project:
+  name: Symmetric coprime-sum-free sets and odd alternating covers, first wave
+  description: >-
+    Constructions at all cyclic orders, exact maxima for several families,
+    primitive removal, and upper bounds for normal covers in odd degree.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+classification:
+  arxiv: [math.CO, math.GR]
+  msc2020: [11B13, 20B30]
+sources:
+  - title: Symmetric coprime-sum-free sets at every cyclic order
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/9226ca4d36f98fcb9b8cd975664f58b18c07a818/coprime-odd/README.md
+    relationship: formalizes
+    note: Partial results for A and a reduction for B.
+  - title: The normal covering number of the alternating group in odd degree
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/9226ca4d36f98fcb9b8cd975664f58b18c07a818/coprime-odd/alternating.md
+    relationship: formalizes
+    note: Upper bounds and reductions for D.
+  - title: Coprime sums at orders divisible by two or three
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/9226ca4d36f98fcb9b8cd975664f58b18c07a818/coprime-thirds/README.md
+    relationship: independently-proves
+    note: All even orders and some multiples of three for symmetric sets.
+  - title: Removing primitive triples with a bounded number of prime tests
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/9226ca4d36f98fcb9b8cd975664f58b18c07a818/coprime-finite-primes/primitive-removal.md
+    relationship: adapts
+    note: Symmetric common-set removal.
+  - title: A short proof of Kneser's addition theorem for abelian groups
+    authors: [Matt DeVos]
+    type: paper
+    id: arXiv:1303.3539
+    location: https://arxiv.org/abs/1303.3539
+    relationship: adapts
+  - title: Normal covering numbers for S_n and A_n and additive combinatorics
+    authors: [Sean Eberhard, Connor Mellon]
+    type: paper
+    id: arXiv:2410.06999
+    location: https://arxiv.org/abs/2410.06999
+    relationship: adapts
+    note: Necessary imprimitive conditions of Lemma 3.1 and an explicit hypothesis for Lemma 3.2.
+related_formalizations: []
+status:
+  scope: >-
+    Twelve proved declarations. The general cyclic upper bound, free-set
+    stability and the eventual alternating formula are open in this project.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: CoprimeOdd.coprime_sum_free_lower
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeOdd.coprime_sum_free_max_special
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeOdd.ordinary_sum_free_max
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeOdd.symmetric_removal
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeOdd.stability_of_free
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeOdd.imprimitive_partition
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeOdd.imprimitive_three_parts
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeOdd.transitive_three_parts
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies:
+        - statement: PrimitiveTypes for degrees above 36
+          source: Eberhard and Mellon, arXiv:2410.06999, Lemma 3.2, cases 1–5
+    - declaration: CoprimeOdd.odd_alternating_upper
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeOdd.odd_alternating_ordinary_upper
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeOdd.odd_alternating_liminf_upper
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeOdd.odd_alternating_liminf_of_formula
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      tool_setup: >-
+        Lean 4 and Mathlib v4.37.0. Parallel proof development and
+        independent read-back of the challenge statements.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The even proof uses independent divisibility tests and a translation
+    estimate. The proof at multiples of three uses difference sets.
+    Stability is a uniform implication from the free case. The odd lower
+    limit is proved assuming the eventual formula. The upper half is
+    unconditional. The minimum of an empty set of cover sizes is zero.
+review:
+  status: self-assessed
+  notes: >-
+    Fresh-context agents read only Challenge.lean for mathematical scope,
+    edge cases and quantifiers. No human review or registry approval is claimed.
+alignment:
+  namespace: CoprimeOdd
+  index: CoprimeOdd/PaperIndex.lean
+  conditional:
+    - CoprimeOdd.stability_of_free assumes Stability false.
+    - CoprimeOdd.transitive_three_parts assumes PrimitiveTypes.
+    - CoprimeOdd.odd_alternating_liminf_of_formula assumes the eventual cover formula.
+acknowledgements: >-
+  Lean and Mathlib contributors. Proofs adapted from the odd-cubes project
+  at https://github.com/manthedan/lonely-runner/tree/c9c0eaca5b2b14e857eef15d6d7604a8394fd518/odd-cubes/lean

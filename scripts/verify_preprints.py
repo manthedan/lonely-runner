@@ -28,6 +28,13 @@ CHECKS = {
             "Exact tables checked 434 ordinary and 586 tagged",
         ],
     ),
+    "bounded-height/three-intervals/check.py": (
+        [],
+        [
+            "Verified residue counts, savings and rounding",
+            "78 infeasible branches. Minimum certificate margin 9/549200",
+        ],
+    ),
     "bounded-height/five-four/order125.cpp": (
         [], ["32073 witnesses", "251 ideals", "minimum 50", "PASS"],
     ),

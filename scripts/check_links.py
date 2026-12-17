@@ -9,6 +9,13 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "polynomial-height/concentration.md",
+    "polynomial-height/conditioning.md",
+    "polynomial-height/denominators.md",
+    "polynomial-height/displacement.md",
+    "polynomial-height/moments.md",
+    "polynomial-height/remainder.md",
+    "polynomial-height/transfer.md",
     "torus-lines/normalization.md",
     "torus-lines/contacts.md",
     "torus-lines/walls.md",

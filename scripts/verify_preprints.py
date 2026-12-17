@@ -20,6 +20,9 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "polynomial-height/check.py": (
+        [], ["Projection with extra digits agrees", "Displacement inequalities and finite constants agree."]
+    ),
     "coprime-odd/phase.py": ([], ["Bound in millionths rounded up: 129465"]),
     "coprime-odd/axis/margin.py": ([], ["324 ordered pairs of shape counts passed."]),
     "coprime-odd/axis/orientation.py": ([], ["96 orientation checks passed."]),

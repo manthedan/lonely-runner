@@ -20,6 +20,21 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "jet-height/check_constants.py": ([], [
+        "endpoint 48969588/17784445 slope 17784445/13400698",
+        "epsilon 2^-76, K 72, 32T <= 142072651779440953/10000000000000000000 < 1421/100000",
+        "epsilon 2^-82, K 78, 32T <= 909983907995106521/100000000000000000000 < 91/10000",
+        "uniform bounds C <= 192/(K+2)^(3/2), E <= 32/(K+2)^(3/2), tail constant 33",
+    ]),
+    "jet-height/check_nested.py": ([], [
+        "Strict parameter cases 40400 beta 48969588/17784445",
+        "Support patterns, ordered pivots, root lists 5810 48888 297546",
+        "Singular specializations 3280",
+    ]),
+    "jet-height/check_second.py": ([], [
+        "Finite thresholds 11264",
+        "Derivative determinants {'pairs': 2631, 'gcd_loss': 370, 'negative': 750, 'orders': 1915, 'determinants': 137, 'hypersurfaces': 9}",
+    ]),
     "height-frontier/check_frontier.py": ([], [
         "row thresholds 5, affine pieces 10, integral comparisons 5050",
         "height endpoint 11366405/4097082, maximum second exponent 66/37",

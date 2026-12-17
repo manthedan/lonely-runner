@@ -9,6 +9,10 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "high-primes/main.md",
+    "high-primes/cofactors.md",
+    "high-primes/progressions.md",
+    "high-primes/tail.md",
     "parity-planes/affine-gap.md",
     "parity-planes/affine.md",
     "parity-planes/conditional-phases.md",

@@ -20,6 +20,20 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "high-primes/check_main.py": ([], [
+        "Path exponent tuples 150340",
+        "Paths grouped by absence of modulus loss Counter({False: 1860, True: 1140})",
+        "Divisor bounds Counter({'second order': 22398590, 'later crossing': 6809430, 'residual': 6664, 'base': 3660})",
+        "Factor patterns Counter({'partition': 508, 'missing': 277, 'three': 231})",
+        "Prime rectangles 1500", "Two-prime inclusion-exclusion 920",
+    ]),
+    "high-primes/check_additional.py": ([], [
+        "First crossings 22356",
+        "Cofactor inequalities Counter({'conditioned upper': 55294, 'positive prediction': 864})",
+        "Determinant divisibility Counter({'independent': 11434, 'dependent': 3540})",
+        "Projected packing Counter({'deficient': 412, 'full': 38})", "Cyclic reductions 878",
+    ]),
+    "high-primes/check_tail.py": ([], ["Exponent configurations 9736"]),
     "parity-planes/check.py": ([], ["four-coefficient exact relation checks 12391","odd cubic expansions 3996"]),
     "parity-planes/check_carries.py": ([], ["reciprocal series: 2400 nonzero: 442","center pairs: 19600 ties: 1104 triples: 90000 generator pairs: 38916"]),
     "parity-planes/check_finite.py": ([], ["rank-two geometric examples 2400 proper sublattices 357 long primitive segments 1793","actual determinant checks 3 11 136 span 34"]),

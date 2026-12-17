@@ -20,6 +20,22 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "three-colors/check_colors.py": ([], [
+        "five-output certificates: 7 matrices, 42 row pairs, 80 sign patterns",
+        "scalar and vector identities: 46109 choices",
+        "saturation matrices: 1031 normalized residue patterns, primes through 43",
+        "geometry: 3600 site sets, 29437 missing-color tests, 263 with ten or more sites, 211 rank nine, 4 with one color spanning",
+        "translated five-output example: rank ten, only output five in the body",
+    ]),
+    "three-colors/check_saturation.py": ([], [
+        "Five outputs: 28 affine rows, 7168 cube vertices over the seven certificates, 54 forbidden and 26 remaining sign patterns, 130 shorter sign patterns.",
+        "Dependencies: 4 surviving strict orders, 1 after choosing pair minima.",
+        "Scalar inequality: 22 eligible rays out of 26 in the exact fan, and four affine basis evaluations.",
+        "Saturation: 138834 normalized residue vectors at 31 primes through 127, 4975 cases requiring the four-row argument.",
+        "Planar reflection: 6777 rational affine centers.",
+        "Parity partitions: 1324 among 3^8 tested, by number of B parities {1: 456, 2: 532, 3: 280, 4: 56}.",
+        "Prime-power bound: 144 Smith normal forms and exact nilpotence thresholds.",
+    ]),
     "prime-windows/check_transport.py": ([], [
         "bad-prime pair tests 53655",
         "branches 1016",

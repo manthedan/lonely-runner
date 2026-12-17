@@ -9,6 +9,16 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "period-grid/exposure.md",
+    "period-grid/far.md",
+    "period-grid/frame.md",
+    "period-grid/grid.md",
+    "period-grid/ideal.md",
+    "period-grid/power.md",
+    "period-grid/short.md",
+    "period-grid/sieve.md",
+    "period-grid/sparse.md",
+    "period-grid/transfer.md",
     "bounded-height/below-two/averaging.md",
     "bounded-height/below-two/cap.md",
     "bounded-height/below-two/odd.md",

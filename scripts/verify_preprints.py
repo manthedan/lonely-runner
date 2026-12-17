@@ -20,6 +20,19 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "period-grid/check_pairs.py": ([], [
+        "Triangular integrals and lifted pair identities 800 500",
+        "Affine determinant progressions 17575",
+        "Averaged nonzero grids and signed projections 9000 90",
+    ]),
+    "period-grid/check_projection.py": ([], [
+        "Exposure configurations 27932 low-order tests 56 variance identities 1960",
+        "Lifted centers 119314 congruences 162000",
+        "Frequency restrictions 99608",
+    ]),
+    "period-grid/check_sieve.py": ([], [
+        "Sieve states 972 without overflow 482 support bounds 482",
+    ]),
     "bounded-height/below-two/check.py": ([], [
         "check_constants.py",
         "Shift 420/773 and lower coefficients 25460/30147 40736/70343",

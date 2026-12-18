@@ -20,6 +20,10 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "field-lifts/check_powers.py": ([], [
+        "mod 8: 37 subgroups, 427 orbits, 1708 projections",
+        "mod 16: 83 subgroups, 2219 orbits, 11095 projections",
+    ]),
     "marker-lifts/check_curve.py": ([], [
         "4382 shortest vectors including 850 with nontrivial content",
         "186 curve determinants including 171 with double roots",

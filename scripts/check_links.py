@@ -9,6 +9,15 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "popular-shifts/application.md",
+    "popular-shifts/determinant.md",
+    "popular-shifts/duplicate.md",
+    "popular-shifts/matrices.md",
+    "popular-shifts/numbers.md",
+    "popular-shifts/records.md",
+    "popular-shifts/reduction.md",
+    "popular-shifts/shifts.md",
+    "popular-shifts/support.md",
     "grid-lines/extended.md",
     "grid-lines/independence.md",
     "grid-lines/jitter.md",

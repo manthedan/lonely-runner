@@ -20,6 +20,26 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "popular-shifts/check_ballot.py": ([], [
+        "Direct jet and filtration counts 62",
+        "j 5 n 377601942113 W 182064495171185 w0 57470226706112 w1 35422680149043 clip 43328403042169 pilot 23038690721046 tests 14",
+        "j 6 n 22816620040760 W 10650681796632527 w0 2701746150643142 w1 1737600075939831 clip 1885980939762957 pilot 1043215183311300 tests 14",
+        "j 7 n 1935610585712 W 350853443423644 w0 77686340906723 w1 49516777854365 clip 46482925895431 pilot 25841145461230 tests 14",
+        "j 8 n 21866077926 W 1498402555934 w0 291574552038 w1 185230122484 clip 148351071231 pilot 81423020700 tests 14",
+        "Ten fixed 0 4999/5000",
+        "Ten fixed 273/8000 38627/40000",
+        "Eight fixed 273/8000 35897/40000",
+        "Eight fixed 13/250 8867/10000",
+        "Progression 0 4999/5000",
+        "Progression 7/40 9473/10000",
+    ]),
+    "popular-shifts/check_clip.cpp": ([], [
+        "Direct word comparisons 124",
+        "j 5 D 220 E 462 M 692 h 372 count 377601942113 max 43328403042169 word 12",
+        "j 6 D 180 E 348 M 640 h 378 count 22816620040760 max 1885980939762957 word 28",
+        "j 7 D 60 E 114 M 242 h 150 count 1935610585712 max 46482925895431 word 60",
+        "j 8 D 20 E 38 M 89 h 57 count 21866077926 max 148351071231 word 124",
+    ]),
     "grid-lines/check_extended.py": ([], [
         "One line, first patch, second patch 520 120 80",
         "Disjoint primary images 30344",

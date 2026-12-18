@@ -20,6 +20,16 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "grid-span/check_anchor.py": ([], [
+        "Span and endpoint cases [('anchor in gap', 9744), ('distant end', 21784), ('slow pair', 4128), ('slow-fast pair', 49616), ('within displacement', 20048)]",
+        "Terminal cancellations 1320",
+        "Reference displacement laws 108",
+    ]),
+    "grid-span/check_excess.py": ([], [
+        "Cell pairs 25488",
+        "Clipping integrals 8064",
+        "Mass comparisons 8256",
+    ]),
     "grid-remainder/check_remainder.py": ([], [
         "Shared centers 48525",
         "Prime multiplicities and retention 262500",

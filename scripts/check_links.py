@@ -9,6 +9,19 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "bounded-height/height-mill/averaging.md",
+    "bounded-height/height-mill/columns.md",
+    "bounded-height/height-mill/ladder.md",
+    "cyclic-selection/finite.md",
+    "cyclic-selection/lattice.md",
+    "cyclic-selection/levels.md",
+    "cyclic-selection/parities.md",
+    "abelian-kernels/abelian.md",
+    "abelian-kernels/affine-extenders.md",
+    "abelian-kernels/klein.md",
+    "uniform-count/groups.md",
+    "uniform-count/limits.md",
+    "uniform-count/projection.md",
     "gain68/caps.md",
     "gain68/entropy.md",
     "gain68/even.md",

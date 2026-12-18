@@ -20,6 +20,11 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "pair-graded/check_steps.py": ([], [
+        "Local prime exponents 63",
+        "Exchange comparisons 17667, fresh counts 108",
+        "Global step pairs 237, denominator residues 7095390",
+    ]),
     "random-pairs/check_counts.py": ([], [
         "Energy identities 4 joint moments 156 overlaps 24892",
         "Weighted rotation tests 25920 cutoffs 129600",

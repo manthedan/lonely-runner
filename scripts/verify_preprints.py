@@ -20,6 +20,48 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "local-coordinates/check_windows.py": ([], [
+        "4608 inclusion-exclusion and rounding checks",
+        "3120 full and 9360 partial determinant counts",
+    ]),
+    "rescaled-triples/check_projections.py": ([], [
+        "prime congruences, positive residuals, positive valuation gaps 72475 44176 31799",
+        "indicated positions 2 nonempty events [115650, 46888]",
+        "indicated positions 3 nonempty events [189759, 52080]",
+    ]),
+    "rescaled-triples/check_vectors.py": ([], [
+        "strict exponent and constant margins passed",
+        "primitive form counts 4408",
+        "vector divisibility combinations 353934",
+    ]),
+    "mixed-triples/check_centers.py": ([], [
+        "Shared-center families 77820, certificates 2168832, tree nodes 598016",
+        "Variance comparisons 1195, numerators 144595",
+    ]),
+    "mixed-triples/check_entropy.py": ([], [
+        "d=2, laws=6560, median cuts=13120, projected events=[5495, 2466]",
+        "d=3, laws=6560, median cuts=13120, projected events=[9326, 2249]",
+    ]),
+    "freeze/check_cuts.py": ([], [
+        "9497 exact time cells, 21144 mixed hits, 11298 displacement charges, RR mixed peak 6",
+        "14229 six-step states, 7467 distinct arrival lists, 6762 collisions, 14229 nonunit products",
+        "4094 nontrivial cuts, 27 threshold tests, 888 equal and 224 distinct slopes, 2160 support tests",
+    ]),
+    "freeze/check_endpoints.py": ([], [
+        "1254144 endpoint pairs, 91408 partial cancellations, 12544 unique ratios",
+        "160000 valuation updates",
+        "12288 median and factor checks",
+    ]),
+    "freeze/check_freeze.py": ([], [
+        "Checked 1152 offset counts",
+        "Checked 98 partition laws, 79 with actual cost deletions",
+        "Checked 1880 length-four paths, 1692 repeated endpoints",
+        "Checked 1232 arrival lists with 648 extra histories",
+    ]),
+    "dense-equations/check_equations.py": ([], [
+        "64821 height cuts, 58653 pair transfers and 6168 surviving majorities",
+        "222372 restricted counts, 103429 nonempty",
+    ]),
     "incidence-mixing/check_incidence.py": ([], [
         "Verified 4005 prime lifts including 2209 common powers and 31128 translations",
         "Checked 14364 lattice window exclusions",

@@ -9,6 +9,18 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "cusp-pairs/cusp.md",
+    "cusp-pairs/finish.md",
+    "cusp-pairs/lift.md",
+    "cusp-pairs/witness.md",
+    "cluster-pairs/dilation.md",
+    "cluster-pairs/process.md",
+    "cluster-pairs/scales.md",
+    "cluster-pairs/translation.md",
+    "shell-repair/differences.md",
+    "shell-repair/proof.md",
+    "remote-repair/proof.md",
+    "remote-repair/remote.md",
     "count-five/comparison.md",
     "many-resonances/count.md",
     "many-resonances/frequencies.md",

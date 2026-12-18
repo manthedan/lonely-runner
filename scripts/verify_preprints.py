@@ -20,6 +20,31 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "cusp-pairs/check_cusp.py": ([], [
+        "Inverse lifts and lifts with a common prime 36540 1332",
+        "Shear integrals 54",
+        "Extended residue vectors 97552",
+        "Signed cancellation tests 765",
+    ]),
+    "cluster-pairs/check_cluster.py": ([], [
+        "Eligible translations and sharp bounds 14138 70",
+        "Primitive line translations 80064",
+        "Stopping residues and lifted images 44100 35784",
+        "Grid endpoints 22248",
+    ]),
+    "shell-repair/check_cells.py": ([], [
+        "Cell choices and interval cost sums 327680 4094",
+        "Active column contraction ranges 18366",
+    ]),
+    "shell-repair/check_differences.py": ([], [
+        "Blocks and weighted correlations 3600 12171",
+    ]),
+    "remote-repair/check_remote.py": ([], [
+        "Content sums 2048",
+        "Primitive kernels, residue lifts and divisor thresholds 4632 5525 14894",
+        "Short-vector packing tests 1265",
+        "First forced prefixes 32767",
+    ]),
     "count-five/check_counts.py": ([], [
         "Width comparisons and cubic identity passed",
         "Four count bounds and both strict stability margins passed",

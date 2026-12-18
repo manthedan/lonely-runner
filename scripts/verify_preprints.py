@@ -20,6 +20,18 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "return-pairs/check_integer.cpp": ([], [
+        "boxes 319",
+        "selectors 16741",
+        "endpoint differences 11242517",
+        "local differences 34268827",
+    ]),
+    "return-pairs/check_profiles.cpp": ([], ["319 boxes, 16741 local selectors,"]),
+    "return-pairs/check_global.py": ([], [
+        "Global price boxes 319 positive subboxes 319",
+        "Minimum certified margin rounded down in units of 10^-10 899851",
+        "Covered parameter cells 443",
+    ]),
     "ordered-slots/check_bounds.py": ([], [
         "Sparse rectangle and divisor margins verified",
         "Short schedule margin 12421941467/2966330000000",

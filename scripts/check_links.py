@@ -9,6 +9,16 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "return-pairs/barrier.md",
+    "return-pairs/end.md",
+    "return-pairs/global.md",
+    "return-pairs/integer.md",
+    "return-pairs/last.md",
+    "return-pairs/mesh.md",
+    "return-pairs/price.md",
+    "return-pairs/profiles.md",
+    "return-pairs/schema.md",
+    "return-pairs/threshold.md",
     "ordered-slots/order.md",
     "ordered-slots/sparse.md",
     "ordered-slots/tails.md",

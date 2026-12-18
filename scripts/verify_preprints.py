@@ -20,6 +20,30 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "grid-lines/check_extended.py": ([], [
+        "One line, first patch, second patch 520 120 80",
+        "Disjoint primary images 30344",
+        "Local coupling entries 4723",
+        "Indicator patterns and probability vectors 6561 1127",
+    ]),
+    "grid-lines/check_independence.py": ([], [
+        "Frames modulo 30 17280 joint cells 1152",
+        "Unit anchor pairs 131728 admitted lifts 11552 two-prime bounds 96",
+        "Distinct-shift determinants 38568",
+    ]),
+    "grid-lines/check_packing.py": ([], [
+        "One-line patches 840 total hits 2040",
+        "Image test at 210 distinct indices 373",
+        "Image test at 840 distinct indices 1493",
+        "Image test at 5250 distinct indices 9333",
+        "Bonferroni tests 1222",
+    ]),
+    "grid-lines/check_wider.py": ([], [
+        "Patches by line count 832 242 330",
+        "Three local marginals tested on entries 4714",
+        "Compact overlap cells 6",
+        "Sorted probability triples 2282 miss bound 103/19773",
+    ]),
     "uniform-covers/check_degrees.py": ([], [
         "d=2: 10 mixed-order classes before filtering, 63 good classes, 75 determinants divisible by p^15 (75 nonzero)",
         "d=3: 56 mixed-order classes before filtering, 649 good classes, 1045 determinants divisible by p^20 (1022 nonzero)",

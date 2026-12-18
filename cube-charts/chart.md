@@ -1,0 +1,95 @@
+# Rational projective charts on dense families
+
+[Main results and proof index](README.md)
+
+Take three lists of at most $`N`$ distinct polynomially bounded positive integers each. On $`N^{3-o(1)}`$ edges of their product take nonzero integral coefficients bounded in magnitude by $`N^{1+o(1)}`$ with $`Ax+By+Cz=0`$. Assume all pairwise speed gcds on the edges are $`N^{o(1)}`$ and the maximum speed has exponent $`\mu>2`$. At each fixed $`y,z`$ assume any absolute value of $`A`$ occurs at most $`N^{o(1)}`$ times and likewise in the other slots. After negligible deletions and passage to subsequences the coefficients all have absolute values $`N^{1+o(1)}`$ by these multiplicities. Put the labels into fixed dyadic scales with limiting exponents, retaining the full edge exponent. The largest two speeds have exponent $`\mu`$ by the equation.
+
+**Theorem.** On a subfamily of $`N^{3-o(1)}`$ edges, the projective coefficients
+
+```math
+[A:B:C]
+```
+
+have a simultaneous bounded multilinear rank completion over the rationals of polynomial height. The completed entries are multiplied by a common scalar **per edge**, possibly varying from edge to edge.
+
+The [pair factor argument](pair.md) treats the scalar left by this assertion. Here we first prove a general observation on finite-degree extensions. We write $`J`$ for an auxiliary field of encoded quantities, distinct from the subpower-height field $`K`$ used in [descent](descent.md).
+
+## 1. A generic rectangle and coding
+
+Take a sequence with one varying $`x`$ and fixed opposing labels $`y_1,y_2,\ldots`$ and $`z_1,z_2,\ldots`$, all triples among them present, with the lengths of the opposing lists tending slowly to infinity. We make these choices generic in the following precise sense. Work along a nonprincipal ultrafilter on the sequence, taking equalities in the ultraproduct of $`\mathbb Q`$. All rational quantities used as coordinates have polynomial height.
+
+Fix a countable collection of deterministic rules on finite systems, applied to finite ordered tuples of the opposing labels and optionally $`x`$. Allow a positive integer as an extra index. Include ordinary arithmetic, finite linear algebra with prescribed pivot choices, factorization and irreducible decomposition of algebraic sets over the algebraic numbers, solving univariate equations for their rational roots, enumerating bounded integer lists and subsets, taking cardinalities, comparisons with rational powers of $`N`$, and composition of these operations in finite procedures. Whenever a choice is needed, fix an ordering, and when an operation is undefined give it a default output. No complexity bound for the procedures is required. They have access to the given input system, independent of the generic choices. Inclusion of a deterministic choice of irreducible decomposition is just for definiteness.
+
+Require that every predicate in this collection true of the chosen $`x`$ and finitely many specified opposing labels holds on $`N^{m+1-o(1)}`$ actual tuples, where $`m`$ is the number of distinct opposing positions. Here and below $`o(1)`$ in assertions along the ultrafilter means convergence to zero on that ultrafilter. For the genericity condition itself we apply predicates without a free extra index. In particular one may use predicates with existential quantification over any deterministically bounded finite range of indices.
+
+Indeed for any fixed $`k`$ the tuples $`(x,y_1,\ldots,y_k,z_1,\ldots,z_k)`$ with the required edges number $`N^{2k+1-o(1)}`$ by two power means and then averaging in $`x`$. Repeated positions on a side can be discarded. Removing the extensions of any fixed finite set of predicates each having fewer than $`N^{m+1-\delta}`$ instances is negligible, for any fixed $`\delta>0`$. A diagonal choice with $`k`$ increasing and $`\delta`$ decreasing gives the stated genericity.
+
+Let $`J`$ consist of the polynomial-height rational elements obtainable on the opposing labels alone, using finitely many of them in one such rule and an extra index $`N^{o(1)}`$ allowed to vary on the sequence. This is a field since we may encode a fixed tuple of subpower indices into a single one. It is algebraically closed in the ultraproduct of rationals. Indeed a root in that field of a nonzero bounded-degree polynomial over $`J`$ selects a rational root of the corresponding polynomial for almost all indices, so there are boundedly many choices, all of polynomial height. The variable label $`x`$ is transcendental over $`J`$, since any subpower list of possible values at the opposing labels would contradict genericity (test an index bound $`N^{1/2}`$). In the same way any fixed subpower index in an identity can be replaced by a search through $`[1,N^\delta]`$ for each fixed rational $`\delta>0`$.
+
+## 2. A uniform obstruction to small covers
+
+Let $`T=(T_1,\ldots,T_d)`$ be polynomial-height rational quantities algebraically independent over $`J`$, obtained using $`x`$ and a fixed finite list of opposing labels. We only need $`T`$ given by fixed rules without an extra variable index. Then for some fixed $`\delta>0`$ the actual point $`T`$ cannot lie, along the ultrafilter, in a union of at most $`N^\delta`$ proper algebraic sets of bounded complexity in $`\mathbb A^d`$ supplied by a fixed deterministic rule using any fixed finite set of opposing labels. The complexity bound and the rule may vary when testing different $`\delta`$. Polynomial degrees and numbers of defining equations for each set count as complexity. The rule here uses no extra free index.
+
+First take a fixed bound $`D`$ on the degree of a hypersurface. On the original opposing labels needed to evaluate $`T`$, list hypersurfaces of degree at most $`D`$ greedily, each covering the largest possible number of remaining points $`T(x)`$ as $`x`$ varies, counting multiplicities. Include all $`x`$ where the records are defined. This is a fixed finite procedure since linear equations over rational points test whether any subset admits a nonzero vanishing polynomial, with rational coefficients of polynomial height by minors. After $`\lfloor N^{2\tau}\rfloor`$ steps, every hypersurface of that degree, even with algebraic coefficients, contains $`O(N^{1-2\tau})`$ remaining points. Thus if a cover by $`N^\tau`$ hypersurfaces of that degree, supplied on any finite set of opposing labels, contains the chosen point, the point must already be covered by the first $`\lfloor N^{2\tau}\rfloor`$ greedy sets. The contrary predicate has a power saving in $`x`$ for every fixing of all opposing labels. If this happened for arbitrarily small fixed $`\tau>0`$, the first greedy index covering our point would be subpower. This contradicts independence over $`J`$.
+
+For uniformity in the degree, suppose such covers are possible at arbitrarily small positive rational exponents. Among all dimensions $`r<d`$ allowing covers like this for arbitrarily small exponents, choose the smallest. We may use irreducible components, since this changes the number by a bounded factor for each fixed complexity bound. There is a fixed $`\sigma>0`$ for which no such cover of dimension strictly below $`r`$ is possible with exponent $`\sigma`$, counting the empty case if $`r=0`$. Fix a first cover of exponent $`<\sigma/3`$ by irreducible sets of dimension at most $`r`$. Intersect with any later cover of exponent $`\tau<\sigma/3`$. All intersections of distinct components have dimension less than $`r`$ and bounded complexity, so cannot collectively contain the point by the choice of $`\sigma`$. Therefore the point lies on a component common to both families. There are at most $`N^\tau`$ possibilities, each contained in a hypersurface of degree bounded by the first complexity bound. The fixed-degree conclusion is contradicted. We used here only the usual bounded degree and component bounds for intersections in fixed dimension, which follow from Bézout.
+
+## 3. The finite extension argument
+
+Suppose a collection of polynomial-height records given by fixed rules on the generic rectangle is algebraic over $`J(T)`$. Then the field they generate over $`J(T)`$ has finite degree.
+
+Assume otherwise. Choose a positive rational obstruction exponent $`\delta`$ from Section 2. Fix a positive rational $`\gamma`$ so small that $`d\gamma<\delta/3`$. There are finite subextensions of arbitrarily large degree $`e`$. Choose one and take a primitive element $`b`$, a rational linear combination of finitely many of the records. Its minimal equation after clearing denominators is
+
+```math
+P(T,b)=0,\qquad P\in J[t_1,\ldots,t_d,s],\qquad \deg_s P=e
+```
+
+with $`P`$ primitive and irreducible. This polynomial is absolutely irreducible. Indeed $`J`$ is relatively algebraically closed in $`J(T,b)`$ by Section 1, and in characteristic zero the extension is regular. Equivalently, an irreducible polynomial over $`J`$ in one variable cannot factor over $`J(T,b)`$, since the coefficients of a monic factor would be algebraic over $`J`$. Thus $`J(T,b)`$ is linearly disjoint from every finite extension of $`J`$, giving the assertion. The corresponding rational polynomials are absolutely irreducible along the ultrafilter since a factorization over the algebraic numbers would give factors of bounded degree in the ultraproduct, whereas absolute irreducibility persists under field extension. The leading coefficient and the resultant with $`\partial_sP`$ are nonzero at $`T`$.
+
+The coefficients of $`P`$ are supplied by opposing labels and one subpower index. The following operations can be run on all indices up to $`N^{\delta/4}`$, ignoring any that fail polynomial height bounds chosen for the actual data. Also ignore any non-absolutely-irreducible polynomial, or one with the wrong degree. Use a fixed list of sufficiently many distinct primes $`p\in[N^\gamma,2N^\gamma]`$. For each index and prime collect all $`x`$ for which the records $`T,b`$ are defined with the given height bounds, $`P(T,b)=0`$, and all denominators, the leading coefficient and the resultant at $`T`$ are units modulo $`p`$. The chosen point occurs in one such collection, since polynomially bounded nonzero integers have only boundedly many prime divisors in this interval. The same fixed list length suffices uniformly for the chosen height bounds. For each prime split the collection into classes of $`(T,b)`$ modulo $`p`$. There are at most $`e p^d`$ classes.
+
+We show that all points in a class satisfy a further identity
+
+```math
+H(T,b)=0,\qquad H\ne0,\qquad \deg_s H<e
+```
+
+of bounded degree, over the rationals. Consider the $`n=e(D+1)^d`$ monomials
+
+```math
+T^\nu b^i,\qquad 0\le \nu_j\le D,\quad 0\le i<e.
+```
+
+In the determinant on any $`n`$ points of the class, the $`p`$-adic valuation is at least $`c_d n^{1+1/d}`$ for $`n`$ sufficiently large. Indeed at a reference point of the class the derivative with respect to $`s`$ is a unit. Increments in $`T`$ determine the increment in $`b`$ by a power series with $`p`$-integral coefficients and zero constant term, obtained recursively by equating degrees with this unit derivative. The series converges on the class, and uniqueness of the root in the given residue follows by taking a difference. Expand each evaluation vector in monomials of these $`d`$ increments. In a nonzero determinant the selected monomials must all be distinct, and at most $`O_d((1+m)^d)`$ have degree at most $`m`$. This proves the valuation bound by summing the smallest $`n`$ degrees. Column denominators can be cleared by units at $`p`$.
+
+If every numerator and denominator in $`T`$ is bounded by $`N^C`$ and those of $`b`$ by $`N^{C'}`$, the determinant with cleared denominators is bounded in absolute value by $`n!N^{n(dCD+e C')}`$. Here $`C`$ was fixed independently of $`e`$. Taking $`e`$ large enough that $`\gamma c_d e^{1/d}>2dC`$ and then $`D`$ large enough after $`e,C'`$ proves the required rank defect. Use minors for a deterministic $`H`$, also when the class has fewer than $`n`$ points. The resultant of $`P`$ and $`H`$ in $`s`$ is nonzero by irreducibility and provides a proper hypersurface on $`T`$. Thus the chosen point is covered by at most $`N^{\delta/4+ d\gamma+o(1)}`$ bounded-degree hypersurfaces supplied on fixed opposing labels. This contradicts Section 2.
+
+## 4. Applying the observation to all pairs
+
+Write $`f_{ij}`$ for the two affine ratios $`B/A,C/A`$ at our variable $`x`$ and the pair $`y_i,z_j`$. For fixed $`i`$ the field generated by $`x`$ and all $`f_{ij}`$ over $`J`$ has bounded transcendence degree, uniformly in $`i`$. Indeed use the [rectangle determinant](../height-cap/determinant.md) at the fixed label $`y_i`$, with $`k`$ labels $`z_j`$ as rows, $`x`$ as column, and no auxiliary modulus. Choose $`k`$ large enough and then even $`D`$ large enough that its condition holds at $`\mu>2`$. The possibility follows already from
+
+```math
+w/(kD n)=\tfrac12-((D+1)^k/n-1)/(2kD)
+```
+
+and $`n\gg (D+1)^k/(D\sqrt{k})`$ by symmetry, unimodality and Chebyshev. The determinant provides a nonzero relation on any $`k`$ selected ratios between the coefficients of the $`z`$ labels and of $`x`$. Its coefficients are in $`J`$ since a choice can be made by minors on the whole set of common $`x`$ for the given opposing labels. The remaining ratio is determined by the speed equation and $`x`$. Thus the transcendence degree is at most $`k`$, and the identical bound holds with $`i,j`$ interchanged.
+
+Here and in this application all common $`x`$ may be taken among labels of the given bands and edges of the family, and the determinant argument only uses the pairwise speed gcd bounds on these edges. The archimedean part of that determinant is needed if the fixed anchor has smaller exponent.
+
+There is an infinite set of columns $`\mathcal J`$, a finite set of rows $`I`$, and for every row $`i`$ a cofinite subset of $`\mathcal J`$ such that $`f_{ij}`$ there is algebraic over the field generated by $`x`$ and the $`f_{lj}`$ for $`l\in I`$. Indeed take $`I`$ initially empty. Whenever some row has an entry pair not algebraic over this field on infinitely many of the current columns, restrict to those columns and add the row to $`I`$. At each step the transcendence degree on every retained column increases by at least one, so this stops.
+
+Over $`J`$ the field generated by $`x`$ and the rows $`I`$ on $`\mathcal J`$ has finite transcendence degree. Take a transcendence basis $`T`$ consisting of $`x`$ and finitely many record coordinates. All the entries in the preceding cofinite families are algebraic over $`J(T)`$. Section 3 shows that they lie in a field generated by finitely many of the entries and $`x`$. We can therefore choose $`i,j`$ with **neither position used in those finitely many entries** and both affine ratios in $`f_{ij}`$ rational functions of the finite record tuple and $`x`$ over $`J`$.
+
+These identities transfer to an actual dense family. They involve only finitely many opposing labels (possibly including $`y_i,z_j`$ in their coefficients), and a subpower coefficient index. The predicate asserting the identities, defined records and nonzero denominators with an index at most $`N^\tau`$ holds on a full-exponent set of label tuples for each fixed small rational $`\tau>0`$ by genericity. Include the required edges and the chosen polynomial height bounds. Taking a diagonal subsequence, use a subpower index bound, pigeonhole one index, then fix all opposing labels except $`y_i,z_j`$. This leaves $`N^{3-o(1)}`$ triples and expresses both affine ratios there by bounded-degree rational functions of a fixed tuple of polynomial-height **row** records depending on $`x`$ alone, with polynomial-height coefficients depending on the pair $`y,z`$ alone.
+
+Equivalently, in the $`x`$ mode the three projective coordinates have representatives given by linear forms on a fixed-dimensional polynomial-height list of rational row vectors, with the linear forms depending on $`y,z`$. Clear the two rational-function denominators by their product to see this. Repeat the same argument on the retained edges with $`y`$, then $`z`$, as variable labels, keeping all previously obtained representations.
+
+## 5. Joint interpolation
+
+We use the following elementary selection rule. Suppose the labels on one side $`i`$ number at most $`N`$, and on another side $`j`$ at most $`N^h`$, with $`N^{1+h-o(1)}`$ pairs available. At each available pair give homogeneous linear constraints on a fixed-dimensional vector of unknowns for $`j`$. There are boundedly many fixed labels $`i_1,\ldots,i_s`$ and $`N^{1+h-o(1)}`$ remaining pairs such that all $`i_k`$ are available with the indicated $`j`$, and their constraints together imply those at the remaining $`i`$.
+
+Start with no fixed labels. Keep a uniform rank of the constraints at fixed labels on the current pairs. If a full-exponent set already satisfies the implication, stop there. Otherwise on a full-exponent set the rank increases upon adding the label at this pair. Select a common such label for a full-exponent subfamily by counting ordered pairs of available labels at each $`j`$, the first increasing rank. Indeed we can restrict to $`j`$ with $`N^{1-o(1)}`$ increasing choices and use the same family for the second choice, then average over the first label. Pigeonhole a new rank. The process terminates by bounded dimension. The assertion works as well for a bounded list of systems, using their direct sum.
+
+Apply this rule with $`i=x,\ j=(y,z)`$ to the coefficients of the three linear forms in the $`x`$ representation. The constraint at $`x`$ is that their evaluation is collinear with the recorded projective triple, allowing zero, expressed by $`2`$ by $`2`$ minors. For each remaining pair $`y,z`$ choose a basis of the kernel at the fixed $`x`$ labels by minors. At each remaining edge some basis vector evaluates to a nonzero triple, since the original representation does. Pigeonhole a common pivot pattern and one successful basis index on a full-exponent set of edges. Therefore the projective triple is rationally determined by the $`x`$ row vector and the projective records at finitely many fixed $`x`$ labels paired with $`y,z`$.
+
+Use the selection rule again over the retained pairs $`y,z`$, applying it simultaneously to the $`y`$ representations of those finitely many records. If necessary first keep only pairs with $`N^{1-o(1)}`$ incident $`x`$ so lifting a full-exponent family of pairs retains the triple exponent. After choosing common pivots and basis indices, all these records are rationally determined by the $`y`$ vector and finitely many projective triples at fixed $`x,y`$ labels and varying $`z`$. The latter have their $`z`$ representations. All uses of projective coordinates here can be normalized by the nonzero first component. Thus the original ratios are given on the retained edges by bounded-degree rational functions of three fixed-dimensional lists of polynomial-height vectors, one per mode, with polynomial-height constants. Clear the denominators together and expand into monomials to obtain the theorem.

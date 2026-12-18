@@ -20,6 +20,12 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "cube-charts/check_descent.py": ([], [
+        "Taylor identities 2, commutator tests 2401",
+        "Cross-ratio derivatives 8750",
+        "Nonzero sampled triples 3972, alternating cubes 30230",
+        "Denominator divisibilities 13844, parameter pair gcds 38712",
+    ]),
     "pair-concentration/check_arcs.py": ([], [
         "arcs 76176 center pairs 5290 grid and overlap tests",
     ]),

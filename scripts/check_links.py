@@ -9,6 +9,15 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "cube-charts/chart.md",
+    "cube-charts/descent.md",
+    "cube-charts/extension.md",
+    "cube-charts/fraction.md",
+    "cube-charts/metric.md",
+    "cube-charts/pair.md",
+    "cube-charts/rigidity.md",
+    "cube-charts/sample.md",
+    "cube-charts/sharpness.md",
     "pair-concentration/arcs.md",
     "pair-concentration/local.md",
     "pair-concentration/progressions.md",

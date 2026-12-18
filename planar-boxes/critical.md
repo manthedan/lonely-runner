@@ -1,0 +1,217 @@
+# A comparison at quadratic height
+
+[Main results and proof index](README.md)
+
+We establish the planar transverse bound when the height scale $`NH`$ is close to $`N^2`$, without any lower bound on either side of the box. The key input is the bilinear specialization of a theorem of Bettin and Chandee. At these heights the integer multipliers occupy intervals comparable with the typical determinant. This allows an estimate for a counting error using inverses modulo variable determinants.
+
+## 1. Setup
+
+Use [the planar determinant notation](../dense-boxes/transverse.md#1-setup-and-estimate), with $`n=(A,B)`$ primitive, $`A,B>0`$, half-lengths $`1\le I\le J`$, $`IJ=NK`$, $`\max(AI,BJ)=NH`$. Replace the long-side condition by
+
+```math
+N^{1-\kappa}\le H\le N^{1+\kappa},\qquad
+K=N^{o(1)},\qquad \kappa=.0001.
+```
+
+Here and below $`K`$ and $`1/K`$ are both of subpower growth. Assume every row $`b_v`$ has nonzero first coordinate. We prove [the transverse estimate](../dense-boxes/transverse.md#1-setup-and-estimate) under these assumptions.
+
+Take $`\rho=10^{-8}`$ and $`r=H^{-\rho}`$. As before $`x_i=b_i/(I,J)`$ componentwise, $`u_i=v_i/(NH)`$ and $`\alpha=(AI,BJ)/(NH)`$. The speed and first coordinate divisor counts are $`H^{o(1)}`$ by polynomial size. Delete rows with zero second coordinate or with content exceeding $`Q^2`$ where $`Q=\max(K,\log N)`$. There are $`O(I)=o(N)`$ of the former. For nonzero coordinates the latter number is
+
+```math
+O\left(IJ\sum_{q>Q^2}q^{-2}\right)=o(N).
+```
+
+For the [preliminary pair cuts](../dense-boxes/transverse.md#2-divisors-and-exceptional-pairs) apply the velocity and determinant strips first. These cost $`O((IJ)^2(\sqrt r+1/J))`$ pairs, with $`J\ge N^{1/2+o(1)}`$. The remaining rows in any pair are independent. Thus the number with speed gcd above $`H^\rho`$ is $`O((IJ)^2/H^\rho)`$ by [the plane gcd estimate](../no-kernel/geometry.md#2-common-factors-after-restriction-to-a-plane), since the plane is the whole space and $`n`$ is primitive. The displacement cut and determinant formula now apply as stated in [the determinant setup](../dense-boxes/transverse.md#3-the-multiplier-cuts). We impose no further pair gcd restrictions on the multipliers.
+
+Use the [planar comparison (1)](../dense-boxes/plane.md#1-comparison), omitting those pair gcd restrictions from its left side. We prove the modified equality with error $`O(N^{-.0006})`$. In detail let $`g`$ be a positive integer, $`k`$ a nonzero integer with $`|k|\le12K/g`$, and put
+
+```math
+R=H/g,\qquad w=k(B,-A),\qquad
+Z=(kg/K)(\alpha_2,-\alpha_1).
+```
+
+Take intervals $`E_i\subset[-5,5]`$ and separated weights $`f_i(b_i)`$ on the remaining label rows, bounded by $`N^{o(1)}`$. On their product support require $`|\det(x_i,x_j)|\ge r/2`$ for every pair. Define
+
+```math
+\mathcal G=\sum_i\mathbb Z b_i,\qquad
+D_*=[\mathbb Z^2:\mathcal G],\qquad
+P(a)=\sum_i a_i x_i.
+```
+
+Write $`F_{\mathbf x}`$ for the density defined in that comparison by the one-dimensional section of $`\prod_i E_i`$ under $`P`$. Our assertion is
+
+```math
+\begin{aligned}
+  \frac{1}{N^2R}\sum_{b_1,b_2,b_3}\prod_i f_i(b_i)
+    \#\{h\in\mathbb Z^3:h_i/R\in E_i,\ \sum_i h_i b_i=w\}
+  &=\frac{1}{KN^3}\sum_{b_1,b_2,b_3}\prod_i f_i(b_i)
+    D_*\mathbf1_{w\in\mathcal G}F_{\mathbf x}(Z)\\
+  &\quad + O(N^{-.0006}).
+\end{aligned} \tag{1}
+```
+
+This suffices. Indeed $`N^{-.0006}=O(H^{-.0005})`$ and $`.0005>200\rho`$, as needed in the comparison. All desired hits are included for the upper bound. The [sum of parallel sections](../dense-boxes/plane.md#2-a-sum-of-parallel-sections) applies unchanged. The support weights there enforce the exact speed gcd here, since all speeds are less than $`H^4`$ eventually.
+
+## 2. One fixed row
+
+Fix $`b_1=m u`$ with $`u`$ primitive and $`1\le m\le Q^2`$. In an oriented integral basis starting with $`u`$ write
+
+```math
+b_2=(a_2,d),\quad b_3=(a_3,e),\quad w=(a_0,c).
+```
+
+In particular $`c=\det(u,w)=-k v_1/m\ne0`$ and
+
+```math
+rIJ/(2m)\le |d|,|e|\le2IJ/m. \tag{2}
+```
+
+For each value of $`d`$ there are $`O(m/r)`$ possible $`b_2`$ on the support, and likewise for $`e`$ and $`b_3`$. They differ by integral multiples of $`u`$, whose normalized sup norm is at least $`r/(4m)`$ by the determinant assumption.
+
+Put $`D=\gcd(d,e)`$. If $`D\nmid c`$, both contributions are zero. Otherwise put
+
+```math
+t=d/D,\qquad z=e/D,\qquad C=c/D.
+```
+
+The integral restrictions on $`h_2,h_3`$ are
+
+```math
+t h_2+z h_3=C,\qquad a_2 h_2+a_3 h_3\equiv a_0\pmod m. \tag{3}
+```
+
+The first coordinate then determines $`h_1`$. For each solution $`(p,q)`$ of both congruences modulo $`m`$ in $`[0,m)^2`$ set
+
+```math
+G=(C-tp-zq)/m,\qquad h_2=p+m n.
+```
+
+There is exactly one completion with $`h_3\equiv q\bmod m`$ if
+
+```math
+n\equiv G\overline t\pmod{|z|}, \tag{4}
+```
+
+and none otherwise. Bars denote modular inverses. Modulus one imposes no condition.
+
+Since $`(t,z)=1`$, the first congruence has solutions on a translate of the cyclic subgroup generated by $`(z,-t)`$ modulo $`m`$. The second leaves either none or $`\gcd(m,a_2 z-a_3t)`$, which equals $`D_*/D`$ by the gcd of the three minors. By (4) the latter case is precisely $`w\in\mathcal G`$, without the interval constraints.
+
+Let $`\mathcal I`$ be the possibly empty interval of real $`h_2`$ such that $`h_i/R\in E_i`$ for the real solution of $`\sum_i h_i b_i=w`$ at that $`h_2`$. For each allowed $`(p,q)`$ replace the count from (4) in this interval by $`|\mathcal I|/(m|z|)`$. The sum of replacements on a triple is
+
+```math
+\mathbf1_{w\in\mathcal G}\,\frac{D_*|\mathcal I|}{m|e|}
+  =\mathbf1_{w\in\mathcal G}\,\frac{D_*R}{IJ} F_{\mathbf x}(Z).
+```
+
+In fact $`P(h/R)=Z`$ and the Jacobian of the remaining two coordinates at fixed $`h_2/R`$ is $`|\det(x_1,x_3)|=m|e|/(IJ)`$. This gives exactly the main term of (1).
+
+## 3. Large divisors
+
+We bound the discrepancy in the replacement, at most two per residue pair for any interval convention. Write $`|z|=z_0 j`$ where $`z_0`$ consists of the full prime powers of $`|z|`$ at primes dividing $`m`$. Then $`\gcd(j,m)=1`$.
+
+There are $`N^{o(1)}`$ choices for $`D`$ since $`D\mid c`$ and $`|c|\le N^{2+\kappa+o(1)}`$. Also there are $`N^{o(1)}`$ choices for $`z_0`$. For any fixed $`\epsilon>0`$ the count through $`N^2`$ is at most
+
+```math
+N^{2\epsilon}\prod_{\ell\mid m,\ \ell\ {\mathrm{prime}}}
+(1-\ell^{-\epsilon})^{-1}
+  \le N^{2\epsilon+o(1)}
+```
+
+by $`m\le Q^2=N^{o(1)}`$.
+
+Set $`\tau=.001`$. If $`D>N^\tau`$ or $`z_0>N^\tau`$, then $`D z_0\mid e`$ and $`D z_0>N^\tau`$. By (2) and the multiplicity bound the number of these $`b_3`$ for each $`D,z_0`$ is $`O(IJ/(r N^\tau))`$. Thus even summing absolute discrepancies with weights, paying $`m^2`$ residue choices, these cases cost
+
+```math
+O(N^{2-\tau+2\rho+o(1)})
+```
+
+per first row before normalization. Henceforth take $`D,z_0\le N^\tau`$.
+
+## 4. Uniform intervals
+
+By splitting each complex weight into nonnegative pieces with fixed signs or phases we may estimate with nonnegative weights. Fix $`D,z_0`$ and $`(p,q)`$. Group the second and third rows by a mesh of width $`N^{-\beta}`$ in each of their four normalized scalar coordinates, with $`\beta=.005`$. Split by signs of $`t,z`$ and by their residues modulo $`m z_0`$, and by $`a_2,a_3`$ modulo $`m`$. In each group the two congruences modulo $`m`$ in (3) are fixed. Also split the sizes of $`m z_0 |t|,j`$ into dyadic intervals. The total number of groups at fixed $`b_1`$, counting all fixed choices above, is at most
+
+```math
+N^{4\beta+2\tau+o(1)}. \tag{5}
+```
+
+Within a group (4) counts the integer translates of
+
+```math
+\xi=G\overline t/|z|\pmod1
+```
+
+lying in $`(\mathcal I-p)/(m|z|)`$. We can bracket this interval between two fixed intervals with lengths differing by $`O(N^{-.003})`$, using the empty set if needed. Here is the verification.
+
+The endpoints of $`\mathcal I/R`$ are given by a maximum of lower endpoints and a minimum of upper endpoints. Before taking extrema each is either an endpoint of $`E_2`$ or obtained by fixing an endpoint of $`E_1`$ or $`E_3`$ and solving $`P(a)=Z`$ for the remaining two coordinates. All pair determinants have constant signs in the group by mesh size and the support assumption, so the choices of upper and lower formulas are fixed. Each candidate is $`O(r^{-1})`$ and varies by $`O(N^{-\beta}r^{-2})`$ by Cramer's rule and $`|Z|\ll1`$. The same estimates apply before testing whether the intersection is empty. The rescaled endpoints have the form
+
+```math
+\frac{D(R a_2'-p)}{IJ|\det(x_1,x_3)|}
+```
+
+for such an extremum $`a_2'`$ in the normalized second coordinate of the multiplier. They vary by at most $`O((R+1)D N^{-\beta}r^{-3}/(IJ))=O(N^{-.003})`$. Taking the outer endpoints closed and the inner ones open proves the bracketing, including point intervals.
+
+For any fixed interval and any finite set of phases $`\xi`$ with nonnegative weights $`W`$, the discrepancy in counting integer translates, relative to length times total weight, is bounded by
+
+```math
+O\left(L^{-1/2}\sum W+
+  \sum_{1\le a\le L}\frac1a\left|\sum W e(a\xi)\right|\right),\qquad
+e(y)=\exp(2\pi\mathrm i y). \tag{6}
+```
+
+Indeed remove whole half-open unit intervals and apply an arc estimate on the circle, allowing singleton arcs and complements. For an elementary proof convolve the arc enlarged by $`L^{-1/2}`$ with the degree $`L`$ Fejér kernel of integral one. The tail outside that buffer is $`O(L^{-1/2})`$ by its bound $`O(1/(L\|y\|^2))`$. Adding a constant of that order gives a majorant with integral excess $`O(L^{-1/2})`$ and nonconstant coefficients $`O(1/|a|)`$. Use the complement for a minorant.
+
+Apply (6) at $`L=\lfloor N^{.005}\rfloor`$ to the two bracketing intervals, with $`W=f_2(b_2)f_3(b_3)`$. The total length error and the $`L^{-1/2}`$ terms together cost $`O(N^{2-.0025+o(1)})`$ per first row, since each pair has just one $`D,z_0`$ and at most $`m^2`$ residue pairs.
+
+## 5. Kloosterman fractions
+
+In a group the Chinese remainder theorem gives
+
+```math
+\xi\equiv
+  \frac{G\overline{t j}}{z_0}
+  +\frac{C\overline{m z_0 t}}{j}
+  -\frac{p\overline{m z_0}}{j}\pmod1, \tag{7}
+```
+
+with the first term omitted for $`z_0=1`$. Indeed the component modulo $`j`$ follows from $`mG=C-tp-zq`$ and $`j\mid z`$. The first term depends only on the third row within a group, since the fixed residues give $`G`$ and $`t`$ modulo $`z_0`$. The last term also depends only on the third row.
+
+Use the following specialization of [Bettin and Chandee, Theorem 1](https://arxiv.org/pdf/1502.00769#page=2), with their third sequence supported at one. For $`\theta\ne0`$ an integer and arbitrary complex weights on $`M/2\le i\le M`$, $`T/2\le j\le T`$,
+
+```math
+\begin{aligned}
+  \left|\sum_{(i,j)=1} U_i V_j e(\theta\overline i/j)\right|
+  &\ll_\epsilon \|U\|_2\|V\|_2
+    \left(1+\frac{|\theta|}{MT}\right)^{1/2}\\
+  &\hspace{8mm}\cdot\left((MT)^{7/20+\epsilon}(M+T)^{1/4}
+    +(MT)^{3/8+\epsilon}(M+T)^{1/8}\right).
+\end{aligned} \tag{8}
+```
+
+This source is [*Advances in Mathematics* 328 (2018), 1234–1262](https://doi.org/10.1016/j.aim.2018.01.026).
+
+Use
+
+```math
+i=m z_0|t|,\qquad
+\theta=a C\operatorname{sgn}(t).
+```
+
+The individual restrictions $`D\mid d`$, $`D z_0\mid e`$, $`(t,z_0)=1`$, $`(j,m)=1`$ and all group restrictions separate in the two rows. Together with them $`(i,j)=1`$ imposes exactly the remaining coprimality $`(t,z)=1`$, ensuring the required gcd and smooth part. Group the weights over equal $`i`$ and equal $`j`$ separately, including both third-row phase factors of (7) in $`V_j`$. The sum in (6) is now of the form (8).
+
+By (2) and the multiplicities,
+
+```math
+\begin{gathered}
+\|U\|_2\|V\|_2\le N^{1+2\rho+o(1)},\qquad
+N^{1.9979}\le MT\le N^{2.001+o(1)},\qquad
+M+T\le N^{1.001+o(1)},\\
+0<|\theta|\le N^{2.0051+o(1)}.
+\end{gathered}
+```
+
+In the lower bound use
+$`i j=m|d e|/D^2\ge (rIJ)^2/(4m D^2)`$.
+With $`\epsilon=.0001`$ the parenthesis involving $`\theta`$ after taking the square root is $`O(N^{.004})`$, and the last parenthesis is $`O(N^{.952})`$. Thus (8) is $`O(N^{1.96})`$. Summing the harmonic weights and paying (5) costs at most $`N^{1.982+o(1)}`$ per first row.
+
+The largest error is now the large-divisor term of §3. Sum over at most $`N`$ first rows with weight $`N^{o(1)}`$ and divide by $`N^2 R`$, where $`R\ge N^{1-\kappa-o(1)}`$. The result is $`O(N^{-\tau+2\rho+\kappa+o(1)})=O(N^{-.0006})`$. This proves (1) and the transverse estimate.

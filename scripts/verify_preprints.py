@@ -20,6 +20,73 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "planar-boxes/check_critical.py": ([], [
+        "determinants 24446, residues 18257, members 14000, hits 202",
+        "phase identities 39844, mixed CRT 8848, at least one negative 29883",
+        "power margins pass",
+    ]),
+    "planar-boxes/check_orbits.py": ([], [
+        "subgroup phase expansions 8900",
+        "unit operators 832, Gram entries 16380",
+        "offset identities 15600, target divisibilities 74",
+    ]),
+    "planar-boxes/check_sampling.py": ([], [
+        "progression samples 1532476, common cell comparisons 1144286",
+        "off-diagonal indices 65600, multiplicity groups 61136",
+        "nonparallel local identities 382976, parallel 29248",
+    ]),
+    "planar-boxes/check_scales.py": ([], [
+        "parameter margins pass",
+        "clipping triples 216, by number of small parts [64, 75, 51, 26]",
+        "largest tested exponent -2499999999/2500000000",
+    ]),
+    "row-colors/check_rows.py": ([], [
+        "prime_factors 1431000",
+        "normalization 64260",
+        "compatibility 10640",
+        "four_points 32400",
+        "mesh 1944",
+    ]),
+    "efficient-samples/check_records.py": ([], [
+        "blocks 647",
+        "lists 328",
+        "nonintegral lengths 31",
+        "shortest vectors 390",
+    ]),
+    "efficient-samples/check_volume.py": ([], [
+        "cosets 888",
+        "distinct sums 3510",
+        "lifted targets 9512",
+        "lists 328",
+        "nonintegral lengths 31",
+        "rank 0 123",
+        "rank 1 92",
+        "rank 2 41",
+        "rank 3 72",
+        "shortest vectors 390",
+    ]),
+    "level-pairs/check_collapse.py": ([], [
+        "rational sums 45856, residue classes 216, distinct lift pairs 681444",
+        "modular reductions 116523, common factors 25330, further cancellations 12781",
+        "lattice indices 9072, common sublattices 9072",
+    ]),
+    "level-pairs/check_cutoff.py": ([], [
+        "Character level tests 131",
+        "Nonempty divisor and character line tests 6692",
+        "Conditional prime fibers 7554",
+        "Prime changes 25932 with unequal kernels 23194",
+    ]),
+    "level-pairs/check_prime.py": ([], [
+        "Divisor-level tests 4506",
+        "Prime exchanges 1219968 positive charged losses 358176",
+    ]),
+    "level-pairs/check_two.py": ([], [
+        "layer_cases 118256",
+        "exceptional_rows 45948",
+        "pair_cases 11532",
+        "elections 110944",
+        "thinning 66564",
+    ]),
     "narrow-boxes/check_incidence.py": ([], [
         "14768 parallel, 11313 rank two, 7102 rank three groups",
         "124914 exact coordinate reconstructions",

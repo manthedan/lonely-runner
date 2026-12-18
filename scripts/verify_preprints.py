@@ -20,6 +20,12 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "energy-height/check_six.py": ([], [
+        "Exact triple moments 240 positive 77",
+        "Slope and approximation tests 596",
+        "Length choices for two, three and longer paths 171978 111929 38493",
+        "Mixed interpolation tests 51840",
+    ]),
     "squarefree-repair/check_factors.py": ([], [
         "Local density tests including higher prime powers 219",
         "Complete first-coordinate progressions and nonzero-height prefixes 1244",

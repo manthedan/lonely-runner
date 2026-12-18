@@ -9,6 +9,15 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "joint-moments/escape.md",
+    "joint-moments/prime.md",
+    "joint-moments/triples.md",
+    "marked-pairs/pairs.md",
+    "marked-pairs/shifts.md",
+    "essential/digits.md",
+    "essential/factors.md",
+    "essential/mass.md",
+    "essential/steps.md",
     "local-coordinates/denominators.md",
     "local-coordinates/lifting.md",
     "local-coordinates/window.md",

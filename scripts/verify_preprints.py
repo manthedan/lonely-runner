@@ -20,6 +20,39 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "joint-moments/check_joint.py": ([], [
+        "3911 simultaneous lifts, 2703 common prime powers, 67308 translations",
+        "205488 shear substitutions, including 63264 mixed moduli",
+        "13456 frame pairs, 1680 nonzero singular sums",
+        "1599 integer cap and dyadic tail checks",
+        "32641 two-time inequalities",
+    ]),
+    "marked-pairs/check_orientations.py": ([], [
+        "orientations 19680",
+        "character sums 400",
+        "polynomial substitutions 972",
+        "Heisenberg products 1500",
+    ]),
+    "marked-pairs/check_shears.py": ([], [
+        "dual shears 89424",
+        "central quotient tests 18750",
+    ]),
+    "conditional-gap/check_gap.py": ([], [
+        "Single counts checked 101",
+        "Common, departing and arriving triples checked 9220",
+        "One-time endpoint pairs checked 700",
+        "Two-time endpoint pairs checked 1001",
+    ]),
+    "essential/check_digits.py": ([], [
+        "Checked 102804 lifted preimage intervals and 106824 sweep cells",
+        "Checked 6 digit tests, 5 with extra acceptances",
+    ]),
+    "essential/check_progressions.py": ([], [
+        "Checked 8997 frequency rows, 291 signed cancellations, 1985 nonzero forced pairs",
+        "Checked 169653 cyclic growth inequalities and 16237 interval lifts",
+        "Checked 241832 translated centers, 3208 exact alignments, 2352 pair overlaps",
+        "Checked 17081 combinations removing all extra prime powers",
+    ]),
     "local-coordinates/check_windows.py": ([], [
         "4608 inclusion-exclusion and rounding checks",
         "3120 full and 9360 partial determinant counts",

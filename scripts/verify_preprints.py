@@ -20,6 +20,12 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "grid-remainder/check_remainder.py": ([], [
+        "Shared centers 48525",
+        "Prime multiplicities and retention 262500",
+        "Phase pairs 2304 exceptional ratios 16",
+        "Time cells 3276 weighted comparisons 2610",
+    ]),
     "grid-independence/check_core.py": ([], [
         "Phase separation counts 6600",
         "Translated phase counts 1620",

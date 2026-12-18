@@ -20,6 +20,119 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "affine-rays/check_lifts.py": ([], [
+        "523776 displacement tests and 2633040 valid prime lifts",
+        "13800 shift congruences and 163494 tied markers",
+        "347028 proportional denominator tests",
+    ]),
+    "affine-gram/check_affine.py": ([], [
+        "112128 single images, 130624 tuples, 34816 lost images",
+    ]),
+    "rational-rays/check_rays.py": ([], [
+        "Last-row transvections 179424",
+        "Harmonic weights 1024",
+        "Dependent class triples 864000",
+        "Line collisions, both tests or only one (73060, 136836, 122432)",
+    ]),
+    "layer-span/check_projection.py": ([], [
+        "Certificate 1, negative costs [2852894, 1890454], scale 1000001",
+        "Certificate 2, negative costs [3278484, 1069310], scale 1000001",
+        "Certificate 3, negative costs [2577248, 1476312], scale 1000001",
+        "Certificate 4, negative costs [1116397, 6389158], scale 1000001",
+        "Certificate 5, negative costs [4413430, 5880892], scale 1000001",
+        "Certificate 6, negative costs [2285405, 4906109], scale 1000001",
+        "Certificate 7, negative costs [1863719, 5431348], scale 1000001",
+        "Interval 1, minimum coefficient 6269/25000",
+        "Interval 2, minimum coefficient 223/2000",
+        "Interval 3, minimum coefficient 1/67500",
+        "Gram inequality on 17296 projected triples",
+        "Unique core direction on 608 independent outside pairs",
+    ]),
+    "rank-layers/check_cap.py": ([], [
+        "9 endpoint comparisons including the start of the linear tail",
+        "4,065 endpoint pairs under both price comparisons",
+        "9 quadratic evaluations, 3 total bounds and the size and rank thresholds",
+    ]),
+    "rank-layers/check_design.py": ([], [
+        "120 weighted designs, 20040 nonempty subsets",
+        "8888 intervals with constant sets of winners",
+        "Size above 1/25 and rank at most 49",
+    ]),
+    "rank-cutoff/check_rank.py": ([], [
+        "Certificate 1, cap 9, minimum surplus 49159453937/125000125000",
+        "Certificate 2, cap 9, minimum surplus 1570093/15000015000",
+        "Certificate 3, cap 9, minimum surplus 50904351/5000005000",
+        "Certificate 4, cap 8, minimum surplus 80604813/800000800000",
+        "Certificate 5, cap 9, minimum surplus 2231210277/16000016000",
+        "Certificate 6, cap 9, minimum surplus 323283169/16000016000",
+        "Certificate 7, cap 8, minimum surplus 1819942903/77760077760000",
+        "After 1 steps, lower endpoint 2721111/50000000",
+        "After 2 steps, lower endpoint 10343269/100000000",
+        "After 3 steps, lower endpoint 730563/5000000",
+        "After 4 steps, lower endpoint 18204239/100000000",
+        "After 5 steps, lower endpoint 11707589/50000000",
+        "After 6 steps, lower endpoint 14392577/50000000",
+        "After 7 steps, lower endpoint 8540553/25000000",
+        "After 8 steps, lower endpoint 9826259/25000000",
+        "After 9 steps, lower endpoint 1755803/4000000",
+        "After 10 steps, lower endpoint 4761007/10000000",
+        "After 11 steps, lower endpoint 10109197/20000000",
+        "After 12 steps, lower endpoint 26309929/50000000",
+        "After 13 steps, lower endpoint 26973407/50000000",
+        "After 14 steps, lower endpoint 54726341/100000000",
+        "After 15 steps, lower endpoint 344727/625000",
+        "After 16 steps, lower endpoint 27692037/50000000",
+        "After 17 steps, lower endpoint 55501901/100000000",
+        "After 18 steps, lower endpoint 347263/625000",
+        "18 shapes of rank at most 127",
+    ]),
+    "critical-shells/check_critical.py": ([], [
+        "one-sided overlaps 7168",
+        "operator checks 1215",
+        "terms in valuation sums 390625",
+        "independent-pair triples in a plane 8640",
+    ]),
+    "critical-shells/check_smaller.py": ([], [
+        "scalar power comparisons 4225",
+        "section variances 4000",
+        "pairs of subset exponents 570",
+    ]),
+    "endpoint-shells/check_endpoint.py": ([], [
+        "Adjacent shell tests 10230",
+        "Arithmetic exponent checks 1000",
+        "Rational tuples 76608 row sum comparisons 12",
+        "Vertical residue tests 2064",
+    ]),
+    "adelic-triples/check_sharper.py": ([], [
+        "threshold vectors 262144",
+        "two-shell examples 36 geometric sums 108",
+    ]),
+    "adelic-triples/check_shells.py": ([], [
+        "400 local integrals including 296 solved directly",
+        "8520 shell intersections and 18 mixed norm bounds",
+    ]),
+    "adelic-triples/check_sum.py": ([], [
+        "24697 primitive folding tests",
+        "300 rational layer tests",
+        "1680 interpolation constant checks",
+    ]),
+    "four-omissions/check_placements.py": ([], [
+        "Ordinary ranks 34 tests, maximum 140018856533/151200000000",
+        "Signed ranks 3 19371636241460322817/21159871488000000000",
+        "Signed ranks 7 16324258268652870643/17633226240000000000",
+        "Pruning round 1 tested 2016 deleted 1714 largest bound deleted 218180460391/362880000000",
+        "Pruning round 2 tested 116 deleted 102 largest bound deleted 109096245379/181440000000",
+        "Pruning round 3 tested 14 deleted 12 largest bound deleted 10807373123/18144000000",
+        "Pruning round 4 tested 2 deleted 2 largest bound deleted 902884529/1512000000",
+        "One flexible gap 384 tests, maximum 757627649/1260000000",
+    ]),
+    "four-omissions/check_score.py": ([], [
+        "Threshold for 9 positions 59193209207/21775861803",
+        "Threshold for 10 positions 4945771969/1819449764",
+        "Endpoint 24555725974382528973311365811/9085416103904575973195850000",
+        "Slope 9085416103904575973195850000/933644104230631443002155811",
+        "Minimum remaining margin 6881241669717576599487304978759497878930393696099690431/11143626497411598162337703887396242678106898283306936320000",
+    ]),
     "gcd-triples/check_constant.py": ([], [
         "22 small prime factors have product less than 260",
         "Large prime estimate 1 + 6 p^(-4/3), quadratic constant below 1,000",
@@ -2291,6 +2404,7 @@ def run(name):
 
 # Keep exclusions explicit so new nested checkers also need registration.
 EXCLUDED = {
+    "four-omissions/placements.cpp",  # Built and run by four-omissions/check_placements.py.
     "dense-shift/priority.cpp",  # Built and run by dense-shift/check_slices.py.
     # All compiled or invoked by gain70/verify.sh in the dedicated verify.yml job.
     "gain70/check_even.cpp",

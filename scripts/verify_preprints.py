@@ -20,6 +20,11 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "bounded-tilt/check_transport.py": ([], [
+        "1050 weighted valuation atoms",
+        "6480 weighted shift and Taylor comparisons",
+        "25920 distinct-prime commutations",
+    ]),
     "tilt-frame/check_centers.py": ([], [
         "10359 numerator densities",
         "556248 clock comparisons",

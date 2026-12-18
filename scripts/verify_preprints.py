@@ -20,6 +20,29 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "boundary-drift/check_aperture.py": ([], [
+        "106 angular profiles and 3544577 linear events passed",
+        "Low-half coefficient at most 600723 per billion",
+    ]),
+    "boundary-drift/check_drift.py": ([], [
+        "Euler products, large moduli and drift constants passed",
+        "All moduli below 131072 passed, 3277 by direct residue summation",
+        "Both final vertices passed",
+    ]),
+    "above-four-half/check_45.py": ([], [
+        "prices {'d': 1937, 'f': 91, 'h': 190, 'l': 235, 'p': 14, 'r': 3, 't': 25, 'u': 82}",
+        "height 9/2, bins per unit 188, classes 12",
+        "demand >= 141496371/1000000",
+        "excess < 86185/1000000",
+        "conditional lower bound >= 75218184/100000000",
+        "target 94/125",
+    ]),
+    "above-four-half/check_45groups.py": ([], [
+        "29 smooth multipliers, 756 open cells",
+        "cost 735334211/1991578050 > 369/1000",
+        "20 smooth multipliers, 19 open cells",
+        "cost 3935/7776 > 1/2",
+    ]),
     "cusp-pairs/check_cusp.py": ([], [
         "Inverse lifts and lifts with a common prime 36540 1332",
         "Shear integrals 54",

@@ -20,6 +20,28 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "ordered-slots/check_bounds.py": ([], [
+        "Sparse rectangle and divisor margins verified",
+        "Short schedule margin 12421941467/2966330000000",
+        "Maximum 1-alpha 477/1510477",
+        "Ten-slot nonlinear threshold 252009008600557/93068558000000",
+        "Six rows margin 56505387907/37761925000000",
+        "Forced incidences margin 9904724553/4720240625000",
+        "Weighted cutoff 1351/500",
+    ]),
+    "ordered-slots/check_volume.py": ([], [
+        "7 slots, prefix 0 bound 7599907/2581143",
+        "7 slots, prefix 1 bound 6526854887/2201026803",
+        "7 slots, prefix 2 bound 14353863133271199727885969/4828056173972360703053301",
+        "8 slots, prefix 0 bound 666029/237585",
+        "8 slots, prefix 1 bound 943728569/335542461",
+        "8 slots, prefix 2 bound 294193472153/104375435037",
+        "8 slots, prefix 3 bound 110866429489909427238253069/39313308474966661752029601",
+        "10 slots, prefix 0 bound 2543057271/939397436",
+        "10 slots, prefix 1 bound 274044054673496313/101013766496665028",
+        "10 slots, prefix 2 bound 965327013374451964641/355376425413488695396",
+        "10 slots, prefix 3 bound 53580417393328932187148849650268611386452127/19717626336238885953400133997576818849587612",
+    ]),
     "valuation-profiles/check_affine_cells.py": ([], [
         "eligibility comparisons 37080",
         "retained winner comparisons 10218",

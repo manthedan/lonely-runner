@@ -20,6 +20,93 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "planar-moments/check_compact.py": ([], [
+        "636 character and lattice tests, 14665 basis replacements",
+        "636 Fourier constants, 100 with a short relation",
+    ]),
+    "planar-moments/check_residues.py": ([], [
+        "624 triples, 332 axis, 94 nontrivial speed gcd",
+        "27426 character sums, 1498 feasible",
+        "5991 plane averages, 1675 constant phases",
+        "1716 shifted progressions at critical height",
+    ]),
+    "planar-moments/check_transfer.py": ([], [
+        "350 signed triples, 183 axis cases",
+        "11760 sections with residues, 9332 on nonzero levels",
+        "6616 nonzero-level sections with positive scalar measure",
+    ]),
+    "face-colors/check_faces.py": ([], [
+        "392204 pole checks, 367040 with cancellation of opposite shifts",
+        "5112 cyclic quotients, 200352 column lifts, 6816 at levels above one",
+        "32 box inequalities, 32080 summands",
+    ]),
+    "clipped-spans/check_spans.py": ([], [
+        "Clipped areas 8000",
+        "Segment covers 13761",
+        "Speed identities 3001",
+    ]),
+    "shifted-spans/check_shift.py": ([], [
+        "Shift and spacing choices 15120",
+        "Overlap areas 262144",
+        "Mass and speed bounds 4100",
+    ]),
+    "coupled-mass/check_coupled.py": ([], [
+        "Region 1, exact lower bound 1123419/100",
+        "Region 2, exact lower bound 2998419/100",
+        "Region 3, exact lower bound 32498237/100",
+        "Region 4, exact lower bound 3619006987/32000",
+        "Region 5, exact lower bound 8223855667/77760",
+        "Region 6, exact lower bound 1163290327/1166400",
+        "Region 7, exact lower bound 19026407243/15552000",
+        "38 symmetrized monomials, 3669022 finite tests",
+        "4960116 first, 294 second and 784 third differences",
+        "1344 Bernstein coefficients, all rectangles covered",
+    ]),
+    "central-layers/check_layers.py": ([], [
+        "11740 fixed-coordinate solution tests",
+        "11390 one-sided endpoint inequalities",
+        "9139 unbalanced integer minors",
+    ]),
+    "dilation-groups/check_groups.py": ([], [
+        "4,725 radial identities and common dilations, 170,268 common centers",
+        "6,144 pairs from different groups, 35,968 pullbacks, 16,320 assignments",
+    ]),
+    "dilation-groups/check_spectral.py": ([], [
+        "54 prime moment calculations, 486 geometric shifts",
+        "15 rational translations, 12,475 indices retained",
+    ]),
+    "three-omissions/check_clipping.py": ([], [
+        "6 2 signed single 10 (3, 3) 29695004953/63360000000",
+        "7 2 signed single 20 (7, 7) 1924897644547/4709600000000",
+        "8 2 split single 36 (7, 7) 40104870516717/108236800000000",
+        "8 3 plain pairs 928 (3, 15) 7063228433/10080000000",
+        "8 3 plain single 20 (7, 7) 1004583987/1400000000",
+        "8 3 split single 3 (3, 3) 15146471042127/21647360000000",
+        "8 3 signed, word 7 90810695595467/129884160000000",
+        "9 3 plain pairs 1992 (14, 62) 5078021051/8064000000",
+        "9 3 plain single 36 (7, 7) 16168358237/25200000000",
+        "9 3 split single 1 (30, 30) 24701915103218519/39270117600000000",
+        "9 3 signed, word 7 24592820793067781/39270117600000000",
+    ]),
+    "three-omissions/check_constants.py": ([], [
+        "6 two omissions 2915/989 611844975235/205569990094 611844975235/205569990094",
+        "7 two omissions 77842/27577 56309911777265/19901404710906 56309911777265/19901404710906",
+        "8 two omissions 296633/108417 1531264447416415/559892658966566 296633/108417",
+        "three omissions 29064087546319/10302517519851 47316817313997889/17381517847713381",
+        "five-prime endpoint 177790824090650885916957197224807333795115005/65746438193513344662562481885441926345305204",
+        "coefficient slope 65746438193513344662562481885441926345305204/35340208004705305814738486473016493380287063",
+        "weighted and modular schedules passed",
+        "epsilon 2^-52, pair .000199, weight .00000122, margin 2526835137/396800000000",
+        "epsilon 2^-60, pair .001640, weight .00001012, margin 104177411781/1984000000000",
+        "epsilon 2^-77, pair .002827, weight .00001745, margin 179531318981/1984000000000",
+        "epsilon 2^-81, pair .002942, weight .00001816, margin 186837883077/1984000000000",
+    ]),
+    "three-omissions/check_recovery.py": ([], [
+        "short supports 8 2682",
+        "short supports 9 5950",
+        "three omissions 5 8866",
+        "three omissions 6 37410",
+    ]),
     "obstruction/check_chain.py": ([], [
         "bitset checks 163980",
         "blocks 3680",

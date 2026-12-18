@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        directory: [gain68, gain70]
+        directory: [gain68, gain70, gain71]
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:

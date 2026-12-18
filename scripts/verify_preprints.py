@@ -3114,6 +3114,9 @@ EXCLUDED = {
     "scalar-three/cover.cpp",  # Built and run by scalar-three/check_prices.py.
     "four-omissions/placements.cpp",  # Built and run by four-omissions/check_placements.py.
     "dense-shift/priority.cpp",  # Built and run by dense-shift/check_slices.py.
+    # Both checks run via gain71/verify.sh in the asymptotic-gains matrix.
+    "gain71/check_bounds.py",
+    "gain71/check_profiles.cpp",
     # All compiled or invoked by gain70/verify.sh in the dedicated verify.yml job.
     "gain70/check_even.cpp",
     "gain70/check_even.py",

@@ -1,0 +1,21 @@
+check_bounds.py
+small-prime intercepts, millionths 298157 259767 224935 205792
+71 strips, maximum 187667487431142978205158367/187867400000000000000000000
+upper bound below 998936/1000000
+check_profiles.cpp
+mesh 640, orbit sizes 4 and 34, units 1/10000000000
+interpolation 2136231, discrete 125732422 and 1700
+ 7951098366 7779965738 7784547599 7705512216 7604283646 5438336655 2372518528
+level 0, boxes 288909
+level 1, boxes 25613
+level 2, boxes 11197
+level 3, boxes 8529
+level 4, boxes 8149
+level 5, boxes 8607
+level 6, boxes 8651
+level 7, boxes 8759
+level 8, boxes 8841
+level 9, boxes 8897
+level 10, boxes 8921
+level 11, boxes 8929
+rectangles 78132 points 490368 segments 268083

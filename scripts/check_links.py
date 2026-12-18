@@ -625,6 +625,8 @@ CHAPTERS = {
     "uniform-turnover/simultaneous.md",
     "uniform-turnover/transfer.md",
     "uniform-turnover/weighted.md",
+    "gain71/entropy.md",
+    "gain71/profiles.md",
     "gain70/caps.md",
     "gain70/entropy.md",
     "gain70/even.md",

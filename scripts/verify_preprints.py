@@ -20,6 +20,20 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "marker-lifts/check_curve.py": ([], [
+        "4382 shortest vectors including 850 with nontrivial content",
+        "186 curve determinants including 171 with double roots",
+    ]),
+    "marker-lifts/check_descent.py": ([], [
+        "33501 determinant tests including 33442 nonzero determinants",
+        "10920 contractions and 2106 mixed coefficients",
+    ]),
+    "marker-lifts/check_sample.py": ([], [
+        "5071 rank-two lattice cases",
+        "3004 lines with different primes and 128 using only shared primes",
+        "Full rank for six monomials, modulus and multiplier",
+        "[(4096, 83), (4429, 163), (5005, 103), (5476, 89), (6027, 107), (6163, 193), (7776, 89)]",
+    ]),
     "common-residues/check_hits.py": ([], [
         "speeds 300",
         "shortest relations 250",

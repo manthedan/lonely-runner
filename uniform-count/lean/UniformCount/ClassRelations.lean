@@ -24,6 +24,9 @@ def eval (y : I → Λ) : (I → ℤ) →+ Λ where
   map_zero' := by simp
   map_add' := by intros; simp [add_smul,sum_add_distrib]
 
+theorem eval_map {V : Type} [AddCommGroup V] (φ : G →+ V) (a : I → G) (z : I → ℤ) :
+    φ (eval a z) = eval (φ ∘ a) z := by simp [eval,map_sum]
+
 def weight (z : I → ℤ) := ∑ i, (z i).natAbs
 
 def Balanced (S : Finset P) (l : P → Λ) (R : ℕ) (e : Switch P) :=

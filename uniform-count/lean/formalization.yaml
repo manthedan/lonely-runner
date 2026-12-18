@@ -1,12 +1,13 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: Uniform kernel sums and the rank-three Davenport constant, selection at two marks and the residual lattice cases
+  name: Uniform kernel sums and the rank-three Davenport constant
   description: >-
-    Sharpness, uniform linear bounds, special cases, the three projection
-    steps, the normalized planar exclusion, supported selection in
-    rank two, the uniform count at m = 2, and the Davenport
-    asymptotic at q = 2. Two bounded selection inputs remain.
+    Complete unconditional Lean formalization of Theorems 1 and 2.
+    The error in the rank-three Davenport asymptotic is additive and
+    uniform in the cofactor. The kernel-sum count holds for every
+    finite abelian extension of a rank-three cube by a cyclic group,
+    with one cutoff for all target counts and all kernel orders.
   authors: ["Daniel Dubats"]
   responsible_maintainers: ["Daniel Dubats"]
   license: MIT
@@ -18,22 +19,22 @@ sources:
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/uniform-count/README.md
     relationship: formalizes
-    note: Partial formalization. PlanarCase is proved. PlaneCase is proved for m = 2 and for m at least 6.
+    note: Theorems 1 and 2, the sharpness construction and the projection and transfer arguments.
   - title: Supported cyclic marks and the rank-three Davenport constant
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/cyclic-selection/README.md
     relationship: formalizes
-    note: Ranks one and two, rank three at m = 1 and m = 2, supported nonseparation and the reduction to bounded lists are proved.
+    note: Supported lattice selection in ranks one through three, including arbitrary cyclic marks in rank three.
   - title: Cyclic colors in translated lattice boxes
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/cyclic-colors/README.md
     relationship: formalizes
-    note: Long slices and a product bound for partial runs. The general translated count remains open.
+    note: Long slices, partial runs and planar estimates for the small sets of marks used in the proof.
   - title: Supported selections with marks modulo three
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/supported/README.md
     relationship: formalizes
-    note: The two-mark theorem is proved. The supported zero theorem at order three remains open.
+    note: Supported zero modulo three follows from rank-three selection at m = q = 3.
   - title: Saturated differences of lattice points in a zonoid
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/three-colors/saturation.md
@@ -44,28 +45,39 @@ sources:
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/three-colors/prime-power.md
     relationship: formalizes
     note: Global selection outside a prescribed set of prime-order marks by binomial carries.
+  - title: A Course on Lattice Polytopes
+    authors: [Christian Haase, Benjamin Nill, Andreas Paffenholz]
+    type: book
+    location: https://www2.mathematik.tu-darmstadt.de/~paffenholz/daten/preprints/20260324_Lattice_Polytopes.pdf#page=145
+    relationship: adapts
+    note: Section 6, Scarf's residue-table argument for White's theorem and the width-one theorem of Howe.
 related_formalizations:
   - id: https://github.com/manthedan/lonely-runner/tree/31be2205ece1d880a08ac7554599544f142490cd/rank-three/lean
     relationship: adapts
     note: Local adaptations of the Davenport basics, Boolean degree and prime Alon–Dubiner proofs.
 status:
   scope: >-
-    Partial formalization with 36 unconditional results and four conditional
-    reductions. Theorem 2 holds at m = 2 uniformly in q, and Theorem 1
-    holds at q = 2. The two general conclusions still require bounded
-    supported selection at m = 3 with q = 3 and at m = 4 with q at least 4.
-    Only lattice characters on at most eight pairwise nonparallel columns
-    with rational weights strictly between zero and one are needed.
-    At prime order a pair must be dependent modulo the prime in the
-    generated lattice. At eight columns the list must have an even column,
-    a pair of equal parity, and a pair of combined weight at most one.
-    Critical k holds unconditionally for k = 1 and k at least 5. The
-    four-mark induction step follows from the smaller cases. Critical 2
-    and Critical 3 remain unresolved.
+    Complete unconditional formalization of both main theorems, with
+    40 compared theorems in total. Theorem 2 has one threshold depending
+    only on the positive error tolerance, before n, m, q, the extension
+    and the list. Theorem 1 gives both bounds for every positive cofactor
+    after a single threshold. The library proves supported selection,
+    the two-row exclusion and the projection exclusion for every positive
+    target count. All cases of the critical induction are proved.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
   main_results:
+    - declaration: UniformCount.kernel_sums_exact_sequence
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.davenport_uniform_asymptotic
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
     - declaration: UniformCount.kernel_sums_sharp
       file: Solution.lean
       sorry_count: 0
@@ -231,7 +243,7 @@ status:
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
-    - declaration: UniformCount.supported_selection_reduction
+    - declaration: UniformCount.supported_selection
       file: Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -246,22 +258,12 @@ status:
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
-    - declaration: UniformCount.plane_case_of_planar
+    - declaration: UniformCount.plane_case
       file: Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
-    - declaration: UniformCount.full_rank_of_selection
-      file: Solution.lean
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      comparator_config: comparator.json
-    - declaration: UniformCount.kernel_sums_exact_sequence_of_selection
-      file: Solution.lean
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      comparator_config: comparator.json
-    - declaration: UniformCount.davenport_uniform_asymptotic_of_selection
+    - declaration: UniformCount.full_rank
       file: Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -271,7 +273,10 @@ automation:
     - method: agent
       models: [gpt-6.3-astra]
       framework: Codex
-      tool_setup: Lean and Mathlib v4.37.0, statement and signature checks, LeanExport and Nanoda.
+      tool_setup: >-
+        Lean and Mathlib v4.37.0, interactive proof development, a
+        separate statement audit, signature and dependency checks,
+        LeanExport, Nanoda and the additional Lean toolchain checkers.
   spend_usd: not tracked
 fidelity:
   divergences: >-
@@ -295,24 +300,40 @@ fidelity:
     of a diagonal plane proves the four-mark induction step. For the
     smaller cases, separation in count space and a determinant argument
     give reflection and saturation. The degree-two moment forces any
-    exceptional pair of marks to have difference of order three. The
-    remaining exclusions concern supported zeros at order three and
-    selection outside a set of three nonzero marks.
+    exceptional pair of marks to have difference of order three.
+    A second energy minimum in the generated lattice preserves bounds
+    on the mass transferred to each face. A comparison of the original
+    and compressed triangles recovers supported zeros modulo three.
+    At three allowed marks, a width-one argument for the empty
+    eight-vertex hull gives two unimodular parallelograms. Translated
+    planar slices force a three-term progression. A cubic moment
+    and separate arguments at orders four, five and six complete
+    the proof. These arguments are internal to Lean and preserve
+    the original thresholds and quantifiers.
 review:
   status: self-assessed
   notes: >-
-    The Wave 1 challenge received a fresh-context review. The revised
-    challenge has a separate Lean statement check in CheckStatements.lean.
-    CheckSignatures.lean compares all theorem types and definition bodies
-    across environments. The automated audit checks the uniform quantifiers
-    and gives explicit split extensions, a nonempty planar class and
-    admissible bounded lists for every remaining index, including the
-    parity, weight, prime dependence and character conditions. The
-    statement audit runs in a separate Lean process without the proof
-    library.
+    CheckStatements.lean imports only the challenge and Mathlib. It
+    checks the expanded statement of Theorem 2 and proves the equivalent
+    formulation using the full set of attained residues. It checks the
+    uniform bounds in Theorem 1, derives the normalized little-o estimate, proves
+    leastness of the Davenport constant for every finite abelian group,
+    and constructs exact extensions and lengths above the threshold.
+    CheckSignatures.lean compares theorem types and definition bodies
+    in separate environments and rejects a dependency on the challenge.
+    CheckAxioms.lean covers each compared theorem. Lake Comparator
+    accepted the challenge and solution exports. The extended export
+    passed all six kernels in the toolchain. These export replays ran
+    without Bubblewrap because the host denied loopback setup.
 alignment:
   namespace: UniformCount
   statements:
+    - source: Theorem 2
+      lean: UniformCount.kernel_sums_exact_sequence
+      status: proved uniformly in the target count, kernel order and extension
+    - source: Theorem 1
+      lean: UniformCount.davenport_uniform_asymptotic
+      status: proved with additive error uniform over all positive cofactors
     - source: Sharpness example
       lean: UniformCount.kernel_sums_sharp
       status: proved
@@ -331,9 +352,15 @@ alignment:
     - source: Uniform linear bound for Theorem 1
       lean: UniformCount.davenport_linear
       status: proved
+    - source: Theorem 2 at m = 1
+      lean: UniformCount.kernel_sums_one
+      status: proved
     - source: Theorem 1 with a large prime-power divisor of n and prime-power cofactor
       lean: UniformCount.davenport_shared_power
       status: proved for q a power of the prime in the large divisor
+    - source: Theorem 1 at q = 1
+      lean: UniformCount.davenport_cube
+      status: proved
     - source: Theorem 2 at prime kernel order and a cube of exponent a power of the same prime
       lean: UniformCount.kernel_sums_prime_kernel
       status: proved with the exact integer threshold
@@ -342,18 +369,6 @@ alignment:
       status: proved
     - source: Projection, exponent of the subgroup generated by exchanges
       lean: UniformCount.exchange_exponent
-      status: proved
-    - source: Theorem 1
-      lean: UniformCount.davenport_uniform_asymptotic_of_selection
-      status: conditional on Columns.BoundedSelection for 3 ≤ m ≤ 4
-    - source: Theorem 2
-      lean: UniformCount.kernel_sums_exact_sequence_of_selection
-      status: conditional on Columns.BoundedSelection for 3 ≤ m ≤ 4
-    - source: Theorem 2 at m = 1
-      lean: UniformCount.kernel_sums_one
-      status: proved
-    - source: Theorem 1 at q = 1
-      lean: UniformCount.davenport_cube
       status: proved
     - source: Groups Section 1, equation (1), rank two
       lean: UniformCount.plane_disjoint
@@ -367,12 +382,6 @@ alignment:
     - source: Groups Section 2 and Projection Sections 3 to 5, dimension one
       lean: UniformCount.second_vector_projection
       status: proved
-    - source: Limits Section 6, full rank
-      lean: UniformCount.full_rank_of_selection
-      status: conditional on Columns.Selection
-    - source: Limits Section 8, final horizontal packets
-      lean: UniformCount.horizontal_packets
-      status: proved with an explicit rounding allowance
     - source: Limits Section 6, exceptional lifts
       lean: UniformCount.class_lift_concentration
       status: proved
@@ -382,6 +391,9 @@ alignment:
     - source: Translated planar count for long horizontal slices
       lean: UniformCount.translated_planar_long
       status: proved in this special case
+    - source: Limits Section 8, final horizontal packets
+      lean: UniformCount.horizontal_packets
+      status: proved with an explicit rounding allowance
     - source: Projection Sections 3 to 5, dimension two
       lean: UniformCount.third_projection_split
       status: proved
@@ -400,9 +412,6 @@ alignment:
     - source: Limits Section 7, equation (8)
       lean: UniformCount.moving_lattice_bound
       status: proved quantitative width estimate
-    - source: Reduction by the third-row alternative
-      lean: UniformCount.plane_case_of_planar
-      status: conditional on Columns.Selection and PlanarCase
     - source: Supported lattice theorem in rank two
       lean: UniformCount.supported_selection_plane
       status: proved for arbitrary cyclic marks
@@ -424,13 +433,19 @@ alignment:
     - source: Theorem 1 at q = 2
       lean: UniformCount.davenport_cofactor_two
       status: proved
-    - source: Bounded reduction of supported selection
-      lean: UniformCount.supported_selection_reduction
-      status: proved equivalence for 3 ≤ m ≤ 4 with at most eight columns
+    - source: Supported lattice theorem in rank three
+      lean: UniformCount.supported_selection
+      status: proved for all positive target counts and arbitrary cyclic marks
     - source: Limits Sections 7 and 8, terminal planar exclusion
       lean: UniformCount.planar_exclusion
       status: proved
     - source: Two-row exclusion at large target counts
       lean: UniformCount.plane_case_large
       status: proved for m at least 6
+    - source: Two-row exclusion after the third projection split
+      lean: UniformCount.plane_case
+      status: proved for every positive target count
+    - source: Limits Section 6, full rank
+      lean: UniformCount.full_rank
+      status: proved uniformly in the kernel order
 acknowledgements: Lean and Mathlib contributors.

@@ -2,6 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
+    "UniformCount.kernel_sums_exact_sequence",
+    "UniformCount.davenport_uniform_asymptotic",
     "UniformCount.kernel_sums_sharp",
     "UniformCount.davenport_lower",
     "UniformCount.davenport_prime_powers",
@@ -35,13 +37,11 @@
     "UniformCount.plane_case_two",
     "UniformCount.kernel_sums_two",
     "UniformCount.davenport_cofactor_two",
-    "UniformCount.supported_selection_reduction",
+    "UniformCount.supported_selection",
     "UniformCount.planar_exclusion",
     "UniformCount.plane_case_large",
-    "UniformCount.plane_case_of_planar",
-    "UniformCount.full_rank_of_selection",
-    "UniformCount.kernel_sums_exact_sequence_of_selection",
-    "UniformCount.davenport_uniform_asymptotic_of_selection"
+    "UniformCount.plane_case",
+    "UniformCount.full_rank"
   ],
   "definition_names": [],
   "permitted_axioms": [

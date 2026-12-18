@@ -5,6 +5,18 @@ public import UniformCount
 public section
 namespace UniformCount
 
+/-- Theorem 2. The cutoff depends only on ε, uniformly in m, q and the extension. -/
+theorem kernel_sums_exact_sequence (ε : ℝ) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, 1 ≤ m → CountAt n m ε :=
+  count_asymptotic projectionInput.exclusion ε hε
+
+/-- Theorem 1. The additive error is uniform over every positive cofactor q. -/
+theorem davenport_uniform_asymptotic (ε : ℝ) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ n ≥ N, ∀ q : ℕ, 1 ≤ q →
+      (n : ℝ) * q + 2 * n - 2 ≤ (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ∧
+      (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ≤ (n : ℝ) * q + 2*n - 2 + ε*n :=
+  uniform_davenport projectionInput.exclusion ε hε
+
 theorem kernel_sums_sharp (n q m : ℕ) (hn : 0 < n) (hm : 1 ≤ m) (hmq : m ≤ q) :
     ∃ (ι : ZMod q →+ ZMod n × ZMod n × ZMod (n*q))
       (π : ZMod n × ZMod n × ZMod (n*q) →+ ZMod n × ZMod n × ZMod n)
@@ -288,9 +300,8 @@ theorem davenport_cofactor_two (ε : ℝ) (hε : 0 < ε) :
       (davenport (ZMod n × ZMod n × ZMod (n*2)) : ℝ) ≤ 4*n - 2 + ε*n :=
   double_asymptotic ε hε
 
-theorem supported_selection_reduction :
-    (∀ m, 1 ≤ m → Columns.Selection m) ↔ (∀ m, 3 ≤ m → m ≤ 4 → Columns.BoundedSelection m) :=
-  Columns.bounded_iff
+theorem supported_selection {m : ℕ} (hm : 1 ≤ m) : Columns.Selection m :=
+  Columns.selection hm
 
 theorem planar_exclusion {m : ℕ} (hm : 2 ≤ m) : PlanarCase m :=
   planar_case hm
@@ -298,11 +309,10 @@ theorem planar_exclusion {m : ℕ} (hm : 2 ≤ m) : PlanarCase m :=
 theorem plane_case_large {m : ℕ} (hm : 6 ≤ m) : PlaneCase m :=
   plane_large hm
 
-theorem plane_case_of_planar {m : ℕ} (hm : 2 ≤ m) (sel : Columns.Selection m)
-    (plan : PlanarCase m) : PlaneCase m :=
-  plane_of_planar hm sel plan
+theorem plane_case {m : ℕ} (hm : 1 ≤ m) : PlaneCase m :=
+  plane_exclusion hm
 
-theorem full_rank_of_selection {m : ℕ} (hm : 1 ≤ m) (sel : Columns.Selection m)
+theorem full_rank {m : ℕ} (hm : 1 ≤ m)
     (ε : ℝ) (hε : 0 < ε) (B X : ℕ) (hB : 0 < B) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ (P G V W : Type) [DecidableEq P] [AddCommGroup G] [Finite G]
       [AddCommGroup V] [Finite V] [AddCommGroup W] (q : ℕ), m ≤ q →
@@ -313,20 +323,6 @@ theorem full_rank_of_selection {m : ℕ} (hm : 1 ≤ m) (sel : Columns.Selection
       ∀ S : Finset P, (m+2+ε)*n < (S.card:ℝ) → S.card ≤ X*n →
       ∀ (F : V →+ W) (l : (Fin 3 → ℤ) →+ W), Nat.card F.ker ≤ B →
       (∀ i ∈ S, ∃ y : Fin 3 → ℤ, F (π (a i)) = l y ∧ ∀ j, (y j).natAbs ≤ B) → False :=
-  Columns.full_transfer hm sel ε hε B X hB
-
-theorem kernel_sums_exact_sequence_of_selection
-    (h : ∀ m : ℕ, 3 ≤ m → m ≤ 4 → Columns.BoundedSelection m)
-    (ε : ℝ) (hε : 0 < ε) :
-    ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, 1 ≤ m → CountAt n m ε :=
-  count_asymptotic (projectionInput_of_bounded h).exclusion ε hε
-
-theorem davenport_uniform_asymptotic_of_selection
-    (h : ∀ m : ℕ, 3 ≤ m → m ≤ 4 → Columns.BoundedSelection m)
-    (ε : ℝ) (hε : 0 < ε) :
-    ∃ N : ℕ, ∀ n ≥ N, ∀ q : ℕ, 1 ≤ q →
-      (n : ℝ) * q + 2 * n - 2 ≤ (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ∧
-      (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ≤ (n : ℝ) * q + 2*n - 2 + ε*n :=
-  uniform_davenport (projectionInput_of_bounded h).exclusion ε hε
+  Columns.full_transfer hm (Columns.selection hm) ε hε B X hB
 
 end UniformCount

@@ -20,10 +20,6 @@ def Admits (tag : P → I) (S : Finset P) (c : I → G) (ι : ZMod q →+ G)
   ∀ z : I → ℤ, (∀ i, (w:ℤ) < z i ∧ z i + w ≤ counts tag S i) →
     ∀ j, eval c z = ι j → j ∈ A
 
-omit [Nonempty I] [DecidableEq I] [Finite G] in
-theorem eval_map {V : Type} [AddCommGroup V] (φ : G →+ V) (a : I → G) (z : I → ℤ) :
-    φ (eval a z) = eval (φ ∘ a) z := by simp [eval,map_sum]
-
 omit [Finite G] in
 theorem admits_pool (a : P → G) (ι : ZMod q →+ G)
     (A : Finset (ZMod q)) (ha : ∀ T : Finset P, T.Nonempty → ∀ c, ∑ i ∈ T, a i = ι c → c ∈ A)

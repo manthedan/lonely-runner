@@ -29,6 +29,14 @@ def CountAt (n m : ℕ) (ε : ℝ) : Prop :=
     HasNonemptyZeroSum a ∨ ∃ A : Finset (ZMod q), m ≤ A.card ∧
         ∀ c ∈ A, ∃ s : Finset (Fin r), s.Nonempty ∧ ∑ i ∈ s, a i = ι c
 
+/-- Theorem 2. The cutoff depends only on ε, uniformly in m, q and the extension. -/
+theorem kernel_sums_exact_sequence (ε : ℝ) (hε : 0 < ε) : ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, 1 ≤ m → CountAt n m ε := by sorry
+
+/-- Theorem 1. The additive error is uniform over every positive cofactor q. -/
+theorem davenport_uniform_asymptotic (ε : ℝ) (hε : 0 < ε) : ∃ N : ℕ, ∀ n ≥ N, ∀ q : ℕ, 1 ≤ q →
+      (n : ℝ) * q + 2 * n - 2 ≤ (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ∧
+      (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ≤ (n : ℝ) * q + 2*n - 2 + ε*n := by sorry
+
 /-- A family of disjoint nonempty zero sums, all supported in S. -/
 def Packs {I G : Type} [AddCommGroup G] (a : I → G) (S : Finset I) (l : ℕ) : Prop :=
   ∃ B : Fin l → Finset I, Pairwise (Function.onFun Disjoint B) ∧
@@ -63,25 +71,6 @@ def Columns.Selection (m : ℕ) : Prop :=
     ∃ S : Finset I, S.Nonempty ∧ ∃ (z : S → ℤ) (t : S → ℝ),
       (∀ i, 0 < t i ∧ t i < w i) ∧
       (∀ j, ∑ i, t i * y i j = ↑(∑ i : S, z i * y i j : ℤ)) ∧
-      (∑ i : S, z i • c i) ∉ A
-
-/-- At eight directions the generated lattice must contain both a half-column and a midpoint. -/
-def Columns.BoundedSelection (m : ℕ) : Prop :=
-  ∀ E : Finset (Fin 3 → ℤ), E.card ≤ 8 →
-    (E.card = 8 → ∃ i : E, ∃ z : E → ℤ, ∀ l, 2 * (∑ j : E, z j * j.val l) = i.val l) →
-    (E.card = 8 → ∃ i j : E, i ≠ j ∧ ∃ z : E → ℤ, ∀ l, 2 * (∑ k : E, z k * k.val l) = i.val l + j.val l) →
-    (∀ i j : E, i ≠ j → ∃ r s, i.val r*j.val s ≠ i.val s*j.val r) →
-    ∀ w : E → ℝ, (∀ i, 0 < w i ∧ w i < 1) →
-    (∃ N : ℕ, 0 < N ∧ ∀ i, ∃ n : ℕ, w i = n/(N:ℝ)) → (m:ℝ)+2 < ∑ i, w i →
-    (E.card = 8 → ∃ i j : E, i ≠ j ∧ w i+w j ≤ 1) →
-    ∀ q : ℕ, m ≤ q → (m = 3 → q = 3) →
-    (q.Prime → ∃ i j : E, i ≠ j ∧ ∃ (a b : ℤ) (z : E → ℤ), ¬(q:ℤ) ∣ a ∧
-      a • i.val + b • j.val = (q:ℤ) • (∑ l, z l • l.val)) →
-    ∀ (c : E → ZMod q) (A : Finset (ZMod q)), A.card+1 = m → 0 ∉ A →
-    (∀ z : E → ℤ, ∑ i, z i • i.val = 0 → ∑ i, z i • c i = 0) →
-    ∃ S : Finset E, S.Nonempty ∧ ∃ (z : S → ℤ) (t : S → ℝ),
-      (∀ i, 0 < t i ∧ t i < w i) ∧
-      (∀ j, ∑ i : S, t i * i.val.val j = ↑(∑ i : S, z i * i.val.val j : ℤ)) ∧
       (∑ i : S, z i • c i) ∉ A
 
 /-- The contracted box is tested at every lift of each quotient mark. -/
@@ -365,17 +354,15 @@ theorem davenport_cofactor_two (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n ≥ N, 4 * (n:ℝ) - 2 ≤ (davenport (ZMod n × ZMod n × ZMod (n*2)) : ℝ) ∧
       (davenport (ZMod n × ZMod n × ZMod (n*2)) : ℝ) ≤ 4*n - 2 + ε*n := by sorry
 
-theorem supported_selection_reduction :
-    (∀ m, 1 ≤ m → Columns.Selection m) ↔ (∀ m, 3 ≤ m → m ≤ 4 → Columns.BoundedSelection m) := by sorry
+theorem supported_selection {m : ℕ} (hm : 1 ≤ m) : Columns.Selection m := by sorry
 
 theorem planar_exclusion {m : ℕ} (hm : 2 ≤ m) : PlanarCase m := by sorry
 
 theorem plane_case_large {m : ℕ} (hm : 6 ≤ m) : PlaneCase m := by sorry
 
-theorem plane_case_of_planar {m : ℕ} (hm : 2 ≤ m) (sel : Columns.Selection m)
-    (plan : PlanarCase m) : PlaneCase m := by sorry
+theorem plane_case {m : ℕ} (hm : 1 ≤ m) : PlaneCase m := by sorry
 
-theorem full_rank_of_selection {m : ℕ} (hm : 1 ≤ m) (sel : Columns.Selection m)
+theorem full_rank {m : ℕ} (hm : 1 ≤ m)
     (ε : ℝ) (hε : 0 < ε) (B X : ℕ) (hB : 0 < B) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ (P G V W : Type) [DecidableEq P] [AddCommGroup G] [Finite G]
       [AddCommGroup V] [Finite V] [AddCommGroup W] (q : ℕ), m ≤ q →
@@ -386,15 +373,5 @@ theorem full_rank_of_selection {m : ℕ} (hm : 1 ≤ m) (sel : Columns.Selection
       ∀ S : Finset P, (m+2+ε)*n < (S.card:ℝ) → S.card ≤ X*n →
       ∀ (F : V →+ W) (l : (Fin 3 → ℤ) →+ W), Nat.card F.ker ≤ B →
       (∀ i ∈ S, ∃ y : Fin 3 → ℤ, F (π (a i)) = l y ∧ ∀ j, (y j).natAbs ≤ B) → False := by sorry
-
-theorem kernel_sums_exact_sequence_of_selection
-    (h : ∀ m : ℕ, 3 ≤ m → m ≤ 4 → Columns.BoundedSelection m)
-    (ε : ℝ) (hε : 0 < ε) : ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, 1 ≤ m → CountAt n m ε := by sorry
-
-theorem davenport_uniform_asymptotic_of_selection
-    (h : ∀ m : ℕ, 3 ≤ m → m ≤ 4 → Columns.BoundedSelection m)
-    (ε : ℝ) (hε : 0 < ε) : ∃ N : ℕ, ∀ n ≥ N, ∀ q : ℕ, 1 ≤ q →
-      (n : ℝ) * q + 2 * n - 2 ≤ (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ∧
-      (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ≤ (n : ℝ) * q + 2*n - 2 + ε*n := by sorry
 
 end UniformCount

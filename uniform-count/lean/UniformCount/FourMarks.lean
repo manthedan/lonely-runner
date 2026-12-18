@@ -52,7 +52,7 @@ theorem critical_four_of_smaller (ih : Smaller 4) : Critical 4 := by
   norm_num at hm'
   exact hm'.not_ge le
 
-theorem critical_four (h : ∀ k, 1 ≤ k → k ≤ 3 → Critical k) : Critical 4 :=
+theorem critical_four_of_three (h : ∀ k, 1 ≤ k → k ≤ 3 → Critical k) : Critical 4 :=
   critical_four_of_smaller (smaller_of_critical 4 (fun k hk hl => h k hk (by omega)))
 
 theorem selection_of_three {m : ℕ} (hm : 1 ≤ m)
@@ -60,6 +60,6 @@ theorem selection_of_three {m : ℕ} (hm : 1 ≤ m)
   selection_of_four hm fun k hk hl => by
     rcases lt_or_eq_of_le hl with hh|rfl
     · exact h k hk (by omega)
-    exact critical_four h
+    exact critical_four_of_three h
 
 end UniformCount.Columns

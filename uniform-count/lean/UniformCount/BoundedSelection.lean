@@ -4,9 +4,9 @@ public import UniformCount.PrimeFace
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 
-/-! The two residual inputs. At three requested marks it suffices
-to work over the group of order three. At four requested marks the
-order remains arbitrary. Both inputs use marks on the lattice. -/
+/-! An equivalent bounded-list formulation of supported selection.
+At three requested marks one may restrict to the group of order three.
+The unconditional proof in `Selection` works via the critical cases. -/
 
 public section
 namespace UniformCount.Columns
@@ -102,7 +102,7 @@ theorem critical_of_bounded (s : ∀ m, 3 ≤ m → m ≤ 4 → BoundedSelection
     (k : ℕ) (hk : 1 ≤ k) : Critical k := by
   rcases lt_trichotomy k 4 with hh|rfl|hh
   · exact small_of_bounded s k hk (by omega)
-  · exact critical_four (small_of_bounded s)
+  · exact critical_four_of_three (small_of_bounded s)
   exact critical_five hh
 
 theorem selection_of_bounded (s : ∀ m, 3 ≤ m → m ≤ 4 → BoundedSelection m)

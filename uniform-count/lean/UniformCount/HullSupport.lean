@@ -17,14 +17,15 @@ open Finset
 variable {I J : Type} [Fintype I] [Fintype J] {y : I → XYZ} {w : I → ℝ}
   {v : J → XYZ} {u : J → ℝ}
 
-theorem first_transfer (hw : ∀ i, 0 < w i) (f : I → J) (he : ∀ i, v (f i) = y i) :
-    ∃ u : J → ℝ, (∀ j, 0 ≤ u j) ∧ (∑ j, u j) = (∑ i, w i) ∧ Transfer y w v u := by
+theorem fiber_transfer [DecidableEq J] (hw : ∀ i, 0 < w i) (f : I → J) (he : ∀ i, v (f i) = y i) :
+    let b j := ∑ i ∈ univ.filter (fun i => f i = j), w i
+    (∀ j, 0 ≤ b j) ∧ (∑ j, b j) = (∑ i, w i) ∧ Transfer y w v b := by
   classical
   let U j := univ.filter fun i => f i = j
   let b j := ∑ i ∈ U j, w i
   have pos (i) : 0 < b (f i) := sum_pos (fun j _ => hw j) ⟨i,by simp [U]⟩
   have sub (i) (_ : i ∈ univ) := mem_univ (f i)
-  refine ⟨b,fun j => sum_nonneg fun i _ => (hw i).le,sum_fiberwise_of_maps_to sub w,?_⟩
+  refine ⟨fun j => sum_nonneg fun i _ => (hw i).le,sum_fiberwise_of_maps_to sub w,?_⟩
   intro t ht hp
   let s i := w i * (t (f i)/b (f i))
   have eq (g : J → ℝ) : ∑ i, s i * g (f i) = ∑ j, t j * g j := by
@@ -47,6 +48,11 @@ theorem first_transfer (hw : ∀ i, 0 < w i) (f : I → J) (he : ∀ i, v (f i) 
     · rw [h]; exact pos i
     exact (ht _).2 h
   simpa only [he] using eq (fun j => v j l)
+
+theorem first_transfer (hw : ∀ i, 0 < w i) (f : I → J) (he : ∀ i, v (f i) = y i) :
+    ∃ u : J → ℝ, (∀ j, 0 ≤ u j) ∧ (∑ j, u j) = (∑ i, w i) ∧ Transfer y w v u := by
+  classical
+  exact ⟨_,fiber_transfer hw f he⟩
 
 theorem best_support (hw : ∀ i, 0 < w i) (hx : Expensive y w) :
     ∃ (J : Type) (_ : Fintype J) (v : J → XYZ) (u : J → ℝ),

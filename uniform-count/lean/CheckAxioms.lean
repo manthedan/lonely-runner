@@ -2,6 +2,8 @@ module
 
 import Solution
 
+#print axioms UniformCount.kernel_sums_exact_sequence
+#print axioms UniformCount.davenport_uniform_asymptotic
 #print axioms UniformCount.kernel_sums_sharp
 #print axioms UniformCount.davenport_lower
 #print axioms UniformCount.davenport_prime_powers
@@ -35,10 +37,8 @@ import Solution
 #print axioms UniformCount.plane_case_two
 #print axioms UniformCount.kernel_sums_two
 #print axioms UniformCount.davenport_cofactor_two
-#print axioms UniformCount.supported_selection_reduction
+#print axioms UniformCount.supported_selection
 #print axioms UniformCount.planar_exclusion
 #print axioms UniformCount.plane_case_large
-#print axioms UniformCount.plane_case_of_planar
-#print axioms UniformCount.full_rank_of_selection
-#print axioms UniformCount.kernel_sums_exact_sequence_of_selection
-#print axioms UniformCount.davenport_uniform_asymptotic_of_selection
+#print axioms UniformCount.plane_case
+#print axioms UniformCount.full_rank

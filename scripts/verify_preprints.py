@@ -20,6 +20,10 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "projected-hits/check_projection.py": ([], [
+        "Projected numerator classes 142527",
+        "Projected centers after election 143777",
+    ]),
     "return-pairs/check_integer.cpp": ([], [
         "boxes 319",
         "selectors 16741",
@@ -2630,6 +2634,11 @@ def main():
         )
     # Start long searches first. Reflection also has four workers of its own.
     long = {
+        "bounded-height/five-tiers/check.py", "branches/check_clipping.py",
+        "dense-shift/check_slices.py", "dense-endpoint/check_conjugates.py",
+        "bounded-height/five-progressions/descent/coefficients.cpp",
+        "ordered-slots/check_volume.py", "three-omissions/check_clipping.py",
+        "poisson-gaps/upper.py", "return-pairs/check_profiles.cpp",
         "bounded-height/below-two/check.py",
         "bounded-height/reflection/check.py", "primitive-differences/check.py",
         "coprime-thirds/check.py", "coprime-thirds/extrema.cpp",

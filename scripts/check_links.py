@@ -9,6 +9,23 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "order-filter/comparison.md",
+    "order-filter/filter.md",
+    "order-filter/returns.md",
+    "single-kernel/averages.md",
+    "single-kernel/colors.md",
+    "single-kernel/frames.md",
+    "single-kernel/geometry.md",
+    "single-kernel/transfer.md",
+    "no-kernel/geometry.md",
+    "no-kernel/independent.md",
+    "no-kernel/proof.md",
+    "common-sample/applications.md",
+    "common-sample/sample.md",
+    "fourth-stage/applications.md",
+    "fourth-stage/displacement.md",
+    "fourth-stage/modular.md",
+    "fourth-stage/recovery.md",
     "ray-colors/colors.md",
     "ray-colors/frames.md",
     "ray-colors/primes.md",

@@ -20,6 +20,41 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "many-resonances/check_groups.py": ([], [
+        "0 1/2 minimum 4329749/196608000 leaves 116 depth 19 [('C3', 45), ('C4', 2), ('C6', 2), ('G2', 14), ('G3', 53)]",
+        "1/2 4/5 minimum 35245271/1600000000 leaves 191 depth 18 [('C3', 62), ('C4', 21), ('C5', 8), ('C6', 2), ('G2', 22), ('G3', 76)]",
+    ]),
+    "two-layers/check_layers.py": ([], [
+        "67,218 weighted matrices, 7,753 with zero degree deficit, 38,478 full",
+        "4,608 shift comparisons",
+        "125,000 order products, 625,000 step comparisons, 3,607 gcd changes",
+    ]),
+    "two-resonances/check_resonance.py": ([], [
+        "Matches and zero summands 137194 26784",
+        "Rank two, lines and narrow rank two 2480 2135 1221",
+        "Scale changes 75504",
+        "Partitions and exterior credits 26730 9484",
+    ]),
+    "three-credit/check_credit.py": ([], [
+        "mask, modulus and cutoff cases 209970",
+        "positive error coefficients 8258",
+        "split elections 46656 with increased cost 26528",
+    ]),
+    "three-half/check_pressure.py": ([], [
+        "ratio coefficients 36 minimum 101916/125",
+        "nodes 1716 coefficients per form 792",
+        "rays 18 cones 26",
+        "subset (1, 2, 3) cones 1",
+        "subset (1, 2) cones 23",
+        "subset (1, 3) cones 2",
+    ]),
+    "three-directions/check_bounds.py": ([], [
+        "Endpoint comparisons passed",
+        "Scalar identities 3240",
+        "Surplus laws 1820",
+        "Subgrid comparisons 10092",
+        "Retained factorial moments 1023",
+    ]),
     "small-charge/check_competition.py": ([], [
         "event systems 8069 partitions 115390",
         "center systems 20865 center cases with multiple competitors 31407",

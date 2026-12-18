@@ -20,6 +20,13 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "relative-lattices/check_relative.py": ([], [
+        "Projected center orbits 2499",
+        "Shrinking vector shift tests 10368",
+        "Lost winners under vertical congruences 20169",
+        "Election tests 85680",
+        "Simultaneous losses 6975",
+    ]),
     "grid-span/check_anchor.py": ([], [
         "Span and endpoint cases [('anchor in gap', 9744), ('distant end', 21784), ('slow pair', 4128), ('slow-fast pair', 49616), ('within displacement', 20048)]",
         "Terminal cancellations 1320",

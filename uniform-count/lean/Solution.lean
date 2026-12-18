@@ -260,20 +260,20 @@ theorem supported_selection_plane {I : Type} [Fintype I] {q : ℕ}
   Columns.supported_plane v w c A h0 hw hm
 
 theorem supported_short_site {I : Type} [Fintype I] (y : I → (Fin 3 → ℤ)) (w : I → ℝ)
-    (hw : ∀ i, 0 < w i) (hm : 24 < ∑ i, w i) (δ : ℝ) (hδ : 0 < δ) :
+    (hw : ∀ i, 0 < w i) (hm : 8 < ∑ i, w i) (δ : ℝ) (hδ : 0 < δ) :
     ∃ S : Finset I, S.Nonempty ∧ ∃ (z : S → ℤ) (t : S → ℝ),
       (∀ i, 0 < t i ∧ t i < w i) ∧ (∑ i, t i) < 1+δ ∧
       ∀ j, ∑ i : S, t i * y i j = ↑(∑ i : S, z i * y i j : ℤ) :=
   Columns.small_supported_site y w hw hm δ hδ
 
 theorem supported_selection_reduction :
-    (∀ m, 1 ≤ m → Columns.Selection m) ↔ (∀ m, 2 ≤ m → m ≤ 21 → Columns.BoundedSelection m) :=
+    (∀ m, 1 ≤ m → Columns.Selection m) ↔ (∀ m, 2 ≤ m → m ≤ 5 → Columns.BoundedSelection m) :=
   Columns.bounded_iff
 
 theorem planar_exclusion {m : ℕ} (hm : 2 ≤ m) : PlanarCase m :=
   planar_case hm
 
-theorem plane_case_large {m : ℕ} (hm : 22 ≤ m) : PlaneCase m :=
+theorem plane_case_large {m : ℕ} (hm : 6 ≤ m) : PlaneCase m :=
   plane_large hm
 
 theorem plane_case_of_planar {m : ℕ} (hm : 2 ≤ m) (sel : Columns.Selection m)
@@ -308,13 +308,13 @@ theorem davenport_uniform_asymptotic_of_projection
   uniform_davenport (projectionInput_of_plane h).exclusion ε hε
 
 theorem kernel_sums_exact_sequence_of_selection
-    (h : ∀ m : ℕ, 2 ≤ m → m ≤ 21 → Columns.BoundedSelection m)
+    (h : ∀ m : ℕ, 2 ≤ m → m ≤ 5 → Columns.BoundedSelection m)
     (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, 1 ≤ m → CountAt n m ε :=
   count_asymptotic (projectionInput_of_bounded h).exclusion ε hε
 
 theorem davenport_uniform_asymptotic_of_selection
-    (h : ∀ m : ℕ, 2 ≤ m → m ≤ 21 → Columns.BoundedSelection m)
+    (h : ∀ m : ℕ, 2 ≤ m → m ≤ 5 → Columns.BoundedSelection m)
     (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ q : ℕ, 1 ≤ q →
       (n : ℝ) * q + 2 * n - 2 ≤ (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ∧

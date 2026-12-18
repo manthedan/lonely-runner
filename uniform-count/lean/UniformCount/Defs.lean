@@ -102,10 +102,12 @@ def Columns.Selection (m : ℕ) : Prop :=
       (∀ j, ∑ i, t i * y i j = ↑(∑ i : S, z i * y i j : ℤ)) ∧
       (∑ i : S, z i • c i) ∉ A
 
-/-- Supported selection on at most 32 pairwise nonparallel columns,
+/-- Supported selection on at most eight pairwise nonparallel columns,
 with rational weights and exactly m-1 permitted nonzero marks. -/
 def Columns.BoundedSelection (m : ℕ) : Prop :=
-  ∀ E : Finset (Fin 3 → ℤ), E.card ≤ 32 →
+  ∀ E : Finset (Fin 3 → ℤ), E.card ≤ 8 →
+    (E.card = 8 → ∃ i : E, ∃ z : E → ℤ, ∀ l, 2 * (∑ j : E, z j * j.val l) = i.val l) →
+    (E.card = 8 → ∃ i j : E, i ≠ j ∧ ∃ z : E → ℤ, ∀ l, 2 * (∑ k : E, z k * k.val l) = i.val l + j.val l) →
     (∀ i j : E, i ≠ j → ∃ r s, i.val r*j.val s ≠ i.val s*j.val r) →
     ∀ w : E → ℝ, (∀ i, 0 < w i ∧ w i ≤ 1) →
     (∃ N : ℕ, 0 < N ∧ ∀ i, ∃ n : ℕ, w i = n/(N:ℝ)) → (m:ℝ)+2 < ∑ i, w i →

@@ -15,7 +15,7 @@ public section
 namespace UniformCount
 open Finset
 
-theorem full_or_short {m : ℕ} (hm : 1 ≤ m) (sel : Columns.Selection m ∨ 22 ≤ m)
+theorem full_or_short {m : ℕ} (hm : 1 ≤ m) (sel : Columns.Selection m ∨ 6 ≤ m)
     (ε : ℝ) (hε : 0 < ε) (B X : ℕ) (hB : 0 < B) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ (P G V W : Type) [DecidableEq P] [AddCommGroup G] [Finite G]
       [AddCommGroup V] [Finite V] [AddCommGroup W] (q : ℕ), m ≤ q →
@@ -35,13 +35,13 @@ theorem full_or_short {m : ℕ} (hm : 1 ≤ m) (sel : Columns.Selection m ∨ 22
   obtain ⟨N,hN⟩ := Columns.short_transfer ε hε B X hB
   refine ⟨N,?_⟩
   intro n hn P G V W _ _ _ _ _ _ q _ a ι π _ _ hv hs A _ _ _ S hlen hx F l hF h
-  have h24 : (24:ℝ) ≤ m+2 := by exact_mod_cast (show 24 ≤ m+2 by omega)
+  have h8 : (8:ℝ) ≤ m+2 := by exact_mod_cast (show 8 ≤ m+2 by omega)
   obtain ⟨T,_,ht,hz,hc⟩ := hN n hn P V W (π ∘ a) hv S
-    ((mul_le_mul_of_nonneg_right (add_le_add_left h24 ε) (Nat.cast_nonneg _)).trans_lt hlen)
+    ((mul_le_mul_of_nonneg_right (add_le_add_left h8 ε) (Nat.cast_nonneg _)).trans_lt hlen)
     hx F l hF h
   exact hc.not_ge (hs T ht hz).le
 
-theorem plane_of_alternative {m : ℕ} (hm : 2 ≤ m) (sel : Columns.Selection m ∨ 22 ≤ m)
+theorem plane_of_alternative {m : ℕ} (hm : 2 ≤ m) (sel : Columns.Selection m ∨ 6 ≤ m)
     (plan : PlanarCase m) : PlaneCase m := by
   intro ε hε
   obtain ⟨L,hL,hεL,hplan⟩ := plan ε hε
@@ -105,7 +105,7 @@ theorem plane_of_planar {m : ℕ} (hm : 2 ≤ m) (sel : Columns.Selection m)
 theorem plane_of_selection {m : ℕ} (hm : 2 ≤ m) (sel : Columns.Selection m) : PlaneCase m :=
   plane_of_planar hm sel (planar_case hm)
 
-theorem plane_large {m : ℕ} (hm : 22 ≤ m) : PlaneCase m :=
+theorem plane_large {m : ℕ} (hm : 6 ≤ m) : PlaneCase m :=
   plane_of_alternative (by omega) (.inr hm) (planar_case (by omega))
 
 end UniformCount

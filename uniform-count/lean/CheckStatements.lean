@@ -124,10 +124,10 @@ example (n q : ℕ) [NeZero n] [NeZero q] :
   have : z () < 1 := by exact_mod_cast hu
   omega
 
-abbrev SmallCases := ∀ m, 2 ≤ m → m ≤ 21 → Columns.BoundedSelection m
+abbrev SmallCases := ∀ m, 2 ≤ m → m ≤ 5 → Columns.BoundedSelection m
 
 #check (planar_exclusion : ∀ {m : ℕ}, 2 ≤ m → PlanarCase m)
-#check (plane_case_large : ∀ {m : ℕ}, 22 ≤ m → PlaneCase m)
+#check (plane_case_large : ∀ {m : ℕ}, 6 ≤ m → PlaneCase m)
 #check (supported_selection_reduction : (∀ m, 1 ≤ m → Columns.Selection m) ↔ SmallCases)
 #check supported_selection_plane
 #check supported_short_site
@@ -143,29 +143,59 @@ example (h : SmallCases) : Needed := fun m hm _ =>
   plane_case_of_planar hm (supported_selection_reduction.mpr h m (by omega)) (planar_exclusion hm)
 
 -- Every index of the residual input admits data, even for q = m.
--- The integer moment curve supplies distinct directions with unit capacities.
-example (m : ℕ) (hm : 2 ≤ m) (hl : m ≤ 21) :
-    ∃ E : Finset (Fin 3 → ℤ), E.card ≤ 32 ∧
+-- Doubling the initial column of the moment curve gives the required
+-- parity. Its half is 3v(1) - 3v(2) + v(3) in the generated lattice.
+example (m : ℕ) (hm : 2 ≤ m) (hl : m ≤ 5) :
+    ∃ E : Finset (Fin 3 → ℤ), E.card ≤ 8 ∧
+      (E.card = 8 → ∃ i : E, ∃ z : E → ℤ, ∀ l, 2 * (∑ j : E, z j * j.val l) = i.val l) ∧
+      (E.card = 8 → ∃ i j : E, i ≠ j ∧ ∃ z : E → ℤ, ∀ l, 2 * (∑ k : E, z k * k.val l) = i.val l + j.val l) ∧
       (∀ i j : E, i ≠ j → ∃ r s, i.val r*j.val s ≠ i.val s*j.val r) ∧
       ∃ w : E → ℝ, (∀ i, 0 < w i ∧ w i ≤ 1) ∧
       (∃ N : ℕ, 0 < N ∧ ∀ i, ∃ n : ℕ, w i = n/(N:ℝ)) ∧ (m:ℝ)+2 < ∑ i, w i ∧
       ∃ A : Finset (ZMod m), A.card+1 = m ∧ 0 ∉ A := by
   classical
   let : NeZero m := ⟨by omega⟩
-  let v (n : ℕ) (j : Fin 3) : ℤ := if j = 0 then 1 else if j = 1 then n else (n:ℤ)^2
+  let v (n : ℕ) (j : Fin 3) : ℤ := if j = 0 then (if n = 0 then 2 else 1)
+    else if j = 1 then n else (n:ℤ)^2
   have inj : Function.Injective v := by
     intro a b h
     simpa [v] using congrFun h 1
   let E := (Finset.range (m+3)).image v
   have hE : E.card = m+3 := by simp [E,Finset.card_image_of_injective _ inj]
-  refine ⟨E,by omega,?_,fun _ => 1,by simp,⟨1,by decide,fun _ => ⟨1,by simp⟩⟩,?_,
+  refine ⟨E,by omega,?_,?_,?_,fun _ => 1,by simp,⟨1,by decide,fun _ => ⟨1,by simp⟩⟩,?_,
     Finset.univ.erase 0,by rw [Finset.card_erase_add_one (Finset.mem_univ _),Finset.card_univ,
       ZMod.card],by simp⟩
+  · intro _
+    let x (n : ℕ) (hn : n < m+3) : E :=
+      ⟨v n,Finset.mem_image_of_mem v (Finset.mem_range.mpr hn)⟩
+    let z (i : E) : ℤ := (if i = x 1 (by omega) then 3 else 0) -
+      (if i = x 2 (by omega) then 3 else 0) + (if i = x 3 (by omega) then 1 else 0)
+    refine ⟨x 0 (by omega),z,fun l => ?_⟩
+    simp only [z,add_mul,sub_mul,ite_mul,zero_mul,Finset.sum_add_distrib,Finset.sum_sub_distrib,
+      Finset.sum_ite_eq',Finset.mem_univ,ite_true,x,v]
+    split_ifs <;> norm_num
+    contradiction
+  · intro he
+    let x (n : ℕ) (hn : n < m+3) : E :=
+      ⟨v n,Finset.mem_image_of_mem v (Finset.mem_range.mpr hn)⟩
+    let z (i : E) : ℤ := (if i = x 1 (by omega) then 2 else 0) -
+      (if i = x 2 (by omega) then 4 else 0) + (if i = x 3 (by omega) then 3 else 0)
+    refine ⟨x 1 (by omega),x 5 (by omega),fun e => ?_,z,fun l => ?_⟩
+    · exact (by decide : (1:ℕ) ≠ 5) (inj (congrArg Subtype.val e))
+    simp only [z,add_mul,sub_mul,ite_mul,zero_mul,Finset.sum_add_distrib,Finset.sum_sub_distrib,
+      Finset.sum_ite_eq',Finset.mem_univ,ite_true,x,v]
+    split_ifs <;> norm_num
   · intro i j h
     obtain ⟨a,_,ha⟩ := Finset.mem_image.mp i.property
     obtain ⟨b,_,hb⟩ := Finset.mem_image.mp j.property
     have hn : a ≠ b := fun e => h (Subtype.ext (ha.symm.trans ((congrArg v e).trans hb)))
-    exact ⟨0,1,by rw [← ha,← hb]; simpa [v] using Ne.symm hn⟩
+    refine ⟨0,1,?_⟩
+    rw [← ha,← hb]
+    by_cases h1 : a = 0
+    · subst a; simp [v,Ne.symm hn]
+    by_cases h2 : b = 0
+    · subst b; simp [v,hn]
+    simpa [v,h1,h2] using Ne.symm hn
   simp [hE]; linarith
 
 end Audit

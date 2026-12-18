@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: Uniform kernel sums and the rank-three Davenport constant, planar exclusion and bounded selection
+  name: Uniform kernel sums and the rank-three Davenport constant, planar exclusion and eight-direction reduction
   description: >-
     Sharpness, uniform linear bounds, special cases, the three projection
     steps, the normalized planar exclusion, supported selection in
     rank two and a reduction of rank-three selection to at most
-    32 pairwise nonparallel columns with rational weights.
+    eight pairwise nonparallel columns with rational weights.
   authors: ["Daniel Dubats"]
   responsible_maintainers: ["Daniel Dubats"]
   license: MIT
@@ -18,7 +18,7 @@ sources:
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/uniform-count/README.md
     relationship: formalizes
-    note: Partial formalization. PlanarCase is proved. PlaneCase is proved for m at least 22.
+    note: Partial formalization. PlanarCase is proved. PlaneCase is proved for m at least 6.
   - title: Supported cyclic marks and the rank-three Davenport constant
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/cyclic-selection/README.md
@@ -37,10 +37,12 @@ status:
   scope: >-
     Partial formalization with 31 unconditional results and six conditional
     reductions. Theorems 1 and 2 still assume supported selection for
-    2 ≤ m ≤ 21 on at most 32 pairwise nonparallel integer triples with
+    2 ≤ m ≤ 5 on at most eight pairwise nonparallel integer triples with
     positive rational weights at most one, at arbitrary cyclic orders.
-    It also suffices to exclude Critical k for
-    1 ≤ k ≤ 20. The normalized planar case is closed at every required m.
+    With eight columns, the generated lattice must contain half of a
+    column and the midpoint of a distinct pair. Critical k is proved
+    for every k ≥ 5. The remaining cases are 1 ≤ k ≤ 4. The normalized
+    planar case is closed at every required m.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -251,9 +253,12 @@ fidelity:
     construction. A finite truncation and a first-level width argument
     finish the planar branch without the general translated count.
     For rank-three selection, face-supported integer representations
-    allow a second minimization that preserves the mark obstruction.
-    The remaining low-mark, unsupported face and seven-parity cases
-    are open.
+    allow minimization of the quadratic energy over real weights.
+    Counting unused parities in the generated lattice bounds the
+    resulting list by eight directions. At total weight above seven,
+    one or two half counts give an unsupported lattice point in such
+    a minimizing list. The low-mark, unsupported face and seven-parity
+    exclusions remain open.
 review:
   status: self-assessed
   notes: >-
@@ -262,8 +267,9 @@ review:
     CheckSignatures.lean compares all theorem types and definition bodies
     across environments. The automated audit checks the uniform quantifiers
     and gives explicit split extensions, a nonempty planar class and
-    admissible bounded lists for every remaining index. This is an
-    automated audit in a separate Lean process.
+    admissible bounded lists for every remaining index, including the
+    two lattice divisibility requirements at eight columns. This is
+    an automated audit in a separate Lean process.
 alignment:
   namespace: UniformCount
   statements:
@@ -272,10 +278,10 @@ alignment:
       status: proved
     - source: Theorem 1
       lean: UniformCount.davenport_uniform_asymptotic_of_selection
-      status: conditional on Columns.BoundedSelection for 2 ≤ m ≤ 21
+      status: conditional on Columns.BoundedSelection for 2 ≤ m ≤ 5
     - source: Theorem 2
       lean: UniformCount.kernel_sums_exact_sequence_of_selection
-      status: conditional on Columns.BoundedSelection for 2 ≤ m ≤ 21
+      status: conditional on Columns.BoundedSelection for 2 ≤ m ≤ 5
     - source: Original projection reduction of Theorem 1
       lean: UniformCount.davenport_uniform_asymptotic_of_projection
       status: conditional on PlaneCase
@@ -341,14 +347,14 @@ alignment:
       status: proved for arbitrary cyclic marks
     - source: Short supported sites in rank three
       lean: UniformCount.supported_short_site
-      status: proved at total weight above 24 with arbitrary positive cost tolerance
+      status: proved at total weight above 8 with arbitrary positive cost tolerance
     - source: Bounded reduction of supported selection
       lean: UniformCount.supported_selection_reduction
-      status: proved equivalence
+      status: proved equivalence for 2 ≤ m ≤ 5 with at most eight columns
     - source: Limits Sections 7 and 8, terminal planar exclusion
       lean: UniformCount.planar_exclusion
       status: proved
     - source: Two-row exclusion at large target counts
       lean: UniformCount.plane_case_large
-      status: proved for m at least 22
+      status: proved for m at least 6
 acknowledgements: Lean and Mathlib contributors.

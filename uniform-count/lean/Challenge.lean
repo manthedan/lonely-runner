@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Order.Lattice.Nat
 
-/-! The Davenport constant in rank three. -/
-
 @[expose] public section
 namespace UniformCount
 
@@ -68,9 +66,11 @@ def Columns.Selection (m : ℕ) : Prop :=
       (∀ j, ∑ i, t i * y i j = ↑(∑ i : S, z i * y i j : ℤ)) ∧
       (∑ i : S, z i • c i) ∉ A
 
-/-- Rational weights on at most 32 pairwise nonparallel columns. -/
+/-- At eight directions the generated lattice must contain both a half-column and a midpoint. -/
 def Columns.BoundedSelection (m : ℕ) : Prop :=
-  ∀ E : Finset (Fin 3 → ℤ), E.card ≤ 32 →
+  ∀ E : Finset (Fin 3 → ℤ), E.card ≤ 8 →
+    (E.card = 8 → ∃ i : E, ∃ z : E → ℤ, ∀ l, 2 * (∑ j : E, z j * j.val l) = i.val l) →
+    (E.card = 8 → ∃ i j : E, i ≠ j ∧ ∃ z : E → ℤ, ∀ l, 2 * (∑ k : E, z k * k.val l) = i.val l + j.val l) →
     (∀ i j : E, i ≠ j → ∃ r s, i.val r*j.val s ≠ i.val s*j.val r) →
     ∀ w : E → ℝ, (∀ i, 0 < w i ∧ w i ≤ 1) →
     (∃ N : ℕ, 0 < N ∧ ∀ i, ∃ n : ℕ, w i = n/(N:ℝ)) → (m:ℝ)+2 < ∑ i, w i →
@@ -345,17 +345,17 @@ theorem supported_selection_plane {I : Type} [Fintype I] {q : ℕ}
       (∑ i : S, z i • c i) ∉ A := by sorry
 
 theorem supported_short_site {I : Type} [Fintype I] (y : I → (Fin 3 → ℤ)) (w : I → ℝ)
-    (hw : ∀ i, 0 < w i) (hm : 24 < ∑ i, w i) (δ : ℝ) (hδ : 0 < δ) :
+    (hw : ∀ i, 0 < w i) (hm : 8 < ∑ i, w i) (δ : ℝ) (hδ : 0 < δ) :
     ∃ S : Finset I, S.Nonempty ∧ ∃ (z : S → ℤ) (t : S → ℝ),
       (∀ i, 0 < t i ∧ t i < w i) ∧ (∑ i, t i) < 1+δ ∧
       ∀ j, ∑ i : S, t i * y i j = ↑(∑ i : S, z i * y i j : ℤ) := by sorry
 
 theorem supported_selection_reduction :
-    (∀ m, 1 ≤ m → Columns.Selection m) ↔ (∀ m, 2 ≤ m → m ≤ 21 → Columns.BoundedSelection m) := by sorry
+    (∀ m, 1 ≤ m → Columns.Selection m) ↔ (∀ m, 2 ≤ m → m ≤ 5 → Columns.BoundedSelection m) := by sorry
 
 theorem planar_exclusion {m : ℕ} (hm : 2 ≤ m) : PlanarCase m := by sorry
 
-theorem plane_case_large {m : ℕ} (hm : 22 ≤ m) : PlaneCase m := by sorry
+theorem plane_case_large {m : ℕ} (hm : 6 ≤ m) : PlaneCase m := by sorry
 
 theorem plane_case_of_planar {m : ℕ} (hm : 2 ≤ m) (sel : Columns.Selection m)
     (plan : PlanarCase m) : PlaneCase m := by sorry
@@ -385,12 +385,12 @@ theorem davenport_uniform_asymptotic_of_projection
       (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ≤ (n : ℝ) * q + 2*n - 2 + ε*n := by sorry
 
 theorem kernel_sums_exact_sequence_of_selection
-    (h : ∀ m : ℕ, 2 ≤ m → m ≤ 21 → Columns.BoundedSelection m)
+    (h : ∀ m : ℕ, 2 ≤ m → m ≤ 5 → Columns.BoundedSelection m)
     (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, 1 ≤ m → CountAt n m ε := by sorry
 
 theorem davenport_uniform_asymptotic_of_selection
-    (h : ∀ m : ℕ, 2 ≤ m → m ≤ 21 → Columns.BoundedSelection m)
+    (h : ∀ m : ℕ, 2 ≤ m → m ≤ 5 → Columns.BoundedSelection m)
     (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ q : ℕ, 1 ≤ q →
       (n : ℝ) * q + 2 * n - 2 ≤ (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ∧

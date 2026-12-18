@@ -17,7 +17,7 @@ open Finset
 
 theorem fixed_short {I : Type} [Fintype I] (y : I → XYZ) (w : I → ℝ)
     {D : ℕ} (hD : 0 < D) {ε : ℝ} (hε : 0 < ε) :
-    ∃ N : ℕ, ∀ n ≥ N, (∀ i, 0 ≤ w i) → 24 < ∑ i, w i →
+    ∃ N : ℕ, ∀ n ≥ N, (∀ i, 0 ≤ w i) → 8 < ∑ i, w i →
       ∀ (P V W : Type) [DecidableEq P] [AddCommGroup V] [AddCommGroup W]
       (a : P → V) (g : I → V), (∀ v : V, n • v = 0) →
       ∀ C : I → Finset P, Pairwise (Function.onFun Disjoint C) →
@@ -26,12 +26,12 @@ theorem fixed_short {I : Type} [Fintype I] (y : I → XYZ) (w : I → ℝ)
       (∀ i, 0 < w i → F (g i) = l (y i)) →
       ∃ T ⊆ univ.biUnion C, T.Nonempty ∧ ∑ p ∈ T, a p = 0 ∧ (T.card:ℝ) < (1+ε)*n := by
   classical
-  by_cases h : (∀ i, 0 ≤ w i) ∧ 24 < ∑ i, w i
+  by_cases h : (∀ i, 0 ≤ w i) ∧ 8 < ∑ i, w i
   swap
   · exact ⟨0,fun _ _ hw hm => (h ⟨hw,hm⟩).elim⟩
   let U := univ.filter fun i => 0 < w i
   have hU (i : U) := (mem_filter.mp i.property).2
-  have hm : 24 < ∑ i : U, w i := by
+  have hm : 8 < ∑ i : U, w i := by
     rw [sum_coe_sort,sum_subset (subset_univ U) (fun i _ hi =>
       le_antisymm (le_of_not_gt fun he => hi (mem_filter.mpr ⟨mem_univ _,he⟩)) (h.1 i))]
     exact h.2
@@ -52,7 +52,7 @@ theorem fixed_short {I : Type} [Fintype I] (y : I → XYZ) (w : I → ℝ)
 theorem short_transfer (ε : ℝ) (hε : 0 < ε) (B X : ℕ) (hB : 0 < B) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ (P V W : Type) [DecidableEq P] [AddCommGroup V] [Finite V]
       [AddCommGroup W] (a : P → V), (∀ v : V, n • v = 0) →
-      ∀ S : Finset P, (24+ε)*n < (S.card:ℝ) → S.card ≤ X*n →
+      ∀ S : Finset P, (8+ε)*n < (S.card:ℝ) → S.card ≤ X*n →
       ∀ (F : V →+ W) (l : XYZ →+ W), Nat.card F.ker ≤ B →
       (∀ i ∈ S, ∃ y : XYZ, F (a i) = l y ∧ ∀ j, (y j).natAbs ≤ B) →
       ∃ T ⊆ S, T.Nonempty ∧ ∑ p ∈ T, a p = 0 ∧ (T.card:ℝ) < (1+ε)*n := by
@@ -77,9 +77,9 @@ theorem short_transfer (ε : ℝ) (hε : 0 < ε) (B X : ℕ) (hB : 0 < B) :
     obtain ⟨y,hy⟩ := height p hp
     exact mem_image.mpr ⟨_,y.property,hy.symm⟩
   obtain ⟨C,hd,hsub,hmass,hg⟩ := partition S a hb small
-  have hsize : ((22:ℕ)+2+ε)*n < ∑ i, ((C i).card:ℝ) := by
+  have hsize : ((6:ℕ)+2+ε)*n < ∑ i, ((C i).card:ℝ) := by
     rw [← Nat.cast_sum,hmass]; norm_num; exact hlen
-  obtain ⟨u,hu,hbig,hfit⟩ := hw n 22 (by omega) (fun i => (C i).card)
+  obtain ⟨u,hu,hbig,hfit⟩ := hw n 6 (by omega) (fun i => (C i).card)
     (fun i => (card_le_card (hsub i)).trans hs) hsize
   norm_num at hbig
   have pick (i : Fin b) : ∃ (g : V) (y : T), (∀ p ∈ C i, a p = g) ∧ F g = l y.val := by

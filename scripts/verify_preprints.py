@@ -20,6 +20,16 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "pair-concentration/check_arcs.py": ([], [
+        "arcs 76176 center pairs 5290 grid and overlap tests",
+    ]),
+    "pair-concentration/check_local.py": ([], [
+        "slope tests 502 sets 10950 slopes 46461 pairs",
+        "moment tests 28683 tuples 500 products",
+    ]),
+    "pair-concentration/check_progressions.py": ([], [
+        "paired boxes 50 alignments 4706 residues 22347",
+    ]),
     "speed-scales/check_average.py": ([], [
         "Checked 5988 averaged overlaps and 324 periodic grid bounds.",
     ]),

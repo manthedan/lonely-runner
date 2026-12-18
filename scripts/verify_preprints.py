@@ -20,6 +20,11 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "random-pairs/check_counts.py": ([], [
+        "Energy identities 4 joint moments 156 overlaps 24892",
+        "Weighted rotation tests 25920 cutoffs 129600",
+        "Cluster and gap tests 16289",
+    ]),
     "pair-counterexample/check_blocks.py": ([], [
         "Gram tests 400 step pairs over 30030 residues",
         "energies 23 lengths",

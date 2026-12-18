@@ -20,6 +20,55 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "narrow-boxes/check_incidence.py": ([], [
+        "14768 parallel, 11313 rank two, 7102 rank three groups",
+        "124914 exact coordinate reconstructions",
+    ]),
+    "narrow-boxes/check_powers.py": ([], [
+        "1000 higher-dimensional and 1000 larger planar exponent choices",
+        "4000 planar side ranges with 8000 intermediate cutoff tests",
+    ]),
+    "narrow-boxes/check_progressions.py": ([], [
+        "52436 frequency groups, 2968 with determinant zero, 600 with both differences zero",
+        "136 signed interval decompositions over 488 prime choices",
+        "8580 short-angle frequency counts",
+        "657996 rational torus samples in 416329 occupied rectangles",
+        "16968 rational offsets and repeated-cell counts",
+    ]),
+    "translated-colors/check_outside.py": ([], [
+        "Translated congruence and relation checks 37968",
+        "Surviving layer checks 34976",
+        "Joint shift and winning error checks 99840",
+    ]),
+    "translated-colors/check_rows.py": ([], [
+        "Row moves 78000",
+        "Reversed short-coordinate moves 7616",
+        "Full-rank four-step matrices 6240",
+        "Box norm contraction checks 14336",
+    ]),
+    "translated-colors/check_translated.py": ([], [
+        "Translated parameter pairs 4752",
+        "Fixed-class increments 160230",
+        "Reversed increments 12000",
+    ]),
+    "rigidity/check_generation.py": ([], [
+        "block decompositions 411",
+        "interval targets 20778",
+        "nonzero residual relations 100",
+        "prefix substitutions 2692",
+        "proper initial sublattices 2",
+        "residual relations 13770",
+        "spanning systems 248",
+    ]),
+    "rigidity/check_rotation.py": ([], [
+        "accepted phase triples 41262",
+        "cross pairs 28348",
+        "explicit center enumerations 320",
+        "line removals 12",
+        "nonempty boundary overlaps 28348",
+        "strict cosine loss 2244",
+        "translated residuals 52764",
+    ]),
     "order-filter/check_orders.py": ([], [
         "coincident restrictions 9612",
         "conditional unitary energies 15942",

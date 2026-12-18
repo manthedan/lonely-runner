@@ -20,6 +20,13 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "speed-scales/check_average.py": ([], [
+        "Checked 5988 averaged overlaps and 324 periodic grid bounds.",
+    ]),
+    "speed-scales/check_shears.py": ([], [
+        "Checked 15 kernel dimensions from 1332 polynomial products.",
+        "Checked 400 diagonal limits at finite parameters and 1818 return bounds.",
+    ]),
     "positive-grid/check_common.py": ([], [
         "10 boxes, 256 selectors, 1459 profile rectangles",
         "372 integer tests per selector, 600 global controls",

@@ -9,6 +9,23 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "incidence-mixing/mixing.md",
+    "incidence-mixing/pullback.md",
+    "incidence-mixing/rays.md",
+    "incidence-mixing/setup.md",
+    "nil-marks/coefficients.md",
+    "nil-marks/floors.md",
+    "nil-marks/prime.md",
+    "nil-marks/reduction.md",
+    "divisor-paths/proof.md",
+    "signed-boxes/denominators.md",
+    "signed-boxes/kernel.md",
+    "signed-boxes/outsider.md",
+    "signed-boxes/rank-two.md",
+    "signed-boxes/ratio.md",
+    "grid-moments/applications.md",
+    "grid-moments/grids.md",
+    "grid-moments/mixed.md",
     "nil/heights.md",
     "nil/inputs.md",
     "nil/mixing.md",

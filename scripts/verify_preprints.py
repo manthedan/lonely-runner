@@ -20,6 +20,53 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "incidence-mixing/check_incidence.py": ([], [
+        "Verified 4005 prime lifts including 2209 common powers and 31128 translations",
+        "Checked 14364 lattice window exclusions",
+        "Checked 500 totient expansions",
+        "Verified 999 block exponents",
+    ]),
+    "nil-marks/check_marks.py": ([], [
+        "Compared 13340 compiled products and 38680 column operations",
+        "Checked 225 Heisenberg changes and 27 central lift averages with 13 vanishing",
+    ]),
+    "divisor-paths/check_divisors.py": ([], [
+        "Cutoff lies strictly between 0.77275827485 and 0.77275827486",
+        "Checked 9000 admissible data sets with 300 anchor changes",
+        "Compared 8000 restricted divisor counts",
+    ]),
+    "signed-boxes/check_boxes.py": ([], [
+        "Parameter choices checked 396",
+        "Projected determinant checks 120",
+        "Reduced-ratio solutions 11457",
+        "Fejer coefficient checks 4960",
+        "Return tests and second moments 866",
+        "Sieve block counts checked 2197",
+    ]),
+    "signed-boxes/check_outsider.py": ([], [
+        "Fraction pairs, multiplicity bounds and sum bounds 468469 57013 252",
+        "Endpoint and open-cell projection checks 180576",
+        "Shifted exclusion checks 1900",
+    ]),
+    "signed-boxes/check_rank_two.py": ([], [
+        "Triangular and variance comparisons 3633",
+        "Resonances without a prime, primitive and divisible 23040 68928 5952",
+        "Primitive intervals, surviving intervals and removed intersections 11956 7877 8",
+    ]),
+    "grid-moments/check_centers.py": ([], [
+        "centers 1916",
+        "intervals 3724",
+        "mixed 101574",
+        "relations 161190",
+        "tuples 29748",
+        "frequency sets 1784",
+    ]),
+    "grid-moments/check_normal.py": ([], [
+        "minor choices 37790",
+        "normal vectors 1383",
+        "projected columns 213527",
+        "shifted sums 6915",
+    ]),
     "nil/check_grids.py": ([], [
         "check_cubes: 448 checks",
         "check_masks: 4802 checks",

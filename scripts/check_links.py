@@ -9,6 +9,12 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "weighted-returns/comparison.md",
+    "weighted-returns/cuts.md",
+    "weighted-returns/far.md",
+    "weighted-returns/normalization.md",
+    "weighted-returns/resonant.md",
+    "weighted-returns/towers.md",
     "projection-cuts/cyclic.md",
     "projection-cuts/groups.md",
     "projection-cuts/heights.md",

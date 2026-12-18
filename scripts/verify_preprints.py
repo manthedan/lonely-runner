@@ -20,6 +20,26 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "weighted-returns/check_credit.py": ([], [
+        "1024 charges and 224 prime-power bounds",
+        "65536 restrictions including 12832 strict charge increases",
+    ]),
+    "weighted-returns/check_cut.py": ([], [
+        "lists 852",
+        "centers 67546",
+        "strip 2995",
+        "small ratio 2405",
+        "large gcd 136",
+        "box 9348",
+        "lift 15891",
+    ]),
+    "weighted-returns/check_towers.py": ([], [
+        "30743 centers and 38083 congruence unions",
+        "30693 centers and 37881 congruence unions",
+        "30681 centers and 37483 congruence unions",
+        "30378 centers and 36896 congruence unions",
+        "400 finite tower systems",
+    ]),
     "projection-cuts/check_cuts.py": ([], [
         "projected center and speed band tests 11372",
         "conditional products and divisor identities 10557 3564",

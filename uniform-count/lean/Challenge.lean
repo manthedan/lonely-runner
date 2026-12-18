@@ -1,10 +1,16 @@
 module
 
 public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Algebra.MvPolynomial.Degrees
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.Finset.Union
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Order.Lattice.Nat
@@ -72,6 +78,47 @@ def Columns.Selection (m : ℕ) : Prop :=
       (∀ i, 0 < t i ∧ t i < w i) ∧
       (∀ j, ∑ i, t i * y i j = ↑(∑ i : S, z i * y i j : ℤ)) ∧
       (∑ i : S, z i • c i) ∉ A
+
+/-- The class labels in G/K respect all integer relations of the columns.
+The final condition tests every integral representation of every site
+in the contracted box. In particular it tests all lifts of a coset. -/
+def PlanarData {P G : Type} [AddCommGroup G] {n q : ℕ} (L B : ℕ)
+    (a : P → G) (ι : ZMod q →+ G) (π : G →+ ZMod n × ZMod n × ZMod n)
+    (A : Finset (ZMod q)) (S : Finset P)
+    (F : ZMod n × ZMod n × ZMod n →+ ZMod n × ZMod n) : Prop :=
+  ∃ (I : Type) (_ : Fintype I) (_ : DecidableEq I) (tag : P → I) (y : I → Fin 2 → ℤ),
+    Function.Injective y ∧ (∀ i j, (y i j).natAbs ≤ B) ∧
+    (∀ p ∈ S, F (π (a p)) = ((y (tag p) 0 : ZMod n), (y (tag p) 1 : ZMod n))) ∧
+    ∃ (K : AddSubgroup G) (c : I → G ⧸ K), K.map π ≤ F.ker ∧
+      (∀ p ∈ S, c (tag p) = QuotientAddGroup.mk' K (a p)) ∧
+      (∀ z : I → ℤ, ∑ i, z i • y i = 0 → ∑ i, z i • c i = 0) ∧
+      let w (i : I) : ℝ := (S.filter fun p => tag p = i).card
+      (∀ i, 0 < w i) ∧
+      ∀ (z : I → ℤ) (t : I → ℝ),
+        (∀ i, w i ≤ L*t i ∧ w i ≤ L*(w i-t i)) →
+        (∀ j, ∑ i, t i * y i j = ↑(∑ i, z i * y i j : ℤ)) →
+        ∀ x, ∑ i, z i • c i = QuotientAddGroup.mk' K (ι x) → x ∈ A
+
+/-- The remaining planar exclusion. Choose the contraction and loss
+before the height bound. The two tests together cost at most 2n/L. -/
+def PlanarCase (m : ℕ) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ L : ℕ, 4 ≤ L ∧ 4 ≤ ε*L ∧ ∀ B : ℕ, 2 ≤ B →
+    ∃ N : ℕ, ∀ (p k : ℕ), p.Prime → N ≤ p^k →
+    let n := p^k
+    ∀ (q : ℕ), m ≤ q → q ≠ p → ∀ (G : Type) [AddCommGroup G] [Finite G]
+      (ι : ZMod q →+ G) (π : G →+ ZMod n × ZMod n × ZMod n),
+      Function.Injective ι → Function.Surjective π → π.ker = ι.range →
+      ∀ (r : ℕ) (a : Fin r → G), (m + 2 + ε) * n < (r : ℝ) →
+      (∀ s : Finset (Fin r), s.Nonempty → ∑ i ∈ s, π (a i) = 0 →
+        (1 + ε/2) * n < (s.card : ℝ)) →
+      ∀ A : Finset (ZMod q), A.card = m-1 → 0 ∉ A →
+      (∀ x, (∀ c ∈ A, c + x ∈ A) → x = 0) →
+      (∀ c, (∃ s : Finset (Fin r), s.Nonempty ∧ ∑ i ∈ s, a i = ι c) → c ∈ A) →
+      (∀ U : Finset (Fin r), (r : ℝ) - U.card ≤ (1 + ε/2) * n →
+        ∀ c ∈ A, ∃ s ⊆ U, s.Nonempty ∧ ∑ i ∈ s, a i = ι c) →
+      ∀ S : Finset (Fin r), L*(r-S.card) ≤ 2*n →
+      ∀ F : ZMod n × ZMod n × ZMod n →+ ZMod n × ZMod n,
+        Nat.card F.ker ≤ B*n → PlanarData L B a ι π A S F → False
 
 theorem kernel_sums_sharp (n q m : ℕ) (hn : 0 < n) (hm : 1 ≤ m) (hmq : m ≤ q) :
     ∃ (ι : ZMod q →+ ZMod n × ZMod n × ZMod (n*q))
@@ -223,6 +270,76 @@ theorem horizontal_packets {I J P G W : Type} [DecidableEq P] [Fintype I] [Finty
     (hmass : (1+η)*n + (Fintype.card I : ℝ)*Fintype.card J + 1 <
       (n:ℝ)*(K + (∑ i, s i)*(∑ j, t j)/R)) :
     ∃ T ⊆ Finset.univ.biUnion C, T.Nonempty ∧ ∑ z ∈ T, a z = 0 := by sorry
+
+theorem third_projection_split (m L B : ℕ) (hm : 1 ≤ m) (hL : 4 ≤ L) :
+    ∃ M N : ℕ, ∀ (p k : ℕ), p.Prime → N ≤ p^k →
+      let n := p^k
+      ∀ (q : ℕ) (G : Type) [AddCommGroup G] [Finite G]
+        (ι : ZMod q →+ G) (π : G →+ ZMod n × ZMod n × ZMod n), π.ker = ι.range →
+      ∀ (r : ℕ) (a : Fin r → G), (m+2)*n ≤ r →
+      (∀ T : Finset (Fin r), T.Nonempty → ∑ i ∈ T, π (a i) = 0 → n < T.card) →
+      ∀ A : Finset (ZMod q), A.card < m → 0 ∉ A →
+      (∀ T : Finset (Fin r), T.Nonempty → ∀ c, ∑ i ∈ T, a i = ι c → c ∈ A) →
+      ∀ S : Finset (Fin r), L*(r-S.card) ≤ n →
+      ∀ F : ZMod n × ZMod n × ZMod n →+ ZMod n × ZMod n, Nat.card F.ker ≤ B*n →
+      (∀ i ∈ S, ∃ x y : ℤ, F (π (a i)) = ((x : ZMod n), (y : ZMod n)) ∧
+        x.natAbs ≤ B ∧ y.natAbs ≤ B) →
+      ∃ U ⊆ S, L*(r-U.card) ≤ 2*n ∧
+        ((∃ l : ZMod n × ZMod n × ZMod n →+ ZMod n, Nat.card (F.prod l).ker ≤ M ∧
+          ∀ i ∈ U, ∃ z : ℤ, l (π (a i)) = z ∧ z.natAbs ≤ M) ∨
+          PlanarData L B a ι π A U F) := by sorry
+
+theorem supported_moment_separation {I J : Type} [Fintype I] [Fintype J]
+    (y : I → J → ℤ) (w : I → ℝ)
+    (P : MvPolynomial J ℤ) (h0 : MvPolynomial.eval 0 P ≠ 0)
+    (hm : (Fintype.card J:ℝ) + P.totalDegree < ∑ i, w i) :
+    ∃ S : Finset I, S.Nonempty ∧ ∃ (z : S → ℤ) (t : S → ℝ),
+      (∀ i, 0 < t i ∧ t i < w i) ∧
+      (∀ j, ∑ i : S, t i * y i j = ↑(∑ i : S, z i * y i j : ℤ)) ∧
+      MvPolynomial.eval (fun j => ∑ i : S, z i * y i j) P ≠ 0 := by sorry
+
+theorem supported_selection_one : Columns.Selection 1 := by sorry
+
+theorem seven_parities {I : Type} [Fintype I] {y : I → (Fin 3 → ℤ)} {w : I → ℝ}
+    (hw : ∀ i, 0 < w i) {L : ℝ} (hL : 6 ≤ L)
+    (hmass : L < ∑ i, w i)
+    (expensive : ∀ t : I → ℝ, (∀ i, 0 ≤ t i ∧ t i < w i) → 0 < ∑ i, t i →
+      ∀ x : (Fin 3 → ℤ), (∀ j, ∑ i, t i * y i j = (x j : ℝ)) → 1 < ∑ i, t i) :
+    let parity (x : Fin 3 → ℤ) : Fin 3 → ZMod 2 := fun j => x j
+    L < 7 ∧ ∃ (E : Finset (Fin 3 → ℤ)) (u : E → ℝ), E.card = 7 ∧
+      (∀ x ∈ E, parity x ≠ 0) ∧ Set.InjOn parity E ∧
+      (∀ i, 0 < u i ∧ u i < 1) ∧ L < ∑ i, u i ∧
+      ∀ t : E → ℝ, (∀ j, 0 ≤ t j ∧ t j ≤ u j) → 0 < ∑ j, t j →
+        ∃ s : I → ℝ, (∀ i, 0 ≤ s i ∧ s i < w i) ∧ 0 < ∑ i, s i ∧ (∑ i, s i) ≤ ∑ j, t j ∧
+          ∀ k, ∑ i, s i * y i k = ∑ j, t j * j.val k := by sorry
+
+theorem translated_planar_short_runs {G : Type} [AddCommGroup G]
+    {I J : Type} [Fintype I] [Fintype J]
+    (v : I → ℤ) (w : I → ℝ) (x y : J → ℤ) (u : J → ℝ)
+    (hv : ∀ i, v i ≠ 0) (hw : ∀ i, 0 < w i) (hy : ∀ j, y j ≠ 0) (hu : ∀ j, 0 < u j)
+    (c d : G) {m n : ℕ} (hn : (n : ℝ) < ∑ i, w i) (hm : (m : ℝ) < ∑ j, u j)
+    (z₁ z₂ : ℝ) (A : Finset G)
+    (ha : ∀ (s : I → ℝ) (t : J → ℝ), (∀ i, 0 < s i ∧ s i < w i) →
+      (∀ j, 0 < t j ∧ t j < u j) → ∀ i j : ℤ,
+      z₁ + (∑ k, s k * (v k : ℝ)) + (∑ k, t k * (x k : ℝ)) = i →
+      z₂ + (∑ k, t k * (y k : ℝ)) = j → i • c + j • d ∈ A) :
+    min m (addOrderOf (QuotientAddGroup.mk' (AddSubgroup.zmultiples c) d)) *
+      min n (addOrderOf c) ≤ A.card := by sorry
+
+theorem moving_lattice_bound {I G : Type} [Fintype I] [AddCommGroup G] [Finite G]
+    (v : I → ℤ × ℤ) (w : I → ℝ) (hw : ∀ i, 0 < w i)
+    (χ : ℤ × ℤ →+ G) (A : Finset G) (h0 : 0 ∉ A)
+    (σ : ℝ) (hσ : 0 < σ) (hs : σ < 1/2)
+    (hoff : ∀ e : (ℤ × ℤ) ≃+ (ℤ × ℤ), ∃ m : ℕ, A.card < m*addOrderOf (χ (e.symm (0,1))) ∧
+      (m:ℝ) < (1-2*σ) * ∑ k ∈ Finset.univ.filter (fun k => (e (v k)).1 ≠ 0), w k)
+    (ha : ∀ t : I → ℝ, (∀ i, σ/2*w i ≤ t i ∧ t i ≤ (1-σ/2)*w i) →
+      ∀ u : ℤ × ℤ, (∑ k, t k * (v k).1) = u.1 →
+        (∑ k, t k * (v k).2) = u.2 → χ u ∈ A) :
+    ∃ e : (ℤ × ℤ) ≃+ (ℤ × ℤ), σ * (∑ i, w i * (|((e (v i)).1 : ℝ)| + |((e (v i)).2 : ℝ)|)) ≤
+      8*(A.card+1:ℝ) := by sorry
+
+theorem plane_case_of_planar {m : ℕ} (hm : 2 ≤ m) (sel : Columns.Selection m)
+    (plan : PlanarCase m) : PlaneCase m := by sorry
 
 theorem full_rank_of_selection {m : ℕ} (hm : 1 ≤ m) (sel : Columns.Selection m)
     (ε : ℝ) (hε : 0 < ε) (B X : ℕ) (hB : 0 < B) :

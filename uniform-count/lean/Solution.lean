@@ -177,6 +177,83 @@ theorem horizontal_packets {I J P G W : Type} [DecidableEq P] [Fintype I] [Finty
   horizontal hp hn hη hD hb a π q hsmall hinj C hd u x y hx hy hz hpos hneg K R s t hK hR
     hs ht h0 hs' ht' hU hV hmass
 
+theorem third_projection_split (m L B : ℕ) (hm : 1 ≤ m) (hL : 4 ≤ L) :
+    ∃ M N : ℕ, ∀ (p k : ℕ), p.Prime → N ≤ p^k →
+      let n := p^k
+      ∀ (q : ℕ) (G : Type) [AddCommGroup G] [Finite G]
+        (ι : ZMod q →+ G) (π : G →+ ZMod n × ZMod n × ZMod n), π.ker = ι.range →
+      ∀ (r : ℕ) (a : Fin r → G), (m+2)*n ≤ r →
+      (∀ T : Finset (Fin r), T.Nonempty → ∑ i ∈ T, π (a i) = 0 → n < T.card) →
+      ∀ A : Finset (ZMod q), A.card < m → 0 ∉ A →
+      (∀ T : Finset (Fin r), T.Nonempty → ∀ c, ∑ i ∈ T, a i = ι c → c ∈ A) →
+      ∀ S : Finset (Fin r), L*(r-S.card) ≤ n →
+      ∀ F : ZMod n × ZMod n × ZMod n →+ ZMod n × ZMod n, Nat.card F.ker ≤ B*n →
+      (∀ i ∈ S, ∃ x y : ℤ, F (π (a i)) = ((x : ZMod n), (y : ZMod n)) ∧
+        x.natAbs ≤ B ∧ y.natAbs ≤ B) →
+      ∃ U ⊆ S, L*(r-U.card) ≤ 2*n ∧
+        ((∃ l : ZMod n × ZMod n × ZMod n →+ ZMod n, Nat.card (F.prod l).ker ≤ M ∧
+          ∀ i ∈ U, ∃ z : ℤ, l (π (a i)) = z ∧ z.natAbs ≤ M) ∨
+          PlanarData L B a ι π A U F) :=
+  third_split m L B hm hL
+
+theorem supported_moment_separation {I J : Type} [Fintype I] [Fintype J]
+    (y : I → J → ℤ) (w : I → ℝ)
+    (P : MvPolynomial J ℤ) (h0 : MvPolynomial.eval 0 P ≠ 0)
+    (hm : (Fintype.card J:ℝ) + P.totalDegree < ∑ i, w i) :
+    ∃ S : Finset I, S.Nonempty ∧ ∃ (z : S → ℤ) (t : S → ℝ),
+      (∀ i, 0 < t i ∧ t i < w i) ∧
+      (∀ j, ∑ i : S, t i * y i j = ↑(∑ i : S, z i * y i j : ℤ)) ∧
+      MvPolynomial.eval (fun j => ∑ i : S, z i * y i j) P ≠ 0 :=
+  Columns.supported_moment y w P h0 hm
+
+theorem supported_selection_one : Columns.Selection 1 :=
+  Columns.selection_one
+
+theorem seven_parities {I : Type} [Fintype I] {y : I → (Fin 3 → ℤ)} {w : I → ℝ}
+    (hw : ∀ i, 0 < w i) {L : ℝ} (hL : 6 ≤ L)
+    (hmass : L < ∑ i, w i)
+    (expensive : ∀ t : I → ℝ, (∀ i, 0 ≤ t i ∧ t i < w i) → 0 < ∑ i, t i →
+      ∀ x : (Fin 3 → ℤ), (∀ j, ∑ i, t i * y i j = (x j : ℝ)) → 1 < ∑ i, t i) :
+    let parity (x : Fin 3 → ℤ) : Fin 3 → ZMod 2 := fun j => x j
+    L < 7 ∧ ∃ (E : Finset (Fin 3 → ℤ)) (u : E → ℝ), E.card = 7 ∧
+      (∀ x ∈ E, parity x ≠ 0) ∧ Set.InjOn parity E ∧
+      (∀ i, 0 < u i ∧ u i < 1) ∧ L < ∑ i, u i ∧
+      ∀ t : E → ℝ, (∀ j, 0 ≤ t j ∧ t j ≤ u j) → 0 < ∑ j, t j →
+        ∃ s : I → ℝ, (∀ i, 0 ≤ s i ∧ s i < w i) ∧ 0 < ∑ i, s i ∧ (∑ i, s i) ≤ ∑ j, t j ∧
+          ∀ k, ∑ i, s i * y i k = ∑ j, t j * j.val k :=
+  Columns.parity_compression hw hL hmass expensive
+
+theorem translated_planar_short_runs {G : Type} [AddCommGroup G]
+    {I J : Type} [Fintype I] [Fintype J]
+    (v : I → ℤ) (w : I → ℝ) (x y : J → ℤ) (u : J → ℝ)
+    (hv : ∀ i, v i ≠ 0) (hw : ∀ i, 0 < w i) (hy : ∀ j, y j ≠ 0) (hu : ∀ j, 0 < u j)
+    (c d : G) {m n : ℕ} (hn : (n : ℝ) < ∑ i, w i) (hm : (m : ℝ) < ∑ j, u j)
+    (z₁ z₂ : ℝ) (A : Finset G)
+    (ha : ∀ (s : I → ℝ) (t : J → ℝ), (∀ i, 0 < s i ∧ s i < w i) →
+      (∀ j, 0 < t j ∧ t j < u j) → ∀ i j : ℤ,
+      z₁ + (∑ k, s k * (v k : ℝ)) + (∑ k, t k * (x k : ℝ)) = i →
+      z₂ + (∑ k, t k * (y k : ℝ)) = j → i • c + j • d ∈ A) :
+    min m (addOrderOf (QuotientAddGroup.mk' (AddSubgroup.zmultiples c) d)) *
+      min n (addOrderOf c) ≤ A.card :=
+  translated_plane_short v w x y u hv hw hy hu c d hn hm z₁ z₂ A ha
+
+theorem moving_lattice_bound {I G : Type} [Fintype I] [AddCommGroup G] [Finite G]
+    (v : I → ℤ × ℤ) (w : I → ℝ) (hw : ∀ i, 0 < w i)
+    (χ : ℤ × ℤ →+ G) (A : Finset G) (h0 : 0 ∉ A)
+    (σ : ℝ) (hσ : 0 < σ) (hs : σ < 1/2)
+    (hoff : ∀ e : (ℤ × ℤ) ≃+ (ℤ × ℤ), ∃ m : ℕ, A.card < m*addOrderOf (χ (e.symm (0,1))) ∧
+      (m:ℝ) < (1-2*σ) * ∑ k ∈ Finset.univ.filter (fun k => (e (v k)).1 ≠ 0), w k)
+    (ha : ∀ t : I → ℝ, (∀ i, σ/2*w i ≤ t i ∧ t i ≤ (1-σ/2)*w i) →
+      ∀ u : ℤ × ℤ, (∑ k, t k * (v k).1) = u.1 →
+        (∑ k, t k * (v k).2) = u.2 → χ u ∈ A) :
+    ∃ e : (ℤ × ℤ) ≃+ (ℤ × ℤ), σ * (∑ i, w i * (|((e (v i)).1 : ℝ)| + |((e (v i)).2 : ℝ)|)) ≤
+      8*(A.card+1:ℝ) :=
+  Width.normalize v w hw χ A h0 σ hσ hs hoff ha
+
+theorem plane_case_of_planar {m : ℕ} (hm : 2 ≤ m) (sel : Columns.Selection m)
+    (plan : PlanarCase m) : PlaneCase m :=
+  plane_of_planar hm sel plan
+
 theorem full_rank_of_selection {m : ℕ} (hm : 1 ≤ m) (sel : Columns.Selection m)
     (ε : ℝ) (hε : 0 < ε) (B X : ℕ) (hB : 0 < B) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ (P G V W : Type) [DecidableEq P] [AddCommGroup G] [Finite G]

@@ -22,6 +22,13 @@ import Solution
 #print axioms UniformCount.supported_selection_line
 #print axioms UniformCount.translated_planar_long
 #print axioms UniformCount.horizontal_packets
+#print axioms UniformCount.third_projection_split
+#print axioms UniformCount.supported_moment_separation
+#print axioms UniformCount.supported_selection_one
+#print axioms UniformCount.seven_parities
+#print axioms UniformCount.translated_planar_short_runs
+#print axioms UniformCount.moving_lattice_bound
+#print axioms UniformCount.plane_case_of_planar
 #print axioms UniformCount.full_rank_of_selection
 #print axioms UniformCount.kernel_sums_exact_sequence_of_projection
 #print axioms UniformCount.davenport_uniform_asymptotic_of_projection

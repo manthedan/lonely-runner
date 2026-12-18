@@ -22,6 +22,13 @@
     "UniformCount.supported_selection_line",
     "UniformCount.translated_planar_long",
     "UniformCount.horizontal_packets",
+    "UniformCount.third_projection_split",
+    "UniformCount.supported_moment_separation",
+    "UniformCount.supported_selection_one",
+    "UniformCount.seven_parities",
+    "UniformCount.translated_planar_short_runs",
+    "UniformCount.moving_lattice_bound",
+    "UniformCount.plane_case_of_planar",
     "UniformCount.full_rank_of_selection",
     "UniformCount.kernel_sums_exact_sequence_of_projection",
     "UniformCount.davenport_uniform_asymptotic_of_projection"

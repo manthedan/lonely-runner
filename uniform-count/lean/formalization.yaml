@@ -1,13 +1,13 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: Uniform kernel sums and the rank-three Davenport constant, two projection rows
+  name: Uniform kernel sums and the rank-three Davenport constant, projection split and moving lattice
   description: >-
-    Sharpness, uniform linear bounds, the one-mark asymptotic count, the exact
-    prime-kernel count at powers of that prime, multiwise subgroup bounds,
-    two bounded projection rows, exchange lattice incidence and filling,
-    a full-rank reduction to supported selection, horizontal packets, and
-    reductions of the two general asymptotic statements to PlaneCase.
+    Sharpness, uniform linear bounds, special cases, multiwise subgroup
+    estimates, the two projection rows and the third-row alternative,
+    supported moments, parity compression, counts in translated slices,
+    and normalization of the planar lattice. The asymptotic theorems are
+    reduced to selection and a planar limit.
   authors: ["Daniel Dubats"]
   responsible_maintainers: ["Daniel Dubats"]
   license: MIT
@@ -19,28 +19,28 @@ sources:
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/uniform-count/README.md
     relationship: formalizes
-    note: Partial formalization. The unrestricted results still require PlaneCase.
+    note: Partial formalization. PlaneCase reduces to Columns.Selection and PlanarCase.
   - title: Supported cyclic marks and the rank-three Davenport constant
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/cyclic-selection/README.md
     relationship: formalizes
-    note: Rank one is proved. The full-rank transfer assumes supported selection at threshold m+2.
+    note: Rank one, the one-mark case, supported nonseparation and parity compression are proved.
   - title: Cyclic colors in translated lattice boxes
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/cyclic-colors/README.md
     relationship: formalizes
-    note: Partial result for long horizontal slices in rank two.
+    note: Long slices and a product bound for partial runs. The general translated count remains open.
 related_formalizations:
   - id: https://github.com/manthedan/lonely-runner/tree/31be2205ece1d880a08ac7554599544f142490cd/rank-three/lean
     relationship: adapts
     note: Local adaptations of the Davenport basics, Boolean degree and prime Alon–Dubiner proofs.
 status:
   scope: >-
-    Partial formalization with twenty unconditional results. Theorem 1
-    and Theorem 2 require PlaneCase for 2 ≤ m < 2 times 10^114. This
-    excludes configurations admitting two bounded rows with a common
-    kernel of size O(n) after a prescribed loss. The separate full-rank
-    reduction assumes Columns.Selection.
+    Partial formalization with 26 unconditional results and four conditional
+    reductions. Theorems 1 and 2 retain the explicit PlaneCase hypothesis
+    for 2 ≤ m < 2 times 10^114. The library reduces this to Critical k
+    for 1 ≤ k and k+1 below the cutoff, and NormalizedCase m for the
+    same range of m. Neither family is proved in general.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -145,6 +145,41 @@ status:
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
+    - declaration: UniformCount.third_projection_split
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.supported_moment_separation
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.supported_selection_one
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.seven_parities
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.translated_planar_short_runs
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.moving_lattice_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.plane_case_of_planar
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
     - declaration: UniformCount.full_rank_of_selection
       file: Solution.lean
       sorry_count: 0
@@ -174,15 +209,20 @@ fidelity:
     of kernel order p over a cube of exponent p^k. The digit growth
     proof groups relative orders using integer products. In dimension
     one a pivot class permits a short vector zero on coverage. The
-    full-rank transfer uses a finite grid of capacities. The planar
-    iteration, general selection, short slices and planar limit remain open.
+    full-rank transfer uses a finite grid of capacities. In dimension
+    two the failure of site containment gives the target for refinement.
+    Equal particles and integer energy give parity compression. Minimizing
+    the sum of the two coordinate widths replaces the shortest-vector
+    construction. General selection, the line-capped translated count
+    and the rest of the planar limit are open.
 review:
   status: self-assessed
   notes: >-
     The Wave 1 challenge received a fresh-context review. The revised
     challenge has a separate Lean statement check in CheckStatements.lean.
     CheckSignatures.lean compares all theorem types and definition bodies
-    across environments. The statement audit is automated.
+    across environments. The automated audit checks the uniform quantifiers
+    and gives explicit split extensions and a nonempty planar class.
 alignment:
   namespace: UniformCount
   statements:
@@ -228,4 +268,25 @@ alignment:
     - source: Translated planar count for long horizontal slices
       lean: UniformCount.translated_planar_long
       status: proved in this special case
+    - source: Projection Sections 3 to 5, dimension two
+      lean: UniformCount.third_projection_split
+      status: proved
+    - source: Supported polynomial nonseparation
+      lean: UniformCount.supported_moment_separation
+      status: proved for integer polynomials in any finite number of coordinates
+    - source: Supported lattice theorem at m = 1
+      lean: UniformCount.supported_selection_one
+      status: proved
+    - source: Rank-three parity compression
+      lean: UniformCount.seven_parities
+      status: proved for real pullbacks under the global site cost condition
+    - source: Translated planar count with partial horizontal runs
+      lean: UniformCount.translated_planar_short_runs
+      status: proved product bound
+    - source: Limits Section 7, equation (8)
+      lean: UniformCount.moving_lattice_bound
+      status: proved quantitative width estimate
+    - source: Reduction by the third-row alternative
+      lean: UniformCount.plane_case_of_planar
+      status: conditional on Columns.Selection and PlanarCase
 acknowledgements: Lean and Mathlib contributors.

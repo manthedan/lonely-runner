@@ -1,5 +1,6 @@
 module
 import Challenge
+import Mathlib.Tactic.Linarith
 import Mathlib.Data.Fintype.Prod
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.SetTheory.Cardinal.Finite
@@ -76,4 +77,51 @@ example (n r : ℕ) [NeZero n] :
 #print UniformCount.Columns.Selection
 #check full_rank_of_selection
 #check horizontal_packets
+#print UniformCount.PlanarData
+#print UniformCount.PlanarCase
+#check third_projection_split
+#check supported_moment_separation
+#check (supported_selection_one : Columns.Selection 1)
+#check seven_parities
+#check translated_planar_short_runs
+#check moving_lattice_bound
+
+example (s : ∀ m, 2 ≤ m → m < 2*10^114 → Columns.Selection m)
+    (p : ∀ m, 2 ≤ m → m < 2*10^114 → PlanarCase m) : Needed :=
+  fun m hm hl => plane_case_of_planar hm (s m hm hl) (p m hm hl)
+
+-- The planar predicate accepts a genuine nonempty class in a split
+-- extension. One copy of the first basis column has no integral site
+-- in its contracted interval, so the allowed set can even be empty.
+example (n q : ℕ) [NeZero n] [NeZero q] :
+    let j := (AddMonoidHom.id (ZMod q)).prod (0 : ZMod q →+ Cube n)
+    let p := AddMonoidHom.snd (ZMod q) (Cube n)
+    let f := AddMonoidHom.fst (ZMod n) (ZMod n × ZMod n)
+    let g := (AddMonoidHom.fst (ZMod n) (ZMod n)).comp
+      (AddMonoidHom.snd (ZMod n) (ZMod n × ZMod n))
+    PlanarData 4 2 (fun _ : Unit => ((0,1,0,0) : ZMod q × Cube n))
+      j p ∅ Finset.univ (f.prod g) := by
+  intro j p f g
+  let a : ZMod q × Cube n := (0,1,0,0)
+  let v (_ : Unit) (i : Fin 2) : ℤ := if i = 0 then 1 else 0
+  refine ⟨Unit,inferInstance,inferInstance,id,v,fun _ _ _ => Subsingleton.elim ..,
+    fun _ i => ?_,fun _ _ => ?_,⊥,fun _ => QuotientAddGroup.mk' ⊥ a,?_,fun _ _ => rfl,
+    fun z hz => ?_,fun i => ?_,?_⟩
+  · unfold v; split <;> decide
+  · change ((1,0) : ZMod n × ZMod n) = _
+    simp [v]
+  · simp
+  · have h : z () = 0 := by simpa [v] using congrFun hz 0
+    simp [h]
+  · cases i; simp
+  intro z t ht he b _
+  have h := ht ()
+  have e := he 0
+  simp [v] at h e
+  have hl : (0:ℝ) < z () := by linarith
+  have hu : (z () : ℝ) < 1 := by linarith
+  have : 0 < z () := by exact_mod_cast hl
+  have : z () < 1 := by exact_mod_cast hu
+  omega
+
 end Audit

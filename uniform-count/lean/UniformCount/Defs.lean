@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Data.ZMod.Basic
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Order.Lattice.Nat
 public import Mathlib.Basic.Real.Basic
@@ -99,5 +101,46 @@ def Columns.Selection (m : ℕ) : Prop :=
       (∀ i, 0 < t i ∧ t i < w i) ∧
       (∀ j, ∑ i, t i * y i j = ↑(∑ i : S, z i * y i j : ℤ)) ∧
       (∑ i : S, z i • c i) ∉ A
+
+/-- The class labels in G/K respect all integer relations of the columns.
+The final condition tests every integral representation of every site
+in the contracted box. In particular it tests all lifts of a coset. -/
+def PlanarData {P G : Type} [AddCommGroup G] {n q : ℕ} (L B : ℕ)
+    (a : P → G) (ι : ZMod q →+ G) (π : G →+ ZMod n × ZMod n × ZMod n)
+    (A : Finset (ZMod q)) (S : Finset P)
+    (F : ZMod n × ZMod n × ZMod n →+ ZMod n × ZMod n) : Prop :=
+  ∃ (I : Type) (_ : Fintype I) (_ : DecidableEq I) (tag : P → I) (y : I → Fin 2 → ℤ),
+    Function.Injective y ∧ (∀ i j, (y i j).natAbs ≤ B) ∧
+    (∀ p ∈ S, F (π (a p)) = ((y (tag p) 0 : ZMod n), (y (tag p) 1 : ZMod n))) ∧
+    ∃ (K : AddSubgroup G) (c : I → G ⧸ K), K.map π ≤ F.ker ∧
+      (∀ p ∈ S, c (tag p) = QuotientAddGroup.mk' K (a p)) ∧
+      (∀ z : I → ℤ, ∑ i, z i • y i = 0 → ∑ i, z i • c i = 0) ∧
+      let w (i : I) : ℝ := (S.filter fun p => tag p = i).card
+      (∀ i, 0 < w i) ∧
+      ∀ (z : I → ℤ) (t : I → ℝ),
+        (∀ i, w i ≤ L*t i ∧ w i ≤ L*(w i-t i)) →
+        (∀ j, ∑ i, t i * y i j = ↑(∑ i, z i * y i j : ℤ)) →
+        ∀ x, ∑ i, z i • c i = QuotientAddGroup.mk' K (ι x) → x ∈ A
+
+/-- The remaining planar exclusion. Choose the contraction and loss
+before the height bound. The two tests together cost at most 2n/L. -/
+def PlanarCase (m : ℕ) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ L : ℕ, 4 ≤ L ∧ 4 ≤ ε*L ∧ ∀ B : ℕ, 2 ≤ B →
+    ∃ N : ℕ, ∀ (p k : ℕ), p.Prime → N ≤ p^k →
+    let n := p^k
+    ∀ (q : ℕ), m ≤ q → q ≠ p → ∀ (G : Type) [AddCommGroup G] [Finite G]
+      (ι : ZMod q →+ G) (π : G →+ ZMod n × ZMod n × ZMod n),
+      Function.Injective ι → Function.Surjective π → π.ker = ι.range →
+      ∀ (r : ℕ) (a : Fin r → G), (m + 2 + ε) * n < (r : ℝ) →
+      (∀ s : Finset (Fin r), s.Nonempty → ∑ i ∈ s, π (a i) = 0 →
+        (1 + ε/2) * n < (s.card : ℝ)) →
+      ∀ A : Finset (ZMod q), A.card = m-1 → 0 ∉ A →
+      (∀ x, (∀ c ∈ A, c + x ∈ A) → x = 0) →
+      (∀ c, (∃ s : Finset (Fin r), s.Nonempty ∧ ∑ i ∈ s, a i = ι c) → c ∈ A) →
+      (∀ U : Finset (Fin r), (r : ℝ) - U.card ≤ (1 + ε/2) * n →
+        ∀ c ∈ A, ∃ s ⊆ U, s.Nonempty ∧ ∑ i ∈ s, a i = ι c) →
+      ∀ S : Finset (Fin r), L*(r-S.card) ≤ 2*n →
+      ∀ F : ZMod n × ZMod n × ZMod n →+ ZMod n × ZMod n,
+        Nat.card F.ker ≤ B*n → PlanarData L B a ι π A S F → False
 
 end UniformCount

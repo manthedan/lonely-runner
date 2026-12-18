@@ -1,12 +1,13 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: Uniform kernel sums and the rank-three Davenport constant, first projection
+  name: Uniform kernel sums and the rank-three Davenport constant, two projection rows
   description: >-
     Sharpness, uniform linear bounds, the one-mark asymptotic count, the exact
     prime-kernel count at powers of that prime, multiwise subgroup bounds,
-    disjoint exchange and Fourier estimates, the first projection stage,
-    and reductions of the two general asymptotic statements to RowCase.
+    two bounded projection rows, exchange lattice incidence and filling,
+    a full-rank reduction to supported selection, horizontal packets, and
+    reductions of the two general asymptotic statements to PlaneCase.
   authors: ["Daniel Dubats"]
   responsible_maintainers: ["Daniel Dubats"]
   license: MIT
@@ -18,12 +19,12 @@ sources:
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/uniform-count/README.md
     relationship: formalizes
-    note: Partial formalization. The unrestricted results still require RowCase.
+    note: Partial formalization. The unrestricted results still require PlaneCase.
   - title: Supported cyclic marks and the rank-three Davenport constant
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/cyclic-selection/README.md
     relationship: formalizes
-    note: Only the rank-one supported selection result is proved here.
+    note: Rank one is proved. The full-rank transfer assumes supported selection at threshold m+2.
   - title: Cyclic colors in translated lattice boxes
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/cyclic-colors/README.md
@@ -35,10 +36,11 @@ related_formalizations:
     note: Local adaptations of the Davenport basics, Boolean degree and prime Alon–Dubiner proofs.
 status:
   scope: >-
-    Eighteen results have no projection hypothesis. Both general reductions
-    assume RowCase for each m from 2 through 2 times 10^114 minus 1. This
-    excludes only configurations admitting a first row of bounded index
-    and height after a prescribed fractional loss. It remains open.
+    Partial formalization with twenty unconditional results. Theorem 1
+    and Theorem 2 require PlaneCase for 2 ≤ m < 2 times 10^114. This
+    excludes configurations admitting two bounded rows with a common
+    kernel of size O(n) after a prescribed loss. The separate full-rank
+    reduction assumes Columns.Selection.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -118,6 +120,11 @@ status:
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
+    - declaration: UniformCount.second_vector_projection
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
     - declaration: UniformCount.class_lift_concentration
       file: Solution.lean
       sorry_count: 0
@@ -129,6 +136,16 @@ status:
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
     - declaration: UniformCount.translated_planar_long
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.horizontal_packets
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.full_rank_of_selection
       file: Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -155,15 +172,17 @@ fidelity:
     The proof passes through large prime-power divisors using disjoint
     blocks and pullbacks. A binomial carry polynomial treats the case
     of kernel order p over a cube of exponent p^k. The digit growth
-    proof groups relative orders using integer products. The first row
-    is proved directly from the absence of short zeros and disjoint
-    packets. The higher projection and lattice arguments are incomplete.
+    proof groups relative orders using integer products. In dimension
+    one a pivot class permits a short vector zero on coverage. The
+    full-rank transfer uses a finite grid of capacities. The planar
+    iteration, general selection, short slices and planar limit remain open.
 review:
   status: self-assessed
   notes: >-
     The Wave 1 challenge received a fresh-context review. The revised
-    challenge has a separate Lean statement check and local signature checks
-    comparing all theorem types and definition bodies across environments.
+    challenge has a separate Lean statement check in CheckStatements.lean.
+    CheckSignatures.lean compares all theorem types and definition bodies
+    across environments. The statement audit is automated.
 alignment:
   namespace: UniformCount
   statements:
@@ -172,10 +191,10 @@ alignment:
       status: proved
     - source: Theorem 1
       lean: UniformCount.davenport_uniform_asymptotic_of_projection
-      status: conditional on RowCase
+      status: conditional on PlaneCase
     - source: Theorem 2
       lean: UniformCount.kernel_sums_exact_sequence_of_projection
-      status: conditional on RowCase
+      status: conditional on PlaneCase
     - source: Theorem 2 at m = 1
       lean: UniformCount.kernel_sums_one
       status: proved
@@ -191,6 +210,15 @@ alignment:
     - source: Projection Sections 3 to 5, dimension zero
       lean: UniformCount.first_vector_projection
       status: proved
+    - source: Groups Section 2 and Projection Sections 3 to 5, dimension one
+      lean: UniformCount.second_vector_projection
+      status: proved
+    - source: Limits Section 6, full rank
+      lean: UniformCount.full_rank_of_selection
+      status: conditional on Columns.Selection
+    - source: Limits Section 8, final horizontal packets
+      lean: UniformCount.horizontal_packets
+      status: proved with an explicit rounding allowance
     - source: Limits Section 6, exceptional lifts
       lean: UniformCount.class_lift_concentration
       status: proved

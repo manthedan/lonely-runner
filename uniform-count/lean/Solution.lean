@@ -108,6 +108,17 @@ theorem first_vector_projection (m L : ℕ) (hm : 1 ≤ m) :
           ∀ i ∈ S, ∃ t : ℤ, f (v i) = t ∧ t.natAbs ≤ B :=
   first_projection m L hm
 
+theorem second_vector_projection (m L : ℕ) (hm : 1 ≤ m) (ε : ℝ) (hε : 0 < ε) :
+    ∃ B : ℕ, 2 ≤ B ∧ ∀ p e : ℕ, p.Prime → B ≤ p^e →
+      let n := p^e
+      ∀ r : ℕ, (m+2+ε)*n < (r : ℝ) → ∀ v : Fin r → ZMod n × ZMod n × ZMod n,
+      (∀ t : Finset (Fin r), t.Nonempty → ∑ i ∈ t, v i = 0 → (1+ε/2)*n < (t.card : ℝ)) →
+      ¬ Packs v Finset.univ m →
+      ∃ S : Finset (Fin r), L*(r-S.card) ≤ n ∧
+        ∃ f g : ZMod n × ZMod n × ZMod n →+ ZMod n, Nat.card (f.prod g).ker ≤ B*n ∧
+          ∀ i ∈ S, ∃ x y : ℤ, f (v i) = x ∧ g (v i) = y ∧ x.natAbs ≤ B ∧ y.natAbs ≤ B :=
+  second_projection m L hm ε hε
+
 theorem class_lift_concentration {I G V : Type} [DecidableEq I] [AddCommGroup G] [AddCommGroup V]
     {m q : ℕ} (hm : 1 ≤ m) (a : I → G) {ι : ZMod q →+ G} (π : G →+ V)
     (he : π.ker = ι.range) (A : Finset (ZMod q)) (hA : A.card < m)
@@ -144,18 +155,53 @@ theorem translated_planar_long {G : Type} [AddCommGroup G] [Finite G]
     min (m * addOrderOf c) (Nat.card G) ≤ A.card :=
   translated_plane_long v w x y u hv hw hy hu c d hgen hl hm z₁ z₂ A ha
 
+theorem horizontal_packets {I J P G W : Type} [DecidableEq P] [Fintype I] [Fintype J]
+    [AddCommGroup G] [AddCommGroup W] {p k n B D : ℕ} (hp : p.Prime) (hn : n = p^k)
+    {η : ℝ} (hη : 0 < η) (hD : (2 * 10^114 + 1 : ℝ) ≤ η * D) (hb : D^2 * B ≤ n)
+    (a : P → G) (π : G →+ ZMod n × ZMod n × ZMod n) (q : G →+ W)
+    (hsmall : Nat.card (q.ker.map π) ≤ B*n) (hinj : ∀ x ∈ q.ker, π x = 0 → x = 0)
+    (C : Option (I ⊕ J) → Finset P) (hd : Pairwise (Function.onFun Disjoint C))
+    (u : W) (x : I → ℕ) (y : J → ℕ) (hx : ∀ i, 0 < x i) (hy : ∀ j, 0 < y j)
+    (hz : ∀ t ∈ C none, q (a t) = 0)
+    (hpos : ∀ i, ∀ t ∈ C (some (.inl i)), q (a t) = x i • u)
+    (hneg : ∀ j, ∀ t ∈ C (some (.inr j)), q (a t) = -(y j • u))
+    (K R : ℝ) (s : I → ℝ) (t : J → ℝ) (hK : 0 ≤ K) (hR : 0 < R)
+    (hs : ∀ i, 0 ≤ s i) (ht : ∀ j, 0 ≤ t j)
+    (h0 : (n:ℝ)*K ≤ (C none).card)
+    (hs' : ∀ i, (n:ℝ)*s i ≤ (C (some (.inl i))).card)
+    (ht' : ∀ j, (n:ℝ)*t j ≤ (C (some (.inr j))).card)
+    (hU : ∑ i, s i * x i ≤ R) (hV : ∑ j, t j * y j ≤ R)
+    (hmass : (1+η)*n + (Fintype.card I : ℝ)*Fintype.card J + 1 <
+      (n:ℝ)*(K + (∑ i, s i)*(∑ j, t j)/R)) :
+    ∃ T ⊆ Finset.univ.biUnion C, T.Nonempty ∧ ∑ z ∈ T, a z = 0 :=
+  horizontal hp hn hη hD hb a π q hsmall hinj C hd u x y hx hy hz hpos hneg K R s t hK hR
+    hs ht h0 hs' ht' hU hV hmass
+
+theorem full_rank_of_selection {m : ℕ} (hm : 1 ≤ m) (sel : Columns.Selection m)
+    (ε : ℝ) (hε : 0 < ε) (B X : ℕ) (hB : 0 < B) :
+    ∃ N : ℕ, ∀ n ≥ N, ∀ (P G V W : Type) [DecidableEq P] [AddCommGroup G] [Finite G]
+      [AddCommGroup V] [Finite V] [AddCommGroup W] (q : ℕ), m ≤ q →
+      ∀ (a : P → G) (ι : ZMod q →+ G) (π : G →+ V),
+      Function.Injective ι → π.ker = ι.range → (∀ v : V, n • v = 0) →
+      ∀ A : Finset (ZMod q), A.card < m → 0 ∉ A →
+      (∀ T : Finset P, T.Nonempty → ∀ c, ∑ i ∈ T, a i = ι c → c ∈ A) →
+      ∀ S : Finset P, (m+2+ε)*n < (S.card:ℝ) → S.card ≤ X*n →
+      ∀ (F : V →+ W) (l : (Fin 3 → ℤ) →+ W), Nat.card F.ker ≤ B →
+      (∀ i ∈ S, ∃ y : Fin 3 → ℤ, F (π (a i)) = l y ∧ ∀ j, (y j).natAbs ≤ B) → False :=
+  Columns.full_transfer hm sel ε hε B X hB
+
 theorem kernel_sums_exact_sequence_of_projection
-    (h : ∀ m : ℕ, 2 ≤ m → m < 2 * 10^114 → RowCase m)
+    (h : ∀ m : ℕ, 2 ≤ m → m < 2 * 10^114 → PlaneCase m)
     (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, 1 ≤ m → CountAt n m ε :=
-  count_asymptotic (projectionInput_of_row h).exclusion ε hε
+  count_asymptotic (projectionInput_of_plane h).exclusion ε hε
 
 theorem davenport_uniform_asymptotic_of_projection
-    (h : ∀ m : ℕ, 2 ≤ m → m < 2 * 10^114 → RowCase m)
+    (h : ∀ m : ℕ, 2 ≤ m → m < 2 * 10^114 → PlaneCase m)
     (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ q : ℕ, 1 ≤ q →
       (n : ℝ) * q + 2 * n - 2 ≤ (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ∧
       (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ≤ (n : ℝ) * q + 2*n - 2 + ε*n :=
-  uniform_davenport (projectionInput_of_row h).exclusion ε hε
+  uniform_davenport (projectionInput_of_plane h).exclusion ε hε
 
 end UniformCount

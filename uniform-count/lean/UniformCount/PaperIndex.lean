@@ -9,6 +9,11 @@ public import UniformCount.RowReduction
 public import UniformCount.PlanarSlices
 public import UniformCount.FullRank
 public import UniformCount.LiftConcentration
+public import UniformCount.Horizontal
+public import UniformCount.SiteFill
+public import UniformCount.FullTransfer
+public import UniformCount.PlaneLimits
+public import UniformCount.Survival
 
 /-!
 # Proof map and remaining input
@@ -32,10 +37,17 @@ allows the remaining projection proof to work at prime powers alone.
 `carry_polynomial` and `prime_count` dispose of q = p even for nonsplit
 extensions.
 
-`projectionInput_of_row` reduces the original input to `RowCase`. Open:
-assemble higher stages from class exchanges, including lattice incidence
-and filling, prove the general supported selection and planar counts, and
-complete the full-rank and moving-lattice limit arguments.
+`projectionInput_of_plane` reduces the original input to `PlaneCase`.
+`second_projection` finishes dimension one via `Row.upgrade`. In arbitrary
+dimension `Columns.projected` factors through the column lattice,
+`Columns.incidence` records marks, and `Columns.round_fibre` and
+`Columns.realize_site` give the filling argument. `Columns.plane_span`
+proves (2) in dimension two. `plane_line`, `plane_zero` and
+`Columns.survival` give finite estimates in §§7–8. `Columns.full_transfer`
+handles Limits §6 assuming `Columns.Selection`. `horizontal` implements
+the final packet step of §8. The dimension-two iteration, the geometric
+selection and short-slice counts, and the moving-lattice and boundary
+arguments remain open.
 -/
 
 public section
@@ -47,5 +59,8 @@ structure ProjectionInput : Prop where
 
 theorem projectionInput_of_row (h : ∀ m : ℕ, 2 ≤ m → m < 2 * 10^114 → RowCase m) :
     ProjectionInput := ⟨fun m hm hb => projection_of_row hm (h m hm hb)⟩
+
+theorem projectionInput_of_plane (h : ∀ m : ℕ, 2 ≤ m → m < 2 * 10^114 → PlaneCase m) :
+    ProjectionInput := ⟨fun m hm hb => projection_of_plane hm (h m hm hb)⟩
 
 end UniformCount

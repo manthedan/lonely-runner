@@ -17,9 +17,12 @@
     "UniformCount.plane_disjoint",
     "UniformCount.box_disjoint",
     "UniformCount.first_vector_projection",
+    "UniformCount.second_vector_projection",
     "UniformCount.class_lift_concentration",
     "UniformCount.supported_selection_line",
     "UniformCount.translated_planar_long",
+    "UniformCount.horizontal_packets",
+    "UniformCount.full_rank_of_selection",
     "UniformCount.kernel_sums_exact_sequence_of_projection",
     "UniformCount.davenport_uniform_asymptotic_of_projection"
   ],

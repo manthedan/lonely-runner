@@ -20,6 +20,7 @@ public import UniformCount.NormalizedCase
 public import UniformCount.BoundaryGrowth
 public import UniformCount.ShortSlices
 public import UniformCount.SelectionPlane
+public import UniformCount.SecondCount
 
 /-!
 # Proof map and remaining input
@@ -62,6 +63,15 @@ using a finite mesh, the first positive level and the packet bound.
 site also gives `Columns.short_transfer` and `plane_large` directly.
 `Columns.eight_failure` preserves integer support while reducing
 the remaining problem to at most eight columns of rational weight.
+`Columns.critical_four` reduces the four-mark step to smaller cases.
+`Columns.critical_one` combines uniqueness of supported sites on a
+proper face with four-point reflection and determinant descent.
+`two_asymptotic` and `double_asymptotic` give the count at m = 2
+and the Davenport asymptotic at q = 2. The remaining cases have
+lattice characters by `Columns.Tight.descends_two` and
+`Columns.Tight.descends_three`. At m = 3, `Columns.Tight.reduce_three`
+reduces the cyclic order to three. At prime order,
+`Columns.Tight.prime_pair` produces a dependent pair.
 -/
 
 public section
@@ -85,19 +95,38 @@ theorem projectionInput_of_critical
       (fun k hk hkm => s k hk (by omega))) (planar_of_normalized hm (p m hm hl))
 
 theorem projectionInput_of_small_critical
-    (s : ∀ k : ℕ, 1 ≤ k → k ≤ 4 → Columns.Critical k) : ProjectionInput :=
+    (s : ∀ k : ℕ, 2 ≤ k → k ≤ 3 → Columns.Critical k) : ProjectionInput :=
   projectionInput_of_plane fun _ hm _ =>
-    plane_of_selection hm (Columns.selection_of_four (by omega) s)
+    plane_of_selection hm (Columns.selection_of_three (by omega) fun k hk hl => by
+      rcases eq_or_lt_of_le hk with he|he
+      · rw [← he]; exact Columns.critical_one
+      exact s k he hl)
 
 theorem projectionInput_of_bounded
-    (s : ∀ m : ℕ, 2 ≤ m → m ≤ 5 → Columns.BoundedSelection m) : ProjectionInput :=
-  projectionInput_of_small_critical fun k hk _ => Columns.critical_of_bounded s k hk
+    (s : ∀ m : ℕ, 3 ≤ m → m ≤ 4 → Columns.BoundedSelection m) : ProjectionInput :=
+  projectionInput_of_small_critical fun k hk _ => Columns.critical_of_bounded s k (by omega)
 
 theorem projectionInput_of_small_planes
-    (h : ∀ m : ℕ, 2 ≤ m → m ≤ 5 → PlaneCase m) : ProjectionInput :=
+    (h : ∀ m : ℕ, 3 ≤ m → m ≤ 5 → PlaneCase m) : ProjectionInput :=
   projectionInput_of_plane fun m hm _ => by
+    by_cases he : m = 2
+    · subst m; exact plane_two
     rcases le_or_gt m 5 with hl|hl
-    · exact h m hm hl
+    · exact h m (by omega) hl
     exact plane_large hl
+
+theorem kernel_sums_exact_sequence_of_projection
+    (h : ∀ m : ℕ, 2 ≤ m → m < 2 * 10^114 → PlaneCase m)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, 1 ≤ m → CountAt n m ε :=
+  count_asymptotic (projectionInput_of_plane h).exclusion ε hε
+
+theorem davenport_uniform_asymptotic_of_projection
+    (h : ∀ m : ℕ, 2 ≤ m → m < 2 * 10^114 → PlaneCase m)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ n ≥ N, ∀ q : ℕ, 1 ≤ q →
+      (n : ℝ) * q + 2 * n - 2 ≤ (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ∧
+      (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ≤ (n : ℝ) * q + 2*n - 2 + ε*n :=
+  uniform_davenport (projectionInput_of_plane h).exclusion ε hε
 
 end UniformCount

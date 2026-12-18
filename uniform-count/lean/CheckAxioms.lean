@@ -30,12 +30,15 @@ import Solution
 #print axioms UniformCount.moving_lattice_bound
 #print axioms UniformCount.supported_selection_plane
 #print axioms UniformCount.supported_short_site
+#print axioms UniformCount.global_selection_prime
+#print axioms UniformCount.supported_selection_two
+#print axioms UniformCount.plane_case_two
+#print axioms UniformCount.kernel_sums_two
+#print axioms UniformCount.davenport_cofactor_two
 #print axioms UniformCount.supported_selection_reduction
 #print axioms UniformCount.planar_exclusion
 #print axioms UniformCount.plane_case_large
 #print axioms UniformCount.plane_case_of_planar
 #print axioms UniformCount.full_rank_of_selection
-#print axioms UniformCount.kernel_sums_exact_sequence_of_projection
-#print axioms UniformCount.davenport_uniform_asymptotic_of_projection
 #print axioms UniformCount.kernel_sums_exact_sequence_of_selection
 #print axioms UniformCount.davenport_uniform_asymptotic_of_selection

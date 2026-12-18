@@ -1,27 +1,41 @@
 module
 
-public import UniformCount.EightDirections
+public import UniformCount.PrimeFace
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 
-/-! One bounded-size input suffices for the full marked problem.
-The order of the cyclic group, denominators and integer coordinates
-remain arbitrary. -/
+/-! The two residual inputs. At three requested marks it suffices
+to work over the group of order three. At four requested marks the
+order remains arbitrary. Both inputs use marks on the lattice. -/
 
 public section
 namespace UniformCount.Columns
 open Finset
 
-theorem critical_of_bounded (s : ∀ m, 2 ≤ m → m ≤ 5 → BoundedSelection m)
-    (k : ℕ) (hk : 1 ≤ k) : Critical k := by
+theorem Tight.light_pair {I : Type} [Fintype I] {y : I → XYZ} {w : I → ℝ}
+    {q : ℕ} {c : I → ZMod q} {A : Finset (ZMod q)} (H : Tight y w c A)
+    (he : Fintype.card I = 8) : ∃ i j, i ≠ j ∧ w i+w j ≤ 1 := by
+  by_contra! h
+  obtain ⟨i,j,k,r,a,s,hd,hf,hl⟩ := H.hv.short_diagonal H.hi H.hn (by omega)
+  have hik := (mul_le_of_le_one_left (sub_nonneg.mpr (H.hw k).2.le) hd.2.2.2.2.1).trans_lt
+    (show 1-w k < w i by linarith [h i k hd.2.1])
+  exact hd.obstruction H.apart H.hv H.hn H.hw hik (h _ _ hd.2.2.1)
+    H.trap H.avoid H.period H.survival hf hl
+
+private theorem bounded_contradiction {E : Finset XYZ} {u : E → ℝ}
+    {q : ℕ} {a : E → ZMod q} {A : Finset (ZMod q)}
+    (H : Tight (fun i : E => i.val) u a A)
+    (hr : ∃ N : ℕ, 0 < N ∧ ∀ i, ∃ n : ℕ, u i = n/(N:ℝ))
+    (s : BoundedSelection (A.card+1)) (h3 : A.card+1 = 3 → q = 3)
+    (desc : ∀ z b, eval (fun i : E => i.val) z = eval (fun i : E => i.val) b →
+      eval a z = eval a b) : False := by
   classical
-  by_cases hl : 5 ≤ k
-  · exact critical_five hl
-  intro I _ y w hw hm q hq c A hA h0 ht _ _ _ hc _
-  let : NeZero q := ⟨hq.ne'⟩
-  have hq' := card_lt_card (show A ⊂ univ from ⟨subset_univ _,fun h => h0 (h (mem_univ _))⟩)
-  rw [card_univ,ZMod.card,hA] at hq'
-  obtain ⟨E,u,a,hE,hn,ha,hv,hu,hm',hr,htrap⟩ := eight_failure (fun i => (hw i).1) hm (expensive_of_cost hm hc) ht
+  let : NeZero q := ⟨H.hq.ne'⟩
+  have hq' := card_lt_card (show A ⊂ univ from ⟨subset_univ _,fun h => H.avoid (h (mem_univ _))⟩)
+  rw [card_univ,ZMod.card] at hq'
+  have hv := H.hv
+  have hn := H.hn
+  have hE : E.card ≤ 8 := by simpa using hv.eight H.hi hn
   have even (he : E.card = 8) : ∃ i : E, ∃ z : E → ℤ, ∀ l, 2 * (∑ j : E, z j * j.val l) = i.val l := by
     obtain ⟨i,b,hb⟩ := (hv.count Subtype.val_injective hn).2 (by simpa using he)
     refine ⟨i,b,fun l => ?_⟩
@@ -32,26 +46,73 @@ theorem critical_of_bounded (s : ∀ m, 2 ≤ m → m ≤ 5 → BoundedSelection
     refine ⟨i,j,hij,b,fun l => ?_⟩
     simpa only [Pi.add_apply,eval_apply,two_mul] using congrFun hb l
   have hpair (i j : E) (hne : i ≠ j) : ∃ r s, i.val r*j.val s ≠ i.val s*j.val r := by
-    by_contra! he; exact ha i j hne he
-  obtain ⟨S,hS,z,t,ht',he,hout⟩ := s (k+1) (by omega) (by omega) E hE even mid hpair u
-    (fun i => ⟨(hu i).1,(hu i).2.le⟩) hr (by push_cast; linarith) q hq' a A (by omega) h0
+    by_contra! he; exact H.apart i j hne he
+  obtain ⟨S,hS,z,t,ht',he,hout⟩ := s E hE even mid hpair u H.hw hr
+    (by push_cast; linarith [H.weight]) (fun h => H.light_pair (by simpa using h))
+    q hq' h3 (fun hp => H.prime_pair hp desc) a A rfl H.avoid
+    (fun z e => (desc z 0 (e.trans (map_zero _).symm)).trans (map_zero _))
   have hz : Witness (fun i : S => i.val.val) (fun i : S => u i) t z := by
     refine ⟨fun i => ⟨(ht' i).1.le,fun _ => (ht' i).2,fun h => ((ht' i).1.ne' h).elim⟩,
       sum_pos (fun i _ => (ht' i).1) (univ_nonempty_iff.mpr hS.to_subtype),fun j => ?_⟩
     rw [eval_apply]; exact he j
   obtain ⟨b,d,hbd,hd⟩ := Witness.extend (y := fun i : E => i.val) (w := u) S hz a
-  have := htrap b d hbd
+  have := H.trap b d hbd
   rw [hd] at this
   exact hout this
 
-theorem selection_of_bounded (s : ∀ m, 2 ≤ m → m ≤ 5 → BoundedSelection m)
+theorem critical_two_of_bounded (s : BoundedSelection 3) : Critical 2 := by
+  classical
+  intro I _ y w hw hm q hq c A hA h0 ht _ _ _ hc _
+  obtain ⟨E,u,a,_,hn,_,hv,hu,hm',hr,htrap⟩ :=
+    eight_failure (fun i => (hw i).1) hm (expensive_of_cost hm hc) ht
+  have prev : Smaller 2 := smaller_of_critical 2 fun k hk hl => by
+    rw [show k = 1 by omega]; exact critical_one
+  have H : Tight (fun i : E => i.val) u a A :=
+    ⟨hv,Subtype.val_injective,hn,hu,hq,by rwa [hA],h0,htrap,hA.symm ▸ prev⟩
+  obtain ⟨d,hd⟩ := H.reduce_three hA
+  let B : Finset (ZMod 3) := univ.erase 0
+  have hB : B.card = 2 := by simp [B,ZMod.card]
+  have K : Tight (fun i : E => i.val) u d B :=
+    ⟨hv,Subtype.val_injective,hn,hu,by decide,by rwa [hB],by simp [B],
+      fun t z hz => mem_erase.mpr ⟨hd t z hz,mem_univ _⟩,hB.symm ▸ prev⟩
+  exact bounded_contradiction K hr (by rwa [hB]) (fun _ => rfl) (K.descends_two hB)
+
+theorem critical_three_of_bounded (ih : Critical 2) (s : BoundedSelection 4) : Critical 3 := by
+  classical
+  intro I _ y w hw hm q hq c A hA h0 ht _ _ _ hc _
+  obtain ⟨E,u,a,_,hn,_,hv,hu,hm',hr,htrap⟩ :=
+    eight_failure (fun i => (hw i).1) hm (expensive_of_cost hm hc) ht
+  have prev : Smaller 3 := smaller_of_critical 3 fun k hk hl => by
+    rcases show k = 1 ∨ k = 2 by omega with rfl|rfl
+    · exact critical_one
+    exact ih
+  have H : Tight (fun i : E => i.val) u a A :=
+    ⟨hv,Subtype.val_injective,hn,hu,hq,by rwa [hA],h0,htrap,hA.symm ▸ prev⟩
+  exact bounded_contradiction H hr (by rwa [hA]) (by omega) (H.descends_three hA)
+
+private theorem small_of_bounded (s : ∀ m, 3 ≤ m → m ≤ 4 → BoundedSelection m)
+    (k : ℕ) (hk : 1 ≤ k) (hl : k ≤ 3) : Critical k := by
+  have h := critical_two_of_bounded (s 3 le_rfl (by decide))
+  rcases show k = 1 ∨ k = 2 ∨ k = 3 by omega with rfl|rfl|rfl
+  · exact critical_one
+  · exact h
+  exact critical_three_of_bounded h (s 4 (by decide) le_rfl)
+
+theorem critical_of_bounded (s : ∀ m, 3 ≤ m → m ≤ 4 → BoundedSelection m)
+    (k : ℕ) (hk : 1 ≤ k) : Critical k := by
+  rcases lt_trichotomy k 4 with hh|rfl|hh
+  · exact small_of_bounded s k hk (by omega)
+  · exact critical_four (small_of_bounded s)
+  exact critical_five hh
+
+theorem selection_of_bounded (s : ∀ m, 3 ≤ m → m ≤ 4 → BoundedSelection m)
     {m : ℕ} (hm : 1 ≤ m) : Selection m :=
   selection_of_critical hm fun k hk _ => critical_of_bounded s k hk
 
 theorem bounded_iff :
-    (∀ m, 1 ≤ m → Selection m) ↔ (∀ m, 2 ≤ m → m ≤ 5 → BoundedSelection m) := by
+    (∀ m, 1 ≤ m → Selection m) ↔ (∀ m, 3 ≤ m → m ≤ 4 → BoundedSelection m) := by
   refine ⟨?_,fun h m hm => selection_of_bounded h hm⟩
-  intro h m hm _ E _ _ _ _ w hw _ hmass q hq c A hA h0
+  intro h m hm _ E _ _ _ _ w hw _ hmass _ q hq _ _ c A hA h0 _
   exact h m (by omega) E (fun i => i.val) w (fun i => (hw i).1.le) hmass q hq c A (by omega) h0
 
 theorem small_supported_site {I : Type} [Fintype I] (y : I → XYZ) (w : I → ℝ)

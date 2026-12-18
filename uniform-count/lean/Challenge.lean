@@ -26,8 +26,7 @@ def CountAt (n m : ℕ) (ε : ℝ) : Prop :=
     (ι : ZMod q →+ G) (π : G →+ ZMod n × ZMod n × ZMod n),
     Function.Injective ι → Function.Surjective π → π.ker = ι.range →
     ∀ (r : ℕ) (a : Fin r → G), (m + 2 + ε) * n < (r : ℝ) →
-    HasNonemptyZeroSum a ∨
-      ∃ A : Finset (ZMod q), m ≤ A.card ∧
+    HasNonemptyZeroSum a ∨ ∃ A : Finset (ZMod q), m ≤ A.card ∧
         ∀ c ∈ A, ∃ s : Finset (Fin r), s.Nonempty ∧ ∑ i ∈ s, a i = ι c
 
 /-- A family of disjoint nonempty zero sums, all supported in S. -/
@@ -72,9 +71,14 @@ def Columns.BoundedSelection (m : ℕ) : Prop :=
     (E.card = 8 → ∃ i : E, ∃ z : E → ℤ, ∀ l, 2 * (∑ j : E, z j * j.val l) = i.val l) →
     (E.card = 8 → ∃ i j : E, i ≠ j ∧ ∃ z : E → ℤ, ∀ l, 2 * (∑ k : E, z k * k.val l) = i.val l + j.val l) →
     (∀ i j : E, i ≠ j → ∃ r s, i.val r*j.val s ≠ i.val s*j.val r) →
-    ∀ w : E → ℝ, (∀ i, 0 < w i ∧ w i ≤ 1) →
+    ∀ w : E → ℝ, (∀ i, 0 < w i ∧ w i < 1) →
     (∃ N : ℕ, 0 < N ∧ ∀ i, ∃ n : ℕ, w i = n/(N:ℝ)) → (m:ℝ)+2 < ∑ i, w i →
-    ∀ q : ℕ, m ≤ q → ∀ (c : E → ZMod q) (A : Finset (ZMod q)), A.card+1 = m → 0 ∉ A →
+    (E.card = 8 → ∃ i j : E, i ≠ j ∧ w i+w j ≤ 1) →
+    ∀ q : ℕ, m ≤ q → (m = 3 → q = 3) →
+    (q.Prime → ∃ i j : E, i ≠ j ∧ ∃ (a b : ℤ) (z : E → ℤ), ¬(q:ℤ) ∣ a ∧
+      a • i.val + b • j.val = (q:ℤ) • (∑ l, z l • l.val)) →
+    ∀ (c : E → ZMod q) (A : Finset (ZMod q)), A.card+1 = m → 0 ∉ A →
+    (∀ z : E → ℤ, ∑ i, z i • i.val = 0 → ∑ i, z i • c i = 0) →
     ∃ S : Finset E, S.Nonempty ∧ ∃ (z : S → ℤ) (t : S → ℝ),
       (∀ i, 0 < t i ∧ t i < w i) ∧
       (∀ j, ∑ i : S, t i * i.val.val j = ↑(∑ i : S, z i * i.val.val j : ℤ)) ∧
@@ -145,15 +149,13 @@ theorem kernel_sums_linear (n q m : ℕ) (hn : 0 < n) (hm : 1 ≤ m) (hmq : m �
     (ι : ZMod q →+ G) (π : G →+ ZMod n × ZMod n × ZMod n)
     (hi : Function.Injective ι) (hs : Function.Surjective π) (he : π.ker = ι.range)
     (r : ℕ) (a : Fin r → G) (hr : (m - 1 + 2 * 10^114) * n ≤ r) :
-    HasNonemptyZeroSum a ∨
-      ∃ A : Finset (ZMod q), m ≤ A.card ∧
+    HasNonemptyZeroSum a ∨ ∃ A : Finset (ZMod q), m ≤ A.card ∧
         ∀ c ∈ A, ∃ s : Finset (Fin r), s.Nonempty ∧ ∑ i ∈ s, a i = ι c := by sorry
 
 theorem davenport_linear (n q : ℕ) (hn : 0 < n) (hq : 0 < q) :
     davenport (ZMod n × ZMod n × ZMod (n*q)) ≤ (q - 1 + 2 * 10^114) * n := by sorry
 
-theorem kernel_sums_one (ε : ℝ) (hε : 0 < ε) :
-    ∃ N : ℕ, ∀ n ≥ N, CountAt n 1 ε := by sorry
+theorem kernel_sums_one (ε : ℝ) (hε : 0 < ε) : ∃ N : ℕ, ∀ n ≥ N, CountAt n 1 ε := by sorry
 
 theorem davenport_shared_power (ε : ℝ) (hε : 0 < ε) :
     ∃ D : ℕ, ∀ (p k j n : ℕ), p.Prime → D ≤ p^k → 0 < n → p^k ∣ n →
@@ -170,8 +172,7 @@ theorem kernel_sums_prime_kernel {p n r m : ℕ} (hp : p.Prime) (k : ℕ) (hn : 
     {G : Type} [AddCommGroup G] (ι : ZMod p →+ G)
     (π : G →+ ZMod n × ZMod n × ZMod n) (hs : Function.Surjective π)
     (he : π.ker = ι.range) (a : Fin r → G) (hr : (m+2)*n ≤ r+2) :
-    HasNonemptyZeroSum a ∨
-      ∃ A : Finset (ZMod p), m ≤ A.card ∧
+    HasNonemptyZeroSum a ∨ ∃ A : Finset (ZMod p), m ≤ A.card ∧
         ∀ c ∈ A, ∃ s : Finset (Fin r), s.Nonempty ∧ ∑ i ∈ s, a i = ι c := by sorry
 
 theorem exchange_growth {G : Type} [AddCommGroup G] {m : ℕ} (hm : 1 ≤ m)
@@ -288,8 +289,7 @@ theorem third_projection_split (m L B : ℕ) (hm : 1 ≤ m) (hL : 4 ≤ L) :
           PlanarData L B a ι π A U F) := by sorry
 
 theorem supported_moment_separation {I J : Type} [Fintype I] [Fintype J]
-    (y : I → J → ℤ) (w : I → ℝ)
-    (P : MvPolynomial J ℤ) (h0 : MvPolynomial.eval 0 P ≠ 0)
+    (y : I → J → ℤ) (w : I → ℝ) (P : MvPolynomial J ℤ) (h0 : MvPolynomial.eval 0 P ≠ 0)
     (hm : (Fintype.card J:ℝ) + P.totalDegree < ∑ i, w i) :
     ∃ S : Finset I, S.Nonempty ∧ ∃ (z : S → ℤ) (t : S → ℝ),
       (∀ i, 0 < t i ∧ t i < w i) ∧
@@ -299,8 +299,7 @@ theorem supported_moment_separation {I J : Type} [Fintype I] [Fintype J]
 theorem supported_selection_one : Columns.Selection 1 := by sorry
 
 theorem seven_parities {I : Type} [Fintype I] {y : I → (Fin 3 → ℤ)} {w : I → ℝ}
-    (hw : ∀ i, 0 < w i) {L : ℝ} (hL : 6 ≤ L)
-    (hmass : L < ∑ i, w i)
+    (hw : ∀ i, 0 < w i) {L : ℝ} (hL : 6 ≤ L) (hmass : L < ∑ i, w i)
     (expensive : ∀ t : I → ℝ, (∀ i, 0 ≤ t i ∧ t i < w i) → 0 < ∑ i, t i →
       ∀ x : (Fin 3 → ℤ), (∀ j, ∑ i, t i * y i j = (x j : ℝ)) → 1 < ∑ i, t i) :
     let parity (x : Fin 3 → ℤ) : Fin 3 → ZMod 2 := fun j => x j
@@ -350,8 +349,24 @@ theorem supported_short_site {I : Type} [Fintype I] (y : I → (Fin 3 → ℤ)) 
       (∀ i, 0 < t i ∧ t i < w i) ∧ (∑ i, t i) < 1+δ ∧
       ∀ j, ∑ i : S, t i * y i j = ↑(∑ i : S, z i * y i j : ℤ) := by sorry
 
+theorem global_selection_prime {I : Type} [Fintype I] {p r : ℕ} (hp : p.Prime)
+    (y : I → Fin r → ℤ) (w : I → ℝ) (hw : ∀ i, 0 < w i) (c : I → ZMod p)
+    (A : Finset (ZMod p)) (h0 : 0 ∉ A) (hm : (r:ℝ)+A.card < ∑ i, w i) :
+    ∃ (k : ℕ) (u : I → ℕ) (z : I → ℤ), (∀ i, (u i:ℝ) < (p^k:ℕ)*w i) ∧ 0 < ∑ i, u i ∧
+      (∑ i, (u i:ℤ) • y i) = (p^k:ℕ) • (∑ i, z i • y i) ∧ (∑ i, z i • c i) ∉ A := by sorry
+
+theorem supported_selection_two : Columns.Selection 2 := by sorry
+
+theorem plane_case_two : PlaneCase 2 := by sorry
+
+theorem kernel_sums_two (ε : ℝ) (hε : 0 < ε) : ∃ N : ℕ, ∀ n ≥ N, CountAt n 2 ε := by sorry
+
+theorem davenport_cofactor_two (ε : ℝ) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ n ≥ N, 4 * (n:ℝ) - 2 ≤ (davenport (ZMod n × ZMod n × ZMod (n*2)) : ℝ) ∧
+      (davenport (ZMod n × ZMod n × ZMod (n*2)) : ℝ) ≤ 4*n - 2 + ε*n := by sorry
+
 theorem supported_selection_reduction :
-    (∀ m, 1 ≤ m → Columns.Selection m) ↔ (∀ m, 2 ≤ m → m ≤ 5 → Columns.BoundedSelection m) := by sorry
+    (∀ m, 1 ≤ m → Columns.Selection m) ↔ (∀ m, 3 ≤ m → m ≤ 4 → Columns.BoundedSelection m) := by sorry
 
 theorem planar_exclusion {m : ℕ} (hm : 2 ≤ m) : PlanarCase m := by sorry
 
@@ -372,27 +387,13 @@ theorem full_rank_of_selection {m : ℕ} (hm : 1 ≤ m) (sel : Columns.Selection
       ∀ (F : V →+ W) (l : (Fin 3 → ℤ) →+ W), Nat.card F.ker ≤ B →
       (∀ i ∈ S, ∃ y : Fin 3 → ℤ, F (π (a i)) = l y ∧ ∀ j, (y j).natAbs ≤ B) → False := by sorry
 
-theorem kernel_sums_exact_sequence_of_projection
-    (h : ∀ m : ℕ, 2 ≤ m → m < 2 * 10^114 → PlaneCase m)
-    (ε : ℝ) (hε : 0 < ε) :
-    ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, 1 ≤ m → CountAt n m ε := by sorry
-
-theorem davenport_uniform_asymptotic_of_projection
-    (h : ∀ m : ℕ, 2 ≤ m → m < 2 * 10^114 → PlaneCase m)
-    (ε : ℝ) (hε : 0 < ε) :
-    ∃ N : ℕ, ∀ n ≥ N, ∀ q : ℕ, 1 ≤ q →
-      (n : ℝ) * q + 2 * n - 2 ≤ (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ∧
-      (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ≤ (n : ℝ) * q + 2*n - 2 + ε*n := by sorry
-
 theorem kernel_sums_exact_sequence_of_selection
-    (h : ∀ m : ℕ, 2 ≤ m → m ≤ 5 → Columns.BoundedSelection m)
-    (ε : ℝ) (hε : 0 < ε) :
-    ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, 1 ≤ m → CountAt n m ε := by sorry
+    (h : ∀ m : ℕ, 3 ≤ m → m ≤ 4 → Columns.BoundedSelection m)
+    (ε : ℝ) (hε : 0 < ε) : ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, 1 ≤ m → CountAt n m ε := by sorry
 
 theorem davenport_uniform_asymptotic_of_selection
-    (h : ∀ m : ℕ, 2 ≤ m → m ≤ 5 → Columns.BoundedSelection m)
-    (ε : ℝ) (hε : 0 < ε) :
-    ∃ N : ℕ, ∀ n ≥ N, ∀ q : ℕ, 1 ≤ q →
+    (h : ∀ m : ℕ, 3 ≤ m → m ≤ 4 → Columns.BoundedSelection m)
+    (ε : ℝ) (hε : 0 < ε) : ∃ N : ℕ, ∀ n ≥ N, ∀ q : ℕ, 1 ≤ q →
       (n : ℝ) * q + 2 * n - 2 ≤ (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ∧
       (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ≤ (n : ℝ) * q + 2*n - 2 + ε*n := by sorry
 

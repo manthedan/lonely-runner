@@ -103,15 +103,21 @@ def Columns.Selection (m : ℕ) : Prop :=
       (∑ i : S, z i • c i) ∉ A
 
 /-- Supported selection on at most eight pairwise nonparallel columns,
-with rational weights and exactly m-1 permitted nonzero marks. -/
+with rational weights and exactly m-1 permitted nonzero marks.
+At m = 3 only the group of order three is needed. -/
 def Columns.BoundedSelection (m : ℕ) : Prop :=
   ∀ E : Finset (Fin 3 → ℤ), E.card ≤ 8 →
     (E.card = 8 → ∃ i : E, ∃ z : E → ℤ, ∀ l, 2 * (∑ j : E, z j * j.val l) = i.val l) →
     (E.card = 8 → ∃ i j : E, i ≠ j ∧ ∃ z : E → ℤ, ∀ l, 2 * (∑ k : E, z k * k.val l) = i.val l + j.val l) →
     (∀ i j : E, i ≠ j → ∃ r s, i.val r*j.val s ≠ i.val s*j.val r) →
-    ∀ w : E → ℝ, (∀ i, 0 < w i ∧ w i ≤ 1) →
+    ∀ w : E → ℝ, (∀ i, 0 < w i ∧ w i < 1) →
     (∃ N : ℕ, 0 < N ∧ ∀ i, ∃ n : ℕ, w i = n/(N:ℝ)) → (m:ℝ)+2 < ∑ i, w i →
-    ∀ q : ℕ, m ≤ q → ∀ (c : E → ZMod q) (A : Finset (ZMod q)), A.card+1 = m → 0 ∉ A →
+    (E.card = 8 → ∃ i j : E, i ≠ j ∧ w i+w j ≤ 1) →
+    ∀ q : ℕ, m ≤ q → (m = 3 → q = 3) →
+    (q.Prime → ∃ i j : E, i ≠ j ∧ ∃ (a b : ℤ) (z : E → ℤ), ¬(q:ℤ) ∣ a ∧
+      a • i.val + b • j.val = (q:ℤ) • (∑ l, z l • l.val)) →
+    ∀ (c : E → ZMod q) (A : Finset (ZMod q)), A.card+1 = m → 0 ∉ A →
+    (∀ z : E → ℤ, ∑ i, z i • i.val = 0 → ∑ i, z i • c i = 0) →
     ∃ S : Finset E, S.Nonempty ∧ ∃ (z : S → ℤ) (t : S → ℝ),
       (∀ i, 0 < t i ∧ t i < w i) ∧
       (∀ j, ∑ i : S, t i * i.val.val j = ↑(∑ i : S, z i * i.val.val j : ℤ)) ∧

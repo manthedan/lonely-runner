@@ -266,8 +266,30 @@ theorem supported_short_site {I : Type} [Fintype I] (y : I → (Fin 3 → ℤ)) 
       ∀ j, ∑ i : S, t i * y i j = ↑(∑ i : S, z i * y i j : ℤ) :=
   Columns.small_supported_site y w hw hm δ hδ
 
+theorem global_selection_prime {I : Type} [Fintype I] {p r : ℕ} (hp : p.Prime)
+    (y : I → Fin r → ℤ) (w : I → ℝ) (hw : ∀ i, 0 < w i) (c : I → ZMod p)
+    (A : Finset (ZMod p)) (h0 : 0 ∉ A) (hm : (r:ℝ)+A.card < ∑ i, w i) :
+    ∃ (k : ℕ) (u : I → ℕ) (z : I → ℤ), (∀ i, (u i:ℝ) < (p^k:ℕ)*w i) ∧ 0 < ∑ i, u i ∧
+      (∑ i, (u i:ℤ) • y i) = (p^k:ℕ) • (∑ i, z i • y i) ∧ (∑ i, z i • c i) ∉ A :=
+  Columns.prime_lattice_site hp y w hw c A h0 hm
+
+theorem supported_selection_two : Columns.Selection 2 :=
+  Columns.selection_two
+
+theorem plane_case_two : PlaneCase 2 :=
+  plane_two
+
+theorem kernel_sums_two (ε : ℝ) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ n ≥ N, CountAt n 2 ε :=
+  two_asymptotic ε hε
+
+theorem davenport_cofactor_two (ε : ℝ) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ n ≥ N, 4 * (n:ℝ) - 2 ≤ (davenport (ZMod n × ZMod n × ZMod (n*2)) : ℝ) ∧
+      (davenport (ZMod n × ZMod n × ZMod (n*2)) : ℝ) ≤ 4*n - 2 + ε*n :=
+  double_asymptotic ε hε
+
 theorem supported_selection_reduction :
-    (∀ m, 1 ≤ m → Columns.Selection m) ↔ (∀ m, 2 ≤ m → m ≤ 5 → Columns.BoundedSelection m) :=
+    (∀ m, 1 ≤ m → Columns.Selection m) ↔ (∀ m, 3 ≤ m → m ≤ 4 → Columns.BoundedSelection m) :=
   Columns.bounded_iff
 
 theorem planar_exclusion {m : ℕ} (hm : 2 ≤ m) : PlanarCase m :=
@@ -293,28 +315,14 @@ theorem full_rank_of_selection {m : ℕ} (hm : 1 ≤ m) (sel : Columns.Selection
       (∀ i ∈ S, ∃ y : Fin 3 → ℤ, F (π (a i)) = l y ∧ ∀ j, (y j).natAbs ≤ B) → False :=
   Columns.full_transfer hm sel ε hε B X hB
 
-theorem kernel_sums_exact_sequence_of_projection
-    (h : ∀ m : ℕ, 2 ≤ m → m < 2 * 10^114 → PlaneCase m)
-    (ε : ℝ) (hε : 0 < ε) :
-    ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, 1 ≤ m → CountAt n m ε :=
-  count_asymptotic (projectionInput_of_plane h).exclusion ε hε
-
-theorem davenport_uniform_asymptotic_of_projection
-    (h : ∀ m : ℕ, 2 ≤ m → m < 2 * 10^114 → PlaneCase m)
-    (ε : ℝ) (hε : 0 < ε) :
-    ∃ N : ℕ, ∀ n ≥ N, ∀ q : ℕ, 1 ≤ q →
-      (n : ℝ) * q + 2 * n - 2 ≤ (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ∧
-      (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ≤ (n : ℝ) * q + 2*n - 2 + ε*n :=
-  uniform_davenport (projectionInput_of_plane h).exclusion ε hε
-
 theorem kernel_sums_exact_sequence_of_selection
-    (h : ∀ m : ℕ, 2 ≤ m → m ≤ 5 → Columns.BoundedSelection m)
+    (h : ∀ m : ℕ, 3 ≤ m → m ≤ 4 → Columns.BoundedSelection m)
     (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, 1 ≤ m → CountAt n m ε :=
   count_asymptotic (projectionInput_of_bounded h).exclusion ε hε
 
 theorem davenport_uniform_asymptotic_of_selection
-    (h : ∀ m : ℕ, 2 ≤ m → m ≤ 5 → Columns.BoundedSelection m)
+    (h : ∀ m : ℕ, 3 ≤ m → m ≤ 4 → Columns.BoundedSelection m)
     (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ q : ℕ, 1 ≤ q →
       (n : ℝ) * q + 2 * n - 2 ≤ (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ∧

@@ -39,12 +39,6 @@ example (n q : ℕ) [NeZero n] [NeZero q] :
 example (m n : ℕ) (ε : ℝ) : ∃ r : ℕ, ((m:ℝ)+2+ε)*n < r := exists_nat_gt _
 
 abbrev Needed := ∀ m : ℕ, 2 ≤ m → m < 2*10^114 → PlaneCase m
-#check (kernel_sums_exact_sequence_of_projection :
-    Needed → ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, 1 ≤ m → CountAt n m ε)
-#check (davenport_uniform_asymptotic_of_projection :
-    Needed → ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ q : ℕ, 1 ≤ q →
-      let d := davenport (ZMod n × ZMod n × ZMod (n*q))
-      (n:ℝ)*q+2*n-2 ≤ d ∧ (d:ℝ) ≤ (n:ℝ)*q+2*n-2+ε*n)
 #print UniformCount.PlaneCase
 
 -- Two coordinate rows have exactly n elements in the common kernel.
@@ -124,9 +118,16 @@ example (n q : ℕ) [NeZero n] [NeZero q] :
   have : z () < 1 := by exact_mod_cast hu
   omega
 
-abbrev SmallCases := ∀ m, 2 ≤ m → m ≤ 5 → Columns.BoundedSelection m
+abbrev SmallCases := ∀ m, 3 ≤ m → m ≤ 4 → Columns.BoundedSelection m
 
 #check (planar_exclusion : ∀ {m : ℕ}, 2 ≤ m → PlanarCase m)
+#check global_selection_prime
+#check (supported_selection_two : Columns.Selection 2)
+#check (plane_case_two : PlaneCase 2)
+#check (kernel_sums_two : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, CountAt n 2 ε)
+#check (davenport_cofactor_two : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N,
+    let d := davenport (ZMod n × ZMod n × ZMod (n*2))
+    4*(n:ℝ)-2 ≤ d ∧ (d:ℝ) ≤ 4*n-2+ε*n)
 #check (plane_case_large : ∀ {m : ℕ}, 6 ≤ m → PlaneCase m)
 #check (supported_selection_reduction : (∀ m, 1 ≤ m → Columns.Selection m) ↔ SmallCases)
 #check supported_selection_plane
@@ -142,17 +143,20 @@ abbrev SmallCases := ∀ m, 2 ≤ m → m ≤ 5 → Columns.BoundedSelection m
 example (h : SmallCases) : Needed := fun m hm _ =>
   plane_case_of_planar hm (supported_selection_reduction.mpr h m (by omega)) (planar_exclusion hm)
 
--- Every index of the residual input admits data, even for q = m.
--- Doubling the initial column of the moment curve gives the required
--- parity. Its half is 3v(1) - 3v(2) + v(3) in the generated lattice.
-example (m : ℕ) (hm : 2 ≤ m) (hl : m ≤ 5) :
+-- Both parity requirements hold at eight columns for each residual index, even at q = m.
+-- The half of the doubled initial column is 3v(1) - 3v(2) + v(3).
+example (m : ℕ) (hm : 3 ≤ m) (hl : m ≤ 4) :
     ∃ E : Finset (Fin 3 → ℤ), E.card ≤ 8 ∧
       (E.card = 8 → ∃ i : E, ∃ z : E → ℤ, ∀ l, 2 * (∑ j : E, z j * j.val l) = i.val l) ∧
       (E.card = 8 → ∃ i j : E, i ≠ j ∧ ∃ z : E → ℤ, ∀ l, 2 * (∑ k : E, z k * k.val l) = i.val l + j.val l) ∧
       (∀ i j : E, i ≠ j → ∃ r s, i.val r*j.val s ≠ i.val s*j.val r) ∧
-      ∃ w : E → ℝ, (∀ i, 0 < w i ∧ w i ≤ 1) ∧
+      ∃ w : E → ℝ, (∀ i, 0 < w i ∧ w i < 1) ∧
       (∃ N : ℕ, 0 < N ∧ ∀ i, ∃ n : ℕ, w i = n/(N:ℝ)) ∧ (m:ℝ)+2 < ∑ i, w i ∧
-      ∃ A : Finset (ZMod m), A.card+1 = m ∧ 0 ∉ A := by
+      (E.card = 8 → ∃ i j : E, i ≠ j ∧ w i+w j ≤ 1) ∧
+      (m.Prime → ∃ i j : E, i ≠ j ∧ ∃ (a b : ℤ) (z : E → ℤ), ¬(m:ℤ) ∣ a ∧
+        a • i.val + b • j.val = (m:ℤ) • (∑ l, z l • l.val)) ∧
+      ∃ (c : E → ZMod m) (A : Finset (ZMod m)), A.card+1 = m ∧ 0 ∉ A ∧
+        ∀ z : E → ℤ, ∑ i, z i • i.val = 0 → ∑ i, z i • c i = 0 := by
   classical
   let : NeZero m := ⟨by omega⟩
   let v (n : ℕ) (j : Fin 3) : ℤ := if j = 0 then (if n = 0 then 2 else 1)
@@ -160,14 +164,18 @@ example (m : ℕ) (hm : 2 ≤ m) (hl : m ≤ 5) :
   have inj : Function.Injective v := by
     intro a b h
     simpa [v] using congrFun h 1
-  let E := (Finset.range (m+3)).image v
-  have hE : E.card = m+3 := by simp [E,Finset.card_image_of_injective _ inj]
-  refine ⟨E,by omega,?_,?_,?_,fun _ => 1,by simp,⟨1,by decide,fun _ => ⟨1,by simp⟩⟩,?_,
+  let E := (Finset.range 8).image v
+  have hE : E.card = 8 := by simp [E,Finset.card_image_of_injective _ inj]
+  let x (n : ℕ) (hn : n < 8) : E :=
+    ⟨v n,Finset.mem_image_of_mem v (Finset.mem_range.mpr hn)⟩
+  let i := x 0 (by decide)
+  let j := x 1 (by decide)
+  have hij : i ≠ j := fun e => (by decide : (0:ℕ) ≠ 1) (inj (congrArg Subtype.val e))
+  let w (l : E) : ℝ := 9/10 - if l ∈ ({i,j} : Finset _) then 4/10 else 0
+  refine ⟨E,by omega,?_,?_,?_,w,?_,⟨10,by decide,?_⟩,?_,?_,?_,fun l => l.val 0,
     Finset.univ.erase 0,by rw [Finset.card_erase_add_one (Finset.mem_univ _),Finset.card_univ,
-      ZMod.card],by simp⟩
+      ZMod.card],by simp,?_⟩
   · intro _
-    let x (n : ℕ) (hn : n < m+3) : E :=
-      ⟨v n,Finset.mem_image_of_mem v (Finset.mem_range.mpr hn)⟩
     let z (i : E) : ℤ := (if i = x 1 (by omega) then 3 else 0) -
       (if i = x 2 (by omega) then 3 else 0) + (if i = x 3 (by omega) then 1 else 0)
     refine ⟨x 0 (by omega),z,fun l => ?_⟩
@@ -175,9 +183,7 @@ example (m : ℕ) (hm : 2 ≤ m) (hl : m ≤ 5) :
       Finset.sum_ite_eq',Finset.mem_univ,ite_true,x,v]
     split_ifs <;> norm_num
     contradiction
-  · intro he
-    let x (n : ℕ) (hn : n < m+3) : E :=
-      ⟨v n,Finset.mem_image_of_mem v (Finset.mem_range.mpr hn)⟩
+  · intro _
     let z (i : E) : ℤ := (if i = x 1 (by omega) then 2 else 0) -
       (if i = x 2 (by omega) then 4 else 0) + (if i = x 3 (by omega) then 3 else 0)
     refine ⟨x 1 (by omega),x 5 (by omega),fun e => ?_,z,fun l => ?_⟩
@@ -196,6 +202,30 @@ example (m : ℕ) (hm : 2 ≤ m) (hl : m ≤ 5) :
     by_cases h2 : b = 0
     · subst b; simp [v,hn]
     simpa [v,h1,h2] using Ne.symm hn
-  simp [hE]; linarith
+  · intro l; unfold w; split <;> norm_num
+  · intro l; unfold w; split
+    · exact ⟨5,by norm_num⟩
+    exact ⟨9,by norm_num⟩
+  · simp only [w,Finset.sum_sub_distrib,← Finset.sum_filter,Finset.filter_mem_eq_inter,
+      Finset.univ_inter,Finset.sum_pair hij,Finset.sum_const,Finset.card_univ,
+      Fintype.card_coe,hE,nsmul_eq_mul]
+    have : (m:ℝ) ≤ 4 := by exact_mod_cast hl
+    norm_num; linarith
+  · exact fun _ => ⟨i,j,hij,by norm_num [w]⟩
+  · intro hp
+    have h3 : m = 3 := by
+      rcases show m = 3 ∨ m = 4 by omega with h|h
+      · exact h
+      exact ((by decide : ¬Nat.Prime 4) (h ▸ hp)).elim
+    let z (l : E) : ℤ := (if l = x 3 (by decide) then 1 else 0) -
+      (if l = x 2 (by decide) then 1 else 0)
+    refine ⟨x 4 (by decide),j,fun e => (by decide : (4:ℕ) ≠ 1) (inj (congrArg Subtype.val e)),
+      1,-1,z,by rw [h3]; decide,?_⟩
+    ext l
+    simp [h3,z,sub_smul,Finset.sum_sub_distrib,ite_smul,x,j,v]
+    split_ifs <;> norm_num
+  intro z hz
+  have e := congrArg (Int.cast (R := ZMod m)) (congrFun hz 0)
+  simpa [Finset.sum_apply,zsmul_eq_mul] using e
 
 end Audit

@@ -20,9 +20,10 @@ open Finset
 
 variable {I J : Type} [Fintype I] [Fintype J] {y : I → XYZ} {w : I → ℝ}
 
-theorem particles (y : I → XYZ) (w : I → ℝ) (hw : ∀ i, 0 < w i)
+theorem split_counts (y : I → XYZ) (w : I → ℝ) (hw : ∀ i, 0 < w i)
     {L : ℝ} (hL : L < ∑ i, w i) :
     ∃ (J : Type) (_ : Fintype J) (v : J → XYZ) (b : ℝ), 0 < b ∧ L < Fintype.card J*b ∧
+      (∀ j, ∃ i, v j = y i) ∧ (∃ N : ℕ, 0 < N ∧ b = 1/N) ∧
       Pulls y w v (fun _ => b) := by
   have hgap := sub_pos.mpr hL
   obtain ⟨N,hN⟩ := exists_nat_gt (Fintype.card I / ((∑ i, w i) - L))
@@ -35,7 +36,7 @@ theorem particles (y : I → XYZ) (w : I → ℝ) (hw : ∀ i, 0 < w i)
     have h : 0 < ⌈(N:ℝ)*w i⌉₊ := Nat.ceil_pos.mpr (mul_pos hn (hw _))
     exact lt_of_not_ge fun hh => by have := Nat.ceil_le.mpr hh; unfold k at this; omega
   let J := Σ i, Fin (k i)
-  refine ⟨J,inferInstance,fun j => y j.1,b,hb,?_,?_⟩
+  refine ⟨J,inferInstance,fun j => y j.1,b,hb,?_,fun j => ⟨j.1,rfl⟩,⟨N,Nat.cast_pos.mp hn,rfl⟩,?_⟩
   · have hlen (i : I) : (N:ℝ)*w i ≤ k i + (1:ℝ) := by
       apply (Nat.le_ceil _).trans
       exact_mod_cast (show ⌈(N:ℝ)*w i⌉₊ ≤ k i+1 by unfold k; omega)
@@ -53,10 +54,18 @@ theorem particles (y : I → XYZ) (w : I → ℝ) (hw : ∀ i, 0 < w i)
   rw [Fintype.sum_sigma]
   simp only [sum_mul]
 
-theorem merge_particles (v : J → XYZ) {b : ℝ} (hb : 0 < b)
+theorem particles (y : I → XYZ) (w : I → ℝ) (hw : ∀ i, 0 < w i)
+    {L : ℝ} (hL : L < ∑ i, w i) :
+    ∃ (J : Type) (_ : Fintype J) (v : J → XYZ) (b : ℝ), 0 < b ∧ L < Fintype.card J*b ∧
+      Pulls y w v (fun _ => b) := by
+  obtain ⟨J,_,v,b,hb,hc,_,_,hp⟩ := split_counts y w hw hL
+  exact ⟨J,inferInstance,v,b,hb,hc,hp⟩
+
+theorem combine_counts (v : J → XYZ) {b : ℝ} (hb : 0 < b)
     (hp : Pulls y w v (fun _ => b)) :
     let E := univ.image v
     ∃ u : E → ℝ, (∀ x, 0 < u x) ∧ ∑ x, u x = Fintype.card J*b ∧
+      (∀ i, ∃ n : ℕ, u i = n*b) ∧
       Pulls y w (fun i : E => i.val) u := by
   classical
   intro E
@@ -69,7 +78,8 @@ theorem merge_particles (v : J → XYZ) {b : ℝ} (hb : 0 < b)
   have sum (g : E → ℝ) : ∑ j, g (f j) = ∑ x, d x * g x := by
     rw [← sum_fiberwise_of_maps_to' (s := univ) (t := univ) (g := f) (fun _ _ => mem_univ _) g]
     simp [sum_const,d,W]
-  refine ⟨fun x => d x*b,fun x => mul_pos (hd x) hb,by simpa using (sum (fun _ => b)).symm,?_⟩
+  refine ⟨fun x => d x*b,fun x => mul_pos (hd x) hb,by simpa using (sum (fun _ => b)).symm,
+    fun x => ⟨(W x).card,rfl⟩,?_⟩
   intro t ht hpos
   let s (x) := t x / d x
   have hs (x) : d x * s x = t x := mul_div_cancel₀ _ (hd x).ne'
@@ -79,6 +89,14 @@ theorem merge_particles (v : J → XYZ) {b : ℝ} (hb : 0 < b)
     (he.symm ▸ hpos)
   refine ⟨a,ha,hp,hcost.trans_eq he,fun l => (hval l).trans ?_⟩
   simpa only [f,Function.comp_apply,← mul_assoc,hs] using sum (fun x => s x * x.val l)
+
+theorem merge_particles (v : J → XYZ) {b : ℝ} (hb : 0 < b)
+    (hp : Pulls y w v (fun _ => b)) :
+    let E := univ.image v
+    ∃ u : E → ℝ, (∀ x, 0 < u x) ∧ ∑ x, u x = Fintype.card J*b ∧
+      Pulls y w (fun i : E => i.val) u := by
+  obtain ⟨u,hu,he,_,hp'⟩ := combine_counts v hb hp
+  exact ⟨u,hu,he,hp'⟩
 
 theorem parity_compression (hw : ∀ i, 0 < w i) {L : ℝ} (hL : 6 ≤ L)
     (hmass : L < ∑ i, w i)

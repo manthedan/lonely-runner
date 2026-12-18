@@ -19,7 +19,7 @@ variable {I P G : Type} [Fintype I] [DecidableEq I] [AddCommGroup G] [Finite G]
   {A : Finset (ZMod q)} {S : Finset P} {F : Cube n →+ ZMod n × ZMod n}
   {η σ : ℝ}
 
-private theorem level_count {h s c : ℕ} (hh : 0 < h) (hs : 0 < s) (hc : c*h < m) :
+theorem level_count {h s c : ℕ} (hh : 0 < h) (hs : 0 < s) (hc : c*h < m) :
     ∃ t : ℕ, t ≤ m ∧ t + min m (h*s) = m+1 ∧ c < t*s := by
   let v := min m (h*s)
   let t := m+1-v

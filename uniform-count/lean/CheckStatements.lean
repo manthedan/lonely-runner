@@ -124,4 +124,48 @@ example (n q : ℕ) [NeZero n] [NeZero q] :
   have : z () < 1 := by exact_mod_cast hu
   omega
 
+abbrev SmallCases := ∀ m, 2 ≤ m → m ≤ 21 → Columns.BoundedSelection m
+
+#check (planar_exclusion : ∀ {m : ℕ}, 2 ≤ m → PlanarCase m)
+#check (plane_case_large : ∀ {m : ℕ}, 22 ≤ m → PlaneCase m)
+#check (supported_selection_reduction : (∀ m, 1 ≤ m → Columns.Selection m) ↔ SmallCases)
+#check supported_selection_plane
+#check supported_short_site
+#print UniformCount.Columns.BoundedSelection
+#check (kernel_sums_exact_sequence_of_selection :
+    SmallCases → ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, 1 ≤ m → CountAt n m ε)
+#check (davenport_uniform_asymptotic_of_selection :
+    SmallCases → ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ q : ℕ, 1 ≤ q →
+      let d := davenport (ZMod n × ZMod n × ZMod (n*q))
+      (n:ℝ)*q+2*n-2 ≤ d ∧ (d:ℝ) ≤ (n:ℝ)*q+2*n-2+ε*n)
+
+example (h : SmallCases) : Needed := fun m hm _ =>
+  plane_case_of_planar hm (supported_selection_reduction.mpr h m (by omega)) (planar_exclusion hm)
+
+-- Every index of the residual input admits data, even for q = m.
+-- The integer moment curve supplies distinct directions with unit capacities.
+example (m : ℕ) (hm : 2 ≤ m) (hl : m ≤ 21) :
+    ∃ E : Finset (Fin 3 → ℤ), E.card ≤ 32 ∧
+      (∀ i j : E, i ≠ j → ∃ r s, i.val r*j.val s ≠ i.val s*j.val r) ∧
+      ∃ w : E → ℝ, (∀ i, 0 < w i ∧ w i ≤ 1) ∧
+      (∃ N : ℕ, 0 < N ∧ ∀ i, ∃ n : ℕ, w i = n/(N:ℝ)) ∧ (m:ℝ)+2 < ∑ i, w i ∧
+      ∃ A : Finset (ZMod m), A.card+1 = m ∧ 0 ∉ A := by
+  classical
+  let : NeZero m := ⟨by omega⟩
+  let v (n : ℕ) (j : Fin 3) : ℤ := if j = 0 then 1 else if j = 1 then n else (n:ℤ)^2
+  have inj : Function.Injective v := by
+    intro a b h
+    simpa [v] using congrFun h 1
+  let E := (Finset.range (m+3)).image v
+  have hE : E.card = m+3 := by simp [E,Finset.card_image_of_injective _ inj]
+  refine ⟨E,by omega,?_,fun _ => 1,by simp,⟨1,by decide,fun _ => ⟨1,by simp⟩⟩,?_,
+    Finset.univ.erase 0,by rw [Finset.card_erase_add_one (Finset.mem_univ _),Finset.card_univ,
+      ZMod.card],by simp⟩
+  · intro i j h
+    obtain ⟨a,_,ha⟩ := Finset.mem_image.mp i.property
+    obtain ⟨b,_,hb⟩ := Finset.mem_image.mp j.property
+    have hn : a ≠ b := fun e => h (Subtype.ext (ha.symm.trans ((congrArg v e).trans hb)))
+    exact ⟨0,1,by rw [← ha,← hb]; simpa [v] using Ne.symm hn⟩
+  simp [hE]; linarith
+
 end Audit

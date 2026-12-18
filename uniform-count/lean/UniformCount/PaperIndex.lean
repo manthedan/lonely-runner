@@ -19,6 +19,7 @@ public import UniformCount.SelectionReduction
 public import UniformCount.NormalizedCase
 public import UniformCount.BoundaryGrowth
 public import UniformCount.ShortSlices
+public import UniformCount.SelectionPlane
 
 /-!
 # Proof map and remaining input
@@ -54,12 +55,13 @@ the final packet step of §8. `third_split` finishes dimension
 two. `plane_of_planar` combines its alternatives. `Width.normalize`
 establishes the moving-lattice estimate in integer coordinates.
 `Columns.planar_width` applies it to the actual classes and quotient.
-`planar_of_normalized` leaves only the bounded first moment case.
-`Columns.supported_moment` and `Columns.parity_compression` are inputs
-to selection. `translated_plane_short` counts
-partial runs, and `Levels.pointed`, `Levels.shortening` and
-`Levels.packet_gap` give boundary implications. The remaining selection
-cases and the planar exclusion are explicit below.
+`normalized_case` and `planar_case` close the terminal planar branch
+using a finite mesh, the first positive level and the packet bound.
+`Columns.supported_plane` proves the rank-two selection theorem.
+`Columns.critical_large` uses support-preserving averaging. Its low-cost
+site also gives `Columns.short_transfer` and `plane_large` directly.
+`Columns.compress_failure` preserves integer support while reducing
+the remaining problem to at most 32 columns of rational weight.
 -/
 
 public section
@@ -81,5 +83,21 @@ theorem projectionInput_of_critical
   projectionInput_of_plane fun m hm hl =>
     plane_of_planar hm (Columns.selection_of_critical (by omega)
       (fun k hk hkm => s k hk (by omega))) (planar_of_normalized hm (p m hm hl))
+
+theorem projectionInput_of_small_critical
+    (s : ∀ k : ℕ, 1 ≤ k → k ≤ 20 → Columns.Critical k) : ProjectionInput :=
+  projectionInput_of_plane fun _ hm _ =>
+    plane_of_selection hm (Columns.selection_of_small (by omega) s)
+
+theorem projectionInput_of_bounded
+    (s : ∀ m : ℕ, 2 ≤ m → m ≤ 21 → Columns.BoundedSelection m) : ProjectionInput :=
+  projectionInput_of_small_critical fun k hk _ => Columns.critical_of_bounded s k hk
+
+theorem projectionInput_of_small_planes
+    (h : ∀ m : ℕ, 2 ≤ m → m ≤ 21 → PlaneCase m) : ProjectionInput :=
+  projectionInput_of_plane fun m hm _ => by
+    rcases le_or_gt m 21 with hl|hl
+    · exact h m hm hl
+    exact plane_large hl
 
 end UniformCount

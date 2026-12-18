@@ -1,13 +1,12 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: Uniform kernel sums and the rank-three Davenport constant, projection split and moving lattice
+  name: Uniform kernel sums and the rank-three Davenport constant, planar exclusion and bounded selection
   description: >-
-    Sharpness, uniform linear bounds, special cases, multiwise subgroup
-    estimates, the two projection rows and the third-row alternative,
-    supported moments, parity compression, counts in translated slices,
-    and normalization of the planar lattice. The asymptotic theorems are
-    reduced to selection and a planar limit.
+    Sharpness, uniform linear bounds, special cases, the three projection
+    steps, the normalized planar exclusion, supported selection in
+    rank two and a reduction of rank-three selection to at most
+    32 pairwise nonparallel columns with rational weights.
   authors: ["Daniel Dubats"]
   responsible_maintainers: ["Daniel Dubats"]
   license: MIT
@@ -19,12 +18,12 @@ sources:
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/uniform-count/README.md
     relationship: formalizes
-    note: Partial formalization. PlaneCase reduces to Columns.Selection and PlanarCase.
+    note: Partial formalization. PlanarCase is proved. PlaneCase is proved for m at least 22.
   - title: Supported cyclic marks and the rank-three Davenport constant
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/cyclic-selection/README.md
     relationship: formalizes
-    note: Rank one, the one-mark case, supported nonseparation and parity compression are proved.
+    note: Ranks one and two, the one-mark case, supported nonseparation and the reduction to bounded lists are proved.
   - title: Cyclic colors in translated lattice boxes
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/cyclic-colors/README.md
@@ -36,11 +35,12 @@ related_formalizations:
     note: Local adaptations of the Davenport basics, Boolean degree and prime Alon–Dubiner proofs.
 status:
   scope: >-
-    Partial formalization with 26 unconditional results and four conditional
-    reductions. Theorems 1 and 2 retain the explicit PlaneCase hypothesis
-    for 2 ≤ m < 2 times 10^114. The library reduces this to Critical k
-    for 1 ≤ k and k+1 below the cutoff, and NormalizedCase m for the
-    same range of m. Neither family is proved in general.
+    Partial formalization with 31 unconditional results and six conditional
+    reductions. Theorems 1 and 2 still assume supported selection for
+    2 ≤ m ≤ 21 on at most 32 pairwise nonparallel integer triples with
+    positive rational weights at most one, at arbitrary cyclic orders.
+    It also suffices to exclude Critical k for
+    1 ≤ k ≤ 20. The normalized planar case is closed at every required m.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -175,6 +175,31 @@ status:
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
+    - declaration: UniformCount.supported_selection_plane
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.supported_short_site
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.supported_selection_reduction
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.planar_exclusion
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.plane_case_large
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
     - declaration: UniformCount.plane_case_of_planar
       file: Solution.lean
       sorry_count: 0
@@ -191,6 +216,16 @@ status:
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
     - declaration: UniformCount.davenport_uniform_asymptotic_of_projection
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.kernel_sums_exact_sequence_of_selection
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.davenport_uniform_asymptotic_of_selection
       file: Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -213,8 +248,12 @@ fidelity:
     two the failure of site containment gives the target for refinement.
     Equal particles and integer energy give parity compression. Minimizing
     the sum of the two coordinate widths replaces the shortest-vector
-    construction. General selection, the line-capped translated count
-    and the rest of the planar limit are open.
+    construction. A finite truncation and a first-level width argument
+    finish the planar branch without the general translated count.
+    For rank-three selection, face-supported integer representations
+    allow a second minimization that preserves the mark obstruction.
+    The remaining low-mark, unsupported face and seven-parity cases
+    are open.
 review:
   status: self-assessed
   notes: >-
@@ -222,7 +261,9 @@ review:
     challenge has a separate Lean statement check in CheckStatements.lean.
     CheckSignatures.lean compares all theorem types and definition bodies
     across environments. The automated audit checks the uniform quantifiers
-    and gives explicit split extensions and a nonempty planar class.
+    and gives explicit split extensions, a nonempty planar class and
+    admissible bounded lists for every remaining index. This is an
+    automated audit in a separate Lean process.
 alignment:
   namespace: UniformCount
   statements:
@@ -230,9 +271,15 @@ alignment:
       lean: UniformCount.kernel_sums_sharp
       status: proved
     - source: Theorem 1
+      lean: UniformCount.davenport_uniform_asymptotic_of_selection
+      status: conditional on Columns.BoundedSelection for 2 ≤ m ≤ 21
+    - source: Theorem 2
+      lean: UniformCount.kernel_sums_exact_sequence_of_selection
+      status: conditional on Columns.BoundedSelection for 2 ≤ m ≤ 21
+    - source: Original projection reduction of Theorem 1
       lean: UniformCount.davenport_uniform_asymptotic_of_projection
       status: conditional on PlaneCase
-    - source: Theorem 2
+    - source: Original projection reduction of Theorem 2
       lean: UniformCount.kernel_sums_exact_sequence_of_projection
       status: conditional on PlaneCase
     - source: Theorem 2 at m = 1
@@ -289,4 +336,19 @@ alignment:
     - source: Reduction by the third-row alternative
       lean: UniformCount.plane_case_of_planar
       status: conditional on Columns.Selection and PlanarCase
+    - source: Supported lattice theorem in rank two
+      lean: UniformCount.supported_selection_plane
+      status: proved for arbitrary cyclic marks
+    - source: Short supported sites in rank three
+      lean: UniformCount.supported_short_site
+      status: proved at total weight above 24 with arbitrary positive cost tolerance
+    - source: Bounded reduction of supported selection
+      lean: UniformCount.supported_selection_reduction
+      status: proved equivalence
+    - source: Limits Sections 7 and 8, terminal planar exclusion
+      lean: UniformCount.planar_exclusion
+      status: proved
+    - source: Two-row exclusion at large target counts
+      lean: UniformCount.plane_case_large
+      status: proved for m at least 22
 acknowledgements: Lean and Mathlib contributors.

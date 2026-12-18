@@ -2,20 +2,12 @@ module
 
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.GroupTheory.QuotientGroup.Basic
-public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.Algebra.MvPolynomial.Eval
-public import Mathlib.Algebra.BigOperators.Pi
-public import Mathlib.Data.Fintype.Prod
-public import Mathlib.Data.Finset.Union
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Algebra.Field.ZMod
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Order.Lattice.Nat
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Algebra.Group.Subgroup.Ker
 
 /-! The Davenport constant in rank three. -/
 
@@ -45,8 +37,7 @@ def Packs {I G : Type} [AddCommGroup G] (a : I → G) (S : Finset I) (l : ℕ) :
   ∃ B : Fin l → Finset I, Pairwise (Function.onFun Disjoint B) ∧
     ∀ i, B i ⊆ S ∧ (B i).Nonempty ∧ ∑ x ∈ B i, a x = 0
 
-/-- Exclusion after two independent rows. The denominator L precedes the
-height and kernel bound B. The loss is measured in units of n. -/
+/-- Exclude a counterexample with two bounded rows. Choose L before B. -/
 def PlaneCase (m : ℕ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ L : ℕ, 1 ≤ L ∧ ∀ B : ℕ, 2 ≤ B →
     ∃ N : ℕ, ∀ (p k : ℕ), p.Prime → N ≤ p^k →
@@ -67,9 +58,7 @@ def PlaneCase (m : ℕ) : Prop :=
         (∀ i ∈ S, ∃ x y : ℤ, f (π (a i)) = x ∧ g (π (a i)) = y ∧
           x.natAbs ≤ B ∧ y.natAbs ≤ B) → False
 
-/-- The needed special case of supported cyclic selection. Zero weights
-may be ignored and a zero column of positive weight gives the origin.
-The index subtype S enforces support on the integer witness. -/
+/-- Integer coefficients may use only the support of the positive counts. -/
 def Columns.Selection (m : ℕ) : Prop :=
   ∀ (I : Type) [Fintype I] (y : I → Fin 3 → ℤ) (w : I → ℝ),
     (∀ i, 0 ≤ w i) → (m:ℝ)+2 < ∑ i, w i →
@@ -79,9 +68,19 @@ def Columns.Selection (m : ℕ) : Prop :=
       (∀ j, ∑ i, t i * y i j = ↑(∑ i : S, z i * y i j : ℤ)) ∧
       (∑ i : S, z i • c i) ∉ A
 
-/-- The class labels in G/K respect all integer relations of the columns.
-The final condition tests every integral representation of every site
-in the contracted box. In particular it tests all lifts of a coset. -/
+/-- Rational weights on at most 32 pairwise nonparallel columns. -/
+def Columns.BoundedSelection (m : ℕ) : Prop :=
+  ∀ E : Finset (Fin 3 → ℤ), E.card ≤ 32 →
+    (∀ i j : E, i ≠ j → ∃ r s, i.val r*j.val s ≠ i.val s*j.val r) →
+    ∀ w : E → ℝ, (∀ i, 0 < w i ∧ w i ≤ 1) →
+    (∃ N : ℕ, 0 < N ∧ ∀ i, ∃ n : ℕ, w i = n/(N:ℝ)) → (m:ℝ)+2 < ∑ i, w i →
+    ∀ q : ℕ, m ≤ q → ∀ (c : E → ZMod q) (A : Finset (ZMod q)), A.card+1 = m → 0 ∉ A →
+    ∃ S : Finset E, S.Nonempty ∧ ∃ (z : S → ℤ) (t : S → ℝ),
+      (∀ i, 0 < t i ∧ t i < w i) ∧
+      (∀ j, ∑ i : S, t i * i.val.val j = ↑(∑ i : S, z i * i.val.val j : ℤ)) ∧
+      (∑ i : S, z i • c i) ∉ A
+
+/-- The contracted box is tested at every lift of each quotient mark. -/
 def PlanarData {P G : Type} [AddCommGroup G] {n q : ℕ} (L B : ℕ)
     (a : P → G) (ι : ZMod q →+ G) (π : G →+ ZMod n × ZMod n × ZMod n)
     (A : Finset (ZMod q)) (S : Finset P)
@@ -99,8 +98,7 @@ def PlanarData {P G : Type} [AddCommGroup G] {n q : ℕ} (L B : ℕ)
         (∀ j, ∑ i, t i * y i j = ↑(∑ i, z i * y i j : ℤ)) →
         ∀ x, ∑ i, z i • c i = QuotientAddGroup.mk' K (ι x) → x ∈ A
 
-/-- The remaining planar exclusion. Choose the contraction and loss
-before the height bound. The two tests together cost at most 2n/L. -/
+/-- Choose the contraction and loss before the height bound. -/
 def PlanarCase (m : ℕ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ L : ℕ, 4 ≤ L ∧ 4 ≤ ε*L ∧ ∀ B : ℕ, 2 ≤ B →
     ∃ N : ℕ, ∀ (p k : ℕ), p.Prime → N ≤ p^k →
@@ -338,6 +336,27 @@ theorem moving_lattice_bound {I G : Type} [Fintype I] [AddCommGroup G] [Finite G
     ∃ e : (ℤ × ℤ) ≃+ (ℤ × ℤ), σ * (∑ i, w i * (|((e (v i)).1 : ℝ)| + |((e (v i)).2 : ℝ)|)) ≤
       8*(A.card+1:ℝ) := by sorry
 
+theorem supported_selection_plane {I : Type} [Fintype I] {q : ℕ}
+    (v : I → Fin 2 → ℤ) (w : I → ℝ) (c : I → ZMod q) (A : Finset (ZMod q)) (h0 : 0 ∉ A)
+    (hw : ∀ i, 0 < w i) (hm : 2+(A.card:ℝ) < ∑ i, w i) :
+    ∃ S : Finset I, S.Nonempty ∧ ∃ (z : S → ℤ) (t : S → ℝ),
+      (∀ i, 0 < t i ∧ t i < w i) ∧
+      (∀ j, ∑ i : S, t i * v i j = ↑(∑ i : S, z i * v i j : ℤ)) ∧
+      (∑ i : S, z i • c i) ∉ A := by sorry
+
+theorem supported_short_site {I : Type} [Fintype I] (y : I → (Fin 3 → ℤ)) (w : I → ℝ)
+    (hw : ∀ i, 0 < w i) (hm : 24 < ∑ i, w i) (δ : ℝ) (hδ : 0 < δ) :
+    ∃ S : Finset I, S.Nonempty ∧ ∃ (z : S → ℤ) (t : S → ℝ),
+      (∀ i, 0 < t i ∧ t i < w i) ∧ (∑ i, t i) < 1+δ ∧
+      ∀ j, ∑ i : S, t i * y i j = ↑(∑ i : S, z i * y i j : ℤ) := by sorry
+
+theorem supported_selection_reduction :
+    (∀ m, 1 ≤ m → Columns.Selection m) ↔ (∀ m, 2 ≤ m → m ≤ 21 → Columns.BoundedSelection m) := by sorry
+
+theorem planar_exclusion {m : ℕ} (hm : 2 ≤ m) : PlanarCase m := by sorry
+
+theorem plane_case_large {m : ℕ} (hm : 22 ≤ m) : PlaneCase m := by sorry
+
 theorem plane_case_of_planar {m : ℕ} (hm : 2 ≤ m) (sel : Columns.Selection m)
     (plan : PlanarCase m) : PlaneCase m := by sorry
 
@@ -360,6 +379,18 @@ theorem kernel_sums_exact_sequence_of_projection
 
 theorem davenport_uniform_asymptotic_of_projection
     (h : ∀ m : ℕ, 2 ≤ m → m < 2 * 10^114 → PlaneCase m)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ n ≥ N, ∀ q : ℕ, 1 ≤ q →
+      (n : ℝ) * q + 2 * n - 2 ≤ (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ∧
+      (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ≤ (n : ℝ) * q + 2*n - 2 + ε*n := by sorry
+
+theorem kernel_sums_exact_sequence_of_selection
+    (h : ∀ m : ℕ, 2 ≤ m → m ≤ 21 → Columns.BoundedSelection m)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ n ≥ N, ∀ m : ℕ, 1 ≤ m → CountAt n m ε := by sorry
+
+theorem davenport_uniform_asymptotic_of_selection
+    (h : ∀ m : ℕ, 2 ≤ m → m ≤ 21 → Columns.BoundedSelection m)
     (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ q : ℕ, 1 ≤ q →
       (n : ℝ) * q + 2 * n - 2 ≤ (davenport (ZMod n × ZMod n × ZMod (n*q)) : ℝ) ∧

@@ -57,12 +57,12 @@ theorem saturation_cutoff (y : I → J → ℤ) (w : I → ℝ) :
 omit [Fintype I] [Fintype J] in
 theorem copy_sum [DecidableEq I] (y : I → J → ℤ) (k : I → ℕ) (T : Finset (Σ i, Fin (k i))) :
     let S := T.image Sigma.fst
-    ∃ u : S → ℕ, (∀ i, 0 < u i ∧ u i ≤ k i) ∧
+    ∃ u : S → ℕ, (∀ i, 0 < u i ∧ u i ≤ k i) ∧ (∑ i, u i) = T.card ∧
       eval (fun i : S => y i) (fun i => (u i : ℤ)) = ∑ p ∈ T, y p.1 := by
   classical
   intro S
   let W (i : I) := T.filter fun p => p.1 = i
-  refine ⟨fun i => (W i).card,fun i => ?_,?_⟩
+  refine ⟨fun i => (W i).card,fun i => ?_,?_,?_⟩
   · obtain ⟨p,hp,he⟩ := mem_image.mp i.property
     refine ⟨card_pos.mpr ⟨p,mem_filter.mpr ⟨hp,he⟩⟩,?_⟩
     have sub : W i ⊆ univ.image (fun u : Fin (k i) => (⟨i.val,u⟩ : Σ j, Fin (k j))) := by
@@ -71,6 +71,9 @@ theorem copy_sum [DecidableEq I] (y : I → J → ℤ) (k : I → ℕ) (T : Fins
       subst j
       exact mem_image_of_mem _ (mem_univ _)
     exact (card_le_card sub).trans (card_image_le.trans (by simp))
+  · rw [sum_coe_sort S (fun i => (W i).card)]
+    exact (card_eq_sum_card_fiberwise (f := Sigma.fst) (t := S)
+      (fun i hi => mem_image_of_mem _ hi)).symm
   change ∑ i : S, ((W i).card:ℤ) • y i = _
   rw [sum_coe_sort S (fun i => ((W i).card:ℤ) • y i),
     ← sum_fiberwise_of_maps_to' (s := T) (t := S) (g := Sigma.fst)
@@ -115,7 +118,7 @@ theorem supported_moment (y : I → J → ℤ) (w : I → ℝ)
   obtain ⟨T,_,hne,x,hx,hP⟩ := avoid_polynomial hpr P hnot
     (fun i : Σ i, Fin (k i) => y i.1) univ length
   let S := T.image Sigma.fst
-  obtain ⟨u,hu,he⟩ := copy_sum y k T
+  obtain ⟨u,hu,_,he⟩ := copy_sum y k T
   let v (i : S) := y i
   have hv : eval v (fun i => (u i : ℤ)) = p • x := he.trans hx
   let t (i : S) := (u i : ℝ)/p

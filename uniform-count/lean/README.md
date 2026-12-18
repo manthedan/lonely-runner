@@ -3,11 +3,11 @@
 This Lean 4.37.0 project proves the sharpness example and several special
 cases of [the paper](https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/uniform-count/README.md).
 **The general forms of Theorems 1 and 2 remain open in this formalization.**
-The exports in [Solution.lean](Solution.lean) include 26 unconditional
-results and four conditional reductions. Wave 4 proves the dimension-two
-projection split and the moving-lattice estimate. The remaining inputs
-are a supported selection problem on integer triples and the final
-planar limit. Both are explicit hypotheses in the proof chain.
+[Solution.lean](Solution.lean) exports 31 unconditional results and six
+conditional reductions. Wave 5 completes the normalized planar argument
+and proves the two-row exclusion for every $m\ge22$. A single supported
+selection problem remains for $2\le m\le21$. The list can be restricted
+to at most 32 pairwise nonparallel integer triples with rational weights.
 
 ## Proved results
 
@@ -45,28 +45,43 @@ positions. Witness sets for different marks may overlap.
 | `seven_parities` | If every nonzero nonnegative count vector below capacity hitting an integer point costs more than one and total weight exceeds $L\ge6$, then $L<7$ and compression gives seven distinct nonzero parities with a real pullback. |
 | `translated_planar_short_runs` | Horizontal mass above $n$ and transverse mass above $m$ give at least $\min(n,s)\min(m,d)$ colors in every open translate, with $s$ the step order and $d$ the transverse order modulo that step. |
 | `moving_lattice_bound` | Under the contracted-box and off-line conditions in the statement, a lattice basis gives weighted $\ell^1$ width at most $8(\lvert A\rvert+1)/\sigma$. |
+| `supported_selection_plane` | For marked pairs of integers, positive weights of total above $2+\lvert A\rvert$ force a supported selection outside any finite mark set $A$ avoiding zero. |
+| `supported_short_site` | In rank at most three, total weight above 24 gives a supported site of cost below $1+\delta$ for every $\delta>0$. |
+| `supported_selection_reduction` | The full supported selection family is equivalent to the bounded-list cases for $2\le m\le21$. |
+| `planar_exclusion` | The terminal planar exclusion `PlanarCase m` holds for every $m\ge2$. |
+| `plane_case_large` | The two-row exclusion `PlaneCase m` holds for every $m\ge22$, including the full-rank branch. |
 
 ## Conditional results and the exact remaining boundary
 
-The new `plane_case_of_planar` proves `PlaneCase m` for $m\ge2$ given
-`Columns.Selection m` and `PlanarCase m`.
-[`full_rank_of_selection`](UniformCount/FullTransfer.lean) excludes a
-counterexample with bounded three-row labels and bounded kernel, assuming
-[`Columns.Selection m`](UniformCount/Defs.lean). This is the supported
-cyclic selection problem on integer triples at total weight above $m+2$.
-It allows arbitrary cyclic marks and negative integer coefficients on
-the selected support. Zero-weight slots can be dropped. A zero column
-of positive weight gives a supported origin with integer coefficient zero.
+The two new reductions `kernel_sums_exact_sequence_of_selection` and
+`davenport_uniform_asymptotic_of_selection` assume only
 
-[`projection_of_plane`](UniformCount/RowReduction.lean) and
-[`projectionInput_of_plane`](UniformCount/PaperIndex.lean) reduce the
-original projection hypothesis to [`PlaneCase m`](UniformCount/Defs.lean)
-for $2\le m<B$. The reductions `kernel_sums_exact_sequence_of_projection`
-and `davenport_uniform_asymptotic_of_projection` have this hypothesis.
-Their conclusions use one threshold depending on the real tolerance alone,
-uniform over unbounded $q$ without coprimality restrictions. The earlier
-`RowCase` and its reduction remain available in the library.
-`row_of_plane` proves that the new exclusion suffices for `RowCase`.
+```lean
+∀ m : ℕ, 2 ≤ m → m ≤ 21 → Columns.BoundedSelection m
+```
+
+[The predicate](UniformCount/Defs.lean) uses at most 32 pairwise
+nonparallel vectors in $\mathbb Z^3$. Each weight is a positive rational
+at most one. Their sum exceeds $m+2$. For any $q\ge m$, any column marks
+in $C_q$ and any set $A$ of $m-1$ nonzero marks, find a nonempty support
+with positive real counts strictly below capacity and integer coefficients
+on that support giving the same vector and a mark outside $A$. The integer
+coefficients can be negative. Coordinates, denominators and group orders
+are unbounded. The range of $m$ alone does not give a finite enumeration.
+
+The conclusions retain the paper's quantifiers. For every $\varepsilon>0$
+there is a single threshold for $n$ before any choice of $m,q$, extension
+or list. The count applies to nonsplit exact sequences and uses the strict
+length bound $(m+2+\varepsilon)n$. The Davenport bounds have additive
+error $\varepsilon n$, uniformly over all $q\ge1$.
+
+The four earlier conditional results remain available. `full_rank_of_selection`
+uses `Columns.Selection m`. The two inputs of `plane_case_of_planar` are
+`Columns.Selection m` and the now proved `PlanarCase m`. The original
+`kernel_sums_exact_sequence_of_projection` and
+`davenport_uniform_asymptotic_of_projection` use `PlaneCase m` for
+$2\le m<B$. [PaperIndex](UniformCount/PaperIndex.lean) proves that
+`PlaneCase m` just for $2\le m\le21$ suffices as well.
 
 For fixed $m$ and $\varepsilon>0$, choose a loss denominator $L\ge1$.
 For **every** integer bound $H\ge2$, a threshold may depend on
@@ -89,13 +104,13 @@ The two-row assertion is proved for any requested $L$, with $H$ depending
 only on $m,L,\varepsilon$. Thus an argument excluding these configurations
 can choose the tolerable loss before seeing the height or kernel bound.
 
-## Wave 4 proof map
+## Wave 5 proof map
 
-[PaperIndex](UniformCount/PaperIndex.lean) gives the precise sufficient
-hypotheses in `projectionInput_of_critical`. They are `Columns.Critical k`
-for $1\le k$ and $k+1<B$, and `NormalizedCase m` for $2\le m<B$.
-These are the two unproved families. The original exported reductions
-and their uniform conclusions are unchanged.
+[PaperIndex](UniformCount/PaperIndex.lean) gives two sufficient inputs
+for the projection proof. `projectionInput_of_bounded` takes the
+bounded-list statement above. `projectionInput_of_small_critical` takes
+`Columns.Critical k` for $1\le k\le20$, with $k=m-1$ allowed marks.
+Each route now uses the proved `planar_case`.
 
 ### Dimension two and the split
 
@@ -140,6 +155,36 @@ weights, minimize integer energy by halving and averaging, then merge
 equal particles. The pullback preserves the real site without increasing
 cost. It makes no assertion about the support of an integer witness.
 
+[ShortSupport](UniformCount/ShortSupport.lean) lifts short zeros modulo
+a sufficiently large prime on their actual support. [SupportCaps](UniformCount/SupportCaps.lean)
+bounds the mass of a line by one and a plane by three in the absence
+of such a selection. [SelectionPlane](UniformCount/SelectionPlane.lean)
+uses the short planar selection and induction on the number of allowed
+marks. The base case follows from the supported moment theorem.
+
+[SupportInterior](UniformCount/SupportInterior.lean) finds two distinct
+columns in any class of mass above three whose midpoint admits a positive
+representation on the entire list. [SupportEnergy](UniformCount/SupportEnergy.lean)
+keeps two representations, one recording cost and another exposing the
+integer support. Averaging eligible pairs in the generated lattice and
+minimizing the sum of squares bounds each of eight parity classes by
+three. [SelectionCutoff](UniformCount/SelectionCutoff.lean) proves
+`Columns.Critical k` for $k\ge21$. [ShortRound](UniformCount/ShortRound.lean)
+and [ShortTransfer](UniformCount/ShortTransfer.lean) also use this estimate
+to produce a short vector zero directly in bounded full-rank charts.
+This proves `PlaneCase m` at $m\ge22$ without any smaller-count input.
+
+[Available](UniformCount/Available.lean) composes the support witnesses
+through successive replacements and assigns marks after merging copies.
+[FaceMinimum](UniformCount/FaceMinimum.lean) rules out parallel directions
+and available integral midpoints. In [FacePlane](UniformCount/FacePlane.lean)
+a plane has at most four columns by parity in its own lattice. If a
+global parity class had more than four, it would contain an independent
+triple and a fourth direction. The same midpoint argument would then
+contradict minimality. [FaceCompression](UniformCount/FaceCompression.lean)
+gives the bound $8\cdot4=32$. [BoundedSelection](UniformCount/BoundedSelection.lean)
+combines the two reductions and proves the equivalence.
+
 [SelectionReduction](UniformCount/SelectionReduction.lean) reduces the
 problem to positive weights at most one and $k$ allowed marks avoiding
 zero, of total **column weight** above $3+k$. The generated lattice
@@ -181,14 +226,31 @@ given the terminal-color condition. [BoundaryGrowth](UniformCount/BoundaryGrowth
 proves growth upon restoring the shortened interval and the final
 inequality given the off-line mass bound.
 
-**Still open in the planar branch.** Pass to finitely many positive
-types with simultaneous open-site containment and residual survival.
-Establish the general translated count under the line caps and the
-associated rank-two supported result. Derive the cone and terminal-color
-conditions from the limit, obtain the mass bound in the half-plane,
-and apply the horizontal packet theorem to the original lists. The
-partial-run estimate alone can give zero when all line masses are at
-most one.
+[PlanarGrid](UniformCount/PlanarGrid.lean) and
+[PlanarSlack](UniformCount/PlanarSlack.lean) retain finitely many
+positive types and correct the displacement from all lower endpoints
+using two retained columns. The first moment controls that displacement
+uniformly. [PlanarResidual](UniformCount/PlanarResidual.lean) transfers
+deletion survival to the retained types. [PlanarPackets](UniformCount/PlanarPackets.lean)
+counts disjoint packets in the original list, including rounding losses.
+
+[PlanarSurvivors](UniformCount/PlanarSurvivors.lean) derives the mark
+and cost restrictions in every basis. [PlanarExclusion](UniformCount/PlanarExclusion.lean)
+straightens a cheap site and reduces to a half-plane. With the longer
+horizontal reach at most one, [PlanarShort](UniformCount/PlanarShort.lean)
+forces $m=2$ and applies the packet bound. Otherwise
+[PlanarRay](UniformCount/PlanarRay.lean) forces both reaches above one.
+[FirstLevel](UniformCount/FirstLevel.lean) confines the height-one
+off-axis slice to one gap between consecutive integers, even after
+spending the unused cost horizontally. [LevelSpread](UniformCount/LevelSpread.lean)
+uses the two bounding slopes to obtain a wide interval on that level
+and too many marks. This bypasses the general translated count under
+line caps, which remains unformalized as a separate theorem.
+
+[PrunedExclusion](UniformCount/PrunedExclusion.lean) and
+[PlanarClosure](UniformCount/PlanarClosure.lean) finish `NormalizedCase m`
+and `PlanarCase m` for every $m\ge2$. The truncation radius, mesh and
+loss denominator are chosen before the height bound.
 
 See [Groups](../groups.md), [Projection](../projection.md), [Limits](../limits.md),
 [cyclic selection](../../cyclic-selection/README.md) and
@@ -307,18 +369,20 @@ lake env lean CheckAxioms.lean
 lake env lean CheckStatements.lean
 ```
 
-The only expected warnings are the 30 deliberate placeholders in the
+The only expected warnings are the 37 deliberate placeholders in the
 Mathlib-only [Challenge.lean](Challenge.lean). The signature check loads
-separate environments, checks all 30 theorem types and eight definition
+separate environments, checks all 37 theorem types and nine definition
 bodies, and rejects a solution importing the challenge. The Comparator
 configuration keeps `definition_names` empty. [CheckStatements.lean](CheckStatements.lean)
 loads only the challenge and Mathlib in a fresh process. It checks the
 uniform conclusions and second row against explicit types, unfolds the
 counting predicate and Davenport constant, and constructs split extensions,
 lengths above threshold, two coordinate rows of kernel order $n$, and
-a nonempty planar class. It also checks that the new planar and selection
-inputs give the exact hypothesis of both earlier reductions. This is an
-automated statement audit.
+a nonempty planar class. For each remaining $m$, the integer moment
+curve gives $m+3$ admissible columns with unit weights, even at $q=m$.
+The audit checks both new uniform reductions and derives the original
+projection hypothesis from their common input. It runs independently
+of the proof library.
 
 With matching LeanExport and Nanoda executables on the path, run
 
@@ -340,9 +404,9 @@ JSON
 lake env nanoda_bin .lake/nanoda.json
 ```
 
-The clean Wave 4 build took 42.69 seconds for 122 Lean files (12,906 lines).
-The independent check covered 46,821 declarations with zero errors.
-An extended run checked 47,021 declarations with zero errors after adding
+The clean Wave 5 build took 60.988 seconds for 151 Lean files (16,443 lines).
+The independent check covered 47,395 declarations with zero errors.
+An extended run checked 47,435 declarations with zero errors after adding
 the following library results.
 
 ```text
@@ -369,4 +433,13 @@ UniformCount.Levels.pointed
 UniformCount.Levels.shortening
 UniformCount.Levels.packet_gap
 UniformCount.projectionInput_of_critical
+UniformCount.projectionInput_of_small_critical
+UniformCount.projectionInput_of_small_planes
+UniformCount.normalized_case
+UniformCount.Planar.finite_exclusion
+UniformCount.Columns.critical_large
+UniformCount.Columns.Expensive.total_bound
+UniformCount.Columns.compress_failure
+UniformCount.Columns.short_transfer
+UniformCount.plane_of_selection
 ```

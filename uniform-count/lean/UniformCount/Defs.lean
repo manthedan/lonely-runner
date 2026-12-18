@@ -102,6 +102,19 @@ def Columns.Selection (m : ℕ) : Prop :=
       (∀ j, ∑ i, t i * y i j = ↑(∑ i : S, z i * y i j : ℤ)) ∧
       (∑ i : S, z i • c i) ∉ A
 
+/-- Supported selection on at most 32 pairwise nonparallel columns,
+with rational weights and exactly m-1 permitted nonzero marks. -/
+def Columns.BoundedSelection (m : ℕ) : Prop :=
+  ∀ E : Finset (Fin 3 → ℤ), E.card ≤ 32 →
+    (∀ i j : E, i ≠ j → ∃ r s, i.val r*j.val s ≠ i.val s*j.val r) →
+    ∀ w : E → ℝ, (∀ i, 0 < w i ∧ w i ≤ 1) →
+    (∃ N : ℕ, 0 < N ∧ ∀ i, ∃ n : ℕ, w i = n/(N:ℝ)) → (m:ℝ)+2 < ∑ i, w i →
+    ∀ q : ℕ, m ≤ q → ∀ (c : E → ZMod q) (A : Finset (ZMod q)), A.card+1 = m → 0 ∉ A →
+    ∃ S : Finset E, S.Nonempty ∧ ∃ (z : S → ℤ) (t : S → ℝ),
+      (∀ i, 0 < t i ∧ t i < w i) ∧
+      (∀ j, ∑ i : S, t i * i.val.val j = ↑(∑ i : S, z i * i.val.val j : ℤ)) ∧
+      (∑ i : S, z i • c i) ∉ A
+
 /-- The class labels in G/K respect all integer relations of the columns.
 The final condition tests every integral representation of every site
 in the contracted box. In particular it tests all lifts of a coset. -/

@@ -17,12 +17,13 @@ open Finset
 variable {I J P G W : Type} [DecidableEq P] [Fintype I] [Fintype J]
   [AddCommGroup G] [AddCommGroup W]
 
-theorem fractional_packets {p k n B D : ℕ} (hp : p.Prime) (hn : n = p^k)
+theorem fractional_packets_of_cancel {p k n B D : ℕ} (hp : p.Prime) (hn : n = p^k)
     {η : ℝ} (hη : 0 < η) (hD : (2 * 10^114 + 1 : ℝ) ≤ η * D) (hb : D^2 * B ≤ n)
-    (a : P → G) (π : G →+ ZMod n × ZMod n × ZMod n) (q : G →+ W)
-    (hsmall : Nat.card (q.ker.map π) ≤ B*n) (hinj : ∀ x ∈ q.ker, π x = 0 → x = 0)
-    (C : I → Finset P) (hd : Pairwise (Function.onFun Disjoint C)) (c : I → W)
-    (hc : ∀ i, ∀ x ∈ C i, q (a x) = c i)
+    (a : P → G) (π : G →+ ZMod n × ZMod n × ZMod n) (H : AddSubgroup G)
+    (hsmall : Nat.card (H.map π) ≤ B*n) (hinj : ∀ x ∈ H, π x = 0 → x = 0)
+    (C : I → Finset P) (hd : Pairwise (Function.onFun Disjoint C))
+    (v : P → W) (hcancel : ∀ T ⊆ univ.biUnion C, ∑ p ∈ T, v p = 0 → ∑ p ∈ T, a p ∈ H) (c : I → W)
+    (hc : ∀ i, ∀ x ∈ C i, v x = c i)
     (d : J → I → ℕ) (hne : ∀ j, ∃ i, 0 < d j i) (hz : ∀ j, ∑ i, d j i • c i = 0)
     (w : J → ℝ) (hw : ∀ j, 0 ≤ w j)
     (hs : ∀ i, (n:ℝ) * (∑ j, w j * d j i) ≤ (C i).card)
@@ -52,13 +53,12 @@ theorem fractional_packets {p k n B D : ℕ} (hp : p.Prime) (hn : n = p^k)
       (Nat.cast_nonneg _)
   obtain ⟨E,hdis,hsub,hpos,hsum⟩ := allocate C hd (fun l : L => d l.1) hcL
   let b (l : L) := ∑ x ∈ E l, a x
-  have hmem (l : L) : b l ∈ q.ker := by
-    rw [AddMonoidHom.mem_ker]
-    unfold b
-    rw [map_sum,hsum (fun i => q (a i)) c hc,hz]
+  have hmem (l : L) : b l ∈ H := by
+    apply hcancel _ (hsub l)
+    rw [hsum v c hc,hz]
   have pack : Packs (π ∘ b) univ 1 := by
     by_contra hf
-    have h := (subgroup_density hp hn hη hD (q.ker.map π) _ _
+    have h := (subgroup_density hp hn hη hD (H.map π) _ _
       (fun l _ => ⟨_,hmem l,rfl⟩) le_rfl hf).1 (by simpa using hcard)
     exact h.not_ge ((Nat.mul_le_mul_left _ hsmall).trans (by
       rw [← mul_assoc,pow_two n]; exact Nat.mul_le_mul_right _ hb))
@@ -67,6 +67,22 @@ theorem fractional_packets {p k n B D : ℕ} (hp : p.Prime) (hn : n = p^k)
   refine ⟨(F 0).biUnion E,biUnion_subset.mpr fun j _ => hsub j,
     hne'.biUnion (fun l _ => hpos l (hne _)),?_⟩
   rw [sum_biUnion (show (↑(F 0) : Set L).PairwiseDisjoint E from fun _ _ _ _ h => hdis h)]
-  exact hinj _ (q.ker.sum_mem fun j _ => hmem j) (by rw [map_sum]; exact he)
+  exact hinj _ (H.sum_mem fun j _ => hmem j) (by rw [map_sum]; exact he)
+
+theorem fractional_packets {p k n B D : ℕ} (hp : p.Prime) (hn : n = p^k)
+    {η : ℝ} (hη : 0 < η) (hD : (2 * 10^114 + 1 : ℝ) ≤ η * D) (hb : D^2 * B ≤ n)
+    (a : P → G) (π : G →+ ZMod n × ZMod n × ZMod n) (q : G →+ W)
+    (hsmall : Nat.card (q.ker.map π) ≤ B*n) (hinj : ∀ x ∈ q.ker, π x = 0 → x = 0)
+    (C : I → Finset P) (hd : Pairwise (Function.onFun Disjoint C)) (c : I → W)
+    (hc : ∀ i, ∀ x ∈ C i, q (a x) = c i)
+    (d : J → I → ℕ) (hne : ∀ j, ∃ i, 0 < d j i) (hz : ∀ j, ∑ i, d j i • c i = 0)
+    (w : J → ℝ) (hw : ∀ j, 0 ≤ w j)
+    (hs : ∀ i, (n:ℝ) * (∑ j, w j * d j i) ≤ (C i).card)
+    (ht : (1+η)*n + Fintype.card J < (n:ℝ) * ∑ j, w j) :
+    ∃ T ⊆ univ.biUnion C, T.Nonempty ∧ ∑ x ∈ T, a x = 0 := by
+  apply fractional_packets_of_cancel hp hn hη hD hb a π q.ker hsmall hinj C hd (q ∘ a) _ c hc d hne hz w hw hs ht
+  intro T _ hz'
+  rw [AddMonoidHom.mem_ker,map_sum]
+  exact hz'
 
 end UniformCount

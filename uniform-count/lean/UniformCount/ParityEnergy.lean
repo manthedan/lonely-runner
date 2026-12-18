@@ -48,7 +48,7 @@ theorem midpoint (x y : XYZ) (h : parity x = parity y) :
 
 variable {y : I → XYZ} {w : I → ℝ} {v : J → XYZ} {b : ℝ}
 
-private theorem replace_two [DecidableEq J] {A : Type} [AddCommGroup A] {i j : J} (h : i ≠ j)
+theorem replace_two [DecidableEq J] {A : Type} [AddCommGroup A] {i j : J} (h : i ≠ j)
     (f g : J → A) (he : ∀ k, k ≠ i → k ≠ j → g k = f k) :
     (∑ k, g k) + (f i+f j) = (∑ k, f k) + (g i+g j) := by
   let S := (univ.erase i).erase j

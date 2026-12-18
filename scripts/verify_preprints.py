@@ -20,6 +20,23 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "positive-grid/check_common.py": ([], [
+        "10 boxes, 256 selectors, 1459 profile rectangles",
+        "372 integer tests per selector, 600 global controls",
+        "minimum global control 1887852583193/6400000000000000",
+    ]),
+    "positive-grid/check_entropy.py": ([], [
+        "Entropy splits 3002 rare violations 37",
+        "Divisibility tables 53129 pairwise independent 678 with shared probability in (0,1) 8",
+        "Prefix and record transitions 25920",
+        "Prime-power box tests 3360 crossing heights 347648",
+        "Distinct-center subgrid and projection tests 4356",
+    ]),
+    "positive-grid/check_volume.py": ([], [
+        "Primitive speed triples 235 determinant vectors 2593",
+        "Divisor enlargements 69120",
+        "Coefficient lattices by rank 6184 6452 2064 residue progressions 4188",
+    ]),
     "projected-hits/check_projection.py": ([], [
         "Projected numerator classes 142527",
         "Projected centers after election 143777",

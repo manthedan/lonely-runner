@@ -9,6 +9,17 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "positive-grid/basic.md",
+    "positive-grid/common.md",
+    "positive-grid/crossing.md",
+    "positive-grid/entropy.md",
+    "positive-grid/inputs.md",
+    "positive-grid/mixed.md",
+    "positive-grid/profiles.md",
+    "positive-grid/sparse.md",
+    "positive-grid/turnover.md",
+    "positive-grid/volume.md",
+    "positive-grid/widths.md",
     "projected-hits/cuts.md",
     "projected-hits/intervals.md",
     "projected-hits/projection.md",

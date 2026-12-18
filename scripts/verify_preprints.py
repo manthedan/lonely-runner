@@ -20,6 +20,23 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "plane-products/check_formal.py": ([], [
+        "Prime, special height, terms in addition and prime series 2 2 11 5",
+        "Prime, special height, terms in addition and prime series 2 3 37 9",
+        "Prime, special height, terms in addition and prime series 2 4 137 17",
+        "Prime, special height, terms in addition and prime series 3 2 28 6",
+        "Prime, special height, terms in addition and prime series 3 3 202 15",
+        "Prime, special height, terms in addition and prime series 5 2 108 8",
+    ]),
+    "plane-products/check_local.py": ([], [
+        "Local products checked 1615",
+        "Grid comparisons, including repeated reduced forms 1152 885",
+    ]),
+    "plane-products/check_products.py": ([], [
+        "Homogeneous products, equalities 6565 3116",
+        "Weighted products, cells, noncyclic rank comparisons 320 200480 120",
+        "Sharp examples, cells 74 60813",
+    ]),
     "template-stability/check_spacing.py": ([], [
         "Minimum products verified 79990, prime pairs 859386",
         "Smaller minimum by a factor of five at [(26, 2), (27, 2)]",

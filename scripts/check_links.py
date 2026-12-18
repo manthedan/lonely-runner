@@ -9,6 +9,17 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "valuation-profiles/affine.md",
+    "valuation-profiles/next.md",
+    "valuation-profiles/profiles.md",
+    "valuation-profiles/shifts.md",
+    "sparse-height/comparison.md",
+    "sparse-height/forcing.md",
+    "sparse-height/nonlinear.md",
+    "sparse-height/orthogonal.md",
+    "sparse-height/rank.md",
+    "sparse-height/spread.md",
+    "simultaneous-roots/lift.md",
     "bounded-tilt/proof.md",
     "tilt-frame/centers.md",
     "tilt-frame/cutoff.md",

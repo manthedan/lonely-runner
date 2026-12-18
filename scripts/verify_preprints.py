@@ -20,6 +20,40 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "valuation-profiles/check_affine_cells.py": ([], [
+        "eligibility comparisons 37080",
+        "retained winner comparisons 10218",
+        "untested smaller winners 144",
+        "moving-shift lifts 10368",
+        "column lift fractions 84000",
+        "joint discrepancy variances 100",
+    ]),
+    "valuation-profiles/check_profiles.py": ([], [
+        "pulled-center tests 6288",
+        "nonempty low-valuation orbits 5294",
+        "ordered threshold partitions 1600",
+        "projection cuts and component variances 256",
+    ]),
+    "sparse-height/check_bounds.py": ([], [
+        "Ten-position nonlinear threshold 2520077756038971/930685580000000",
+        "Growing degree margin 43558553498233137400648693/1135677012988071996649481250000",
+        "Final margin 585123960850449522749722301/567838506494035998324740625000",
+        "Weighted cutoff 135137/50000",
+    ]),
+    "sparse-height/check_modules.py": ([], [
+        "Module covers 2592",
+        "Leave-one-out tests 60",
+        "Congruence checks 25284",
+    ]),
+    "simultaneous-roots/check_lift.py": ([], [
+        "7 positions 1843278661/619634649",
+        "8 positions 2481544970831731/879752233213599",
+        "10 positions 4945771969/1819449764",
+        "Short schedule margin 160974784260881267134234087/89834474504984202821900152435",
+        "Slope 9085416103904575973195850000/2750727325011546637641325811",
+        "Weighted cutoff 27027/10000",
+        "Extensions with a deficient union 817",
+    ]),
     "bounded-tilt/check_transport.py": ([], [
         "1050 weighted valuation atoms",
         "6480 weighted shift and Taylor comparisons",

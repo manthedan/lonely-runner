@@ -20,6 +20,25 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "template-stability/check_spacing.py": ([], [
+        "Minimum products verified 79990, prime pairs 859386",
+        "Smaller minimum by a factor of five at [(26, 2), (27, 2)]",
+    ]),
+    "template-stability/check_template.py": ([], [
+        "Examples with the square bound 180, exact covers 12",
+        "Disjoint windows 16870, exclusions of later insertions 22479",
+        "Nonzero costs for rational insertions 24684",
+        "Prime product interpolations 27",
+    ]),
+    "line-blocking/check_blocking.py": ([], [
+        "plane 3 directions 2 families 49 covers 0 min None",
+        "plane 5 directions 2 families 961 covers 0 min None",
+        "plane 5 directions 3 families 29791 covers 1725 min 9",
+        "plane 5 directions 4 families 923521 covers 212450 min 8",
+        "fiber 3 shifts 2187 plane samples 324 pairs 54",
+        "fiber 5 shifts 78125 plane samples 2500 pairs 500",
+        "fiber 7 shifts 823543 plane samples 9604 pairs 2058",
+    ]),
     "averaged-shifts/check_averages.py": ([], [
         "coefficient ranks 200 one omitted variable 4542 higher multiplicity 6822",
         "window substitutions 12745 reverse 504 intersection bounds 7776",

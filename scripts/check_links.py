@@ -9,6 +9,12 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "template-stability/inverse.md",
+    "template-stability/scales.md",
+    "template-stability/sieve.md",
+    "template-stability/spacing.md",
+    "line-blocking/fibers.md",
+    "line-blocking/finite.md",
     "averaged-shifts/application.md",
     "averaged-shifts/flows.md",
     "averaged-shifts/maximal.md",

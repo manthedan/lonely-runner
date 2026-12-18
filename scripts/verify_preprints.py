@@ -20,6 +20,16 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "four-thirds/check_exponents.py": ([], [
+        "Affine certificates 7, coefficient tests 49",
+    ]),
+    "four-thirds/check_families.py": ([], [
+        "Length tests 71961 rank one 44008 rank two allowed 4868",
+        "Weighted graphs 24 cells 33438 edges 779450 selected bands 881",
+    ]),
+    "four-thirds/check_raw.py": ([], [
+        "Moduli 35, pieces 717, phase sums 7459, permutations 47137",
+    ]),
     "below-four/check_finite.py": ([], [
         "Overlap tests 322 ordered near pairs 12432",
         "Exponent tests 58905 endpoint equalities 33",

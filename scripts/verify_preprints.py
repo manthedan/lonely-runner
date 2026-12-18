@@ -20,6 +20,28 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "fiber-mean/check_local.py": ([], [
+        "accepted boxes 585 273 180 166 191 160 117 85 126 47",
+        "total 1930",
+    ]),
+    "fiber-mean/check_prices.py": ([], [
+        "116 integer inequalities",
+        "59 price vectors",
+        "largest exterior excess -49661/8000000",
+        "smallest mean margin 1927/1280000",
+    ]),
+    "projective-tail/check_projective.py": ([], [
+        "247 polar polygons, 988 direction prices",
+        "8100 subsets of the projective plane with at least three points",
+        "8127 size pairs for the triple inequality",
+    ]),
+    "clock-cells/check_cells.py": ([], [
+        "anchor reductions 315392",
+        "divisor losses 1792",
+        "valuation orbits 990",
+        "simultaneous shifts 4953",
+        "missing companion lifts 4",
+    ]),
     "escaping-fiber/check_groups.py": ([], [
         "3264 overlap identities and 688176 matched pulled centers",
         "7564 valuation shifts and 2480 geometric overlap identities",

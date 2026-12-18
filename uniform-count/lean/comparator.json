@@ -14,6 +14,12 @@
     "UniformCount.kernel_sums_prime_kernel",
     "UniformCount.exchange_growth",
     "UniformCount.exchange_exponent",
+    "UniformCount.plane_disjoint",
+    "UniformCount.box_disjoint",
+    "UniformCount.first_vector_projection",
+    "UniformCount.class_lift_concentration",
+    "UniformCount.supported_selection_line",
+    "UniformCount.translated_planar_long",
     "UniformCount.kernel_sums_exact_sequence_of_projection",
     "UniformCount.davenport_uniform_asymptotic_of_projection"
   ],

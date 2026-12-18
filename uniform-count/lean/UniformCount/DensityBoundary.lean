@@ -15,7 +15,7 @@ namespace UniformCount
 open Finset
 variable {G ι : Type} [AddCommGroup G] [DecidableEq G]
 
-private theorem boundary_add (Y : Finset G) (x z : G) :
+theorem boundary_add (Y : Finset G) (x z : G) :
     (Y.filter fun y => y + (x + z) ∉ Y).card ≤
       (Y.filter fun y => y + x ∉ Y).card + (Y.filter fun y => y + z ∉ Y).card := by
   let U := Y.filter fun y => y + (x + z) ∉ Y

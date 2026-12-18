@@ -28,34 +28,88 @@ positions. Witness sets for different marks may overlap.
 | `kernel_sums_prime_kernel` | With $n=p^k$ and kernel order $p$, length $(m+2)n-2$ suffices for zero or $m$ marks, including nonsplit extensions. |
 | `exchange_growth` | A translate of the subset sums of $m$ shifts outside the $(m-1)!$-torsion contains at least $m$ elements. |
 | `exchange_exponent` | The pair, triple and generator comparisons in the exchange argument imply annihilation by $b$ on the kernel and by $bn$ on the generated subgroup. |
+| `plane_disjoint` | For $b\mid c$, at least $b+lc-1$ positions over $C_b\oplus C_c$ force $l$ disjoint nonempty zero sums. |
+| `box_disjoint` | For $a\mid b\mid c$, the threshold $B(a-1)+1+b+lc-2a$ suffices in rank three. |
+| `first_vector_projection` | Over sufficiently large prime-power cubes, a list of length at least $(m+2)n$ with neither a zero of length at most $n$ nor $m$ disjoint zeros admits a first row of bounded index and height after any prescribed positive fractional loss. |
+| `class_lift_concentration` | If a vector zero uses more than $m$ entries of a single vector class and leaves at least $m$ unused, then outside at most $2m$ exceptions its lifts agree after multiplication by $(m-1)!$, provided fewer than $m$ marks are allowed. |
+| `supported_selection_line` | On the line, total weight above $m$ forces zero or $m$ marks, even with all real counts strictly positive. |
+| `translated_planar_long` | With horizontal color of order $s$, horizontal mass above $s$ and off-line mass above $m$, every open translate has at least $\min(ms,|G|)$ colors for an onto coloring. |
 
-## What remains for Wave 2
+## Remaining boundary after the first projection
 
-[PaperIndex.lean](UniformCount/PaperIndex.lean) records the single remaining
-input `ProjectionInput`. Its field is precisely the common hypothesis of
+[PaperIndex.lean](UniformCount/PaperIndex.lean) retains the original
+`ProjectionInput`. [RowReduction.lean](UniformCount/RowReduction.lean)
+proves `projection_of_row` and [PaperIndex.lean](UniformCount/PaperIndex.lean)
+assembles `projectionInput_of_row`. The two exported reductions
 `kernel_sums_exact_sequence_of_projection` and
-`davenport_uniform_asymptotic_of_projection`. The conclusion of each has
-one threshold depending only on the positive real error tolerance. In
-particular it is uniform over unbounded $q$, with no coprimality condition.
+`davenport_uniform_asymptotic_of_projection` now require only
+[`RowCase m`](UniformCount/Defs.lean) for $2\le m<B$. Both conclusions
+have one threshold depending on the real error tolerance alone, uniform
+over unbounded $q$ with no coprimality restriction.
 
-For each fixed $2\le m<B$, [ProjectionCase](UniformCount/Defs.lean)
-asks to exclude a specific configuration for all sufficiently large
-$n=p^k$ and every $q\ge m$ with $q\ne p$. This allows other multiples
-of $p$. The length is greater than $(m+2+\varepsilon)n$. Every nonempty
-projected zero has more than $(1+\varepsilon/2)n$ positions. Exactly
-$m-1$ marks occur, none zero. Their translation stabilizer is trivial
-and every mark survives every deletion of up to $(1+\varepsilon/2)n$
-positions. These properties follow from the smaller counts in
-[Induction.lean](UniformCount/Induction.lean).
+For fixed $m$ and $\varepsilon>0$, choose a loss denominator $L\ge1$.
+For **every** integer row bound $H\ge2$, a threshold may depend on
+$m,\varepsilon,L,H$. Above it, exclude the following configuration.
 
-The outstanding work includes the small-subgroup estimates and projection
-construction in [Groups](https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/uniform-count/groups.md),
-the disjoint pools and Fourier argument in [Projection](https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/uniform-count/projection.md),
-and the full-rank and planar arguments in [Limits](https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/uniform-count/limits.md).
-These use [supported cyclic selection](https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/cyclic-selection/README.md)
-and [translated planar counts](https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/cyclic-colors/README.md).
+* The modulus is $n=p^k$, with $q\ge m$ and $q\ne p$ (other multiples
+  of $p$ are allowed). A tuple in an exact extension has length
+  $r>(m+2+\varepsilon)n$. All nonempty vector zeros have more than
+  $(1+\varepsilon/2)n$ positions.
+* Exactly $m-1$ marks occur. They avoid zero, have trivial translation
+  stabilizer, and all survive every deletion of at most
+  $(1+\varepsilon/2)n$ positions.
+* On some $S$ with $L(r-|S|)\le r$, a homomorphism $f:C_n^3\to C_n$
+  has $n\le H|\operatorname{im} f|$ and every $f(\pi(a_i))$ for
+  $i\in S$ has a signed representative of absolute value at most $H$.
 
-## Proof details
+The first two conditions come from [Induction.lean](UniformCount/Induction.lean).
+The last condition is now proved for **any** requested $L$ with $H$
+depending only on $m,L$. Its quantifier order lets the residual argument
+choose $L$ before it sees $H$.
+
+## Wave 2 proof map
+
+* [PlanePacking.lean](UniformCount/PlanePacking.lean) proves the prime
+  short-zero lemma and inducts on the smaller modulus.
+  [BoxPacking.lean](UniformCount/BoxPacking.lean) uses disjoint Alon–Dubiner
+  packets. [CubeFactors.lean](UniformCount/CubeFactors.lean) splits off
+  successive coordinates of maximal image order at prime powers.
+  [SmallSubgroup.lean](UniformCount/SmallSubgroup.lean) gives the quadratic
+  and cubic size lower bounds of Groups §1 quantitatively.
+* [PoolGrowth.lean](UniformCount/PoolGrowth.lean) proves a cover, descent
+  or new row given robust generation and a valid exchange budget.
+  [DigitGrowth.lean](UniformCount/DigitGrowth.lean) groups digit lengths
+  until their product reaches the truncation scale.
+  [FourierProjection.lean](UniformCount/FourierProjection.lean) controls
+  exceptional weight using translation boundaries. [ExtendRow.lean](UniformCount/ExtendRow.lean)
+  uses finite duality to extend the reduced character.
+  [FirstProjection.lean](UniformCount/FirstProjection.lean) iterates the
+  test on actual subgroups. In dimension zero, a covering pool cancels
+  one unused position, giving a short zero.
+* [PoolBound.lean](UniformCount/PoolBound.lean) proves Projection (4) for
+  labeled covering pools given a fillable site. It includes the disjoint
+  configuration deletion and permits all subsequent subgroups.
+* [FullRank.lean](UniformCount/FullRank.lean) proves the fixed-support
+  rounding step given integral relations spanning the real correction,
+  sufficient slack, and mark containment for feasible counts. Its bound
+  is independent of the integral representative. [LiftConcentration.lean](UniformCount/LiftConcentration.lean)
+  supplies the exceptional-lift bound. [LineSites.lean](UniformCount/LineSites.lean)
+  and [PlanarSlices.lean](UniformCount/PlanarSlices.lean) give the
+  one-dimensional coset count and the long-slice planar result.
+
+**Still open.** In dimensions one and two the available exchanges must
+be constructed from the class relations. The current proof does not
+derive the lattice incidence and filling hypotheses, or carry out the
+higher-stage refinement and loss accounting. The general supported
+selection and translated planar theorems are missing, including the
+rank-three parity and moment arguments. The fixed-support lemmas still
+need the full-rank limit construction, and the planar proof needs the
+moving-lattice reduction, boundary cases and final packet argument.
+See [Groups](../groups.md), [Projection](../projection.md), [Limits](../limits.md),
+[cyclic selection](../../cyclic-selection/README.md) and
+[translated colors](../../cyclic-colors/README.md).
+
+## Other proof details
 
 * [Carry.lean](UniformCount/Carry.lean) lifts each coordinate generator.
   On a projected zero, the binomial coefficient of order $p^k$ recovers
@@ -87,12 +141,16 @@ lake env lean --run CheckSignatures.lean
 lake env lean CheckAxioms.lean
 ```
 
-The only expected warnings are the 14 deliberate placeholders in the
+The only expected warnings are the 20 deliberate placeholders in the
 Mathlib-only [Challenge.lean](Challenge.lean). The signature check loads
-separate environments, checks all 14 theorem types and four definition
+separate environments, checks all 20 theorem types and five definition
 bodies, and rejects a solution importing the challenge. The Comparator
-configuration keeps `definition_names` empty. A blind review of the final
-challenge recovered the same uniform quantifiers and conditional scope.
+configuration keeps `definition_names` empty. A fresh Lean process loaded
+the challenge without the solution, checked both uniform conclusions
+against explicit types and checked the definitions of the counting
+predicate and Davenport constant. It also verified existence of split
+extensions at all positive orders and lengths above the threshold.
+This was an automated statement audit.
 
 With matching LeanExport and Nanoda executables on the path, run
 
@@ -114,4 +172,6 @@ JSON
 lake env nanoda_bin .lake/nanoda.json
 ```
 
-The independent check covered 38,391 declarations with zero errors.
+The independent check covered 45,864 declarations with zero errors.
+Adding `UniformCount.Switch.pool_bound` and `UniformCount.full_rank_round`
+to the export list checked 45,932 declarations with zero errors.

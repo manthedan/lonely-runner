@@ -13,10 +13,10 @@ variable {p : ℕ} [Fact p.Prime] {G ι : Type} [AddCommGroup G] [Fintype G] [De
 
 namespace Expansion
 
-private noncomputable def mass (Y : Finset G) (ψ : AddChar G ℂ) : ℝ :=
+@[expose] noncomputable def mass (Y : Finset G) (ψ : AddChar G ℂ) : ℝ :=
   ‖∑ y ∈ Y, ψ y‖ ^ 2
 
-private theorem stay_count (Y : Finset G) (t : G) :
+theorem stay_count (Y : Finset G) (t : G) :
     ∑ ψ : AddChar G ℂ, mass Y ψ * (ψ t).re =
       ((Y.filter fun y => y + t ∈ Y).card : ℝ) * Fintype.card G := by
   simp only [mass, correlation Y (fun x => x)]
@@ -29,7 +29,7 @@ private theorem stay_count (Y : Finset G) (t : G) :
     split <;> simp
   simp_rw [h, ← sum_filter, sum_const, nsmul_eq_mul]
 
-private theorem mass_sum (Y : Finset G) :
+theorem mass_sum (Y : Finset G) :
     ∑ ψ : AddChar G ℂ, mass Y ψ = (Y.card : ℝ) * Fintype.card G := by
   simpa using stay_count Y 0
 

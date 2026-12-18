@@ -14,5 +14,11 @@ import Solution
 #print axioms UniformCount.kernel_sums_prime_kernel
 #print axioms UniformCount.exchange_growth
 #print axioms UniformCount.exchange_exponent
+#print axioms UniformCount.plane_disjoint
+#print axioms UniformCount.box_disjoint
+#print axioms UniformCount.first_vector_projection
+#print axioms UniformCount.class_lift_concentration
+#print axioms UniformCount.supported_selection_line
+#print axioms UniformCount.translated_planar_long
 #print axioms UniformCount.kernel_sums_exact_sequence_of_projection
 #print axioms UniformCount.davenport_uniform_asymptotic_of_projection

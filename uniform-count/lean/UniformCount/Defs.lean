@@ -45,4 +45,25 @@ def ProjectionCase (m : ℕ) : Prop :=
       (∀ U : Finset (Fin r), (r : ℝ) - U.card ≤ (1 + ε/2) * n →
         ∀ c ∈ A, ∃ s ⊆ U, s.Nonempty ∧ ∑ i ∈ s, a i = ι c) → False
 
+/-- Exclusion after the first projection. The loss tolerance 1/L is chosen
+before the row bound B. The threshold may depend on both, but never on q. -/
+def RowCase (m : ℕ) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ L : ℕ, 1 ≤ L ∧ ∀ B : ℕ, 2 ≤ B →
+    ∃ N : ℕ, ∀ (p k : ℕ), p.Prime → N ≤ p^k →
+    let n := p^k
+    ∀ (q : ℕ), m ≤ q → q ≠ p → ∀ (G : Type) [AddCommGroup G] [Finite G]
+      (ι : ZMod q →+ G) (π : G →+ ZMod n × ZMod n × ZMod n),
+      Function.Injective ι → Function.Surjective π → π.ker = ι.range →
+      ∀ (r : ℕ) (a : Fin r → G), (m + 2 + ε) * n < (r : ℝ) →
+      (∀ s : Finset (Fin r), s.Nonempty → ∑ i ∈ s, π (a i) = 0 →
+        (1 + ε/2) * n < (s.card : ℝ)) →
+      ∀ A : Finset (ZMod q), A.card = m-1 → 0 ∉ A →
+      (∀ x, (∀ c ∈ A, c + x ∈ A) → x = 0) →
+      (∀ c, (∃ s : Finset (Fin r), s.Nonempty ∧ ∑ i ∈ s, a i = ι c) → c ∈ A) →
+      (∀ U : Finset (Fin r), (r : ℝ) - U.card ≤ (1 + ε/2) * n →
+        ∀ c ∈ A, ∃ s ⊆ U, s.Nonempty ∧ ∑ i ∈ s, a i = ι c) →
+      ∀ S : Finset (Fin r), L*(r-S.card) ≤ r →
+      ∀ f : ZMod n × ZMod n × ZMod n →+ ZMod n, n ≤ B * Nat.card f.range →
+        (∀ i ∈ S, ∃ t : ℤ, f (π (a i)) = t ∧ t.natAbs ≤ B) → False
+
 end UniformCount

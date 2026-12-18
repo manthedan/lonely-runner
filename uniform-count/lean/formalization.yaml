@@ -1,11 +1,12 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: Uniform kernel sums and the rank-three Davenport constant, first stage
+  name: Uniform kernel sums and the rank-three Davenport constant, first projection
   description: >-
     Sharpness, uniform linear bounds, the one-mark asymptotic count, the exact
-    prime-kernel count at powers of that prime, and a reduction of both
-    general asymptotic statements to a fixed-count projection problem.
+    prime-kernel count at powers of that prime, multiwise subgroup bounds,
+    disjoint exchange and Fourier estimates, the first projection stage,
+    and reductions of the two general asymptotic statements to RowCase.
   authors: ["Daniel Dubats"]
   responsible_maintainers: ["Daniel Dubats"]
   license: MIT
@@ -17,24 +18,27 @@ sources:
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/uniform-count/README.md
     relationship: formalizes
-    note: Partial formalization. The unrestricted results still require ProjectionCase.
+    note: Partial formalization. The unrestricted results still require RowCase.
   - title: Supported cyclic marks and the rank-three Davenport constant
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/cyclic-selection/README.md
-    relationship: background
+    relationship: formalizes
+    note: Only the rank-one supported selection result is proved here.
   - title: Cyclic colors in translated lattice boxes
     type: paper
     location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/cyclic-colors/README.md
-    relationship: background
+    relationship: formalizes
+    note: Partial result for long horizontal slices in rank two.
 related_formalizations:
   - id: https://github.com/manthedan/lonely-runner/tree/31be2205ece1d880a08ac7554599544f142490cd/rank-three/lean
     relationship: adapts
     note: Local adaptations of the Davenport basics, Boolean degree and prime Alon–Dubiner proofs.
 status:
   scope: >-
-    Twelve results have no projection hypothesis. Two reductions assume
-    the residual exclusion ProjectionCase for each m from 2 through
-    2 times 10^114 minus 1. Its proof is open in this development.
+    Eighteen results have no projection hypothesis. Both general reductions
+    assume RowCase for each m from 2 through 2 times 10^114 minus 1. This
+    excludes only configurations admitting a first row of bounded index
+    and height after a prescribed fractional loss. It remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -99,6 +103,36 @@ status:
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
+    - declaration: UniformCount.plane_disjoint
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.box_disjoint
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.first_vector_projection
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.class_lift_concentration
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.supported_selection_line
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.translated_planar_long
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
     - declaration: UniformCount.kernel_sums_exact_sequence_of_projection
       file: Solution.lean
       sorry_count: 0
@@ -114,21 +148,22 @@ automation:
     - method: agent
       models: [gpt-6.3-astra]
       framework: Codex
-      tool_setup: Lean and Mathlib v4.37.0, parallel proof development, blind statement review, LeanExport and Nanoda.
+      tool_setup: Lean and Mathlib v4.37.0, statement and signature checks, LeanExport and Nanoda.
   spend_usd: not tracked
 fidelity:
   divergences: >-
     The proof passes through large prime-power divisors using disjoint
     blocks and pullbacks. A binomial carry polynomial treats the case
-    of kernel order p over a cube of exponent p^k. The remaining
-    projection hypothesis is explicit in the two general reductions.
+    of kernel order p over a cube of exponent p^k. The digit growth
+    proof groups relative orders using integer products. The first row
+    is proved directly from the absence of short zeros and disjoint
+    packets. The higher projection and lattice arguments are incomplete.
 review:
-  status: agent-reviewed
+  status: self-assessed
   notes: >-
-    A fresh-context reviewer read only Challenge.lean and reconstructed
-    the quantifiers, strict inequalities, boundary cases and scope of
-    the projection hypothesis. Local signature checks compare all
-    theorem types and definition bodies across separate environments.
+    The Wave 1 challenge received a fresh-context review. The revised
+    challenge has a separate Lean statement check and local signature checks
+    comparing all theorem types and definition bodies across environments.
 alignment:
   namespace: UniformCount
   statements:
@@ -137,14 +172,32 @@ alignment:
       status: proved
     - source: Theorem 1
       lean: UniformCount.davenport_uniform_asymptotic_of_projection
-      status: conditional on ProjectionCase
+      status: conditional on RowCase
     - source: Theorem 2
       lean: UniformCount.kernel_sums_exact_sequence_of_projection
-      status: conditional on ProjectionCase
+      status: conditional on RowCase
     - source: Theorem 2 at m = 1
       lean: UniformCount.kernel_sums_one
       status: proved
     - source: Theorem 1 at q = 1
       lean: UniformCount.davenport_cube
       status: proved
+    - source: Groups Section 1, equation (1), rank two
+      lean: UniformCount.plane_disjoint
+      status: proved
+    - source: Groups Section 1, equation (1), rank three
+      lean: UniformCount.box_disjoint
+      status: proved with an explicit constant
+    - source: Projection Sections 3 to 5, dimension zero
+      lean: UniformCount.first_vector_projection
+      status: proved
+    - source: Limits Section 6, exceptional lifts
+      lean: UniformCount.class_lift_concentration
+      status: proved
+    - source: Supported lattice theorem in rank one
+      lean: UniformCount.supported_selection_line
+      status: proved
+    - source: Translated planar count for long horizontal slices
+      lean: UniformCount.translated_planar_long
+      status: proved in this special case
 acknowledgements: Lean and Mathlib contributors.

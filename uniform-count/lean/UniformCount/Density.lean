@@ -14,9 +14,9 @@ public section
 namespace UniformCount
 open Finset Module
 
-private theorem growth_budget {x d a b : ℕ} (hx : 1 ≤ x) (hd : d ≤ 3)
-    (ha : x ^ d ≤ 2 * 100 ^ d * a) (hb : 7 * a ≤ x * b) :
-    (x + 1) ^ d ≤ 2 * 100 ^ d * (a + b) := by
+theorem growth_budget {x d a b : ℕ} (C : ℕ) (hx : 1 ≤ x) (hd : d ≤ 3)
+    (ha : x ^ d ≤ C * a) (hb : 7 * a ≤ x * b) :
+    (x + 1) ^ d ≤ C * (a + b) := by
   have hpow : x * (x + 1) ^ d ≤ (x + 7) * x ^ d := by
     have h₁ : x ≤ x * x := Nat.le_mul_of_pos_left _ hx
     have h₂ : x * x ≤ x * x * x := Nat.le_mul_of_pos_right _ hx
@@ -24,9 +24,9 @@ private theorem growth_budget {x d a b : ℕ} (hx : 1 ≤ x) (hd : d ≤ 3)
   apply Nat.le_of_mul_le_mul_left _ hx
   calc
     _ ≤ (x + 7) * x ^ d := hpow
-    _ ≤ (x + 7) * (2 * 100 ^ d * a) := Nat.mul_le_mul_left _ ha
-    _ = 2 * 100 ^ d * (x * a + 7 * a) := by ring
-    _ ≤ 2 * 100 ^ d * (x * a + x * b) :=
+    _ ≤ (x + 7) * (C * a) := Nat.mul_le_mul_left _ ha
+    _ = C * (x * a + 7 * a) := by ring
+    _ ≤ C * (x * a + x * b) :=
       Nat.mul_le_mul_left _ (Nat.add_le_add_left hb _)
     _ = _ := by ring
 
@@ -79,7 +79,7 @@ private theorem construct_sums (hp : 10000 ≤ p) (hd : finrank (ZMod p) G ≤ 3
       omega
     · rw [show m.succ + 100 = m + 100 + 1 by omega]
       apply le_trans _ (Nat.mul_le_mul_left _ (grow_pair a T k hit hjt))
-      apply growth_budget (by omega) hd hcard
+      apply growth_budget _ (by omega) hd hcard
       apply (Nat.mul_le_mul_left 7 hshift.le).trans
       rw [← Nat.mul_assoc]
       exact Nat.mul_le_mul_right _ (by unfold t; omega)

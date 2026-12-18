@@ -1,0 +1,10 @@
+check_groups.py
+28 smooth multipliers, 681 open cells
+cost 86310817/240786000 > 179/500
+check_prices.py
+prices {'a': 625, 'c': 7, 'd': 5658, 'f': 73, 'h': 209, 'l': 179, 'p': 19, 'r': 3, 't': 25, 'u': 55, 'xl': 165, 'xt': 35, 'xu': 63}
+height 5, bins per unit 144, classes 24
+demand >= 108526406/1000000
+excess < 40401/1000000
+conditional lower bound >= 75337504/100000000
+target 94/125

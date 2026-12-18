@@ -20,6 +20,63 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "parity-grid/check_angles.cpp": ([], [
+        "203 tests, 21963 cells, 1517 positive leaves, integral <= 4399905 / 10000000000, margin >= 1806 / 1000000",
+        "191 tests, 13845 cells, 495 positive leaves, integral <= 1142539 / 10000000000, margin >= 6188 / 1000000",
+        "131 tests, 18079 cells, 546 positive leaves, integral <= 911099 / 10000000000, margin >= 1699 / 1000000",
+    ]),
+    "integral-covers/check_local.py": ([], [
+        "6208 split and 8736 inert tests, 452 failures of a unit test",
+        "16 instances requiring cross coefficients",
+        "5101 admissible parameters in a nonprincipal ideal",
+    ]),
+    "integral-covers/check_pencils.py": ([], [
+        "4221 coefficient evaluations, scale 25, 201 integral fibers",
+    ]),
+    "integral-covers/check_progressions.py": ([], [
+        "25814 systems, 14970 progressions, 23273 admissible residues",
+        "69 distinct split-prime ratios",
+    ]),
+    "surface-lifts/check_parameters.py": ([], [
+        "degree 1 orders 24 surface rank 4 full rank 4",
+        "degree 2 orders 24 surface rank 9 full rank 10",
+        "degree 3 orders 24 surface rank 16 full rank 20",
+        "degree 4 orders 24 surface rank 25 full rank 35",
+        "degree 1 orders 24 graph rank 8 free rank 8",
+        "degree 2 orders 24 graph rank 19 free rank 20",
+        "degree 3 orders 24 graph rank 36 free rank 40",
+    ]),
+    "surface-lifts/check_surface_blocks.py": ([], [
+        "four-slot generator minors 9240",
+        "dual integrality tests 814",
+        "pole-intersection matrices 40",
+        "ordinary-pair ranks [12, 24, 40, 60, 84, 112, 144]",
+    ]),
+    "surface-lifts/check_surface_gain.py": ([], [
+        "positive squares (x,y,z) [(1, 1, 1), (1, 1, 2), (1, 2, 2)]",
+        "ruling (a,y,q) [(1, 1, 1), (1, 1, 2), (2, 1, 1), (1, 1, 3), (3, 1, 1), (1, 2, 1), (1, 2, 2), (2, 2, 1), (1, 3, 1), (1, 3, 2), (2, 3, 1), (1, 4, 1), (1, 5, 1)]",
+        "D=8 average cost 1929/1024",
+        "D=8 squared margin 65063/9437184",
+        "D=8 rational gain at half 23/12",
+        "local-order comparisons 552",
+    ]),
+    "surface-lifts/check_tensor_line.py": ([], [
+        "quadratic interpolation 17296",
+        "content and Cramer divisions 2304 242272",
+        "parallel residue tests 34048",
+    ]),
+    "height-five/check_groups.py": ([], [
+        "28 smooth multipliers, 681 open cells",
+        "cost 86310817/240786000 > 179/500",
+    ]),
+    "height-five/check_prices.py": ([], [
+        "prices {'a': 625, 'c': 7, 'd': 5658, 'f': 73, 'h': 209, 'l': 179, 'p': 19, 'r': 3, 't': 25, 'u': 55, 'xl': 165, 'xt': 35, 'xu': 63}",
+        "height 5, bins per unit 144, classes 24",
+        "demand >= 108526406/1000000",
+        "excess < 40401/1000000",
+        "conditional lower bound >= 75337504/100000000",
+        "target 94/125",
+    ]),
     "boundary-drift/check_aperture.py": ([], [
         "106 angular profiles and 3544577 linear events passed",
         "Low-half coefficient at most 600723 per billion",
@@ -3122,7 +3179,8 @@ def run(name):
             if name == "primitive-differences/check.py":
                 args = [*args, "--native"]
         result = subprocess.run(
-            command + args, cwd=source.parent, text=True, stdout=subprocess.PIPE, check=False
+            command + args, cwd=source.parent, text=True, stdout=subprocess.PIPE, check=False,
+            input=source.with_name("angles.txt").read_text() if name == "parity-grid/check_angles.cpp" else None,
         )
         if result.returncode:
             print(result.stdout, file=sys.stderr)

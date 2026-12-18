@@ -20,6 +20,15 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "pair-counterexample/check_blocks.py": ([], [
+        "Gram tests 400 step pairs over 30030 residues",
+        "energies 23 lengths",
+        "arc family 55 denominators 2838 distinct of 5928 marks",
+    ]),
+    "pair-counterexample/check_counts.py": ([], [
+        "recurrence grids 25",
+        "rotation tests 130272 complete blocks 390240 prefixes",
+    ]),
     "cube-charts/check_descent.py": ([], [
         "Taylor identities 2, commutator tests 2401",
         "Cross-ratio derivatives 8750",

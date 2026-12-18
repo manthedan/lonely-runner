@@ -20,6 +20,17 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "grid-independence/check_core.py": ([], [
+        "Phase separation counts 6600",
+        "Translated phase counts 1620",
+        "Conditional projections 36 ordered pairs 1232928",
+    ]),
+    "grid-independence/check_shifts.py": ([], [
+        "Frame lift comparisons 10908",
+        "Raw repetitions, unit directions and parallel pairs 6660 14454 91109",
+        "Prime orientation comparisons 42",
+        "Information comparisons 45",
+    ]),
     "popular-shifts/check_ballot.py": ([], [
         "Direct jet and filtration counts 62",
         "j 5 n 377601942113 W 182064495171185 w0 57470226706112 w1 35422680149043 clip 43328403042169 pilot 23038690721046 tests 14",

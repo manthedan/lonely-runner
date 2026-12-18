@@ -1,0 +1,138 @@
+# Rational shifts of a marked grid
+
+[Main results and proof index](README.md)
+
+## 1. The limits
+
+In [the grid convention](../grid-lines/jitter.md#1-grid-observations) work in the phase $`\theta`$, uniform modulo $`N!`$, with
+
+```math
+M_N(\theta)(j,n)=(j/N,N(j\theta+n)).
+```
+
+Take a compactly supported continuous test in a local frame chart at any fixed principal level, multiplied by a product of bounded arbitrary horizontal marks at finitely many specified nonzero columns. The marks use the original horizontal indices, and can change with $`N`$. We allow finite linear combinations and limits approximable in mean square, with a common uniform bound on the tests and their approximations. All periods in a given test may be taken to divide a common fixed positive integer $`m`$.
+
+These tests include the hit and avoidance events for arbitrary subsets of $`[1,CN]\cap\mathbb Z`$ at any fixed $`C`$. Indeed exhaust the ordinary observation law by compact chart ranges and use a continuous partition on them. Only a fixed finite list of columns can enter the window on a compact range. Each real membership test has null boundary in the limiting law, so continuous approximation of the real factors and expansion of the avoidance product suffice. The approximations can stay between zero and one.
+
+**Rational mixing.** Given countably many such tests, pass to a common subsequence. For every fixed finite tuple of at least two tests, allowing repetitions, write $`F_{i,N}`$ for its entries and $`d(s)=\min_{i<j}\operatorname{den}(s_i-s_j)`$ for a tuple of rational shifts. Then
+
+```math
+\lim_{D\to\infty}
+  \sup_{\substack{s_i\in\mathbb Q\\ d(s)\ge D}}
+  \limsup_N
+  \left|\mathbb E_\theta\prod_i F_{i,N}(\theta+s_i)
+  -\prod_i\mathbb E_\theta F_{i,N}\right|=0. \tag{1}
+```
+
+The inner limit is along the subsequence with the shifts fixed. In particular, writing
+
+```math
+P_h F(\theta)=\frac1h\sum_{a=0}^{h-1}F(\theta+ma/h),
+```
+
+we have there
+
+```math
+\lim_{h\to\infty}\limsup_N
+\|P_h F_N-\mathbb E F_N\|_2=0. \tag{2}
+```
+
+Indeed in the square, shift differences of denominator below $`D`$ account for at most $`mD^2/h`$ of the terms. Use (1) on the others, including complex conjugation among the tests.
+
+Thus there is $`D_N\to\infty`$ sufficiently slow on the subsequence such that (2) holds with $`h=h_N\to\infty`$ satisfying $`h_N\le D_N`$. This includes slowly growing primes. For any such choice one can also replace $`h_N`$ by any positive multiple, since $`P_h`$ is orthogonal projection onto functions of $`h\theta\bmod m`$.
+
+There is a useful full-sequence consequence. For integers $`H_N\ge1`$ satisfying
+
+```math
+\lim_{M\to\infty}\liminf_N\gcd(H_N,M!)=\infty
+```
+
+we have $`\|P_{H_N}F_N-\mathbb EF_N\|_2\to0`$ on the original sequence. Otherwise pass to a failing subsequence on which each $`\gcd(H_N,M!)`$ stabilizes. Pass further for (2), and use the projection bound with each of the stabilized divisors in turn. This gives a contradiction. Consequently these tests decorrelate from every uniformly bounded function of $`H_N\theta\bmod m`$. The proof below takes the limits in the order in (1). The [projection theorem](core.md#1-the-projection) gives the full conclusion for arbitrary growing prime divisors by using the [separation theorem](separate.md#1-phases-and-observations). Only the preliminary arguments here are needed to prove separation.
+
+It suffices to prove (1) for individual chart products. All marks may have bound one. Approximation costs are uniform in all shifts by translation invariance, and one may make countably many subsequence choices by a diagonal argument.
+
+## 2. Structured marks
+
+Suppose first the horizontal marks are bounded-complexity nilsequences in [the single-variable convention](../nil/inputs.md#1-one-integer-variable). For these marks we claim that the correlation difference in (1) tends to zero for *real*, possibly varying, shifts $`s_{i,N}`$ satisfying
+
+```math
+N^2\|l(s_{i,N}-s_{j,N})\|\longrightarrow\infty
+  \quad(i\ne j,\ l\ge1\text{ fixed}). \tag{3}
+```
+
+Here $`\|\cdot\|`$ means distance to the integers.
+
+We give details of the shifted use of [nilpotent coefficient equidistribution](../nil-marks/coefficients.md#3-the-limiting-measure). Starting on any subsequence, pass further to fix the nilmanifolds and take uniform limits of the output functions. This is possible by bounded rational heights of the structure constants and the uniform Lipschitz bounds. In each copy separately apply [the reduction](../nil-marks/reduction.md) to the finite product of its maps. The nilsequence factors on a compact chart are then read by converging continuous tests on the enlarged observation, at a sufficiently divisible fixed level, by [the observation formula](../nil-marks/coefficients.md#2-the-observation).
+
+The translated joint orbit has the same one-parameter generators, individual laws and period property as before. The proof of the coefficient lemma uses the Lie algebra generated by a tail of conjugated generators. Its ordinary projection here is the full product of special linear algebras by [the shifted argument](../grid-lines/jitter.md#2-a-shifted-pair-of-systems). Indeed all steps are one, and a graph relating any pair would contradict (3) for that pair. Rationality is unchanged since each conjugated time-one matrix is still an integral conjugate of the original integral shear. Tightness and the choice of a support point use only the individual marginals.
+
+For precision, after abelianizing the coefficient groups, any missing polynomial translation gives the [rational fixed point](../polynomial-marks/polynomial.md#detecting-missing-translations) in a combination of copies of a single degree of one factor. The nontrivial modules of distinct factors are inequivalent under the full ordinary projection. There are no offsets. In the [transport argument](../polynomial-marks/polynomial.md#transport-of-the-fixed-point) evaluate the bounded transported polynomial at
+
+```math
+(j/N,N(\theta_N+s_{i,N})j)
+```
+
+in that factor at the approximating orbit times $`\theta_N`$. The inverse orbit matrix takes this point to $`(j,0)`$. Shear invariance makes the second coordinate immaterial, giving exactly the contradiction to scalar independence used there. The lower central series argument of the coefficient lemma now gives the full enlarged product law. This proves the claim on a further subsequence of each starting subsequence, hence throughout.
+
+It follows that (1) holds for structured marks. Otherwise choose fixed failing tuples of rational shifts with $`d(s)\to\infty`$, and successively choose $`N`$ large enough to retain the failure and make (3) hold along the diagonal. For fixed $`l`$ each nonzero shifted distance in (3) is bounded below by the reciprocal of the corresponding fixed denominator once $`d(s)>l`$.
+
+## 3. A common approximation
+
+Fix the chart tuple. In each chart combine proportional columns into a single mark on the primitive line representative. Take all representatives as fixed primitive integral columns. Rational multiples with prescribed denominators can be included by using the original primitive index and a convention at nonintegral arguments. Choose a fixed $`C_0`$ such that all horizontal indices of the representatives and of the chart frames are in $`[-C_0N,C_0N]`$. Increase $`C_0`$ for any fixed changes of basis used to put the first frame column away from horizontal coordinate zero on the compact supports. Such a reduction uses a finite partition. Embed each mark on this interval into a prime cyclic group of size $`P_N\in[10 C_0N,20 C_0N]`$, setting it to zero elsewhere. Choose $`k\ge2`$ greater than the number of marks across the tuple.
+
+For each resulting mark $`f_N`$ there are one-bounded structured approximations $`g_{N,a}`$ on the cyclic group, $`a=1,2,\ldots`$, of fixed complexity at each $`a`$, satisfying after extraction
+
+```math
+\begin{aligned}
+  \lim_{a\to\infty}\limsup_N\|f_N-g_{N,a}\|_{U^k}&=0,\\
+  \lim_{A\to\infty}\sup_{a,b\ge A}\limsup_N\|g_{N,a}-g_{N,b}\|_2&=0.
+\end{aligned} \tag{4}
+```
+
+Here the norms use uniform probability. The second property allows the complexity to be frozen independently of the rational shifts.
+
+To see this, use nested classes of one-bounded Lipschitz combinations of the cyclic nilsequences in [the inverse theorem](../nil/inputs.md#2-cyclic-groups), bounding all complexities, list lengths and Lipschitz constants by $`a`$. Include zero. At each $`a`$ choose a function minimizing the mean squared distance to $`f_N`$ within $`1/N`$ and take limits of these distances squared, denoted $`e_a`$, by extraction. These limits decrease to $`e_\infty\ge0`$. A midpoint of any two fixed classes belongs to another fixed class, so the parallelogram identity gives
+
+```math
+\limsup_N\|g_{N,a}-g_{N,b}\|_2^2
+  \le 2e_a+2e_b-4e_\infty.
+```
+
+If the first assertion of (4) failed, at arbitrarily large fixed $`a`$ on a further subsequence one could lower the mean squared distance by a fixed positive amount in another fixed class. Indeed apply the inverse theorem to $`(f_N-g_{N,a})/2`$, add a small rotated multiple of the correlating sequence, and project onto the closed unit disk as in [bounded approximation](../nil/mixing.md#2-approximation-of-the-bounded-factors). This contradicts $`e_a\to e_\infty`$. The cyclic approximations on integer input are nilsequences of the type used in §2 by the affine restriction rule of the inverse theorem.
+
+Let $`F^{(a)}_{i,N}`$ denote the chart test with the approximated marks. The second part of (4) also holds for these tests in $`L^2(\theta)`$. Indeed a fixed column in a compact patch has vertical coordinate bounded by some $`R`$. For each nonzero horizontal index $`j`$ the chance that such a column is present is at most $`2R/N`$, by uniformity of $`j\theta`$ modulo one. Index zero is impossible for large $`N`$ for a bounded nonzero column. Sum squared mark differences with these weights and telescope the bounded product. Thus product averages of the approximations are Cauchy in the second sense of (4), uniformly in arbitrary shifts. It is only the approximations that we have made Cauchy in mean square.
+
+## 4. Exact summation for fixed shifts
+
+Fix a rational tuple, translating its first entry to zero. Write $`Y=M_N(\theta)\gamma`$ for the frame of this first chart, and $`Y_i=M_N(\theta+s_i)\gamma_i`$, with $`\gamma,\gamma_i\in\mathrm{SL}_2(\mathbb Z)`$. Then
+
+```math
+Y_i=YC_i,\qquad C_i=\gamma^{-1} U_{s_i}\gamma_i,\qquad
+U_s=\begin{pmatrix}1&0\\s&1\end{pmatrix}.
+```
+
+In particular $`C_1=I`$. Each $`C_i`$ is bounded by compactness and has denominator dividing $`\operatorname{den}(s_i)`$, giving only finitely many choices. Once these are fixed, integrality of $`\gamma_i=U_{-s_i}\gamma C_i`$ and all the original matrix congruences are determined by $`\gamma`$ modulo a fixed integer $`m'`$, for example $`m`$ times the square of a common denominator. The chart weights are continuous functions of $`Y`$ with compact support. These decompositions count each realized set of chart frames exactly once.
+
+If $`(j,k')`$ is the first row of $`\gamma`$, all marked indices are the rational linear forms
+
+```math
+(j,k') C_i c
+```
+
+for the specified columns $`c`$. We first bound the contribution of choices in which two forms are parallel. They must come from different copies. Suppose $`C_l c'=(a/b) C_i c`$ for relatively prime nonzero integers $`a,b`$ with $`b>0`$, using $`l`$ for the second copy. Put $`d=\operatorname{den}(s_l-s_i)`$. Both $`C_i^{-1}C_l`$ and its inverse have denominator dividing $`d`$, so primitivity gives $`|a|,b\mid d`$. The ratio $`|a|/b`$ is bounded above and below by compactness of the charts. Since $`|ab|\mid d`$ this implies $`|a|\ll\sqrt d`$.
+
+Write $`(J,n)`$ and $`(J',n')`$ for the original columns in these two copies. The proportionality gives
+
+```math
+J'=(a/b)J,\qquad n'+(s_l-s_i)J'=(a/b)n.
+```
+
+Hence $`d\mid aJ`$. For each possible $`|a|`$ the nonzero index $`J`$ is a multiple of $`d/|a|\gg\sqrt d`$ in a fixed window of length $`O(N)`$. The first moment used in §3 and the divisor bound give a probability $`O(d^{-1/2+o(1)})`$ as $`d\to\infty`$, uniformly in the upper limit in $`N`$. Summing over the fixed column pairs gives a total error $`o_{d(s)\to\infty}(1)`$, for the original marks and all approximations alike.
+
+On any remaining choice, the [frame calculation](../grid-lines/pairs.md#2-a-frame-calculation) at level $`m'`$ integrates out the first vertical coordinate with weight $`dz/(m'N|j|)`$ and sums over coprime $`(j,k')`$ of prescribed residues. This leaves the normalization $`N^{-2}`$ times a continuous compactly supported weight in $`(j/N,k'/N)`$, fixed congruences, coprimality and the product of the marks at the displayed forms. Truncating coprimality to fixed primes up to $`P_0`$ costs $`O(\sum_{p>P_0}p^{-2})`$ in the upper limit, by that calculation.
+
+On the support with the congruences imposed, the forms are integral and inside the original window. Thus they can be evaluated as forms over the cyclic field of §3, extending the evaluations arbitrarily by that same field formula off the support. For large $`N`$ the forms are pairwise nonparallel in this field since the rational matrices are fixed. The normalization change from $`N^{-2}`$ to $`P_N^{-2}`$ is bounded. The remaining weight can be uniformly approximated on the cyclic square by a sum of characters with bounded total absolute coefficient at each fixed accuracy. Indeed expand the fixed residue tests in additive characters and round their frequencies to the nearest multiples of $`1/P_N`$. In the scaled variables $`(j/P_N,k'/P_N)`$ the correction factors times the compact weight form an equicontinuous family, extended by zero away from the central square. Ordinary trigonometric approximation suffices.
+
+Absorb each character into two independent forms, adding dummy constant marks if needed. Multiplication by characters preserves the $`U^k`$ norm for $`k\ge2`$. Telescope the product and use [the linear forms bound](../nil/mixing.md#2-approximation-of-the-bounded-factors), padding to $`k+1`$ forms with nonparallel dummy forms. By (4) the change in each average tends to zero as $`a\to\infty`$ after the upper limit in $`N`$. Send the weight approximation error to zero and $`P_0`$ to infinity. All these operations are at a fixed rational tuple, so the number of choices of $`C_i`$ and the complexity of the weights can depend freely on that tuple.
+
+We have shown that replacing the chart products by their approximations costs, in the successive upper limits in $`N`$ and $`a`$, at most $`o_{d(s)\to\infty}(1)`$ for the product average. For each marginal mean the same calculation gives zero cost since there are no parallel forms. By the Cauchy property in §3, given any tolerance one can now take a *single* sufficiently large fixed $`a`$ for comparison on every rational tuple, with the parallel error still allowed. Apply §2 to this fixed approximation, then let the tolerance tend to zero. This proves (1).

@@ -20,6 +20,74 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "scalar-three/check_prices.py": ([], [
+        "805 intervals, lower 99998, upper 86155",
+        "66 price lists verified in 29125746 search nodes",
+        "Both low-range bounds and the strict final inequality passed",
+    ]),
+    "one-point-grid/check_weights.py": ([], [
+        "8 tests, tail bound 797161/860160",
+        "score 5191/6720, excess integral 1616677/172972800, difference 131999663/172972800",
+        "lower bound 245513063/324324000 > 0.7569",
+    ]),
+    "diagonal-frames/check_profiles.py": ([], [
+        "p=2 bins=71 scale=1 cuts=1263 demand=0.801056921 max=1.000000000 tail=0.915021442 excess=0.000000000 lower=0.801056921",
+        "p=3 bins=36 scale=1 cuts=5534 demand=0.808843799 max=0.997500000 tail=0.913990192 excess=0.000000000 lower=0.808843799",
+        "p=5 bins=34 scale=1 cuts=6161 demand=0.827930455 max=1.000000000 tail=0.920136980 excess=0.000000000 lower=0.827930455",
+        "p=7 bins=13 scale=1 cuts=2572 demand=0.811240551 max=0.997500000 tail=0.888228781 excess=0.000000000 lower=0.811240551",
+        "p=0 bins=26 scale=10/11 cuts=9100 demand=0.892287410 max=1.000000000 tail=0.963735513 excess=0.000000000 lower=0.811170373",
+        "p=0 bins=26 scale=1 cuts=12100 demand=0.926486396 max=1.204000000 tail=0.994148535 excess=0.014274817 lower=0.912211579",
+        "pair test demand=0.841257098 tail=0.955832626",
+        "Q=6 lower=0.775379936",
+        "Q=10 lower=0.776217161",
+        "Q=14 lower=0.779132442",
+        "Q=22 lower=0.778866159",
+        "Q=26 lower=0.778304095",
+        "Q=34 lower=0.781424182",
+        "Q=38 lower=0.786009670",
+        "Q=46 lower=0.791597980",
+        "Q=58 lower=0.795701415",
+        "Q=15 lower=0.774668117",
+        "Q=21 lower=0.775661984",
+        "Q=33 lower=0.777148882",
+        "Q=39 lower=0.778057385",
+        "Q=51 lower=0.781769956",
+        "Q=57 lower=0.787339064",
+        "Q=69 lower=0.794326493",
+        "Q=87 lower=0.799661059",
+        "Q=35 lower=0.775001484",
+        "Q=55 lower=0.776639732",
+        "Q=65 lower=0.777146948",
+        "Q=85 lower=0.782882040",
+        "Q=95 lower=0.789112126",
+        "Q=115 lower=0.796907150",
+        "Q=145 lower=0.803205339",
+        "Q=77 lower=0.777425895",
+        "Q=91 lower=0.778787624",
+        "Q=119 lower=0.785252647",
+        "Q=133 lower=0.791561148",
+        "Q=161 lower=0.799665101",
+        "Q=203 lower=0.806282148",
+        "Q=143 lower=0.780509148",
+        "Q=187 lower=0.787089673",
+        "Q=209 lower=0.793806835",
+        "Q=253 lower=0.802119513",
+        "Q=319 lower=0.808338030",
+        "Q=221 lower=0.787959233",
+        "Q=247 lower=0.794274453",
+        "Q=299 lower=0.802276087",
+        "Q=377 lower=0.808697965",
+        "Q=323 lower=0.799287298",
+        "Q=391 lower=0.807254898",
+        "Q=493 lower=0.813084198",
+        "Q=437 lower=0.812075038",
+        "Q=551 lower=0.818850697",
+        "Q=667 lower=0.825722463",
+    ]),
+    "diagonal-frames/check_transversal.py": ([], [
+        "Uniform gcd classes: 39,360 laws on 10,972,800 outcomes",
+        "Windows: 43,500 positive-only, 120,000 signed bounds",
+    ]),
     "affine-reduction/check_reduction.py": ([], [
         "10725 transverse pairs after substitution",
         "360 exact section integrals, 47 equalities in the width bound",
@@ -2837,6 +2905,7 @@ def run(name):
 
 # Keep exclusions explicit so new nested checkers also need registration.
 EXCLUDED = {
+    "scalar-three/cover.cpp",  # Built and run by scalar-three/check_prices.py.
     "four-omissions/placements.cpp",  # Built and run by four-omissions/check_placements.py.
     "dense-shift/priority.cpp",  # Built and run by dense-shift/check_slices.py.
     # All compiled or invoked by gain70/verify.sh in the dedicated verify.yml job.

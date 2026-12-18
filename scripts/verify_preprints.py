@@ -20,6 +20,69 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "plane-colors/check_cutoffs.py": ([], [
+        "Period triples and failing additive subtraction (630, 628)",
+        "Nonprimitive coded cutoffs 120",
+    ]),
+    "plane-colors/check_plane.py": ([], [
+        "7560 interpolation entries and their level divisibilities agree",
+        "1638 ordered pairs of directions separated",
+        "89440 cells checked; phase triple probability 1/18, product 1/27",
+    ]),
+    "plane-colors/check_quotients.py": ([], [
+        "Heisenberg quotients 2025 incompatible extra slopes 4536 central differences failing the naive test 1944",
+        "Same-level counterexample passed",
+    ]),
+    "pair-incidence/check_coefficients.py": ([], [
+        "22056 prime lines outside a plane",
+        "112 support checks",
+        "5000 Heisenberg plane extensions",
+    ]),
+    "pair-incidence/check_fibers.py": ([], [
+        "21212 affine lifts",
+        "53024 offset transports",
+    ]),
+    "pair-incidence/check_lifts.py": ([], [
+        "lifts 82944",
+        "line tests 24440",
+        "saturation 23328",
+        "quotient frequencies 306",
+    ]),
+    "dense-shift/check_constants.py": ([], [
+        "Nine slots 50824132901545/19058389960618",
+        "Eight slots 2481544970831731/879752233213599",
+        "Seven slots 1843278661/619634649",
+        "Ten slots 3380212265491/1249869000000",
+        "Storage before margins 567835507659342747603696088/567838506494035998324740625",
+        "Available margin 2998834693250721044537/567838506494035998324740625",
+        "Combined slope 45946763018529070479682/181708322078091519463917",
+        "All comparisons passed.",
+    ]),
+    "dense-shift/check_simplex.py": ([], [
+        "simplices 100",
+        "Word 3 exact mean 92720237/118681920",
+    ]),
+    "dense-shift/check_slices.py": ([], [
+        "9 2 plain words 72 15 4062817/12000000",
+        "8 3 signed words 20 7 90810695595467/129884160000000",
+        "7 3 signed words 10 3 138178022449/176610000000",
+        "Seven slots except word 3 584065129637/756900000000",
+        "2096 pair tests, 160 grouped tests",
+        "plain pair maximum 604014967968 / 725760000000",
+        "plain single maximum 605547951120 / 725760000000",
+        "plain variable-gap maximum 602547801819 / 725760000000",
+        "split single 30 4828631242114755024 / 5803850465280000000",
+        "split pair 3,7 4844773409287200768 / 5803850465280000000",
+        "oriented single maximum 4853348729262041491 / 5803850465280000000",
+        "oriented pair maximum 4853939565280978216 / 5803850465280000000",
+    ]),
+    "speed-copies/check_copies.py": ([], [
+        "Growth tests 309056 minimal subsets 4829",
+        "Invariant directions 9740",
+        "Simultaneous grids 405 successful anchors 19920",
+        "Horizontal sets 512 energy 10752 copies 1152",
+        "Normalized anchors 12150 neighbor pairs 72900",
+    ]),
     "nil-incidence/check_incidence.py": ([], [
         "51000 independent restriction identities",
         "20195 graded kernel tests",
@@ -2114,6 +2177,7 @@ def run(name):
 
 # Keep exclusions explicit so new nested checkers also need registration.
 EXCLUDED = {
+    "dense-shift/priority.cpp",  # Built and run by dense-shift/check_slices.py.
     # All compiled or invoked by gain70/verify.sh in the dedicated verify.yml job.
     "gain70/check_even.cpp",
     "gain70/check_even.py",

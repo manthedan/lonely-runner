@@ -9,6 +9,21 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "plane-colors/cancellation.md",
+    "plane-colors/limits.md",
+    "pair-incidence/fiber.md",
+    "pair-incidence/lifts.md",
+    "pair-incidence/ordinary.md",
+    "pair-incidence/plane.md",
+    "pair-incidence/polarization.md",
+    "pair-incidence/positions.md",
+    "dense-shift/diameters.md",
+    "dense-shift/modular.md",
+    "dense-shift/slices.md",
+    "dense-shift/triples.md",
+    "speed-copies/affine.md",
+    "speed-copies/energy.md",
+    "speed-copies/scales.md",
     "nil-incidence/proof.md",
     "central-tails/kernel.md",
     "central-tails/proof.md",

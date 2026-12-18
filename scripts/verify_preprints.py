@@ -20,6 +20,25 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "grid-simplification/check_farey.py": ([], [
+        "66 parameter pairs, 2,244 Farey intervals, 8,200 cells",
+        "30,386 hits, 19,404 candidate lines, 163,848 selections",
+    ]),
+    "ray-antichain/check_linear.py": ([], [
+        "20,095 lists, 56,320 proposals, 242,877 independent selections",
+        "670,710 prefixes with all old hits removed",
+        "256 families, 6,561 cut choices, 20 antichains",
+    ]),
+    "ray-antichain/check_patterns.py": ([], [
+        "65,535 families, 4,177,920 edits, 4,836,608 guaranteed hits",
+        "124 root indices, 2,356 positions, 72,562 vertical comparisons",
+    ]),
+    "dilation-events/check_records.py": ([], [
+        "32,916 label tests, 768 switches, 36 repeated primes",
+        "1,023 exact Bessel bounds",
+        "31,232 thinned elections",
+        "1,785 line-pattern comparisons",
+    ]),
     "plane-products/check_formal.py": ([], [
         "Prime, special height, terms in addition and prime series 2 2 11 5",
         "Prime, special height, terms in addition and prime series 2 3 37 9",

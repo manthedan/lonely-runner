@@ -20,6 +20,10 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "count-five/check_counts.py": ([], [
+        "Width comparisons and cubic identity passed",
+        "Four count bounds and both strict stability margins passed",
+    ]),
     "many-resonances/check_groups.py": ([], [
         "0 1/2 minimum 4329749/196608000 leaves 116 depth 19 [('C3', 45), ('C4', 2), ('C6', 2), ('G2', 14), ('G3', 53)]",
         "1/2 4/5 minimum 35245271/1600000000 leaves 191 depth 18 [('C3', 62), ('C4', 21), ('C5', 8), ('C6', 2), ('G2', 22), ('G3', 76)]",

@@ -9,6 +9,13 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "irrational-diagonal/beatty.md",
+    "irrational-diagonal/comparison.md",
+    "irrational-diagonal/tail.md",
+    "irrational-diagonal/transport.md",
+    "irrational-diagonal/uniform.md",
+    "wider-grid/diagonal.md",
+    "wider-grid/horizontal.md",
     "primitive-removal/faces.md",
     "primitive-removal/repair.md",
     "primitive-removal/sieve.md",

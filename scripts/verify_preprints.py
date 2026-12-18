@@ -20,6 +20,24 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "irrational-diagonal/check_strip.py": ([], [
+        "Prime-power cells 1750",
+        "Strip and shifted-selector tests 140800",
+        "Inverse-lift sets 4548",
+        "Real-time identities 55713",
+    ]),
+    "wider-grid/check_divisor_pressure.py": ([], [
+        "29 smooth multipliers, 437 open cells",
+        "cost 3833/9450 > 2/5",
+    ]),
+    "wider-grid/check_fourheight.py": ([], [
+        "2299 diagonal rows, 103 horizontal rows",
+        "height 4, bins per unit 188, classes 12",
+        "demand >= 143607355/1000000",
+        "excess < 57596/1000000",
+        "conditional lower bound >= 76356254/100000000",
+        "target 19/25",
+    ]),
     "primitive-removal/check_faces.py": ([], [
         "Conditional prefix laws and partitions 1020",
         "Lifts of primitive boundary points 77113",

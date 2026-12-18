@@ -20,6 +20,15 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "below-four/check_finite.py": ([], [
+        "Overlap tests 322 ordered near pairs 12432",
+        "Exponent tests 58905 endpoint equalities 33",
+    ]),
+    "below-four/check_overlap.py": ([], [
+        "Band pairs 33856 cell incidences 7007236 unequal offsets 4378780",
+        "Length tests for j=2, j=3 and j>=4 171978 111929 49218",
+        "Weighted exponents with b<=c and b>c 13628 377",
+    ]),
     "xi/check_xi.py": ([], [
         "primitive forms 34440 prefixes 378840",
         "anchor pairs with completion sets 16369 numerator tests 2047945",

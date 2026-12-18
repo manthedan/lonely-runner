@@ -9,6 +9,18 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "obstruction/angles.md",
+    "obstruction/interval.md",
+    "obstruction/order.md",
+    "structured-mass/counts.md",
+    "dilation-mean/mean.md",
+    "dilation-mean/strict.md",
+    "dense-endpoint/conjugates.md",
+    "dense-endpoint/contents.md",
+    "dense-endpoint/minors.md",
+    "dense-endpoint/modular.md",
+    "dense-endpoint/pencils.md",
+    "dense-endpoint/triples.md",
     "planar-boxes/all-boxes.md",
     "planar-boxes/clip.md",
     "planar-boxes/critical.md",

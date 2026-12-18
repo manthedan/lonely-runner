@@ -9,6 +9,17 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "escaping-fiber/groups.md",
+    "escaping-fiber/proof.md",
+    "escaping-fiber/spectrum.md",
+    "line-probabilities/finite.md",
+    "line-probabilities/limit.md",
+    "affine-coefficients/coefficients.md",
+    "affine-coefficients/counting.md",
+    "affine-coefficients/planar.md",
+    "affine-coefficients/single.md",
+    "core-gaps/gaps.md",
+    "core-gaps/line.md",
     "affine-rays/families.md",
     "affine-rays/lifting.md",
     "affine-rays/line.md",

@@ -20,6 +20,28 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "escaping-fiber/check_groups.py": ([], [
+        "3264 overlap identities and 688176 matched pulled centers",
+        "7564 valuation shifts and 2480 geometric overlap identities",
+    ]),
+    "line-probabilities/check_lines.py": ([], [
+        "2635 line probabilities with correlated selections",
+        "10452 time intervals under denominator dilations",
+        "100 conditional products, 9 weighted pair tests and 3 weighted sparse tests",
+    ]),
+    "affine-coefficients/check_coefficients.py": ([], [
+        "60840 pairs of homogeneous restrictions",
+        "27930 changes of line parameter",
+        "24864 numerator tests, 152 ordered-pair contributions",
+    ]),
+    "affine-coefficients/check_counting.py": ([], [
+        "19402 row-span tests, 14055 usable directions",
+        "100 supplied indices, 37 power dilates, 2130 sums",
+    ]),
+    "core-gaps/check_gaps.py": ([], [
+        "19 gap estimates, two error sums 18107/5000 35663/5000",
+        "16383 periodic lists, 16019 with surviving overlap",
+    ]),
     "affine-rays/check_lifts.py": ([], [
         "523776 displacement tests and 2633040 valid prime lifts",
         "13800 shift congruences and 163494 tied markers",

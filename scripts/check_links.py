@@ -9,6 +9,17 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "gain70/caps.md",
+    "gain70/entropy.md",
+    "gain70/even.md",
+    "gain70/force.md",
+    "gain70/high.md",
+    "gain70/low.md",
+    "gain70/median.md",
+    "gain70/moment.md",
+    "gain70/ratios.md",
+    "gain70/spectrum.md",
+    "gain70/tail.md",
     "bounded-height/height-mill/averaging.md",
     "bounded-height/height-mill/columns.md",
     "bounded-height/height-mill/ladder.md",

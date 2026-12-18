@@ -1421,6 +1421,27 @@ def run(name):
 
 # Keep exclusions explicit so new nested checkers also need registration.
 EXCLUDED = {
+    # All compiled or invoked by gain70/verify.sh in the dedicated verify.yml job.
+    "gain70/check_even.cpp",
+    "gain70/check_even.py",
+    "gain70/check_hh.cpp",
+    "gain70/check_low.py",
+    "gain70/check_mixed.cpp",
+    "gain70/check_tail.py",
+    "gain70/core.py",
+    "gain70/data.py",
+    "gain70/lifts.py",
+    "gain70/median.py",
+    "gain70/mixed_low.cpp",
+    "gain70/profiles.cpp",
+    "gain70/profiles.py",
+    "gain70/ratios.py",
+    "gain70/shifts/data.py",
+    "gain70/shifts/lifts.py",
+    "gain70/shifts/profiles.cpp",
+    "gain70/shifts/profiles.py",
+    "gain70/spectrum.py",
+    "gain70/verify.py",
     # All compiled or invoked by gain68/verify.sh in the dedicated verify.yml job.
     "gain68/check_even.cpp",
     "gain68/check_even.py",

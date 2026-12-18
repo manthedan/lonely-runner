@@ -10,8 +10,12 @@ permissions:
   contents: read
 
 jobs:
-  gain68:
-    name: Replay the asymptotic 6.8 percent calculation
+  asymptotic-gains:
+    name: Replay the asymptotic calculation (${{ matrix.directory }})
+    strategy:
+      fail-fast: false
+      matrix:
+        directory: [gain68, gain70]
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -19,11 +23,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Compare the complete exact replay
-        working-directory: gain68
+        working-directory: ${{ matrix.directory }}
         run: |
-          ./verify.sh > "$RUNNER_TEMP/gain68.out"
-          cmp replay.out "$RUNNER_TEMP/gain68.out"
-          tail -4 "$RUNNER_TEMP/gain68.out"
+          ./verify.sh > "$RUNNER_TEMP/complete-replay.out"
+          cmp replay.out "$RUNNER_TEMP/complete-replay.out"
+          tail -4 "$RUNNER_TEMP/complete-replay.out"
 
   residue-tables:
     name: Check residue tables (${{ matrix.directory }})

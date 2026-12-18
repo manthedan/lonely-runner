@@ -20,6 +20,42 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "rational-boxes/check_boxes.py": ([], [
+        "Symmetric windows 20000",
+        "Mixed congruence probabilities 52444",
+        "Target exclusions 3360",
+    ]),
+    "short-grid/check_short.py": ([], [
+        "Local residue densities 293",
+        "Tilted congruence classes 374",
+        "Determinant intervals 39000",
+    ]),
+    "grid-bessel/check_bessel.py": ([], [
+        "Packing comparison gap 642701115992546188843/117187500000000000000000000",
+        "Packing comparison gap 1119205227465043/3000000000000000000",
+        "Packing comparison gap 126500299974877928269439/993750000000000000000000000",
+        "Height comparison gap 45059/5618000000",
+        "Two-length endpoint states 243",
+    ]),
+    "shifted-diagonal/check_shifted.py": ([], [
+        "High-prime cells 9384",
+        "Low-prime cells 343312",
+        "Local sums 50",
+        "Time identities 138000",
+        "Common divisors 46000",
+        "Residue weights 42000",
+    ]),
+    "independent-strips/check_flats.py": ([], [
+        "20,384 products, 16,777 chains, 34,592 enlargements, maximum 3",
+    ]),
+    "independent-strips/check_powers.py": ([], [
+        "18,370 powers, 4,566 vanishing products, 21,523 independent images, 323 tests beyond ordinary derivatives",
+        "1,687,681 tables with combined loads below q, 189,996 attained positive ranks, 19,392 covers",
+    ]),
+    "independent-strips/check_strips.py": ([], [
+        "34,889 powers, 20,625 vanishing products, 25,038 independent images checked",
+        "1,123,648 strip systems, 17,837 proper covers, 5,475 sharp thresholds",
+    ]),
     "scalar-frames/check_staircase.py": ([], [
         "394 row laws, 3620 local density bounds, 22806 conditional laws",
     ]),

@@ -9,6 +9,21 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "short-grid/tails.md",
+    "grid-bessel/packing.md",
+    "shifted-diagonal/comparison.md",
+    "shifted-diagonal/tail.md",
+    "shifted-diagonal/transport.md",
+    "shifted-diagonal/windows.md",
+    "independent-strips/colors.md",
+    "independent-strips/compact.md",
+    "independent-strips/countable.md",
+    "independent-strips/finite.md",
+    "independent-strips/flats.md",
+    "independent-strips/limits.md",
+    "independent-strips/powers.md",
+    "independent-strips/rank.md",
+    "independent-strips/veronese.md",
     "scalar-frames/staircase.md",
     "scalar-frames/three-lines.md",
     "rough-grid/prices.md",

@@ -20,6 +20,23 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "projection-cuts/check_cuts.py": ([], [
+        "projected center and speed band tests 11372",
+        "conditional products and divisor identities 10557 3564",
+        "prime products, patterns and lift tests 10 17 142766",
+        "pairs of hyperplanes 1323",
+    ]),
+    "projection-cuts/check_projection_sharp.py": ([], [
+        "smoothing tests 12636",
+        "displacement residues 135016",
+        "periodized joint moments 19600",
+        "single row variance bounds 140",
+    ]),
+    "projection-cuts/check_window.py": ([], [
+        "324 prime deletions across 232380 residues",
+        "154080 residues in gcd moments",
+        "946104 projected centers, 752453 in restricted windows",
+    ]),
     "entropy-slopes/check_entropy.py": ([], [
         "conditional laws 1287 tilted inequalities 10296",
         "chain decompositions 27 conditional tables 1076",

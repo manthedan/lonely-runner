@@ -9,6 +9,15 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "projection-cuts/cyclic.md",
+    "projection-cuts/groups.md",
+    "projection-cuts/heights.md",
+    "projection-cuts/incidence.md",
+    "projection-cuts/long.md",
+    "projection-cuts/projection.md",
+    "projection-cuts/scales.md",
+    "projection-cuts/turnover.md",
+    "projection-cuts/window.md",
     "entropy-slopes/gal.md",
     "entropy-slopes/height.md",
     "entropy-slopes/model.md",

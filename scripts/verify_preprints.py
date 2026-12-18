@@ -20,6 +20,33 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "squarefree-repair/check_factors.py": ([], [
+        "Local density tests including higher prime powers 219",
+        "Complete first-coordinate progressions and nonzero-height prefixes 1244",
+        "Finite event atoms after paired exclusions 49741",
+        "Alternating inclusion-exclusion bounds 900",
+    ]),
+    "seven-quarter/check_four.py": ([], [
+        "Four-class sets verified 15",
+        "Prime 7, center 2. Verified 53760 monotonicity tests and 86016 inequalities.",
+        "Prime 7, center 3. Verified 53760 monotonicity tests and 86016 inequalities.",
+        "Prime 7, center 3. Verified 53760 monotonicity tests and 86016 inequalities.",
+    ]),
+    "seven-quarter/check_seven.py": ([], [
+        "Seven-direction base cases checked 5740",
+        "Mass 1/4",
+        "Prime 7, center 3. Verified 53760 monotonicity tests and 86016 inequalities.",
+        "Mass 87746993/351622082",
+        "Prime 7, center 3. Verified 53760 monotonicity tests and 86016 inequalities.",
+        "Mass 73585282123/323585282123",
+        "Prime 7, center 4. Verified 53760 monotonicity tests and 86016 inequalities.",
+    ]),
+    "cusp-extra/check_dual.py": ([], [
+        "Transverse residues 463695",
+        "Finite Mobius sieves 1652",
+        "Primal and dual pairings 98000",
+        "Speed band selections 24570",
+    ]),
     "moving-prices/check_moving.py": ([], [
         "18 groups, 106 nodes, 14 earlier primes",
         "All natural-edge bounds passed at slope 349/1000",

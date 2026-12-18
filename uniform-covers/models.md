@@ -1,0 +1,42 @@
+# Specialization and the uniform covering theorem
+
+[Main results and proof index](README.md)
+
+## 1. One piece carrying many points
+
+Fix $`n,D`$ and positive $`\alpha,\beta`$. We prove under [the field count (F)](README.md#1-main-theorem) that there are constants $`C,H_0`$ with the following property. For $`H\ge H_0`$ let $`W`$ have the prescribed defining degrees in $`\mathbb P^n_{\mathbb C}`$ and let $`S\subset W(\mathbb Q,H)`$ have size $`N\ge H^\alpha`$. One piece of [the covering theorem](README.md#1-main-theorem), with the stated bounds $`C,H^C`$, can be used for at least $`N H^{-\beta}`$ members of $`S`$.
+
+Suppose this fails. Take a sequence $`H\to\infty`$ with no such piece even allowing the complexity and height exponent bound to tend to infinity. We have $`H^\alpha\le N\le(2H+1)^{n+1}`$. Use the field $`E`$ and convention on full lists from [the geometric lemma](covers.md#1-the-geometric-lemma).
+
+Among full sublists choose one for which the Zariski closure $`Z`$ over $`E`$ of the resulting points in $`\mathbb P^n(E)`$ has minimum dimension. This is a fixed projective variety over $`E`$. A full sublist can be confined to one irreducible component, since membership in the finite union of the components is given by finitely many equations and holds simultaneously on the finite lists along the ultrafilter. A failure of the latter assertion would give a violating sequence of points. Minimality makes the new closure that entire component. Thus we may take $`Z`$ integral, with every further full sublist dense. The dense set of $`E`$-points gives geometric integrality in characteristic zero, since a smooth rational point belongs to just one geometric component, while the components are permuted transitively. The dimension is positive by distinctness.
+
+Take a [projective resolution in characteristic zero](https://www.math.purdue.edu/~wlodarcz/singularities/Resolution.pdf#page=3) and an isomorphism open
+
+```math
+\pi:X\longrightarrow Z,\qquad \pi^{-1}(U)\simeq U\subset Z.
+```
+
+Here $`X`$ is smooth and geometrically integral. Points outside $`U`$ cost a power saving by the choice of the closure. Lift the remaining labels by the fixed rational formulas on this open, giving polynomial heights and the same density property for $`X`$. The [geometric lemma](covers.md) supplies finiteness of the geometric fundamental group and, on a further full sublist, a geometrically connected finite étale cover $`\widetilde X\to X`$ with trivial geometric fundamental group and polynomial-height rational lifts.
+
+## 2. Detecting all the equations
+
+For each $`j\le D`$ evaluate the degree-$`j`$ monomials on the selected labels. With ranks and pivot patterns fixed along the ultrafilter, minors give a basis of the kernel of each evaluation map with polynomial-height rational coefficients. The same basis spans the full complex kernel on each finite system. The basis has bounded size, and the corresponding forms over $`E`$ vanish on $`Z`$ by density.
+
+We preserve those finitely many vanishings on specialization. This will force the specialized $`Z`$ to lie inside the original $`W`$, regardless of its field of definition. In particular, no specialization of the coefficients of $`W`$ is needed.
+
+## 3. Returning to rational varieties
+
+Spread $`X,Z,\widetilde X`$, their projective embeddings, the two morphisms, the isomorphism over $`U`$ and the vanishings of Section 2 over a finitely generated $`\mathbb Q`$-subalgebra $`R\subset E`$. Use finite presentation as in [the specialization of covers](covers.md#2-finite-covers-and-the-fields-of-their-fibers). We may shrink the integral base by inverting finitely many nonzero elements. We spell out the properties needed in the resulting family.
+
+* Keep $`X`$ smooth projective with geometrically integral fibers, and $`\widetilde X`$ finite étale of fixed degree over $`X`$ with geometrically connected fibers over the base. Smoothness descends after shrinking by [finite presentation and smoothness](https://stacks.math.columbia.edu/tag/081C). Geometric connectedness for the smooth projective fibers follows by upper semicontinuity of $`h^0(\mathcal O)`$ from its generic value one, as in [the abelian case](../field-lifts/abelian.md#3-specializing-the-resolution). A smooth connected geometric fiber is integral. The two varieties have sections after spreading a pair of compatible $`E`$-points.
+* Keep the isomorphism over $`U`$ with $`U`$ nonempty on every fiber, for example using one of the lifted sections. We can define the specialized $`Z`$ to be the reduced image of the specialized $`X`$ in projective space. It is geometrically integral and equals the closure of the image over the isomorphism open by properness and irreducibility. All of the kernel forms vanish on this image.
+* Finite systems of defining equations and formulas can be taken over $`R`$, also for the opens and inverse. For clarity about the image convention, one can take equations for $`Z`$ from the generic image ideal and keep the same image ideal on specialization. Cover the graph in a product of projective spaces by finitely many affine charts and use ordinary affine elimination on the charts mapping into each fixed target chart. With a fixed monomial order eliminating the source variables, a finite Gröbner basis and its polynomial reduction identities remain valid after inverting the nonzero leading coefficients and clearing the finitely many denominators. This includes expressions of the generators in terms of the basis and conversely, and reductions of the critical pairs to zero. The elimination ideals therefore still define the closures of the chart images. Take the union over finitely many source charts, using products of equations, on each target chart. The image is closed by properness. To turn the resulting affine equations into simultaneous projective equations one can homogenize on each chart and multiply each homogenization by its chart coordinate. This supplies bounded defining degrees and coefficient heights for the reduced image without any assumption on the original defining equations of $`W`$ beyond their degrees.
+* For the fundamental groups, extension of algebraically closed fields preserves the finite étale covers of proper varieties by [Stacks, Lemma 58.9.3](https://stacks.math.columbia.edu/tag/0A49). Thus the geometric generic fiber of $`X`$ has the finite geometric fundamental group found over $`E`$ and the corresponding group for $`\widetilde X`$ is trivial. The specialization map from the geometric generic fiber to each geometric fiber is surjective by [Stacks, Lemma 58.30.1](https://stacks.math.columbia.edu/tag/0C0P), since the families are smooth proper with geometrically connected fibers. This bounds the orders in every specialization and keeps the cover geometrically simply connected.
+
+Send the finitely many ring generators to their rational representatives along the ultrafilter. There are no relations to check beyond a finite set by finite presentation. All the equations and formulas obtained have bounded degrees and rational coefficients of heights at most $`N^{O(1)}=H^{O(1)}`$, hence the required integral coefficient bounds after clearing denominators. The image degree is bounded by the fixed defining degrees and ambient dimension by Bézout. The compatible labels in the final full list give rational points and lifts on these specialized models simultaneously. Indeed failure of membership, of the open conditions or of the fixed morphism identities at a sequence of labels would contradict the corresponding condition over $`E`$.
+
+Every defining equation of $`W`$ is now a complex linear combination of the specialized kernel forms in its degree. Consequently the specialized image is contained in $`W`$. The final list has size $`N^{1+o(1)}\ge N H^{-\beta}`$ eventually along the ultrafilter. All bounds in the construction are fixed, contradicting the sequence of increasing bounds. This proves Section 1.
+
+## 4. Exhaustion
+
+Take $`\alpha=\beta=\epsilon/2`$. As long as at least $`H^\alpha`$ unassigned points remain, Section 1 gives a piece capturing at least a fraction $`H^{-\beta}`$ of them with all the required properties. Remove the assigned points and iterate. There were at most $`(2H+1)^{n+1}`$ points, so $`O_n(H^\beta\log(2H))`$ steps suffice. Give each of the remaining points a piece of its own, taking the identity maps. Increasing the constant also covers bounded $`H`$. This proves [the covering theorem](README.md#1-main-theorem).

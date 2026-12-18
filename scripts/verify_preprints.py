@@ -20,6 +20,15 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "uniform-covers/check_degrees.py": ([], [
+        "d=2: 10 mixed-order classes before filtering, 63 good classes, 75 determinants divisible by p^15 (75 nonzero)",
+        "d=3: 56 mixed-order classes before filtering, 649 good classes, 1045 determinants divisible by p^20 (1022 nonzero)",
+    ]),
+    "uniform-covers/check_fields.py": ([], [
+        "degree 2: 16 rational entries with norm test, 8 nonzero, 4 reconstructed",
+        "degree 3: 216 rational entries with norm test, 72 nonzero, 8 reconstructed",
+        "degree 4: 4096 rational entries with norm test, 1024 nonzero, 16 reconstructed",
+    ]),
     "field-lifts/check_powers.py": ([], [
         "mod 8: 37 subgroups, 427 orbits, 1708 projections",
         "mod 16: 83 subgroups, 2219 orbits, 11095 projections",

@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "UniformCount.kernel_sums_sharp",
+    "UniformCount.davenport_lower",
+    "UniformCount.davenport_prime_powers",
+    "UniformCount.short_vector_zero",
+    "UniformCount.kernel_sums_linear",
+    "UniformCount.davenport_linear",
+    "UniformCount.kernel_sums_one",
+    "UniformCount.davenport_shared_power",
+    "UniformCount.davenport_cube",
+    "UniformCount.kernel_sums_prime_kernel",
+    "UniformCount.exchange_growth",
+    "UniformCount.exchange_exponent",
+    "UniformCount.kernel_sums_exact_sequence_of_projection",
+    "UniformCount.davenport_uniform_asymptotic_of_projection"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

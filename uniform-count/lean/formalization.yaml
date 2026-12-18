@@ -1,0 +1,150 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Uniform kernel sums and the rank-three Davenport constant, first stage
+  description: >-
+    Sharpness, uniform linear bounds, the one-mark asymptotic count, the exact
+    prime-kernel count at powers of that prime, and a reduction of both
+    general asymptotic statements to a fixed-count projection problem.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11B13, 11B75]
+sources:
+  - title: Uniform kernel sums and the rank-three Davenport constant
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/uniform-count/README.md
+    relationship: formalizes
+    note: Partial formalization. The unrestricted results still require ProjectionCase.
+  - title: Supported cyclic marks and the rank-three Davenport constant
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/cyclic-selection/README.md
+    relationship: background
+  - title: Cyclic colors in translated lattice boxes
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/7f55c62bd64c8ba499829fa2367e935d21c255ba/cyclic-colors/README.md
+    relationship: background
+related_formalizations:
+  - id: https://github.com/manthedan/lonely-runner/tree/31be2205ece1d880a08ac7554599544f142490cd/rank-three/lean
+    relationship: adapts
+    note: Local adaptations of the Davenport basics, Boolean degree and prime Alon–Dubiner proofs.
+status:
+  scope: >-
+    Twelve results have no projection hypothesis. Two reductions assume
+    the residual exclusion ProjectionCase for each m from 2 through
+    2 times 10^114 minus 1. Its proof is open in this development.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: UniformCount.kernel_sums_sharp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.davenport_lower
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.davenport_prime_powers
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.short_vector_zero
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.kernel_sums_linear
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.davenport_linear
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.kernel_sums_one
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.davenport_shared_power
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.davenport_cube
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.kernel_sums_prime_kernel
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.exchange_growth
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.exchange_exponent
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.kernel_sums_exact_sequence_of_projection
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: UniformCount.davenport_uniform_asymptotic_of_projection
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      framework: Codex
+      tool_setup: Lean and Mathlib v4.37.0, parallel proof development, blind statement review, LeanExport and Nanoda.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The proof passes through large prime-power divisors using disjoint
+    blocks and pullbacks. A binomial carry polynomial treats the case
+    of kernel order p over a cube of exponent p^k. The remaining
+    projection hypothesis is explicit in the two general reductions.
+review:
+  status: agent-reviewed
+  notes: >-
+    A fresh-context reviewer read only Challenge.lean and reconstructed
+    the quantifiers, strict inequalities, boundary cases and scope of
+    the projection hypothesis. Local signature checks compare all
+    theorem types and definition bodies across separate environments.
+alignment:
+  namespace: UniformCount
+  statements:
+    - source: Sharpness example
+      lean: UniformCount.kernel_sums_sharp
+      status: proved
+    - source: Theorem 1
+      lean: UniformCount.davenport_uniform_asymptotic_of_projection
+      status: conditional on ProjectionCase
+    - source: Theorem 2
+      lean: UniformCount.kernel_sums_exact_sequence_of_projection
+      status: conditional on ProjectionCase
+    - source: Theorem 2 at m = 1
+      lean: UniformCount.kernel_sums_one
+      status: proved
+    - source: Theorem 1 at q = 1
+      lean: UniformCount.davenport_cube
+      status: proved
+acknowledgements: Lean and Mathlib contributors.

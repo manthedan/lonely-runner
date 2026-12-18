@@ -20,6 +20,22 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "xi/check_xi.py": ([], [
+        "primitive forms 34440 prefixes 378840",
+        "anchor pairs with completion sets 16369 numerator tests 2047945",
+        "vector equations 37660 reduced pairs 112980",
+        "marked groups 354 numerator pairs 22750",
+    ]),
+    "sparse-paths/check_paths.py": ([], [
+        "Length tests at w=0, j=2, j=3 and j>=4 10725 171978 111929 38493",
+        "Longest choice 51",
+        "Perturbed endpoint pairs 6223 denominator tests 37338",
+    ]),
+    "sparse-paths/check_sparse.py": ([], [
+        "Reduced-fraction overlap tests 15680 close ordered pairs 289694",
+        "Conductor projection tests 252 strict norm bounds 243",
+        "Multiplier restriction tests 11430 conductor lifts 3063",
+    ]),
     "energy-height/check_six.py": ([], [
         "Exact triple moments 240 positive 77",
         "Slope and approximation tests 596",

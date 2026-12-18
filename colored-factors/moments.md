@@ -1,0 +1,50 @@
+# The count argument
+
+[Main results and proof index](README.md)
+
+We prove [Theorems 2 and 3](README.md#3-outside-counts). It suffices to work in compact charts at fixed levels with the bounded tests in [Combining the factors](merge.md#1-a-single-residual). The distinct-center second moment bound gives uniform integrability for $`X_N`$, and we recall the corresponding input for $`Y_N`$ below. One may take further subsequences throughout.
+
+## 1. Coincidences in fixed windows
+
+For a real $`p\ge1`$ write $`A_{p/K}`$ for the count using the full centered intervals of radius $`K/(pN)`$ in phase with the same election. The [distinct-center estimate](../progressions/external.md#1-reducing-to-a-conditional-prime-step) gives
+
+```math
+\mathbb E A_{p/K}^2\ll_K 1/p.
+```
+
+Under (1) of the setup we have the [shared-center estimate](../progressions/coincidence.md) on every fixed scaled lattice window of any observed factor. Here are details about the scope of that input. For a fixed layer and horizontal radius $`R`$, all labels in the window come from a box $`|j_l|\ll R L_l`$ by the reduced-basis bounds. The whole box stays in a bounded enlargement of this window. Its volume is $`O(R^d N)`$ for each fixed $`R>0`$ and all sufficiently large $`N`$, and applying the integral speed map gives a generalized progression. Each bounded collection of fixed rational dilates of this progression or its negative, restricted to positive integers, lies inside the braces in (1) for some fixed $`C`$. This also proves that (1) follows from the additive energy hypothesis in Theorem 3. Indeed a set of $`\gg N`$ elements in such a box image has $`O(N)`$ pair sums, hence energy $`\gg N^3`$ by Cauchy–Schwarz.
+
+The only use of progression sparsity in the shared-center proof is at the end of [the first denominator range](../progressions/coincidence.md#3-splitting-by-denominator-size), to exclude a positive proportion of labels in bounded rational dilates. Thus (1) gives exactly this use, including in the auxiliary windows with bounds depending on fixed prime parameters. For example the expected product of $`A_{p/K}`$ and the indicator of a nonzero lattice point with horizontal and layer coordinates bounded by $`C`$ and vertical coordinate bounded by $`C/p`$ has upper limit $`O_{K,C}(p^{-2})`$ for fixed $`p`$. Indeed pure vertical points escape and there are no nonzero bounded relations. Use the shared-center estimate for the finitely many layers and absorb signs. The coincident part tends to zero for each $`p`$, and the distinct-center contribution is bounded by the product of the summed lengths. All these arguments allow fixed rational column denominators by clearing them.
+
+## 2. First moments
+
+With ordinary data alone the conclusion follows by [the external first moment argument](../progressions/external.md), including [the affine extension in dimension one](../polynomial-marks/plane.md). Progression sparsity there serves to apply the coincidence bound on fixed windows, supplied by §1. In particular when the horizontal radius depends on a fixed prime, the volume bound in §1 keeps the factor $`R^d`$ used in the distinct-center estimate. The [nilmanifold argument](../nil-marks/prime.md#3-a-central-fourier-mode) then gives the assertion for fixed-complexity marks. The only further sparsity input there is (5) of that chapter, the small-window estimate in §1 above. Use the [interval extension](../nil-marks/prime.md#4-completing-the-first-moment-argument) starting from $`K/N`$ as in [Colors §1](../ray-colors/colors.md#1-the-form-of-a-test).
+
+For arbitrary colors use the decomposition on each line. Structured terms are handled by the preceding result and $`L^2`$ approximation. Let $`b_N(t)`$ be a term with a residual, at a fixed common level $`m`$. Its mean tends to zero by [joint cancellation](merge.md#5-conclusion). We verify the inputs for [the prime argument](../ray-colors/primes.md).
+
+For $`p\equiv1\bmod m`$ prime, evaluate $`b_N`$ at $`pt`$. In the factor with a distinguished residual, omit the term if a nonzero source column has norm at most a sufficiently large fixed $`R`$ after stretching the vertical coordinate by $`p`$. Denote the resulting term by $`b_{p,N}`$. For its use against a single count with intervals divided by $`p`$ this omission costs $`O_{K,R}(p^{-2})`$ in upper limit by §1.
+
+For a fixed tuple of primes the ordinary data at sufficiently fine levels determine all pullbacks. By [the primitive column calculation](../ray-colors/primes.md#1-new-columns-at-a-prime), every marked primitive target column of this factor remaining at prime $`p`$ pulls back after undoing the stretch to a primitive source column divided by $`p`$. Each fixed old line has chance at most $`1/p`$ to occur under the new random line at $`p`$, conditional on the old ordinary observation at level $`m`$ and other prime operations. These facts need only the ordinary Haar law, including independence of the lifts at distinct primes. On compact charts the pullbacks are fixed rational columns after a finite subdivision. The same columns give the original horizontal arguments, with integral input enforced by finer levels.
+
+Thus [the sixth moment calculation](../ray-colors/primes.md#2-controlling-the-sixth-moment) applies unchanged. In a product of six terms a prime appearing just once with no shared marked line in this factor gives zero limiting integral by joint cancellation, even in the presence of all the other factors. Otherwise the graph of shared lines on $`l`$ distinct primes has $`c\le3`$ components. For primes in $`[Q,2Q)`$ its probability is $`O(Q^{-(l-c)})`$ by following a spanning forest. Hence sums over any $`n`$ primes in the block have upper limiting sixth moment $`O(n^3)`$. The maximum $`M_Q`$ of the absolute initial partial sums satisfies
+
+```math
+\limsup_N\|M_Q\|_6\ll\sqrt Q
+```
+
+by dyadic subdivision.
+
+Apply [prime averaging at one hit](../ray-colors/primes.md#3-applying-the-bound-at-one-hit). In the sum over primes with the intervals at $`p`$ divided by $`p`$, we can use $`b_{p,N}`$ at summable upper limiting cost. The dyadic block is bounded in absolute value before expectation by $`2 A_{Q/K} M_Q`$, since the contributing primes for a hit lie in an interval. By integrality and §1, $`\|A_{Q/K}\|_{6/5}\ll_K Q^{-5/6}`$. Thus each block costs $`O_K(Q^{-1/3})`$ in upper limit. Take $`N\to\infty`$ first with the prime bound fixed, then let that bound grow. The total divided by the divergent prime reciprocal sum tends to zero, as does the prime averaging error. This proves Theorem 2.
+
+## 3. Pair moments
+
+Now impose the hypotheses of Theorem 3. The [reordered weighted determinant bound](../ordered-slots/README.md#1-weighted-triples) gives the [conditional moment applications](../three-omissions/applications.md#1-at-the-endpoint) with $`2.702`$, by [the substitution for weighted triples](../four-branches/README.md#2-applications). We use the [sparse triple consequences](../joint-moments/triples.md), including uniform integrability of $`Y_N`$, the additional small-window bound against a pair, and the [nilmanifold pair formula](../marked-pairs/README.md) for fixed-complexity terms. Uniform integrability permits the $`L^2`$ approximations of the bounded structured terms by truncating the multiplier first.
+
+For terms with a residual use [the shift reduction for common prime divisors](../ray-colors/shifts.md) and [the final pair argument](../ray-colors/primes.md#4-applying-the-bound-at-a-pair). We specify why the use of **joint** exponent-one hypotheses there is dispensable.
+
+1. In the shift reduction all presentations used are obtained by dropping factors or making fixed integral changes and restrictions of the offset spaces. The hypotheses persist. In each surviving presentation a fixed unimodular change followed by dropping offsets embeds the new layers into the old by a fixed integral matrix taking primitive vectors to primitive vectors. Short relations therefore stay excluded outside the prescribed horizontal lattice, with a smaller fixed $`\delta`$ if necessary. A translated progression stays of this type or becomes linear. Noncomparability and polynomial bounds persist.
+2. For a changed column with a residual the two distinct rational shifts give an isolated line except on the ordinary exceptional set estimated in [the changed-column argument](../ray-colors/shifts.md#2-changed-columns). Use joint cancellation on the isolated line and the same product Haar law at fixed levels for that exceptional set. For retained columns use the coefficient projections and induction on the smaller systems exactly as in [the surviving-column argument](../ray-colors/shifts.md#3-the-surviving-columns). Restrictions to rectangles of labels are allowed by using empty test intervals on their complements, with masks fixed.
+3. The deletion of finitely many rectangles and [simultaneous lifting](../marked-pairs/pairs.md#2-the-lift-and-the-centered-terms) use the invariance of the colors under integral changes in the original vertical coordinate at the chosen level. Nothing depends on $`n`$. A term at prime $`p`$ now carries an additional factor $`p`$, while the small-window omission of §2 costs $`O_{K,R}(p^{-3})`$ against the pair before that factor, still summable.
+4. The same sixth moment estimate of §2 controls the remaining terms. As in the cited final pair argument, each dyadic block is dominated before expectation by $`6Q(A_{Q/K})_2 M_Q`$ where $`(A)_2=A(A-1)`$. At a fixed truncation $`A_{Q/K}\le B`$ the factorial count has upper limiting $`6/5`$ norm $`O_K(Q^{-5/3})`$ uniformly in fixed $`B`$, by [the sparse triple bound](../joint-moments/triples.md#2-uniform-integrability). Discard the rest as $`B\to\infty`$ at each fixed block by uniform integrability. The resulting $`O_K(Q^{-1/6})`$ bounds are summable over dyadic blocks.
+
+Thus the original cancellation holds after the deletion tolerance tends to zero. This proves Theorem 3. For both theorems the passage to countably many factors follows by testing finite cylinders with their fixed levels and then taking conditional expectations on the increasing family.

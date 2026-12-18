@@ -9,6 +9,23 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "averaged-shifts/application.md",
+    "averaged-shifts/flows.md",
+    "averaged-shifts/maximal.md",
+    "averaged-shifts/pressure.md",
+    "averaged-shifts/reduction.md",
+    "colored-factors/merge.md",
+    "colored-factors/moments.md",
+    "colored-factors/one.md",
+    "mixed-shifts/affine.md",
+    "mixed-shifts/classes.md",
+    "mixed-shifts/consequences.md",
+    "mixed-shifts/families.md",
+    "mixed-shifts/laws.md",
+    "mixed-shifts/vertical.md",
+    "grid-companions/companions.md",
+    "grid-companions/external.md",
+    "grid-companions/relative.md",
     "relative-lattices/centers.md",
     "relative-lattices/cuts.md",
     "relative-lattices/horizontal.md",

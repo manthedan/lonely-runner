@@ -20,6 +20,27 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "averaged-shifts/check_averages.py": ([], [
+        "coefficient ranks 200 one omitted variable 4542 higher multiplicity 6822",
+        "window substitutions 12745 reverse 504 intersection bounds 7776",
+        "ordered sample tests 26112 collisions 2560 moving end tests 131200",
+    ]),
+    "colored-factors/check_factors.py": ([], [
+        "scaled shears 15750",
+        "conditional row cuts 150",
+        "retained targets 19800",
+        "prime exchanges 62544",
+    ]),
+    "mixed-shifts/check_shifts.py": ([], [
+        "Level transports, offset changes 13125 14100",
+        "Vertical readings 40176",
+        "Line and frequency pairs, character values, CRT tables 4913 140884 256",
+        "Phase class pairs 6400",
+    ]),
+    "grid-companions/check_relative.py": ([], [
+        "Primitive classes, offset tilings, reconstructions 2808 5616 345384",
+        "Prime lift multiplicities 130530",
+    ]),
     "relative-lattices/check_relative.py": ([], [
         "Projected center orbits 2499",
         "Shrinking vector shift tests 10368",

@@ -20,6 +20,19 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "scalar-frames/check_staircase.py": ([], [
+        "394 row laws, 3620 local density bounds, 22806 conditional laws",
+    ]),
+    "scalar-frames/check_three_lines.py": ([], [
+        "s=1/4, maximum on 200 cells 11/6, tail bound 25203/15920",
+        "s=1/2, maximum on 200 cells 1, tail bound 263/264",
+        "s=3/4, maximum on 200 cells 5/6, tail bound 11553/22064",
+    ]),
+    "rough-grid/check_prices.py": ([], [
+        "1736 intervals, lower 99999, upper 86126",
+        "78 price lists verified in 35333223 search nodes",
+        "Both low-range bounds and the strict final inequality passed",
+    ]),
     "scalar-three/check_prices.py": ([], [
         "805 intervals, lower 99998, upper 86155",
         "66 price lists verified in 29125746 search nodes",
@@ -2905,6 +2918,7 @@ def run(name):
 
 # Keep exclusions explicit so new nested checkers also need registration.
 EXCLUDED = {
+    "rough-grid/cover.cpp",  # Built and run by rough-grid/check_prices.py.
     "scalar-three/cover.cpp",  # Built and run by scalar-three/check_prices.py.
     "four-omissions/placements.cpp",  # Built and run by four-omissions/check_placements.py.
     "dense-shift/priority.cpp",  # Built and run by dense-shift/check_slices.py.

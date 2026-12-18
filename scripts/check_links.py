@@ -9,6 +9,15 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "common-residues/cells.md",
+    "common-residues/common.md",
+    "common-residues/compress.md",
+    "common-residues/examples.md",
+    "common-residues/paths.md",
+    "common-residues/small.md",
+    "common-residues/tools.md",
+    "common-residues/twist.md",
+    "common-residues/wide.md",
     "weighted-returns/comparison.md",
     "weighted-returns/cuts.md",
     "weighted-returns/far.md",

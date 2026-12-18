@@ -20,6 +20,19 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "common-residues/check_hits.py": ([], [
+        "speeds 300",
+        "shortest relations 250",
+        "distinct opposite completions 750",
+        "interval by speed tests 75000",
+    ]),
+    "common-residues/check_paths.py": ([], [
+        "paths 986 projections 1291 congruence tests 3465",
+        "four-point configurations 50140 noncoprime first multipliers 18343",
+    ]),
+    "common-residues/check_twist.py": ([], [
+        "moduli 41 products 9264152 fiber bounds 3049787",
+    ]),
     "weighted-returns/check_credit.py": ([], [
         "1024 charges and 224 prime-power bounds",
         "65536 restrictions including 12832 strict charge increases",

@@ -1,0 +1,151 @@
+# Two residue functions on a multiplication table
+
+[Main results and proof index](README.md)
+
+Throughout these notes an exponent means a limit or uniform bound for $`\log_N`$ of a positive quantity. All arguments may pass to subsequences. The notation $`N^{o(1)}`$ in an upper bound includes factors tending to zero.
+
+**Theorem.** Fix $`\beta>0`$. Suppose $`q,r=N^{1+o(1)}`$ are integers with $`(q,r)=N^{o(1)}`$. Let $`\mathcal N`$ be a set of at most $`N^{1+o(1)}`$ positive integers at most $`N^\beta`$, each coprime to $`qr`$. Let $`F,G`$ be arbitrary integer functions on the residue classes modulo $`q,r`$ respectively. Suppose
+
+```math
+F(nh\bmod q)+G(nh\bmod r)=n h \tag{1}
+```
+
+for $`N^{2-o(1)}`$ pairs with $`n\in\mathcal N`$ and $`1\le h\le N^{1+o(1)}`$ integral. Then there is a positive integer $`d`$ and a set of $`N^{1-o(1)}`$ of the participating $`n`$ such that
+
+```math
+d\mid n,\qquad n/d\le N^{1+o(1)}.
+```
+
+The same conclusion holds with a nonzero integer multiplier constant over the incidences at each $`N`$ on the right of (1).
+
+The multipliers $`h`$ may be composite and need not be units. We prove the theorem in this chapter and [the Fourier argument](twist.md). We write the proof for multiplier one. For a multiplier $`M`$ multiply the right side of (3) below by $`M`$. The slope calculations are unchanged, and the Fourier argument specifies the corresponding phase.
+
+## 1. Links
+
+Take a set of $`N^{2-o(1)}`$ solutions of (1), called the incidences. We use
+
+```math
+x=n h\bmod q,\qquad y=n h\bmod r.
+```
+
+A link joins two incidences with the same $`y`$, subject to
+
+```math
+B h'=A h+k r,\qquad A n'\equiv B n\pmod r \tag{2}
+```
+
+for fixed $`A,B>0`$ coprime to $`qr`$, and a fixed signed integer $`k`$, all of size $`N^{o(1)}`$. We require both conditions, so that equality of $`y`$ follows without division by $`h`$ modulo $`r`$. Put $`D=B n-A n'`$. Its edge from $`x`$ to $`x'`$ obeys
+
+```math
+\begin{aligned}
+  x'&=T(x)=\frac{A n'}{B n}x+\frac{k r n'}{B}\pmod q,\\
+  B(F(x)-F(x'))&=D h-k r n'.
+\end{aligned} \tag{3}
+```
+
+The map $`T`$ is a permutation. Reversal exchanges $`A,B`$ and $`n,n'`$ and negates $`k,D`$. An oriented label consists of $`n,n'`$ and the orientation, with $`T`$ fixed by the label. An oriented edge remembers the start as well. Multiple choices of $`h,h'`$ at a fixed start for one label cost at most $`N^{o(1)}`$, since $`h`$ is fixed modulo $`q`$. Keep one choice per edge, including its reverse.
+
+## 2. Many paths with the same map
+
+We will use families of $`N^{a+o(1)}`$ labels and at least $`N^{1+a-o(1)}`$ oriented edges, symmetric under reversal. Assume for each residue $`v\bmod q`$ that the number of labels with starting integer $`n\equiv v\bmod q`$ is at most $`N^{a-\kappa+o(1)}`$ for some fixed $`\kappa>0`$.
+
+**Path assertion.** For every fixed $`\eta>0`$, some value of the oriented $`D`$ occurs on at least $`N^{a-\eta}`$ labels for all sufficiently large $`N`$.
+
+Suppose otherwise on a subsequence. Take a sufficiently large fixed positive integer $`L`$ depending on $`\eta,\kappa`$. There are at least $`N^{1+La-o(1)}`$ oriented walks of length $`L`$. Indeed one can remove residues of degree below one quarter of the original average, deleting also reversed edges, and retain a nonempty graph of minimum degree $`N^{a-o(1)}`$ and $`N^{1+a-o(1)}`$ edges. Each word of $`L`$ labels has at most $`q`$ possible starts and determines the successive residues from its start. Keep words valid at $`N^{1-o(1)}`$ starts. There are $`N^{La-o(1)}`$ of them, using a sufficiently slow cutoff.
+
+Group by the composite affine map, with at most $`q^2`$ choices. One group has size at least $`N^{La-2-o(1)}`$. By Cauchy applied to start counts in this group, there are at least
+
+```math
+N^{2La-4-o(1)} \tag{4}
+```
+
+ordered pairs of words with at least $`N^{1-o(1)}`$ common starts. Compare the sums of the identities (3) divided by the corresponding $`B`$ along the two words. The left sides cancel since endpoints agree. In the combined order of $`2L`$ labels this gives
+
+```math
+\sum_{i=1}^{2L} \theta_i h_i=\text{a constant},\qquad
+\theta_i=\pm D_i/B_i, \tag{5}
+```
+
+where the sign accounts for the two words. The constant depends on the labels only. Also
+
+```math
+h_i\equiv u_i x+v_i\pmod q,\qquad
+u_i=\lambda_i/n_i\pmod q, \tag{6}
+```
+
+where $`\lambda_i`$ is the unit slope of the partial product strictly before this label in its own word. The $`h_i`$ in (5)–(6) are always the outgoing multipliers in the chosen orientations.
+
+## 3. Rank and short equations
+
+For a pair of words counted in (4), take all the vectors $`(h_i)`$ supplied by the common starts. They are distinct, by the first coordinate of (6), and in a box of side $`N^{1+o(1)}`$. Let $`V`$ be the rational span of their differences, of dimension $`s`$. We claim that $`V`$ is defined by $`j=2L-s`$ independent integral equations with coefficients of size $`N^{o(1)}`$.
+
+Indeed take the lattice generated by all the differences and project onto any $`s`$ coordinates independent on $`V`$. Its determinant lies between $`q^{s-1}`$ and $`N^{s-1+o(1)}`$. For the lower bound every determinant of $`s`$ projected lattice vectors is divisible by $`q^{s-1}`$, since each column is a multiple of the projection of $`u=(u_i)`$ modulo $`q`$. For the upper bound the lattice contains $`N^{1-o(1)}`$ distinct projected differences of box size $`N^{1+o(1)}`$ by subtracting one fixed vector. It also contains $`s`$ independent vectors of this size. The number of lattice points in such a box is at most $`N^{s+o(1)}`$ divided by the determinant. To see this, partition by cosets of the sublattice generated by the $`s`$ chosen vectors and use disjoint fundamental parallelepipeds of that sublattice in an enlarged box separately in each coset.
+
+Thus for any basis of the original **lattice**, all nonzero maximal minors are $`q^{s-1}`$ times integers of size $`N^{o(1)}`$. Expressing the other coordinates by Cramer's rule proves the claim. All bounds hold uniformly over the pairs in (4).
+
+For any one of these $`j`$ equations, with row $`e`$, (6) implies
+
+```math
+e u\equiv0\pmod{q'}
+```
+
+for a divisor $`q'`$ of $`q`$ of size $`N^{1-o(1)}`$. Indeed the common starts all give the same value of $`(eu)x`$ modulo $`q`$. Use a common such divisor by taking gcds. Enumerate the equations and divisor in $`N^{o(1)}`$ ways. By eliminating over the rationals from the last coordinate, using integral row combinations of subpower height, we have $`j`$ distinct pivots each constrained modulo $`q'`$ by the preceding coordinates, with nonzero diagonal coefficients of subpower size. At each pivot the choices of $`u_i\bmod q`$ are therefore subpower once the earlier labels are fixed. The same holds for $`n_i\bmod q`$ by (6). Hence the count for fixed $`j`$ is at most
+
+```math
+N^{2La-j\kappa+o(1)}.
+```
+
+We can discard $`j>4/\kappa`$ in (4).
+
+Finally the vector $`(\theta_i)`$ in (5) annihilates $`V`$. Given the defining equations, it is fixed by $`j`$ of its entries. There are only $`N^{O(1)}`$ choices per entry with an exponent bound independent of $`L`$, since $`|D_i|\le N^{\beta+o(1)}`$ and $`A,B`$ are fixed. Now each of the $`2L`$ slots allows at most $`2N^{a-\eta}`$ labels by the assumed failure. Thus (4) gives
+
+```math
+2La-4\le 2L(a-\eta)+4\beta/\kappa.
+```
+
+Taking $`L`$ sufficiently large contradicts this and proves the path assertion.
+
+## 4. Removing high multiplicities
+
+Restrict the incidences so that for each participating $`n`$ the number of $`h`$ is $`N^{1-o(1)}`$. This costs at most a subpower in family size. We may further assume that the multiplicity of these $`n`$ in each residue class modulo $`q`$ or modulo $`r`$ is at most $`N^{o(1)}`$.
+
+First restrict to labels outside classes of size exceeding $`N^{3/4}`$ for one of the two moduli, say $`q`$. Indeed labels in large classes at both moduli have only $`N^{1/2+o(1)}`$ residue pairs. Their products have at most $`N^{3/2+o(1)}`$ residue pairs. By (1) each residue pair gives one actual product, and this costs only subpower many factorizations. Thus the labels outside large classes at one fixed modulus retain $`N^{2-o(1)}`$ incidences.
+
+We now exclude large multiplicities at $`r`$. Otherwise for some fixed $`\nu>0`$ a set of $`N^{1-o(1)}`$ participating $`n`$ lies in classes modulo $`r`$ of size at least $`N^\nu`$, after passing to a subsequence. Use dyadic pigeonholing to keep such classes all of size $`N^{\tau+o(1)}`$, $`\tau\ge\nu`$. Use links with $`h'=h`$ and $`A=B=1,k=0`$, within each retained class. By Cauchy on $`h`$ the number of links is $`N^{2+\tau-o(1)}`$. The oriented labels number $`N^{1+\tau+o(1)}`$, and each fixed starting residue modulo $`q`$ costs at least a factor $`N^{1/4-o(1)}`$ since the starting $`n`$ has at most $`N^{3/4}`$ choices and has at most $`N^{\tau+o(1)}`$ partners. Apply the path assertion with $`a=1+\tau`$, $`\kappa=1/4`$. Each value of $`D=n-n'`$ has at most $`N^{1+o(1)}`$ labels, a contradiction. After the reduction at $`r`$ we have its $`N^{3/4}`$ restriction automatically. Exchange $`q,r`$ for the other statement. Deleting the exceptional classes with a sufficiently slow cutoff proves the reduction.
+
+## 5. Fixing a dilation
+
+For the next step assume $`h`$ is a unit modulo $`qr`$. This can be arranged at the outset. Discard $`h`$ with $`(h,qr)`$ above a sufficiently slow subpower cutoff by counting multiples and using the divisor bound. Fix $`g=(h,qr)`$ by pigeonholing. Replace $`h`$ by $`h/g`$ and $`q,r`$ by $`q/(q,g),r/(r,g)`$. The new $`h`$ is a unit at the new moduli. Compose each residue function with multiplication by $`g`$ back to the old modulus and include the new factor $`g`$ in the fixed multiplier on the right. The assumptions persist.
+
+Use the incidences retained by this reduction and §4 to obtain many links with $`k\ne0`$. Choose integers $`1\le A\le M_0`$ coprime to $`qr`$, with $`M_0=N^{o(1)}`$ sufficiently large. By inclusion-exclusion their number is at least $`M_0/N^{o(1)}`$, with the subpower factor independent of $`M_0`$ once it dominates the divisor counts of $`qr`$ and their squares. Count coincidences of
+
+```math
+(y, A h\bmod r)
+```
+
+between two incidences with choices $`A,B`$. Cauchy gives at least $`N^{2-o(1)} M_0^2`$ such pairs. If $`A h=B h'`$ exactly then $`B`$ divides $`A h`$, so fixing the first incidence and $`A`$ leaves only subpower choices of $`B,h'`$ and then $`n'`$ by §4 and $`h'`$ being a unit. This costs at most $`N^{2+o(1)}M_0`$. The losses use only the initial bounds and the uniform divisor estimate for numbers up to $`N^3`$. Thus the latter count is negligible for suitable $`M_0`$. The residue coincidence and equality of $`y`$ give both parts of (2). Pigeonhole $`A,B,k`$ with $`k\ne0`$, since their magnitudes are subpower.
+
+We have $`N^{2-o(1)}`$ links. There are at most $`N^{1+o(1)}`$ oriented labels by §4 and (2). Discard labels represented at fewer than $`N^{1-o(1)}`$ starts with a sufficiently slow cutoff. Each given $`n\bmod q`$ now admits at most $`N^{o(1)}`$ labels. Apply §2 with $`a=\kappa=1`$ and let $`\eta\to0`$ sufficiently slowly. Fix orientation and $`D`$ accordingly. This leaves $`N^{2-o(1)}`$ links with $`D`$ fixed, and $`n`$ determines $`n'`$ uniquely. One can restrict to $`n`$ distinct modulo $`q`$ by §4, retaining $`N^{2-o(1)}`$ links.
+
+In particular the [Fourier lemma](twist.md) applies to $`F`$ on any set $`\mathcal X`$ containing the first and last $`x`$ of these links. Its conclusion is that
+
+```math
+\mathcal F=\{(x,F(x)):x\in\mathcal X\}
+\ \subset\ (\mathbb Z/q)\times\mathbb Z
+```
+
+has additive energy at least $`N^{3-o(1)}`$.
+
+## 6. Keeping small sumsets
+
+Before the construction of §5 discard incidences on residues $`x`$ supporting fewer than $`N^{1-o(1)}`$ incidences, using a slow cutoff. This costs negligibly. The adjustment making $`h`$ a unit is made once at the very beginning. Apply the energy conclusion to $`\mathcal X`$ the remaining first residues and then apply the [polynomial Balog–Szemerédi–Gowers theorem](tools.md#3-additive-energy). We obtain $`N^{1-o(1)}`$ of these residues on which the graph has doubling $`N^{o(1)}`$. Keep all the current incidences at the selected residues, so the incidence count remains $`N^{2-o(1)}`$. Repeat with $`G`$ after swapping the moduli. We can keep the same moduli since the multipliers are already units. By [Plünnecke's inequality](tools.md#2-small-sumsets) and projection to the integer coordinate, the retained values of each function have triple sumset of size at most $`N^{1+o(1)}`$.
+
+Consequently the integers $`n h`$ represented by these incidences have triple sumset of size at most $`N^{2+o(1)}`$, by (1) and injectivity of multiplication by a nonzero integer. Keep the $`N^{1-o(1)}`$ integers $`n`$ for which $`N^{1-o(1)}`$ choices of $`h`$ remain. For any three of these integers $`n,m,l`$ it follows by a largest fiber that the kernel of
+
+```math
+n a+m b+l c
+```
+
+contains at least $`N^{1-o(1)}`$ integer vectors of maximum norm at most $`N^{1+o(1)}`$. If they span a plane, its lattice determinant is at most $`N^{1+o(1)}`$ by the lattice point argument of §3. This determinant for the full integer kernel is $`\sqrt{n^2+m^2+l^2}/(n,m,l)`$, so $`\max(n,m)/(n,m)\le N^{1+o(1)}`$. If they span a line there is a nonzero kernel vector of maximum norm $`N^{o(1)}`$.
+
+Suppose $`\max(n,m)/(n,m)`$ exceeded $`N`$ by a fixed power for any one pair on a subsequence. For every $`l`$ in this set the line case would hold and its short vector would have $`c\ne0`$. Then $`n,m`$ determine $`l`$ up to $`N^{o(1)}`$ choices, a contradiction. Hence every pair has height at most $`N^{1+o(1)}`$. Fix one $`n`$ and pigeonhole $`d=(n,m)`$ over its subpower list of divisors. This gives the desired conclusion.

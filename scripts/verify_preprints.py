@@ -20,6 +20,12 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "tilt-frame/check_centers.py": ([], [
+        "10359 numerator densities",
+        "556248 clock comparisons",
+        "41064 anchor changes and 231856 companion gains or replacements",
+        "1530 valuation increments",
+    ]),
     "fiber-mean/check_local.py": ([], [
         "accepted boxes 585 273 180 166 191 160 117 85 126 47",
         "total 1930",

@@ -9,6 +9,13 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "half-interval/angular.md",
+    "half-interval/direct.md",
+    "half-interval/half.md",
+    "moment-repair/comparison.md",
+    "moment-repair/input.md",
+    "moment-repair/perturb.md",
+    "moment-repair/weighted.md",
     "irrational-diagonal/beatty.md",
     "irrational-diagonal/comparison.md",
     "irrational-diagonal/tail.md",

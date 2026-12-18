@@ -20,6 +20,27 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "half-interval/check_boundary.py": ([], [
+        "6492 lifts with both coordinates units passed",
+        "1600 dilated row estimates passed",
+        "36848 complete periods and 56400 reciprocal weights passed",
+        "61200 angular crossing comparisons passed",
+    ]),
+    "half-interval/check_direct.py": ([], [
+        "68 dyadic comparisons passed",
+        "512 prime subsets, both probability bounds and final inequality passed",
+        "338350 residue counts passed",
+    ]),
+    "moment-repair/check_moment.py": ([], [
+        "Frame changes 15200 boundary exclusions 664",
+        "Residue projections 1104",
+        "Coefficient support bounds 2560",
+        "Reciprocal divisor bounds 25281",
+    ]),
+    "moment-repair/check_weighted.py": ([], [
+        "990 Farey frames, 11652 primitive hits, 33484 determinant gaps",
+        "7491 small and 2093757 large multiplier bounds",
+    ]),
     "irrational-diagonal/check_strip.py": ([], [
         "Prime-power cells 1750",
         "Strip and shifted-selector tests 140800",

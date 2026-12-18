@@ -1332,6 +1332,32 @@ def run(name):
 
 # Keep exclusions explicit so new nested checkers also need registration.
 EXCLUDED = {
+    # All compiled or invoked by gain68/verify.sh in the dedicated verify.yml job.
+    "gain68/check_even.cpp",
+    "gain68/check_even.py",
+    "gain68/check_hh.cpp",
+    "gain68/check_low.py",
+    "gain68/check_mixed.cpp",
+    "gain68/check_tail.py",
+    "gain68/core.py",
+    "gain68/data.py",
+    "gain68/extra.py",
+    "gain68/hybrid/data.py",
+    "gain68/hybrid/lifts.py",
+    "gain68/hybrid/profiles.cpp",
+    "gain68/hybrid/profiles.py",
+    "gain68/lifts.py",
+    "gain68/median.py",
+    "gain68/mixed_low.cpp",
+    "gain68/profiles.cpp",
+    "gain68/profiles.py",
+    "gain68/ratios.py",
+    "gain68/spectrum.py",
+    "gain68/triple/data.py",
+    "gain68/triple/lifts.py",
+    "gain68/triple/profiles.cpp",
+    "gain68/triple/profiles.py",
+    "gain68/verify.py",
     # Compiled or launched by bounded-height/below-two/check.py.
     *(f"bounded-height/below-two/{name}"
       for name in ("check_affine.py", "check_constants.py", "check_endpoint.py", "check_gap.cpp",

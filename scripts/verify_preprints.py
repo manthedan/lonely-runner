@@ -20,6 +20,51 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "small-charge/check_competition.py": ([], [
+        "event systems 8069 partitions 115390",
+        "center systems 20865 center cases with multiple competitors 31407",
+    ]),
+    "height-overlap/check_projection.py": ([], [
+        "217 systems, 1,012 divisor projections",
+        "213 positive overlaps, 69 with additional exterior speeds",
+    ]),
+    "height-credit/check_credit.py": ([], [
+        "2,088 strips, 146,033 vectors, 130,262 off the shortest line",
+        "507 divisibility products, 261,274 lattice pairs",
+        "864 elections, 1,974,384 centers, 3,942 added speeds",
+        "newly charged centers by case 4720 922 42",
+    ]),
+    "retained-returns/check_credit.py": ([], [
+        "credit tests 3072",
+        "prime powers 132",
+        "projected deletions 8208",
+    ]),
+    "retained-returns/check_masks.py": ([], [
+        "covariances 23308",
+        "lift comparisons 232752",
+        "positive excesses 626",
+        "projected centers 138339",
+        "shared lift tests 23500",
+    ]),
+    "retained-returns/check_replacements.py": ([], [
+        "conditional variances 44520",
+        "coordinate replacements 980",
+        "digit witnesses 88044",
+        "joint witnesses 5552",
+    ]),
+    "fixed-tests/check_strips.py": ([], [
+        "projected center classes 68955",
+        "common denominator scalings 64896",
+        "changing-step Cauchy bounds 144",
+    ]),
+    "grid-uniformity/check_uniform.py": ([], [
+        "cube subgroup comparisons 324",
+        "cyclic progressions 314720",
+        "finite differences 9200",
+        "translated subgroup bounds 23040",
+        "specialized numerator masks 239908",
+        "column identities 2700",
+    ]),
     "half-interval/check_boundary.py": ([], [
         "6492 lifts with both coordinates units passed",
         "1600 dilated row estimates passed",

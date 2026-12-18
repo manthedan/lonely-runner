@@ -20,6 +20,48 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "shorter-colors/check_smoothing.py": ([], [
+        "Finite torus laws checked 48",
+        "Positive mass cells checked 31538",
+        "Maximal moment inequalities checked 144",
+        "Even-moment multiplicity profiles checked 24219",
+        "Phase dimensions checked 50",
+    ]),
+    "ray-colors/check_columns.py": ([], [
+        "Sieve Counter({'active': 58080, 'small': 19200, 'first': 3120, 'large': 1040, 'zero': 944, 'unselected': 640})",
+        "Full encoded tuples 595508",
+        "Old exclusions, primitive candidates, bridge checks, samples, forests 104 284 62 24192 [74, 70, 392]",
+        "Shifted integrality checks 739500",
+    ]),
+    "ray-colors/check_frames.py": ([], [
+        "frames 1128, row completions 11402, shifted-phase tests 17880",
+        "encoding tests 18375, accepted 2310, absorbed column families 6",
+        "exact Cauchy--Schwarz tests 504",
+        "lift congruences 22098, shear rows 499, line tests 1160",
+        "sixth-moment collision partitions 1023",
+    ]),
+    "dense-boxes/check_arithmetic.py": ([], [
+        "10800 planar character comparisons, 9258 feasible levels",
+        "52970 repeated-multiplier factorizations",
+        "250047 gcd bounds in the higher-dimensional arithmetic factor",
+        "10110 exact recovery paths, 5819 with unequal initial pair gcds",
+    ]),
+    "dense-boxes/check_examples.py": ([], [
+        "120 translated sets and 60 nonproper boxes",
+        "53 exact interval covers on the unshifted axis",
+    ]),
+    "dense-boxes/check_powers.py": ([], [
+        "Strict margins for 1000 dimensions, 1000 planar exponents and the short side",
+    ]),
+    "dense-boxes/check_sections.py": ([], [
+        "858 triple sweeps, 2022 positive distinct-center levels",
+        "1941 central sections, 663 with a positive hit contribution",
+        "3495 planar slice meshes, 2593 with a positive noncentral sum",
+    ]),
+    "planar-remainder/check_transfer.py": ([], [
+        "Relations, transfers, nonintegral ratios, collinear pairs 1552 4448 776 2224",
+        "Lines, witnesses, reversed witnesses, thin images 13942 3686 1842 136",
+    ]),
     "joint-moments/check_joint.py": ([], [
         "3911 simultaneous lifts, 2703 common prime powers, 67308 translations",
         "205488 shear substitutions, including 63264 mixed moduli",

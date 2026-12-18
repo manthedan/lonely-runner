@@ -9,6 +9,19 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "ray-colors/colors.md",
+    "ray-colors/frames.md",
+    "ray-colors/primes.md",
+    "ray-colors/shifts.md",
+    "dense-boxes/argument.md",
+    "dense-boxes/examples.md",
+    "dense-boxes/fourier.md",
+    "dense-boxes/higher.md",
+    "dense-boxes/intermediate.md",
+    "dense-boxes/plane.md",
+    "dense-boxes/short.md",
+    "dense-boxes/transverse.md",
+    "dense-boxes/vector-recovery.md",
     "joint-moments/escape.md",
     "joint-moments/prime.md",
     "joint-moments/triples.md",

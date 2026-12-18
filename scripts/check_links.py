@@ -9,6 +9,17 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "nil-incidence/proof.md",
+    "central-tails/kernel.md",
+    "central-tails/proof.md",
+    "antichain/sharp.md",
+    "central-rays/patterns.md",
+    "central-rays/profile.md",
+    "central-rays/slabs.md",
+    "schur/profile.md",
+    "rado-speeds/coloring.md",
+    "rado-speeds/counting.md",
+    "rado-speeds/multiples.md",
     "planar-moments/central.md",
     "planar-moments/compact.md",
     "planar-moments/consequences.md",

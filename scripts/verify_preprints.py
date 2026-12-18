@@ -20,6 +20,49 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "nil-incidence/check_incidence.py": ([], [
+        "51000 independent restriction identities",
+        "20195 graded kernel tests",
+        "1665 transverse period histograms",
+    ]),
+    "central-tails/check_tails.py": ([], [
+        "Harmonic intervals 13040",
+        "Spacing tests 4020 largest value 42/11",
+        "Phase windows 1800",
+        "Slab averages 58804",
+    ]),
+    "antichain/check_antichain.py": ([], [
+        "(2,) 3/4 <= 3/4",
+        "(2, 3) 5/8 <= 2/3",
+        "(2, 3, 5) 17/30 <= 151/240",
+        "(3, 5, 7) 39/56 <= 611/840",
+        "(2, 3, 5, 7) 8/15 <= 509/840",
+        "66,068 families, 1,052,744 erasure tests, 21,504 conditional residues",
+    ]),
+    "antichain/check_sharp.py": ([], [
+        "(2,) 3 paths, 4 families, unrestricted maximum 3/4",
+        "(2, 3) 10 paths, 16 families, unrestricted maximum 5/8",
+        "(2, 3, 5) 38 paths, 256 families, unrestricted maximum 9/16",
+        "(3, 5, 7) 38 paths, 256 families, unrestricted maximum 39/56",
+        "(2, 3, 5, 7) 168 paths, 65536 families, unrestricted maximum 117/224",
+    ]),
+    "central-rays/check_rays.py": ([], [
+        "55,039 primitive markers, 2,798 conditional residues, 49,749 exact denominators",
+        "88,338 quotient actions, 12,996 shears",
+        "44,730 simultaneous Jacobians, 1,512 index dilations",
+    ]),
+    "schur/check_schur.py": ([], [
+        "autocorrelation products and tails 65536 458752",
+        "rational shifts and solutions 52632 1492",
+        "primitive marker incidences 7394",
+        "polynomial substitutions 3888",
+    ]),
+    "rado-speeds/check_rado.py": ([], [
+        "465 columns-condition bases",
+        "32768 two-colorings with full-rank Schur triples",
+        "6144 signed power-dilation identities",
+        "580 scaled center elections",
+    ]),
     "planar-moments/check_compact.py": ([], [
         "636 character and lattice tests, 14665 basis replacements",
         "636 Fourier constants, 100 with a short relation",

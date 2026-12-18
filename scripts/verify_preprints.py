@@ -20,6 +20,17 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "moving-prices/check_moving.py": ([], [
+        "18 groups, 106 nodes, 14 earlier primes",
+        "All natural-edge bounds passed at slope 349/1000",
+    ]),
+    "divisor-repair/check_divisor.py": ([], [
+        "Relative primitive lift bounds 8624",
+        "Determinant counts and nonempty common rays 3780 116",
+        "Unit patterns after exclusions 8",
+        "Geometric charges and maximal-average tests 1024 32",
+        "Bounded multiples and repeated blocks 24576 2276",
+    ]),
     "parity-grid/check_angles.cpp": ([], [
         "203 tests, 21963 cells, 1517 positive leaves, integral <= 4399905 / 10000000000, margin >= 1806 / 1000000",
         "191 tests, 13845 cells, 495 positive leaves, integral <= 1142539 / 10000000000, margin >= 6188 / 1000000",

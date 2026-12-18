@@ -9,6 +9,9 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "divisor-repair/divisor.md",
+    "divisor-repair/multiples.md",
+    "divisor-repair/transversal.md",
     "parity-grid/parity.md",
     "parity-grid/window.md",
     "integral-covers/applications.md",

@@ -64,7 +64,7 @@ A candidate line has $`0<h\le C`$ and $`|e|\le1`$. The possible multiples for th
 1\le m\le T,\qquad m h\le C,\qquad m|e|\le1.
 ```
 
-The determinant of the map from $`(\alpha,\beta)`$ to $`(h,e)`$ is $`-1`$. For two distinct candidate lines the absolute determinant is therefore a positive integer $`<2C`$ off null boundaries. Their primitive pairs remain nonzero and projectively distinct modulo $`p`$. Hence there are at most $`p+1`$ candidates.
+The determinant of the map from $`(\alpha,\beta)`$ to $`(h,e)`$ is $`-1`$. For two distinct candidate lines the absolute determinant is therefore a positive integer $`<2C`$ off null boundaries. In fact there are at most $`p+1`$ candidates by [the rectangle estimate](rectangle.md) applied to the image lattice in coordinates $`(h/C,e)`$, of covolume $`1/C`$.
 
 Restrict to $`x,y\ge\xi`$ for a small fixed $`\xi>0`$. The omitted intervals have total measure $`O_C(\xi)`$ since for $`j<\xi N`$ there are at most $`j`$ choices of $`l`$, all $`\gg_C N`$, each contributing $`1/(jl)`$, and conversely. The candidate pairs now range over a fixed finite set by the determinant formula. The active primitive pairs and the sets of possible multiples are constant on regions cut out by finitely many polynomial inequalities in $`x,y,z`$, with null boundaries. Here we ignore equalities on boundaries, costing $`o(1)`$ in the integrated count. Indeed a bounded Riemann integrable weight on this compact range is approximable in the normalized sums with $`z`$ integrated by finite sums of box indicators, using upper and lower sums. Include the bounded density $`1/(xy)`$ arising from $`dt=dz/(jl)`$, using $`1/N^2`$ per pair of denominators. This justifies the generic count of candidates also when $`2C`$ is an integer.
 

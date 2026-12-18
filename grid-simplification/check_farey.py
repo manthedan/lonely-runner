@@ -87,7 +87,7 @@ def check(n, m):
                     assert k1 * (v // r) <= m
                     assert limited & bit(k1 * (v // r))
         slopes += len(projective)
-        assert len(projective) <= p + 1
+        assert len(projective) <= (2 * m + n - 1) // n + 1
         lengths[allhits] += b0 - a0
         short[limited] += b0 - a0
     assert seen == {

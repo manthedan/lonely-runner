@@ -20,6 +20,13 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "affine-reduction/check_reduction.py": ([], [
+        "10725 transverse pairs after substitution",
+        "360 exact section integrals, 47 equalities in the width bound",
+        "1143 elections at three radii",
+        "f(0.482001) > 0.24175, coverage cut 1/2 - 2.5e-13",
+        "0.482000 < 1 - y_* < 0.482001",
+    ]),
     "grid-simplification/check_farey.py": ([], [
         "66 parameter pairs, 2,244 Farey intervals, 8,200 cells",
         "30,386 hits, 19,404 candidate lines, 163,848 selections",

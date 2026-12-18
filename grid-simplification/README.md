@@ -18,7 +18,7 @@ Put
 
 ```math
 T=\lfloor 2C\rfloor,\qquad
-p=\min\{q:q\text{ is prime and }q\ge 2C\}.
+p=\lceil 2C\rceil.
 ```
 
 Say that a selection is **structured of degree at most $`s`$** if, with mass $`1/N`$ per grid index, its indicator is approximable in $`L^2`$ to each fixed accuracy for all sufficiently large $`N`$ by [polynomial nilsequences](../nil/inputs.md#1-one-integer-variable) of degree at most $`s`$ and fixed complexity. Complexity may depend on the accuracy, $`C`$ and the sequence. The polynomial coefficients may vary arbitrarily.
@@ -31,7 +31,7 @@ Say that a selection is **structured of degree at most $`s`$** if, with mass $`1
 
 whose selection is structured of degree at most $`p-1`$. The replacements may change which speeds are used. If the original list has $`o(N)`$ additional speeds outside the grid one can simply discard those speeds first.
 
-The first step is [a uniform bound on multiples](short.md). In testing coverage we can keep only hits at integer pairs $`(v,n)`$ with $`\gcd(v,n)\le T`$. Indeed the resulting miss probability is $`O_{C,\epsilon}(p_N(H)^{1-\epsilon})`$ for every $`0<\epsilon<1`$. We next [test one pattern per line](cells.md) and then [select patterns on the grid](select.md). Two directions of candidate hits in the same cell have absolute determinant less than $`2C`$ off null boundaries. Reducing modulo $`p`$ thus bounds the number of directions by $`p+1`$, giving the degree bound.
+The first step is [a uniform bound on multiples](short.md). In testing coverage we can keep only hits at integer pairs $`(v,n)`$ with $`\gcd(v,n)\le T`$. Indeed the resulting miss probability is $`O_{C,\epsilon}(p_N(H)^{1-\epsilon})`$ for every $`0<\epsilon<1`$. We next [test one pattern per line](cells.md) and then [select patterns on the grid](select.md). The [primitive rectangle estimate](rectangle.md) bounds the number of directions by $`p+1`$, giving the degree bound. Here $`p`$ need not be prime.
 
 ## 2. The patterns in a minimal cover
 
@@ -60,4 +60,4 @@ Run [the rational checks](check_farey.py) with Python 3.10 or later and assertio
 python3 -IB check_farey.py
 ```
 
-For every integer pair $`3\le N\le M\le13`$ take $`C=M/N`$. The script uses exact endpoints to test the omitted-multiplicity and bad-denominator bounds on all 163,848 selections in these examples. It also checks 2,244 Farey intervals, including the column coordinates and reduction of primitive directions modulo $`p`$. The limiting results use the proofs above.
+For every integer pair $`3\le N\le M\le13`$ take $`C=M/N`$. The script uses exact endpoints to test the omitted-multiplicity and bad-denominator bounds on all 163,848 selections in these examples. It also checks 2,244 Farey intervals, including the column coordinates and bound on the number of primitive directions. The limiting results use the proofs above.

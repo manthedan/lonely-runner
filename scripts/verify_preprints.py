@@ -20,6 +20,120 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "gcd-triples/check_constant.py": ([], [
+        "22 small prime factors have product less than 260",
+        "Large prime estimate 1 + 6 p^(-4/3), quadratic constant below 1,000",
+        "Convolution factor below 400, triple constant below 200,000",
+    ]),
+    "gcd-triples/check_gcd.py": ([], [
+        "1,536 incidence intersections with prime factorizations",
+        "119,164 ordered triples of sets and dyadic scales",
+        "48 weighted forms with rank blocks and sorted lower bounds",
+        "2,100 subset interpolation checks",
+        "62 primitive counts and 2,401 divisors tested at 8 dilations",
+    ]),
+    "marked-fiber/check_fibers.py": ([], [
+        "22383 affine source and target fibers, 754033 content tests",
+        "1036 row congruences, 72716 dual module containment tests",
+    ]),
+    "marked-fiber/check_transverse.py": ([], [
+        "2,580 affine rows, 8,094 transverse congruence bounds",
+        "2,394 scalar-quotient congruence bounds",
+        "799 monomial contractions covering 431 transverse monomials",
+    ]),
+    "marked-planar/check_arithmetic.py": ([], [
+        "246412 source winners, 66712 losses classified",
+        "372519 one-sided discrepancies",
+        "5000 Cramer reconstructions, 4164 nonunit determinants",
+    ]),
+    "marked-planar/check_lifts.py": ([], [
+        "2 levels and degenerate families (216, 24) rank-one/two selectors [78, 117] projected shift pairs 3",
+        "3 levels and degenerate families (729, 24) rank-one/two selectors [78, 131] projected shift pairs 24",
+        "5 levels and degenerate families (3375, 24) rank-one/two selectors [78, 131] projected shift pairs 240",
+        "7 levels and degenerate families (9261, 24) rank-one/two selectors [78, 131] projected shift pairs 1008",
+        "11 levels and degenerate families (35937, 24) rank-one/two selectors [78, 131] projected shift pairs 6600",
+    ]),
+    "marked-planar/check_orientations.py": ([], [
+        "2 homogeneous, affine, exceptional: 192 24 18",
+        "3 homogeneous, affine, exceptional: 5832 216 384",
+        "5 homogeneous, affine, exceptional: 375000 3000 11520",
+    ]),
+    "pair-sparse/check_batches.py": ([], [
+        "511 batches, 32574 shared denominators, 1400 speed ties",
+    ]),
+    "pair-sparse/check_shifts.py": ([], [
+        "118400 nonzero digits, 2746 changed masks",
+        "25400 high-valuation shifts, 2833 changed masks",
+        "148776 two-center lifts, 5712 compatible residue pairs",
+    ]),
+    "determinant-slices/check_slices.py": ([], [
+        "finite sections 5538 matrices 343048",
+        "real section bounds 52000",
+        "primitive lines 1019 forced numerator checks 486828",
+    ]),
+    "three-marks/check_pullbacks.py": ([], [
+        "Anchor pairs 97768 simultaneous lifts 18712",
+        "Rational shifts 31290",
+        "Primitive and divisible pullbacks 23304 5046",
+        "Proportional pairs across primes 932",
+    ]),
+    "three-marks/check_residues.py": ([], [
+        "Residue matrices 62202 row subgroup orbits 74",
+    ]),
+    "triple-incidence/check_transform.py": ([], [
+        "Invertible matrices 11808 mixed triples 47232 displacements 141696",
+        "Complete and incomplete residue counts 7035",
+    ]),
+    "triple-incidence/check_windows.py": ([], [
+        "Shifted interval tests 1080 pair overlaps 35370",
+        "Tiny windows 98 central triple tests 462",
+        "Election tests 28160",
+    ]),
+    "four-branches/check_score.py": ([], [
+        "7 three omissions 1843278661/619634649",
+        "8 three omissions 2481544970831731/879752233213599",
+        "9 three omissions 47316817313997889/17381517847713381",
+        "Nine-slot thresholds 40760822/15258107 50824132901545/19058389960618",
+        "Endpoint 4743783434018596817373564750437466296396/1754648024043555076541006785707437540765",
+        "Slope 1754648024043555076541006785707437540765/181698571505353618366947107598128690407",
+        "Minimum margin 192533914428172226231250056291193228915768897882865841854883110067452802987235461/4115816822859512904480461104089845653581835121682232225194833259946101393683344168960",
+        "Support patterns 1438",
+    ]),
+    "four-branches/check_words.py": ([], [
+        "7 last gap 88 (1, 7) 44210338659551/56515200000000",
+        "7 both ends 1 (1, 7) 130042051990171/169545600000000",
+        "8 last gap 416 (3, 15) 2706502448714623/3896524800000000",
+    ]),
+    "conditional-lifts/check_classes.py": ([], [
+        "Unit reductions 149088 with modulus loss 94848",
+        "Class triples 3456 anchor choices 15",
+    ]),
+    "conditional-lifts/check_eight.py": ([], [
+        "Rank means [98552, 205331, 320747, 443940, 570780, 693973, 809389, 916168] / 1014720",
+        "single 20 maximum 477671267/757657600",
+        "one differing gap 54 maximum 422684659/681891840",
+        "at least two differing gaps 558 maximum 20821/33824",
+    ]),
+    "conditional-lifts/check_margins.py": ([], [
+        "Initial and shifted 50824132901545/19058389960618 3380212265491/1249869000000",
+        "Direct 23643900989523226897/8690758923856690500 1239773567764315363/439876116606799500 920619407893/309817324500",
+        "Later 2957033/1053657 1843278661/619634649 231058874284/77454331125",
+        "Full margins before increases 10307870735208292269601459981721210921/7018592096174220306164027142829750163060 93133339416627181/21762746178713100000 18261/20000",
+        "Class margins before increases 79/2000 14770395271/619634649000",
+        "One reduction reserve 49789/20000000",
+        "All exact comparisons passed.",
+    ]),
+    "conditional-lifts/check_powers.py": ([], [
+        "monomials 147757",
+        "5 3 3 2 36 54 0 4/3",
+        "5 4 2 2 30 48 0 5/4",
+        "5 5 1 2 15 24 0 5/4",
+        "6 4 3 7 4320 28560 4326 720/577",
+        "6 5 2 7 2640 16632 2772 4/3",
+        "6 6 1 7 792 4620 314 2772/2153",
+        "nonzero ordinary determinants 25",
+        "nonzero derivative determinants 50",
+    ]),
     "plane-colors/check_cutoffs.py": ([], [
         "Period triples and failing additive subtraction (630, 628)",
         "Nonprimitive coded cutoffs 120",

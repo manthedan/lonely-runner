@@ -20,6 +20,14 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "primitive-removal/check_faces.py": ([], [
+        "Conditional prefix laws and partitions 1020",
+        "Lifts of primitive boundary points 77113",
+        "Prime residue translations 208",
+    ]),
+    "primitive-removal/check_repair.py": ([], [
+        "Farey samples, equality points with multiplicity, opposite contacts 14132 7392 296",
+    ]),
     "rational-boxes/check_boxes.py": ([], [
         "Symmetric windows 20000",
         "Mixed congruence probabilities 52444",

@@ -9,6 +9,10 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "entropy-slopes/gal.md",
+    "entropy-slopes/height.md",
+    "entropy-slopes/model.md",
+    "entropy-slopes/transfer.md",
     "pair-graded/sequence.md",
     "pair-graded/steps.md",
     "random-pairs/correlations.md",

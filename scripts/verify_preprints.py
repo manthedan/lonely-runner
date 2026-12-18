@@ -20,6 +20,15 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "entropy-slopes/check_entropy.py": ([], [
+        "conditional laws 1287 tilted inequalities 10296",
+        "chain decompositions 27 conditional tables 1076",
+    ]),
+    "entropy-slopes/check_model.py": ([], [
+        "generator cases 456 distinct-color walks 9180",
+        "modular Fourier identities 207",
+        "ball labels 313 exact edge lifts 5531",
+    ]),
     "pair-graded/check_steps.py": ([], [
         "Local prime exponents 63",
         "Exchange comparisons 17667, fresh counts 108",

@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Run bounded verifier and Markdown invariants
         run: python3 -B -m unittest discover -s tests
       - name: Install MathJax validator
@@ -24,10 +25,23 @@ jobs:
           mkdir -p /tmp/mj
           npm --prefix /tmp/mj install --no-save --silent mathjax-full@3.2.2
           echo "NODE_PATH=/tmp/mj/node_modules" >> "$GITHUB_ENV"
-      - name: Lint Markdown LaTeX and verify GitHub rendering
+      - name: Lint all Markdown and run MathJax
+        run: python3 scripts/lint_math.py --check --mathjax
+      - name: Verify GitHub rendering against a fully checked revision
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/lint_math.py --check --mathjax --github-api
+        run: |
+          # Run 50288636149 checked every document in this tree. Keep checking
+          # every new or modified document on each push, even after a failed run.
+          # A manual run or a validator change requests a fresh full render.
+          baseline=4ad3dbbe7b2aff6dfb0f49567e084801903f8e4c
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] ||
+             ! git diff --quiet "$baseline" HEAD -- scripts/lint_math.py; then
+            python3 scripts/lint_math.py --check --github-api
+          else
+            git diff --no-renames --diff-filter=AMT --name-only -z "$baseline" HEAD -- '*.md' > "$RUNNER_TEMP/pages"
+            xargs -0 -r python3 scripts/lint_math.py --check --github-api -- < "$RUNNER_TEMP/pages"
+          fi
       - name: Verify gain55 package manifest
         run: python3 gain55-preprint/scripts/check_package.py
       - name: Verify reproducible PDFs

@@ -9,6 +9,19 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "marked-completion/aliases.md",
+    "marked-completion/completion.md",
+    "marked-completion/incidence.md",
+    "marked-completion/profiles.md",
+    "marked-completion/projections.md",
+    "marked-completion/rate.md",
+    "marked-completion/trace.md",
+    "high-steps/covering.md",
+    "high-steps/dilates.md",
+    "high-steps/extension.md",
+    "high-steps/planes.md",
+    "high-steps/positive.md",
+    "high-steps/relations.md",
     "ratio-root/abstract-tail.md",
     "ratio-root/affine.md",
     "ratio-root/cluster-levels.md",

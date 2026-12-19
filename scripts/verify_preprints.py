@@ -20,6 +20,21 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "marked-completion/check_rate.py": ([], [
+        "20 strict endpoint comparisons and the large-parameter cutoff",
+    ]),
+    "marked-completion/check_tensor.py": ([], [
+        "109224 tensor coefficients",
+        "1536 weighted trace identities",
+        "11375 subset multiplicity bounds",
+    ]),
+    "high-steps/check.py": ([], [
+        "plane_checks 17576",
+        "step_checks 119777",
+        "positive_checks 25979",
+        "covariance_checks 1344",
+        "loss_checks 37548",
+    ]),
     "ratio-root/check_affine.py": ([], [
         "residue branches 21320",
         "centered slices 7800",

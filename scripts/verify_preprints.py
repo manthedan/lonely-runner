@@ -20,6 +20,25 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "squarefree-order/check_binary.py": ([], [
+        "46512 elections, 9220 chosen survivors, 1724 hidden survivors, 3240 partially divided centers",
+        "242 squarefree divisor volumes",
+    ]),
+    "panel-four/check.py": ([], [
+        "changes of time 12308",
+        "gcd masks 1584",
+        "level comparisons 89",
+        "middle comparisons 3534",
+        "prime weights 134067",
+        "supports 1995",
+        "tetrahedra 289",
+        "variances 3123",
+    ]),
+    "interior-lifts/check.py": ([], [
+        "restricted systems 1200 paired 3702 diagonal 62092",
+        "projection ranks 1 and 2 3121 13320",
+        "graphs 48 walks 10230",
+    ]),
     "shared-grids/check_examples.py": ([], [
         "1490 prime winner endpoints, 66 pair integrals",
         "14400 level patterns, 43200 independent pairs",

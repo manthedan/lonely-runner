@@ -20,6 +20,37 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "digit-avoidance/check_digits.py": ([], [
+        "future steps: 10960",
+        "geometric comparisons: 126",
+        "higher-dimensional points: 432",
+        "independent steps: 6391",
+        "integrated charges: 2082",
+        "internal steps: 3653",
+        "multiple-residue lists: 4261",
+        "nested coincidences: 835",
+        "positive future costs: 2022",
+        "scalar cells: 1470",
+        "trivial comparisons: 66",
+    ]),
+    "exact-tables/check_exact_fibers.py": ([], [
+        "mod 2: 512 joint sheets, 8 sheets per primitive slot, 1 for the (2,0) control",
+        "mod 3: 19683 joint sheets, 27 sheets per primitive slot, 27 for the (2,0) control",
+    ]),
+    "exact-tables/check_lifts.py": ([], [
+        "Lattice points and feasible specifications 149736 40",
+        "Integral section products 2916",
+        "Decodings 118300",
+    ]),
+    "exact-tables/check_tables.py": ([], [
+        "Two-unit cutoff, cells and residues 53371",
+        "Six-fifths cutoff, cells and residues 1225",
+    ]),
+    "moving-cutoff/check_cutoff.py": ([], [
+        "Doubled-list probes 55584",
+        "Rational tests 157530",
+        "Collapsed contacts 1733",
+    ]),
     "slope-precision/check_precision.py": ([], [
         "maximizers by rank and strict inequalities 672 115 1400 52367",
         "determinants, exact orders, repeated indices, rational rows 216 90 216 993",

@@ -9,6 +9,21 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "marked-profiles/broad.md",
+    "marked-profiles/shifts.md",
+    "marked-profiles/support.md",
+    "panel-poisson/growth.md",
+    "panel-poisson/links.md",
+    "panel-poisson/orders.md",
+    "panel-poisson/petals.md",
+    "panel-poisson/profiles.md",
+    "prime-threshold/crossing.md",
+    "prime-threshold/paths.md",
+    "prime-threshold/prediction.md",
+    "prime-threshold/quotients.md",
+    "medium-pairs/cubic.md",
+    "medium-pairs/discarded.md",
+    "medium-pairs/mixed.md",
     "unequal-rectangles/cycles.md",
     "unequal-rectangles/inverse.md",
     "unequal-rectangles/tensor.md",

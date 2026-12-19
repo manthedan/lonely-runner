@@ -20,6 +20,35 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "marked-profiles/check.py": ([], [
+        "High singles, pairs and low digits 96713 610543 384992",
+        "Progression numerators 21978",
+        "Signed products and coefficient sums 4096 4",
+    ]),
+    "panel-poisson/check.py": ([], [
+        "contractions 438",
+        "minimal supports 252",
+        "petal families 75",
+        "petal forms 10072",
+        "profile records 131",
+        "profile terms 7276",
+        "shifted centers 8800",
+    ]),
+    "prime-threshold/check_crossing.py": ([], [
+        "Path systems 59928 even first crossings 53627 excluded bounds 78057",
+        "Specified-divisor comparisons 32768",
+        "Deletion schedules 96 steps tested 370606 largest half-length 4",
+    ]),
+    "prime-threshold/check_quotients.py": ([], [
+        "Cell pairs 41834 nonzero anchor coefficients 10510 cap comparisons 4176",
+        "Reconstructions 79066 nonunit multipliers 42388 groups 52757",
+    ]),
+    "medium-pairs/check.py": ([], [
+        "height and period checks 245187",
+        "score rules 1521",
+        "restoration identities 316251",
+        "hit records 4390",
+    ]),
     "unequal-rectangles/check.py": ([], [
         "lift and trace: 14 systems, 1127287 terms, 10368 nondegenerate rectangles",
         "rounded types: 2045 cycles, 40 repeated tuples, 3266 minors",

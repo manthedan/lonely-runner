@@ -1,0 +1,17 @@
+# Growth by successive contractions
+
+[Main result](README.md) · [Rich lines and triangles](links.md)
+
+Suppose we have arbitrarily many triangles in simple matroids with [the event law (P1)](petals.md). Assume the triangles have additive ranks, so any $`m`$ of them together have rank $`2m`$. Require that every two vertices from different triangles lie on a rich line, meaning that it has an interior point besides its two specified endpoints. In each finite argument we may keep just the specified triangles and a third point for each such pair.
+
+We prove that $`q=1/a`$ is a prime power. The [growth bound](../divisibility-panels/growth.md#1-a-minor-closed-class) otherwise bounds the size of every simple rank-$`n`$ member of the class by $`O_a(n^2)`$, including after any contractions and restrictions. We will obtain at least $`2^n-1`$ points at rank $`n`$.
+
+Choose $`n`$ of the triangles and retain one distinguished vertex $`x_i`$ of each as a basis. Reserve one more fresh triangle for each nonsingleton subset of $`\{1,\ldots,n\}`$. We assign a vertex to every nonempty subset $`S`$, with support exactly $`S`$ in the basis. This means that the vertex belongs to the closure of the points indexed by $`S`$, and of no proper subset of them. Supports inside an independent basis are unique by submodularity. The singletons are assigned the basis vertices themselves.
+
+Proceed by increasing subset size. For a new $`S`$ take $`i\in S`$, and let $`x`$ be the vertex already assigned to $`S\setminus\{i\}`$ and $`y=x_i`$. These two vertices are independent since their supports are disjoint. Let $`u,v,w`$ be the vertices of the triangle reserved for $`S`$. They are still a triangle of rank two over the full span of the basis and all other unused triangles. The lines $`xu,yv`$ are rich. Indeed the chosen endpoints of each come from different original triangles, and both pairs have remained independent. Any third point on an original line remains interior as long as the endpoints stay independent.
+
+Contract an interior point of $`xu`$. This makes $`u`$ parallel to $`x`$ and does not lower any rank on the basis, the previously assigned vertices, or the remaining reserve triangles. The contracted point was outside the span of all those elements, since together with $`x`$ it spans the new $`u`$. Moreover $`v`$ remains independent over the same span, by the previous rank two of $`u,v`$ over it. Now contract an interior point of $`yv`$. This makes $`v`$ parallel to $`y`$, again preserving the indicated ranks. Both rank preservations hold jointly on the retained elements, so also separately for all their subsets.
+
+The pair $`u,v`$ is still independent, so $`w`$ lies in the interior of $`xy`$ after identification of parallels. It has support $`S`$. Indeed a subset omitting $`i`$ cannot span $`w`$ since adjoining $`x`$ would then span $`y`$. If an index in $`S\setminus\{i\}`$ could be omitted, adjoining $`y`$ would recover $`x`$ without that index, contrary to the support already established. Assign $`w`$ to $`S`$. The induction therefore continues, keeping the assigned vertices and the required reserves. In particular our construction does not require any preexisting compatibility between the choices of third points on different lines.
+
+After the last contraction all assigned vertices remain distinct in the simplification and lie in the rank-$`n`$ closure of the basis. This gives the exponential lower bound and proves the assertion.

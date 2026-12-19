@@ -9,6 +9,23 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "poisson-separation/absolute.md",
+    "poisson-separation/arithmetic.md",
+    "poisson-separation/checks.md",
+    "poisson-separation/independence.md",
+    "poisson-separation/information.md",
+    "poisson-separation/layers.md",
+    "poisson-separation/marks.md",
+    "poisson-separation/selection.md",
+    "forecast/disclosure.md",
+    "forecast/forced.md",
+    "forecast/forecast.md",
+    "forecast/mixed.md",
+    "forecast/predictable.md",
+    "forecast/splitting.md",
+    "forecast/strict-sparse.md",
+    "forecast/suppress.md",
+    "forecast/tail-forecast.md",
     "near-linear-pairs/aggregation.md",
     "near-linear-pairs/exterior.md",
     "near-linear-pairs/growing.md",

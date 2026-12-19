@@ -20,6 +20,32 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "poisson-separation/check_information.py": ([], [
+        "word length, tests, strict 2 64 (64, 56, 64)",
+        "word length, tests, strict 3 64 (64, 56, 64)",
+        "divisibility tests, strict 1056 1056",
+    ]),
+    "poisson-separation/check_levels.py": ([], [
+        "levels d=1,...,6",
+        "numerators, shared, comparisons, changes (14651, 11921, 65065, 71001)",
+        "pair tests, nonempty, displacements (4056, 2718, 1478022)",
+    ]),
+    "poisson-separation/check_marks.py": ([], [
+        "divided marks, excess flags, disagreements, cost, strict",
+        "6861 3132 3558 6662 3032",
+    ]),
+    "forecast/check_compensation.py": ([], [
+        "45 feedback laws and cutoffs over 3645 marked paths",
+        "1497 unit-atom suppression bounds",
+    ]),
+    "forecast/check_experiment.py": ([], [
+        "88 tight grids and a different translated missed measure",
+        "324 independent control bounds and 2124 center spacings",
+    ]),
+    "forecast/check_sampling.py": ([], [
+        "4704 exchange coefficients with ordered roots",
+        "3198 binomial identities and 147 independent nonempty count vectors",
+    ]),
     "near-linear-pairs/check.py": ([], [
         "Pair bit products 262144",
         "Grid divisions 302052",

@@ -1,0 +1,98 @@
+version: v0.4
+project:
+  name: Lonely runners near arbitrary dilates of consecutive speeds
+  description: >-
+    For some absolute α > 0, every set of n − 1 distinct positive integer
+    speeds with at most αn outside g{1,…,n−1} admits simultaneous clearance
+    at least 1/n, for every n ≥ 2 and positive integer g. A speed outside
+    gℤ forces strict clearance. If strict clearance fails, the missing gq
+    correspond bijectively to insertions gkq with k ≥ 2 and 2k(n−q) < n.
+    Matching suffices for clearance at 1/(gn).
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11J13, 11B75]
+sources:
+  - title: Lonely runners near arbitrary dilates of consecutive speeds
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/e4b151d79e15347245a821ada9ef32e9377e03df/bounded-height/replacement.md
+    relationship: formalizes
+    note: Statement and sections 1–7 only.
+  - title: Tight lonely runner sets near the consecutive speeds
+    authors: [Alejandro Alvarez]
+    type: formalization
+    location: https://github.com/Gusanidas/lonely-runner-classification/tree/05bdb432f9f07084948ce632e833b5ee309d1049
+    relationship: background
+    note: Inverse residues and classification for dilation one.
+  - title: The lonely runner conjecture for speeds slightly above twice the number of runners
+    authors: [Bogdan Dumitru, Mihai Nacu]
+    type: paper
+    location: https://hexagonmath.org/pdf/2612.01658v1#page=2
+    relationship: background
+    note: Theorems 1.2 and 1.3 on stability and bounded replacements.
+related_formalizations:
+  - id: https://github.com/manthedan/lonely-runner/blob/f582f68313343e6fb711a07e80ce583a6e96ee09/poisson-gaps/lean/CheckSignatures.lean
+    relationship: adapts
+    note: >-
+      Verification tooling only. CheckSignatures.lean, verify.py and the
+      Lake configuration adapt this package. All mathematical proofs
+      were written directly from Mathlib.
+status:
+  scope: Five unconditional exports. The five placeholders are confined to the trusted statement file.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Replacement.lonely
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Replacement.strict_off_lattice
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Replacement.replacement
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Replacement.matching_time
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Replacement.matching_bijection
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      tool_setup: Lean and Mathlib v4.37.0, LeanExport, Nanoda and Lake Comparator.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    Strict clearance is expressed by an existential real time. The proof
+    gives finite inequalities with an absolute cutoff chosen before the
+    runner count. It uses negated lifts, a finite preimage count for
+    avoidance, an elementary square-root sieve loss and a truncated
+    divisor sum. The matching inequality itself bounds the short
+    representatives in the last congruence. The equality classification
+    and the translated-progression corollary are outside the scope.
+review:
+  status: self-assessed
+  notes: >-
+    CheckStatements.lean imports only Challenge. CheckSignatures.lean
+    compares the elaborated types and definition bodies. CheckAxioms.lean
+    reports transitive axioms. Nanoda checks the five exports and an
+    extended set of supporting theorems.
+alignment:
+  namespace: Replacement

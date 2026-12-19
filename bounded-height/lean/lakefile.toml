@@ -1,0 +1,27 @@
+name = "Replacement"
+version = "0.1.0"
+defaultTargets = ["Replacement", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+# Mathlib v4.37.0
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+[[lean_lib]]
+name = "Replacement"
+
+# Trusted: the statements, from Mathlib alone, each with `sorry` as its proof.
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+# Untrusted: the same statements, proved from the library `Replacement`.
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

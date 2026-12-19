@@ -9,6 +9,15 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "cofactor-dimension/checks.md",
+    "cofactor-dimension/counting.md",
+    "cofactor-dimension/primes.md",
+    "cofactor-dimension/relations.md",
+    "affine-triples/checks.md",
+    "affine-triples/cuts.md",
+    "affine-triples/independent.md",
+    "affine-triples/returns.md",
+    "affine-amplifier/amplifier.md",
     "grid-blocks/cover.md",
     "grid-blocks/intrinsic.md",
     "grid-blocks/law.md",

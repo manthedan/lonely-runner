@@ -20,6 +20,41 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "cofactor-dimension/check_relations.py": ([], [
+        "triples 165122",
+        "both factors above one 58040",
+        "nontrivial pair gcd multiplier 107374",
+        "fourth moment comparisons 18",
+    ]),
+    "cofactor-dimension/check_split.py": ([], [
+        "admissible displacements 162190",
+        "factor choices 213348",
+        "interval comparisons 20",
+        "large q 77978",
+    ]),
+    "panel-poles/check_poles.py": ([], [
+        "720000 divisibility partitions",
+        "566168 prime-power shifts",
+    ]),
+    "affine-triples/check_cuts.py": ([], [
+        "prime tests 44",
+        "heavy balls 84",
+        "digit triples 12243",
+        "divisible coefficients 3206",
+        "proper large balls 1",
+        "weighted pairs 303",
+    ]),
+    "affine-triples/check_returns.py": ([], [
+        "pair divisors 21488",
+        "large divisors with hits 3252",
+        "triple cells 368",
+        "auxiliary vectors 4296",
+        "proper reductions 576",
+    ]),
+    "affine-amplifier/check.py": ([], [
+        "planes, full rank, lifted phases, shared prime 1618 3860 34560 270",
+        "products and adjoints, word fibers 2229282 75850",
+    ]),
     "grid-blocks/check.py": ([], [
         "merging 34056",
         "loss 7120",

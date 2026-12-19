@@ -20,6 +20,29 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "grid-witness/check_affine.py": ([], [
+        "112,581 affine shear samples",
+        "88,209 competing primitive columns",
+        "93,665 affine incidence residues",
+        "16,464 translated progression windows",
+    ]),
+    "grid-witness/check_lifts.py": ([], [
+        "56,439 coprimality counts, 586,296 common lifts",
+        "4,000 primitive directions, 30,999 shortest multiples",
+        "26,568 two-label scale comparisons",
+    ]),
+    "grid-witness/check_sieve.py": ([], [
+        "896 missing-prime comparisons",
+        "4,662 residue rows by coefficient valuation (3718, 261, 683)",
+        "32,768 short-coordinate cutoffs, 32,767 after at least one reduction",
+        "660 even Bonferroni bounds",
+    ]),
+    "absolute-grid/check.py": ([], [
+        "Denominator changes 1104096",
+        "Prime sampling tests 767000",
+        "Full layer lifts 22628",
+        "Simultaneous deletions 58025",
+    ]),
     "poisson-deletion/check.py": ([], [
         "Shifted numerators 3294720 294624 33264",
         "Common-level numerators 57666",

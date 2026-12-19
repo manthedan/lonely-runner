@@ -20,6 +20,55 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "prime-mixtures/check.py": ([], [
+        "Descending moves, retained source, preexisting target 122472 61236 81648",
+        "Initial residues 56700",
+        "Cantor changes of root 10920",
+        "Agreement integrals, intervals, scale identities 980 3920 3920",
+    ]),
+    "prime-ratios/check.py": ([], [
+        "Divisor bounds 18432 6552",
+        "Eigenlines 177618 7152",
+        "Templates 10200 12012 295100",
+        "Scales 8603",
+    ]),
+    "prime-branches/check.py": ([], [
+        "sections, units 11552 171392",
+        "matrices, rows 416 35528",
+        "difference comparisons 1493760",
+    ]),
+    "prime-channels/check.py": ([], [
+        "posteriors, rounding 1920 252",
+        "scores 177604",
+        "compatible, families, partitions 5934 278641 13",
+        "product bounds 4096",
+    ]),
+    "prime-lags/check.py": ([], [
+        "residues 11284 24300",
+        "divisors 96 18432 5616 3456",
+        "projections 48 144 576",
+    ]),
+    "tight-erosion/check.py": ([], [
+        "local shapes 1824 [((2, 1), 24), ((2, 2), 48), ((2, 4), 24), ((3, 1), 432), ((3, 3), 864), ((3, 9), 432)]",
+        "volume, exact 1134 702",
+        "translation bounds, repeated memberships 1215 286239",
+    ]),
+    "prime-rank/check.py": ([], [
+        "primary, ties, secondary, ties 8232 846 8232 6321",
+        "maps, images, affine 512 16 10752",
+    ]),
+    "prime-hidden/check.py": ([], [
+        "projected profile residues 14297 nonzero restriction losses 2003",
+        "density norm inequalities 551853 equalities 1197",
+        "residue and level comparisons 11284",
+        "reference gap comparisons 14292",
+        "volume comparisons 134400",
+    ]),
+    "palm-exterior/check.py": ([], [
+        "determinants, lost exterior winners 7560 820",
+        "low tests, transported hits, interior losses 7632 56788 5232",
+        "row quantiles, ordered cut tests 2000 22012",
+    ]),
     "prime-swaps/check.py": ([], [
         "first masks, winners, gained numerators, monotonicity 195211 31347 2659 229660",
         "transports, rejected, common centers, coprime-side losses 20864 20932 4771 3001",

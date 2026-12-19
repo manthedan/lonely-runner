@@ -20,6 +20,11 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "divisor-profiles/check.py": ([], [
+        "560 exchange tests and 562 broken-circuit toggles",
+        "620 incidence matrices",
+        "301 parameter tests",
+    ]),
     "grid-fibers/check_fibers.py": ([], [
         "lifts 19275",
         "congruences 19736",

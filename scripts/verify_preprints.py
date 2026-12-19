@@ -20,6 +20,51 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "panel-three/check.py": ([], [
+        "ternary quasigroups 24",
+        "charts 184",
+        "extension and line identities 920525",
+        "area and triangle comparisons 6564",
+    ]),
+    "ordinary-erasure/check_bits.py": ([], [
+        "90 flag laws, 58 dependent words, 48 positive conditional divergences",
+    ]),
+    "ordinary-erasure/check_division.py": ([], [
+        "720 divisions, 8592 surviving roots, 13084 empty times, 1231 partial clusters",
+        "300 mask integrals, 27488 positive interval intersections",
+    ]),
+    "ordinary-erasure/check_order.py": ([], [
+        "1932 groups, 114444 point indices, 60 recovered entries, 14 endpoint exceptions",
+    ]),
+    "marked-annuli/check_baselines.py": ([], [
+        "22498 10603 power comparisons and those with extra divisibility",
+        "202032 projected residue comparisons",
+    ]),
+    "marked-annuli/check_shells.py": ([], [
+        "9369 residue points in projection tests",
+        "133612 13718 elections and those with multiple changed shells",
+    ]),
+    "marked-annuli/check_symbols.py": ([], [
+        "864 exact matrix tests and the exponent margin",
+    ]),
+    "one-high-step/check.py": ([], [
+        "verify_lattices (6874, 5054, 1096)",
+        "verify_normals (96502, 176310)",
+        "verify_exceptions 120366",
+        "verify_obstruction 4938",
+    ]),
+    "rectangle-inverse/check.py": ([], [
+        "mixed rectangles and common sides 151920",
+        "type comparisons 384",
+        "off-diagonal pairs 8448",
+        "nondegenerate cycle simplices 25628",
+    ]),
+    "rectangle-transfer/check.py": ([], [
+        "verify_lifts 66654",
+        "verify_rectangles (260006, 212716)",
+        "verify_projection 18423",
+        "verify_matching 118462",
+    ]),
     "panel-fourier/check.py": ([], [
         "small differences 924",
         "projective counts 396",

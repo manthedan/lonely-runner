@@ -9,6 +9,14 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "shared-grids/examples.md",
+    "shared-grids/factors.md",
+    "shared-grids/grids.md",
+    "shared-grids/scores.md",
+    "shared-grids/tests.md",
+    "grid-exponent/arbitrary.md",
+    "grid-exponent/assignment.md",
+    "grid-exponent/transfer.md",
     "panel-three/charts.md",
     "panel-three/iteration.md",
     "panel-three/samples.md",

@@ -20,6 +20,23 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "shared-grids/check_examples.py": ([], [
+        "1490 prime winner endpoints, 66 pair integrals",
+        "14400 level patterns, 43200 independent pairs",
+    ]),
+    "shared-grids/check_factors.py": ([], [
+        "65535 binary supports, 254688 density comparisons",
+        "8100 softened powers tables",
+        "8450 conditional draws, 2114 strict gains, 106250 lcm comparisons",
+    ]),
+    "grid-exponent/check_assignment.py": ([], [
+        "50754 assignments under common division",
+        "157520 projected numerator shifts, 5235 classified changes",
+    ]),
+    "grid-exponent/check_transfer.py": ([], [
+        "266 distinct triples, 72 blocked triples, 1616 masks",
+        "6912 restricted elections",
+    ]),
     "panel-three/check.py": ([], [
         "ternary quasigroups 24",
         "charts 184",

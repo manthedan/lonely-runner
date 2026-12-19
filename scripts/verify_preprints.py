@@ -20,6 +20,39 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "ratio-root/check_affine.py": ([], [
+        "residue branches 21320",
+        "centered slices 7800",
+        "witness delta 1/100000000",
+    ]),
+    "ratio-root/check_projection.py": ([], [
+        "lifted clusters 55296",
+        "new roots 4552",
+        "partial selections 7440",
+        "high marks 7368",
+        "unit representatives 28210",
+    ]),
+    "ratio-root/check_unequal.py": ([], [
+        "constant configurations 1978",
+        "strata 588",
+        "middle-period strata 49",
+        "cases with repeated lifts 16",
+    ]),
+    "common-factors/check_arithmetic.py": ([], [
+        "common 16675",
+        "determinants 18000",
+        "excluded 14470",
+        "loss inequalities 6615",
+        "representative change 3608",
+        "surviving 2205",
+    ]),
+    "common-factors/check_projection.py": ([], [
+        "cut zero 1344",
+        "partial center 1256",
+        "positive cuts 372",
+        "projection 1716",
+        "second selections 3432",
+    ]),
     "commuting-lifts/check.py": ([], [
         "check_action 2163424",
         "check_phase 3172",

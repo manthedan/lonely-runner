@@ -20,6 +20,83 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "mixed-sparse/check_sparse.py": ([], [
+        "Six-row margin 86947/81250000",
+        "Forcing margin 61341/325000000",
+        "Ranks 6 1 valuation 5",
+        "Ranks 5 2 valuation 8",
+        "Ranks 4 3 valuation 9",
+    ]),
+    "mixed-orders/check_mixed.py": ([], [
+        "Commutator vectors 933",
+        "Section slack floors 346 222 288",
+        "Cutoff 13510477/5000000",
+        "Short schedule margin 12421941467/2966330000000",
+    ]),
+    "central-unbounded/check_centers.py": ([], [
+        "CRT families 119164 with disjoint witnesses 72368",
+        "projected interval pairs 3750 wrapping 1870",
+        "rare digit ranges 40200",
+        "endpoint exponents 1020100 longest path 398",
+        "determinant monomials 51125645317 minimum total order 2727506269692",
+    ]),
+    "central-unbounded/check_matrix.py": ([], [
+        "rows 6 limiting ratio 66/23",
+        "rows 7 limiting ratio 82418/29689",
+        "path parameter tuples 44851 661",
+        "normalized congruences 186316",
+    ]),
+    "prime-selection/check_selection.py": ([], [
+        "Selection instances 77520",
+        "One-sided polynomials 54",
+        "Product cells 1980",
+    ]),
+    "prime-selection/check_threshold.py": ([], [
+        "Prime block instances 30",
+        "Threshold cells 123",
+        "Earlier center witnesses 22566",
+    ]),
+    "wide-grids/check_grids.py": ([], [
+        "CRT residue counts 20995",
+        "Integral comparisons 15876",
+        "Nonzero displacement bounds 98588",
+        "Weighted quantile comparisons 2268",
+    ]),
+    "wide-grids/check_profiles.py": ([], [
+        "Projected lists 216",
+        "Dyadic weight layers 24153",
+        "Low-frequency profile checks 431",
+    ]),
+    "defect-cutoff/check_clipping.py": ([], [
+        "Avoidance and certificate pairs 35663",
+        "Lists and moduli 116",
+        "Projected centers 3846",
+        "Rows longer than a period 109",
+        "Endpoint and open-cell clipping identities 57414",
+    ]),
+    "defect-cutoff/check_moment.py": ([], [
+        "binary functions 276 restrictions 44712 squared truncations 1380",
+        "recurrences 48 prefixes 1762 terminal paths 1810",
+    ]),
+    "defect-cutoff/check_width.py": ([], [
+        "alphabet 2 3 5 pairing entries 7200 projection entries 2700",
+        "alphabet 2 2 2 3 pairing entries 9216 projection entries 1728",
+        "term restrictions 22032 prefix decodings 26212",
+        "width checks 100 exponent 589/500 margin 17/1500",
+    ]),
+    "center-frequency/check_frequency.py": ([], [
+        "ordered pairs 2304",
+        "local differences 8679",
+        "prefixes 1005484",
+    ]),
+    "center-frequency/check_projection.py": ([], [
+        "pairs and moduli 77760",
+        "lists and moduli 240",
+        "projected marks 4862",
+        "support caps 3066",
+        "rows longer than a period 112",
+        "open-cell and endpoint comparisons 92160",
+    ]),
     "four-thirds/check_exponents.py": ([], [
         "Affine certificates 7, coefficient tests 49",
     ]),

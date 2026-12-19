@@ -20,6 +20,62 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "prime-swaps/check.py": ([], [
+        "first masks, winners, gained numerators, monotonicity 195211 31347 2659 229660",
+        "transports, rejected, common centers, coprime-side losses 20864 20932 4771 3001",
+        "labels, targets, centered summands, numerator losses 101 129 81270 156",
+    ]),
+    "turan-comparable/check.py": ([], [
+        "Prime choices, second moment pairs, divisor intervals (48, 2304, 1362727)",
+        "Labels, omitted directions, shared and cross pairs, terms, kept, alternatives (41727, 135, 2574, 125181, 134656, 132044, 6590)",
+    ]),
+    "turan-box/check.py": ([], [
+        "Differences and direction pairs (6336, 372344)",
+        "Dilation terms, retained and frequencies (87360, 68616, 71188)",
+        "Coincidences within directions 457956",
+    ]),
+    "adaptive-progressions/check.py": ([], [
+        "Cells, winners and quotient tests (2517, 1312, 105888)",
+        "Ordered pair tests 5869408",
+        "Products and divisor assignments (41672, 90644)",
+        "Progressions, planar sets, lines and aligned triples (13770, 6323, 3013, 117304)",
+        "Dilated triples, planar cases and line cases (38210, 2790, 21706)",
+    ]),
+    "critical-triples/check.py": ([], [
+        "sieve assignments, rare triples, changed 322446 17934 14459",
+        "mask tests, gains, periods 67995 7350 366840",
+        "Fourier frequencies, relations 622440 12886",
+        "time segments, triple occurrences, short triples, multiple normals 2298 16110 1174 105",
+        "proper box overlaps, transferred rows, axis losses 20 1347 45",
+        "ratio reductions, shared levels, translate transfers 12388 1368 10368",
+        "tiny-pair slope tests, Hermite inverse column tests 10476 16500",
+    ]),
+    "plane-grid/check.py": ([], [
+        "Strips, selected rows, rank-two samples (65664, 482726, 46262)",
+        "Divided labels 12168",
+        "Star pairs, masks, same ray, independent, reflected (5307, 9548, 247, 5060, 13)",
+        "Group overlap cases 8000",
+        "Score pairs, mass tuples 1600 27405",
+    ]),
+    "single-translate/check.py": ([], [
+        "Exact integrals, nonzero determinant contributions, nontrivial multiplicity 5094 1086 18",
+        "Lift multisets, two moduli, with nontrivial multiplicity 64125 12372 2781",
+        "Trace congruences, twisted rows 104259 2573",
+        "Primitive coefficient identities, two or more removed primes 3531 249",
+        "Ratio products, product one, distinct rational products 7140 266 336298",
+        "Product lifts, frequency spacings, grid intersections 12395 10533 8056",
+        "Rows with nonnegative coefficients 10",
+    ]),
+    "wider-bands/check.py": ([], [
+        "Transforms and ordered triples (76545, 737)",
+        "Trace congruences and surviving terms (510467, 133635)",
+        "Inverse phases and nontrivial CRT splits (73555, 14346)",
+        "Mesh periods and lifted points (15504, 108528)",
+        "Pair restrictions 52767",
+        "Anchor denominator checks 202500",
+        "Opposite multiplier tests 60322",
+        "Exceptional pair and phase exponents (Fraction(-1, 25), Fraction(-11, 80))",
+    ]),
     "prime-atoms/check.py": ([], [
         "Residues: 33,856 indicators, 67,712 projections",
         "Classes: 9,840 weighted cyclic averages",

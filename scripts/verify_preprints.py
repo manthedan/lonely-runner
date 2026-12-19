@@ -20,6 +20,19 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "sole-winners/check.py": ([], [
+        "large 0 controls 150 minimum 1/16",
+        "large 1 controls 150 minimum 1/16",
+        "large 2 controls 150 minimum 15/2048",
+        "large 3 controls 150 minimum 0",
+        "small 0 controls 5 minimum 451/128",
+        "small 1 controls 4 minimum 3/8",
+        "small 2 controls 4 minimum 61/71680",
+        "integer pairs 9998",
+    ]),
+    "overlap-grids/check.py": ([], [
+        "certified leaves 119",
+    ]),
     "multiplier-exchange/check.py": ([], [
         "primitive substitutions 41435",
         "state exchanges, including retained 4644 2538",

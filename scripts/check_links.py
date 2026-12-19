@@ -9,6 +9,13 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "sole-winners/checks.md",
+    "sole-winners/extract.md",
+    "sole-winners/inputs.md",
+    "sole-winners/mesh.md",
+    "sole-winners/pressure.md",
+    "overlap-grids/balance.md",
+    "overlap-grids/pairs.md",
     "multiplier-exchange/assignments.md",
     "multiplier-exchange/averaging.md",
     "multiplier-exchange/incidence.md",

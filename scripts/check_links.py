@@ -9,6 +9,23 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "phase-filter/comparison.md",
+    "phase-filter/high.md",
+    "phase-filter/noise.md",
+    "phase-filter/profiles.md",
+    "phase-filter/representation.md",
+    "phase-filter/tilt.md",
+    "phase-filter/transfer.md",
+    "coefficient-recovery/consequences.md",
+    "coefficient-recovery/pairing.md",
+    "coefficient-recovery/walks.md",
+    "width-source/incidences.md",
+    "width-source/multipliers.md",
+    "width-source/rational.md",
+    "grid-offsets/packing.md",
+    "grid-offsets/short.md",
+    "grid-offsets/transfer.md",
+    "grid-offsets/translated.md",
     "sole-winners/checks.md",
     "sole-winners/extract.md",
     "sole-winners/inputs.md",

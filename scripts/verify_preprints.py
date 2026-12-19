@@ -20,6 +20,48 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "phase-filter/check.py": ([], [
+        "numerator comparisons and proper removals 98560 17082",
+        "exponential weight residues 3600",
+        "valuation compressions 14641",
+    ]),
+    "phase-filter/check_transfer.py": ([], [
+        "transfer checks and high election enlargements 34200 504",
+        "coincident residue checks 133260",
+    ]),
+    "coefficient-recovery/check_pairing.py": ([], [
+        "settings 500 edges 13017 ordered pairs 610519",
+        "prime residue comparisons 2500",
+        "strict path gains 338349",
+    ]),
+    "coefficient-recovery/check_paths.py": ([], [
+        "paths 44000 coprime 13327 ordinary edges 2179",
+        "nonzero determinants 24500 exceptional determinants 19500",
+    ]),
+    "panel-rate/check_rate.py": ([], [
+        "Tied-minimum patterns 637 strict margins passed",
+        "Density checks 32768 truncations 99",
+        "Local factors 272",
+    ]),
+    "width-source/check.py": ([], [
+        "common denominator pairs 18821 congruence witnesses 158",
+        "projected frequency fibers 19359",
+        "rank one cutoff changes 85782",
+        "lift vertices 2 False 6",
+        "lift vertices 2 True 2",
+        "lift vertices 3 False 0",
+        "lift vertices 3 True 0",
+        "scalar vertices 6",
+        "scalar boundary 2",
+    ]),
+    "grid-offsets/check.py": ([], [
+        "short vector reductions 117148",
+        "paired bin systems 2020",
+        "coarse ranks [13, 373, 1214, 2000]",
+        "relations after division 4666",
+        "merger identities 20459",
+        "exponent substitutions 93636",
+    ]),
     "sole-winners/check.py": ([], [
         "large 0 controls 150 minimum 1/16",
         "large 1 controls 150 minimum 1/16",

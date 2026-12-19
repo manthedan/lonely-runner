@@ -20,6 +20,18 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "distinct-tails/check_endpoint.py": ([], [
+        "rational boxes 240 126283",
+    ]),
+    "distinct-tails/check_projection.py": ([], [
+        "projection 11149 37998 28133 1718 2591",
+    ]),
+    "distinct-tails/check_transport.py": ([], [
+        "transport 2060 2684 348 2528 2224 460 2400",
+    ]),
+    "free-colors/check.py": ([], [
+        "7665 pairs of dilated lists and 136129 shared centers passed",
+    ]),
     "divisor-profiles/check.py": ([], [
         "560 exchange tests and 562 broken-circuit toggles",
         "620 incidence matrices",

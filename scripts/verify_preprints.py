@@ -20,6 +20,26 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "scaled-groups/check.py": ([], [
+        "denominator and residue transports 24000",
+        "finite group covariances 720",
+        "real scale tests 13068",
+    ]),
+    "mixed-paths/check_covering.py": ([], [
+        "covers 188835",
+        "first removal 7819",
+        "later removal 1666",
+        "low branch 215537",
+        "one step 367752",
+        "repeated singleton 663602",
+        "systems 16037",
+        "varying omission 375035",
+    ]),
+    "mixed-paths/check_paths.py": ([], [
+        "edges 1620 opposite bound 6663566",
+        "even paths 5547 coprime 6 charges 2847",
+        "odd paths 30468 coprime 9 charges 384",
+    ]),
     "panel-wedges/check_wedges.py": ([], [
         "CRT equivalences 86400",
         "shears, inverse branches, eligible labels 672 68640 12000",

@@ -20,6 +20,19 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "endpoint-lifts/check.py": ([], [
+        "verify_dilation 170891",
+        "verify_factorization (47360, 9126)",
+        "verify_completion 6948",
+        "verify_duality (238, 237)",
+        "verify_preimages 90774",
+    ]),
+    "many-grids/check.py": ([], [
+        "anchor and grid reductions 383323 50439",
+        "height cutoffs 5400",
+        "conditional moments 2310",
+        "full-support relation witnesses 77682",
+    ]),
     "cofactor-dimension/check_relations.py": ([], [
         "triples 165122",
         "both factors above one 58040",

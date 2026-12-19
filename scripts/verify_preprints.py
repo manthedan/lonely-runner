@@ -20,6 +20,50 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "flat-projection/check_examples.py": ([], [
+        "Band sets 2352",
+        "Specified-index probabilities 5072",
+        "Equal-sum pairs 14094",
+        "Witnesses 36120",
+        "Replacements 609000",
+    ]),
+    "flat-projection/check_incidence.py": ([], [
+        "Residue elections 525",
+        "Reversible transitions 196",
+        "Prime addition bounds 91",
+        "First changes of variables 11956",
+        "Conditional two-prime probabilities 17696",
+        "Second moment identities 210",
+        "Triple charges 6",
+    ]),
+    "flat-projection/check_order.py": ([], [
+        "Likelihood products 6526",
+        "Unchanged later costs 7967",
+        "Ordered second moments 3997",
+        "Perturbation comparisons 3973",
+    ]),
+    "conditional-pairs/check_pairs.py": ([], [
+        "gcd tables 571",
+        "interval projections 47152 positive 36554",
+    ]),
+    "angle-relations/check_boxes.py": ([], [
+        "kernels 2200 points 150040 marginals 6600",
+        "fibers 2116 transverse triples 59566 bases 1034 minor records 4906",
+    ]),
+    "angle-relations/check_joint.py": ([], [
+        "joint tables 167 residue triples 18001984 levels 152152",
+        "completion tests 11874 admissible 4092 nontrivial gcd 1318",
+    ]),
+    "angle-products/check_angular.py": ([], [
+        "scalar_t verified 3 outside 0 depth 2",
+        "scalar_e verified 1 outside 0 depth 0",
+        "direction verified 3 outside 0 depth 2",
+    ]),
+    "angle-products/check_levels.py": ([], [
+        "local allocations 640016 two scalar gaps and direction gap 3112",
+        "primitive congruence tables 240 gcd classes and levels 351234",
+        "lifted pair tests 93636 maximum deficit 244944 / 6350400",
+    ]),
     "slope-common/check_high.py": ([], [
         "totient products, surviving edges, oriented prices 400 3125 2095",
         "cofactor restrictions, square normalizations 48708 49746",

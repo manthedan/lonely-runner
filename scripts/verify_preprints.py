@@ -20,6 +20,31 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "near-linear-pairs/check.py": ([], [
+        "Pair bit products 262144",
+        "Grid divisions 302052",
+        "Path equations 383742",
+        "Translate intersections 253125",
+        "Cubic corrections 1758276",
+    ]),
+    "axis-pairs/check.py": ([], [
+        "common dilations 21,780, labels 435,600, center comparisons 1,742,400",
+    ]),
+    "scalar-grid/check.py": ([], [
+        "lifts: 36,960",
+        "central terms: 10,977,120",
+        "lattice divisibilities: 242,190",
+        "shortened terms: 110,000",
+        "coefficient supports: 1,000",
+        "rational corrections: 19,320",
+        "constant conductor: 37,941",
+        "other conductors: 10,351",
+    ]),
+    "grid-sampling/check.py": ([], [
+        "Branch multiplicities 285068",
+        "Reduced determinant pairs 1497100",
+        "Collisions 122030",
+    ]),
     "poisson-rows/check_classes.py": ([], [
         "Taylor and rational comparisons 4",
         "exposed reduced marks 22064",

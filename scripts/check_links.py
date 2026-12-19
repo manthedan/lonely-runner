@@ -9,6 +9,10 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "near-linear-pairs/aggregation.md",
+    "near-linear-pairs/exterior.md",
+    "near-linear-pairs/growing.md",
+    "near-linear-pairs/trilinear.md",
     "poisson-rows/close.md",
     "poisson-rows/levels.md",
     "poisson-rows/mixed.md",

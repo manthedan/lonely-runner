@@ -20,6 +20,18 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "grid-fibers/check_fibers.py": ([], [
+        "lifts 19275",
+        "congruences 19736",
+        "masks 153924",
+        "determinants 150577",
+    ]),
+    "divisibility-panels/check.py": ([], [
+        "41088 subsets in rank and polynomial tests",
+        "9018 triangle contraction tests",
+        "234340 inverse lifts and 333606 forward gcd tests",
+        "20 prime loss identities",
+    ]),
     "conditional-noise/check_coordinates.py": ([], [
         "dilation tests 5616 with fixed clock 3168",
         "coordinate tests 31104 positive overlap 10271",

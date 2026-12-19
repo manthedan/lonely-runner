@@ -9,6 +9,13 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "grid-fibers/graph.md",
+    "grid-fibers/signed.md",
+    "grid-fibers/transfer.md",
+    "grid-fibers/trilinear.md",
+    "divisibility-panels/growth.md",
+    "divisibility-panels/rank.md",
+    "divisibility-panels/transport.md",
     "conditional-noise/bounds.md",
     "conditional-noise/checks.md",
     "conditional-noise/coupling.md",

@@ -20,6 +20,70 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "prime-turns/check.py": ([], [
+        "two-place diagrams, primal, dual, classes 316 170496 170496 2980",
+        "simultaneous diagrams, added classes 2352 82320",
+        "mixed-radix lifts 10710",
+        "character tests, orthogonal 1626 1603",
+    ]),
+    "prime-pairwise/check.py": ([], [
+        "relative square and independent pairs 86868 9240",
+        "orthogonal pairs, Bessel terms, fourth moment rows, graph 2547 139185 2547 5094",
+        "valuation comparisons, equal cases, pole tests 21450 9492 5946",
+        "covering laws, feasible laws, nontrivial equality tests 490313 1193 279",
+    ]),
+    "prime-locality/check.py": ([], [
+        "Gram and vector checks 18249 1947",
+        "priority projections and local tests 13824 768",
+        "Poisson splitting and insertion checks 1539 1377",
+        "product digits and denominator checks 65796 73920",
+        "Hermite coefficients 817",
+        "covering laws and feasible conditional means 31823 1866",
+    ]),
+    "prime-decoding/check.py": ([], [
+        "rows and nontrivial characters 26560 600",
+        "padding tests and wins 1104 825",
+        "word and target tests 14304",
+        "squared norm rows 65536",
+        "integer states, interval tests, weight moves 32768 2708 435",
+        "conditional gap by number of heavy blocks 15/16384 15/4096 15/16384",
+    ]),
+    "prime-dual/check.py": ([], [
+        "transforms, smoothings, thresholds 2048 12288 61440",
+        "local lifts, defects 405 59535",
+        "position projections 102720",
+        "splits, equality cases 65536 2401",
+    ]),
+    "prime-peaks/check.py": ([], [
+        "Projection cells and mixed words 48960 165240",
+        "Overlaps with positive lower bound 19656 15694",
+        "Plane triples and relations 560 2240",
+        "Real norm rescalings 8040",
+    ]),
+    "ordinary-labels/check.py": ([], [
+        "Compositions and forced matches 5670 6902",
+        "Avoidance and adjacent uniqueness cases 2160 332472",
+        "Covered and extra contributors 1152 1162",
+        "Candidate list encodings 1440",
+    ]),
+    "prime-pole/check.py": ([], [
+        "Retained and rejected pole products 1824 3276",
+        "Gates, covered and extra 6480 4608 1536",
+        "Averages and tier inversions 150 375",
+        "Hypergraphs, core steps, witnesses and tag changes 4943 3502 14236 8172",
+    ]),
+    "prime-recall/check.py": ([], [
+        "Lane steps and subset weights 43680 325",
+        "Avoidance bounds and prime powers 16870 70350",
+        "Disclosure averages and inversions 90 495",
+        "Count truncations and bit changes 1536 21504",
+    ]),
+    "prime-entropy/check.py": ([], [
+        "lattice 5442 32304 17489",
+        "replicas 364 336",
+        "weights 6 10442",
+        "replacement 37449 4293",
+    ]),
     "wiener-cubics/check.py": ([], [
         "orthogonality (885, 7824)",
         "unit sums (18984, 505)",

@@ -1,0 +1,17 @@
+# Minimizing processes
+
+[Results](README.md) · [A covering selection](tiers.md)
+
+Fix a nonempty compact speed set $`E\subset(0,\infty)`$, with allowed lengths $`\ell=2/x`$ for $`x\in E`$. Assume some [ordinary covering law](../prime-removal/README.md#1-result) exists on this speed set. Thus it is stationary in real time, with marks in $`\widehat{\mathbb Z}`$, product first and second factorial intensities including lengths, all prime projections and almost sure coverage. Take any law attaining the least mean $`m_*(E)`$, available by [compactness and conditioning](../prime-removal/consequences.md#1-a-minimizing-process).
+
+Apply the common independent Haar translation of the finite labels and the [extension at one prime](../prime-entropy/README.md#3-from-ordinary-projections), with $`p`$ arbitrary. In the notation here this gives the required $`X`$ stationary also under translations of $`K`$. The common translation has no effect on coverage or mean. Obtain $`Y,Z`$ by [the covering selection theorem](tiers.md), requiring equivariance for $`K`$ too.
+
+The ordinary gate of $`Z`$ gives a real-stationary covering process, using label $`(z,\lambda)\in\mathbb Z_p\times K`$ and the shortened lengths. All prime projections hold. For primes different from $`p`$, apply (1) followed by translation in the $`p`$-adic coordinate to account for subtraction of the representative there. For a residue $`j\bmod p`$ translate both finite parts by $`-j`$ and divide all position and label coordinates by $`p`$. Restriction to the ordinary gate in the image corresponds precisely to the requisite original residue in either case.
+
+The gate process has finite second moments on compact time windows. Its factorial pair intensity **after forgetting lengths** is dominated by the original product intensity after the same forgetting. Hence almost surely each distinct pair agrees in its full finite label modulo infinitely many primes. Indeed this holds for two independent Haar labels by independence and divergence of the sum of reciprocal primes. By the same domination the expected number of ordered pairs with first time in $`[0,1)`$ and positive gap at most $`R`$ is at most $`c^2R`$.
+
+By [the pair criterion from the projections](../prime-mixtures/README.md#1-setting), Theorem 1, condition on the length intensity of the real ergodic component. This gives ordinary covering laws with the prescribed product intensities **including lengths**, with exactly the conditioned length measures. The projections are preserved under this conditioning as well. Indeed the projected length intensity in each residue has the original distribution and their average is the original intensity, so equality in the second moment inequality gives equality almost surely, tested on each of a countable determining family. Thus their average mean coverage is at least $`m_*(E)`$.
+
+On the other hand this average is the expected sum of the lengths in $`Z`$ in $`D`$. In $`X`$ this expectation equals $`m_*(E)`$. As $`Z`$ was obtained only by deleting points and shortening lengths, neither change can have occurred in $`D`$ almost surely. By tiling $`Z=X`$ almost surely. In particular $`Y=X`$ too.
+
+Consequently the entire law of the single-prime extension has entropy zero for the diagonal translations by $`L=\mathbb Z[1/p]`$. Also every point belongs to a finite tier in the witness construction. The conclusions hold separately at each prime. They do not give zero entropy for the subgroup of integer translations, which has infinite index in $`L`$.

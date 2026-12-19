@@ -20,6 +20,43 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "swept-arcs/check.py": ([], [
+        "averaged windows, narrow, wide, fractional 11270 5635 5635 6466",
+        "mesh patterns, covered, no common, transient, necessary 52360 26782 15342 2144 477",
+        "price bounds -8981869999937/90000000000000000 -1400000021/5000000000000000",
+    ]),
+    "planar-density/check_cells.py": ([], [
+        "basis comparisons 68040 inside 2730 outside 44850",
+        "slope cells 16761 anchored 8768 mixed 563",
+    ]),
+    "planar-density/check_minors.py": ([], [
+        "rational triples 8855 local tests 40484 common cells 1605",
+        "range inequalities 131769 equalities 4554",
+    ]),
+    "color-prices/check.py": ([], [
+        "Small and extrapolated forms 1823 2912",
+        "Boxes, covered cells, PSD tests 26 10240 123110",
+        "Maximum price coefficient -66834703/138240000000",
+    ]),
+    "rank-menus/check.py": ([], [
+        "fixed-pair congruences 54768 divisibility menus 54768",
+        "additional path edges 22464 nonunit diagonals 21024 failed converses 14592",
+        "conditional codes 108 strict 105",
+        "quotient paths 17685 adjacent rows 20566",
+        "short certificates 8064 consistent cycles 1152",
+        "cut comparisons 3726 remaining positive 3726",
+    ]),
+    "raw-affine/check.py": ([], [
+        "signed walks 2401 row or column congruences 33320",
+        "normalizations and changed anchors 38220",
+        "short triples 266 step intersections 7396",
+        "tags with all entries 38400 zero last entry 8480",
+        "distinct path normals 131632",
+        "priority resamplings 13440 supported projections 768 negative entries 250 different sums 104",
+        "frequency lifts 64000",
+        "pair meshes 13662",
+        "integer tests 101 clipped products 7810",
+    ]),
     "prime-turns/check.py": ([], [
         "two-place diagrams, primal, dual, classes 316 170496 170496 2980",
         "simultaneous diagrams, added classes 2352 82320",

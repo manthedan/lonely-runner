@@ -20,6 +20,61 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "slope-rank/check_rank.py": ([], [
+        "columns, kernel columns, parallel pairs, matches, moving matches 729 9 25 3708 2626",
+        "independent scalarizations, nontrivial gcd 93248 34756",
+        "projected nonzero columns, direction counts 166440 5634",
+    ]),
+    "slope-exterior/check_exterior.py": ([], [
+        "local classes and valuation increments 2792 60",
+        "center pairs and signed phase identities 27132 325584",
+        "balanced and unbalanced walks 660 15180",
+    ]),
+    "polynomial-directions/check_grid.py": ([], [
+        "pivots, witnesses, retained incidences 482 63896 53942",
+        "graphs, walks, missing edges, recovered products 1604 57078 5112 14436",
+    ]),
+    "polynomial-directions/check_meso.py": ([], [
+        "curve points, ordered pairs, nonzero translates 825 13750 11154",
+        "edges, rare instances, removed instances, checks 201552 149984 100368 384",
+        "exponent tests, surviving cases, injective dilations 72000 1505 1008",
+    ]),
+    "polynomial-directions/check_steps.py": ([], [
+        "sample triples, divisibilities, forced zeros, nonzero tests 1036 24552 2206 16640",
+        "nonparallel tests and collinear triples 544644 2552",
+        "interval links, ties, paired triangle tests, initial zeros 15455 210 235200 151200",
+        "integer incidences, distinct-slope incidences 60709 60709",
+    ]),
+    "slope-kakeya/check_adjacent.py": ([], [
+        "primitive directions, transverse strip tests 24 22356",
+        "ordered step tests, nonempty residue intersections 10240 1951",
+        "walk families, alternating identities 54 14416",
+        "triangle determinants, nonzero, translation classes 52484 47688 6000",
+    ]),
+    "slope-kakeya/check_global.py": ([], [
+        "endpoint cases, single-direction tests, critical cases 374803 7381 121",
+        "six-step growth tests 121",
+        "direction partitions, cells, cell visits 378 13407 6121",
+    ]),
+    "slope-kakeya/check_meso.py": ([], [
+        "reduced numerators, cross ratios 11594 184514",
+        "sumset tests, powered dilations, injective 1875 5625 4550",
+        "reciprocal tuples, edge projection bounds 41160 27513",
+        "scalar recovery systems, polynomial identities 76 1872",
+    ]),
+    "slope-trim/check_slices.py": ([], [
+        "residue tests, lifted normals, injective cases 7488 326976 3675",
+        "projected pairs, repeated hyperplanes, single coincidences 114660 4740 35904",
+        "general denominator cases, exponent tests, limiting ties 24968 186156 22",
+        "plane denominator cases, exponent tests, limiting ties 14056 102726 19",
+        "one direction, small volume, short normals 34450 1404 474308",
+        "sharpened incidence tests, limiting ties 1831 222",
+    ]),
+    "slope-shift/check_shift.py": ([], [
+        "loss patterns, two-slot norms, overlap ties, axis tests 48099 55986 81 1034220",
+        "primal, dual, divisor tests, surviving 88399 875450 1512256 20326",
+        "distinct lines across tests, largest incidence weight 7740 45740",
+    ]),
     "flat-projection/check_examples.py": ([], [
         "Band sets 2352",
         "Specified-index probabilities 5072",

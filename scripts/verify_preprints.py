@@ -20,6 +20,40 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "hard-core/check.py": ([], [
+        "Upper bound -83441/31250",
+        "Index correlations [160, 155, 142, 123, 100, 76, 54, 35, 20, 10, 4, 1]",
+        "Half-integer crossing identities 3810",
+    ]),
+    "pair-amplification/check_mass.py": ([], [
+        "p 2 period mesh 116480 cells 832 copies 4",
+        "pairs and masses [(196, 98, 110848, 80640, 77856), (256, 128, 299904, 80640, 205920)]",
+        "p 3 period mesh 1990170 cells 7377 copies 12",
+        "pairs and masses [(2259, 1506, 13136580, 1224720, 8240184), (2871, 1914, 50799636, 1224720, 31045464)]",
+    ]),
+    "pair-amplification/check_transport.py": ([], [
+        "target pairs 11986 recognized 5075 deep cancellations 6",
+    ]),
+    "speed-dispersion/check_projection.py": ([], [
+        "arrays, positive squared norm, nonzero correlation, strict Cauchy",
+        "108 104 100 104",
+    ]),
+    "speed-dispersion/check_shifts.py": ([], [
+        "families, shifts, exceptional, shared, regular, lifted numerators",
+        "28 1040 304 304 736 320484",
+    ]),
+    "prime-time/check_division.py": ([], [
+        "prime pairs, real-digit pairs, flags, eligible bins, dropped bins",
+        "96 610029 4223 12669 4548",
+    ]),
+    "prime-time/check_scales.py": ([], [
+        "lists, positive slow, positive fast, positive upper, positive loss, strict",
+        "12 12 12 12 12 12",
+    ]),
+    "prime-time/check_words.py": ([], [
+        "time cells, translated blocks, carries, slow lifts",
+        "97054 520090 257853 5808",
+    ]),
     "faster-gap/check.py": ([], [
         "Clipping tests 27600",
         "Variance tests 7290",

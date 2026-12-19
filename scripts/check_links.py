@@ -9,6 +9,21 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "pair-amplification/amplification.md",
+    "pair-amplification/checks.md",
+    "pair-amplification/cuts.md",
+    "pair-amplification/speeds.md",
+    "pair-amplification/transport.md",
+    "speed-dispersion/checks.md",
+    "speed-dispersion/joint.md",
+    "speed-dispersion/scales.md",
+    "speed-dispersion/slow.md",
+    "prime-time/absolute.md",
+    "prime-time/arithmetic.md",
+    "prime-time/checks.md",
+    "prime-time/entropy.md",
+    "prime-time/independence.md",
+    "prime-time/marks.md",
     "faster-gap/spans.md",
     "faster-gap/variance.md",
     "prime-exchange/concentration.md",

@@ -20,6 +20,51 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "paired-peaks/check.py": ([], [
+        "Squared-product identities 34596",
+        "Energy comparisons 900",
+        "Exact two-multiplier measures 9408",
+        "Filled intervals 4017",
+        "Short arcs under multiples 3810",
+        "Coprime gcd identities 16129",
+        "Three-multiplier identities 27000",
+        "Exponent margins verified",
+    ]),
+    "filtered-triples/check_filter.py": ([], [
+        "eighth centered polynomial, low to high: [0, 1, 119, 490, 105, 0, 0, 0, 0]",
+        "tested 32768 prime-set triples, 4096 pass",
+        "arithmetic triple, one to nine slots at first position: [1221, 11110, 90090, 641520, 3936240, 20291040, 84823200, 272764800, 618710400]",
+    ]),
+    "enlarged-radius/check_radius.py": ([], [
+        "checked 7626 endpoint costs and 627874 two-time configurations",
+        "radius factor 1 gives 309119/10000000 > 309/10000",
+        "radius factor 1359/1250 gives 2678561/93750000000 > 7/250000",
+    ]),
+    "prime-window/check_operator.py": ([], [
+        "Projections 25585, prime first powers 5157, higher powers 658",
+        "Signed products 1728",
+        "Central label triples per mode 6745, extra gcds 2801",
+        "Exact third-coordinate progressions 303525",
+    ]),
+    "prime-window/check_prime.py": ([], [
+        "Overlaps 32400, distinct assignments 21600",
+        "Translations 1728, exponent tests 1200",
+    ]),
+    "prime-window/check_single.py": ([], [
+        "Divisor assignments 134400, projected lifts 93297",
+        "Exponent tests at lengths 2, 3 and above 3 199276 112584 55500",
+    ]),
+    "prime-window/check_winners.py": ([], [
+        "Exact and excess marks 182 26",
+        "Cells, triples, marked triples, cap tests, clipped cells 327 5192 228 262 0",
+        "Label triples, positive-first determinants, marked overlaps 364 3133 83",
+        "Exact and excess marks 231 31",
+        "Cells, triples, marked triples, cap tests, clipped cells 513 1642 134 310 0",
+        "Label triples, positive-first determinants, marked overlaps 364 934 52",
+        "Exact and excess marks 223 20",
+        "Cells, triples, marked triples, cap tests, clipped cells 341 51968 5374 312 14",
+        "Label triples, positive-first determinants, marked overlaps 816 17170 1371",
+    ]),
     "mixed-sparse/check_sparse.py": ([], [
         "Six-row margin 86947/81250000",
         "Forcing margin 61341/325000000",

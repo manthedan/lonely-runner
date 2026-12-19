@@ -20,6 +20,30 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "half-seven/check_half.py": ([], [
+        "Prime 7, center 2. Verified 53760 monotonicity tests and 86016 inequalities.",
+        "Prime 7, center 3. Verified 53760 monotonicity tests and 86016 inequalities.",
+        "Prime 7, center 3. Verified 53760 monotonicity tests and 86016 inequalities.",
+        "Prime 7, center 3. Verified 53760 monotonicity tests and 86016 inequalities.",
+        "Obstruction rows 3 loss coefficients 3 -3",
+    ]),
+    "half-seven/check_prices.py": ([], [
+        "Allocation rows 480 nodes 46 capacity checks 3864",
+        "Maximum share 499/500",
+        "Prime groups 18 minimum delivered / required 16681973170281250000/16610960848379505097",
+        "One-step tag thresholds 581",
+    ]),
+    "tail-seven/check_tail.py": ([], [
+        "Allocation rows 529 nodes 46 capacity checks 3864",
+        "Maximum share 99/100",
+        "Prime groups 18 minimum delivered / required 41876261793726690605000000/40790933261232478805379521",
+        "One-step tag thresholds 586",
+    ]),
+    "prime-pair-grid/check_pair.py": ([], [
+        "Prime pairs and distinct breakpoints 21 34008",
+        "Minimum demand 5409374800157/7153632228600",
+        "Largest tail bound in millionths, rounded up 918282",
+    ]),
     "paired-peaks/check.py": ([], [
         "Squared-product identities 34596",
         "Energy comparisons 900",
@@ -3454,6 +3478,8 @@ EXCLUDED = {
     "coprime-middle/small.py",  # Optional search requiring python-sat.
     "coprime-six/generate.py",
     "odd-normal-coverings/generate.py",
+    "tail-seven/tag.cpp",  # Compiled and checked by tail-seven/check_tail.py.
+    "half-seven/tag.cpp",  # Compiled and checked by half-seven/check_prices.py.
     # Compiled and checked by reflection/check.py.
     "bounded-height/reflection/ordinary.cpp",
     "bounded-height/reflection/tag.cpp",

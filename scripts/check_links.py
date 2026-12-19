@@ -9,6 +9,18 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "centered-rank-two/conditioning.md",
+    "centered-rank-two/residual.md",
+    "centered-rank-two/smooth.md",
+    "centered-rank-two/transfer.md",
+    "centered-rank-two/windows.md",
+    "filtered-winners/filter-local.md",
+    "filtered-winners/filter-transfer.md",
+    "filtered-winners/freeze-short.md",
+    "filtered-winners/ordinary-rows.md",
+    "filtered-winners/projected-rows.md",
+    "filtered-winners/shorter-count.md",
+    "filtered-winners/turnover.md",
     "exact-tables/choice.md",
     "exact-tables/colors.md",
     "exact-tables/farey.md",

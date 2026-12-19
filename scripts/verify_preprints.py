@@ -20,6 +20,37 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "harmonic-caps/check_edges.py": ([], [
+        "signed coefficient pairs 992 upper chart edges 11352",
+        "2 capped positions 33480 edges 133920 reconstructions 3960 extra gcd examples",
+        "3 capped positions 11520 edges 69120 reconstructions 1080 extra gcd examples",
+        "conditional subset tests 1976",
+    ]),
+    "harmonic-caps/check_profiles.py": ([], [
+        "thresholds x 10^5 rounded down 58045 51139 ratios 4288",
+        "local and product sieve cases 63212 19016",
+        "positive counts in reciprocal check 8192",
+    ]),
+    "panel-shifts/check.py": ([], [
+        "Spectral tests and distinct parallel pairs (16088, 120)",
+        "Moment recurrences and tilts (8403, 8748)",
+        "Flag replacements and avoidance bounds (25, 256)",
+        "Projected centers, pairs and radii above one (3412, 7200, 373)",
+    ]),
+    "prime-families/check.py": ([], [
+        "inverse tests 10374 compatible lifts 1690",
+        "election tests 5445 losses 520",
+        "centered rows 448 conditional inner products 14400",
+        "exponent comparisons 198",
+    ]),
+    "narrow-cover/check.py": ([], [
+        "Proportional and other pairs (321, 40149)",
+        "Winning mask tests and exclusions (163584, 40723)",
+        "Dilation lifts and common centers (40875, 3270)",
+        "Rational argument pairs and descent steps (58081, 401952)",
+        "Signed plane tests and forced zeros (41055, 6885)",
+        "Enlargements and changed centers (5105, 4957)",
+    ]),
     "prime-margin/check_bounds.py": ([], [
         "settings, allowed divisor tests, small and large tags 2903 1804646 794777 1009869",
         "three-prime ranges, product lower bounds 304 33672",

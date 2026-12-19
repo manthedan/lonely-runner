@@ -9,6 +9,20 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "harmonic-caps/leakage.md",
+    "harmonic-caps/lower.md",
+    "harmonic-caps/model.md",
+    "harmonic-caps/upper.md",
+    "panel-shifts/averages.md",
+    "panel-shifts/extension.md",
+    "panel-shifts/mixture.md",
+    "panel-shifts/quotient.md",
+    "prime-families/aggregate.md",
+    "prime-families/rows.md",
+    "prime-families/transfer.md",
+    "narrow-cover/bands.md",
+    "narrow-cover/cover.md",
+    "narrow-cover/mixed.md",
     "prime-margin/pairing.md",
     "prime-margin/prime.md",
     "prime-margin/products.md",

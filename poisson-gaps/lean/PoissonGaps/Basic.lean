@@ -1,0 +1,64 @@
+module
+
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Data.EReal.Basic
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
+
+open Finset Filter Topology
+namespace PoissonGaps
+
+noncomputable section
+
+def gap (x : ℕ → ℝ) (i : ℕ) := x (i+1) - x i
+
+/-- Zero-based indexing, so that x 0 is the first point. -/
+def UnitSpacing (x : ℕ → ℝ) : Prop :=
+  (∀ i, 0 < x i) ∧ StrictMono x ∧
+  Tendsto (fun n : ℕ ↦ x n / (n + 1 : ℝ)) atTop (𝓝 1)
+
+/-- Both orientations, no diagonal. Half-open intervals fix the endpoint convention. -/
+def PoissonPairs (x : ℕ → ℝ) : Prop :=
+  ∀ a b : ℝ, a ≤ b →
+    Tendsto (fun n : ℕ ↦
+      (∑ i ∈ range n, ∑ j ∈ range n,
+        if i ≠ j ∧ a < x j - x i ∧ x j - x i ≤ b then (1 : ℝ) else 0) / n)
+      atTop (𝓝 (b - a))
+
+/-- Number of ordered off-diagonal differences in a set, divided by the prefix length. -/
+def pairRate (x : ℕ → ℝ) (s : Set ℝ) (n : ℕ) :=
+  (∑ i ∈ range n, ∑ j ∈ range n,
+    if i ≠ j then s.indicator (fun _u ↦ (1:ℝ)) (x j-x i) else 0) / n
+
+/-- Centered mass above G in the first n gaps, per point. -/
+def longMass (x : ℕ → ℝ) (G : ℝ) (n : ℕ) :=
+  (∑ i ∈ range n, if G < gap x i then gap x i - 1/2 else 0) / (n + 1 : ℝ)
+
+/-- Total excess over T in the first n gaps, per point. -/
+def tail (x : ℕ → ℝ) (T : ℝ) (n : ℕ) :=
+  (∑ i ∈ range n, max (gap x i - T) 0) / (n + 1 : ℝ)
+
+/-- Number of the first n gaps strictly exceeding G, per point. -/
+def frequency (x : ℕ → ℝ) (G : ℝ) (n : ℕ) :=
+  (∑ i ∈ range n, if G < gap x i then (1 : ℝ) else 0) / (n + 1 : ℝ)
+
+def threshold : ℝ := 1/2 + Real.sqrt (1 + 2023/100224)
+
+/-- Every nonzero residue has a unique ordered representation. -/
+def PerfectDifferences {v : ℕ} (A : Finset (ZMod v)) : Prop :=
+  ∀ d : ZMod v, d ≠ 0 →
+    ∃! p : ZMod v × ZMod v, p.1 ∈ A ∧ p.2 ∈ A ∧ p.2 - p.1 = d
+
+/-- A forward step between consecutive points, allowing wraparound. -/
+def CyclicGap {v : ℕ} (A : Finset (ZMod v)) (a : ZMod v) (d : ℕ) : Prop :=
+  a ∈ A ∧ 0 < d ∧ d ≤ v ∧ a + d ∈ A ∧
+    ∀ e : ℕ, 0 < e → e < d → a + e ∉ A
+
+end
+end PoissonGaps

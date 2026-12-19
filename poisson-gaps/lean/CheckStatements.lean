@@ -1,0 +1,85 @@
+module
+
+import Challenge
+
+/-! Statement audit. Only the interface and its Mathlib imports are available. -/
+open PoissonGaps Finset Filter Topology
+namespace StatementAudit
+
+#check (poisson_gap : ∀ {x : ℕ → ℝ}, UnitSpacing x → PoissonPairs x →
+  ((1/2 + Real.sqrt (1 + 2023/100224) : ℝ) : EReal) ≤
+    limsup (fun i ↦ ((x (i+1) - x i : ℝ) : EReal)) atTop)
+
+#check (threshold_numeric : 151004/100000 < (1/2 + Real.sqrt (1 + 2023/100224) : ℝ))
+
+#check (arbitrarily_late : ∀ {x : ℕ → ℝ}, UnitSpacing x → PoissonPairs x →
+  ∀ {G : ℝ}, G < threshold → ∀ N : ℕ, ∃ i ≥ N, G < x (i+1) - x i)
+
+#check (long_gap_mass : ∀ {x : ℕ → ℝ}, UnitSpacing x → PoissonPairs x →
+  ∀ {G : ℝ}, 3/2 ≤ G →
+    1/2 - (G-1/2)^2/2 + 2023/(48*4176) ≤ liminf (longMass x G) atTop)
+
+#check (mass_at_151 : ∀ {x : ℕ → ℝ}, UnitSpacing x → PoissonPairs x →
+  1/25000 < liminf (longMass x (151/100)) atTop)
+
+#check (cs_tail : ∀ {x : ℕ → ℝ}, UnitSpacing x → PoissonPairs x →
+  ∀ {T : ℝ}, 0 < T → limsup (tail x T) atTop ≤ 1/(1+T))
+
+#check (positive_frequency : ∀ {x : ℕ → ℝ}, UnitSpacing x → PoissonPairs x →
+  (4/10^10 : ℝ) < (1/25000 - 1/50001)/(50000-1/2) ∧
+  (1/25000 - 1/50001)/(50000-1/2) < liminf (frequency x (151/100)) atTop)
+
+#check (perfect_difference_gap : ∀ {k : ℕ} {A : Finset (ZMod (k*k-k+1))},
+  100000 ≤ k → A.card = k → PerfectDifferences A →
+  ∃ a d, CyclicGap A a d ∧ 151*k < 100*d)
+
+#check (interval_conventions : ∀ x : ℕ → ℝ, PoissonPairs x ↔
+  ∀ a b : ℝ, a ≤ b → ∀ s : Set ℝ, Set.Ioo a b ⊆ s → s ⊆ Set.Icc a b →
+    Tendsto (pairRate x s) atTop (𝓝 (b-a)))
+
+example (x : ℕ → ℝ) : UnitSpacing x ↔
+    (∀ i, 0 < x i) ∧ StrictMono x ∧
+      Tendsto (fun i ↦ x i / ((i:ℝ)+1)) atTop (𝓝 1) := Iff.rfl
+
+-- The definition quantifies over signed intervals, including ones touching zero.
+example (x : ℕ → ℝ) (h : PoissonPairs x) (a b : ℝ) (hab : a ≤ b) :
+    Tendsto (fun n : ℕ ↦
+      (∑ i ∈ range n, ∑ j ∈ range n,
+        if i ≠ j ∧ a < x j - x i ∧ x j - x i ≤ b then (1:ℝ) else 0) / n)
+      atTop (𝓝 (b-a)) := h a b hab
+
+-- Two consecutive gaps, one exactly at the cutoff.
+example : frequency (fun i ↦ (i:ℝ)^2) 1 2 = 1/3 := by
+  unfold frequency
+  rw [sum_range_succ, sum_range_succ]
+  norm_num [gap]
+
+example : longMass (fun i ↦ (i:ℝ)^2) 1 2 = 5/6 := by
+  norm_num [longMass, gap, sum_range_succ]
+
+example : tail (fun i ↦ (i:ℝ)^2) 2 2 = 1/3 := by
+  norm_num [tail, gap, sum_range_succ]
+
+example {v : ℕ} (A : Finset (ZMod v)) (h : PerfectDifferences A)
+    (d : ZMod v) (hd : d ≠ 0) :
+    ∃! p : ZMod v × ZMod v, p.1 ∈ A ∧ p.2 ∈ A ∧ p.2 - p.1 = d := h d hd
+
+-- Wraparound in the three-point difference set modulo seven.
+example : CyclicGap ({0,1,3} : Finset (ZMod 7)) 3 4 := by
+  refine ⟨by decide,by decide,by decide,by decide,?_⟩
+  intro e he he'
+  have : e = 1 ∨ e = 2 ∨ e = 3 := by omega
+  rcases this with rfl|rfl|rfl <;> decide
+
+-- Both orientations at extremely small distance, still excluding the diagonal.
+example : pairRate (fun i ↦ (i:ℝ)/10^12) (Set.Ioc 0 (1/10^12)) 2 = 1/2 := by
+  norm_num [pairRate, sum_range_succ, Set.indicator, Set.mem_Ioc]
+
+example : pairRate (fun i ↦ (i:ℝ)/10^12) (Set.Icc (-1/10^12) (1/10^12)) 2 = 1 := by
+  norm_num [pairRate, sum_range_succ, Set.indicator, Set.mem_Icc]
+
+example : PerfectDifferences ({0,1} : Finset (ZMod 3)) := by
+  unfold PerfectDifferences ExistsUnique
+  decide
+
+end StatementAudit

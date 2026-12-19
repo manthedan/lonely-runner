@@ -1,0 +1,115 @@
+version: v0.4
+project:
+  name: Large gaps under Poisson pair correlations
+  description: >-
+    For every strictly increasing positive real sequence of mean spacing one
+    with ordered Poisson pair correlations, the gap limsup is at least
+    1/2 + √(1 + 2023/100224) > 1.51004. Gaps above 1.51 have lower
+    frequency greater than 4 × 10⁻¹⁰. The proof also bounds long-gap mass
+    and excess above any positive cutoff. Every cyclic perfect difference
+    set of size k ≥ 100000 in Z/(k² − k + 1) has a cyclic gap above 1.51k.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11K06, 05B10]
+sources:
+  - title: A kernel for large gaps
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/e4b151d79e15347245a821ada9ef32e9377e03df/poisson-gaps/lower.md
+    relationship: formalizes
+    note: Marked-pair inequality, limiting gap bound, tail estimate and frequency.
+  - title: Two finite applications
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/e4b151d79e15347245a821ada9ef32e9377e03df/poisson-gaps/applications.md
+    relationship: formalizes
+    note: Periodization and the cyclic perfect-difference-set application only.
+  - title: On the smallest gap in a sequence with Poisson pair correlations
+    authors: [Daniel Altman, Zachary Chase]
+    type: paper
+    id: arXiv:2210.17466
+    location: https://arxiv.org/abs/2210.17466
+    relationship: background
+    note: Earlier bound of 3/2 + 10⁻⁹.
+related_formalizations: []
+acknowledgements: >-
+  The verification scripts and Lake configuration adapt the tooling from
+  https://github.com/manthedan/lonely-runner/tree/3dd6930914d905f034d01e70746031659ac1d16f/two-groups/lean.
+  The mathematical development starts from Mathlib.
+status:
+  scope: All nine exported theorems are unconditional.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: PoissonGaps.poisson_gap
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PoissonGaps.threshold_numeric
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PoissonGaps.arbitrarily_late
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PoissonGaps.long_gap_mass
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PoissonGaps.mass_at_151
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PoissonGaps.cs_tail
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PoissonGaps.positive_frequency
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PoissonGaps.perfect_difference_gap
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: PoissonGaps.interval_conventions
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      tool_setup: Lean and Mathlib v4.37.0, LeanExport, Nanoda and Lake Comparator.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The sequence starts at index zero. Pair counts use half-open intervals
+    (a,b], proved equivalent to allowing arbitrary endpoints. The gap
+    limsup uses extended reals. A linear allowance bounds each
+    missing-pair charge. The limit proof integrates finite counting functions
+    by dominated convergence. The cyclic result uses a finite set of residues
+    and constructs the periodic lift. No optimizer or computability claim is made.
+review:
+  status: self-assessed
+  notes: >-
+    CheckStatements.lean tests the isolated challenge. CheckSignatures.lean
+    compares elaborated theorem types and definition bodies. CheckAxioms.lean
+    prints transitive axioms. Nanoda checks the exports and an extended set
+    of supporting theorems.
+alignment:
+  namespace: PoissonGaps

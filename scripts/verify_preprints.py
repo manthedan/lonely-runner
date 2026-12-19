@@ -20,6 +20,33 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "relative-exterior/check.py": ([], [
+        "marks 154968",
+        "mask_changes 195112",
+        "filters 552960",
+        "centers 744630",
+        "square_exponents 574938",
+    ]),
+    "relative-grid/check_axis.py": ([], [
+        "4,250 exact box sections and conditional residue laws",
+        "91 disappearing prime factors",
+    ]),
+    "relative-grid/check_corrections.py": ([], [
+        "pointwise bounds 32584",
+        "group inequalities 8000",
+        "one plane 128247",
+        "several planes 15000",
+    ]),
+    "relative-grid/check_lifts.py": ([], [
+        "single projected marks 50189",
+        "joint comparisons {'regular_primes': 20214, 'upper': 44297, 'lower': 22034, 'nontrivial_lower': 22034, 'positive_correlation': 1930, 'negative_correlation': 9043, 'displacement_primes': 10667, 'denominator_primes': 54695}",
+        "pair kernels 4068",
+        "level congruences 12203",
+    ]),
+    "relative-grid/check_records.py": ([], [
+        "dyadic shifts 9480",
+        "path checks {'edges': 83794, 'valuation_jumps': 71964, 'repeated_prime': 74733, 'determinants': 12000, 'zero_coefficient': 1715, 'records': 12000}",
+    ]),
     "hard-core/check.py": ([], [
         "Upper bound -83441/31250",
         "Index correlations [160, 155, 142, 123, 100, 76, 54, 35, 20, 10, 4, 1]",

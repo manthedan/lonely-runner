@@ -9,6 +9,18 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "rational-planes/axis.md",
+    "rational-planes/centered.md",
+    "rational-planes/high.md",
+    "rational-planes/transfer.md",
+    "near-linear-grid/aggregation.md",
+    "near-linear-grid/central-grid.md",
+    "near-linear-grid/exterior.md",
+    "near-linear-grid/geometry.md",
+    "near-linear-grid/growing.md",
+    "near-linear-grid/mixed-grid.md",
+    "near-linear-grid/residual.md",
+    "near-linear-grid/shorter.md",
     "centered-rank-two/conditioning.md",
     "centered-rank-two/residual.md",
     "centered-rank-two/smooth.md",

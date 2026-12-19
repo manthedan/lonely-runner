@@ -20,6 +20,23 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "rational-planes/check_rational.py": ([], [
+        "centered sections: 1600",
+        "independent pairs: 33200",
+        "level marginals: 25920",
+        "line cosets: 500",
+        "mask shifts: 2590",
+        "row triples: 2442",
+        "shared rays: 211",
+        "sieve squares: 116872",
+    ]),
+    "near-linear-grid/check.py": ([], [
+        "check_indices 103488",
+        "check_shortened_phases 18468",
+        "check_bins 1920",
+        "check_grid_centers 1146880",
+        "check_restoration 3612",
+    ]),
     "planar-axis/check_axis.py": ([], [
         "divisor tests 28783",
         "external tests 3458",

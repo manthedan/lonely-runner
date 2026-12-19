@@ -20,6 +20,49 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "one-multiplier/check_normalization.py": ([], [
+        "primitive relations, zero-coordinate cases 81388 11968",
+        "nonzero, nontrivial divisions, both pair factors 69420 43290 1856",
+    ]),
+    "one-multiplier/check_rows.py": ([], [
+        "eliminations, nonunit denominators, short numerators 58928 11320 5110",
+        "row tests, selected edges, columns, residue collisions 3036 49867 106228 27456",
+    ]),
+    "alias-projection/check.py": ([], [
+        "binomial coefficients 216",
+        "frequencies 7300",
+        "leakages 750",
+        "lower truncations 450",
+        "recenterings 1043",
+        "retained frequencies 3706",
+    ]),
+    "witness-grids/check.py": ([], [
+        "witness triples 9828 nonunit parameters 2520 rank two 305",
+        "centered Gram entries 4221",
+        "positive bins vertices 6",
+        "unit bins vertices 10",
+        "scalar restriction vertices 6",
+    ]),
+    "half-sieve/check.py": ([], [
+        "sieve products 29282",
+        "Farey pairs and columns 1082 51920",
+        "primitive residues 664722",
+        "independent and singular ray pairs 675 153",
+        "weighted void outcomes 3905",
+    ]),
+    "panel-geometry/check.py": ([], [
+        "Support tests and necessary indices 55296 4608",
+        "Basis changes and row roots 1356 99",
+        "Chart identities and circuit tests 978 103603",
+        "Affine discrepancy comparisons 240192",
+    ]),
+    "deletion-blocks/check_cells.py": ([], [
+        "288 averages 242112 numerator/offset tests 47020 nontrivial common cells",
+    ]),
+    "deletion-blocks/check_deletions.py": ([], [
+        "3052 arcs 2552 block deletions 340 retained blocks 320 pruning steps",
+        "960 noncrossing shared arcs 3824 split shared arcs",
+    ]),
     "panel-spectrum/check.py": ([], [
         "128 binary sign tables",
         "2888 circuit support tests over three fields",

@@ -9,6 +9,23 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "one-multiplier/charts.md",
+    "one-multiplier/normalization.md",
+    "one-multiplier/rigidity.md",
+    "alias-projection/broad.md",
+    "alias-projection/filter.md",
+    "alias-projection/incidence.md",
+    "witness-grids/application.md",
+    "witness-grids/blocks.md",
+    "witness-grids/witness.md",
+    "half-sieve/frame.md",
+    "half-sieve/rays.md",
+    "half-sieve/sieve.md",
+    "panel-geometry/completion.md",
+    "panel-geometry/rows.md",
+    "panel-geometry/transfer.md",
+    "deletion-blocks/partitions.md",
+    "deletion-blocks/selection.md",
     "panel-spectrum/alignment.md",
     "panel-spectrum/conclusion.md",
     "panel-spectrum/discrepancy.md",

@@ -20,6 +20,17 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "step-separation/check.py": ([], [
+        "9120 changes of scale",
+        "37781 104094 198635 products in the two direct cases and the residual case",
+        "10704 cubic comparisons",
+    ]),
+    "grid-lifts/check.py": ([], [
+        "affine 110721",
+        "rank 45375",
+        "paths 29088",
+        "projection 7048",
+    ]),
     "distinct-tails/check_endpoint.py": ([], [
         "rational boxes 240 126283",
     ]),

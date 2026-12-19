@@ -20,6 +20,20 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "faster-gap/check.py": ([], [
+        "Clipping tests 27600",
+        "Variance tests 7290",
+        "Half-window counts 6880",
+    ]),
+    "prime-exchange/check_influence.py": ([], [
+        "Posterior coordinates 3882",
+        "Leave-one-out tests 59049, exclusions 39464",
+        "Rectangular expansions 66429",
+    ]),
+    "prime-exchange/check_transport.py": ([], [
+        "Inverse tests 375411, compatible lifts 32415",
+        "Forward tests 37172, shifts 45962, exceptional prescriptions 5332",
+    ]),
     "grid-witness/check_affine.py": ([], [
         "112,581 affine shear samples",
         "88,209 competing primitive columns",

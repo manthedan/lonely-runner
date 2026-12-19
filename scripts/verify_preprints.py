@@ -20,6 +20,32 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "poisson-deletion/check.py": ([], [
+        "Shifted numerators 3294720 294624 33264",
+        "Common-level numerators 57666",
+        "Block neighborhoods 221160",
+        "First differences 9216",
+        "Slow and fast elections 6300",
+    ]),
+    "shared-shear/check_centers.py": ([], [
+        "partitions, cells 254 32766",
+        "strict gain, strict slow loss, strict change of miss 254 191 202",
+        "mark labels, shared times 7420 840",
+        "child omissions 4650",
+    ]),
+    "shared-shear/check_conditional.py": ([], [
+        "word length, cases, strict comparisons 2 48 40 48 30",
+        "word length, cases, strict comparisons 3 48 44 48 30",
+        "word length, cases, strict comparisons 4 48 48 48 30",
+    ]),
+    "residue-variance/check.py": ([], [
+        "Original centers and projected classes (6156, 67985)",
+        "Projected interval comparisons 840",
+        "Local Fourier cancellations 2432",
+        "Periodized center systems 9010",
+        "Lift event counts 23040",
+        "Prime substitutions 4992",
+    ]),
     "single-grid/check.py": ([], [
         "Inverse branches 389504",
         "Center congruences 160000",

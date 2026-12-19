@@ -9,6 +9,14 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "poisson-deletion/bands.md",
+    "poisson-deletion/dispersed.md",
+    "poisson-deletion/grids.md",
+    "shared-shear/checks.md",
+    "shared-shear/division.md",
+    "shared-shear/election.md",
+    "shared-shear/enrichment.md",
+    "shared-shear/entropy.md",
     "single-grid/centered.md",
     "single-grid/classes.md",
     "single-grid/exterior.md",

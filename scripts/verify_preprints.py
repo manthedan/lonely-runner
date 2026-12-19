@@ -20,6 +20,58 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "slope-common/check_high.py": ([], [
+        "totient products, surviving edges, oriented prices 400 3125 2095",
+        "cofactor restrictions, square normalizations 48708 49746",
+        "two-frequency shifts, three-frequency shifts, private residues 3880 3880 10648",
+    ]),
+    "slope-common/check_orbit.py": ([], [
+        "shift pairs, surviving, quarter density 11308 11298 32",
+        "lift systems, character sums, zero sums, full-depth groups 39270 296216 59334 67459",
+    ]),
+    "slope-cubic/check_cubic.py": ([], [
+        "lift characters / triples / nonzero / mixed axis 3392 883136 865600 208064",
+        "ratio identities / direction tests 35612 810",
+        "rank estimates / axis estimates 339971 679942",
+    ]),
+    "slope-simultaneous/check_all.py": ([], [
+        "Lattice intersections by case 141 143 1 120",
+        "small 187340 minimum margin 0/8",
+        "between 5938 minimum margin 1/8",
+        "alone 147 minimum margin 1/8",
+        "short 2176 minimum margin 1/8",
+        "intersection 2176 minimum margin 0/8",
+        "one 782404 minimum margin 0/8",
+        "two 167 minimum margin 0/8",
+        "three-large 398 minimum margin 0/8",
+        "three-small 235 minimum margin 0/8",
+    ]),
+    "slope-simultaneous/check_moduli.py": ([], [
+        "Denominators 20736, sequential positions 1492992, nonzero determinants 1306368",
+    ]),
+    "slope-alias/check_aliases.py": ([], [
+        "character tuples 49518 nonzero 49500 repeated 45712 nonunit 24010",
+        "cyclic boxes 9720 multiple lifts 8388",
+    ]),
+    "slope-alias/check_balance.py": ([], [
+        "averaged exponent tests 325515 tight 5 branches 316662 8002 851 0",
+    ]),
+    "slope-radial/check_radial.py": ([], [
+        "character tuples 76660",
+        "lift systems and phases 14840 248865",
+        "transverse tests and occupied systems 254016 8790",
+    ]),
+    "slope-large/check_large.py": ([], [
+        "prime-power lifts 7837, subtraction 4909, k>1 1517",
+        "residual checks 26284, shared content 3881",
+        "positive ray collisions 667279",
+        "four fractions 22160, nondegenerate 10064",
+    ]),
+    "slope-palm/check_anchor.py": ([], [
+        "Ordered ratio pairs 442940 zero sums 4038 sum groups 296194",
+        "Lift terms 144600 survivors 119814 strict reductions 29010",
+        "Distinct centers 350074 both gcds above one 38332",
+    ]),
     "prime-grid-many/check_many.py": ([], [
         "Tables, rows and breakpoints 44 3157 111449",
         "Prime triples tested 52394",

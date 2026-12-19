@@ -20,6 +20,23 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "poisson-rows/check_classes.py": ([], [
+        "Taylor and rational comparisons 4",
+        "exposed reduced marks 22064",
+        "lcm distributions 162",
+        "part square bounds 80200",
+        "stable reduced marks 38836",
+        "subgroup inequalities 72",
+        "transferred residues 172704",
+    ]),
+    "poisson-rows/check_groups.py": ([], [
+        "failures of mask monotonicity 282",
+        "fibers 4776",
+        "nonzero inactive terms 41",
+        "prime steps 14328",
+        "projection bounds 216",
+        "time cells 383040",
+    ]),
     "grid-election/check_grid.py": ([], [
         "Gcd identities and prime-power expansions: 4830 2718",
         "Charged centers and changes on other labels: 11033 11360",

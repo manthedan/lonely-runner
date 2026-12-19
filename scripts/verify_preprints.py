@@ -20,6 +20,20 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "prime-grid-many/check_many.py": ([], [
+        "Tables, rows and breakpoints 44 3157 111449",
+        "Prime triples tested 52394",
+        "Lower bound in millionths rounded down 751100",
+    ]),
+    "spectral-rows/check.py": ([], [
+        "Box growth checks 584",
+        "Rational projection checks 64000",
+        "Branch counts 69825 with nonzero determinant 39984",
+        "Formal prime-logarithm identities 2365",
+        "Divisibility and exact gcd masks 51554",
+        "Separated translated sum intervals 39",
+        "Planar sumset comparisons 756",
+    ]),
     "half-seven/check_half.py": ([], [
         "Prime 7, center 2. Verified 53760 monotonicity tests and 86016 inequalities.",
         "Prime 7, center 3. Verified 53760 monotonicity tests and 86016 inequalities.",

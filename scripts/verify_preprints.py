@@ -20,6 +20,30 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "commuting-lifts/check.py": ([], [
+        "check_action 2163424",
+        "check_phase 3172",
+        "check_subgroup 83820",
+        "check_roots 180432",
+        "check_content 140000",
+        "check_unequal 1105164",
+    ]),
+    "ramanujan-shells/check.py": ([], [
+        "check_characters 6060",
+        "check_orthogonality 216",
+        "check_commutator 61296",
+        "check_rough_expansion 675",
+        "check_sieve 5080",
+        "check_large_row 256",
+        "check_intervals 1680",
+    ]),
+    "ramanujan-shells/check_profiles.py": ([], [
+        "check_difference 1800",
+        "check_expansion 7638",
+        "check_shifts 1098",
+        "check_transform (6400, 1272)",
+        "check_poisson 196",
+    ]),
     "step-separation/check.py": ([], [
         "9120 changes of scale",
         "37781 104094 198635 products in the two direct cases and the residual case",

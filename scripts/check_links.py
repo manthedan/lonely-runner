@@ -9,6 +9,14 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "commuting-lifts/characters.md",
+    "commuting-lifts/short.md",
+    "commuting-lifts/tensor.md",
+    "ramanujan-shells/intervals.md",
+    "ramanujan-shells/limits.md",
+    "ramanujan-shells/primes.md",
+    "ramanujan-shells/truncation.md",
+    "ramanujan-shells/variation.md",
     "step-separation/conclusion.md",
     "step-separation/groups.md",
     "step-separation/moments.md",

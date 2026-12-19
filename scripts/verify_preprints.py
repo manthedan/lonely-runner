@@ -20,6 +20,11 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "affine-gaps/check.py": ([], [
+        "grid comparisons 210400",
+        "layer substitutions 7500",
+        "rectangle tests 180",
+    ]),
     "one-multiplier/check_normalization.py": ([], [
         "primitive relations, zero-coordinate cases 81388 11968",
         "nonzero, nontrivial divisions, both pair factors 69420 43290 1856",

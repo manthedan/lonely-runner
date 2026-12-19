@@ -9,6 +9,9 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "affine-gaps/corners.md",
+    "affine-gaps/outside.md",
+    "affine-gaps/transfer.md",
     "one-multiplier/charts.md",
     "one-multiplier/normalization.md",
     "one-multiplier/rigidity.md",

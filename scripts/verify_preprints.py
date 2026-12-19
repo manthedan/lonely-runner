@@ -20,6 +20,12 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "single-grid/check.py": ([], [
+        "Inverse branches 389504",
+        "Center congruences 160000",
+        "Shifted multipliers 1555200",
+        "Plane substitutions 524388",
+    ]),
     "poisson-separation/check_information.py": ([], [
         "word length, tests, strict 2 64 (64, 56, 64)",
         "word length, tests, strict 3 64 (64, 56, 64)",
@@ -55,6 +61,14 @@ CHECKS = {
     ]),
     "axis-pairs/check.py": ([], [
         "common dilations 21,780, labels 435,600, center comparisons 1,742,400",
+    ]),
+    "axis-pairs/check_restoration.py": ([], [
+        "second score 122,850",
+        "first score 8,190",
+        "Bonferroni states 32,768",
+        "invariant residue shifts 100,170",
+        "local cost 65,536",
+        "shared axis cost 8,008",
     ]),
     "scalar-grid/check.py": ([], [
         "lifts: 36,960",

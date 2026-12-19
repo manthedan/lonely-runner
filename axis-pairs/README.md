@@ -88,12 +88,15 @@ The unstarred version of (4) follows by the same [prime argument](../rational-pl
 
 The mixed moment on the full positive window with a common interval in the last position therefore equals the product by conditional expectation and the ordinary lattice intensity. For a selected sublist and its complement, truncate the three counts at a fixed bound and omit sparse-structural coincidences as in [the identification step](../rational-planes/transfer.md#4-identifying-the-limit). Both have (1), since we have explicitly allowed axis rows in the structural position. Pass to the limiting law and then remove the truncations by monotone convergence. The two upper bounds add to the equality for the full window, giving equality separately. Approximation of the interval endpoints from both sides on a fixed mesh and then removal of the mesh proves (2) for the stated variable intervals.
 
+[Cubic restoration with shared long axes](restoration.md) proves a separate bound for the capped third factorial score of a sparse list with several such components under winner product bounds on the remaining products. The [restoration checker](check_restoration.py) verifies both score comparisons, the grouped Bonferroni inequality, the invariant shifts and the cost aggregation.
+
 ## 5. Finite checks
 
 The arithmetic of the additional dilation in §2 can be checked with [the script](check.py) using Python 3.10 or later and assertions enabled.
 
 ```sh
 python3 -IB check.py
+python3 -IB check_restoration.py
 ```
 
-It checks the common divisibility of the presentation and axis labels, the unchanged relative denominators, the bound on the remaining scale and the invariance of real-lift center comparisons. The other arithmetic checks in [Rational planes](../rational-planes/check_rational.py) also apply.
+The first script checks the common divisibility of the presentation and axis labels, the unchanged relative denominators, the bound on the remaining scale and the invariance of real-lift center comparisons. The [second script](check_restoration.py) checks the cubic scores, the Bonferroni count and the shared-axis algebra. The other arithmetic checks in [Rational planes](../rational-planes/check_rational.py) also apply.

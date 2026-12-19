@@ -20,6 +20,84 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "additive-fibers/check_rows.py": ([], [
+        "pairs 324982 forced primes 138950 gcd restorations 49788",
+    ]),
+    "additive-fibers/check_sums.py": ([], [
+        "differences 576 one coefficient zero 192 sums 24576",
+        "exponent comparisons 1439224",
+    ]),
+    "mesh-prices/check.py": ([], [
+        "exponent margin 70246489841/73421397028200 loss bound 1272957/11470678",
+        "positive states 62 minimum 9107 increments 1738586 33850609",
+        "variance 1521/800 upper -46962759/500000 lower -11877/250",
+    ]),
+    "spectral-cover/check_cost.py": ([], [
+        "diagonal 22708941 50849609 22708941",
+        "upper, width -121982149/100 1037043349/11038581612",
+        "price tests 6930",
+    ]),
+    "spectral-cover/check_tails.py": ([], [
+        "empty, line, plane 3376 2626 4398",
+        "vectors, nonzero minors 61000 38228",
+    ]),
+    "height-spectrum/check_keys.py": ([], [
+        "keys, pairs, nonzero, shared, coprime 222 28542 27870 24001 3869",
+        "settings, reduced, max lift 2233 2110 2",
+        "second moments 24065 32470",
+    ]),
+    "height-spectrum/check_profiles.py": ([], [
+        "rows, pairs, gcd corrections, shared 296 95794 11489 3337",
+        "coprime, prescribed, retained 364395 6392 5576",
+        "exponent tests 217035",
+    ]),
+    "marked-rows/check_keys.py": ([], [
+        "keys, matches, repairs, prime yes, prime no 3359 237257 10677 39429 518070",
+        "spacing, row tests 21450 1287",
+    ]),
+    "marked-rows/check_projection.py": ([], [
+        "marked assignments, settings, pairs 414524 7596 330866",
+        "overlap, repair, split 37277 66806 1000",
+    ]),
+    "smooth-cert/check_pencil.py": ([], [
+        "small states 15576 exceptions 49 increments 3 coefficient matrices 4",
+        "C D -11039581612 10001538263",
+    ]),
+    "raw-pairs/check_keys.py": ([], [
+        "pairs nonunit restored distinct-label forced 11212 3220 1120 1696 274",
+    ]),
+    "raw-pairs/check_tuples.py": ([], [
+        "tuples 942",
+        "triangles 24570",
+        "reduced 9130",
+        "needs J 2424",
+        "changed 2951",
+        "minors 24350",
+    ]),
+    "raw-walks/check_keys.py": ([], [
+        "keys same different nonunit nonprimitive 819 208 19866 11612 8656",
+    ]),
+    "raw-walks/check_paths.py": ([], [
+        "steps 3 edges nonunit paths cancellation modulus 6831 1190 58944 816 20802",
+        "steps 5 edges nonunit paths cancellation modulus 6831 1190 59400 1413 23523",
+    ]),
+    "critical-rows/check_copy.py": ([], [
+        "rows 1021 projected pairs 60306",
+        "some loss 49590 marks preserved 10716 three reductions 10516",
+    ]),
+    "critical-rows/check_count.py": ([], [
+        "triples 504 spacing comparisons 21864",
+        "ordered collisions 98500 distinct records 3208",
+    ]),
+    "raw-relations/check_keys.py": ([], [
+        "keys 2512 ordered collisions 7488 with d>1 1084",
+        "setting pairs 119936 with g>1 10156 spacing comparisons 340276",
+    ]),
+    "raw-relations/check_rows.py": ([], [
+        "records 6552 rows 4585 ordered pairs 5308",
+        "nonintegral before gcd 930 forced prime incidences 1648",
+        "images 4880 largest multiplicity 4",
+    ]),
     "prime-mixtures/check.py": ([], [
         "Descending moves, retained source, preexisting target 122472 61236 81648",
         "Initial residues 56700",

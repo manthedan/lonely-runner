@@ -20,6 +20,81 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "slope-precision/check_precision.py": ([], [
+        "maximizers by rank and strict inequalities 672 115 1400 52367",
+        "determinants, exact orders, repeated indices, rational rows 216 90 216 993",
+        "paths, common divisors, split middle, negative multipliers 322512 111569 59862 165876",
+    ]),
+    "slope-path/check_path.py": ([], [
+        "determinants, nonsingular 605 605",
+        "edges, three-step paths, nontrivial residuals, full gcd 560 106272 6704 36152",
+        "systems, three nonzero entries, removed gcds 91125 74796 32142",
+    ]),
+    "slope-curve/check_extension.py": ([], [
+        "examples, paired minors, exact regular prime orders 126 7812 126",
+        "exponent comparisons 22632",
+    ]),
+    "slope-translate/check_sections.py": ([], [
+        "dimension, slots, section, weight, mean, threshold 4 6 11/20 23/11 4716827/7776000 1124567224/380888709",
+        "dimension, slots, section, weight, mean, threshold 5 8 151/315 893/302 1164419670589757243/1299085782220800000 14963274162584013785/5353833529834885514",
+        "dimension, slots, section, weight, mean, threshold 6 9 259723/573440 1764067/519446 1267386487316344560054661/1543845112284829315500000 21452279584545204878726695/7951191748141042879390678",
+    ]),
+    "slope-translate/check_translate.py": ([], [
+        "minimum incidence margin 221/250000",
+        "basis families, bracket products 19 61319",
+        "column determinants, nonsingular, order 80 80 11",
+        "reduced residues, common factors removed 267946 38639",
+        "support patterns, sliding unions, rank tests 806 716 223",
+    ]),
+    "slope-sieve/check_sieve.py": ([], [
+        "minors, deficient ranks, exact prime orders, nonunit cases 648 540 99 646",
+        "degree profiles, sharp comparisons 152880 150",
+        "nonempty residue classes, defective, full 3066 291 2775",
+    ]),
+    "slope-patch/check_patch.py": ([], [
+        "degree, minimum quadratic margin 2 607/10000",
+        "degree, minimum quadratic margin 3 38/5625",
+        "degree, minimum quadratic margin 4 30231/4000000",
+        "mixed determinants, nonsingular, exact order 360 360 160",
+        "regular-curve determinants, exact prime order 240 240",
+    ]),
+    "slope-digits/check_digits.py": ([], [
+        "block widths, total monomial degree 10518300 13884156 532927200",
+        "label, pair, final exponents 22419/25000 5393/3125 12397/12500",
+        "cubics, occupied classes, three-class cases 75024 52820 1436",
+        "forms, kernel entries, labels, step equations 54 28026 1675 1999",
+        "primitive residue systems, classes 1688 8155",
+    ]),
+    "slope-digits/check_step.py": ([], [
+        "repeated tuples, nontrivial same-sum comparisons 5832 4267",
+        "path families, rank two, ratio factorizations 2182 952 22606",
+        "five-column minors, exact order two 504 304",
+        "extension divisibilities, forced equalities 9450 89",
+        "quadratic classes, two-class cases, resultant checks 20421 5931 41472",
+    ]),
+    "polynomial-lifts/check_digits.py": ([], [
+        "digit minors, nonsingular, exact modulus order 1917 1917 648",
+        "translated minors, nonsingular 924 764",
+        "polynomial candidates, inverses, nontrivial equality 202050 382 253",
+    ]),
+    "slope-standard/check_standard.py": ([], [
+        "index pairs, simultaneous roots, mask pairs, strict boosts 8950 123 80550 14735",
+        "profiles, coordinate cuts, missing exponents, scale changes 70200 842400 218700 259196",
+        "samples, selected prime occurrences, shared-prime pairs 4448 8488 2627",
+    ]),
+    "slope-effective/check_effective.py": ([], [
+        "label pairs, numerator lifts, horizontal memberships 12800 5379200 25920",
+        "example labels, energy bounds, surviving divisibilities 1288 23 122100",
+    ]),
+    "slope-orders/check_common.py": ([], [
+        "windows, slices 3528 38808",
+        "cells, orbits, increases, scored cells, clips, triples 388800 79272 27468 736 614 602",
+    ]),
+    "slope-orders/check_orders.py": ([], [
+        "weighted selections, rounding tests, nonempty losses 3600 10800 1260",
+        "height triangles, rescalings 216000 247500",
+        "new elections, shifted centers, additional winners 12974 113154 25705",
+    ]),
     "slope-rank/check_rank.py": ([], [
         "columns, kernel columns, parallel pairs, matches, moving matches 729 9 25 3708 2626",
         "independent scalarizations, nontrivial gcd 93248 34756",

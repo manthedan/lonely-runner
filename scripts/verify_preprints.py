@@ -20,6 +20,14 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "grid-blocks/check.py": ([], [
+        "merging 34056",
+        "loss 7120",
+        "softening 107457",
+        "anchors 42875",
+        "height_bound 104976",
+        "triangle_checks 3072",
+    ]),
     "panel-lines/check_lifts.py": ([], [
         "6162 squarefree product lifts",
         "89089 prime exchanges",

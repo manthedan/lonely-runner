@@ -20,6 +20,67 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "retained-lifts/check_lifts.py": ([], [
+        "Cases, cells and lifts: 160 10751 187745",
+        "Strict associations, digit deficits and positive deficits: 1859 75936 5179",
+        "Positive lower bounds: 115",
+    ]),
+    "retained-lifts/check_ratios.py": ([], [
+        "Denominator cuts and failed divisibility tests: 30114 16729",
+        "Separated label pairs, shared centers and gcd bounds: 11129 28709 18248",
+        "Layer tuples, zero tests, ratio identities and shared numerators: 2400 2160 56970 201330",
+    ]),
+    "retained-bands/check_outputs.py": ([], [
+        "1275 finite lists with divisors, 25997 exponent bounds",
+        "64220 common denominator tests across popular outputs",
+    ]),
+    "retained-bands/check_thresholds.py": ([], [
+        "1944 exact first-failure prefixes",
+        "40 one-prime gaps and 28482 numerator comparisons",
+        "23040 mixed prime threshold prefixes",
+    ]),
+    "diffuse-bands/check_bands.py": ([], [
+        "polynomial boxes 8736",
+        "trimmed endpoints read 1 times 723",
+        "trimmed endpoints read 2 times 25",
+        "trimmed endpoints read 3 times 1",
+        "trimmed endpoints read 4 times 11",
+    ]),
+    "diffuse-speeds/check_atoms.py": ([], [
+        "mass splits 6016",
+        "orders read 1 times 14629",
+        "orders read 2 times 1535",
+        "orders read 3 times 128",
+        "orders read 4 times 8",
+        "systems 704",
+        "unit-shift meshes 773",
+    ]),
+    "diffuse-speeds/check_clipping.py": ([], [
+        "clipped polygons 3920",
+    ]),
+    "diffuse-speeds/check_lifts.py": ([], [
+        "arcs 11580",
+        "congruence, r=0 7452",
+        "congruence, r=1 326",
+        "congruence, r=2 1574",
+        "congruence, r=3 1328",
+        "congruence, r=4 320",
+        "integrated pair tests 2396",
+        "nonzero mask changes 44",
+        "surviving source pairs 1796",
+        "target pairs 578",
+    ]),
+    "cluster-rigidity/check.py": ([], [
+        "models 120 intersection tests 2177280 trimmed cases 62846",
+        "variance identities 8192",
+    ]),
+    "poisson-observers/check_colors.py": ([], [
+        "colorings 26214 fully recovered 409 collision bounds 30",
+    ]),
+    "poisson-observers/check_windows.py": ([], [
+        "dilated coordinates 86580 marked acceptances 14760 high shifts 16380",
+        "marked centers 5775 with several witnesses 3245",
+    ]),
     "relative-exterior/check.py": ([], [
         "marks 154968",
         "mask_changes 195112",

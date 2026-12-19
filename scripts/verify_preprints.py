@@ -20,6 +20,12 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "relative-affine/check.py": ([], [
+        "projected shifts 8040",
+        "displacement meshes 1080",
+        "prime lifts and changes of representative (1305, 4650)",
+        "projected layers and inclusions 864",
+    ]),
     "harmonic-caps/check_edges.py": ([], [
         "signed coefficient pairs 992 upper chart edges 11352",
         "2 capped positions 33480 edges 133920 reconstructions 3960 extra gcd examples",

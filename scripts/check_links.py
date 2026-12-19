@@ -9,6 +9,19 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "multiplier-exchange/assignments.md",
+    "multiplier-exchange/averaging.md",
+    "multiplier-exchange/incidence.md",
+    "multiplier-exchange/transport.md",
+    "one-grid/blocks.md",
+    "one-grid/central.md",
+    "one-grid/directions.md",
+    "one-grid/projected.md",
+    "one-grid/rational.md",
+    "one-grid/rows.md",
+    "one-grid/tensor.md",
+    "three-masks/balance.md",
+    "three-masks/mesh.md",
     "scaled-groups/frequencies.md",
     "scaled-groups/groups.md",
     "scaled-groups/widths.md",

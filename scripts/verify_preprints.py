@@ -20,6 +20,22 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "multiplier-exchange/check.py": ([], [
+        "primitive substitutions 41435",
+        "state exchanges, including retained 4644 2538",
+        "conditional residue cases 138240",
+    ]),
+    "one-grid/check.py": ([], [
+        "rational lifts 54000 kernel images 13667",
+        "unit-fiber sums 42925",
+        "divisor cutoffs 105600",
+        "signed cutoff changes 323904",
+        "independent-bit tests 12",
+        "rational exponent vertices 2 16 2",
+    ]),
+    "three-masks/check.py": ([], [
+        "certified leaves 179",
+    ]),
     "scaled-groups/check.py": ([], [
         "denominator and residue transports 24000",
         "finite group covariances 720",

@@ -20,6 +20,23 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "prime-margin/check_bounds.py": ([], [
+        "settings, allowed divisor tests, small and large tags 2903 1804646 794777 1009869",
+        "three-prime ranges, product lower bounds 304 33672",
+    ]),
+    "prime-margin/check_pairing.py": ([], [
+        "edges, paired equations, shared factors, required clearings 7239 158121 17214 7578",
+        "projected cap tests 5127",
+    ]),
+    "narrow-spread/check.py": ([], [
+        "Common neighbor factorizations 31626",
+        "Projected meshes and shifts (12288, 104448)",
+        "Collinear, central and noncentral determinants (8716, 1102, 15108)",
+        "Convolution slices 546",
+        "Finite divisor and Bonferroni cases 48000",
+        "Common scale restrictions 13154",
+        "Height bounds after retaining an anchor 12900",
+    ]),
     "affine-gaps/check.py": ([], [
         "grid comparisons 210400",
         "layer substitutions 7500",

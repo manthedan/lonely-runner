@@ -9,6 +9,13 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "prime-margin/pairing.md",
+    "prime-margin/prime.md",
+    "prime-margin/products.md",
+    "narrow-spread/comparison.md",
+    "narrow-spread/divisors.md",
+    "narrow-spread/geometry.md",
+    "narrow-spread/projection.md",
     "affine-gaps/corners.md",
     "affine-gaps/outside.md",
     "affine-gaps/transfer.md",

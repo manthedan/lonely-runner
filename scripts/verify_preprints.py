@@ -20,6 +20,82 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "pair-spectrum/check_spectrum.py": ([], [
+        "Schedule margins 4540850336664227999765084787/252825964747819087783629561002500 74271106425501/3059224876175000 961/10000 452498112229/14831650000000000",
+        "Pair weight before final division 11067/10000000",
+        "Marked meshes 2120 with nonzero displacement 1316 terms 8632",
+    ]),
+    "pair-spectrum/check_turnover.py": ([], [
+        "states 1331 tight 14",
+        "slack 71/20000 slope -93/100 second difference 14",
+        "slack 84761/25000000 slope -19551/15625 second difference 8612/625",
+        "slack 653703/100000000 slope -272367/250000 second difference 17363/1250",
+        "states 1331 tight 14",
+        "slack 11/30000 slope 329/300 second difference 38/3",
+        "slack 15533/75000000 slope 36347/46875 second difference 23336/1875",
+        "slack 1006109/300000000 slope 702899/750000 second difference 47089/3750",
+    ]),
+    "prime-floor/check_example.py": ([], [
+        "coprime pairs 119 triples 25704 settings 77112",
+    ]),
+    "prime-floor/check_measure.py": ([], [
+        "lift misses 6142",
+        "mixed gcd 8",
+        "slices 11404",
+        "solutions 11404",
+        "windows 16",
+        "witness displacements 76",
+    ]),
+    "prime-floor/check_projection.py": ([], [
+        "J>1 523532",
+        "U loss 116644",
+        "content>1 355445",
+        "forced 488705",
+        "pairs 678584",
+        "proportional 52688",
+        "repeated prime 93918",
+        "residue sums 17240",
+    ]),
+    "prime-floor/check_scales.py": ([], [
+        "triples 1771 omissions 5132 full omissions 4098 centers 10160",
+    ]),
+    "smooth-slopes/check_keys.py": ([], [
+        "Fourier normalizations, d>1, coefficient gcds 46160 12700 16732",
+        "key pairs, nonunit denominators, gcd repairs 276764 37068 48396",
+        "residue systems, square checks, off-diagonal 303 14847 15344",
+    ]),
+    "smooth-slopes/check_profiles.py": ([], [
+        "partitions and bands, divisor tests, walk tests, profiles 719466 718302 13 [10, 7, 3, 3]",
+        "packings of triangles on six vertices [1, 20, 100, 120, 30, 0]",
+        "partitions into triangles on seven vertices 30",
+    ]),
+    "smooth-slopes/check_walk.py": ([], [
+        "projections, nonunit keys, extra gcds 23365 6683 4830",
+        "walks, modulus losses, strict losses, repeated data 41638 21709 1568 1441",
+    ]),
+    "slope-energy/check_cells.py": ([], [
+        "records, both gcds, zero anchors, changes 38858 13266 4088 69540",
+        "strips, content tests, off-line multiples, lattices 10285 960 576 7775",
+    ]),
+    "slope-energy/check_directions.py": ([], [
+        "grid triples with direction, prime above three 18000 3123",
+        "cells, projected triples, distinct triples, equations 320 9994 5697 21",
+    ]),
+    "dense-planes/check_box.py": ([], [
+        "longer vectors, strip cutoffs 624 65000",
+        "edge sets, complete boxes 256 2952",
+        "reduced bases, enclosed lattice points 1056 40096",
+        "kernel tests, noninjective enlargements 23040 14126",
+    ]),
+    "dense-planes/check_divided.py": ([], [
+        "rational triples, both normalizations, all three denominators enlarged 22100 5199 15701",
+        "linear fractional maps, triples 1976 19760",
+        "divided pairs, additive equalities, independent triples 3089 10489 7814",
+    ]),
+    "dense-planes/check_points.py": ([], [
+        "primitive, common, denominators, pair factors, combined 98171 13563 54109 59483 6905",
+        "cyclic pairs, shifts above one, third points 2736 144 221616",
+    ]),
     "relative-affine/check.py": ([], [
         "projected shifts 8040",
         "displacement meshes 1080",

@@ -20,6 +20,22 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "grid-election/check_grid.py": ([], [
+        "Gcd identities and prime-power expansions: 4830 2718",
+        "Charged centers and changes on other labels: 11033 11360",
+        "Primorial lists and denominator tests: 11 2112",
+        "Exchange witnesses and retained prime bands: 2920 1454",
+    ]),
+    "election-loss/check_election.py": ([], [
+        "Exchange divisors, fresh choices, exclusions, centers, comparisons: 389 1365 30 3857 225564",
+        "Scalar instances, cells, gains, strict overlap losses: 2964 234034 5180 42",
+    ]),
+    "uniform-grid/check.py": ([], [
+        "Single deletions 5120",
+        "Grid families 18110",
+        "Election comparisons 26244",
+        "Cubic corrections 8008",
+    ]),
     "rational-planes/check_rational.py": ([], [
         "centered sections: 1600",
         "independent pairs: 33200",

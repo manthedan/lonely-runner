@@ -9,6 +9,23 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "panel-spectrum/alignment.md",
+    "panel-spectrum/conclusion.md",
+    "panel-spectrum/discrepancy.md",
+    "panel-spectrum/latent.md",
+    "panel-spectrum/profiles.md",
+    "panel-spectrum/transport.md",
+    "panel-spectrum/windows.md",
+    "all-sole/change.md",
+    "all-sole/checks.md",
+    "all-sole/comparison.md",
+    "all-sole/counts.md",
+    "all-sole/small.md",
+    "gap-grids/balance.md",
+    "gap-grids/laws.md",
+    "gap-grids/mesh.md",
+    "gap-grids/pairs.md",
+    "gap-grids/projection.md",
     "phase-filter/comparison.md",
     "phase-filter/high.md",
     "phase-filter/noise.md",

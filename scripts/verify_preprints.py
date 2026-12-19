@@ -20,6 +20,38 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "panel-spectrum/check.py": ([], [
+        "128 binary sign tables",
+        "2888 circuit support tests over three fields",
+        "2048 translated signed correlations",
+        "185136 affine correlation transfers",
+        "93636 prime lifts including 55652 lower levels, 1232 election losses",
+        "22676 additional denominator-window losses",
+    ]),
+    "panel-spectrum/check_latent.py": ([], [
+        "65280 row identities",
+        "65536 mixed counts",
+        "65025 direction bounds",
+        "12801 coverage bounds",
+    ]),
+    "all-sole/check.py": ([], [
+        "boxes 16 lambda intervals 8 distinct state or difference rows 597",
+    ]),
+    "all-sole/check_small.py": ([], [
+        "large indicator 10",
+        "3/20 47/50 1 low 1",
+        "3/20 47/50 1 high 68",
+        "3/20 1 21/20 low 1",
+        "3/20 1 21/20 high 1",
+    ]),
+    "gap-grids/check.py": ([], [
+        "running total 10",
+        "running total 100",
+        "running total 233",
+        "running total 243",
+        "running total 351",
+        "certified leaves 351",
+    ]),
     "phase-filter/check.py": ([], [
         "numerator comparisons and proper removals 98560 17082",
         "exponential weight residues 3600",

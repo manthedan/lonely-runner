@@ -20,6 +20,61 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "diffuse-exchange/check.py": ([], [
+        "Finite-coordinate window comparisons 54332",
+        "Shifted comparisons 6237 positive 5741",
+        "Source decisions 15377 strict decisions 1519",
+    ]),
+    "mixed-subcover/check_active.py": ([], [
+        "319 boxes 352 added prices 356928 integer inequalities",
+    ]),
+    "mixed-subcover/check_edges.py": ([], [
+        "High 80 387/62500",
+        "High 80 117/2000",
+        "Corner 80 1/375",
+        "Tight 2/5 40 118/125",
+        "Tight 11/40 40 221327/192000",
+        "Tight 1/5 40 14/25",
+        "Coupled extension 0 4/25 6623519/100",
+        "Coupled extension 4/25 1/3 230887252819/4000000",
+        "Coupled extension 1/3 19/40 1802794361/576000",
+        "Coupled extension 19/40 5/9 235003898387/388800",
+    ]),
+    "mixed-subcover/check_transfer.cpp": ([], [
+        "319 boxes, 3235 verified leaves, 951 empty leaves, depth 35, lower margin 4024898/1000000000000",
+    ]),
+    "affine-subcover/check.py": ([], [
+        "normalized_step 103680",
+        "clear 127185",
+        "pairs 15555",
+    ]),
+    "tight-subcover/check.py": ([], [
+        "one_time 301",
+        "two_times 985",
+        "parameters 5050",
+    ]),
+    "relative-allocation/check_allocation.py": ([], [
+        "Local projection identities 4527",
+        "Allocation patterns 6561",
+        "Affine common-center laws 3888",
+    ]),
+    "slope-colors/check_centers.py": ([], [
+        "lost pairs: 12,630",
+        "preimage bounds: 48,780",
+        "radial products: 200",
+        "radial terms: 5,720",
+        "relaxation gains: 771",
+        "relaxed shifts: 25,474",
+        "strict preimage bounds: 1,714",
+        "surviving pairs: 36,150",
+    ]),
+    "slope-colors/check_tuples.py": ([], [
+        "assigned tuples: 143,700",
+        "comparison primes: 128",
+        "incompatible incidences: 42,046",
+        "tuple tests: 291,060",
+        "usable incidences: 181,762",
+    ]),
     "tail-cells/check_levels.py": ([], [
         "152 residue permutations and 4104 capped mark tests",
     ]),

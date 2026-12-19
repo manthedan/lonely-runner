@@ -20,6 +20,93 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "conditional-noise/check_coordinates.py": ([], [
+        "dilation tests 5616 with fixed clock 3168",
+        "coordinate tests 31104 positive overlap 10271",
+        "shared center charges 660 shared numerators 2310",
+    ]),
+    "conditional-noise/check_score.py": ([], [
+        "conditional table tests 768 nonzero distances 756 max ratio 9/5",
+    ]),
+    "conditional-lists/check_mixture.py": ([], [
+        "normalized generating function cases 288 through degree 7",
+        "conditional mixture bounds 109",
+    ]),
+    "conditional-lists/check_scores.py": ([], [
+        "list splits 19683 candidate centers 228880",
+        "initial matches 228880 changed 46782 outside winners 28527 index losses 18255",
+    ]),
+    "clock-occupancy/check_clocks.py": ([], [
+        "quotient samples 84456 ordinary hits 15370",
+        "marked pattern tests 75900 shared incidences 26082",
+        "active gate tests 10680 nonempty 900",
+        "separated-level shared hits 6977",
+    ]),
+    "clock-occupancy/check_shifted.py": ([], [
+        "denominator decisions 136416 loss 2916",
+        "rotation tests 96 centers 46",
+        "overlap bounds 1944",
+    ]),
+    "residual-occupancy/check_residues.py": ([], [
+        "periods 288 centers 24444 positive cones 21908",
+        "unchanged shifted residue tests 23584",
+    ]),
+    "residual-occupancy/check_shifts.py": ([], [
+        "transformed centers 48840 joint residues 2238",
+        "valuation cuts 576 shared incidences 3594",
+    ]),
+    "nested-gaps/check_gaps.py": ([], [
+        "class copies 152908 inherited adjacencies 216636 short-pair bounds 458724",
+        "dual recursions 15360 length majorants 122880",
+    ]),
+    "nested-gaps/check_optimum.py": ([], [
+        "beta 1/2 coefficients 139/256 11/8 129/140",
+        "m strictly between 16008284187/10000000000 and 4002071047/2500000000",
+        "C(2/5) 31449/224000",
+        "deficit at 8/5 51/87500",
+        "beta 1/4 coefficients 69/128 81/64 103/128",
+        "m strictly between 15415257773/10000000000 and 7707628887/5000000000",
+        "C(2/5) 517/3200",
+        "deficit at 77/50 6707/8000000",
+    ]),
+    "joint-occupancy/check_counts.py": ([], [
+        "overlaps 74529 positive 49633 divisor bounds 140",
+    ]),
+    "joint-occupancy/check_transform.py": ([], [
+        "affine identities 11250 finite box comparisons 204",
+        "residue gate tests 306243",
+    ]),
+    "timing-rate/check_entropy.py": ([], [
+        "conditional information bounds 360 chain identities 360",
+        "lower median cuts 5115",
+    ]),
+    "timing-rate/check_slots.py": ([], [
+        "translated slots 6864 high incidences 4131",
+        "center tests 9448 with repetitions 1141",
+    ]),
+    "profile-clocks/check_clocks.py": ([], [
+        "shifts, same, higher, lower, high invisible 6480 2160 2160 2160 1440",
+        "clock action comparisons 2592",
+    ]),
+    "profile-clocks/check_completion.py": ([], [
+        "disjoint averages 9105",
+        "one-cell and two-cell convolutions 1755 4096",
+    ]),
+    "prior-coordinates/check_comparison.py": ([], [
+        "comparisons, noncommuting tests, nonzero cross terms 1458 936 576",
+        "Gram rows 630",
+    ]),
+    "prior-coordinates/check_digits.py": ([], [
+        "common coordinates 11880 digit class masses 98586",
+    ]),
+    "prior-coordinates/check_projections.py": ([], [
+        "coset tests, exterior cases, norm identities 95067 6370 756",
+        "clusters, double exteriors 4096 336",
+    ]),
+    "prior-coordinates/check_transport.py": ([], [
+        "contrast tests 27412 transport triples 38066",
+        "eligible patterns and mixed cases 756 15",
+    ]),
     "diffuse-exchange/check.py": ([], [
         "Finite-coordinate window comparisons 54332",
         "Shifted comparisons 6237 positive 5741",

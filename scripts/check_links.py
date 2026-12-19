@@ -9,6 +9,14 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "panel-fourier/fourier.md",
+    "panel-fourier/primes.md",
+    "panel-fourier/samples.md",
+    "panel-fourier/subspaces.md",
+    "panel-completion/averages.md",
+    "panel-completion/geometry.md",
+    "panel-completion/sampling.md",
+    "panel-completion/stars.md",
     "endpoint-lifts/cut.md",
     "endpoint-lifts/tensor.md",
     "many-grids/tests.md",

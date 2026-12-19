@@ -20,6 +20,26 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "panel-fourier/check.py": ([], [
+        "small differences 924",
+        "projective counts 396",
+        "monotone couplings 99",
+        "averaging and trimming 5301",
+    ]),
+    "panel-completion/check.py": ([], [
+        "Gram entries 19304",
+        "binary recovery 740",
+        "conditional residuals 26424",
+        "tagged triples 33344",
+    ]),
+    "panel-completion/check_sampling.py": ([], [
+        "additions 27426",
+        "averages 426",
+        "coset triples 16128",
+        "projection tests 15",
+        "sampling identities 15",
+        "zero case 1962",
+    ]),
     "endpoint-lifts/check.py": ([], [
         "verify_dilation 170891",
         "verify_factorization (47360, 9126)",

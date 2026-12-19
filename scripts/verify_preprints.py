@@ -20,6 +20,18 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "unequal-rectangles/check.py": ([], [
+        "lift and trace: 14 systems, 1127287 terms, 10368 nondegenerate rectangles",
+        "rounded types: 2045 cycles, 40 repeated tuples, 3266 minors",
+        "nonzero cubic minors at nontrivial moduli: 1680",
+        "divisibility: 9077 grid pullbacks, 24064 resonance tests",
+    ]),
+    "two-grids/check.py": ([], [
+        "step tuples 43320 outside defects 563160",
+        "shifted numerators 270426",
+        "pair integrals 5476",
+        "active records 178848 removed 16931",
+    ]),
     "squarefree-order/check_binary.py": ([], [
         "46512 elections, 9220 chosen survivors, 1724 hidden survivors, 3240 partially divided centers",
         "242 squarefree divisor volumes",

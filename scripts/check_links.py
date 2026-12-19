@@ -9,6 +9,9 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "unequal-rectangles/cycles.md",
+    "unequal-rectangles/inverse.md",
+    "unequal-rectangles/tensor.md",
     "squarefree-order/detection.md",
     "squarefree-order/likelihood.md",
     "panel-four/geometry.md",

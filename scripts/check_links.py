@@ -9,6 +9,21 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "panel-wedges/finish.md",
+    "panel-wedges/multipliers.md",
+    "panel-wedges/preliminaries.md",
+    "panel-wedges/transport.md",
+    "panel-wedges/wedges.md",
+    "panel-deletion/bands.md",
+    "panel-deletion/periods.md",
+    "digit-gaps/digits.md",
+    "digit-gaps/erasing.md",
+    "digit-gaps/example.md",
+    "digit-gaps/prime.md",
+    "digit-gaps/scope.md",
+    "residual-grid/mixed.md",
+    "residual-grid/sparse.md",
+    "residual-grid/widths.md",
     "gap-sampling/certificate.md",
     "gap-sampling/misleading.md",
     "gap-sampling/motion.md",

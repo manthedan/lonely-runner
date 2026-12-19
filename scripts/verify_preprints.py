@@ -20,6 +20,34 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "panel-wedges/check_wedges.py": ([], [
+        "CRT equivalences 86400",
+        "shears, inverse branches, eligible labels 672 68640 12000",
+        "q=2 Gram entries, weighted wedges 784 700",
+        "q=3 Gram entries, weighted wedges 784 700",
+        "q=5 Gram entries, weighted wedges 784 700",
+        "weight identities 125",
+    ]),
+    "panel-deletion/check.py": ([], [
+        "Projected residue shifts 37260",
+        "Marks at shared centers 108000",
+        "Distinct pairs and matching pairs (32720, 2540)",
+        "Deletion partitions 6561",
+    ]),
+    "digit-gaps/check_digits.py": ([], [
+        "changed elections 307 prime projections 5512",
+        "permutations 377 nonunit cases 81",
+        "level identities 754 digit tests 85616",
+    ]),
+    "digit-gaps/check_penalties.py": ([], [
+        "binary laws 255 subset comparisons 14516",
+        "fractional assignments 2036 product inequalities 4072",
+    ]),
+    "residual-grid/check.py": ([], [
+        "Box comparisons 459052",
+        "Division and cyclic equations 41852",
+        "Minimal deletions 1813 including 1 with several groups",
+    ]),
     "gap-sampling/check_motion.py": ([], [
         "List pairs 148 cells 24080 positive corrections 41",
     ]),

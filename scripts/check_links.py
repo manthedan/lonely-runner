@@ -9,6 +9,11 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "panel-lines/scaling.md",
+    "triangle-lifts/hits.md",
+    "triangle-lifts/primes.md",
+    "triangle-lifts/rows.md",
+    "triangle-lifts/tensor.md",
     "marked-completion/aliases.md",
     "marked-completion/completion.md",
     "marked-completion/incidence.md",

@@ -20,6 +20,20 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "panel-lines/check_lifts.py": ([], [
+        "6162 squarefree product lifts",
+        "89089 prime exchanges",
+        "564 projective pairs",
+        "comparison margin greater than 0.08",
+    ]),
+    "triangle-lifts/check.py": ([], [
+        "check_means 46989",
+        "check_direct 8154",
+        "check_crt 2166655",
+        "check_conditioning 27783",
+        "check_triangles 531441",
+        "check_weakenings 7",
+    ]),
     "marked-completion/check_rate.py": ([], [
         "20 strict endpoint comparisons and the large-parameter cutoff",
     ]),

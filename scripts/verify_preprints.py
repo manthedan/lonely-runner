@@ -20,6 +20,66 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "prime-atoms/check.py": ([], [
+        "Residues: 33,856 indicators, 67,712 projections",
+        "Classes: 9,840 weighted cyclic averages",
+        "Cocycles: 1,022 walks, 567,322 comparisons",
+        "Tubes: 480 choices, 37,320 distinct shifts",
+        "Transfer: 5,260 inequalities, 5,260 identities",
+    ]),
+    "shared-residues/check.py": ([], [
+        "Class changes, other primes, lost congruences (7336, 29344, 6504)",
+        "Witness tests 2704",
+        "Scaled pair windows 140777",
+    ]),
+    "prime-triples/check.py": ([], [
+        "Energy: 3,780 comparisons, 1,181,880 offset identities",
+        "Times: 25,992 signed walks, 6,132 matches",
+        "Residues: 383,185 comparisons, 2,139 triples",
+        "Lattices: 3,036 primitive lifts, 104 residue masses",
+        "Twists: 3,250 projections, 16,100 changed equations",
+    ]),
+    "prime-lattices/check.py": ([], [
+        "Powers: 57,000 inequalities",
+        "Indices: 2,755 plane restrictions",
+        "Modules: 2,940 lifts, 1,176 changes of basis",
+        "Contractions: 680 block tests",
+        "Tubes: 126 cosets, 168 translated vectors",
+    ]),
+    "prime-directions/check.py": ([], [
+        "Module changes and tested rows 25 5445",
+        "Rational matrices and translated rows 840 3360",
+        "Inert-prime rank defects 5475",
+        "Rescaled shear rows and differences 2160 23760",
+        "Translated sets and ordered-shift coincidences 8194 54913",
+    ]),
+    "prime-contact/check.py": ([], [
+        "extensions 590 26530 22318 203",
+        "branches 118800 3712",
+        "contacts 16383 86016 327660",
+        "inequality 40250 31780",
+    ]),
+    "prime-blocks/check.py": ([], [
+        "roots 1567 50",
+        "primitive 158592 73320 456",
+    ]),
+    "prime-joinings/check.py": ([], [
+        "incidences 3701 595",
+        "transports 51120 6526 5112",
+        "marked-lifts 20263",
+    ]),
+    "prime-total/check.py": ([], [
+        "markings 379590 360 379590",
+        "perpendicular 6000 406570 1018",
+        "simultaneous 50715 696",
+    ]),
+    "prime-removal/check.py": ([], [
+        "primitive 48555 42",
+        "plane 4860",
+        "shells 75772",
+        "multiplicity 70784",
+        "endpoints 2664 13320",
+    ]),
     "pair-spectrum/check_spectrum.py": ([], [
         "Schedule margins 4540850336664227999765084787/252825964747819087783629561002500 74271106425501/3059224876175000 961/10000 452498112229/14831650000000000",
         "Pair weight before final division 11067/10000000",

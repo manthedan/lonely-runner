@@ -20,6 +20,59 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "wiener-cubics/check.py": ([], [
+        "orthogonality (885, 7824)",
+        "unit sums (18984, 505)",
+        "zero removed (3328, 54834)",
+        "dyadic powers (2058240, 152285, 15617, 1617)",
+        "block energies 224",
+    ]),
+    "odd-lifts/check.py": ([], [
+        "anchor grids, reduced, kernels 18060 5325 5624",
+        "paths, primitive, shifted, nonunique 26880 14280 10509 10080",
+        "minors 16896",
+        "exponents 664104",
+    ]),
+    "homogeneous-amplification/check.py": ([], [
+        "scaling, masked nonzero values, Jensen (50400, 4116, 6048)",
+        "exponent checks 38435",
+    ]),
+    "joint-large-values/check.py": ([], [
+        "assignments (26660, 4126, 1415)",
+        "transport (45048, 13828, 12042)",
+        "index (30, 6320, 774)",
+        "exponents 54947",
+    ]),
+    "projective-composite/check.py": ([], [
+        "fibers 698 Fourier 16206 nonprimitive 2862",
+        "sublattice 686307",
+        "color tests 2401 mixed 1964",
+    ]),
+    "raw-center-tail/check.py": ([], [
+        "overlap displacements 644",
+        "projected pairs 224200 positive cut 44328 same label 31680",
+        "multi-role events 1920 witnesses 30714",
+    ]),
+    "assigned-angles/check.py": ([], [
+        "Reduced difference pairs 147456 difference fibers 290564",
+        "Dual systems 9216 nonzero pairs with cutoffs 1634366",
+        "Lifted Gauss tests 2106 vanishing by fibers 1782",
+        "Prime path branches 37689 excluded 4689 retained states after three steps 30782",
+        "Trilinear frequency identities 30960 with unequal multiplier divisibility 8669",
+    ]),
+    "projective-lifts/check.py": ([], [
+        "Fourier frequencies 1910 line weights 25234",
+        "Dual norms 40176",
+        "Signed cycle contributions 5222",
+        "Lift transforms 10234 exceptional residues 1110 common divisors 12585",
+    ]),
+    "square-root-grid/check.py": ([], [
+        "Transpose and dual pairs (80, 100044)",
+        "Character averages and lifts (207, 5828)",
+        "Paths, normalization and recurrence (23232, 5100, 122880)",
+        "Prime coloring 3969",
+        "Prime transfer, including divisible (36294, 1909)",
+    ]),
     "additive-fibers/check_rows.py": ([], [
         "pairs 324982 forced primes 138950 gcd restorations 49788",
     ]),

@@ -20,6 +20,45 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "gap-sampling/check_motion.py": ([], [
+        "List pairs 148 cells 24080 positive corrections 41",
+    ]),
+    "gap-sampling/check_sampling.py": ([], [
+        "Integer laws 3003 sharp mixtures 5145",
+        "Fourier matrices 2816",
+        "Kernel coefficients 5150",
+    ]),
+    "gap-sampling/check_spikes.py": ([], [
+        "Cell samples 115 row incidences 23596 distinct primitive incidences 11093",
+    ]),
+    "tagged-paths/check_factors.py": ([], [
+        "color checks 14400",
+        "repeated-prime checks 27000",
+        "intersection tests 66674",
+        "first crossings 112896 small blocks 2559808",
+    ]),
+    "tagged-paths/check_walks.py": ([], [
+        "edges 354",
+        "length 1 paths 354 coprime 354 charges 161",
+        "length 3 paths 23946 coprime 1392 charges 701",
+        "length 5 paths 151509 coprime 289 charges 256",
+    ]),
+    "raw-common/check.py": ([], [
+        "large g 8",
+        "small 1",
+        "basic 3/8 70",
+        "basic 1/4 3",
+        "1/8 7/8 47/50 low 1",
+        "1/8 7/8 47/50 high 221",
+        "1/8 47/50 1 low 1",
+        "1/8 47/50 1 high 146",
+        "1/8 1 21/20 low 1",
+        "1/8 1 21/20 high 1",
+        "3/20 41/40 9/8 low 1",
+        "3/20 41/40 9/8 high 12",
+        "3/20 9/8 13/10 low 1",
+        "3/20 9/8 13/10 high 1",
+    ]),
     "marked-profiles/check.py": ([], [
         "High singles, pairs and low digits 96713 610543 384992",
         "Progression numerators 21978",

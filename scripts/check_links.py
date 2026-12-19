@@ -9,6 +9,13 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "gap-sampling/certificate.md",
+    "gap-sampling/misleading.md",
+    "gap-sampling/motion.md",
+    "tagged-paths/factors.md",
+    "tagged-paths/walks.md",
+    "raw-common/checks.md",
+    "raw-common/laws.md",
     "marked-profiles/broad.md",
     "marked-profiles/shifts.md",
     "marked-profiles/support.md",

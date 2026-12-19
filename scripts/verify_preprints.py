@@ -20,6 +20,97 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "tail-cells/check_levels.py": ([], [
+        "152 residue permutations and 4104 capped mark tests",
+    ]),
+    "tail-cells/check_squares.py": ([], [
+        "100 square decompositions, 51 genuine cross terms, 7 equality cases",
+        "625 marked Bernoulli conditional variance identities",
+    ]),
+    "disjoint-observers/check_detectors.py": ([], [
+        "57348 detector identities with 23787 excluded entries",
+        "6651 reports rounded to their common earlier offset",
+    ]),
+    "disjoint-observers/check_sampling.py": ([], [
+        "512 mark inversion identities",
+        "665 exchanges of observed and hidden root tuples",
+        "96 exact marginals of disjoint assignments",
+    ]),
+    "entropy/check_cells.py": ([], [
+        "13581 finite ratios, 13581 common shears, 28107 refined ball incidences",
+        "6528 shears fixing higher valuation residues",
+    ]),
+    "entropy/check_entropy.py": ([], [
+        "12285 entropy refinement inequalities, 231 independent fine tables",
+    ]),
+    "entropy/check_separation.py": ([], [
+        "1024 conditional Bessel inequalities, 4 equality cases",
+        "4096 Bernoulli joint occurrence identities",
+    ]),
+    "sparse-prediction/check_support.py": ([], [
+        "6400 displacement bounds on 672400 pairs of centers",
+        "14292 positive rational lattice rows at sample times",
+    ]),
+    "sparse-prediction/check_switch.py": ([], [
+        "64 cylinder overlaps, 36 root losses and 256 two-sided annuli",
+    ]),
+    "sparse-prediction/check_tilt.py": ([], [
+        "420 jump laws and cutoffs, 5500 positive paths, 386 surviving within the cutoff",
+        "140 fixed compensator masses preserved",
+    ]),
+    "sparse-prediction/check_winners.py": ([], [
+        "1023 lists, 8481 shared entries, 3069 small winning-fraction bounds",
+    ]),
+    "principal-sparse/check_averaging.py": ([], [
+        "CRT averages 15",
+        "offset branches 30000",
+        "primitive targets with a lift 5253",
+        "target congruences 51906",
+    ]),
+    "principal-sparse/check_offsets.py": ([], [
+        "dual vectors 888",
+        "frequency differences 150",
+        "linear forms 920",
+        "pairs of prime lines 3776",
+    ]),
+    "principal-sparse/check_pressure.py": ([], [
+        "aggregate costs 144908",
+        "feasible positive remainders 101844",
+        "pointwise costs 135200",
+    ]),
+    "slope-local/check_projection.py": ([], [
+        "Direct projected edges 2,524, three-edge paths 51,420.",
+        "Nontrivial cancellation 40,568, hidden factors 18,696, repeated endpoints 21,188.",
+    ]),
+    "slope-local/check_scales.py": ([], [
+        "Selected shifts 28,640, conditional laws 1,128, strict order bounds 4,776.",
+        "Rounded power cuts 358,750.",
+        "Prime products 1,450, individual integers 36,975.",
+        "Renormalized pairs 14,276.",
+    ]),
+    "slope-local/check_support.py": ([], [
+        "Quotient systems 3,024, nonzero minors 7,646.",
+        "Rank-one and rank-two systems off the exceptional minor 445 and 972.",
+        "Nonzero box determinants 1,000,336, distinct lines at fixed row 273,656.",
+    ]),
+    "slope-flags/check_boxes.py": ([], [
+        "boxes 3,888 residue-line counts 11,600 independent rank drops",
+    ]),
+    "slope-flags/check_common.py": ([], [
+        "horizontal 219,596 valuation tests 42,608 divided coefficient identities",
+    ]),
+    "slope-flags/check_quotient.py": ([], [
+        "quotients 5,280 rank-one systems 4,071 rank-two systems",
+    ]),
+    "slope-dual/check_dual.py": ([], [
+        "dual lifts 54,549 systems 327,294 lifts 10,266 nonunit multipliers 47,851 exact primal and transpose maps",
+    ]),
+    "slope-dual/check_entropy.py": ([], [
+        "entropy 442,275 rank profiles 332,477 late profiles 1,024 harmonic products 44,981 square lifts 1,165 with an earlier nonunit",
+    ]),
+    "slope-dual/check_short.py": ([], [
+        "short rows 2,202 projected bases 5,577,913 determinant tests 2,792 extractions 44,318 modular incidences",
+    ]),
     "retained-lifts/check_lifts.py": ([], [
         "Cases, cells and lifts: 160 10751 187745",
         "Strict associations, digit deficits and positive deficits: 1859 75936 5179",

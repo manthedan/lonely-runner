@@ -10999,8 +10999,2176 @@ def verify_witt_barriers():
     return True
 
 
+def verify_intermediate_triangles():
+    """Exact checks for the intermediate-height triangle and multiplier blueprints."""
+
+    def verify_dense_conductors():
+        """THM_DET_DELTA and THM_DENSE_CONDUCTOR. Exact conductor and divisor checks."""
+        from math import prod
+
+        sizes = {}
+        for q in range(1, 37):
+            sizes[q] = sum(
+                (gcd(a, b, q) == 1 for a in range(q) for b in range(q))
+            ) // euler_phi(q)
+        for speeds, _ in CANONICAL_SETS.values():
+            rows = [
+                (v, a)
+                for v in speeds
+                for a in range(v)
+                if gcd(v, a) == 1 and abs(2 * a - v) <= 6
+            ]
+            prim = {}
+            for q, size in sizes.items():
+                pairs = sum(
+                    ((v * b - w * a) % q == 0 for v, a in rows for w, b in rows)
+                )
+                old = sum(
+                    (Fraction(sizes[d], size) * prim[d] for d in prim if q % d == 0)
+                )
+                prim[q] = pairs - old
+                _check(prim[q] >= 0, "verify_dense_conductors #1: prim[q] >= 0")
+                if q <= 8:
+                    units = [j for j in range(q) if gcd(j, q) == 1]
+                    _check(
+                        pairs
+                        == sum(
+                            (
+                                any(
+                                    (
+                                        (j * v - w) % q == 0 and (j * a - b) % q == 0
+                                        for j in units
+                                    )
+                                )
+                                for v, a in rows
+                                for w, b in rows
+                            )
+                        ),
+                        "verify_dense_conductors #2: pairs == sum((any(((j * v - w) % q == 0 and (j * a - b) % q == 0 for j ...",
+                    )
+
+        def w(x):
+            return x * x / (1 + x**4) if Fraction(1, 4) <= abs(x) <= 4 else Fraction(0)
+
+        def mobius(q):
+            p = [r for r in range(2, q + 1) if q % r == 0 and euler_phi(r) == r - 1]
+            return (-1) ** len(p) if q == prod(p) else 0
+
+        for n in range(13):
+            c = {
+                q: sum(
+                    (d * mobius(q // d) for d in range(1, q + 1) if n % d == q % d == 0)
+                )
+                for q in range(1, 25)
+            }
+            _check(
+                sum(
+                    (
+                        Fraction(c[q], q * j)
+                        * (w(Fraction(q * j, 2)) - w(Fraction(n, 2 * q * j)))
+                        for q in c
+                        for j in range(1, 24 // q + 1)
+                    )
+                )
+                == (sum((w(Fraction(k, 2)) for k in range(1, 9))) if n == 0 else 0),
+                "verify_dense_conductors #3: sum((Fraction(c[q], q * j) * (w(Fraction(q * j, 2)) - w(Fraction(n, 2 *...",
+            )
+        for k in range(3, 104, 2):
+            _check(
+                3**k - 3 >= 4 * k * (k - 1) * (k - 2),
+                "verify_dense_conductors #4: 3 ** k - 3 >= 4 * k * (k - 1) * (k - 2)",
+            )
+        return True
+
+    _check(verify_dense_conductors(), "verify_dense_conductors")
+
+    def verify_branch_transport():
+        """Projection entropy and affine carries on finite labeled rows."""
+        from collections import Counter
+        from math import prod
+
+        samples = [list(v) for v, _ in CANONICAL_SETS.values()]
+        samples += [list(range(1, 240)), [1, 2, 6, 12, 20], list(range(0, 200, 3))]
+        for s in samples:
+            X = 257
+            ts = sorted({a % X for a in s})
+            for mode in range(5):
+                rows = []
+                for t in ts:
+                    for p in (2, 3, 5):
+                        for m in (7, 11, 13):
+                            if mode and (t + p + m) % 5 >= mode:
+                                continue
+                            j, y = divmod(p * t, X)
+                            i, z = divmod(m * y, X)
+                            jp, zp = divmod(p * (m * t % X), X)
+                            _check(
+                                z == zp and jp == (m * j + i) % p,
+                                "verify_branch_transport #1: z == zp and jp == (m * j + i) % p",
+                            )
+                            rows.append((t, p, m, j, y, z))
+                n = len(rows)
+                if not n:
+                    continue
+
+                def weight(fields):
+                    return prod(
+                        (
+                            c**c
+                            for c in Counter(
+                                (tuple((row[i] for i in fields)) for row in rows)
+                            ).values()
+                        )
+                    )
+
+                _check(
+                    weight((4,)) * weight((0, 1, 2)) >= weight((4, 2)) * weight((0, 1)),
+                    "verify_branch_transport #2: weight((4,)) * weight((0, 1, 2)) >= weight((4, 2)) * weight((0, 1))",
+                )
+                for source, label, image in ((0, 1, 4), (4, 2, 5)):
+                    m = Counter()
+                    for a, b, c in set(
+                        ((row[source], row[label], row[image]) for row in rows)
+                    ):
+                        m[b, c] += 1
+                    sigma = sum((x * x for x in m.values()))
+                    sums = Counter()
+                    for a, b, c in {
+                        (row[source], row[label], row[image]) for row in rows
+                    }:
+                        sums[a] += m[b, c]
+                    B = max(sums.values())
+                    _check(
+                        weight((source,)) * weight((label, image))
+                        <= B**n * weight((label, source)) ** 2,
+                        "verify_branch_transport #3: weight((source,)) * weight((label, image)) <= B ** n * weight((label, s...",
+                    )
+                    _check(
+                        n**n * weight((label, image))
+                        <= sigma**n * weight((label, source)) ** 2,
+                        "verify_branch_transport #4: n ** n * weight((label, image)) <= sigma ** n * weight((label, source))...",
+                    )
+                _check(
+                    weight((0,)) * weight((0, 1, 2)) >= weight((0, 1)) * weight((0, 2)),
+                    "verify_branch_transport #5: weight((0,)) * weight((0, 1, 2)) >= weight((0, 1)) * weight((0, 2))",
+                )
+        from itertools import product
+        from functools import lru_cache
+
+        for s in samples:
+            X = 61
+            ts = sorted({a % X for a in s})
+            choices = ((2, 3), (5, 7), (11, 13))
+            rows = []
+            for t in ts:
+                for ps in product(*choices):
+                    d = prod(ps)
+                    j, y = divmod(d * t, X)
+                    for m in (2, 17):
+                        i, z = divmod(m * y, X)
+                        jp, zp = divmod(d * (m * t % X), X)
+                        _check(
+                            z == zp and jp == (m * j + i) % d,
+                            "verify_branch_transport #6: z == zp and jp == (m * j + i) % d",
+                        )
+                        if (m + t + sum(ps)) % 5 == 0:
+                            continue
+                        rows.append(
+                            (y, z, *ps, *(j % p for p in ps), *(jp % p for p in ps))
+                        )
+                        for mask in range(8):
+                            a = prod((p for h, p in enumerate(ps) if mask >> h & 1))
+                            _check(
+                                y + j % a * X == a * (d // a * t % X),
+                                "verify_branch_transport #7: y + j % a * X == a * (d // a * t % X)",
+                            )
+            n = len(rows)
+            if not n:
+                continue
+
+            @lru_cache(None)
+            def mass(fields):
+                return prod(
+                    (
+                        c**c
+                        for c in Counter(
+                            (tuple((row[i] for i in fields)) for row in rows)
+                        ).values()
+                    )
+                )
+
+            for mask in range(8):
+                A = tuple((i for i in range(3) if mask >> i & 1))
+                R = tuple((i for i in range(3) if not mask >> i & 1))
+                for z in (0, 1):
+                    fixed = (
+                        (z,)
+                        + tuple((i + 2 for i in A))
+                        + tuple((i + 5 + 3 * z for i in A))
+                    )
+                    r = len(R)
+                    if r:
+                        _check(
+                            mass(fixed) ** (r - 1)
+                            * mass(fixed + tuple((i + 2 for i in R)))
+                            >= prod((mass(fixed + (i + 2,)) for i in R)),
+                            "verify_branch_transport #8: mass(fixed) ** (r - 1) * mass(fixed + tuple((i + 2 for i in R))) >= pro...",
+                        )
+        return True
+
+    _check(verify_branch_transport(), "verify_branch_transport")
+
+    def verify_factor_samples():
+        """Gcd fiber compression on positive integral multiplier samples."""
+        from collections import Counter, defaultdict
+        from math import gcd
+
+        samples = [list(v) for v, _ in CANONICAL_SETS.values()]
+        samples += [
+            list(range(1, 240)),
+            [12, 24, 36, 48, 60, 72, 96],
+            list(range(11, 97, 6)),
+        ]
+        for s in samples:
+            multipliers = sorted({a for a in s if 0 < a <= 1000})
+            if not multipliers:
+                continue
+            labels = defaultdict(set)
+            tau = 0
+            for m in multipliers:
+                n = 0
+                for d in range(1, m + 1):
+                    if m % d == 0:
+                        labels[d].add(m)
+                        n += 1
+                tau = max(n, tau)
+            for m0 in multipliers[:: max(1, len(multipliers) // 8)]:
+                for c in [1, 2, 3, 5, 10]:
+                    chosen = [d for d in labels if len(labels[d]) >= c]
+                    if not chosen:
+                        continue
+                    by_g = defaultdict(set)
+                    for d in chosen:
+                        counts = Counter((gcd(m0, m) for m in labels[d]))
+                        g = max(counts, key=counts.get)
+                        _check(
+                            counts[g] * tau >= c,
+                            "verify_factor_samples #1: counts[g] * tau >= c",
+                        )
+                        by_g[g].add(d)
+                    g = max(by_g, key=lambda x: len(by_g[x]))
+                    reduced = {d // gcd(g, d) for d in by_g[g]}
+                    _check(
+                        len(reduced) * tau * tau >= len(chosen),
+                        "verify_factor_samples #2: len(reduced) * tau * tau >= len(chosen)",
+                    )
+                    for d in reduced:
+                        _check(
+                            tau
+                            * sum(
+                                (
+                                    m // g % d == 0
+                                    for m in multipliers
+                                    if gcd(m, m0) == g
+                                )
+                            )
+                            >= c,
+                            "verify_factor_samples #3: tau * sum((m // g % d == 0 for m in multipliers if gcd(m, m0) == g)) >= c",
+                        )
+            X = 241
+            for G in (1, 3, 5, 11, 25, 61):
+                cells = (X + G - 1) // G
+                bins = Counter(
+                    (
+                        g * t % X * cells // X
+                        for t in {a % X for a in s}
+                        for g in range(G, 2 * G)
+                    )
+                )
+                _check(
+                    max(bins.values()) <= 2 * G * G,
+                    "verify_factor_samples #4: max(bins.values()) <= 2 * G * G",
+                )
+        return True
+
+    _check(verify_factor_samples(), "verify_factor_samples")
+
+    def verify_tagged_dichotomy():
+        """Projective moment margins, simultaneous transitions and diagonal costs."""
+        from fractions import Fraction as F
+
+        for i in range(1, 10):
+            for j in range(0, 20 - i):
+                alpha, beta = (F(i, 20), F(j, 20))
+                gap = 1 - alpha - beta
+                e = gap / 8
+                u0 = gap / 1000
+                v, t = (1 + beta - alpha + 2 * u0, 1 - alpha - u0)
+                cap = beta + gap / 10
+                _check(
+                    v - 2 * cap > 0 and t > cap,
+                    "verify_tagged_dichotomy #1: v - 2 * cap > 0 and t > cap",
+                )
+                for r in range(11):
+                    gamma = cap * r / 10
+                    for u in (u0, u0 / 17):
+                        ell = 2 * ((v - 2 * gamma) // (4 * u))
+                        _check(
+                            ell >= 2 and ell * u <= (v - 2 * gamma) / 2,
+                            "verify_tagged_dichotomy #2: ell >= 2 and ell * u <= (v - 2 * gamma) / 2",
+                        )
+                        _check(
+                            v - gamma - t < (1 - 2 * e) * u * ell,
+                            "verify_tagged_dichotomy #3: v - gamma - t < (1 - 2 * e) * u * ell",
+                        )
+                for b in range(50, 100):
+                    theta = F(b, 100)
+                    _check(
+                        theta + (1 - 2 * e) / 2 <= (2 - e) * theta,
+                        "verify_tagged_dichotomy #4: theta + (1 - 2 * e) / 2 <= (2 - e) * theta",
+                    )
+                    _check(
+                        2 * theta - 2 * e <= (2 - e) * theta,
+                        "verify_tagged_dichotomy #5: 2 * theta - 2 * e <= (2 - e) * theta",
+                    )
+                for frac in (F(1, 100), F(1, 7), F(3, 4)):
+                    groups = 1000 // (e * frac) + 1
+                    rich = e * frac / 10000
+                    m = 10**15 // (e * rich**3) + 1
+                    _check(
+                        groups * rich * (1 + e / 100) < 1,
+                        "verify_tagged_dichotomy #6: groups * rich * (1 + e / 100) < 1",
+                    )
+                    _check(
+                        frac * groups * e / 4 > 200,
+                        "verify_tagged_dichotomy #7: frac * groups * e / 4 > 200",
+                    )
+                    _check(
+                        rich > F(2, 1) / (m * e),
+                        "verify_tagged_dichotomy #8: rich > F(2, 1) / (m * e)",
+                    )
+                    _check(
+                        m * rich * rich * e > 10000,
+                        "verify_tagged_dichotomy #9: m * rich * rich * e > 10000",
+                    )
+                    _check(
+                        (1 - e / 4) * e > e / 4 and e / 100 < e / 8,
+                        "verify_tagged_dichotomy #10: (1 - e / 4) * e > e / 4 and e / 100 < e / 8",
+                    )
+        return True
+
+    _check(verify_tagged_dichotomy(), "verify_tagged_dichotomy")
+
+    def verify_grid_cubic():
+        """BARRIER_GRID_CUBIC. Exact overlaps at each rational branch and multiplicative concentration."""
+        from collections import Counter
+        from itertools import combinations
+        from math import comb
+
+        F = Fraction
+        samples = [list(v) for v, _ in CANONICAL_SETS.values()]
+        samples += [list(range(1, 240)), [1, 2, 6, 12, 20], list(range(0, 200, 3))]
+        p = (5, 7)
+        for q in (11, 17):
+            units = range(1, q)
+            for h in (2, 5, 8):
+                vals = list(range(1, h))
+                for s in samples:
+                    r = [a % q for a in s if a % q]
+                    C = Counter((v * m % q for v in r for m in vals))
+                    W = Counter(r)
+                    P = Counter({1: 1})
+                    for j in range(1, 6):
+                        Z = Counter()
+                        for a, u in P.items():
+                            for v in vals:
+                                Z[a * v % q] += u
+                        P = Z
+                        _check(
+                            sum((t * t for t in C.values())) ** j
+                            <= len(r) ** 2
+                            * sum((t * t for t in W.values())) ** (j - 1)
+                            * sum((t * t for t in P.values())),
+                            "verify_grid_cubic #1: sum((t * t for t in C.values())) ** j <= len(r) ** 2 * sum((t * t for t...",
+                        )
+        p = (11, 13, 17, 19)
+        q, M = (23, 10)
+        X = 4 * M * q + 1
+        for s in samples:
+            S = set((a % q for a in s)) - {0}
+            if not S:
+                continue
+            I = {b: [u for u in p if b * u % q in S] for b in range(1, q)}
+            hist = Counter()
+            for a in S:
+                for u in p:
+                    for k in range(u):
+                        x = F(a + k * q, q * u)
+                        hist[x - F(1, u * X)] += 1
+                        hist[x + F(1, u * X)] -= 1
+            Y = sorted(hist)
+            c = 0
+            actual = {r: 0 for r in range(1, len(p) + 1)}
+            for l, h in zip(Y, Y[1:]):
+                c += hist[l]
+                for r in actual:
+                    actual[r] += (h - l) * comb(c, r)
+            _check(
+                actual[1] == F(2 * len(S) * len(p), X),
+                "verify_grid_cubic #2: actual[1] == F(2 * len(S) * len(p), X)",
+            )
+            for r in range(2, len(p) + 1):
+                _check(
+                    actual[r]
+                    == sum(
+                        (
+                            F(2, X * max(U))
+                            for v in I.values()
+                            for U in combinations(v, r)
+                        )
+                    ),
+                    "verify_grid_cubic #3: actual[r] == sum((F(2, X * max(U)) for v in I.values() for U in combina...",
+                )
+            top = sum((len(v) ** 3 for v in I.values()))
+            cub = actual[1] + 6 * actual[2] + 6 * actual[3]
+            _check(
+                top <= cub * M * X and cub <= actual[1] + F(2 * top, X * M),
+                "verify_grid_cubic #4: top <= cub * M * X and cub <= actual[1] + F(2 * top, X * M)",
+            )
+            for a in range(1, 2 * q):
+                for u in range(1, X // q + 1):
+                    hits = sum((min(a * b % q, -a * b % q) * X <= u * q * a for b in S))
+                    _check(
+                        F(hits, len(S) + a * u) <= max(F(len(S), q), F(2 * q, X)),
+                        "verify_grid_cubic #5: F(hits, len(S) + a * u) <= max(F(len(S), q), F(2 * q, X))",
+                    )
+        q = 11
+        for k in range(1, q):
+            vals = []
+            for S in combinations(range(1, q), k):
+                vals.append(
+                    sum(
+                        (
+                            sum((b * u % q in S for u in (3, 5, 7))) ** 3
+                            for b in range(1, q)
+                        )
+                    )
+                )
+            t = F(3 * k, q - 1)
+            _check(
+                len(vals) * (q - 1) * t**3
+                <= sum(vals)
+                <= len(vals) * (q - 1) * (t**3 + 3 * t * t + t),
+                "verify_grid_cubic #6: len(vals) * (q - 1) * t ** 3 <= sum(vals) <= len(vals) * (q - 1) * (t *...",
+            )
+        return True
+
+    _check(verify_grid_cubic(), "verify_grid_cubic")
+
+    def check_thm_grid_strips():
+        from math import gcd
+        from fractions import Fraction as F
+        from collections import Counter
+        from itertools import product
+
+        def verify_grid_strips():
+
+            def norm(a):
+                return sum((t * t for t in a.values()))
+
+            def conv(c, d):
+                x = Counter()
+                for (i, j), u in c.items():
+                    for (l, r), w in d.items():
+                        x[i * l % mod, j + r] += u * w
+                return x
+
+            def cells(s):
+                return Counter(((n % mod, (n**B).bit_length() - 1) for n in s))
+
+            allsets = [
+                sorted({1 + v % 67 for v in vals})
+                for vals, _ in CANONICAL_SETS.values()
+            ]
+            allsets += [list(range(1, 240)), [1, 2, 6, 12, 20], list(range(0, 50, 3))]
+            for base, (q, B) in product(allsets, [(12, 2), (21, 6), (37, 4), (10, 3)]):
+                for b in {gcd(x, q) for x in base}:
+                    for d in {gcd(m, q // b) for m in range(1, 10)}:
+                        mod = q // (b * d)
+                        V = [x // b for x in base if gcd(x, q) == b and x]
+                        M = [m // d for m in range(1, 10) if gcd(m, q // b) == d]
+                        if not V:
+                            continue
+                        v, m = (cells(V), cells(M))
+                        C = conv(v, m)
+                        P = Counter({(1 % mod, 0): 1})
+                        for k in range(1, 4):
+                            P = conv(P, m)
+                            _check(
+                                norm(C) ** k
+                                <= len(V) ** 2 * norm(v) ** (k - 1) * norm(P),
+                                "THM_GRID_STRIPS #1: norm(C) ** k <= len(V) ** 2 * norm(v) ** (k - 1) * norm(P)",
+                            )
+                        x = cells([i * j for i in V for j in M])
+                        _check(
+                            sum(
+                                (
+                                    t * (x[a, r - 1] + t + x[a, r + 1])
+                                    for (a, r), t in x.items()
+                                )
+                            )
+                            <= 5 * norm(C),
+                            "THM_GRID_STRIPS #2: sum((t * (x[a, r - 1] + t + x[a, r + 1]) for (a, r), t in x.items())) <...",
+                        )
+            for a in range(1, 85):
+                for u in range(169, 253 - a):
+                    h = u + a
+                    r = max(0, min(a, F(7 * u, 2) - h - 504))
+                    _check(
+                        2 * r + F(7 * u, 2) - h - 3 * u < 0,
+                        "THM_GRID_STRIPS #3: 2 * r + F(7 * u, 2) - h - 3 * u < 0",
+                    )
+                    _check(
+                        2 * a + 2 * r <= 168, "THM_GRID_STRIPS #4: 2 * a + 2 * r <= 168"
+                    )
+            return True
+
+        _check(verify_grid_strips(), "THM_GRID_STRIPS #5: verify_grid_strips()")
+        return True
+
+    _check(check_thm_grid_strips(), "THM_GRID_STRIPS")
+
+    def check_thm_rational_renewal():
+        from fractions import Fraction as F
+        from math import gcd
+        from collections import Counter
+
+        def verify_coherent_lifts():
+
+            def count(q, t, m):
+                D = t.denominator
+                q1 = (t * m % 1).denominator
+                if not q <= q1 < 2 * q:
+                    return None
+                s = D // q1
+                _check(s == gcd(m, D), "THM_RATIONAL_RENEWAL #1: s == gcd(m, D)")
+                _check(m % s == 0, "THM_RATIONAL_RENEWAL #2: m % s == 0")
+                return s
+
+            sets = [{abs(int(x)) for x in S if x} for S, _ in CANONICAL_SETS.values()]
+            allms = {m % 32 + 1 for S in sets for m in S}
+            examples = 0
+            for M in (1, 2, 4, 7, 16):
+                for Q in (1, 2, 5, 9):
+                    for D in range(Q, min(4 * M * Q, 200)):
+                        for k in (1, D - 1):
+                            z = F(k, D) % 1
+                            if z.denominator != D:
+                                continue
+                            allr = [
+                                r
+                                for r in range(M, 2 * M)
+                                if Q <= (r * z).denominator < 2 * Q
+                            ]
+                            for m in allms & set(allr):
+                                a = m * z % 1
+                                q = a.denominator
+                                b = a.numerator
+                                s = count(Q, z, m)
+                                c = m // s
+                                j = int(z * m)
+                                _check(
+                                    (b + j * q) % c == 0,
+                                    "THM_RATIONAL_RENEWAL #3: (b + j * q) % c == 0",
+                                )
+                                _check(
+                                    gcd(c, q) == 1,
+                                    "THM_RATIONAL_RENEWAL #4: gcd(c, q) == 1",
+                                )
+                                _check(
+                                    sum((1 for r in allr))
+                                    <= 4
+                                    * c
+                                    * sum((1 for t in range(1, D + 1) if D % t == 0)),
+                                    "THM_RATIONAL_RENEWAL #5: sum((1 for r in allr)) <= 4 * c * sum((1 for t in range(1, D + 1) if D ...",
+                                )
+                                for S in sets:
+                                    for v in S:
+                                        n = -j * v % m
+                                        _check(
+                                            (q * n - b * v) % c == 0,
+                                            "THM_RATIONAL_RENEWAL #6: (q * n - b * v) % c == 0",
+                                        )
+                                        _check(
+                                            (n + j * v) // c % s == 0,
+                                            "THM_RATIONAL_RENEWAL #7: (n + j * v) // c % s == 0",
+                                        )
+                                examples += 1
+            _check(examples > 1000, "THM_RATIONAL_RENEWAL #8: examples > 1000")
+            for Q, D, Z in ((2, 3, 29), (4, 6, 41), (3, 4, 13)):
+                for l in range(Z):
+                    for accuracy in (F(1, Z), F(2, Z), F(1, 3)):
+                        pts = [
+                            (x, y)
+                            for x in range(4 * D * Q + 1)
+                            for y in {l * x // Z, l * x // Z + 1}
+                            if abs(F(x * l, Z) - y) <= accuracy
+                        ]
+                        if any((x * v != y * u for x, y in pts for u, v in pts)):
+                            _check(
+                                len(pts) <= 1 + 32 * D * Q * accuracy,
+                                "THM_RATIONAL_RENEWAL #9: len(pts) <= 1 + 32 * D * Q * accuracy",
+                            )
+            for S in sets:
+                pts = [
+                    (v, n) for v in S if v > 0 for n in range(-4, 4) if gcd(v, n) == 1
+                ]
+                if len(pts) > 120:
+                    pts = sorted(pts)[:120]
+                for b, q in ((1, 3), (2, 5), (1, 7), (3, 4)):
+                    fiber = {}
+                    total = {}
+                    for m in range(2, 16):
+                        for j in range(m):
+                            c = gcd(m, b + j * q)
+                            ids = [
+                                (v, n)
+                                for v, n in pts
+                                if q * n != b * v and (n + j * v) % m == 0
+                            ]
+                            total[c] = total.get(c, 0) + len(ids) * (len(ids) - 1)
+                            if c not in fiber:
+                                a = [
+                                    (v, n)
+                                    for v, n in pts
+                                    if q * n != b * v and (q * n - b * v) % c == 0
+                                ]
+                                fiber[c] = sum(
+                                    (
+                                        1
+                                        for v, n in a
+                                        for w, r in a
+                                        if v * r != w * n
+                                        for m0 in range(2, 16)
+                                        if (v * r - w * n) % m0 == 0 and m0 % c == 0
+                                    )
+                                )
+                    _check(
+                        all((total[c] <= fiber[c] for c in total)),
+                        "THM_RATIONAL_RENEWAL #10: all((total[c] <= fiber[c] for c in total))",
+                    )
+            return True
+
+        _check(
+            verify_coherent_lifts(), "THM_RATIONAL_RENEWAL #11: verify_coherent_lifts()"
+        )
+        return True
+
+    _check(check_thm_rational_renewal(), "THM_RATIONAL_RENEWAL")
+
+    def check_thm_contact_energy():
+        from collections import Counter
+        from math import gcd
+        from itertools import product
+
+        def verify_contact_energy():
+            supports = [
+                {abs(int(x)) for x in S if x} for S, _ in CANONICAL_SETS.values()
+            ]
+            supports.extend([{1, 2, 3, 4}, set(range(50)), set(range(0, 50, 4))])
+            cases = 0
+            for v, D, G in product(range(2, 40), [2, 5, 9], [1, 2, 7]):
+                types = {frozenset((x % v for x in S)) for S in supports}
+                typ = {
+                    (k, m): (gcd(v, k), gcd(m, v // gcd(v, k)))
+                    for k in range(v)
+                    for m in range(D, 2 * D)
+                }
+                f = Counter()
+                for U in types:
+                    f.clear()
+                    for (k, m), (g, b) in typ.items():
+                        if b * g <= G and k * m % v in U:
+                            _check(
+                                gcd(v, k * m) == b * g,
+                                "THM_CONTACT_ENERGY #1: gcd(v, k * m) == b * g",
+                            )
+                            f[k, g, b] += 1
+                    h = Counter()
+                    for (k, g, b), n in f.items():
+                        h[k] += n
+                    _check(
+                        sum((n * n for n in h.values()))
+                        <= G * sum((n * n for n in f.values())),
+                        "THM_CONTACT_ENERGY #2: sum((n * n for n in h.values())) <= G * sum((n * n for n in f.values()))",
+                    )
+                    for g, b in {(g, b) for k, g, b in f}:
+                        q = v // (g * b)
+                        A = {x // (g * b) for x in U if gcd(v, x) == g * b}
+                        L = range((D + b - 1) // b, (2 * D + b - 1) // b)
+                        D0 = Counter(
+                            (v0 * l % q for v0 in A for l in L if gcd(l, q) == 1)
+                        )
+                        J = sum((n * n for n in D0.values()))
+                        _check(
+                            sum(
+                                (
+                                    t * t
+                                    for (k, G1, B1), t in f.items()
+                                    if G1 == g and B1 == b
+                                )
+                            )
+                            <= b * J,
+                            "THM_CONTACT_ENERGY #3: sum((t * t for (k, G1, B1), t in f.items() if G1 == g and B1 == b)) <= ...",
+                        )
+                        cases += 1
+            _check(cases > 1000, "THM_CONTACT_ENERGY #4: cases > 1000")
+            return True
+
+        _check(
+            verify_contact_energy(), "THM_CONTACT_ENERGY #5: verify_contact_energy()"
+        )
+        return True
+
+    _check(check_thm_contact_energy(), "THM_CONTACT_ENERGY")
+
+    def check_thm_prime_normal_sample():
+        from math import gcd
+        from itertools import product
+
+        def verify_lift_records():
+            speeds = sorted(
+                {1 + int(x) % 23 for S, _ in CANONICAL_SETS.values() for x in S}
+                | set(range(1, 6))
+            )
+            count = 0
+
+            def bezout(x, y):
+                if not y:
+                    return (1, 0)
+                u, v = bezout(y, x % y)
+                return (v, u - x // y * v)
+
+            for x, y, n, m in product(speeds, speeds, range(-3, 4), range(-3, 4)):
+                D = x * m - y * n
+                if not D:
+                    continue
+                g = gcd(x, y)
+                a, b = (x // g, y // g)
+                for c in range(1, 12):
+                    if D % c:
+                        continue
+                    r = c // gcd(c, g)
+                    _check(
+                        D % (g * r) == 0, "THM_PRIME_NORMAL_SAMPLE #1: D % (g * r) == 0"
+                    )
+                    q = abs(D) // (g * r)
+                    s, t = bezout(a, b)
+                    j = -(s * n + t * m) % q
+                    _check(
+                        (n + a * j) % q == (m + b * j) % q == 0,
+                        "THM_PRIME_NORMAL_SAMPLE #2: (n + a * j) % q == (m + b * j) % q == 0",
+                    )
+                    A, B = ((n + a * j) // q, (m + b * j) // q)
+                    _check(
+                        abs(a * B - b * A) == r,
+                        "THM_PRIME_NORMAL_SAMPLE #3: abs(a * B - b * A) == r",
+                    )
+                    for p in (2, 3, 5, 7):
+                        if c % p or x * y % p == 0:
+                            continue
+                        _check(r % p == 0, "THM_PRIME_NORMAL_SAMPLE #4: r % p == 0")
+                        for z, L in ((1, 3), (3, 1), (4, -3), (p, 5)):
+                            u, w = (b * L - z * B, z * A - a * L)
+                            _check(
+                                (u % p == 0) == (w % p == 0),
+                                "THM_PRIME_NORMAL_SAMPLE #5: (u % p == 0) == (w % p == 0)",
+                            )
+                            if gcd(z, L) % p and (not u % p):
+                                _check(z % p, "THM_PRIME_NORMAL_SAMPLE #6: z % p")
+                            count += 1
+            for Y, m, B, C, F in product(
+                (24, 48, 96), (1, 2, 4, 8), (2, 4, 8), (1, 2, 5), (1, 2, 3)
+            ):
+                N = 24
+                from fractions import Fraction as R
+
+                H = R(Y, N)
+                T = R(N, m)
+                W = R(16)
+                A = R(W, m)
+                Q = T / B
+                P = H / A
+                K = P * B
+                sigma = 1 / (T * A**2)
+                _check(K == Y / (W * Q), "THM_PRIME_NORMAL_SAMPLE #7: K == Y / (W * Q)")
+                _check(
+                    sigma * Q / C**3 * Y * W * Q * (B * C) ** 3 == N * N * K,
+                    "THM_PRIME_NORMAL_SAMPLE #8: sigma * Q / C ** 3 * Y * W * Q * (B * C) ** 3 == N * N * K",
+                )
+                _check(
+                    Q * (B * C) ** 2 * (sigma * Q / (C * C * F)) * F == sigma * T * T,
+                    "THM_PRIME_NORMAL_SAMPLE #9: Q * (B * C) ** 2 * (sigma * Q / (C * C * F)) * F == sigma * T * T",
+                )
+                _check(
+                    Q * m * P / Y == 1 / (A * B),
+                    "THM_PRIME_NORMAL_SAMPLE #10: Q * m * P / Y == 1 / (A * B)",
+                )
+            _check(count > 1000, "THM_PRIME_NORMAL_SAMPLE #11: count > 1000")
+            return True
+
+        _check(
+            verify_lift_records(), "THM_PRIME_NORMAL_SAMPLE #12: verify_lift_records()"
+        )
+        return True
+
+    _check(check_thm_prime_normal_sample(), "THM_PRIME_NORMAL_SAMPLE")
+
+    def check_conductor_spread():
+        from math import gcd
+
+        def verify_conductor_spread():
+            tests = 0
+            for f in range(2, 65):
+                for d in range(1, f):
+                    if f % d:
+                        continue
+                    units = [a for a in range(1, f + 1) if gcd(a, f) == 1]
+                    u = [a % d for a in units]
+                    _check(
+                        set(u) == {b for b in range(d) if gcd(b, d) == 1},
+                        "Conductor spread #1: set(u) == {b for b in range(d) if gcd(b, d) == 1}",
+                    )
+                    _check(
+                        len({u.count(b) for b in set(u)}) == 1,
+                        "Conductor spread #2: len({u.count(b) for b in set(u)}) == 1",
+                    )
+                    k = f // d
+                    for a in units:
+                        if not (a - 1) % d:
+                            _check(
+                                not k * (a - 1) % f,
+                                "Conductor spread #3: not k * (a - 1) % f",
+                            )
+                    tests += 1
+            _check(tests > 100, "Conductor spread #4: tests > 100")
+            return True
+
+        _check(
+            verify_conductor_spread(), "Conductor spread #5: verify_conductor_spread()"
+        )
+        return True
+
+    _check(check_conductor_spread(), "Conductor spread")
+
+    def check_thm_transverse_sample():
+        from itertools import product
+        from math import gcd
+
+        def det(r, s):
+            return r[0] * s[1] - r[1] * s[0]
+
+        count = good = 0
+        for labels, _ in CANONICAL_SETS.values():
+            for primes in ((2,), (3,), (5,), (2, 3), (3, 5)):
+                d = 1
+                for p in primes:
+                    d *= p
+                for a in range(2):
+                    B = 8 * d + len(labels)
+                    V = [(1, i + a) for i in range(B)]
+                    for i in range(min(B, len(labels))):
+                        V[i] = (1, i + a + B * (labels[i] + 1))
+                    size = [sum((det(x, y) % d == 0 for y in V)) for x in V]
+                    degrees = [sum((gcd(det(x, y), d) == 1 for y in V)) for x in V]
+                    min_degrees = min(degrees)
+                    if min_degrees * 4 < B:
+                        continue
+                    total = sum(((a - 1) * b for a, b in zip(size, degrees)))
+                    _check(
+                        total * 16 * d >= B**3,
+                        "THM_TRANSVERSE_SAMPLE #1: total * 16 * d >= B ** 3",
+                    )
+                    good += total
+                    count += 1
+        _check(count, "THM_TRANSVERSE_SAMPLE #2: count")
+        return True
+
+    _check(check_thm_transverse_sample(), "THM_TRANSVERSE_SAMPLE")
+
+    def check_thm_amplitude_descent():
+        from itertools import product
+        from math import gcd
+
+        def factors(n):
+            a = set()
+            for p in range(2, n + 1):
+                if p * p > n:
+                    break
+                if n % p == 0:
+                    a.add(p)
+                    while n % p == 0:
+                        n //= p
+            if n > 1:
+                a.add(n)
+            return a
+
+        masks = triples = tests = 0
+        for V, _ in CANONICAL_SETS.values():
+            for x, y in product(V, repeat=2):
+                A, B = (factors(x), factors(y))
+                if len(A | B) > 15:
+                    continue
+                colors = list(A | B)
+                s = sum(
+                    (
+                        1
+                        for b in range(1 << len(colors))
+                        if all(
+                            (
+                                not (
+                                    b >> i & 1 and p in A or (not b >> i & 1 and p in B)
+                                )
+                                for i, p in enumerate(colors)
+                            )
+                        )
+                    )
+                )
+                _check(
+                    s << len(A) + len(B) == (gcd(x, y) == 1) << len(colors),
+                    "THM_AMPLITUDE_DESCENT #1: s << len(A) + len(B) == (gcd(x, y) == 1) << len(colors)",
+                )
+                masks += 1
+            for x, y, z in product(V[:6], repeat=3):
+                if gcd(x, y, z) > 1:
+                    continue
+                for d, b in ((2, 1), (2, 2), (6, 2), (6, 3), (15, 5)):
+                    if gcd(d, y * z) > 1:
+                        continue
+                    w = (d * x, b * y, z)
+                    _check(gcd(*w) == 1, "THM_AMPLITUDE_DESCENT #2: gcd(*w) == 1")
+                    triples += 1
+                    for i in range(3):
+                        r = gcd(w[i - 1], w[i - 2])
+                        _check(
+                            gcd(w[i], r) == 1,
+                            "THM_AMPLITUDE_DESCENT #3: gcd(w[i], r) == 1",
+                        )
+                        for j in range(1, 11):
+                            _check(
+                                gcd(w[i] * j, r) == gcd(j, r),
+                                "THM_AMPLITUDE_DESCENT #4: gcd(w[i] * j, r) == gcd(j, r)",
+                            )
+                            tests += 1
+        _check(tests, "THM_AMPLITUDE_DESCENT #5: tests")
+        return True
+
+    _check(check_thm_amplitude_descent(), "THM_AMPLITUDE_DESCENT")
+
+    def check_thm_projection_packet():
+        from math import gcd
+
+        def check_band(V, R):
+            cnt = 0
+            for h in range(2, 10):
+                for q in range(1, 17):
+                    for U in range(1, 8):
+                        for v in V:
+                            if v <= 0:
+                                continue
+                            g = gcd(q, v)
+                            W = q * U * (1 + R) // h
+                            z = [
+                                (a, r)
+                                for a in range(q)
+                                for r in range(-W, W + 1)
+                                if r and (a * v + r) % q == 0
+                            ]
+                            _check(
+                                len(z) == 2 * g * (W // g) <= 2 * q * U * (1 + R) // h,
+                                "THM_PROJECTION_PACKET #1: len(z) == 2 * g * (W // g) <= 2 * q * U * (1 + R) // h",
+                            )
+                            cnt += 1
+            return cnt
+
+        for V, N in CANONICAL_SETS.values():
+            check_band(V[:1], 1)
+        crt = branches = subsets = 0
+        for a in range(1, 15):
+            for b in range(1, 15):
+                if gcd(a, b) > 1:
+                    continue
+                for x0 in range(1, 22):
+                    phi = {(a * j % x0, b * j % x0) for j in range(x0)}
+                    _check(
+                        len(phi) == x0
+                        and all(((b * x - a * y) % x0 == 0 for x, y in phi)),
+                        "THM_PROJECTION_PACKET #2: len(phi) == x0 and all(((b * x - a * y) % x0 == 0 for x, y in phi))",
+                    )
+                    crt += x0
+        for v in range(1, 65):
+            tau = sum((v % k == 0 for k in range(1, v + 1)))
+            for B in range(1, 19):
+                n = 0
+                for r in range(B, 2 * B):
+                    hits = [0] * r
+                    for j in range(r):
+                        hits[j * v % r] += 1
+                    _check(
+                        max(hits) == gcd(r, v),
+                        "THM_PROJECTION_PACKET #3: max(hits) == gcd(r, v)",
+                    )
+                    n += max(hits)
+                    branches += r
+                _check(n <= 2 * B * tau, "THM_PROJECTION_PACKET #4: n <= 2 * B * tau")
+        for R in [8, 12, 18, 24, 30, 36]:
+            atoms = []
+            q = 2
+            t = R
+            while t > 1:
+                if t % q == 0:
+                    atoms.append(q)
+                    t //= q
+                else:
+                    q += 1
+            for mask in range(1, 1 << len(atoms)):
+                lo = hi = 1
+                for j, u in enumerate(atoms):
+                    if mask >> j & 1:
+                        lo *= u
+                    else:
+                        hi *= u
+                _check(lo * hi == R, "THM_PROJECTION_PACKET #5: lo * hi == R")
+                subsets += 1
+        return True
+
+    _check(check_thm_projection_packet(), "THM_PROJECTION_PACKET")
+
+    def check_thm_pooled_conductors():
+        from math import gcd
+
+        def mob(n):
+            c = 1
+            for p in range(2, n + 1):
+                if n % p == 0:
+                    n //= p
+                    if n % p == 0:
+                        return 0
+                    c = -c
+            return c
+
+        def spec_check(f, b):
+            v = f * b
+            shifts = contributors = 0
+            for n in range(v):
+                _check(
+                    sum((mob(d) for d in range(1, b + 1) if b % d == n % d == 0))
+                    == int(gcd(n, b) == 1),
+                    "THM_POOLED_CONDUCTORS #1: sum((mob(d) for d in range(1, b + 1) if b % d == n % d == 0)) == int(gc...",
+                )
+            for d in range(1, b + 1):
+                if b % d or mob(d) == 0:
+                    continue
+                t = b // d
+                for l in range(-9, 10):
+                    folds = sorted((l * y % t for y in range(t)))
+                    g = gcd(l, t)
+                    _check(
+                        folds == [y for y in range(0, t, g) for _ in range(g)],
+                        "THM_POOLED_CONDUCTORS #2: folds == [y for y in range(0, t, g) for _ in range(g)]",
+                    )
+                    shifts += int(t > g)
+                    if t != g or gcd(d, f) > 1:
+                        continue
+                    m = l // t
+                    units = [x for x in range(f) if gcd(x, f) == 1]
+                    for x in units:
+                        _check(
+                            all(
+                                (
+                                    (l * d * (x + f * y) - m * x * b) % v == 0
+                                    for y in range(t)
+                                )
+                            ),
+                            "THM_POOLED_CONDUCTORS #3: all(((l * d * (x + f * y) - m * x * b) % v == 0 for y in range(t)))",
+                        )
+                        contributors += 1
+                    if gcd(m, f) == 1:
+                        _check(
+                            sorted((m * x % f for x in units)) == units,
+                            "THM_POOLED_CONDUCTORS #4: sorted((m * x % f for x in units)) == units",
+                        )
+                    elif f > 1:
+                        k = f // gcd(m, f)
+                        kernel = [x for x in units if (x - 1) % k == 0]
+                        _check(
+                            all(((m * x - m) % f == 0 for x in kernel)),
+                            "THM_POOLED_CONDUCTORS #5: all(((m * x - m) % f == 0 for x in kernel))",
+                        )
+            return (shifts, contributors)
+
+        c1 = c2 = 0
+        for f in range(2, 22):
+            for b in range(1, 18):
+                a, c = spec_check(f, b)
+                c1 += a
+                c2 += c
+        for V, N in CANONICAL_SETS.values():
+            for b in V[:1]:
+                if 0 < b <= 100:
+                    spec_check(2 + N % 11, b)
+        return True
+
+    _check(check_thm_pooled_conductors(), "THM_POOLED_CONDUCTORS")
+
+    def check_barrier_pooled_band():
+        from collections import Counter
+        from math import gcd
+
+        tot = use = 0
+        for V, N in CANONICAL_SETS.values():
+            for f in (17, 19, 31, 53, 97, 131):
+                for b in (2, 3, 5, 7, 11):
+                    for D in range(1, (f - 1) // 16 + 1):
+                        for a in (1, 1 + sum(V) % (f - 1), f - 1):
+                            u = Counter()
+                            u[a] = b - 1
+                            for x in V[: b - 1]:
+                                u[x % (f - 1) + 1] += 1
+                            v = Counter()
+                            for x, t in u.items():
+                                for j in range(D, 2 * D):
+                                    if j % b:
+                                        v[x * j % f] += t
+                            _check(
+                                16
+                                * (
+                                    (f - 1) * sum((y * y for y in v.values()))
+                                    - sum(v.values()) ** 2
+                                )
+                                >= b * D * (b - 1) * (f - 1),
+                                "BARRIER_POOLED_BAND #1: 16 * ((f - 1) * sum((y * y for y in v.values())) - sum(v.values()) ** 2...",
+                            )
+                            tot += 1
+                            use += int(len(u) > 1)
+        from fractions import Fraction as Q
+        from math import gcd
+
+        pts = arc = prim = 0
+        for b in [2, 3, 5, 7]:
+            for h in [8, 19]:
+                for f in [11, 13, 17, 19]:
+                    s = h * 19
+                    X = s * b
+                    for a in range(1, f):
+                        for l in [-1, 0, 1]:
+                            theta = Q(a, f) + Q(l, 100 * s)
+                            ok = 0
+                            for j in range(b):
+                                n = a + j * f
+                                _check(
+                                    n % (b * f) == n and n % f == a,
+                                    "BARRIER_POOLED_BAND #2: n % (b * f) == n and n % f == a",
+                                )
+                                ok += int(gcd(n, b * f) == 1)
+                                for r in [-1, 0, 1]:
+                                    t = (theta + j) / b + Q(r, 100 * X)
+                                    _check(
+                                        abs(n - b * f * t) <= Q(1, 50 * h),
+                                        "BARRIER_POOLED_BAND #3: abs(n - b * f * t) <= Q(1, 50 * h)",
+                                    )
+                                    arc += 1
+                                pts += 1
+                            _check(ok == b - 1, "BARRIER_POOLED_BAND #4: ok == b - 1")
+                            prim += ok
+        return True
+
+    _check(check_barrier_pooled_band(), "BARRIER_POOLED_BAND")
+
+    def check_thm_raw_collapse():
+        from fractions import Fraction
+        from math import gcd
+        from collections import defaultdict, Counter
+
+        labels = 0
+        sets = 0
+        arc = 0
+        for V0, N0 in CANONICAL_SETS.values():
+            Y = max(V0)
+            V = [v for v in V0 if v * 2 >= Y]
+            N = len(V)
+            h = Fraction(Y, N)
+            for P in [1, 2, 3]:
+                M = 3 * P
+                W = 100 * M
+                qhit = Counter((q for v in V for q in range(1, v + 1) if v % q == 0))
+                elig = [q for q, v in qhit.items() if v * M >= N * P]
+                _check(
+                    len(elig) * N * P <= sum(qhit.values()) * M,
+                    "THM_RAW_COLLAPSE #1: len(elig) * N * P <= sum(qhit.values()) * M",
+                )
+                ds = set()
+                for q in elig:
+                    _check(q * P <= h * M, "THM_RAW_COLLAPSE #2: q * P <= h * M")
+                    for d in range(P, 2 * P):
+                        e = q * d
+                        _check(e <= 2 * h * M, "THM_RAW_COLLAPSE #3: e <= 2 * h * M")
+                        ds.add(e)
+                        for i in (-1, 0, 1):
+                            t = Fraction(1, e) + i * Fraction(1, Y * W)
+                            low = []
+                            for v in V:
+                                a = v * d * t
+                                n = round(a)
+                                if abs(a - n) <= Fraction(2 * P, W):
+                                    low.append((v, n))
+                            if len(low) * M < N * P:
+                                continue
+                            labels += 1
+                            for s in [2, 3, 5]:
+                                f = e // gcd(e, s)
+                                _check(
+                                    abs(t * s - Fraction(s // gcd(e, s), f))
+                                    <= Fraction(4 * s, Y * W),
+                                    "THM_RAW_COLLAPSE #4: abs(t * s - Fraction(s // gcd(e, s), f)) <= Fraction(4 * s, Y * W)",
+                                )
+                                old = Counter((Fraction(n, v) for v, n in low))
+                                new = Counter((Fraction(s * n - v, v) for v, n in low))
+                                _check(
+                                    sorted(old.values()) == sorted(new.values()),
+                                    "THM_RAW_COLLAPSE #5: sorted(old.values()) == sorted(new.values())",
+                                )
+                                arc += 1
+                sets += len(ds)
+                _check(
+                    len(ds) * N <= sum(qhit.values()) * M,
+                    "THM_RAW_COLLAPSE #6: len(ds) * N <= sum(qhit.values()) * M",
+                )
+        return True
+
+    _check(check_thm_raw_collapse(), "THM_RAW_COLLAPSE")
+
+    def check_thm_marked_flow():
+        from collections import defaultdict, Counter
+        from math import gcd
+
+        pair = branch = center = 0
+        for V, N in CANONICAL_SETS.values():
+            for P in range(1, 7):
+                W = 7 * P + 1
+                for q in range(1, 41):
+                    for v in V:
+                        z = sum(
+                            (
+                                0 < min(a * v % q, -a * v % q) * W <= 3 * P * q
+                                for a in range(q)
+                            )
+                        )
+                        _check(
+                            z * W <= 6 * P * q, "THM_MARKED_FLOW #1: z * W <= 6 * P * q"
+                        )
+                        center += 1
+                for iy in range(17):
+                    D = defaultdict(list)
+                    for d in range(P, 2 * P):
+                        for j in range(d):
+                            num, den = (iy + 17 * j, 17 * d)
+                            hits = []
+                            for v in V:
+                                n = (num * v + den // 2) // den
+                                if abs(num * v - den * n) * W <= den:
+                                    hits.append((v, n))
+                            for n, (v, r) in enumerate(hits):
+                                for w, s in hits[:n]:
+                                    if v * s == w * r:
+                                        continue
+                                    a, b = (d * r - j * v, d * s - j * w)
+                                    _check(
+                                        0 != v * b - w * a and (v * b - w * a) % d == 0,
+                                        "THM_MARKED_FLOW #2: 0 != v * b - w * a and (v * b - w * a) % d == 0",
+                                    )
+                                    D[d, v, w, a, b].append(j)
+                                    pair += 1
+                    for (d, v, w, a, b), J in D.items():
+                        _check(
+                            len(set(J)) <= gcd(d, v, w),
+                            "THM_MARKED_FLOW #3: len(set(J)) <= gcd(d, v, w)",
+                        )
+                        branch += int(len(set(J)) > 1)
+        from fractions import Fraction as Q
+        from collections import Counter, defaultdict
+        from math import gcd
+
+        pre = cap = loss = 0
+        for V, N in CANONICAL_SETS.values():
+            for P in range(1, 6):
+                W = 6 * P + 1
+                for iy in range(31):
+                    costs = Counter()
+                    charges = Counter()
+                    for d in range(P, 2 * P):
+                        for j in range(d):
+                            num, den = (iy + 31 * j, 31 * d)
+                            pairs = defaultdict(set)
+                            for v in V:
+                                n = (num * v + den // 2) // den
+                                if abs(num * v - den * n) * W <= den:
+                                    b = gcd(v, d)
+                                    _check(
+                                        (d * n - j * v) % b == 0,
+                                        "THM_MARKED_FLOW #4: (d * n - j * v) % b == 0",
+                                    )
+                                    pairs[b].add(Q(d * n - j * v, v))
+                            for b, L in pairs.items():
+                                yieldcost = len(L) * (len(L) - 1)
+                                if yieldcost:
+                                    costs[b, d] += yieldcost
+                                    pre += 1
+                    for b, d in costs:
+                        C = Counter()
+                        for v in V:
+                            if v % b:
+                                continue
+                            w = v // b
+                            n = (iy * w + 15) // 31
+                            if abs(iy * w - 31 * n) * b * W <= 2 * P * 31:
+                                C[Q(n, w)] += 1
+                        capval = sum(C.values()) ** 2 - sum((j * j for j in C.values()))
+                        _check(
+                            costs[b, d] <= b * capval,
+                            "THM_MARKED_FLOW #5: costs[b, d] <= b * capval",
+                        )
+                        cap += capval
+                        loss += int(b > 1)
+        return True
+
+    _check(check_thm_marked_flow(), "THM_MARKED_FLOW")
+
+    def check_thm_prime_flow():
+        from math import factorial
+        from itertools import combinations
+
+        pr = [
+            n
+            for n in range(2, 3200)
+            if all((n % j for j in range(2, 57) if j * j <= n))
+        ]
+        cases = 0
+        for V, N in CANONICAL_SETS.values():
+            for k in range(1, 6):
+                for r in (8 * k * k, 12 * k * k):
+                    for t in (0, 1, 2):
+                        e = [1] + [0] * k
+                        mu = 0
+                        for i, p in enumerate(pr[-2 * r :]):
+                            j = (
+                                (1 if t == 0 else max(1, (p + 1) // (8 * k)))
+                                if t != 2
+                                else max(1, (p + 1) // (8 * k) * (i < r))
+                            )
+                            if i < r:
+                                j = max(j, 1)
+                            mu = (p + 1) * mu + j * e[0]
+                            f = (p + 1) * (i < r) - j
+                            for b in range(k, 0, -1):
+                                e[b] = (p + 1) * e[b] + e[b - 1] * f
+                            e[0] *= p + 1
+                        _check(
+                            4 * k * mu <= r * e[0]
+                            and 2 * factorial(k) * e[k] >= r**k * e[0],
+                            "THM_PRIME_FLOW #1: 4 * k * mu <= r * e[0] and 2 * factorial(k) * e[k] >= r ** k * e[0]",
+                        )
+                        cases += 1
+        norms = 0
+        for p, q in combinations(pr[:9], 2):
+            for j in {1, p // 2, p}:
+                for l in {1, q // 2, q}:
+                    norm = sum(
+                        (
+                            ((p + 1) * (a < j) - j) ** 2 * ((q + 1) * (b < l) - l) ** 2
+                            for a in range(p + 1)
+                            for b in range(q + 1)
+                        )
+                    )
+                    _check(
+                        norm == j * (p + 1) * (p + 1 - j) * l * (q + 1) * (q + 1 - l),
+                        "THM_PRIME_FLOW #2: norm == j * (p + 1) * (p + 1 - j) * l * (q + 1) * (q + 1 - l)",
+                    )
+                    norms += 1
+        return True
+
+    _check(check_thm_prime_flow(), "THM_PRIME_FLOW")
+
+    def check_thm_divisor_flow():
+        from math import gcd
+        from itertools import product
+
+        def divs(n):
+            return [a for a in range(1, n + 1) if n % a == 0]
+
+        def mob(n):
+            return (
+                0
+                if any((n % (a * a) == 0 for a in divs(n) if a > 1))
+                else (-1) ** sum((len(divs(a)) == 2 for a in divs(n)))
+            )
+
+        def psi(n):
+            return sum((a for a in divs(n) if abs(mob(n // a)) == 1))
+
+        def det(x, y):
+            return x[0] * y[1] - x[1] * y[0]
+
+        def points(q):
+            out = []
+            for x in product(range(q), repeat=2):
+                if gcd(*x, q) == 1 and all((det(x, y) % q for y in out)):
+                    out.append(x)
+            _check(len(out) == psi(q), "THM_DIVISOR_FLOW #1: len(out) == psi(q)")
+            return out
+
+        projectors = layers = incidences = 0
+        for d in range(1, 37):
+            dir = points(d)
+            for j in dir[:4]:
+                f = {}
+                for r in divs(d):
+                    z = [
+                        sum(
+                            (mob(r // a) * psi(a) for a in divs(r) if not det(x, j) % a)
+                        )
+                        for x in dir
+                    ]
+                    for p in divs(r):
+                        if len(divs(p)) == 2:
+                            _check(
+                                all(
+                                    (
+                                        sum(
+                                            (
+                                                t
+                                                for t, x in zip(z, dir)
+                                                if not det(x, y) % (r // p)
+                                            )
+                                        )
+                                        == 0
+                                        for y in dir
+                                    )
+                                ),
+                                "THM_DIVISOR_FLOW #2: all((sum((t for t, x in zip(z, dir) if not det(x, y) % (r // p))) == 0 ...",
+                            )
+                            layers += 1
+                    _check(
+                        sum((t * t for t in z)) == psi(d) * z[dir.index(j)],
+                        "THM_DIVISOR_FLOW #3: sum((t * t for t in z)) == psi(d) * z[dir.index(j)]",
+                    )
+                    f[r] = z
+                _check(
+                    [sum((z[i] for z in f.values())) for i in range(len(dir))]
+                    == [psi(d) * (x == j) for x in dir],
+                    "THM_DIVISOR_FLOW #4: [sum((z[i] for z in f.values())) for i in range(len(dir))] == [psi(d) *...",
+                )
+                projectors += 1
+        for V, N in CANONICAL_SETS.values():
+            pts = sorted(
+                set(((v, n) for v in V[:10] for n in range(5) if gcd(v, n) == 1))
+            )
+            for x in pts:
+                tau = max([len(divs(abs(det(x, y)))) for y in pts if y != x] + [0])
+                sizes = {
+                    b: sum((det(x, y) % b == 0 for y in pts)) for b in range(1, 37)
+                }
+                for b in sizes:
+                    for T in (2, 3, 5):
+                        n = sum((d % b == 0 and sizes[d] >= T for d in sizes))
+                        _check(
+                            n * (T - 1) <= (sizes[b] - 1) * tau,
+                            "THM_DIVISOR_FLOW #5: n * (T - 1) <= (sizes[b] - 1) * tau",
+                        )
+                        incidences += n
+        return True
+
+    _check(check_thm_divisor_flow(), "THM_DIVISOR_FLOW")
+
+    def check_thm_smooth_flow():
+        from math import gcd, lcm
+        from fractions import Fraction as Q
+
+        def divs(n):
+            return [d for d in range(1, n + 1) if not n % d]
+
+        def det(x, y):
+            return x[0] * y[1] - x[1] * y[0]
+
+        counts = others = equiv = 0
+        for V, N in CANONICAL_SETS.values():
+            S = sorted(set(((v, n) for v in V[:6] for n in range(4) if gcd(v, n) == 1)))
+            tau = max([1] + [len(divs(abs(det(x, y)))) for x in S for y in S if x != y])
+
+            def cell(d, x):
+                return tuple((y for y in S if not det(x, y) % d))
+
+            allcells = {(d, x): cell(d, x) for d in range(1, 25) for x in S}
+            for D in (3, 6, 12):
+                for T in (2, 3):
+                    C = [
+                        (d, x)
+                        for (d, x), L in allcells.items()
+                        if D <= d < 2 * D and x == L[0] and (len(L) >= T)
+                    ]
+                    K = max(
+                        [Q(0)]
+                        + [
+                            Q(s * len(allcells[s, j]), d * T)
+                            for d, j in C
+                            for s in divs(d)
+                        ]
+                    )
+                    offers = {(a, allcells[a, j][0]) for d, j in C for a in divs(d)}
+                    for a, c in offers:
+                        H = len(allcells[a, c])
+                        branches = [
+                            (d, j) for d, j in C if not d % a and (not det(j, c) % a)
+                        ]
+                        for x in S:
+                            Z = sum(
+                                (
+                                    Q(lcm(a, b), d)
+                                    for d, j in branches
+                                    for b in divs(d)
+                                    if not det(x, j) % b
+                                )
+                            )
+                            _check(
+                                T * Z <= 4 * K * tau * tau * H,
+                                "THM_SMOOTH_FLOW #1: T * Z <= 4 * K * tau * tau * H",
+                            )
+                            counts += 1
+                            others += int(x not in allcells[a, c] and Z > 0)
+        for d in range(1, 32):
+            for e in range(1, 32):
+                q = lcm(d, e)
+                for a in divs(gcd(d, e)):
+                    for m in divs(q):
+                        b, g = (gcd(m, d), gcd(m, e))
+                        _check(
+                            m * d * e * a <= b * lcm(a, g) * gcd(d, e) * q,
+                            "THM_SMOOTH_FLOW #2: m * d * e * a <= b * lcm(a, g) * gcd(d, e) * q",
+                        )
+                        equiv += 1
+        return True
+
+    _check(check_thm_smooth_flow(), "THM_SMOOTH_FLOW")
+
+    def check_thm_terminal_flow():
+        from collections import Counter
+        from fractions import Fraction as Q
+        from math import gcd
+
+        spectral = preimages = lift = 0
+        for V, N in CANONICAL_SETS.values():
+            for L in range(1, 17):
+                f = Counter((v * m for v in V for m in range(-L, L + 1) if m))
+                _check(
+                    sum((n * n for n in f.values()))
+                    <= 2 * L * len(V) * max(f.values(), default=1),
+                    "THM_TERMINAL_FLOW #1: sum((n * n for n in f.values())) <= 2 * L * len(V) * max(f.values(), de...",
+                )
+                _check(
+                    max(f.values(), default=1)
+                    <= max(
+                        1,
+                        max(
+                            (
+                                sum((abs(k) % m == 0 for m in range(1, L + 1)))
+                                for k in f
+                            ),
+                            default=1,
+                        ),
+                    ),
+                    "THM_TERMINAL_FLOW #2: max(f.values(), default=1) <= max(1, max((sum((abs(k) % m == 0 for m in...",
+                )
+                spectral += 1
+            for n in (15, 21, 37):
+                E = {
+                    i
+                    for i in range(n)
+                    if any((min(i * v % n, -i * v % n) * N <= n for v in V))
+                }
+                Z = {i for i in range(n) if (i * i + N) % 7 < 3}
+                for d in range(1, 17):
+                    left = sum((i // d in E and i % n in Z for i in range(n * d)))
+                    right = sum(((j * n + y) // d in E for y in Z for j in range(d)))
+                    _check(
+                        Q(left, n * d) * d == Q(right, n),
+                        "THM_TERMINAL_FLOW #3: Q(left, n * d) * d == Q(right, n)",
+                    )
+                    preimages += 1
+                    lift += right
+        return True
+
+    _check(check_thm_terminal_flow(), "THM_TERMINAL_FLOW")
+
+    def check_thm_rough_transfer():
+        from fractions import Fraction
+        from math import gcd, isqrt
+        from collections import defaultdict
+
+        nr = nq = no = 0
+        for V, N in CANONICAL_SETS.values():
+            for A in (2, 5, 9):
+                for u in range(141):
+                    qhits = defaultdict(set)
+                    for q in V:
+                        for r in range(A, 2 * A):
+                            a = (2 * q * r * u + 141) // 282
+                            if 6 * abs(q * r * u - 141 * a) > 141:
+                                continue
+                            s = Fraction(a, q * r)
+                            b = s.denominator
+                            _check(
+                                b // gcd(b, r) > 0 and q % (b // gcd(b, r)) == 0,
+                                "THM_ROUGH_TRANSFER #1: b // gcd(b, r) > 0 and q % (b // gcd(b, r)) == 0",
+                            )
+                            qhits[s].add(r)
+                            nr += 1
+                    for s, rs in qhits.items():
+                        b = s.denominator
+                        gs = {gcd(b, r) for r in rs}
+                        _check(
+                            min(gs) * len(rs) <= 2 * A * len(gs),
+                            "THM_ROUGH_TRANSFER #2: min(gs) * len(rs) <= 2 * A * len(gs)",
+                        )
+                        nq += 1
+        ps = [0] * 1000
+        for n in range(2, 1000):
+            if not ps[n]:
+                for j in range(n, 1000, n):
+                    ps[j] = n
+        for m in range(2, 1000):
+            for D in range(2, isqrt(m) + 1):
+                if not any((m % d == 0 for d in range(D, isqrt(m) + 1))):
+                    if D**4 > m:
+                        continue
+                    p = ps[m]
+                    _check(m // p < D, "THM_ROUGH_TRANSFER #3: m // p < D")
+                    no += 1
+        return True
+
+    _check(check_thm_rough_transfer(), "THM_ROUGH_TRANSFER")
+
+    def check_thm_rough_transfer_ap():
+        from fractions import Fraction
+        from math import gcd
+
+        ap = ay = ac = 0
+        for V, N in CANONICAL_SETS.values():
+            for a in V:
+                for g in range(1, 1 + min(a, 16)):
+                    d = gcd(a, g)
+                    v, h = (a // d, g // d)
+                    _check(gcd(v, h) == 1, "THM_ROUGH_TRANSFER AP #1: gcd(v, h) == 1")
+                    for A in (5, 9):
+                        E = max(1, v // (N * A))
+                        if 2 * (E + Fraction(h, A)) >= v:
+                            continue
+                        for s in range(1, min(E + 1, 50)):
+                            k = s * pow(v, -1, h) % h
+                            n = (v * k - s) // h
+                            _check(
+                                v * k - h * n == s,
+                                "THM_ROUGH_TRANSFER AP #2: v * k - h * n == s",
+                            )
+                            ap += 1
+                            for j in (-1, 0, 1):
+                                u = (
+                                    Fraction(k, h)
+                                    - Fraction(s, h * v)
+                                    + Fraction(j, A * v)
+                                )
+                                _check(
+                                    2 * abs(u * h - k) < 1
+                                    and abs(u * v - n) <= Fraction(1, A),
+                                    "THM_ROUGH_TRANSFER AP #3: 2 * abs(u * h - k) < 1 and abs(u * v - n) <= Fraction(1, A)",
+                                )
+                                ay += 1
+                            z = {Fraction(n + i * k, v + i * h) for i in range(N + 1)}
+                            _check(
+                                len(z) == N + 1,
+                                "THM_ROUGH_TRANSFER AP #4: len(z) == N + 1",
+                            )
+                            ac += len(z)
+        return True
+
+    _check(check_thm_rough_transfer_ap(), "THM_ROUGH_TRANSFER AP")
+
+    def check_thm_smooth_spectrum():
+        from collections import Counter
+
+        def fac(x):
+            fs = []
+            p = 2
+            while p * p <= x:
+                while x % p == 0:
+                    fs.append(p)
+                    x //= p
+                p += 1
+            return tuple(fs + ([x] if x > 1 else []))
+
+        tests = kids = leaves = 0
+        for V, N in CANONICAL_SETS.values():
+            for D in (2, 3, 5, 7, 11, 13):
+                for Z in [V, range(1, 10 * N + 21), {i * j for i in V for j in V}]:
+                    seq = {fac(x) for x in Z if max(fac(x), default=1) <= D}
+                    L = len(seq)
+                    if L < 2:
+                        continue
+                    k = max(map(len, seq))
+                    seq = {s + (1,) * (k + 1 - len(s)) for s in seq}
+                    pops = Counter((s[:i] for s in seq for i in range(k + 2)))
+                    for A in (2, 3, 5, 12, L):
+                        if A > L:
+                            continue
+                        child = Counter()
+                        for s in seq:
+                            i = next(
+                                (j for j in range(1, k + 2) if A * pops[s[:j]] <= L)
+                            )
+                            child[s[:i]] += 1
+                        _check(
+                            all((count * A <= L for count in child.values())),
+                            "THM_SMOOTH_SPECTRUM #1: all((count * A <= L for count in child.values()))",
+                        )
+                        _check(
+                            len(child) <= A * D * (k + 1),
+                            "THM_SMOOTH_SPECTRUM #2: len(child) <= A * D * (k + 1)",
+                        )
+                        keep = [
+                            count
+                            for count in child.values()
+                            if 2 * A * D * (k + 1) * count >= L
+                        ]
+                        _check(
+                            2 * sum(keep) >= L and 2 * len(keep) >= A,
+                            "THM_SMOOTH_SPECTRUM #3: 2 * sum(keep) >= L and 2 * len(keep) >= A",
+                        )
+                        tests += 1
+                        leaves += L
+                        kids += len(keep)
+        from collections import Counter
+        from fractions import Fraction
+
+        cnt = tot = 0
+        for V, N in CANONICAL_SETS.values():
+            for dy in (1, 2, 4, 8):
+                for G in (1, 2, 3, 5):
+                    D = 7
+                    rows = []
+                    for i in range(1, N + 1):
+                        s = {
+                            x for x in V if (x + i) % 5 and max(fac(x), default=1) <= D
+                        }
+                        rows.append(Fraction(len(s), dy))
+                    E = [x for x in rows if G <= x < 2 * G]
+                    _check(
+                        G * len(E) <= sum(E) <= 2 * G * len(E),
+                        "THM_SMOOTH_SPECTRUM #4: G * len(E) <= sum(E) <= 2 * G * len(E)",
+                    )
+                    cnt += 1
+                    tot += len(E)
+        return True
+
+    _check(check_thm_smooth_spectrum(), "THM_SMOOTH_SPECTRUM")
+
+    def check_thm_spectral_renewal():
+        from fractions import Fraction
+        from collections import Counter
+        from math import lcm
+
+        s = t = u = 0
+        for V, N in CANONICAL_SETS.values():
+            for A in range(1, 9):
+                J = lcm(*range(A, 2 * A))
+                X = 41
+                g = Counter()
+                intervals = {}
+                for k in range(X):
+                    e = A + V[k % len(V)] % A
+                    i = (V[-1 - k % len(V)] + k) % e
+                    L = (i * X + k) * (J // e)
+                    R = L + J // e
+                    _check(
+                        0 <= L < R <= J * X,
+                        "THM_SPECTRAL_RENEWAL #1: 0 <= L < R <= J * X",
+                    )
+                    _check(
+                        L * e == (i * X + k) * J and R * e == (i * X + k + 1) * J,
+                        "THM_SPECTRAL_RENEWAL #2: L * e == (i * X + k) * J and R * e == (i * X + k + 1) * J",
+                    )
+                    g[L, e] += 1
+                    intervals[k] = (L, R, e)
+                    s += 1
+                _check(
+                    max(g.values()) == 1,
+                    "THM_SPECTRAL_RENEWAL #3: max(g.values()) == 1",
+                )
+                _check(
+                    sum((e * (R - L) for L, R, e in intervals.values())) == X * J,
+                    "THM_SPECTRAL_RENEWAL #4: sum((e * (R - L) for L, R, e in intervals.values())) == X * J",
+                )
+                for e in range(A, 2 * A):
+                    pp = sorted(((L, R) for L, R, f in intervals.values() if f == e))
+                    _check(
+                        all((z <= v for (_, z), (v, _) in zip(pp, pp[1:]))),
+                        "THM_SPECTRAL_RENEWAL #5: all((z <= v for (_, z), (v, _) in zip(pp, pp[1:])))",
+                    )
+                    t += len(pp)
+                w = Counter((e * b for e in range(A, 2 * A) for b in V))
+                for m, n in w.items():
+                    _check(
+                        n <= sum((m % q == 0 for q in range(A, 2 * A))),
+                        "THM_SPECTRAL_RENEWAL #6: n <= sum((m % q == 0 for q in range(A, 2 * A)))",
+                    )
+                    u += 1
+        from fractions import Fraction
+        from math import gcd
+
+        pairs = levels = dh = 0
+        for V, N in CANONICAL_SETS.values():
+            for a in range(100):
+                for W in (4, 8, 16):
+                    cls = {}
+                    for v in V:
+                        n = (a * v + 50) // 100
+                        if W * abs(a * v - 100 * n) > 100:
+                            continue
+                        f = Fraction(n, v)
+                        cls.setdefault(f, set()).add(v)
+                    for f, vs in cls.items():
+                        c = len(vs)
+                        _check(
+                            all((v % f.denominator == 0 for v in vs)),
+                            "THM_SPECTRAL_RENEWAL #7: all((v % f.denominator == 0 for v in vs))",
+                        )
+                        _check(
+                            f.denominator * c <= max(vs),
+                            "THM_SPECTRAL_RENEWAL #8: f.denominator * c <= max(vs)",
+                        )
+                        _check(
+                            W * c * abs(Fraction(a, 100) * f.denominator - f.numerator)
+                            <= 1,
+                            "THM_SPECTRAL_RENEWAL #9: W * c * abs(Fraction(a, 100) * f.denominator - f.numerator) <= 1",
+                        )
+                        levels += 1
+                    pairs += len(cls) * (len(cls) - 1)
+        for T in range(4, 41):
+            for A in range(2, T):
+                for c in range(1, T):
+                    P = 5
+                    u = Fraction(T * P, A)
+                    m = 1 / u
+                    _check(
+                        m * (u / c**2) ** 2 == u / c**4,
+                        "THM_SPECTRAL_RENEWAL #10: m * (u / c ** 2) ** 2 == u / c ** 4",
+                    )
+                    _check(
+                        m * (u / c**2) ** 4 == u**3 / c**8,
+                        "THM_SPECTRAL_RENEWAL #11: m * (u / c ** 2) ** 4 == u ** 3 / c ** 8",
+                    )
+                    dh += 1
+        return True
+
+    _check(check_thm_spectral_renewal(), "THM_SPECTRAL_RENEWAL")
+    return True
+
+
+def _verify_atlas_shifts():
+    from collections import Counter
+    from fractions import Fraction as Q
+    from itertools import combinations, product
+    from math import gcd, lcm
+
+    def unit(v, p):
+        while v % p == 0:
+            v //= p
+        return v
+
+    low = high = over = 0
+    for p, P in [(2, 2), (2, 4), (3, 3), (3, 9), (5, 5)]:
+        for v, w in product(range(1, 11), repeat=2):
+            M = lcm(v, w)
+            D = lcm(P, M)
+            A = unit(v, p)
+            C = unit(w, p)
+            L = unit(M, p)
+            S = M // L
+            f = v // A
+            g = w // C
+            T = S // gcd(P, S)
+            observed = Counter()
+            for j, n, m in product(range(P), range(v), range(w)):
+                r = (m * (D // w) - n * (D // v) + j * (D // P)) % D
+                observed[r, gcd(n, A), gcd(m, C), gcd(n, f), gcd(m, g)] += 1
+            x = Counter()
+            y = Counter()
+            for n, m in product(range(A), range(C)):
+                x[(m * (D // w) - n * (D // v)) % L, gcd(n, A), gcd(m, C)] += 1
+            for n, m in product(range(f), range(g)):
+                y[(m * (D // w) - n * (D // v)) % T, gcd(n, f), gcd(m, g)] += 1
+            for (r, a, b, i, k), n in observed.items():
+                _check(
+                    n == x[r % L, a, b] * y[r % T, i, k],
+                    "n == x[r % L, a, b] * y[r % T, i, k]",
+                )
+                if S < P:
+                    low += 1
+                else:
+                    high += 1
+        for h in range(1, 9):
+            for V in combinations(range(1, 9), h):
+                A = set()
+                classes = {}
+                for v in V:
+                    X = {Q(n, v) for n in range(v)}
+                    if v // unit(v, p) < P:
+                        for x in X - A:
+                            classes.setdefault(x * P % 1, []).append(v)
+                    A |= X
+                for labels in classes.values():
+                    _check(len(labels) * (p - 1) < P, "len(labels) * (p - 1) < P")
+                    _check(
+                        len({v // unit(v, p) for v in labels}) == len(set(labels)),
+                        "len({v // unit(v, p) for v in labels}) == len(set(labels))",
+                    )
+                    over += 1
+    return (low, high, over)
+
+
+def _verify_atlas_switch():
+    from itertools import product
+    from math import gcd
+
+    cases = back = values = 0
+    for p, q in [(7, 5), (11, 5), (11, 7), (13, 11)]:
+        for e, f in product(range(2), repeat=2):
+            d = p**e * q**f
+            for a, b in product(range(1, 5), repeat=2):
+                if gcd(a, b) > 1:
+                    continue
+                for s in (1, 3, 4):
+                    v = d * a * s
+                    w = d * b * s
+                    for n, m in product(range(1, 12), repeat=2):
+                        D = a * m - b * n
+                        if D % q or not D % (q * q) or (not D % p):
+                            continue
+                        ngood = 0
+                        passing = 0
+                        for j in range(p * q * q):
+                            x = p * n + a * s * j
+                            y = p * m + b * s * j
+                            if x % q or y % q:
+                                continue
+                            passing += 1
+                            x //= q
+                            y //= q
+                            _check(
+                                a * y - b * x == p * (D // q),
+                                "a * y - b * x == p * (D // q)",
+                            )
+                            if gcd(p * q, x * y) == 1:
+                                ngood += 1
+                                _check(
+                                    gcd(n, v) % gcd(x, v) == 0
+                                    and gcd(m, w) % gcd(y, w) == 0,
+                                    "gcd(n, v) % gcd(x, v) == 0 and gcd(m, w) % gcd(y, w) == 0",
+                                )
+                        _check(
+                            passing == p * q and ngood == p * q - q - 2 * p + 2,
+                            "passing == p * q and ngood == p * q - q - 2 * p + 2",
+                        )
+                        cases += 1
+                        back += ngood
+                        _check(
+                            sum(
+                                (q * n - a * s * j) % p == (q * m - b * s * j) % p == 0
+                                for j in range(p)
+                            )
+                            <= 1,
+                            "sum(((q * n - a * s * j) % p == (q * m - b * s * j) % p == 0 for j in range(p))) <= 1",
+                        )
+                        values += 1
+    return (cases, back, values)
+
+
+def _verify_atlas_rank():
+    from collections import Counter
+    from fractions import Fraction as Q
+    from itertools import chain, combinations
+
+    samples = chain(
+        (V for n in range(1, 9) for V in combinations(range(1, 9), n)),
+        [
+            tuple(sorted(v))
+            for v, N in CANONICAL_SETS.values()
+            if len(v) < 32 and max(v) < 100
+        ],
+        [(1, 2, 4, 8, 16, 32), (2, 3, 6, 12, 24, 48, 72)],
+    )
+    cases = bad = shift = push = 0
+    for V in samples:
+        K = exact_k_eff(V)
+        for r in range(1, 4):
+            R = 0
+            for v in V:
+
+                def A(j, m, v=v, V=V, r=r):
+                    P = tuple(
+                        (w, w * j // v % m) for w in V if w < v and w * j % v == 0
+                    )
+                    return (j % m, P) if len(P) < r else None
+
+                numer = sum(A(j, 1) is not None for j in range(v))
+                R += Q(numer, v)
+                for m, p in [(1, 2), (2, 3), (2, 5), (3, 7), (4, 5)]:
+                    L = v
+                    while L % p == 0:
+                        L //= p
+                    w = v // L
+                    sig = [A(j, m) for j in range(v * m)]
+                    if w == 1:
+                        continue
+                    for d in range(1, p):
+                        t = w // p
+                        while t:
+                            diff = binary = 0
+                            for j in range(v * m):
+                                k = (j + d * m * L * t) % (m * v)
+                                if sig[j] != sig[k]:
+                                    binary += 1
+                                    diff += (sig[j] is not None) + (sig[k] is not None)
+                            _check(
+                                (p - 1) * binary <= 2 * m * numer,
+                                "(p - 1) * binary <= 2 * m * numer",
+                            )
+                            _check(
+                                (p - 1) * diff <= 4 * m * numer,
+                                "(p - 1) * diff <= 4 * m * numer",
+                            )
+                            bad += diff > 0
+                            shift += 1
+                            t //= p
+                    _check(
+                        Counter(((j % (m * L), e) for j, e in enumerate(sig)))
+                        == Counter(((j * p % (m * L), e) for j, e in enumerate(sig))),
+                        "Counter(((j % (m * L), e) for j, e in enumerate(sig))) == Counter(((j * p % (m * L), e) for j, e in enumerate(sig)))",
+                    )
+                    push += 1
+            _check(R <= r * K and (r > 1 or R == K), "R <= r * K and (r > 1 or R == K)")
+            cases += 1
+    return (cases, bad, shift, push)
+
+
+def _verify_ranked_gates():
+    import math
+    from fractions import Fraction as F
+
+    gates = [
+        (-F(3, 2), F(7, 3), 4, F(1)),
+        (F(2, 3), F(-4, 5), 3, F(1, 2)),
+        (F(1, 2), F(0), 3, F(2)),
+    ]
+    D = math.lcm(
+        *(x.denominator for q, b, d, R in gates for x in (b / q, 1 / (d * abs(q))))
+    )
+    cs = [(int(D / (d * abs(q))), int(D * b / q)) for q, b, d, R in gates]
+    num = ranked = 0
+    for W in [(1, 2, 3, 6), (1, 5, 10, 15, 20), (3, 4, 6, 12, 24), (7, 10, 11, 15)]:
+        for v in W:
+            for h in range(-100, 101):
+                for x in [F(0), F(D, 3), F(3 * D, 4), F(D)]:
+                    for (c, a), (q, b, d, R) in zip(cs, gates, strict=True):
+                        direct = [
+                            w
+                            for w in W
+                            if w <= v
+                            and (d * (q * F(h * w, D * v) - b * w)).denominator == 1
+                            and (abs(q * x * w) <= D * R * v)
+                        ]
+                        local = [
+                            w
+                            for w in W
+                            if w <= v
+                            and w * h % v == 0
+                            and ((w * h // v - a * w) % c == 0)
+                            and (abs(q * x * w) <= D * R * v)
+                        ]
+                        _check(direct == local, "direct == local")
+                        num += 1
+                        if v in direct:
+                            m = (h - a * v) // c
+                            _check(
+                                direct == [w for w in W if w <= v and w * m % v == 0],
+                                "direct == [w for w in W if w <= v and w * m % v == 0]",
+                            )
+                            ranked += 1
+    return D, num, ranked
+
+
+def _verify_internal_atlas():
+    """Effective sizes of intersecting charts and their tails."""
+    from fractions import Fraction as Q
+    from functools import cache
+    from itertools import combinations
+    from math import gcd
+
+    @cache
+    def win(V):
+        d = {}
+        for v in V:
+            for j in range(v):
+                d.setdefault(Q(j, v), Q(1, v))
+        if V:
+            _check(sum(d.values()) == exact_k_eff(V), "internal winner sum")
+        return d
+
+    labels = list(range(1, 11))
+    cuts = incidence = 0
+    for L in range(1, 7):
+        for V in combinations(labels, L):
+            all0 = win(V)
+            M = sum(all0.values())
+            for cut in (2, 3, 4, 6):
+                left = tuple(v for v in V if (v // gcd(v, cut)) <= 3)
+                right = tuple(v for v in V if v not in left)
+                D = win(left)
+                B = win(right)
+                overlap = sum((min(D[c], B[c]) for c in D.keys() & B.keys()), Q(0))
+                _check(
+                    M + overlap == sum(D.values()) + sum(B.values()), "aperture union"
+                )
+                _check(
+                    max(sum(D.values()), sum(B.values())) <= M, "internal monotonicity"
+                )
+                cuts += 1
+                incidence += len(D.keys() & B.keys())
+    return cuts, incidence
+
+
+def verify_ranked_atlas():
+    return (
+        _verify_atlas_shifts(),
+        _verify_atlas_switch(),
+        _verify_atlas_rank(),
+        _verify_ranked_gates(),
+        _verify_internal_atlas(),
+    )
+
+
 def run_extended_checks():
     """Long exact replays run by native/test_regressions.py and CI."""
+    _check(verify_ranked_atlas() == ((33580, 13804, 11673), (7536, 309504, 7536), (798, 9297, 10836, 3879), (90, 43416, 953), (3388, 6676)), "Ranked charts and uniform square tails")
+    _check(verify_intermediate_triangles(), "Dense triangles and spectral renewal")
     _check(verify_witt_barriers(), "Witt profiles, finite barriers and counterexamples")
     _check(verify_dual_branches(), "Dual relations, near-extremal families and digit tests")
     _check(verify_torus_spectra(), "Codimension spectra, apex moments and prime reductions")

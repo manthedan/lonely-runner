@@ -1797,6 +1797,182 @@ objects:
     status: "double_audited"
     source: "native/blueprints/FALSE_PROJECTION_TAIL.md Steps 1–5"
 
+  - id: OBJ_DET_DELTA
+    kind: "proto_definition"
+    symbol: "J_d, a, W, h"
+    definition: "On primitive rational directions let n=det(x,y), K_{p^j}=1_{p^j|n}−1_{p^{j−1}|n}/(p+1_{j=1}), product K_d. In a common class at every p≤P0 put J_d=K_d prod_{p∥d,p≤P0}(1−1/p²). With w(t)=t²exp(−|t|), a(t)=sum_{j≥1}w(jt)/j for t>0 and W(t)=sum_{j≥1}w(t/j)/j, put h=1−W."
+    invariants: ["J_d is PSD","h is positive definite on R","sum_{q≥1} c_q(n)(a(q/Q)−W(n/(qQ)))/q = 1_{n=0} sum_{r≥1} w(r/Q)"]
+    status: "audited"
+    source: "native/blueprints/THM_DET_DELTA.md"
+
+  - id: OBJ_DENSE_CONDUCTOR
+    kind: "proto_definition"
+    symbol: "S_{q,>R}"
+    definition: "For each modulus q let S_q count finite primitive directions modulo q and ν_q=#P_q. Lift the primitive projector P_d S_d from each d|q. The tail S_{q,>R}=sum_{d|q,d>R}(ν_d/ν_q)P_d S_d."
+    invariants: ["S_q=sum_{d|q}(ν_d/ν_q)P_d S_d, orthogonal","The same truncation handles every adaptive direction score simultaneously at dense intermediate triangle samples"]
+    status: "audited"
+    source: "native/blueprints/THM_DENSE_CONDUCTOR.md"
+
+  - id: OBJ_BRANCH_SQUARE
+    kind: "proto_definition"
+    symbol: "T,Y,W,Z,P,J,J′"
+    definition: "For polynomial N-scales K,X,H,M with N^c≤H≤M and KM/X≤N^{-c}, let D=prod D_i=N^{o(1)}→∞. All D_i≥2 beat every polynomial divisor count, i.e. max_{a≤N^C} τ(a)=(min D_i)^{o(1)} for each fixed C. P=(p_i) has one prime in [D_i,2D_i] from each of disjoint pools. At each T among K samples spaced 1/X, take L distinct d=prod p_i and H distinct integers m∼M. Y,W,Z bin dT,mT,dmT at mesh D/X,M/X,DM/X. J,J′ record branches from T to Y and W to Z modulo each p_i. Every size, bound and mesh permits D^{o(1)} factors."
+    invariants: ["Ascending labels d use disjoint primes","J′=mJ+I at each prime, I the branch from Y to Z","Assignment cost on T is sup covered/(K+sum qU) over finite unions of families of radius U/X about all fractions with denominator q, q,U≥1"]
+    status: "audited"
+    source: "native/blueprints/THM_BRANCH_TRANSPORT.md"
+
+  - id: OBJ_PRIME_LIFT_CUBIC
+    kind: "proto_definition"
+    symbol: "F, E, I_b, A_X"
+    definition: "M≥2; P a set of J≥1 distinct primes in [M,2M], q>2M prime, X>4Mq. For a K-subset S of nonzero residues mod q let E be the union of radius 1/X arcs about S/q. Put F(z)=sum_{p∈P}1_E(pz), I_b={p∈P:p b mod q∈S}. A_X is the supremum of counts of S/q covered by families of arcs about all fractions of each denominator a with radius U/X (U≥1), divided by K+sum aU."
+    invariants: ["Each z with F≥2 belongs to a unique branch b/q","Multiplicity on that branch is measured by I_b"]
+    status: "audited"
+    source: "native/blueprints/BARRIER_GRID_CUBIC.md"
+
+  - id: OBJ_GRID_STRIP
+    kind: "proto_definition"
+    symbol: "S_b(q,U)"
+    definition: "Use N→∞, X=Nh², q≥1 integer, b|q, h,M,U≥1, q,h,M,U all polynomial in N, D=N^{o(1)}≥1, at most N positive integers V⊂[Nh/2,Nh]. S_b is the sum over a mod q of Lebesgue measure in |u|≤U where at least N/(MD) labels v∈V with gcd(v,q)=b satisfy ||v(a/q+u/X)||≤D/h."
+    invariants: ["Counting all branches with multiplicity majorizes X times occupied circle measure","Separate d=gcd(m,q/b) before projecting simultaneous congruences and product logarithms to the unit group mod q/(bd) times Z"]
+    status: "audited"
+    source: "native/blueprints/THM_GRID_STRIPS.md"
+
+  - id: OBJ_LIFT_CANCELLATION
+    kind: "proto_definition"
+    symbol: "c, B_{m,j}, λ"
+    definition: "Fix L>1 and ε>0. N→∞, 1≤M≤N^{1−ε}, 1≤H≤N^L, N^ε≤A≤N^L, T=N/M, σ=1/(T A²), Y=NH. At most N distinct positive integer labels in [Y/2,Y]. A scale λ≥1 is admissible if on measure ≳σ/λ² modulo one, t has a reduced approximant a/q with q≤N^L and q|qt−a|≲A/(Hλ), and a selected list of ≈_*T hits |vt−n|≲1/(AMλ) at distinct centers n/v, gcd(v,n)≲1. Choices measurable with real lifts. Bounds permit uniform N^{o(1)} factors. For j mod m put c=gcd(m,a+jq) and B_{m,j}=number of selected hits with m|n+jv."
+    invariants: ["den((a/q+j)/m)=qm/c","c divides qn−av on every successful hit","Dividing a whole congruence class by c tightens both angular and hit windows by c"]
+    status: "audited"
+    source: "native/blueprints/THM_RATIONAL_RENEWAL.md"
+
+  - id: OBJ_CONTACT_SPECTRUM
+    kind: "proto_definition"
+    symbol: "U_v, L_v(k), J"
+    definition: "L>1, 0<ε<1/4, N→∞, 1≤H≤N^L. Fix labels V of at most N distinct positive integers v∈[NH/2,NH]. A sample uses N^ε≤T≤N, M=N/T, A≥N^ε and σ=1/(TA²). On a set E of circle measure ≳σ take measurable lists S_t of ≈_*T hits |vt−n|≲1/(MA) at distinct centers n/v with gcd(v,n)≲1. All bounds permit N^{o(1)} losses. U_v is the set of residues n mod v used at v, J=MH/A and L_v(k) counts m∈[D,2D) with mk mod v∈U_v and gcd(mk,v)≤G for a subpower G."
+    invariants: ["Sum_v |U_v| ≲ N J","A common lifted hit at (t+j)/m maps its numerator k to mk mod v"]
+    status: "audited"
+    source: "native/blueprints/THM_CONTACT_ENERGY.md"
+
+  - id: OBJ_MARKED_PAIR_SAMPLE
+    kind: "proto_definition"
+    symbol: "g,G,R,Q,L_{q,j}"
+    definition: "N→∞, 1≤h≤√N, A=N^{a+o(1)}≤h, a>0, M=h/A, T=N/M, σ=1/(TA²). Let V⊂[Nh/2,Nh] have at most N positive integers. On measure ≳σ assume ≳T hits at radius ≲1/h after deleting all hits of one most populated center. Exclude on every subsequence any centered integral progression {bx+cy: |x|≤I, |y|≤J}, (2I+1)(2J+1)≲N containing ≳N labels. Bounds permit N^{o(1)} factors. Divide multiples of g by g with the same high-hit property at maximal limiting exponent of g. Fix 0<γ<a, B=N^γ, R=M B/g, Q=T/B."
+    invariants: ["At a prime p of [R,2R), a pair whose determinant is divisible by p determines a common lift through q=absolute determinant/p after dividing the remaining exact pair gcd G","The lifted determinant is exactly plus or minus p"]
+    status: "audited"
+    source: "native/blueprints/THM_PRIME_NORMAL_SAMPLE.md"
+
+  - id: OBJ_ANGULAR_FLOOR
+    kind: "proto_definition"
+    symbol: "λ"
+    definition: "For a sequence of lists V⊂[Nh/2,Nh] as in OBJ_MARKED_PAIR_SAMPLE, take λ the infimum over subsequences of the limiting exponent log_N(W/D), 1≤W≤h, N^ε≤D≤W for some fixed ε>0, subject to ≥ND/W hits at width 1/W after deletion of all hits at a most populated center on measure ≥W/(N D³), with uniform subpower slack in all three sample bounds."
+    invariants: ["The full-scale sample gives λ≤[h/A]","Pullback to an original list from a rescaled list of its multiples preserves the lower bound on surviving hits"]
+    status: "audited"
+    source: "native/blueprints/THM_AMPLITUDE_DESCENT.md"
+
+  - id: OBJ_PROJECTION_PACKET
+    kind: "proto_definition"
+    symbol: "A,W,T,X,K,E"
+    definition: "Polynomial 1≤A≤W, Y≥1, with [A]>0. At most N labels in [Y/2,Y]. Put T=NA/W, σ=1/(T A²), X=YW, K=Xσ. Say W occurs if on measure ≳σ there are ≳T hits at width ≲1/W after deleting all hits at a most populated center. Require occurrence and minimal limiting exponent of W among occurrences on subsequences with A unchanged. Let E be a union of ≈_* K cells of mesh ≍1/X, each meeting this event. Bounds allow subpower losses."
+    invariants: ["For any q,U≥1 at most ≲qU/A cell representatives are within U/X of the q-grid","A near-full preimage count over B multipliers of size B forces occurrence with W reduced by B up to subpower factors"]
+    status: "audited"
+    source: "native/blueprints/THM_PROJECTION_PACKET.md"
+
+  - id: OBJ_POOLED_CONDUCTORS
+    kind: "proto_definition"
+    symbol: "H,S_v(χ),I_v(χ)"
+    definition: "At polynomial Y,D,X≥1 take one trigonometric polynomial H of degree ≤X. For characters χ modulo v≈_*Y extended by zero off units, let S_v(χ)=sum_{n mod v} H(n/v)χ(n) and I_v(χ)=sum_{D≤m<2D}χ(m). Group by primitive conductor f|v, allowing noncoprime complementary divisors. Fourier convention e(t)=exp(2πit)."
+    invariants: ["For f>1 the induced sum uses no zero Fourier coefficient","For angular samples the test can simultaneously majorize all participating fractions after dividing numerator and denominator by common subpower gcds"]
+    status: "audited"
+    source: "native/blueprints/THM_POOLED_CONDUCTORS.md"
+
+  - id: OBJ_PROJECTED_ROW
+    kind: "proto_definition"
+    symbol: "E, d(t), B"
+    definition: "N→∞ with polynomial scales Y=Nh, h≥1, N^ε≤M≤N^{1/2−ε}, A≥N^ε, W=M A, X=Y W. At most N distinct integers V in [Y/2,Y]. E consists of times with ≳N/M hits |vt−n|≲1/W surviving deletion of all hits at one most populated center. Optional comparison list B consists of ≤N distinct integers in [1,Y] tested at d(t)t for a moving integer P≤d(t)<2P and 1≤P≤M."
+    invariants: ["Subpower tolerances are uniform","The assignment cost h M² allows A times the natural number X M/(N A²) of occupied cells","An assigned strip uses any integer numerator, q≥1 integral and U≥1"]
+    status: "audited"
+    source: "native/blueprints/THM_RAW_COLLAPSE.md"
+
+  - id: OBJ_MARKED_FLOW
+    kind: "proto_definition"
+    symbol: "I, R_b(y)"
+    definition: "N→∞, ε>0. V and B arbitrary lists of at most N distinct polynomial-size positive integer labels each. Polynomial P≥1, W≥A≥N^ε, T=NA/W≥N^ε, σ=1/(T A²), μ=NP/W. E times with ≳T hits of V at distinct centers in width ≲1/W. X_B counts hits on B at width U P/W, 1≤U≲1. I integrates the number of marked d per t. R_b counts marked preimages of y=dt using labels with gcd(v,d)=b."
+    invariants: ["A projected pair after division by b costs up to b inverse digits","Integrated squared surviving counts on V_b compensate this multiplicity","Power-band comparisons use one common subpower envelope"]
+    status: "audited"
+    source: "native/blueprints/THM_MARKED_FLOW.md"
+
+  - id: OBJ_PRIME_FLOW
+    kind: "proto_definition"
+    symbol: "J_p, r, F"
+    definition: "In OBJ_MARKED_FLOW with V⊂[1,Nh], h≥1 polynomial, mark only primes p∼P. At y retain the marked digits j for t=(y+j)/p giving ≳T distinct centers on labels v coprime to p. J_p consists of their directions [1:−j] modulo p. For a primitive integer point x define r(x)=∑1_{J_p}(x mod p), F(x) the ordered distinct k-fold moment of 1_{J_p}−|J_p|/(p+1)."
+    invariants: ["At one projected time there are few distinct centers even when a largest center has many hits","The tensor summands of F have full conductor","k is fixed before choosing N"]
+    status: "audited"
+    source: "native/blueprints/THM_PRIME_FLOW.md"
+
+  - id: OBJ_DIVISOR_FLOW
+    kind: "proto_definition"
+    symbol: "n_a(c), G(a,c)"
+    definition: "N→∞ and polynomial parameters. U pairwise nonparallel primitive integer points in a centered ellipse of area V. A branch (d,j) is a modulus d and a projective direction j modulo d. Write n_a(c) for the point count in direction c modulo a and G(a,c)=a n_a(c)/U for its gain. Refinement means a|d and j reduces to c."
+    invariants: ["A point paired with any second point witnesses only a divisor number of directions","Dividing out a common branch replaces the determinant by its quotient and preserves primitivity","Exact conductors on products are evaluated on the lcm, allowing prime powers"]
+    status: "audited"
+    source: "native/blueprints/THM_DIVISOR_FLOW.md"
+
+  - id: OBJ_SHARED_PREFIX
+    kind: "proto_definition"
+    symbol: "s, H, q"
+    definition: "In OBJ_DIVISOR_FLOW, count compatible ordered tuples of branches by incidences on a common point. A chosen common prefix is a divisor a and direction mod a selected on the first two branches. Regroup by their exact gcd s and common direction c mod s with H=n_s(c), and put q=lcm of all tuple moduli."
+    invariants: ["Modulus products grow by a prescribed fractional step via the shared prefix","The second branch uses lcm-weighted divisor tests even at a point outside its prefix","The scale of s is selected by incidence mass rather than by assuming coprimality"]
+    status: "audited"
+    source: "native/blueprints/THM_SMOOTH_FLOW.md"
+
+  - id: OBJ_TERMINAL_FLOW
+    kind: "proto_definition"
+    symbol: "Z, I"
+    definition: "Use OBJ_MARKED_FLOW with 1≤P≲W but no comparison list. Take polynomial A′≳1, T′=μA′, σ′=1/(T′A′²). Mark an arbitrary measurable set of pairs (t,d) with t∈E, d∼P integral and dt∈Z mod 1 for one common measurable Z of measure ≲σ′. I integrates the mark count on E."
+    invariants: ["No hit assumption on Z","Subpower and constant thresholds at the terminal point are allowed","At saturation the inverse sample has the original excess exponent"]
+    status: "audited"
+    source: "native/blueprints/THM_TERMINAL_FLOW.md"
+
+  - id: OBJ_ROUGH_TRANSFER
+    kind: "proto_definition"
+    symbol: "V, E, F, r"
+    definition: "Use OBJ_TERMINAL_FLOW data at minimal [W] for saturation with fixed [A]>0, V₀=V in [Nh/2,Nh], h≥1, M=W/A≥N^ε, hW,M²≤N^{1−ε} for fixed ε>0, |E|≳σ=M/(NA²). Let F(y)=N^{-1}∑_{w∈B} c_w exp(2π i w y) for any set B of at most N positive labels ≤Nh and subpower coefficients. Test all r∈[A/C,CA] for C≥1 subpower."
+    invariants: ["One common time set E independent of r","Rational assignment exclusions persist at projected scale NhM","No progression or energy hypothesis"]
+    status: "audited"
+    source: "native/blueprints/THM_ROUGH_TRANSFER.md"
+
+  - id: OBJ_SMOOTH_SPECTRUM
+    kind: "proto_definition"
+    symbol: "P⁺(m), d"
+    definition: "Use OBJ_ROUGH_TRANSFER without the minimality requirement. Test F(mt) directly at original times t∈E and 1≤m≤CW with largest prime divisor P⁺(m)≤N^θ, including 1. For a fixed list of L multipliers let d be the product along the first prefix of the ordered prime factors whose population after padding with ones is at most L/min(H,L), H the total amplitude scale."
+    invariants: ["Every leaf has a unique first prefix at min(H,L)>1","Distinct first prefixes have distinct products","Subpower prime factors allow a subpower overshoot at the threshold"]
+    status: "audited"
+    source: "native/blueprints/THM_SMOOTH_SPECTRUM.md"
+
+  - id: OBJ_SPECTRAL_RENEWAL
+    kind: "proto_definition"
+    symbol: "E, S_Q"
+    definition: "Fix ε>0; h,M≥1, A≥N^ε, W=AM with W,M²,hM≤N^{1−ε}. V⊂[Nh/2,Nh] has ≤N distinct integer labels. Assume ≳T=N/M hits at radius ≲1/W remaining after deleting one largest center on E. Define σ=M/(NA²). Use F from OBJ_ROUGH_TRANSFER on any comparison B, with none of the other hypotheses of that object. S_Q(t) sums |F(mt)| for 1≤m≤CQ and largest prime factor ≤D, including m=1, C≥1 subpower."
+    invariants: ["Repetitions away from the deleted center are allowed","Smaller scales preserve both the excess exponent and the cutoff D","The time set E may have arbitrarily small measure"]
+    status: "audited"
+    source: "native/blueprints/THM_SPECTRAL_RENEWAL.md"
+
+  - id: OBJ_ESCAPE_SWITCH
+    kind: "proto_definition"
+    symbol: "Δ_L"
+    definition: "Ordered distinct-hit pair intensity on events of diverging local count in a single speed band, marked at each prime by two valuation type indices (one per label) or a residual symbol, and capped determinant valuation on common heavy levels."
+    invariants: ["Total mass bounded by one-window mean under weighted separation","Complete prime-power shift projection separates two valuation ranges","On equal levels an affine p/q switch preserves both downward masks with positive density"]
+    status: "double_audited"
+    source: "native/blueprints/THM_EFFECTIVE_SQUARES.md Steps 4–12"
+
+  - id: OBJ_RANKED_PACKET
+    kind: "proto_definition"
+    symbol: "P(q,b,d,R;r)"
+    definition: "At a common center −n/v keep the first r speeds in increasing order separately in each gate |qN(vt+n)|≤R and qn−bv in d^{-1}Zhat, including all coordinates, colors, and joint identifications and order. Take the inverse limit over finite families and ranks."
+    invariants: ["Countable gate projections","Finite ranks even if raw intensity diverges","Rational affine changes permute the gates","Real dilation of packet intensity has inverse degree one"]
+    status: "double_audited"
+    source: "native/blueprints/THM_RANKED_PREFIX.md Steps 1–5 and native/blueprints/THM_RANKED_ATLAS.md Steps 7–9"
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set

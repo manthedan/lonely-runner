@@ -20,6 +20,11 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "recurrence-weight/check.py": ([], [
+        "tree sum 2748221366151256075/1566788056329177 trees 46233 ties 273",
+        "shapes 1013 nonmonotone 744 branched 34",
+        "counts 1728 weight tests 187270 tight second bounds 5130",
+    ]),
     "real-hulls/check.py": ([], [
         "module paths, cocycles, congruences 183 1098 3294",
         "laws, prefix identities, maximal bounds 254 8128 1016",

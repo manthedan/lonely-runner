@@ -20,6 +20,31 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "phase-spans/check.py": ([], [
+        "profiles, weighted tests, joint tails 30030 192 639",
+        "patterns, disjoint choices 4224 10904",
+        "rows, pairings, extensions, zero witnesses 1250 47670 16266 2210",
+        "scaled frequencies 5832",
+    ]),
+    "phase-lists/check.py": ([], [
+        "local patterns, matches 8064 162816",
+        "profiles, gaps, overlaps, branches 32 2240 12 205756",
+        "repeated rows, marked primes, excluded users 28665 21206 16452",
+        "averaged tests, shift choices 27 1512",
+        "conditional chains, reference tails 96 22",
+    ]),
+    "prime-swap/check.py": ([], [
+        "blocks 5550 150",
+        "interchange 990 8670 510",
+        "Euler coefficients 130 32768",
+        "Fourier signs 134067 3123",
+    ]),
+    "prime-prefixes/check.py": ([], [
+        "lowering bounds and factors 960 4800",
+        "capped exponents and mesh cancellations 5524 20150",
+        "paths, cells and first crossings 729 29160 6180",
+        "sampling inequalities 972",
+    ]),
     "fixed-margin/check.py": ([], [
         "branches 9801 156816 1452",
         "lifts 3270 6268 9810 1947",

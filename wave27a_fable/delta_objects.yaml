@@ -1,0 +1,58 @@
+# Wave 27A delta. Merge the two lists into the matching sections of native/objects.yaml.
+objects:
+  - id: OBJ_W27A_KERNEL_EXCESS
+    kind: proto_definition
+    symbol: "E_phi(v), U_w, annihilator kernel"
+    definition: "For 0<d<1/2, a probability density phi on an interval of length W and a positive integer v, E_phi(v) = sup_x phi(B_v(d)-x) - 2d with B_v(d)={t : ||vt||<d}. U_w is the uniform density on an interval of length w. The annihilator kernel of a finite set F with sum_{v in F} 1/v <= W is the convolution of the U_{1/v}, v in F, with U_{W - sum 1/v}."
+    invariants:
+      - "If phi is supported in a component of G_d(S) and sum_{v in F} (2d + E_phi(v)) < 1 then L(S u F) > d."
+      - "E_phi(v) >= 0, and E_{phi*nu}(v) <= E_phi(v) for every probability measure nu. E_phi(v)=0 when phi has a factor U_{j/v} with j a positive integer."
+      - "Uniform: E <= 2d(1-2d)/(vW). Fejer: E <= 2d(1-2d)/(vW)^2. Order m B-spline: E <= 4d*zeta(m)*(m/(pi*vW))^m."
+    status: proved_unaudited
+    source: "Wave 27A wave27a_fable/blueprint.md N2, Steps 01-08; verify.py kernel_mass, excess1, excess2"
+
+  - id: OBJ_W27A_PHI_ALPHA
+    kind: proto_definition
+    symbol: "Phi_alpha(m), Phi(m)"
+    definition: "Phi_alpha(m) = inf over m-sets U of positive integers of W_{alpha/m}(U)*max U, with W_d as in OBJ_W16B_GOOD_SET. Phi(m) is the same infimum at the half threshold d=1/(2m+1), the smallest d at which an m-set can serve as the slow part of a k-set with 2s/(k+1)<1."
+    invariants:
+      - "Dilation invariant. W_d decreases in d, so Phi_alpha(m) >= Phi(m) for alpha <= m/(2m+1)."
+      - "Phi_alpha(m) >= (1-2alpha)/m and Phi(m) >= (22m+211)/(200m(2m+1)). Under LRC Phi(m) >= 2m/((m+1)(2m+1))."
+      - "Phi(m) <= 2/sqrt(m) for m>=16, by the two-block family."
+    status: open_investigation
+    source: "Wave 27A wave27a_fable/blueprint.md N3, Steps 14-23; verify.py q2_table, q2_family"
+
+  - id: OBJ_W27A_GAMMA1
+    kind: proto_definition
+    symbol: "Gamma_1(F)"
+    definition: "For a finite set F of positive integers, Gamma_1(F) = sum over ordered pairs (v,v') in F x F of min(F)/lcm(v,v')."
+    invariants:
+      - "sum_{v in F} min(F)/v <= Gamma_1(F) <= |F|^2, and Gamma_1(F) <= sum gcd(v,v')/sqrt(v v')."
+      - "Gamma_1(F) <= 2|F| for pairwise coprime F with min F >= |F|. Gamma_1(g*[200]) < 67 for every g."
+      - "It is the only arithmetic input of the multi-interval criterion THM_W27A_PARSEVAL_MULTI."
+    status: proved_unaudited
+    source: "Wave 27A wave27a_fable/blueprint.md N4, Steps 25-27; verify.py gamma1, q2_parseval"
+
+counterexamples:
+  - id: EX_W27A_TWO_BLOCK
+    kind: family
+    definition: "U_{m,j} = [1,j] u [m+1, 2m-j] for m>=4j>=4, at d=1/(2m+1). Wave 27A blueprint.md Steps 16-22."
+    properties:
+      - "[2/(2m+1), (2-d)/(2m-j)] is a component, so W_d*max >= (2j+1)/(2m+1)."
+      - "With j=floor(sqrt(m)): W_d*max = (2j+1)/(2m+1) for m=16, 25, 36, 49, 64, 81, 100, 144, 196, 256, e.g. 7/67 at m=100 and 11/171 at m=256."
+      - "W_d*max < 2/sqrt(m) for m>=16. Search data: for j below about 0.9*sqrt(m) the widest component sits near a/(j+1) and has W*max about 1/(j+1)."
+      - "For alpha<1/2 the analogous block below m/alpha keeps a component with W*max about (1-2alpha)/(1-alpha)."
+
+  - id: EX_W27A_SMALL_EXTREMALS
+    kind: finite_family
+    definition: "Minimisers of W_{1/(2m+1)}(U)*max U over gcd-1 m-subsets of [1,N]: {1,2} (N=40), {1,3,4} (N=30), {1,4,5,6} (N=26), {1,3,4,5,7} (N=20), {1,4,7,9,10,11} (N=17). Wave 27A blueprint.md Step 15."
+    properties:
+      - "Values 2/5, 1/3, 3/10, 3/11, 31/130. {1,4,5,6,7} and {1,6,7,8,9} also attain 3/11."
+      - "[m] gives m/(2m+1), which is not minimal for m>=3."
+      - "Annealed upper bounds, replayed in verify.py SEARCHED: 145/663 at {1,2,9,11,12,13,14,15}, 11/57 at {1,2,3,7,9,11,12,13,15}, 5/29 at a 14-set, 41/344 at a 21-set. Each lies between 0.54/sqrt(m) and 0.65/sqrt(m) and below the two-block value."
+
+  - id: EX_W27A_UNORDERED_SLOW
+    kind: finite_set
+    definition: "V={1,2,25,30} split as S={1,2,30}, F={25}, d=1/5. Wave 27A blueprint.md Step 13."
+    properties:
+      - "W_{1/5}(S)=1/50 and 25*W=1/2>2d, so THM_W27A_SINGLE_GAP gives L(V)>1/5 although 25<max S."

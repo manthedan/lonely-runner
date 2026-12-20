@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Wave 16B Phase 1 + Phase 2 exact replay. Exits 0 iff every check passes. Writes nothing.
+# Wave 16B Phase 1 + Phase 2 + Phase 3 exact replay. Exits 0 iff every check passes. Writes nothing.
 set -euo pipefail
 cd "$(dirname "$0")"
 export PYTHONDONTWRITEBYTECODE=1
@@ -13,6 +13,9 @@ python3 -O -B verify.py
 echo "== 2b Wave 16B Phase 2 exact checks (int/Fraction only) =="
 python3 -O -B verify_phase2.py
 
+echo "== 2c Wave 16B Phase 3 exact checks (int/Fraction only) =="
+python3 -O -B verify_phase3.py
+
 echo "== 3/4 blueprint caps =="
 cap() {
   local n
@@ -22,6 +25,7 @@ cap() {
 }
 cap blueprint.md 140
 cap blueprint_phase2.md 120
+cap blueprint_phase3.md 120
 
 echo "== 4/4 delta cards merge cleanly into the main DAG (in memory, nothing written) =="
 python3 -B - <<'PYEOF'
@@ -54,7 +58,8 @@ def obj_ids(path):
 main, main_obj = load("../native/claims.jsonl"), obj_ids("../native/objects.yaml")
 # The main DAG is live. A delta id already upstream counts as merged (upstream wins); the rest must be new.
 new, new_obj, report = {}, [], []
-PAIRS = (("delta_claims.jsonl", "delta_objects.yaml"), ("delta_phase2_claims.jsonl", "delta_phase2_objects.yaml"))
+PAIRS = (("delta_claims.jsonl", "delta_objects.yaml"), ("delta_phase2_claims.jsonl", "delta_phase2_objects.yaml"),
+         ("delta_phase3_claims.jsonl", "delta_phase3_objects.yaml"))
 for cpath, opath in PAIRS:
     cards, objs = load(cpath), obj_ids(opath)
     if len(objs) != len(set(objs)):

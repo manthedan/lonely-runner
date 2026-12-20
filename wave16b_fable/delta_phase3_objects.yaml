@@ -1,0 +1,47 @@
+# Wave 16B Phase 3 delta: essential holes, annulus floor, the sets tried against the 1/log k rate.
+# Schema: objects -> {id, kind, symbol, definition, invariants, status, source}; counterexamples -> {id, kind, definition, properties}
+
+objects:
+  - id: OBJ_W16B_ESSENTIAL_HOLE
+    kind: proto_definition
+    symbol: "M, c_1(y), v_1(e), u_n(M), mex(V')"
+    definition: "For a (k-1)-set V' with q = k+1: an essential hole is an integer M with 2 <= M < q dividing no speed. c_1(y) is the least c with cy in V'. v_1(e) is the largest speed in the class e mod y. u_n(M) is the n-th positive integer coprime to M. mex(V') is the least positive integer not in V'."
+    invariants:
+      - "mex(V') <= q-1, and L(V') >= 1/M for every essential hole M."
+      - "W*H >= (1/y)(min((2q-y)/q, (q-y)H/(q v_1(e))) - H/(q c_1(y))) for every unit class e mod y, 2 <= y < q."
+      - "At an essential hole the component containing j/M has width at least R(e) + R(-e), with equality on [N-1] u {N+1}."
+      - "u_2(M) = p(M), u_n(M) <= p_{omega(M)+n-1}, phi(M)/M >= 1/(omega(M)+1)."
+    status: proved_unaudited
+    source: "Wave 16B blueprint_phase3.md Steps 50-53, 56"
+
+counterexamples:
+  - id: EX_W16B_SHIFTED_UNITS
+    kind: finite_family
+    definition: "For even N in {12, 18, 24, 30, 36, 42}: V' is [N-1] with every unit e <= N/2 of Z/N replaced by N+e, k = N, q = N+1. Example N = 12: {2,3,4,6,7,8,9,10,11,13,17}. Wave 16B blueprint_phase3.md Step 58."
+    properties:
+      - "The only essential hole is N, and min V' = 2."
+      - "W*H >= 1 - 1/q - H/(2q) > 1/5, so k*W*H grows linearly: 42/13, 255/31, 483/43 at N = 12, 30, 42."
+      - "At N = 12, 30, 42 the binding pair of the widest component is (2, H)."
+
+  - id: EX_W16B_TWO_SHADOW
+    kind: family
+    definition: "V' = [M-1] u {M+1, M+3} for even M not divisible by 3, with k = M+2, q = M+3. Wave 16B blueprint_phase3.md Step 54."
+    properties:
+      - "q is itself a speed, so THM_W16B_UNIT_GAP_FLOOR does not apply."
+      - "k*W*H = 3k/(u_3(M)(M - u_3(M))) for 14 <= M <= 100, with u_3(M) <= 9: 6/11, 24/61, 102/217 at M = 40, 70, 100."
+      - "At M = 20 and M = 40 no w has L(V' u {w}) <= 1/q."
+
+  - id: EX_W16B_13_MINUS_6
+    kind: finite_set
+    definition: "V' = [13] minus {6}, k = 13, q = 14. Wave 16B blueprint_phase3.md Step 55."
+    properties:
+      - "k*W*H = 845/1848, equal to the annulus floor at y = 6 with the class of 11."
+      - "Binding pair (12, 11) with r = 5. The only w with L(V' u {w}) <= 1/14 is w = 6."
+      - "Least value of the doubled-mex floor over [k] minus {m}, 2 <= m <= k/2, 5 <= k <= 40."
+
+  - id: EX_W16B_K8_BOX_MIN
+    kind: finite_set
+    definition: "V' = {2, 9, 11, 12, 13, 14, 15}, k = 8, q = 9. Wave 16B blueprint_phase3.md Step 59."
+    properties:
+      - "k*W*H = 60/91, the minimum over all primitive 7-subsets of [1,18]."
+      - "Binding pair (14, 13) with r = 9."

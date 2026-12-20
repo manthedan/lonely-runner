@@ -20,6 +20,64 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "exterior-scores/check.py": ([], [
+        "Signs 333 9730 108",
+        "Marks 384 12480 65520 21563",
+        "Normals 20480 61440 3825",
+        "Measure 1000 9000",
+    ]),
+    "wide-harmonics/check.py": ([], [
+        "Projection 20280 2388960 575526 456986",
+        "Frequencies 145860 51453 10112 41341 18403",
+        "Phases 39204 32538 23760",
+    ]),
+    "cut-harmonics/check.py": ([], [
+        "Cutoff 81000 109680 12393",
+        "Centers 7820 27000",
+        "Basis 648 59688",
+        "Projection 1500 635908 530292",
+        "Characters 5760 3003 2757 712",
+        "Averaging 4199 168025",
+    ]),
+    "axial-counts/check.py": ([], [
+        "Residues 7595 2880 2842",
+        "Integrals 3510 19248 1404",
+        "Witnesses 3465 160778 15442 4348",
+        "Rebase 856 39746 18440",
+    ]),
+    "slice-peaks/check.py": ([], [
+        "Lifts 120744 35927 24721",
+        "Spacing 9149 25643",
+        "Branches 144900 97934 56700",
+        "Squares 540 296600 14346072",
+        "Cutoff 39304 8398",
+    ]),
+    "common-steps/check.py": ([], [
+        "Differences 105625 77689 338398",
+        "Overlaps 3136 97510",
+        "Steps 108000",
+        "Divisors 54096 39642",
+    ]),
+    "conditional-peaks/check.py": ([], [
+        "Branches 10692 6049 246 2315",
+        "Denominators 12820 2430",
+        "Ratios 5016",
+        "Heights 54872",
+    ]),
+    "cluster-planes/check.py": ([], [
+        "Ranks 0 1396 5982 5162 5982 2866 29208",
+        "Basis 2340 176470",
+        "Translates 1575 933",
+        "Branches 30 2876 135",
+        "Residues 1225 12600",
+    ]),
+    "peak-energy/check.py": ([], [
+        "Sieve 451 160 832 8",
+        "Ratios 10648 100 19660",
+        "Growth 16129 762",
+        "Moments 256 14336",
+        "Digits 4 66812 4",
+    ]),
     "mark-history/check.py": ([], [
         "Product words 363 1089 1089",
         "Staggered blocks 108 24497 197 21550",

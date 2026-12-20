@@ -20,6 +20,25 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "fresh-labels/check.py": ([], [
+        "Classes 1122 33338 11554 4362",
+        "Actual 6528 696 25046 11864",
+        "Fresh 49732 3489 99466 19196",
+        "Margins 19485 18636 24725 546 198",
+    ]),
+    "cover-energy/check_energy.py": ([], [
+        "assignments 5830 590 768 78 20524 18088 1",
+        "paths 4996 3276 4996 340",
+        "energy 4845 646 631",
+        "margins 198 89012 39184 4277",
+    ]),
+    "panel-weights/check.py": ([], [
+        "deactivation, density tests, branches 60 15540 21156",
+        "crossings, successes, inverse, higher, negative 96120 3960 32040 64080 38448",
+        "restored residues, activations, two classes, high cases, transports 2280 30248 19464 28 181488",
+        "systems, small-prime tests, partner labels 32767 132096 245760",
+        "center mass inequalities, equality 46656 31",
+    ]),
     "rational-tags/check_tags.py": ([], [
         "lifts 5500 16500 12584 9128",
         "products 7536 392 392 4429",

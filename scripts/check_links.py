@@ -9,6 +9,19 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "fresh-labels/choices.md",
+    "fresh-labels/comparison.md",
+    "fresh-labels/paths.md",
+    "fresh-labels/projections.md",
+    "cover-energy/classes.md",
+    "cover-energy/energy.md",
+    "cover-energy/products.md",
+    "panel-weights/finish.md",
+    "panel-weights/inputs.md",
+    "panel-weights/rate.md",
+    "panel-weights/recovery.md",
+    "panel-weights/release.md",
+    "panel-weights/repeated.md",
     "rational-tags/branches.md",
     "rational-tags/budget.md",
     "rational-tags/closure.md",

@@ -20,6 +20,12 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "joint-hulls/check.py": ([], [
+        "histories, shifts, partial moves 1536 7680 21504",
+        "starts, descendant pairs, units, names 228 20748 62244 65",
+        "intersections, incomparable, congruences, long gaps, adjacent 12485 4116 2500 3072 6262",
+        "split elements, negative integer rows, contractions 144 432 1296",
+    ]),
     "recurrence-weight/check.py": ([], [
         "tree sum 2748221366151256075/1566788056329177 trees 46233 ties 273",
         "shapes 1013 nonmonotone 744 branched 34",

@@ -1,181 +1,119 @@
-# Frontier Index · Daniel Dubats · 2026-12-20
+# Frontier Index · Daniel Dubats · Updated 2026-12-21 (Post-Wave 7C / 17 Lean Packages)
 
 ## How agents should use this file
 1. Read on Mac or Yukon with `curl -fsSL https://raw.githubusercontent.com/manthedan/lonely-runner/research-index/FRONTIER_INDEX.md`
-2. Check [live main](https://github.com/manthedan/lonely-runner/commits/main/) against [the indexed revision](https://github.com/manthedan/lonely-runner/blob/5accc9d255d2ed00737a09214426c7b7949cb28e/README.md) `5accc9d255d2ed00737a09214426c7b7949cb28e`.
-3. Start with the bounds below, then check the counterexamples and the Yukon report before extending a claim.
-4. For Lean work, use the pinned package and check its hypotheses, verification record and submission status separately.
+2. Check [live main](https://github.com/manthedan/lonely-runner/commits/main/) against recent preprints (`parallel-classes`, `phase-dilates`, `reciprocal-factors`, `tree-charts`, `bounded-height/height-mill`, `height-gap`).
+3. Start with the bounds and double-audited theorems below, then check the **Counterexamples and dead ends** table BEFORE attempting a proof so you never repeat a killed path.
+4. Mirrored Mac striker memos on `origin/research-index`:
+   - `fable_ideas_2026_12_20.md` · `helium_ideas_2026_12_20.md`
+   - `fable_wave4_strike.md` · `fable_wave5_strike.md` · `fable_wave6_strike.md`
 
-## Current bounds
+## Current bounds (best verified / audited)
 
-| Question | Best result in this index | Evidence |
+| Question | Best result | Evidence |
 | --- | --- | --- |
-| All $k\ge2$ moving speeds | Clearance $>0.5275/k$ for measure $>10^{-14}$ | **Lean-4.37-verified** · [gain55](#seven-staged-packages) |
-| Sufficiently large $k$ | $>0.5355/k$ for uniformly positive measure, with no explicit cutoff | **Draft / needs audit** · [gain71](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/gain71) |
-| Exact $1/(k+1)$ | Known through $k=9$ · $k=10$ remains open here | [Trakulthongchai](https://arxiv.org/abs/2511.22427v2) · 2B shortens the certificate |
-| Two complete grids | All dilations, all lengths, exact even at equality | **Audited** · [1B by 2A](#yukon-scratch-reports) |
-| Near one grid | Exact after a small fixed proportion of arbitrary replacements | **Lean-4.37-verified** · [bounded-height/replacement.md](https://github.com/manthedan/lonely-runner/blob/5accc9d255d2ed00737a09214426c7b7949cb28e/bounded-height/replacement.md) |
-| Poisson pair correlations | $\nu>1.52016235$ · earlier audited bound $1.51334$ | 2C · [14-result Lean update](https://github.com/manthedan/lonely-runner/tree/2784738fccfcf3e1474b98ec0e73f6a0100e003f/poisson-gaps/lean) |
-| Formalization | **12** packages · 7 staged · 5 on branches · 1 registered · 2 awaiting review · 4 ready to resubmit | [Ledger](#lean-and-palomar) |
+| All $k \ge 2$ moving speeds | Clearance $>0.5275/k$ for measure $>10^{-14}$ | **Lean-4.37-verified** · `gain55` |
+| Finite-$n$ universal spectral/knapsack | $>0.5450/n$ ($n\ge 55$), $>0.5475/n$ ($n\ge 110$), $>0.5500/n$ ($n\ge 550$) | **Audited (6A exact `__int128`)** · 5D + 6A |
+| All sufficiently large $k$ | $>0.5355/k$ (uniformly positive measure, no explicit cutoff) | Draft · `gain71` (replayed byte-for-byte in 6A) |
+| Pairwise-coprime / all-prime / low-$B_T$ ($n \ge 2$) | **Every fixed $c < 3/4 = 0.75/n$** (explicit $0.70/n$, $0.74/n$, $0.749/n$) | **Lean-4.37-verified** · `formalize-coprime-clearance` (`5409b1ce`) |
+| Exact $1/(k+1)$ for fixed $k$ | Fixed $k \le 15+$ already solved in 2026 lit (`arXiv:2604.23906`, `2609.02604`); our 2B/3A certificates slash prime ceilings to $137$ ($k=9$) & $157$ ($k=10$) | Audited 2B/3A (focus now strictly on all-$N$ theorems) |
+| Two complete grids $g_1[m_1]\cup g_2[m_2]$ | **Exact LRC for ALL dilations and ALL lengths** + uniform slack measure bound | **Lean-4.37-verified** · `formalize-two-grids` (`2bf20272`) |
+| Arbitrary-height replacements of $[N]$ omitting $1$ or $d$ | Strict exact LRC for **$m \le N/4$** ($1\notin V$) and **$m \le N\varphi(d)/(20d)$** ($d\le 0.4N$), NO height bound, NO $N_0$ cutoff | **Lean-4.37-verified** · `formalize-missing-replacements` (`6731bc26`) |
+| Arbitrary-height replacements of $g[n-1]$ (general) | Exact LRC for $r \le 10^{-6}n$ ($n \ge 10^{2650}$) + elementary variant + sharp $\log^* n$ strict-clearance failure tower | **Audited (4D)** · Yukon `c2d8d043` (Lean #18 in progress!) |
+| Hybrid sets $G \cup R$ ($G \subset g[m]$, arbitrary $R$, incl. $g=1$) | Unconditional positive measure lower bound + `<3N` top-layer mediant law + folded-residue first-lobe sign classification | **Lean-4.37-verified** · `formalize-mediant-hybrid` (`7232667e`) |
+| Finite witness-density & Band/Four-Set/One-Third engine | $s^2/24 \le p_N(V) \le 4\sqrt{s}$ + Universal Band, Four-Set, Extended Mediant, Parity, `<3N` Translation, One-Third Law, Residue Walls, $\alpha=1/2$ coprime-pair budget | **Lean-4.37-verified** · `formalize-band-laws` (`2c5fbd61`) |
+| Small-doubling stability ($|V-V| \le KN$, unrestricted height) | **Reduces to linear-height stability $V \subset [CN]$** for every fixed $C$ (no high-rank GAP obstruction); unrestricted stability proved for $|V-V| \le 3N-4$ and maximal energy | **Audited (4D)** · Wave 3B (`2ddfb030`) |
+| Linear-height stability $V \subset [CN]$ | Soft stability through $2.001N$ (`bounded-height/height-mill`) & soft separation at $7N/3$ (`height-gap` Thm 2, main repo). Below $3N$: **Case 2 CLOSED** (conductor 360 + 4-sheet Fourier + residue descent), **Unit-Coset-Free Rigidity** proved through $C<4$, **Nonlinear Hunter–Worsley** survives all 8 trees, $\int f \ge 1 + \kappa/36 - \Delta$, **ONLY Case 1 remains open below $3N$!** | **Double-Audited (7A-1 + 7C)** · `a89d00f2` + `7171feed` |
+| Poisson pair correlations | **$\nu > 1.52016235$** · cyclic perfect difference step $>1.520148k$ ($k \ge 10^5$) | **Lean-4.37-verified** · `formalize-poisson-gaps` (`2784738f`) |
+| Formalization tally | **17 completed Lean 4.37.0 packages** (7 staged, 10 on branches; #18 `replacement-rigidity` in progress) | [Lean & Palomar ledger](#lean-and-palomar) |
 
-$k=\#V$ counts distinct positive integer speeds. Exact LRC asks for some $t$ with $\min_{v\in V}\lVert vt\rVert\ge1/(k+1)$.
-$N$ is the scale in each source. An almost cover has miss probability $o(1)$ at radius $1/N$. Zero measure can still allow equality times.
-**Audited** means a separate proof review. **Lean-4.37-verified** refers to the stated exports. Main preprints below are **Draft / needs audit** unless marked.
+## Main repository frontiers (live `manthedan/lonely-runner` `main`)
+- **Single-grid almost-covering:** Cleared ordinary $1/p$ prime-divisibility (`prime-telescope`), pushed single-grid height exponent up to **every fixed exponent $< 11/8 = 1.375$** (`parallel-classes`), extended small-doubling phase test to $< 1/3$ (`phase-dilates`), excluded 3-speed relations at critical lengths (`reciprocal-factors`, `tree-charts`), and active work removing 2-factor requirement via Poisson–Dirichlet $PD_2$.
+- **Linear height (`main` preprints):** `bounded-height/height-mill` states soft stability through $2.001N$ ($o(N)$ outliers $\implies o(N)$ edit distance to $[N-1]$ or $2[N-1]$); `height-gap` Theorem 2 states soft separation at $7N/3$ (not yet re-audited by Lever 1).
+- **Weighted integer relations (`critical-triples` → `dense-completion` / `branch-parity` / `prime-product`):** All fixed $\mu > 1 + \alpha$ for $0 < \alpha \le 1/3$; equality line $\mu = 1 + \alpha$ remains outside local estimates.
 
-[Open questions](#open-questions) · [Counterexamples](#counterexamples-and-limits-of-the-methods) · [Yukon reports](#yukon-scratch-reports) · [In progress](#in-progress) · [Lean and Palomar](#lean-and-palomar)
+## Decisive open walls (active targets)
+1. **Close Case 1 below $(3-\kappa)N$ (SOLE remaining wall below $3N$!):**
+   - Double-audited Wave 7A-1 + 7C closed **Case 2 below $3$** (conductor 360, four-sheet Fourier, residue descent on all 96 units mod 360) and proved **Two-Sided Unit-Coset Rigidity through $C < 4$** (and $q \mid 6Q$).
+   - **Case 1** (= Fable 6C's **Case B**): asymptotic saturation $f = 1$ a.e. on $(2-\varepsilon_0, 2) \times \Omega_{\delta_0}$ for arbitrarily small unknown $\varepsilon_0, \delta_0 > 0$.
+   - **Wave 7C `f_KILL` separation theorem (`Theorem C2(a)`):** For every $C \in (8/3, 3)$, an explicit $\{0,1\}$ function of mass $11/12 + (3-C)/4 < 1$ satisfies Band 0, Band 1 high $(C/2, 2)$, and all 8 Hunter–Worsley trees on $(C, 3]$ — proving **Band 1 low ($(1, C/2]$) and/or Band 2 blocked ($(2, C]$) are strictly necessary**!
+   - **Conjecture 7D (`g = 1 - f` reformulation):** Weighted primitive-sum-free law / $\text{MAXSAT} = 1/2$ ($\min \text{mass} = 1 + (\varepsilon_0/2)\mu(\Omega)$).
+   - **Bonus target:** $3 < C < 4$ Case 2 residue descent at conductor $166{,}320$ (verified by 7C; descent open).
+2. **Shatter `3/4 = 0.75/n` on low-$B_T$ / pairwise-coprime sets (toward `4/5` or `1 - ε`) AND break `gain71` (`0.5355/n`) for ALL finite $V$:**
+   - Wave 6E kernel-verified $c < 3/4$ for low-$B_T$ / pairwise-coprime / all-prime ($n \ge 2$). Endpoint $3/4$ remains open; raw Bonferroni-3 diverges on primes & prime APs (6A).
+   - For all $V$, `gain71` ($0.5355/n$) remains unbroken (dense small-reduced-ratio composite pairs with positive slack beyond $\mu = 1.071$; capped score $1.023458$ on composite example).
+3. **General linear height `[CN]` (unlocks ALL small-doubling stability $|V-V| \le KN$ at unrestricted height via audited Wave 3B + 5A!).**
 
-## Clearance and concentration on one grid
+## Counterexamples and dead ends (DO NOT REPEAT!)
 
-| Source | Conclusion and scope |
+| Claim to avoid | Witness or audited falsification |
 | --- | --- |
-| [gain71](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/gain71) | Auxiliary fractions and [entropy](https://github.com/manthedan/lonely-runner/blob/5accc9d255d2ed00737a09214426c7b7949cb28e/gain71/entropy.md) improve [gain68](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/gain68) and [gain70](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/gain70). The 7.1% gain is relative to $1/(2k)$. |
-| [speed-cutoff](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/speed-cutoff) | Assuming LRC for $N-2$ speeds, failure or equality for $N-1$ requires normalized maximum $\le\exp(O((N\log N)^{2/3}))$. |
-| [bounded-height/replacement.md](https://github.com/manthedan/lonely-runner/blob/5accc9d255d2ed00737a09214426c7b7949cb28e/bounded-height/replacement.md) | For $k=N-1$, at most $cN$ insertions outside $g[N-1]$ suffice for exact LRC. Any nonmultiple of $g$ gives strict clearance. |
-| [bounded-height/height-mill](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/bounded-height/height-mill) | Through $2.001N$ with $o(N)$ outliers, almost covers approach $[N-1]$ or $2[N-1]$ within $o(N)$ edits. Eventual exact clearance follows. |
-| [fixed-height](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/fixed-height) | At the original scale, some almost-covering sublist has $\max V/\gcd V\le N^C$ for absolute $C$. |
-| [mixed-subcover](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/mixed-subcover) | Reduced height $\le N^{4/3+\xi}$ suffices for one almost-covering grid $g[NH_N]$ for every $H_N\to\infty$, for some $\xi>0$. |
-| [many-grids](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/many-grids) | The same conclusion holds on at most $N^\xi$ grids of length $N^{1+\xi}$ with arbitrary steps for some $\xi>0$. |
-| [grid-bessel](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/grid-bessel) | At most $0.752N$ speeds suffice for the near-linear subcover conclusion at arbitrary height. |
-| [all-sole](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/all-sole) | Failure forces linearly many sole winners on one grid shorter than $N^{2.702}$ in a polynomial-length almost cover. |
+| Positive measure for two grids at every size | $2[2]\cup 3[2]$ has zero measure at $1/4$ (**1B**) |
+| Equality-line ($\mu=1+\alpha$) exclusion from local data / signed first-lobe triple cancellation / Dedekind bias | Shifted-interval & sparse half-circle witnesses (**ATG B–C, 1C**); all relations $< N/3$ have positive first lobe & 3rd cumulant is blind to covering (**4B**, audited PASS 5A) |
+| Remove raw height & pair-gcd controls simultaneously | Exponential-height primitive coprime triples carry $N^{2-o(1)}$ weight (**ATG A–B**) |
+| 3-way $\mathrm{GL}^3$ tensor orbits or EMW frequency intervals unlock LRC | Cover & noncover share rational $\mathrm{GL}^3$ orbit; EMW uses valued-ring power scales, not Fourier dilation (**ATG B–C**) |
+| Uniform fixed-$r$ minimum order for replaced $[n-1]$ | Primorial $n$ disproves uniform singleton minimum (**4D FAIL**) |
+| Farey outer-wing inference | Explicit counterexample at $N=101, M=91, q=96, r=1632$ (**4D FAIL**) |
+| Pure $F_1 = \mathrm{Unif}[1,2]$ isolating composite-gcd region $V_1$ | Sharp kernel maximum is $9/8 = 1.125$ (**5A kills 4A Prop C**) |
+| Unqualified singleton theorem in `coprime-clearance` | Singletons have $\max \|vt\| = 1/2 < 3/4$; theorems properly require $n \ge 2$ (**5F/6E**) |
+| Band-1-only proof on $[1, 3N]$ | $V_6'' \subset [1, 3N]$ has $K_{[2,2N]}(V_6'') = 0$ identically; odd numbers $< 2N$ also evade (**5C**, audited 6A) |
+| Band 0 + Band 1 high $(C/2, 2)$ + Band 2 free $(C, 3]$ HW alone for Case 1 | `f_KILL` ($\{0,1\}$, mass $11/12+(3-C)/4 < 1$ for $C \in (8/3,3)$) passes all three (**7C Thm C2(a)**); MUST include Band 1 low and/or Band 2 blocked! |
+| Proportional partial-bin substitutions in measurable LP certificates | Wave 7A-1 built a bounded measurable counterexample of mass **$239/240$** satisfying all 7,920 interval cells in Wave 6B Thm 3 (**7A-1 FAIL**); use ONLY exact aligned bin integrals or pointwise/analytic bounds! |
+| Raw Bonferroni-3 on pairwise-coprime / prime sets | $f_3 \to +\infty$ on first $n$ primes & actual prime APs (**5D + 6A replacement proof**) |
+| Further optimization of 2C fixed-mesh Poisson marking | Mesh optimum lies in $(1.52016235, 1.52016245)$; broader marking family ceiling $1.52210$ (**2C**) |
 
-## Sparse triples and mixed moments
+## Yukon scratch reports & Mac memos (strictly read-only references)
 
-Write $E(V)$ for the ordered equal-sum count. Hits have $\lvert vt-n\rvert\le1/N$ and center $n/v$.
+### Waves 1–3 (Dec 18–20)
+- **ATG Trio:** `c347956a` (A), `d75c56c3` (B), `cc813ea0` (C) — arithmetic black boxes, counterexamples, EMW/tensor audit.
+- **Wave 1:** `7189915c` (1A: 2-grid Farey floors `5.7491%`/`1.6788%`, cap-constrained $N=12$/$N=20$ champions), `6d81e508` (1B, **Audited 2A & Lean-verified**: exact 2-grid LRC + Ratner), `a4719b5a` (1C: 787 `openai/math` sweep + Duffin–Schaeffer).
+- **Wave 2:** `df157e7d` (2A, **Audited 3B**: $r$ unshifted grids, shifted-pair stability, `<2N` dense stability), `e8806aee` (2B, **Audited 3A**: $k=9$ prime ceiling `137`), `31b38e41` (2C, **Audited & Lean-verified**: $\nu > 1.52016235$ + valuation-jump DS).
+- **Wave 3:** `46953963` (3A: $k=10$ ceiling `157`), `2ddfb030` (3B, **Audited 4D PASS**: all small-doubling stability $\implies [CN]$ linear height; $|V-V|\le 3N-4$ & maximal-energy stability).
 
-| Source | What the hypotheses buy |
-| --- | --- |
-| [four-elevenths](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/four-elevenths) | **Current range** · $\#V\le N$, $E(V)\le N^{3-\kappa}$, speeds $\le N^{1+a}$, $0<a<4/11$. The ordered distinct-center third moment is $(2\#V/N)^3+o(1)$ and misses have positive measure uniformly. |
-| [fixed-margin](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/fixed-margin) → [double-angles](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/double-angles) | Earlier height exponents $1+1/(3-10^{-12})$ and $<19/14$ are superseded by $<15/11$ under the power saving. |
-| [box-mesh](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/box-mesh) | A rank-two box selection plus sparse rational enlargements of subpower height leaves positive measure under the stated scale conditions, including suitable $N^{3/2-\delta}$ examples. |
-| [rough-planes](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/rough-planes) → [power-strips](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/power-strips) | Full-conductor sieve for rough squarefree moduli. With both sides $\ge H^{1+\epsilon}$ and Fourier power saving, the large-strip probability is $O(H^{1-c}/N)$ on the torus and specified windings. |
-| [shifted-strips](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/shifted-strips) · [small-cells](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/small-cells) | Shared preimages constrain shifted boxes. Removing cells containing large Fourier values gives a power saving for the primitive-index remainder. |
-| [prime-telescope](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/prime-telescope) → [prime-broad](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/prime-broad) | Typical $O(\log\log y)$ prime counts include ordinary $1/p$ profiles. The second result permits common factors in progression coefficients. |
-| [prime-moving](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/prime-moving) → [prime-growth](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/prime-growth) | **Current range** · arbitrary heights and coefficient gcds. It suffices that almost every limiting profile has $O((\log y)^{10^{-20}})$ excess primes through $y$. |
-| [prime-growth](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/prime-growth) | For $E(W)=o(N^3)$, elected distinct-center pair $Y$ and selected progression count $T$ in horizontal dimension $\ge2$, $\mathbb E[YT]=m_1m_2\mathbb E[T]$ in the limit. |
-| [phase-joint](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/phase-joint) · [phase-graphs](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/phase-graphs) | At a residual pair, selecting one phase per link block leaves at most one non-Haar factor per component. |
-| [phase-returns](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/phase-returns) · [phase-coincidence](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/phase-coincidence) | Bounded nonzero dual rows return at $(1+o(1))\log\log T$ primes. Interacting rows share all but $o(\log\log T)$ returns in probability. |
+### Waves 4–7 (Dec 20–21 · 3-Model Striker + Ruthless Auditor Pipeline)
+- **Helium Wall-C (`c2d8d043`, Audited 4D):** Explicit arbitrary-height replacement exact LRC ($r \le 10^{-6}n$, $n\ge 10^{2650}$, uniform in $g$) + elementary variant + sharp $\log^* n$ strict-clearance failure tower.
+- **Wave 4D Astra Audit (`6e26b003`):** Certified Wall-C & 3B; caught 4 bugs; **upgraded Helium's $N/18$ theorem 4.5× to $N/4$ ($1\notin V$) & $N\varphi(d)/(20d)$** (now Lean-verified!).
+- **Wave 4A Helium (`a9d843f8`, Audited 5A):** Pure-analytic $1/\sqrt{2}$ clearance on low-$B_T$/coprime/prime sets + finite spectral bounds.
+- **Wave 4B Fable (`fable_wave4_strike.md`, Audited 5A — 23/23 ZERO FAILs!):** Unconditional Hybrid `G ∪ R` Thm A (works at $g=1$), `<3N` mediant law + equality (Thm B), first-lobe sign law (Thm C), `N=32` outlier (`2879/12019968`) — **all Lean-verified in Wave 6D!**
+- **Wave 4C Helium (`52f35ad5`, Audited 5A):** Ratner-free Rank-$d$ GAP stability (A2 strengthened by 5A dropping $(\log N)^2$; A3 repaired under `NR1+NR2`; C1 prime-band forcing PASS Lean 5/5).
+- **Wave 5A Astra Audit (`de88b45d` — 54 entries: 33 PASS, 15 MINOR-FIX, 6 FAIL):** Proved **finite witness-density equivalence `s^2/24 <= p_N(V) <= 4 sqrt(s)`** (now Lean-verified!), folded-residue sign classification (now Lean-verified!), killed 4A Prop C (`9/8`).
+- **Wave 5B Fable (`fable_wave5_strike.md`, Audited 6A — 17/18 PASS/MINOR-FIX):** Universal Band Law, Four-Set Law, Extended Mediant Law, Robust Transfer, Parity & `<3N` Translation Laws, One-Third Law (`|V\cap(N,H]| \ge (N-2)/3`), **§8.1 Lemma G reduction PASS** — **all finite laws Lean-verified in Wave 6F!**
+- **Wave 5C Helium (`0ab2d526`, Audited 6A):** Free `((2-\varepsilon)N, 2N)` window rigidity for all $C\ge 1$ (repaired in 6A via factorial moduli), finite residue walls, Band-$(C+1)$ witnesses, $V_6''$ obstruction, coprime-pair budget (strengthened to $\alpha=1/2$ in 6A; Lean-verified in 6F!).
+- **Wave 5D Helium (`85b89417`, Audited 6A GO):** Pure-analytic **`3/4 = 0.75/n - \varepsilon`** clearance on low-$B_T$/coprime/prime (**Lean-verified in Wave 6E!**), `(3/4)m/n` scale-gap amplification, `__int128` knapsack bounds (`0.5500/n` $n\ge 550$, tightened in 6A), Bonferroni-3 divergence on primes (prime-AP proof completed in 6A).
+- **Wave 6A Astra Audit (`ce89e193` — 49 entries: 26 PASS, 19 MINOR-FIX, 4 FAIL):** Shorter deterministic `3/4` proof, tightened all 18 knapsack bounds, $\alpha=1/2$ coprime-pair budget, factorial-moduli repair for 5C T1, confirmed 5B §8.1 Lemma G reduction.
+- **Wave 6B Helium (`adf7d79c`, Audited 7A-1):** Unit-Coset-Free Rigidity below `3N` (Cor 1A $g\ge 2$ & Cor 1B truncated 3-grids survive), **Nonlinear Hunter–Worsley Four-Set Law (all 8 trees survive!)**, `Case 1 / Case 2` dichotomy, `{0,1}` MILP atlas (zero non-grid survivors for $Q\in\{1..9,12\}, C\in[2.5,2.9]$). *(Thm 3 two-height measurable cert killed by 7A-1's `239/240` counterexample.)*
+- **Wave 6C Fable (`fable_wave6_strike.md`, awaiting 8B audit):** Free-strip count formula, **sharp `1/3` doubling-graph forcing** ($T(n) = \#\{v\le n:\nu_2(v)\text{ odd}\}$), Band-2 Half Law, Four-Window Budget, Three-Window Top-Strip Conservation Law ($\le 2/3$ top-strip density below $12N/5$), Three-Prime Rigidity below $2N$.
+- **Wave 7A-1 Astra Audit (`a89d00f2`, DOUBLE-AUDITED PASS by Wave 7C!):** Killed 6B Thm 3 (`239/240`), proved replacement **$\int f \ge 1 + \kappa/36 - \Delta$** + aligned Band 0 width-1 elimination at $C=5/2$, proved **Case 2 Closure Below $3$** (conductor 360 + 4-sheet Fourier + descent on 96 units), proved **Two-Sided Unit-Coset Rigidity through $C < 4$**, and Single-Modulus Criterion.
+- **Wave 7C Helium (`7171feed`, awaiting 8A/8B check):** Independently certified all four Wave 7A-1 proofs PASS (zero gaps; sharpened $q\mid 6Q$; verified $3<C<4$ Case 2 conductor $166{,}320$); proved Thm C1 ($d$-grid dichotomy), Thm C2(a) (`f_KILL`), Thm C2(b–c), and formulated Conjecture 7D ($g = 1-f$ / $\text{MAXSAT}=1/2$).
 
-An excess prime has $\nu_p(w)$ above the minimum valuation of the progression coefficients including the shift. The $m_i$ are limiting single means.
-
-## Weighted integer relations
-
-[critical-triples](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/critical-triples) forces order $N^2$ weight if single-grid concentration fails. The alternatives include shorter relations and $H=N^{1+o(1)}$ at $D=N^{2+o(1)}$.
-For primitive $a\cdot x=0$, write $G=\gcd_i x_i$, $D=\max_i x_i/G=N^{\mu+o(1)}$, $H=\max_i\lvert a_i\rvert=N^{\alpha+o(1)}$.
-The weighted bounds use three lists of at most $N$ polynomially bounded labels each, equal coefficient exponents, pair gcds $\le G N^{o(1)}$ and weight $\le N^{o(1)}/d$ for $d\mid a_i$ at each fixed opposite pair.
-
-| Source | Range or restriction |
-| --- | --- |
-| [denominators](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/denominators) | Three difference sets of size $\le N^{1+o(1)}$ give weight $\le N^{2-\xi}$ for $0<\alpha<1/2$, $\mu>1+\alpha$ after normalization. |
-| [relative-heights](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/relative-heights) | Removes small doubling for $0<\alpha<1/3$ and $1+\alpha<\mu<3-6/\lceil1/\alpha\rceil$ under its scale conditions. |
-| [dense-completion](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/dense-completion) | **All fixed $\mu>1+\alpha$** for $0<\alpha\le1/3$. The equality line remains outside the estimate. |
-| [branch-paths](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/branch-paths) · [branch-parity](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/branch-parity) | For each integer $n\ge3$, the latter saves a power for $0<\alpha<n/(3n-1)$ and $1+\alpha<\mu\le1+h_n$ with $h_n$ in (1). |
-| [pairing](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/pairing) · [branch-parity](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/branch-parity) | Actual shorter hits with $D\ge N^{1+\epsilon}H$ have weight $o(N^2)$ for $H\le N^{5/14-\epsilon}$, or $H\le N^{4/11-\epsilon}$ if $D\le N^{16/11}$. |
-| [prime-product](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/prime-product) | Below $\alpha=1/2$ with a strict height gap, bounding the large-prime parts by the theorem’s cutoff saves a power. One restricted position suffices if its list saves a power in energy. |
-| [prime-gap](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/prime-gap) | Outside negligible time, reduced coefficients avoid primes between $\exp((\log\log N)^{10^7})$ and any fixed subunit power of the common displacement. |
-| [incident-lists](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/incident-lists) · [inverse-sections](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/inverse-sections) | With a strict gap above $\alpha=1/2$, a subpower prediction list at one incident pair forces full exponent at the other. At $1/2$ two subpower lists fail. |
-
-## Open questions
-
-- **Exact LRC** · Close $k=10$ or improve the unrestricted asymptotic constant beyond $0.5355$. The general target remains $1/(k+1)$.
-- **One grid** · Extract an almost cover on $g[NH_N]$ for every divergent $H_N$ with the full speed budget and no height restriction. Stability near $g[N]$ is a further step.
-- **Critical triples** · At $\mu=1+\alpha$, use the actual miss law or excess over independent mass. Local divisor caps and positive hit weight alone are insufficient.
-- **Quadratic height** · Exclude the full-size relation alternative in [critical-triples](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/critical-triples) without assuming short coefficient prediction lists.
-- **Mixed counts** · Remove the excess-prime condition and control the pure sparse cubic at arbitrary height. The mixed identity alone gives neither conclusion.
-- **Translated sets** · Resolve unbalanced shifted pairs and fixed families of translates with bounded step ratios. Extend the box result beyond quantitative separation.
-
-## Counterexamples and limits of the methods
-
-| Claim to avoid | Witness or limitation |
-| --- | --- |
-| Positive measure for two grids at every size | $2[2]\cup3[2]$ has zero measure at $1/4$. Exact LRC asks for $1/5$ here. **1B, executive verdict** |
-| Equality-line exclusion from local data | A shifted interval attains the weight bound. Sparse examples with genuine hits and bounded scores can miss at least half the circle. **ATG B–C · 1C §2c** |
-| Remove both height and pair-gcd controls freely | Counterexamples persist at finite reduced exponent. Exponentially large primitive coprime triples can carry $N^{2-o(1)}$ weight. **ATG A–B** |
-| Energy $o(N^3)$ controls the raw cubic | Logarithmic divergence is possible. Conversely, vanishing distinct-center triples can coexist with positive misses. **ATG B §6 · 1A §4** |
-| Small pair errors imply small triple errors | Vanishing cross-role absolute covariance errors coexist with bounded positive mixed-triple excess. **2C** |
-| Tensor orbit detects coverage | A cover and a noncover have rationally equivalent $\mathrm{GL}^3$ hit tensors. EMW Theorem 6.6 uses valued-ring power scales, distinct from Fourier dilation. **ATG B–C** |
-| Abstract prime symmetries force cancellation | [prime-swap](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/prime-swap) allows frequency interchange at ordinary $1/p$ divisibility. Actual counts supply additional constraints in [prime-telescope](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/prime-telescope). |
-| Pairwise step separation suffices in higher rank | Even proper boxes can retain a short integer relation. **2A §6** |
-| Further optimization of the same Poisson inequalities suffices | The 2C mesh optimum is in $(1.52016235,1.52016245)$. Its wider marking family cannot reach $1.52210$. Other marking rules remain open. |
-
-## Yukon scratch reports
-
-Paths are absolute on Yukon. Companion files are beside each report. **Draft / needs audit** applies to new deductions except where a separate audit is identified.
-
-### Literature and arithmetic tensor geometry
-
-- **Dec 18 · Literature** · `/home/ddbb/.t3/scratch/2026-12-18-act-as-the-research-sub-6e20ccfe/report.md` · `check.py`
-  - Mixed-score entropy simplification, Kościuszko starting progression of rank $O(J^2)$ and Yi et al. odd signed rank $\ge0.51N-O(\log N)$ on exact-cover sequences after extraction.
-- **Dec 20 · ATG A** · `/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-c347956a/report.md` · `tests.py` · [abc-lean](https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16)
-  - At fixed reduced exponent remove raw height or relative pair gcd separately. Three small-doubling lists remove both above $\mu=1+\alpha$ with a fixed power gap.
-  - Height-free mixed extension using existing incidence inputs. Height-free multiplier overlap is conditional on `erdos_szemeredi_three_sets`.
-- **Dec 20 · ATG B** · `/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-d75c56c3/report.md` · `prime_test.py`
-  - Thin extension beyond $1/3$, sparse critical-line hit scores, exponential-height example, raw cubic divergence and rational tensor equivalence.
-- **Dec 20 · ATG C** · `/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-cc813ea0/report.md`
-  - EMW frequency interpretation, three-bit orbit test and shifted-interval witness. The $0.38248/p$ criterion for independent divisibility is superseded by [prime-growth](https://github.com/manthedan/lonely-runner/tree/5accc9d255d2ed00737a09214426c7b7949cb28e/prime-growth).
-
-### December 20 · Grids, covariance and Poisson gaps
-
-- **1A · Draft / needs audit** · `/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-7189915c/report.md` · `tables.md` · `reproduce.sh`
-  - Positive miss bound for two unshifted grids of lengths $\le(1-\delta)N$ at large $N$, even for growing coprime steps. Farey limits **5.7491%** even extension and **1.6788%** odd extension are family-specific.
-  - Critical-height examples have vanishing distinct-center triples. With each $g[\lfloor1.2N\rfloor]$ capped at $\lfloor0.6N\rfloor$, misses at $1/N$ are zero for $N=12$ and $113/100050$ for $N=20$. All 30 winners passed one-swap checks in $[6N]$.
-- **1B · Audited by 2A** · `/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-6d81e508/report.md` · `verify.py` · `audit_exact.py` · `finite.py`
-  - Elementary exact LRC for $g_1[m_1]\cup g_2[m_2]$. About 1.33M finite checks cover 100,459 witnesses and 1,230,519 denominator cases. With length slack $\delta$, large $N$ gives positive measure at $(1+\delta/4)/N$.
-  - Ratner’s theorem gives asymptotic independence for fixed $r$ arbitrary shifts, lengths $O(N)$ and pairwise $\max(g_i,g_j)/\gcd(g_i,g_j)\to\infty$.
-- **1C · Audited by 2C for covariance and gaps** · `/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-a4719b5a/report.md` · `coverage.tsv` · `verify_gap.py`
-  - Screened 787 [openai/math](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2) directories, 214 topical and 15 proof finalists. Duffin–Schaeffer valuation-sensitive pair errors, $\nu>1.51334$ and a sparse half-circle miss example.
-- **2A · Draft / needs audit** · `/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-df157e7d/report.md` · `checks.txt` · Six scripts passed. Review assigned to 3B.
-  - Exact for sufficiently large unions of fixed $r$ initial grids. Two arbitrary translates almost cover iff $o(N)$ substitutions give $g[N]$. Eventual exact LRC if both lengths are $\gg N$.
-  - Stability for $N$-subsets of $g[\lfloor CN\rfloor]$ at fixed $C<2$. Quantitative equidistribution for separated generalized arithmetic progressions.
-- **2B · Draft / needs audit** · `/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-e8806aee/report.md` · `certificate.tsv` · `tests.out` · Review assigned to 3A.
-  - Alternative nine-speed certificate using 29 primes from 11 to 137, lowering the sufficient ceiling from 401. Necessary maximum speed $\le15{,}773{,}235$ for a normalized failure.
-- **2C · Draft / needs audit** · `/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-31b38e41/report.md` · `replay.sh`
-  - Exact rational certificate for $\nu>1.52016235$ at unit mean spacing with ordered off-diagonal pairs. Cyclic perfect difference sets have a step $>1.520148k$ for $k\ge100000$. Includes a Lean plan.
-  - Valuation-jump products over $O(\log N)$ primes, exponentially rare near covers for random critical lists and mixed-triple excess despite vanishing pair errors.
-
-## In progress
-
-| Work | Status at handoff |
-| --- | --- |
-| 3A · Eleven runners | **In progress** · $k=10$ exact LRC and independent review of 2B. |
-| 3B · Shifted grids | **In progress** · Audit 2A and extend Ratner and progression arguments to $r$ translates and small-doubling sets. |
-| 3C · Poisson gaps | **In progress** · [Branch update](https://github.com/manthedan/lonely-runner/tree/2784738fccfcf3e1474b98ec0e73f6a0100e003f/poisson-gaps/lean) reports 14 results including both 2C bounds. Comparator ran without sandboxing. Confirm final verification before staging. |
-| Mac · Claude Fable 5.2 | **In progress** · `fable_ideas_2026_12_20.md` in the Mac directory below. |
-| Mac · Gemini Helium | **In progress** · `helium_ideas_2026_12_20.md` in the same directory. |
-| Yukon · Helium benchmark | **In progress** · Exact LRC under $r(n)$ arbitrary-height replacements of $[n-1]$. Compare with the existing replacement theorem. |
+## Active in-progress fronts (2026-12-21)
+- **Wave 7B (Helium `xhigh`, Yukon scratch):** Shatter Lean-verified `3/4` on low-$B_T$ / pairwise-coprime sets & attack `gain71` (`0.5355/n`) all-$V$.
+- **Wave 7D (Astra `persistent`, Yukon repo):** 18th Lean 4.37.0 package (`formalize-replacement-rigidity`).
+- **Wave 8A (Astra `ultra`, Yukon scratch):** Close Case 1 below $3N$ (or breach $2N$ unconditionally) via `g = 1 - f`, Band 1 low & Band 2 blocked + test $3<C<4$ Case 2 descent at conductor $166{,}320$.
+- **Wave 8B (Astra `ultra`, Yukon scratch):** Launching — ruthless audit of Wave 6C Fable + Wave 7C Theorems C1–C2(c).
+- **Wave 8C (Fable 5.2 `xhigh`, Mac):** Launching — concave truncation / `k_eff` attack on `gain71` (`0.5355/n`) + finite-$N$ Band-1-low / Band-2-blocked attack on Case 1 (= Fable Case B).
 
 ## Lean and Palomar
 
-**Lean-4.37-verified** · 12 baseline packages · Lean `4.37.0` · [Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`](https://github.com/leanprover-community/mathlib4/tree/b19a33db3379b26e9dd8e640ee93c4f0548fca0a).
-[Formal repository v1.0.0](https://github.com/manthedan/lonely-runner-formal/releases/tag/v1.0.0) · [Version DOI 10.5281/zenodo.25406094](https://doi.org/10.5281/zenodo.25406094) · [Concept DOI 10.5281/zenodo.25406093](https://doi.org/10.5281/zenodo.25406093).
+**17 completed Lean 4.37.0 packages** · Lean `v4.37.0` · Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a` · strictly `[propext, Classical.choice, Quot.sound]` · Nanoda + Lake Comparator + Palomar v0.4 verified.
+[Formal repo v1.0.0](https://github.com/manthedan/lonely-runner-formal/releases/tag/v1.0.0) · [Version DOI 10.5281/zenodo.25406094](https://doi.org/10.5281/zenodo.25406094) · [Concept DOI 10.5281/zenodo.25406093](https://doi.org/10.5281/zenodo.25406093).
 
-### Seven staged packages
+### Seven staged packages (`manthedan/lonely-runner-formal` `main` @ `d4190ee5`)
+1. `rank-three` — **Palomar REGISTERED:** `PALOMAR-2026-12-19-000264` (v1)
+2. `gain55` — Palomar `review-ready`, **0 blocking / 0 warnings** (awaiting register confirmation)
+3. `uniform-count` — 40/40 unconditional (263 files, 29,639 LOC), Palomar `review-ready` (0 blocking / 2 minor README warnings)
+4–7. `even-cubes`, `interval-cubes`, `odd-cubes`, `coprime-thirds` — fixed, 0 preflight warnings on `d4190ee5` (awaiting resubmission confirmation)
 
-[`manthedan/lonely-runner-formal` · `main` at `d4190ee5299e48ffd871e5f87795281763ceada9`](https://github.com/manthedan/lonely-runner-formal/tree/d4190ee5299e48ffd871e5f87795281763ceada9)
-
-| Package | Verified scope | Palomar |
-| --- | --- | --- |
-| [rank-three](https://github.com/manthedan/lonely-runner-formal/tree/d4190ee5299e48ffd871e5f87795281763ceada9/rank-three) | Exact rank-three Davenport constant for prime base and uniformly large cofactor | **Palomar-registered** · `PALOMAR-2026-12-19-000264` · v1 |
-| [gain55](https://github.com/manthedan/lonely-runner-formal/tree/d4190ee5299e48ffd871e5f87795281763ceada9/gain55) | All $k\ge2$, $211/(400k)$ clearance with measure $>10^{-14}$ | `awaiting-review` · v2 |
-| [uniform-count](https://github.com/manthedan/lonely-runner-formal/tree/d4190ee5299e48ffd871e5f87795281763ceada9/uniform-count) | Full unconditional Theorems 1 and 2 · 40 exports · 263 files · 29,639 LOC | `awaiting-review` |
-| [even-cubes](https://github.com/manthedan/lonely-runner-formal/tree/d4190ee5299e48ffd871e5f87795281763ceada9/even-cubes) | Three unconditional results · even alternating liminf assumes `PrimitiveFourCycleTypes` | Fixed · 0 preflight warnings · ready to resubmit |
-| [interval-cubes](https://github.com/manthedan/lonely-runner-formal/tree/d4190ee5299e48ffd871e5f87795281763ceada9/interval-cubes) | Unconditional supersaturation, size bound and sharp terminal interval | Fixed · 0 preflight warnings · ready to resubmit |
-| [odd-cubes](https://github.com/manthedan/lonely-runner-formal/tree/d4190ee5299e48ffd871e5f87795281763ceada9/odd-cubes) | Three unconditional results · odd symmetric liminf assumes `PrimitiveFourCycleTypes` | Fixed · 0 preflight warnings · ready to resubmit |
-| [coprime-thirds](https://github.com/manthedan/lonely-runner-formal/tree/d4190ee5299e48ffd871e5f87795281763ceada9/coprime-thirds) | Five unconditional · two exact alternating-group formulas assume Eberhard–Mellon Lemma 3.2 | Fixed · 0 preflight warnings · ready to resubmit |
-
-### Five completed packages ready to stage
-
-Links pin the verified baselines in [manthedan/lonely-runner](https://github.com/manthedan/lonely-runner). The Poisson upgrade is tracked separately above.
-
-| Package and branch | Commit | Verified scope |
-| --- | --- | --- |
-| `formalize-odd-normal-coverings` | [`c5852e2529829c985e8761ab119358072b8a18ef`](https://github.com/manthedan/lonely-runner/tree/c5852e2529829c985e8761ab119358072b8a18ef/odd-normal-coverings/lean) | 5 unconditional $7/15$ results · `alternating_liminf` assumes `PrimitiveTypes` |
-| `formalize-two-groups` | [`3dd6930914d905f034d01e70746031659ac1d16f`](https://github.com/manthedan/lonely-runner/tree/3dd6930914d905f034d01e70746031659ac1d16f/two-groups/lean) | 13/13 unconditional · Long–Wagner 1.7, nonabelian 2-groups and $C_{16}$ counterexample |
-| `formalize-group-cubes` | [`ecfae888df1f9cb354bde8ef6a02b49c53a348ec`](https://github.com/manthedan/lonely-runner/tree/ecfae888df1f9cb354bde8ef6a02b49c53a348ec/group-cubes/lean) | 14/14 unconditional · finite abelian rigidity at $5/8$, $2/3$ and $3/4$ |
-| `formalize-poisson-gaps` | [`f582f68313343e6fb711a07e80ce583a6e96ee09`](https://github.com/manthedan/lonely-runner/tree/f582f68313343e6fb711a07e80ce583a6e96ee09/poisson-gaps/lean) | 9/9 unconditional · $\nu>1.51004$ · 3C update at `2784738fccfcf3e1474b98ec0e73f6a0100e003f` |
-| `formalize-bounded-height-replacement` | [`08a5181413af5e94fc589026ea4f6b4f63249bd3`](https://github.com/manthedan/lonely-runner/tree/08a5181413af5e94fc589026ea4f6b4f63249bd3/bounded-height/lean) | 5/5 unconditional · [bounded-height/replacement.md](https://github.com/manthedan/lonely-runner/blob/5accc9d255d2ed00737a09214426c7b7949cb28e/bounded-height/replacement.md) §§1–7, exact clearance and matching near arbitrary dilates |
-
-### Mac reference files
-
-- Directory `/Users/macthedan/.t3/scratch/2026-12-15-can-you-examine-the-recent-89ae3468/`
-- `formalization_triage_2026_12_19.md` covers 466 entries. Its first five recommendations are complete. The general symmetric `coprime-odd` Fourier argument remains separate.
-- `lonely-runner-formal/README.md` records the staged theorem statements and explicit classification assumptions.
+### Ten completed feature-branch packages on `manthedan/lonely-runner` (ready to stage)
+| # | Branch | Commit | Scope (all 100% unconditional unless noted) |
+| --- | --- | --- | --- |
+| 8 | `formalize-odd-normal-coverings` | `c5852e25` | 5 uncond $7/15$ + `alternating_liminf` (`PrimitiveTypes`) |
+| 9 | `formalize-two-groups` | `3dd69309` | 13/13 · Long–Wagner 1.7, nonabelian 2-groups, $C_{16}$ |
+| 10 | `formalize-group-cubes` | `ecfae888` | 14/14 · finite abelian rigidity at $5/8, 2/3, 3/4$ |
+| 11 | `formalize-bounded-height-replacement` | `08a51814` | 5/5 · bounded-height exact replacement & matching |
+| 12 | `formalize-poisson-gaps` | `2784738f` | 14/14 · **$\nu > 1.52016235$** & cyclic step $>1.520148k$ (44,452 Nanoda) |
+| 13 | `formalize-two-grids` | `2bf20272` | 7/7 · **exact LRC for every 2-grid union** + slack measure (35,977 Nanoda) |
+| 14 | `formalize-missing-replacements` | `6731bc26` | 12/12 · **strict exact LRC for $m \le N/4$ ($1\notin V$) & $m \le N\varphi(d)/(20d)$** (34,721 Nanoda) |
+| 15 | `formalize-mediant-hybrid` | `7232667e` | 27/27 · **Fable 4B `<3N` mediant, folded sign, hybrid `G ∪ R`** (45,327 Nanoda) |
+| 16 | `formalize-coprime-clearance` | `5409b1ce` | 17/17 · **every fixed $c < 3/4$ ($0.70/n, 0.74/n, 0.749/n$)** for low-$B_T$/coprime/prime (44,999 Nanoda) |
+| 17 | `formalize-band-laws` | `2c5fbd61` | 34/34 · **$s^2/24 \le p_N \le 4\sqrt{s}$ + Band/Four-Set/Parity/Translation/One-Third laws + Residue Walls + $\alpha=1/2$ budget** (44,743 Nanoda) |

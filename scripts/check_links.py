@@ -9,6 +9,14 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "terminal-tags/checks.md",
+    "terminal-tags/forward.md",
+    "terminal-tags/transfer.md",
+    "band-scores/divisor.md",
+    "band-scores/exterior.md",
+    "band-scores/grids.md",
+    "band-scores/planes.md",
+    "band-scores/reduction.md",
     "relative-cuts/branches.md",
     "relative-cuts/levels.md",
     "relative-cuts/reference.md",

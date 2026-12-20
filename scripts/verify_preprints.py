@@ -20,6 +20,18 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "terminal-tags/check.py": ([], [
+        "carries, negative, cancellation, double 22290 5623 4244 356",
+        "strips, rank two, perturbed 23155 14715 6983",
+        "occupancy samples, multiple, high 7930 4290 2826",
+        "occupancy gaps, level identities, equal scales 110481 180330 41226",
+    ]),
+    "band-scores/check.py": ([], [
+        "grid triples 108192",
+        "divisor choices and integral levels 40883 85542",
+        "two lattice cases 12419 1519",
+        "plane transfers 2536",
+    ]),
     "relative-cuts/check.py": ([], [
         "ratio and gcd identities 108000",
         "level probabilities 3375",

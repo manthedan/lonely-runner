@@ -20,6 +20,13 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "rough-planes/check.py": ([], [
+        "local incidence pairs 22117",
+        "frequencies, projected entries 4274 270",
+        "deletion charges 4176",
+        "conditional choices 22117",
+        "shear tests 10194",
+    ]),
     "phase-spans/check.py": ([], [
         "profiles, weighted tests, joint tails 30030 192 639",
         "patterns, disjoint choices 4224 10904",

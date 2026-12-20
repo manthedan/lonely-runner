@@ -1,0 +1,50 @@
+# Wave 22B delta. Merge the two lists into the matching sections of native/objects.yaml.
+objects:
+  - id: OBJ_W22B_CELL_PROFILE
+    kind: proto_definition
+    symbol: "f_V, F_V(d), U_V(d), L_bar(V), M_p(V), R(V)"
+    definition: "f_V(t)=min_{v in V} ||vt|| on R/Z. Cells are the components of the complement of its zero set Z(V). F_V(d)=mu{f_V>=d}, U_V=1-F_V, L_bar=int f_V=int_0^L F_V, M_p=int f_V^p, R(V)=L(V)/L_bar(V)."
+    invariants:
+      - "f_V is concave on every cell, with end slopes v_z=min{v in V : vz in Z}."
+      - "(1-2 k_eff d)_+ <= F_V(d) <= (1-d/L)_+, hence 1/(4 k_eff) <= L_bar <= L/2 and R(V)>=2."
+      - "R(V)=2 iff V={g} or {g,2g}. L_bar=1/6 on every 2-set. k*L_bar([k]) -> 6 ln 2/pi^2."
+    status: proved_unaudited
+    source: "Wave 22B wave22b_fable/blueprint.md N1-N5, Steps 01, 09, 10, 14, 19, 21"
+
+  - id: OBJ_W22B_SPAN_DEFECT
+    kind: proto_definition
+    symbol: "span(B), S_V(d)"
+    definition: "For a component B of the bad set {f_V<d}, span(B) is the distance between the centres of the primitive arcs forming its left and right boundary. S_V(d)=sum of span(B) over bad components."
+    invariants:
+      - "span(B)>=0 and |B| = d/u + d/v + span(B) with u, v the boundary speeds."
+      - "U_V(d) - d*U_V'(d) = S_V(d), so U_V(d)/d is nonincreasing."
+      - "S_V vanishes on (0,L) iff the primitive arcs tile, iff V={g} or {g,2g}."
+    status: proved_unaudited
+    source: "Wave 22B wave22b_fable/blueprint.md Steps 05-07, 11"
+
+counterexamples:
+  - id: EX_W22B_SUM_TRIPLE_134
+    kind: finite_set
+    definition: "{1,3,4} (k=3, relation 1+3=4). Wave 22B blueprint.md Step 23."
+    properties:
+      - "L=2/7, L_bar=23/210 < 7/60=L_bar([3]). Minimiser of L_bar over primitive 3-sets in [40]."
+      - "Same phenomenon at k=4, 5: {1,3,4,5} has 41/504 < 2/21 and {1,3,4,5,7} has 32/495 < 37/504."
+
+  - id: EX_W22B_MEAN_CAP_13457
+    kind: finite_set
+    definition: "{1,3,4,5,7} (k=5). Wave 22B blueprint.md Steps 23, 25, ledger B1."
+    properties:
+      - "L=2/11, L_bar=32/495, k*L_bar=32/99, R=45/16."
+      - "Smallest k*L_bar found. Caps any universal mean constant at 32/99."
+
+  - id: EX_W22B_GEOMETRIC_124
+    kind: finite_set
+    definition: "{1,2,4} (k=3). Wave 22B blueprint.md Step 24."
+    properties:
+      - "L=1/3, L_bar=2/15 > 1/8, above the independent-runner value 1/(2(k+1))."
+
+  - id: EX_W22B_PAR_MIN_1234
+    kind: finite_set
+    definition: "[4]={1,2,3,4}. Wave 22B blueprint.md Step 15."
+    properties:
+      - "L=1/5, L_bar=2/21, R=21/10. Smallest R found among sets with at least 3 speeds."

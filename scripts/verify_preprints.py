@@ -20,6 +20,17 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "phase-siegel/check.py": ([], [
+        "Line pairs, simultaneous return counts 121 484",
+        "Finite Poisson lattices, shifted tests 33 2042",
+        "Projection arrays, covariance identities 7533 32005",
+    ]),
+    "small-cells/check.py": ([], [
+        "Torsion tests, generators, pairs 1240 11983 17826",
+        "Lift tests, contact, no contact 53428 12565 40863",
+        "Branch lifts, distinct cell pairs 270725 261205",
+        "Parent tests, divisor splits 2201 64368",
+    ]),
     "four-elevenths/check.py": ([], [
         "Intermediate 336 60146",
         "Paths 7200 10080 4320 1440 360",

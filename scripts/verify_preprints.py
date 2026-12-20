@@ -20,6 +20,11 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "prime-weights/check.py": ([], [
+        "projection sites and compressions 4031 2091",
+        "geometric comparisons and masks 4096 3069",
+        "both strict thresholds verified",
+    ]),
     "box-mesh/check.py": ([], [
         "check_planes 3017 1582 1231 319",
         "check_masks 330 48 3025",

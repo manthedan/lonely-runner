@@ -1,0 +1,43 @@
+# Wave 20A Phase 2 delta. Merge the two lists into the matching sections of native/objects.yaml.
+objects:
+  - id: OBJ_W20A_DIRICHLET_SET
+    kind: proto_definition
+    symbol: "S(t), U_H"
+    definition: "For k>=1, n=k+1 and real t, S(t)={v in [k] : ||vt||<=1/n}, nonempty by Dirichlet. For a hole set H in [k], U_H={t : S(t) subset H}."
+    invariants:
+      - "U_H is the open set where min over [k] minus H of ||vt|| exceeds 1/n."
+      - "For a hole h>k/2 and t=a/h+s/(nh), |s|<=1, a unit a with inverse e: v in S(t), v!=h, iff v=e mod h and s<=-(n-h)/v, or v=-e mod h and s>=(n-h)/v."
+    status: proved_unaudited
+    source: "Wave 20A wave20a_fable/blueprint_phase2.md P1, Steps 01-02"
+
+  - id: OBJ_W20A_PRIME_WINDOW
+    kind: proto_definition
+    symbol: "P_h(n)"
+    definition: "For n=k+1 and 1<=h<=k, the set of primes p with n+h<=p<=2n-1."
+    invariants:
+      - "For p in P_h and a=h^{-1} mod p, h is the only speed of [k] within 1/n of an integer at time a/p."
+      - "A hard r-replacement of [k] has |P_h|<=T(r)-1 at every hole, with T(2)=10."
+    status: proved_unaudited
+    source: "Wave 20A wave20a_fable/blueprint_phase2.md P2, Steps 06-10"
+
+counterexamples:
+  - id: EX_W20A_K73_R2
+    kind: finite_set
+    definition: "([73] minus {70,72}) u {140,144}, k=73, n=74. Wave 20A blueprint_phase2.md V0, Step 05."
+    properties:
+      - "L=1/74: every time has a speed within 1/74 of an integer, and t=1/74 attains 1/74."
+      - "The only tight r=2 replacement of [k] for 63<=k<=74 at unrestricted height. Replacing 140 or 144 by 210, 280, 216 or 288 gives strict clearance."
+
+  - id: EX_W20A_ACCEL_FAMILY
+    kind: family
+    definition: "k=73 mod 210, ([k] minus {k-3,k-1}) u {2k-6,2k-2}. Wave 20A blueprint_phase2.md Step 05."
+    properties:
+      - "L=1/(k+1) for every member. Exact engine replay at k=73 and k=283."
+      - "6 divides k-1 and 70 divides k-3, so no unit of k-1 lies in [2,3] and no unit of k-3 lies in [4,7]."
+
+  - id: EX_W20A_R3_23173
+    kind: finite_set
+    definition: "k=23173, ([k] minus {23166,23170,23172}) u {46332,46340,46344}. Wave 20A blueprint_phase2.md Step 05(b)."
+    properties:
+      - "Satisfies condition (*) with j=8,4,2 and all multipliers 2, hence L=1/23174 by THM_W20A_TOP_ACCELERATION."
+      - "Only the integer condition is replayed. No interval computation at this size."

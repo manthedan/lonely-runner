@@ -1973,6 +1973,102 @@ objects:
     status: "double_audited"
     source: "native/blueprints/THM_RANKED_PREFIX.md Steps 1–5 and native/blueprints/THM_RANKED_ATLAS.md Steps 7–9"
 
+  - id: OBJ_SIX_CONTACT
+    kind: "proto_definition"
+    symbol: "E₆(L), U"
+    definition: "Present sixfold labels versus even charges h≡q mod 3 above the reflected range"
+    invariants: ["Odd absences beneath paid sixfold labels cannot be charged"]
+    status: "double_audited"
+    source: "native/blueprints/THM_SIX_CONTACT.md"
+
+  - id: OBJ_PRIMORIAL_TRANSVERSAL
+    kind: "proto_definition"
+    symbol: "d_L(A)"
+    definition: "Above prime cutoff P condition the step r on A. Find the largest mass in primitive pairs below capacity L times the conditional product law such that every prescribed s+a_i r projects to at most Haar measure. d_L(A) is the deficit."
+    invariants: ["slopes with distinct residues at each place","fixed arity","conditional Haar domination","sharp primorial threshold"]
+    status: "double_audited"
+    source: "native/blueprints/THM_PRIMORIAL_TRANSVERSAL.md"
+
+  - id: OBJ_SIEVE_HULL
+    kind: "proto_definition"
+    symbol: "G_ν, d(A)"
+    definition: "Mix the conditional Haar laws of s restricted to (s,r)=1 as r varies in A by an arbitrary absolutely continuous law ν. Call the normalized density G_ν. Let d(A) be its infimal L¹ distance to one."
+    invariants: ["fixed-component invariance under s→±s+jr","monotone in prime availability bits","second moment from squarefree divisor frequencies"]
+    status: "double_audited"
+    source: "native/blueprints/LEM_SIEVE_HULL.md"
+
+  - id: OBJ_TOTAL_COPRIME
+    kind: "proto_definition"
+    symbol: "Q(r)"
+    definition: "For an omitted denominator of mark r, average the total speed intensity over all marks coprime to r."
+    invariants: ["one-sided","no positional subdivision","cumulative odd squarefree cutoff","value one on both grid profiles for odd r"]
+    status: "double_audited"
+    source: "native/blueprints/THM_TOTAL_COPRIME.md"
+
+  - id: OBJ_ODD_PAYMENT
+    kind: "proto_definition"
+    symbol: "P_u=(z(u)−1)_+"
+    definition: "At a left omitted odd denominator, charge each small odd offset to the positive signed surplus at that offset and either its double or its middle partner. The unused multiples of four pay the adjacent occupancy."
+    invariants: ["disjoint over odd offsets","coprime-restricted","no loss to rounding before charge","works through the third-multiple boundary"]
+    status: "double_audited"
+    source: "native/blueprints/THM_UNIT_PRESSURE.md"
+
+  - id: OBJ_THIRD_PAYMENT
+    kind: "proto_definition"
+    symbol: "u=(q−3h)/2"
+    definition: "For an odd offset h requiring the third multiple of (q−h)/2, seek a surplus at u and then 3h. One choice is protected from duplication by the two signs of its collision, the other by the modulus three."
+    invariants: ["middle extension","dyadic charge compatibility","height 9n/4","coprime-to-six denominators"]
+    status: "double_audited"
+    source: "native/blueprints/THM_THIRD_PAYMENT.md"
+
+  - id: OBJ_ODD_TRIPLET
+    kind: "proto_definition"
+    symbol: "S+m"
+    definition: "For three linear forms with unit pair determinants, integrate over the remaining odd primary coordinates before taking the largest mean. Retain all first digits while integrating over higher digits, then release first digits in decreasing prime order."
+    invariants: ["odd unit determinants","integrated first-digit cost","primorial singleton","ternary equality"]
+    status: "double_audited"
+    source: "native/blueprints/THM_ODD_TRIPLES.md"
+
+  - id: OBJ_COMPLETION_COST
+    kind: "proto_definition"
+    symbol: "Σ_(z_v>H) H/z_v"
+    definition: "For reduced rational coefficients b_v/B_v over common pivots after clearing overloaded primes, set z_v=||b_v||₁/B_v, or infinity for unrecorded speeds. Sum reciprocal sizes above the scale H, normalized by H."
+    invariants: ["Moving to the next size H' and dropping one record gives H'/H=(1+S')/S for successive costs S,S'","After log-scale growth at most b the cost is ≤l/(10^5 d n) for l remaining labels under Step 1"]
+    status: "double_audited"
+    source: "native/blueprints/THM_COPRIME_COMPLETION.md Steps 7–9,14"
+
+  - id: OBJ_PRESENTATION_BUDGET
+    kind: "proto_definition"
+    symbol: "Σ_j log(n(1+max_i|U_ij|))"
+    definition: "Column cost of a real-span integer presentation of part of the speed vector. The logarithmic cost includes log n per column regardless of its content."
+    invariants: ["Removing rows cannot increase cost at fixed n","A single Cramer reduction matching all relation coefficients through height n³ has pivot minors bounded by exp(5 times the cost)"]
+    status: "double_audited"
+    source: "native/blueprints/THM_PRESENTATION_BUDGET.md Steps 15–18"
+
+  - id: OBJ_AUGMENTED_CLIQUE
+    kind: "proto_definition"
+    symbol: "g,A,D,H"
+    definition: "Adjoin distance 1 to V and take a clique in this integer distance graph. Divide by the difference gcd g after translating the minimum to zero, obtaining A with span H and positive difference set D."
+    invariants: ["gD is contained in the augmented distance set","A is primitive"]
+    status: "double_audited"
+    source: "native/blueprints/THM_AUGMENTED_CLIQUE.md Steps 1–2"
+
+  - id: OBJ_TWO_INCREMENTS
+    kind: "proto_definition"
+    symbol: "a,s,g,d"
+    definition: "Modulo q the two unit increments are a and a+s, generating the full group. Put g=gcd(s,q), d=q/g, and measure the width as the smallest cardinality of a cyclic interval containing all actual increments."
+    invariants: ["Every color has unique representation ia+js with 0≤i<g,0≤j<d","Relabeling preserves properness and periods"]
+    status: "double_audited"
+    source: "native/blueprints/THM_TWO_INCREMENTS.md Steps 1–4"
+
+  - id: OBJ_PAIRED_RESIDUES
+    kind: "proto_definition"
+    symbol: "q,t,s"
+    definition: "For odd s require every vt to have distance at least 1/(2q) from each of 0,s/(2q),−s/(2q) on the circle."
+    invariants: ["The cut at 2q pairs residue 2i with 2i+s"]
+    status: "double_audited"
+    source: "native/blueprints/THM_TWO_INCREMENTS.md Steps 5–7"
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set

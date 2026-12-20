@@ -13165,8 +13165,1098 @@ def verify_ranked_atlas():
     )
 
 
+def ternary_contacts():
+    from collections import Counter
+    from fractions import Fraction as F
+    from math import gcd
+    from random import Random
+
+    rng = Random(23127)
+    count = negatives = reserved = used = added = tight = 0
+    for n in range(9, 75):
+        for d in range(1, (n + 3) // 4, 2):
+            q = 2 * n + d
+            if not q % 3:
+                continue
+            for _ in range(5):
+                L = rng.randrange(d, 2 * d + 1)
+                W = set(rng.sample([v for v in range(1, 3 * n + 1) if v != q], n))
+                V = W | {q - v for v in range(2, L + 1, 2) if (q - v) % 3}
+                added += len(V - W)
+                z = Counter(t % q for v in V for t in (v, -v))
+                T = sum(
+                    3 * h in W and h not in W and 2 * h not in W
+                    for h in range(n - d, n)
+                )
+                E = sum(v in W for v in range(6, L + 1, 6))
+                hidden = {h for h in range(3, L // 2 + 1, 3) if 2 * h in V and not z[h]}
+                _check(all(h % 2 for h in hidden), "reserved parity")
+                reserved += len(hidden)
+                J = 0
+                loss = set()
+                bonus = 0
+                for h in range(1, (q + 1) // 2):
+                    r = max(0, z[2 * h] - 1) - (not z[h])
+                    bonus += max(0, r)
+                    if r >= 0:
+                        continue
+                    negatives += 1
+                    if gcd(h, q) > 1:
+                        J += 1
+                        continue
+                    cells = []
+                    for e in range(-5, 6):
+                        for k in range(-4, 5):
+                            v = e * h + k * q
+                            if v in V:
+                                cells.append((F(-q - e * n, v), F(q - e * n, v)))
+                    top = F(-1)
+                    for a, b in sorted(cells):
+                        if a <= top:
+                            top = max(top, b)
+                    if top < 1:
+                        J += 1
+                        continue
+                    if h <= d and not h % 2:
+                        _check(h % 3 == q % 3 and 2 * h > L, "even cost")
+                        used += 1
+                        continue
+                    h0 = h if h <= d else q - 2 * h
+                    if h0 > d:
+                        _check(
+                            3 * h in V and h not in V and 2 * h not in V,
+                            "third blocker",
+                        )
+                        continue
+                    _check(h0 % 2 and h0 not in hidden | loss, "odd cost")
+                    loss.add(h0)
+                count += 1
+                U = sum(h % 3 == q % 3 for h in range(2, d + 1, 2) if 2 * h > L)
+                _check(E <= bonus + len(hidden), "sixfold payment")
+                gap = T + J + U + len(V) - n + 1 - E
+                _check(gap >= 0, "signed ternary")
+                tight += not gap
+    return count, negatives, reserved, used, added, tight
+
+
+def transversal_flows():
+    """Exact capped bipartite primal, dual and conditional losses."""
+    from math import gcd
+
+    plans = singleton = tight = strict = isolated = 0
+    for m in (6, 15, 35):
+        nonunits = [a for a in range(m) if gcd(a, m) > 1]
+        for mask in range(1, 1 << len(nonunits)):
+            A = [a for i, a in enumerate(nonunits) if mask >> i & 1]
+            if m == 35 and len(A) < 7 and mask % 23:
+                continue
+            for c, d in ((3, 2), (3, 1), (m, 1)):
+                rows = [[(x + r) % m for r in A if gcd(r, x, m) == 1] for x in range(m)]
+                source = 2 * m
+                sink = source + 1
+                total = d * len(A)
+                E = [{} for _ in range(sink + 1)]
+
+                def arc(x, y, cap, E=E):
+                    E[x][y], E[y][x] = cap, 0
+
+                for x in range(m):
+                    arc(source, x, total)
+                    arc(m + x, sink, total)
+                    for y in rows[x]:
+                        arc(x, m + y, c)
+                flow = 0
+                while True:
+                    path = {source: source}
+                    q = [source]
+                    for i in q:
+                        if i == sink:
+                            break
+                        for j, v in E[i].items():
+                            if v > 0 and j not in path:
+                                path[j] = i
+                                q.append(j)
+                    if sink not in path:
+                        break
+                    b = total
+                    i = sink
+                    while i != source:
+                        b = min(b, E[path[i]][i])
+                        i = path[i]
+                    i = sink
+                    while i != source:
+                        j = path[i]
+                        E[j][i] -= b
+                        E[i][j] += b
+                        i = j
+                    flow += b
+                left = [x for x in range(m) if x not in path]
+                right = [y for y in range(m) if m + y in path]
+                crossing = sum(
+                    y not in right for x in range(m) if x not in left for y in rows[x]
+                )
+                _check(
+                    flow == total * (len(left) + len(right)) + c * crossing,
+                    "capped dual",
+                )
+                for x in range(m):
+                    _check(
+                        sum(E[m + y][x] for y in rows[x]) == E[x][source] <= total,
+                        "left marginal",
+                    )
+                    _check(
+                        sum(E[m + x].values()) - E[m + x][sink]
+                        == E[sink][m + x]
+                        <= total,
+                        "right marginal",
+                    )
+                deficit = m * total - flow
+                loss = sum(max(0, total - c * len(row)) for row in rows)
+                _check(deficit >= loss > 0, "conditional obstruction")
+                plans += 1
+                singleton += len(A) == 1
+                tight += loss == deficit
+                strict += loss < deficit
+                isolated += sum(not row for row in rows)
+    return plans, singleton, tight, strict, isolated
+
+
+def transversal_charges():
+    """Exact Gram smoothing, marginal tails and exceptional double costs."""
+    from fractions import Fraction as F
+    from math import gcd
+    from random import Random
+
+    rng = Random(2722)
+    systems = double = exceptional = defects = positive = 0
+    for m in (7, 11, 25, 35, 49):
+        for a in ((0, 1), (0, 1, 3), (0, 1, 2, 4)):
+            k = len(a)
+            for it in range(12):
+                A = [
+                    r
+                    for r in range(m)
+                    if gcd(r, m) > 1 or (it % 3 and not rng.randrange(3))
+                ]
+                size = len(A)
+                c = F(3, 2) if it % 2 else F(4)
+                eta = F(1, 20)
+                u = F(1, 12)
+                f = [
+                    [rng.randrange(0, 10 // k + 1) for _ in range(m)] for _ in range(k)
+                ]
+                if it % 4 == 0:
+                    f = [
+                        [10 * int(i == 0 and x > 0) for x in range(m)] for i in range(k)
+                    ]
+                sums = [sum(row) for row in f]
+                theta = 10 * m - sum(sums)
+                e = [[m * v - t for v in row] for row, t in zip(f, sums)]
+                norm = sum(abs(v) for row in e for v in row)
+                b = [sum(gcd(r, x, m) > 1 for r in A) for x in range(m)]
+                B = {x for x, n in enumerate(b) if n > size * u}
+                gamma = 1 - 1 / c - eta
+                W = {x for x, n in enumerate(b) if n > size * gamma}
+                H = N = squares = 0
+                cond = [[0] * m for _ in a]
+                for r in A:
+                    for s in range(m):
+                        X = [(s + j * r) % m for j in a]
+                        z = sum(e[i][x] for i, x in enumerate(X))
+                        squares += z * z
+                        for i, x in enumerate(X):
+                            cond[i][x] += z
+                        if gcd(r, s, m) == 1:
+                            H += max(0, theta - z)
+                        else:
+                            N += max(0, theta - z)
+                        double += sum(x in B for x in X) >= 2
+                _check(
+                    squares
+                    == sum(
+                        sum(x * y for x, y in zip(a0, b0)) for a0, b0 in zip(cond, e)
+                    ),
+                    "Gram",
+                )
+                _check(
+                    all(
+                        abs(y - size * x) <= norm
+                        for a0, b0 in zip(e, cond)
+                        for x, y in zip(a0, b0)
+                    ),
+                    "smoothing",
+                )
+                J = k * (k + 1) // 2
+                rhs = theta * sum(b) + u * size * norm + 10 * m * k * len(W) * size
+                rhs += gamma / (1 - gamma) * (H + J * len(B) * (m * theta + norm))
+                _check(N <= rhs, "bad debit")
+                _check(
+                    all(
+                        size - b[x]
+                        >= sum(gcd(r, x, m) == 1 for r in range(m)) - (m - size)
+                        for x in range(m)
+                    ),
+                    "primitive tail",
+                )
+                systems += 1
+                defects += N > 0
+                exceptional += len(W)
+                positive += theta * m * size > c * H
+    return systems, double, exceptional, defects, positive
+
+
+def coprime_contacts():
+    from collections import Counter
+    from fractions import Fraction as F
+    from math import gcd
+    from random import Random
+
+    rng = Random(125375)
+    tests = negative = tight = exact = appar = 0
+    for n in range(9, 63):
+        for d in range(1, (n + 3) // 4, 2):
+            q = 2 * n + d
+            chi = [int(gcd(h, q) == 1) for h in range(q)]
+            phi = sum(chi)
+            odd = sum(chi[1 : d + 1 : 2])
+            for kind in range(4):
+                V = (
+                    set(range(1, n))
+                    if kind == 0
+                    else set(range(2, 2 * n, 2))
+                    if kind == 1
+                    else set(rng.sample([t for t in range(1, 3 * n + 1) if t != q], n))
+                )
+                Z = Counter(t % q for v in V for t in (v, -v))
+                V0 = sum(chi[v % q] for v in V)
+                T = sum(
+                    chi[h] and h not in V and 2 * h not in V and 3 * h in V
+                    for h in range(n - d, n)
+                )
+                J = 0
+                sr = 0
+                for h in range(1, (q + 1) // 2):
+                    if not chi[h]:
+                        continue
+                    value = max(0, Z[2 * h] - 1) - int(Z[h] == 0)
+                    sr += value
+                    if value >= 0:
+                        continue
+                    negative += 1
+                    cells = []
+                    for e in range(-5, 6):
+                        for k in range(-4, 5):
+                            v = e * h + k * q
+                            if v in V:
+                                cells.append((F(-q - e * n, v), F(q - e * n, v)))
+                    top = F(-1)
+                    for l, r in sorted(cells):
+                        if l <= top:
+                            top = max(top, r)
+                    J += top < 1
+                _check(sr == V0 - phi // 2, "coprime telescope sum")
+                for L in range(d, 2 * d + 1):
+                    E = sum(chi[v] for v in range(2, L + 1, 2) if v in V)
+                    M = sum(chi[v] for v in range(2, L + 1, 2) if q - v not in V)
+                    _check(E <= sr + M + T + J + odd, "restricted contacts")
+                    tight += E == sr + M + T + J + odd
+                    exact += phi == q - 1
+                    appar += bool(M + T)
+                    tests += 1
+    return tests, negative, tight, exact, appar
+
+
+def common_masks():
+    from fractions import Fraction as F
+    from math import prod
+    from random import Random
+
+    rng = Random(976)
+    msk = (2, 3, 5, 7, 11)
+    I = list(range(1 << len(msk)))
+
+    def subset(d):
+        return [p for i, p in enumerate(msk) if d >> i & 1]
+
+    def weight(x):
+        return prod(p - 1 for p in subset(x))
+
+    def inc(x, y):
+        return x & y == x
+
+    mu = [F(weight(x), prod(msk)) for x in I]
+    g = [F(prod(subset(d)), weight(d)) for d in I]
+
+    def av(d, f):
+        return g[d] * sum(mu[x] * f[x] for x in I if inc(d, x))
+
+    def law(T):
+        return [sum((g[d] for d in T if inc(d, x)), F(0)) / len(T) for x in I]
+
+    def gap(V):
+        return sum(mu[x] * abs(V[x] - 1) for x in I)
+
+    filters = norms = press = clipped = energy = 0
+    for k in range(25):
+        b = [F(rng.randrange(15), 14) for x in I]
+        for i, p in enumerate(msk):
+            f = b.copy()
+            for x in I:
+                y = x | 1 << i
+                if x != y and f[x] > f[y]:
+                    b[x] = b[y] = (f[x] + (p - 1) * f[y]) / p
+                    clipped += 1
+            for d in I:
+                _check(av(d, b) >= av(d, f), "monotone correction")
+                filters += 1
+            _check(av(0, b) == av(0, f), "mean preservation")
+        _check(all(b[x] <= b[y] for x in I for y in I if inc(x, y)), "common tilt")
+        T = rng.sample(I, 8)
+        W = law(T)
+        norms += 1
+        for t in range(1, len(T)):
+            V = law(T[:t])
+            _check(gap(V) * t <= gap(W) * len(T), "monotone sublaw")
+            press += 1
+        _check(
+            sum(mu[x] * (W[x] - 1) ** 2 for x in I)
+            == sum(g[d & e] - 1 for d in T for e in T) / len(T) ** 2,
+            "gcd inner product",
+        )
+        _check(
+            sum(g[d & e] - 1 for d in T for e in T)
+            == sum(F(sum(inc(x, d) for d in T) ** 2, weight(x)) for x in I if x),
+            "squarefree sieve",
+        )
+        energy += len(T) ** 2
+    return filters, norms, press, clipped, energy
+
+
+def departure_pairs():
+    """Costs on disjoint dyadic edges and on signed residue lifts."""
+    from itertools import product
+    from math import gcd
+    from random import Random
+
+    words = ties = tests = proper = charged = escaped = 0
+    for depth in range(1, 9):
+        for w in product(range(4), repeat=depth):
+            S = [x // 2 for x in w]
+            R = [x % 2 for x in w]
+            missing = [i for i in range(depth - 1) if not S[i]]
+            if any(not S[i + 1] or not (R[i] or R[i + 1]) for i in missing):
+                continue
+            assigned = [
+                i if S[i] else depth + i + 1 - int(R[i]) for i in range(depth - 1)
+            ]
+            _check(len(set(assigned)) == depth - 1, "no charge repeated")
+            _check(sum(S) + sum(R) >= depth - 1, "pair pressure")
+            words += 1
+            ties += sum(S) + sum(R) == depth - 1
+    rng = Random(3846)
+    for n in range(11, 91):
+        for q in range(7 * n // 4 + 1, 2 * n):
+            if not q % 2:
+                continue
+            for j0 in range(4):
+                V = set(rng.sample([v for v in range(1, 5 * n // 2 + 1) if v != q], n))
+                m = rng.randrange(1, (n + 1) // 2)
+                if j0 == 0:
+                    V.update(q + h for h in range(2, m + 1, 2))
+                if j0 == 1:
+                    V = set(range(1, n))
+                if j0 == 2:
+                    V = set(range(2, 2 * n, 2))
+                Z = {t % q for v in V for t in (v, -v)}
+                U = [h for h in range(1, (q + 1) // 2) if gcd(h, q) == 1]
+                J = sum(h not in Z for h in U)
+                M = sum(q + h not in V for h in U if h <= m and not h % 2)
+                E = [h for h in U if 2 * h <= m and not h % 2]
+                B = sum(
+                    h not in V and (2 * h not in V or not ({q - h, q - 2 * h} & V))
+                    for h in E
+                )
+                claimed = []
+                for h in E:
+                    if h in V:
+                        claimed.append(h)
+                    elif 2 * h in V and ({q - h, q - 2 * h} & V):
+                        claimed.append(q - h if q - h in V else q - 2 * h)
+                        charged += 1
+                        if q - h not in V:
+                            escaped += 1
+                _check(
+                    len(claimed) == len(set(claimed)) == len(E) - B, "signed injections"
+                )
+                _check(all(x in V and gcd(x, q) == 1 for x in claimed), "available")
+                _check(
+                    len(E) <= sum(gcd(v, q) == 1 for v in V) - len(U) + J + M + B,
+                    "signed fold debit",
+                )
+                tests += 1
+                proper += len(U) < q // 2
+    return words, ties, tests, proper, charged, escaped
+
+
+def coprime_traces():
+    from fractions import Fraction as F
+    from math import gcd
+    from random import Random
+
+    rng = Random(6190)
+    rows = systems = miss = complement = 0
+    for n in range(8, 100, 3):
+        for kind in range(3):
+            bound = 5 * n // 2
+            V = (
+                set(rng.sample(range(1, bound + 1), n))
+                if kind == 0
+                else set(range(kind, (n + 1) * kind, kind))
+            )
+            for M in (1, 3, 15, 105):
+                tail = 0
+                full = 0
+                for q in range(1, bound + 1, 2):
+                    if q in V:
+                        continue
+                    d = gcd(M, q)
+                    short = sum(gcd(v, d) == 1 for v in V)
+                    exact = sum(gcd(v, q) == 1 for v in V)
+                    delta = short - exact
+                    _check(delta >= 0, "cutoff overcounts")
+                    if kind:
+                        _check(
+                            short == sum(gcd(v, d) == 1 for v in range(1, n + 1)),
+                            "both grid choices",
+                        )
+                    full += delta
+                    rows += 1
+                    complement += bool(delta)
+                for p in range(3, bound + 1, 2):
+                    if M % p and not any(p % i == 0 for i in range(2, p)):
+                        tail += (bound // p) ** 2
+                _check(full <= tail, "omitted label and speed tail")
+                systems += 1
+                miss += full
+    _check(F(1, 4) / 3 == F(1, 4) - F(1, 6), "terminal equality")
+    return systems, rows, complement, miss
+
+
+def unit_charges():
+    """All local Boolean words and arbitrary dyadic runs."""
+    from itertools import product
+
+    paid = forced = runs = exact = 0
+    for S, R, T, U, B, C, X, Y in product((0, 1), repeat=8):
+        if min(S + U, S + R + B, S + T + C, R + X, T + Y) == 0:
+            continue
+        p = max(0, S + R + T - 1)
+        p2 = max(0, U + B + C - 1)
+        m = max(0, X + Y - 1)
+        _check(p + (m if S else p2) >= 1, "odd offset payment")
+        if not S:
+            _check(2 * (p + p2) >= R + T + B + C, "paired fourth multiples")
+            forced += 1
+        paid += 1
+    for word in product(range(8), repeat=5):
+        s = [x >> 2 for x in word]
+        r = [(x >> 1) & 1 for x in word]
+        t = [x & 1 for x in word]
+        if any(
+            not s[j] and min(s[j + 1], r[j] + r[j + 1], t[j] + t[j + 1]) == 0
+            for j in range(4)
+        ):
+            continue
+        price = 2 * sum(max(0, u + v + w - 1) for u, v, w in zip(s, r, t))
+        want = sum(r[:4]) + sum(t[:4])
+        _check(price >= want, "fourth multiple run")
+        runs += 1
+        exact += price == want
+    return paid, forced, runs, exact
+
+
+def unit_geometry():
+    """Check the finite signed budgets including all losses."""
+    from math import gcd
+    from random import Random
+
+    rng = Random(100411)
+    cases = edges = pairs = tight = errors = 0
+    for n in range(8, 90):
+        for D in range(1, n // 3 + 1):
+            q = 2 * n - D
+            if not q % 2:
+                continue
+            H = 3 * n - 3 * D
+            odd_edges = []
+            unit = [h for h in range(1, q // 2 + 1) if gcd(h, q) == 1]
+            for h in unit:
+                if h >= D:
+                    break
+                _check(H + 2 * h < 3 * n and 2 * h < q // 2 + 1, "pure edge")
+                for sign in [-1, 1]:
+                    m = q + sign * h
+                    _check(
+                        n < m < 2 * n and 2 * m - h > H and gcd(m, h) == 1,
+                        "midpoint star",
+                    )
+                if h % 2:
+                    low = (q - h) // 2
+                    high = (q + h) // 2
+                    _check(
+                        H < 3 * low and high < n and 2 * D < low and low + high == q,
+                        "middle edge",
+                    )
+                    odd_edges.extend([h, 2 * h, low])
+                    edges += 1
+            _check(len(set(odd_edges)) == len(odd_edges), "odd disjointness")
+            _check(all(j % 4 or j > 2 * D for j in odd_edges), "fourth multiples free")
+            for k in [0, 1, 2, 3]:
+                if not k:
+                    V = set(rng.sample(range(1, H + 1), n))
+                elif k < 3:
+                    V = set(range(k, k * n + 1, k))
+                else:
+                    V = set(range(1, H + 1))
+                    V.difference_update(rng.sample(range(1, H + 1), n // 3))
+                V.discard(q)
+                Z = {x % q for v in V for x in (v, -v)}
+                surplus = (
+                    sum(gcd(v, q) == 1 for v in V)
+                    - len(unit)
+                    + sum(h not in Z for h in unit)
+                )
+                W = 0
+                lost = 0
+                for h in unit:
+                    if h >= D:
+                        break
+                    if h % 2 and h in V:
+                        lost += any(
+                            x not in V and 2 * x not in V
+                            for x in [(q - h) // 2, (q + h) // 2]
+                        )
+                    if (h % 2 or h % 4 == 0) and h not in V:
+                        lost += 2 * h not in V or any(
+                            q + s * h not in V and q + 2 * s * h not in V
+                            for s in [-1, 1]
+                        )
+                        pairs += 1
+                    if h % 4 == 0:
+                        W += int(q - h in V) + int(q + h in V)
+                budget = 2 * (surplus + lost) - 2 * (len(odd_edges) // 3)
+                _check(budget >= W, "total signed budget")
+                cases += 1
+                tight += budget == W
+                errors += lost
+    return cases, edges, pairs, tight, errors
+
+
+def third_payments():
+    """All possible third-multiple escapes and their charge locations."""
+    from math import gcd
+
+    tests = left = odd = even = late = doubled = 0
+    for n in range(24, 401):
+        for D in range((n + 3) // 4, 1 + n // 3):
+            q = 2 * n - D
+            if gcd(q, 6) != 1:
+                continue
+            middle = set()
+            original = set()
+            dues = {}
+            for h in range(1, D, 2):
+                if gcd(h, q) != 1:
+                    continue
+                a = (q - h) // 2
+                middle.add(a)
+                original.add(2 * h)
+                tests += 1
+                _check(
+                    q - 2 * h > 0
+                    and 4 * (2 * q - 3 * h) > 9 * n
+                    and (4 * 2 * h < 3 * n),
+                    "initial cut",
+                )
+                b = a + h
+                _check(4 * min(3 * b, 4 * a) > 9 * n and b < n, "pure range")
+                if 4 * 3 * a >= 9 * n:
+                    continue
+                u = a - h
+                _check(D < u < n - D and u % 3 and gcd(u, q) == 1, "primary third slot")
+                _check(u + q == 3 * a and q - u == a + 2 * h, "two signs")
+                left += 1
+                _check(u not in dues, "new primary")
+                dues[u] = ("primary", h)
+                if a % 2:
+                    Q = 2 * q - a
+                    _check(9 * n < 4 * Q < 12 * n and gcd(Q, a) == 1, "odd inverse")
+                    _check(Q - a == 2 * b and Q - 2 * a == q - u, "odd collision")
+                    odd += 1
+                else:
+                    Q = 3 * b
+                    X = q - u
+                    _check(9 * n < 4 * Q < 12 * n and gcd(Q, X) == 1, "even inverse")
+                    _check(
+                        Q - X == q and Q - 2 * X == u and 2 * X == q + 3 * h,
+                        "even signs",
+                    )
+                    even += 1
+                    if 4 * 2 * X <= 9 * n:
+                        _check(
+                            3 * h not in dues
+                            and D < 3 * h < n - D
+                            and gcd(3 * h, q) == 1,
+                            "new odd slot",
+                        )
+                        dues[3 * h] = ("auxiliary", h)
+                        _check(
+                            gcd(u, 4 * h) == 1 and q - 3 * h == 2 * u, "auxiliary shift"
+                        )
+                        _check(
+                            u + 4 * h < 3 * (n - u) and 4 * (3 * u + 4 * h) > 9 * n,
+                            "shift envelope",
+                        )
+                        _check(
+                            2 * u + 4 * h == 2 * b and 4 * u < 5 * n,
+                            "shift middle and second index",
+                        )
+                        late += 1
+            _check(
+                not (middle & dues.keys()) and not (middle & original),
+                "disjoint middle",
+            )
+            doubled += len(original & dues.keys())
+    return tests, left, odd, even, late, doubled
+
+
+def third_boundary():
+    from math import gcd
+
+    cases = occurrences = 0
+    for k in range(31, 400, 3):
+        n = 6 * k
+        q = 10 * k - 3
+        D = 2 * n - q
+        h = 2 * k + 1
+        j = q - 4 * h
+        V = {j, 2 * h, q - 2 * h, q + h, (q - h) // 2}
+
+        def price(u, q=q, V=V):
+            return max(0, sum(w % q == u for v in V for w in (v, -v)) - 1)
+
+        _check(
+            gcd(q, 6 * h) == 1 and 0 < j < h < D and D * 3 == n + 9, "crossed threshold"
+        )
+        for x in (h, j):
+            _check(gcd(q, x) == 1 and x % 2 == 1, "odd input")
+            _check(
+                x in V
+                or (
+                    2 * x in V and all({q + s * x, q + 2 * s * x} & V for s in [-1, 1])
+                ),
+                "two tests",
+            )
+            _check(
+                all({(q + s * x) // 2, q + s * x} & V for s in [-1, 1]),
+                "middle doubles",
+            )
+            other = (q - x) // 2 if x in V else 2 * x
+            _check(
+                price(x) == 0 and other == 2 * h and price(other) == 1, "sole payment"
+            )
+            occurrences += 1
+        _check(price((q - h) // 2) == price(2 * j) == 0, "unavailable alternatives")
+        cases += 1
+    return cases, occurrences
+
+
+def odd_triplet_gap():
+    """Integer overlap and first-moment certificates scaled by 1000*p**2."""
+    primes = sizes = fourier = half = special = 0
+    margin = None
+    for p in range(5, 101):
+        if any(p % d == 0 for d in range(2, p)):
+            continue
+        primes += 1
+        _check(
+            680 * p * p // 1000 // p == (680 * p * p + 1) // (1000 * p),
+            "digit rounding",
+        )
+        _check(1502 * p // 1000 == (1502 * p * p + 3) // (1000 * p), "budget rounding")
+        for i in range(1, 1 + 680 * p // 1000):
+            for j in range(1 + min(i, 1502 * p // 1000 - i)):
+                for k in range(1 + min(j, 1502 * p // 1000 - i - j)):
+                    sizes += 1
+                    base = (
+                        319 * p * (i - j)
+                        + 500 * (p - i) * (j - k)
+                        - 2 * (p - i) * (j + k)
+                    )
+                    d = max(0, -((89 * p**3 - 1000 * j * k * (p - i)) // (1000 * p)))
+                    gain = min(k, p - i) * (1502 * p - 1000 * (i + j + k)) - 1000 * (
+                        k * (i - j) + j * (i - k)
+                    )
+                    if (p, i, j, k) == (5, 2, 2, 2):
+                        _check(d == 1, "concurrent exception")
+                        _check(
+                            base + 2 * 1502 > 1505
+                            and base + 1502 + 1502 * p - 6000 > 1505,
+                            "two-point overlaps",
+                        )
+                        special += 1
+                        continue
+                    if 2 * 1502 * d >= gain:
+                        fourier += 1
+                    else:
+                        half += 1
+                    score = 2 * base + max(2 * 1502 * d, gain) - 3010
+                    margin = score if margin is None else min(margin, score)
+                    _check(score > 0, "positive first-digit gap")
+    return primes, sizes, fourier, half, special, margin
+
+
+def odd_triplet_euler():
+    """Upper Chernoff bounds with nine intervals and one independent small-prime block."""
+    from fractions import Fraction as F
+    from itertools import pairwise, product
+
+    primes = [p for p in range(5, 401) if all(p % d for d in range(2, p))]
+    _check(90 * 400 < 120 * (400 - 90) and 2 * 120 < 400, "infinite product bound")
+
+    def M(first):
+        z = F(2)
+        for p in primes[first:]:
+            z *= 1 + ((F(p, p - 1) ** 90 - 1) / p)
+        return -(-z.numerator // z.denominator)
+
+    high = M(7)
+    prefix = []
+    for sel in product(range(2), repeat=7):
+        r = w = F(1)
+        for p, s in zip(primes, sel):
+            w *= F(1 if s else p - 1, p)
+            if s:
+                r *= F(p - 1, p)
+        prefix.append((r, w))
+    _check(sum(w for _, w in prefix) == 1, "cylinder masses")
+    mesh = [1, 180, 480, 1000, 1500, 2000, 2500, 2800, 3000, 3200]
+    for a, b in pairwise(mesh):
+        U = sum(w * min(1, high * (F(5020 + b, 10000) / r) ** 90) for r, w in prefix)
+        _check(U < F(a, 10000), "large-defect bound")
+    mid = M(1)
+    _check(mid * F(503, 1000) ** 90 < F(1, 1000 * 100**2), "middle primes")
+    _check(
+        3 * F(503, 1000) ** 50 < F(1, 1000 * 101**2) and 503 * 103**2 < 1000 * 101**2,
+        "large primes",
+    )
+    return len(primes), len(prefix), len(mesh) - 1, high, mid
+
+
+def odd_triplet_origins():
+    """All mod-three heavy masks, edge incidence, binary sharpness, flat obstruction."""
+    from itertools import product
+
+    triples = [(x, y, (x + y) % 3) for x, y in product(range(3), repeat=2) if x or y]
+    masks = extreme = centers = uncovered = 0
+    for M in product(range(8), repeat=3):
+        masks += 1
+        k = sorted(range(3), key=lambda i: M[i].bit_count(), reverse=True)
+        d, e, f = (M[i].bit_count() for i in k)
+        U = [w for w in triples if not any(M[i] >> w[i] & 1 for i in k)]
+        if d == 1 and e == 1 and f == 0:
+            centers += 1
+            _check(
+                any(
+                    any(v[k[0]] == w[k[0]] and v[k[1]] != w[k[1]] for v in U)
+                    and any(v[k[1]] == w[k[1]] and v[k[0]] != w[k[0]] for v in U)
+                    for w in U
+                ),
+                "uncovered corners",
+            )
+        if d == 1 and e == 1 and f == 1:
+            _check(U, "three lines do not cover")
+            uncovered += 1
+        if not U:
+            _check(2 * d + e + f >= 6, "binary objective")
+            extreme += 2 * d + e + f == 6
+            if d == 2 and e + f == 2:
+                i, j, h = k
+                _check(M[i] == 6, "two-line singleton")
+                for s in (1, 2):
+                    _check(
+                        any(
+                            w[i] == s and not (M[j] >> w[j] & 1 or M[h] >> w[h] & 1)
+                            for w in triples
+                        ),
+                        "heavy incident debit",
+                    )
+    m = phi = 1
+    for p in (3, 5, 7, 11, 13, 17, 19, 23):
+        m *= p
+        phi *= p - 1
+    _check(3 * (phi - 1) < m, "flat conjecture fails")
+    return masks, extreme, centers, uncovered, m, phi
+
+
+def verify_coprime_completion():
+    """Vector CRT suffix laws, telescoping cutoffs and exact projected images."""
+    from collections import Counter
+    from fractions import Fraction
+    from itertools import product,combinations,combinations_with_replacement
+    from math import gcd,lcm,prod
+
+    suffixes=projections=0
+    for B in range(2,22):
+        for a,b in product(range(B),repeat=2):
+            if gcd(a,b,B)!=1:continue
+            for D in range(1,B+1):
+                if B%D:continue
+                # Fix lower digits via one residue modulo B/D per coordinate.
+                vals=Counter((a*(7+i*(B//D))+b*(11+j*(B//D)))%B
+                             for i,j in product(range(D),repeat=2))
+                _check(vals==Counter({(7*a+11*b+s*(B//D))%B:D for s in range(D)}),
+                       "vector suffix primitivity")
+                suffixes+=1
+            for M in (6,12,30):
+                Q=B//gcd(B,M)
+                vals=Counter((a*(3+i*M)+b*(13+j*M))%B
+                             for i,j in product(range(Q),repeat=2))
+                _check(vals==Counter({(3*a+13*b+s*(B//Q))%B:Q for s in range(Q)}),
+                       "primitive single-test extension")
+                projections+=1
+
+    scales=0
+    for m in range(1,7):
+        for Z in combinations_with_replacement((1,2,4,9,41,997,10007,10**9,None),m):
+            H=1
+            # None represents infinite size. Preserve repeated sizes.
+            entries=[z for z in Z if z!=1]
+            budget=prod(1+Fraction(20,j) for j in range(1,len(entries)+1))
+            while True:
+                l=len(entries)
+                S=sum((Fraction(H,z) for z in entries if z is not None),Fraction())
+                if 20*S<=l:break
+                new=entries.pop(0)
+                _check(new is not None,"finite departure")
+                R=sum((Fraction(new,z) for z in entries if z is not None),Fraction())
+                _check(H*(1+R)==new*S,"scale identity")
+                H=new
+            _check(H<=budget and all(z is None or z>H for z in entries),
+                   "scale growth and ties")
+            scales+=1
+    models=relations=0
+    U=[(1,0,1),(0,1,2),(1,2,0),(1,-1,1),(2,3,1)]
+    H=[tuple(sum(k*u[j] for k,u in zip(h,U)) for j in range(3))
+       for h in product(range(-2,3),repeat=len(U))]
+    def cross(a,b):
+        return tuple(a[i-2]*b[i-1]-a[i-1]*b[i-2] for i in range(3))
+    def dot(a,b):return sum(u*v for u,v in zip(a,b))
+    for g in product((1,3,7,19,113),repeat=3):
+        V=[dot(u,g) for u in U]
+        if min(V)<=0 or len(set(V))<len(V):continue
+        R=[x for x in H if any(x) and not dot(x,g)]
+        if not R:
+            basis=list(zip((1,0,0),(0,1,0),(0,0,1)))
+        else:
+            a=R[0]
+            b=next((b for b in R if any(cross(a,b))),None)
+            if b is not None:basis=[cross(a,b)]
+            else:
+                j=next(j for j,t in enumerate(a) if t)
+                basis=[tuple(a[j]*(l==i)-a[i]*(l==j) for l in range(3))
+                       for i in range(3) if i!=j]
+        _check(all(x==0 or abs(x)<=6*64**3 for b in basis for x in b),
+               "Cramer minor bound")
+        _check(all(not dot(x,b) for x in R for b in basis),
+               "short projected relation")
+        _check(all(any(dot(x,b) for b in basis) for x in set(H) if dot(x,g)),
+               "projected converse")
+        models+=1
+        relations+=len(R)
+    return suffixes,projections,scales,models,relations
+
+
+def verify_augmented_clique():
+    from fractions import Fraction as F
+    from itertools import combinations
+    from math import gcd
+    def clears(t,V,q):
+        return all(min(v*t%1,-v*t%1)*q>=1 for v in V)
+    small=present=excluded=primitive=whole=0
+    sets=set()
+    for H in range(2,16):
+        for m in range(3,H+2):
+            for S in combinations(range(1,H),m-2):
+                A=(0,)+S+(H,)
+                g=gcd(*A)
+                D={b-a for a,b in combinations(A,2)}
+                r=len(D)
+                if 2*r+1<3*m-3:
+                    _check(H//g+m<=2*r+1,"difference projection")
+                    small+=1
+                    if g==1:
+                        residues={d%H for d in D|{-d for d in D}}|{0}
+                        _check(len(residues)==H,"difference group")
+                        present+=1
+                if m>=4 and r<=m and 1 in D:
+                    W=tuple(sorted(D-{1}))
+                    if len(W)==m-1:
+                        sets.add((m,W))
+                    else:
+                        for a in range(2,17):
+                            if a not in D:
+                                sets.add((m,tuple(sorted(W+(a,)))))
+                    whole+=1
+                if g==1 and 3*m>=2*r+5:
+                    for q in range(max(4,r),1+(3*m-5)//2):
+                        V=(D-{1})|set(range(H+2,H+2+q-1-len(D-{1})))
+                        if len(V)!=q-1: continue
+                        _check(H<=4*len(D-{1})-2*(q-1),"interval size")
+                        sets.add((q,tuple(sorted(V))))
+                        primitive+=1
+    for q,V in sorted(sets):
+        L,t=exact_L(V)
+        _check(q*L>=1 and clears(t,V,q),"augmented clique")
+        a,b=t.numerator,t.denominator
+        C=lambda n:(q*n*a//b)%q
+        _check(all(C(n+v)!=C(n) for v in V for n in range(b)),"proper")
+        _check(len({(C(n+1)-C(n))%q for n in range(b)})<=2,"binary")
+    missing=lifts=0
+    for q in range(4,26):
+        for j in range(1,q+1):
+            t=F(1,j) if 2*j>q else F(2*q+1,2*q*j)
+            _check(clears(t,set(range(1,q+1))-{j},q),"missing speed")
+            missing+=1
+        for g in range(2,13):
+            for w in range(2,4*q*g+1):
+                if w%g:
+                    _check(any(clears(F(1+q*a,g*q),[w],q) for a in range(g)),"lifts")
+                elif w//g>=q-1:
+                    t=F(1,g*q)+int(w%(g*q)==0)*F(1,w*q)
+                    _check(clears(t,[w,(q-2)*g,g],q),"multiple")
+                else: continue
+                lifts+=1
+        for H in range(2,2*q-1):
+            for v in (H+1,2*H-1,2*H,3*H+1,H*H+1):
+                r=(v*(q-1)+H)//(q*H)
+                _check(r*H<v,"external arcs")
+                excluded+=1
+    return small,present,whole,primitive,len(sets),missing,lifts,excluded
+
+
+def verify_two_increments(canonical_sets):
+    from math import gcd,isqrt
+    from itertools import product
+    def need(x):
+        _check(x,"two increments")
+    def perm(q,a,s):
+        g=gcd(s,q)
+        d=q//g
+        if g==q:
+            return list(range(q)),0
+        if g**4<=q:
+            u=pow(s//g,-1,d)
+            while gcd(u,q)!=1:
+                u+=d
+            return [(u*x)%q for x in range(q)],g
+        c=a*pow(s//g,-1,d)%d
+        R=1+isqrt((d-1)//g)
+        r=next(r for r in range(1,R+1) if R*min(r*c%d,-r*c%d)<=d)
+        C=r*c%d
+        if 2*C>d: C-=d
+        h=gcd(r,d)
+        B=[*range(0,d,2),*reversed(range(1,d,2))]
+        P=[0]*q
+        for i,j in product(range(g),range(d)):
+            y=(r*j+j//(d//h)+i*C//g)%d
+            P[(i*a+j*s)%q]=d*i+B[y]
+        return P,12*R
+    def width(P,q,a,s):
+        Y=sorted({(P[(x+b)%q]-P[x])%q for x,b in product(range(q),(a,a+s))})
+        return q+1-max(b-a for a,b in zip(Y,Y[1:]+[q+Y[0]]))
+    words=folded=cuts=covered=failed=0
+    for q in range(4,52):
+        for a,s in product(range(q),repeat=2):
+            if gcd(a,s,q)>1:
+                continue
+            P,w=perm(q,a,s)
+            need(len(set(P))==q)
+            need(width(P,q,a,s)<=w+1)
+            need(w**4<=24**4*q)
+            words+=1
+            folded+=int(gcd(q,s)**4>q and s>0)
+    for V,n in canonical_sets.values():
+        q=len(V)+1
+        if q<4:continue
+        for r in range(1,4*q):
+            D=3
+            S={b for v in V for b in (r*v//D,-(-r*v//D))}
+            for s in range(1,2*q,2):
+                cuts+=1
+                if any(b%(2*q) in (0,s,2*q-s) for b in S):
+                    failed+=1
+                    continue
+                def C(i):
+                    return (i//2+(i%2)*((1-s)//2))%q
+                for b in S:
+                    need(all(C(i+b)!=C(i) for i in (0,1)))
+                need(len({(C(i+b)-C(i))%q for i in (0,1)
+                          for b in (r//D,-(-r//D))})<=3)
+                covered+=1
+    need(cuts==covered+failed and covered and failed)
+    layers=matchings=sharp=0
+    for g in range(3,32,2):
+        q=g**4
+        d=g**3
+        b=2*g*g+g+2
+        s=g*pow(b,-1,2*d)
+        s0=min(s,2*q-s)
+        need(1<s0<q and s%2==1 and gcd(s,2*q)==g)
+        need((b*s-g)%(2*q)==0)
+        for r in range(1,g+1,2):
+            c=(b-r)//2
+            need((2*c+g)*(g-1)<q)
+            need((d-1)//c<=g-1)
+            need((g-1)*g+c-1<=2*g*g)
+            need(5*(d-1)>4*d)
+            layers+=1
+        if g<=9:
+            V=(set(range(2,q+1))-{s0})|{2*q-1}
+            need({v*j%(2*q) for v in V for j in (-1,1)}==
+                 set(range(1,2*q))-{s,2*q-s})
+            need(all(min(v%(q+2),-v%(q+2))*q>=q+2 for v in V))
+            for e in product((0,1),repeat=g):
+                z=[e[i]-e[(i+1)%g]+b*int(i+1==g) for i in range(g)]
+                r=sum(k%2 for k in z)
+                need(r%2==1 and sum(k//2 for k in z)==(b-r)//2)
+                for i in range(g):
+                    need({((k+z[i])//2)%d for k in (0,1)}==
+                         {(z[i]//2)%d,(-(-z[i]//2))%d})
+                matchings+=1
+        sharp+=1
+    return words,folded,cuts,covered,layers,matchings,sharp
+
+
 def run_extended_checks():
     """Long exact replays run by native/test_regressions.py and CI."""
+    _check(verify_two_increments(CANONICAL_SETS)==(37908,6138,10198,1626,135,680,15),"two increments totals")
+    _check(verify_augmented_clique() == (3971,3934,142,6583,190,319,94985,2860),"augmented clique totals")
+    _check(verify_coprime_completion() == (10306,8277,5004,83,922), "CRT and budget replays")
+    _check(odd_triplet_gap()==(23,246041,189548,56492,1,148),"odd digit gap")
+    _check(odd_triplet_euler()==(76,128,9,21,59639090452467),"odd Euler tail")
+    _check(odd_triplet_origins()==(512,12,27,27,111546435,36495360),"odd sharpness")
+    _check(third_payments() == (79066, 21644, 10780, 10864, 483, 5325), "third payments")
+    _check(third_boundary() == (123, 246), "odd slot overlap")
+    _check(unit_charges() == (97, 25, 7376, 83), "odd payments")
+    _check(unit_geometry() == (2680, 2493, 5173, 258, 2461), "finite unit pressure")
+    _check(departure_pairs() == (12300, 170, 2000, 1200, 498, 180), "pointwise dyadic contact")
+    _check(coprime_traces() == (372, 18080, 10809, 96067), "truncated coprime lift")
+    _check(coprime_contacts() == (5920, 5370, 2960, 2424, 5616), "coprime six-contacts replay")
+    _check(common_masks() == (4000, 25, 175, 995, 1600), "sieve hull replay")
+    _check(transversal_flows() == (2310, 33, 2093, 217, 2907), "transversal flow replay")
+    _check(transversal_charges() == (180, 6708, 471, 179, 16), "transversal charge replay")
+    _check(ternary_contacts() == (1140, 13463, 96, 3, 2031, 0), "six contact replay")
     _check(verify_ranked_atlas() == ((33580, 13804, 11673), (7536, 309504, 7536), (798, 9297, 10836, 3879), (90, 43416, 953), (3388, 6676)), "Ranked charts and uniform square tails")
     _check(verify_intermediate_triangles(), "Dense triangles and spectral renewal")
     _check(verify_witt_barriers(), "Witt profiles, finite barriers and counterexamples")

@@ -9,6 +9,14 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "reciprocal-factors/actions.md",
+    "reciprocal-factors/checks.md",
+    "reciprocal-factors/fractions.md",
+    "reciprocal-factors/records.md",
+    "reciprocal-factors/spread.md",
+    "tree-charts/charts.md",
+    "tree-charts/several.md",
+    "tree-charts/tests.md",
     "joint-hulls/action.md",
     "joint-hulls/cost.md",
     "joint-hulls/flows.md",

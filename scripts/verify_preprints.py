@@ -20,6 +20,17 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "reciprocal-factors/check.py": ([], [
+        "Fraction classes by rank (7450, 3086)",
+        "Scalar counts 14875",
+        "Denominator divisibilities 6684",
+        "Factor splits and nonunit cases (27079, 1192)",
+    ]),
+    "tree-charts/check.py": ([], [
+        "Charts, subgroups, input pairs, compositions 184 544 13288 191552",
+        "Words, Jensen, refinement, comparisons, strict improvements 6561 78732 78732 157464 752",
+        "Scale inclusions and exponent translations 6932 120",
+    ]),
     "joint-hulls/check.py": ([], [
         "histories, shifts, partial moves 1536 7680 21504",
         "starts, descendant pairs, units, names 228 20748 62244 65",

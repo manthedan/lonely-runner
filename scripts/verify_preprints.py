@@ -20,6 +20,23 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "compressed-steps/check.py": ([], [
+        "compression 257 128 8000 6400000 10823",
+        "progressions 172876 41755 12249",
+        "ranks 870 424 5480 5480",
+        "margins 1612",
+    ]),
+    "compressed-tags/check.py": ([], [
+        "replication 90480 26144 3439 13908 1995",
+        "digits 10880 133760 5440",
+        "orthogonality 57624 5990 588",
+        "square graph 301 1949",
+        "angular 16170 48252 1728",
+    ]),
+    "phase-collisions/check.py": ([], [
+        "Records, nontrivial u, moment tests, nonsingleton tests: 232716 28656 1626 1068",
+        "Signed sums in common arcs: 288",
+    ]),
     "finite-blocks/check.py": ([], [
         "tv_windows 1008 707 840",
         "forms 948 750 17058 1068",

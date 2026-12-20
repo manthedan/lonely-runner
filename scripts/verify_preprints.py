@@ -20,6 +20,35 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "product-residuals/check.py": ([], [
+        "Colors (4464, 1075)",
+        "Paths (84375, 20700, 10785, 2100)",
+        "Signs 34983",
+        "Projection and entropy (56, 189, 39690)",
+    ]),
+    "thin-labels/check.py": ([], [
+        "Rational rows, image bins, row pairs, bin pairs, speeds, retained 6380 6464 48640 36256 48368 20588",
+        "Sections by rank, nonzero combinations, projections, reductions 0 81 186 363 585 1080 48",
+        "Four-label records 3776",
+        "Tail margins, mixed ranges, equality cases 2379 65400 9840",
+    ]),
+    "full-branches/check_projection.py": ([], [
+        "Bands, terms, bands with collisions 7905 163840 4106",
+        "Thresholds, denominators, arcs with multiplicity 11264 29696 101376",
+        "Products, single centers, repeated products, other hits, recovered 8318 614 2796 93206 2278",
+        "Partitions, links, groups, saturated groups 240 32444 23453 9265",
+    ]),
+    "mixed-frames/check.py": ([], [
+        "changes 2835 5670 2187 7857",
+        "roots 722 14 343",
+        "flags 1584 18 486 243",
+    ]),
+    "real-flags/check.py": ([], [
+        "Label fibers and changes 3684 10956",
+        "Lattices, membership tests and surviving vectors 316 71648 8666",
+        "Target pairs and images 9184 47232",
+        "Residue tests and variance inputs 140 2310",
+    ]),
     "stable-orbits/check.py": ([], [
         "block chains, steps, eighths 99 2500 49",
         "nested pairs, inequalities, nonempty 6561 78732 6480",

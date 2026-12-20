@@ -493,7 +493,10 @@ def verify_coprime_shells_exact():
             y = Fraction(a, 24)
             for k in range(1, 53):
                 T = Fraction(k, 8)
-                area = sum(max(0, min(y+T, b+r)-max(y, b-r)) for b in range(10))
+                D = lcm(24, r.denominator)
+                Y, R, W = a*(D//24), r.numerator*(D//r.denominator), k*(D//8)
+                area = Fraction(sum(max(0, min(Y+W,b*D+R)-max(Y,b*D-R))
+                                    for b in range(10)), D)
                 _check(hit(y, T, r)*T == area, 'Check failed: hit(y, T, r)*T == area')
                 _check(area <= 2*r*(T+1), 'Check failed: area <= 2*r*(T+1)')
 
@@ -562,10 +565,9 @@ def verify_prime_fibers_exact():
         _check(len(set(R.values())) == 1, 'Check failed: len(set(R.values())) == 1')
         _check(sorted(R) == [r for r in range(b*Q) if gcd(r, Q) == 1], 'Check failed: sorted(R) == [r for r in range(b*Q) if gcd(r, Q) == 1]')
 
-    def integral(x, radius):
-        n = x//1
-        y = x-n
-        return 2*n*radius + min(y, radius) + max(0, y-1+radius)
+    def integral(x, radius, period):
+        n, y = divmod(x, period)
+        return 2*n*radius + min(y, radius) + max(0, y-period+radius)
 
     lifts = values = cuts = silent = 0
     for q in range(1, 46):
@@ -584,10 +586,14 @@ def verify_prime_fibers_exact():
                 if r >= F(1, 2):
                     continue
                 for T in [F(1, 3), F(1, 2), F(7, 8), F(9, 2), F(53, 6)]:
-                    shift = T/N
-                    inc = [(integral(F(j,N)+shift, r)-integral(F(j,N), r))/shift
-                           for j in range(N)]
-                    mass = sum(inc[j] for j in range(N) if gcd(j, Q) == 1)/N
+                    # Compute primitive differences in a common integer unit.
+                    D = N * T.denominator * r.denominator
+                    step = D // N
+                    shift = T.numerator * r.denominator
+                    R = r.numerator * (D // r.denominator)
+                    inc = [integral(j+shift, R, D)-integral(j, R, D)
+                           for j in range(0,D,step)]
+                    mass = F(sum(inc[j] for j in range(N) if gcd(j,Q)==1), N*shift)
                     if Q > 1 and max(T, r*N) < F(1, 2):
                         _check(mass == 0, 'Check failed: mass == 0')
                         silent += 1
@@ -595,7 +601,7 @@ def verify_prime_fibers_exact():
                         _check(mass <= 6*r, 'Check failed: mass <= 6*r')
                     err = min(F(1,N), 2*r/T)
                     for e in mu:
-                        _check(abs(sum(inc[::e])/N-2*r/e) <= err, 'Check failed: abs(sum(inc[::e])/N-2*r/e) <= err')
+                        _check(abs(F(sum(inc[::e]), N*shift)-2*r/e) <= err, 'Check failed: abs(F(sum(inc[::e]), N*shift)-2*r/e) <= err')
                     for k in (0, 2, 4):
                         u = [d for d, (w, _) in mu.items() if w<=k]
                         top = sum(F(mu[d][1], d) for d in u)
@@ -3376,6 +3382,506 @@ def run_extended_checks():
     return True
 
 
+def exact_wave7b_B_T(V, T=10, *, c=Fraction(1, 2)):
+    """Wave 7B energy at D=2c/n. The public exact_B_T uses an unscaled ratio cutoff."""
+    values = _speeds(V)
+    _positive(c, "c", (int, Fraction))
+    _positive(T, "T", (int, Fraction))
+    D = Fraction(2 * c, len(values))
+    return (2 * c) ** 2 * exact_B_T(values, T / D)
+
+
+# Wave 7A-1, section 3. Each entry holds 3f on the corresponding 1/20-cell.
+EX_239_240 = {
+    1: "3" * 41 + "2" * 9,
+    2: "0" * 50,
+    3: "0000203330000101" + "0" * 34,
+    4: "2" * 18 + "0" * 32,
+    6: "3" * 8 + "1133" + "0" * 6 + "1" * 8 + "0011001111" + "0" * 14,
+    12: "1" * 9 + "0" * 41,
+}
+
+
+def profile_239_240(x, r):
+    """Right-continuous representative. Haar residue reduced modulo 12."""
+    if type(x) not in (int, Fraction):
+        raise TypeError("Use exact endpoints")
+    if type(r) is not int:
+        raise ValueError("Expected an integer residue")
+    i = (20 * x) // 1
+    return Fraction(int(EX_239_240[gcd(r, 12)][i]), 3) if 0 <= i < 50 else Fraction(0)
+
+
+def verify_239_240_exact():
+    """All 7920 open cells at 51/20,55/20,59/20, and failures at 3."""
+    _check(
+        (all(len(row) == 50 and set(row) <= set("0123") for row in EX_239_240.values())),
+        "verify_239_240_exact checkpoint 1",
+    )
+
+    def digit(i, r):
+        return int(EX_239_240[gcd(r, 12)][i]) if 0 <= i < 50 else 0
+
+    _check(
+        (all(digit(i, r) == 3 for i in range(40) for r in (1, 5, 7, 11))),
+        "verify_239_240_exact checkpoint 2",
+    )
+    _check(
+        (
+            all(
+                3 * profile_239_240(Fraction(2 * i + 1, 40), r) == digit(i, r)
+                for i in range(50)
+                for r in range(12)
+            )
+        ),
+        "verify_239_240_exact checkpoint 3",
+    )
+    _check(
+        (
+            Fraction(sum(digit(i, r) for i in range(50) for r in range(12)), 20 * 12 * 3)
+            == Fraction(239, 240)
+        ),
+        "verify_239_240_exact checkpoint 4",
+    )
+    count = bad = 0
+    for m in (51, 55, 59, 60):
+        for j in range(m):
+            # j/40 < x < (j+1)/40. All four time indices are constant.
+            i, k, h, l = j // 2, j, m - 1 - j // 2, m - 1 - j
+            for b in range(12):
+                for c in range(6):
+                    if gcd(b, c, 6) != 1:
+                        continue
+                    score = (
+                        digit(i, c)
+                        + digit(i, c + 6)
+                        + 2 * digit(k, 2 * c)
+                        + digit(h, b - c)
+                        + digit(h, b - c + 6)
+                        + 2 * digit(l, b - 2 * c)
+                    )
+                    if m == 60:
+                        bad += score < 6
+                    else:
+                        _check((score >= 6), f"verify_239_240_exact checkpoint 6 at {(m, j, b, c, score)}")
+                        count += 1
+    _check(((count, bad) == (7920, 40)), "verify_239_240_exact checkpoint 5")
+    return True
+
+
+def verify_dual_and_scales():
+    # The odd relation test uses the primitive speed vector.
+    _check((exact_L([2, 6])[0] == Fraction(1, 2)), "verify_dual_and_scales checkpoint 1")
+    _check(
+        (all((a + b) % 2 == 0 for a in range(-12, 13) for b in range(-12, 13) if 2 * a + 6 * b == 0)),
+        "verify_dual_and_scales checkpoint 2",
+    )
+    _check((exact_L([1, 2]) == (Fraction(1, 3), Fraction(1, 3))), "verify_dual_and_scales checkpoint 3")
+    _check((exact_p_N([1, 2], 3) == 0), "verify_dual_and_scales checkpoint 4")
+    _check(
+        (exact_wave7b_B_T([1, 2], 1, c=Fraction(1, 2)) == Fraction(1, 2)),
+        "verify_dual_and_scales checkpoint 5",
+    )
+    _check((exact_B_T([1, 2], 1) == 0), "verify_dual_and_scales checkpoint 6")
+    for n in range(1, 25):
+        V = gen_V6pp(n)
+        _check(
+            (len(V) == n + (n % 6 == 4) and exact_K(V, n, 2 * n) == 0),
+            "verify_dual_and_scales checkpoint 7",
+        )
+    for V, N in CANONICAL_SETS.values():
+        L, _ = exact_L(V)
+        _check(((L * N > 1) == (exact_p_N(V, N) > 0)), "verify_dual_and_scales checkpoint 8")
+        _check(
+            ((L == Fraction(1, 2)) == all((v // gcd(*V)) % 2 for v in V)),
+            "verify_dual_and_scales checkpoint 9",
+        )
+    return True
+
+
+def verify_coprime_window_barriers():
+    """Closed Bohr constraints retain their isolated endpoints."""
+    F = Fraction
+    V = (7, 12, 13, 19, 25)
+    _check(
+        (all(gcd(a, b) == 1 for a, b in combinations(V, 2))), "verify_coprime_window_barriers checkpoint 1"
+    )
+    edge = F(1, 6)
+    for u in (25, 19, 13, 7):
+        left, right = F(4, u), F(8, u)
+        _check((left < edge < right), "verify_coprime_window_barriers checkpoint 10")
+        edge = right
+    _check((edge > F(5, 6)), "verify_coprime_window_barriers checkpoint 2")
+    _check(
+        (all(min(min(v * j % 24, -v * j % 24) for v in V) < 4 for j in range(1, 24, 2))),
+        "verify_coprime_window_barriers checkpoint 3",
+    )
+    _check((exact_L(V) == (F(10, 37), F(7, 37))), "verify_coprime_window_barriers checkpoint 4")
+
+    U = (1, 5, 7, 11, 19, 53)
+    W = (*U, 24)
+    _check(
+        (all(gcd(a, b) == 1 for a, b in combinations(W, 2))), "verify_coprime_window_barriers checkpoint 5"
+    )
+    # Subtract open forbidden intervals without dropping singleton points.
+    end = F(0)
+    closed = []
+    for left, right in sorted((F(4 * j + 1, 4 * u), F(4 * j + 3, 4 * u)) for u in U for j in range(u)):
+        if end <= left:
+            closed.append((end, left))
+        end = max(end, right)
+    closed.append((end, F(1)))
+    _check(
+        (
+            closed
+            == [
+                (0, F(1, 212)),
+                (F(35, 212), F(13, 76)),
+                (F(1, 4), F(1, 4)),
+                (F(3, 4), F(3, 4)),
+                (F(63, 76), F(177, 212)),
+                (F(211, 212), 1),
+            ]
+        ),
+        "verify_coprime_window_barriers checkpoint 6",
+    )
+    max_error = F(0)
+    for left, right in closed:
+        k = (24 * left + F(1, 2)) // 1
+        max_error = max(max_error, abs(24 * left - k), abs(24 * right - k))
+    _check((max_error == F(6, 53)), "verify_coprime_window_barriers checkpoint 7")
+    _check((4 * max_error < F(1, 2)), "verify_coprime_window_barriers checkpoint 8")
+    _check((exact_L(W) == (F(17, 72), F(35, 72))), "verify_coprime_window_barriers checkpoint 9")
+    return True
+
+
+def verify_even_half_barrier():
+    """The half-time grid misses a witness on actual coprime data."""
+    V = [1, 5, 7, 11, 12]
+    _check((all(gcd(u, v) == 1 for u, v in combinations(V, 2))), "verify_even_half_barrier checkpoint 1")
+    _check((exact_L(V) == (Fraction(6, 23), Fraction(11, 23))), "verify_even_half_barrier checkpoint 2")
+    for n in range(5, 33):
+        d = 1 << ((n - 1).bit_length() - 1)
+        if n == 2 * d:
+            continue
+        for e in (2 * d, 6 * d):
+            q = 2 * e
+            U = [1 + i * (q // d) for i in range(d)]
+            _check((d <= n - 1 and all(gcd(u, q) == 1 for u in U)), "verify_even_half_barrier checkpoint 4")
+            for j in range(1, q, 2):
+                image = {u * j % q for u in U}
+                _check(
+                    (image == set(range(j % (q // d), q, q // d))), "verify_even_half_barrier checkpoint 5"
+                )
+                _check(
+                    ((n + 1) * min(min(a, q - a) for a in image) < q),
+                    "verify_even_half_barrier checkpoint 6",
+                )
+    _check(
+        (all(6 * min(min(v * j % 24, -v * j % 24) for v in V) < 24 for j in range(1, 24, 2))),
+        "verify_even_half_barrier checkpoint 3",
+    )
+    return True
+
+
+def verify_gap_mahler_exact():
+    """Dyadic stop and packet disjointness for THM_GAP_MAHLER."""
+    from itertools import product
+
+    for a, b in product(range(-8, 9), repeat=2):
+        if a == b:
+            continue
+        mid = Fraction(a + b, 2)
+        rho = max(abs(a), abs(b))
+        for u, v in ((a, mid), (mid, b)):
+            _check((3 * max(abs(u), abs(v)) >= rho), "verify_gap_mahler_exact checkpoint 1")
+            for e in (Fraction(1, 10), Fraction(1, 3), Fraction(1)):
+                length = max(0, min(e, max(u, v)) - max(-e, min(u, v)))
+                _check((rho * length <= 6 * e * abs(u - v)), "verify_gap_mahler_exact checkpoint 3")
+    for L in (8, 12):
+        for power in (2, 4):
+
+            def dy(j, k, L=L, power=power):
+                return Fraction(j, L) + Fraction(k, L**power)
+
+            times = sorted(
+                (Fraction(L**2 * i) / (1 + dy(j, k)), (i, j, k)) for i, j, k in product(range(L), repeat=3)
+            )
+            eligible = [
+                (j, k, dy(j, k))
+                for j, k in product(range(-L, L + 1), repeat=2)
+                if 5 * abs(k) < L and 5 * abs(dy(j, k)) < 1
+            ]
+            last = -1
+            used = set()
+            for t, index in times:
+                if t < last + 1:
+                    continue
+                last = t
+                for j, k, y in eligible:
+                    m = round(t * y / L**2)
+                    if 5 * abs(m * L**2 - t * y) >= 1:
+                        continue
+                    target = tuple(i + h for i, h in zip(index, (m, j, k)))
+                    _check(
+                        (min(target) >= -L and max(target) < 2 * L), "verify_gap_mahler_exact checkpoint 4"
+                    )
+                    _check((target not in used), "verify_gap_mahler_exact checkpoint 5")
+                    used.add(target)
+            _check((len(used) <= (3 * L) ** 3), "verify_gap_mahler_exact checkpoint 2")
+    return True
+
+
+def verify_nearest_owner():
+    """Pairs represent a + b sqrt(50034). All strict signs use 223 < sqrt(50034) < 224."""
+    speed = (1, 3, 4, 5, 9)
+    weight = ((694, -3), (-564, 3), (360, 0), (320, 0), (360, 0))
+    scale = 360
+    total = 1170
+
+    def positive(pair):
+        a, b = pair
+        return min(a + 223 * b, a + 224 * b) > 0
+
+    def weighted(coefficients):
+        return tuple(sum(c * x for c, x in zip(coefficients, column)) for column in zip(*weight))
+
+    _check((223**2 < 50034 < 224**2), "verify_nearest_owner checkpoint 1")
+    _check((weighted([1] * 5) == (total, 0)), "verify_nearest_owner checkpoint 2")
+    _check((all(map(positive, weight))), "verify_nearest_owner checkpoint 3")
+    edges = sorted({k * scale // v for v in speed for k in range(v // 2 + 1)})
+    _check((edges == [0, 40, 72, 80, 90, 120, 144, 160, 180]), "verify_nearest_owner checkpoint 4")
+    winners = []
+    changes = []
+    for left, right in zip(edges, edges[1:]):
+        centers = [(2 * (v * left // scale) + 1) * (scale // (2 * v)) for v in speed]
+        a, b = weighted(centers)
+        x, y = weighted([c * c for c in centers])
+        # Unconstrained minimum in units of 1/(total*scale)^2.
+        cost = (total * x - a * a - 50034 * b * b, total * y - 2 * a * b)
+        changes.append(cost)
+        if left in (40, 120, 144, 160):
+            _check((positive((a - total * left, b))), "verify_nearest_owner checkpoint 7")
+            _check((positive((total * right - a, -b))), "verify_nearest_owner checkpoint 8")
+            dist = []
+            for v in speed:
+                j = v * left // scale
+                d = (v * a - j * total * scale, v * b)
+                if positive((2 * d[0] - total * scale, 2 * d[1])):
+                    d = (total * scale - d[0], -d[1])
+                _check((positive(d)), "verify_nearest_owner checkpoint 11")
+                _check(
+                    (positive((total * scale - 2 * d[0], -2 * d[1]))), "verify_nearest_owner checkpoint 12"
+                )
+                dist.append(d)
+            winners.append((a, b, dist))
+    for j, (a, b) in enumerate(changes):
+        if j in (1, 5, 6, 7):
+            _check(((a, b) == (590490000, 0)), "verify_nearest_owner checkpoint 9")
+        else:
+            _check((positive((a - 590490000, b))), "verify_nearest_owner checkpoint 10")
+    _check(
+        (
+            [(a, b) for a, b, _ in winners]
+            == [(390 * scale, -scale), (436 * scale, 0), (500 * scale, 0), (540 * scale, 0)]
+        ),
+        "verify_nearest_owner checkpoint 5",
+    )
+    groups = [(1,), (3,), (5,), (4, 9)]
+    for (_, _, dist), group in zip(winners, groups):
+        x, y = dist[speed.index(group[0])]
+        _check((positive((total * scale - 6 * x, -6 * y))), "verify_nearest_owner checkpoint 6")
+        for v, (a, b) in zip(speed, dist):
+            if v in group:
+                _check(((a, b) == (x, y)), "verify_nearest_owner checkpoint 13")
+            else:
+                _check((positive((a - x, b - y))), "verify_nearest_owner checkpoint 14")
+    return True
+
+
+def verify_parity_occupancy():
+    """Check two shifted second moments by integer interval sweep and reduced pairs."""
+
+    def moment(speeds):
+        n = 32
+        _check((len(set(speeds)) == len(speeds) == n // 4), "verify_parity_occupancy checkpoint 3")
+        _check((all(v > 0 and v % 2 for v in speeds)), "verify_parity_occupancy checkpoint 4")
+        period = n * lcm(*speeds)
+        changes = {}
+        for v in speeds:
+            step = period // v
+            radius = step // n
+            for center in range(0, period, step):
+                for end, change in ((center - radius, 1), (center + radius, -1)):
+                    for j in (0, 1):
+                        x = (end + j * (period // 2)) % period
+                        changes.setdefault(x, [0, 0])[j] += change
+        a, b, area, pos = len(speeds), 0, 0, 0
+        for x, (da, db) in sorted(changes.items()):
+            area += (x - pos) * a * b
+            a, b, pos = a + da, b + db, x
+            _check((min(a, b) >= 0), "verify_parity_occupancy checkpoint 7")
+        _check(((a, b) == (len(speeds), 0)), "verify_parity_occupancy checkpoint 5")
+        result = Fraction(area, period)
+        pairs = Fraction()
+        for v in speeds:
+            for w in speeds:
+                g = gcd(v, w)
+                r, s = v // g, w // g
+                total = sum(min(4 * min(r, s), 2 * (r + s) - h) for h in range(n, 2 * (r + s), 2 * n))
+                pairs += Fraction(total, n * r * s)
+        _check((result == pairs and result > Fraction(9, 32)), "verify_parity_occupancy checkpoint 6")
+        return result
+
+    _check(
+        (moment((1, 17, 19, 21, 323, 357, 399, 6783)) == Fraction(547, 1938)),
+        "verify_parity_occupancy checkpoint 1",
+    )
+    _check(
+        (moment((5, 21, 85, 95, 357, 399, 1615, 6783)) == Fraction(1372, 4845)),
+        "verify_parity_occupancy checkpoint 2",
+    )
+    return True
+
+
+def exact_L_plus(V):
+    """OBJ_W13C_LPLUS. Return the positive half-arc maximum and its least maximizing time."""
+    values = _speeds(V)
+    best = witness = Fraction(0)
+    for v in values:
+        for a in range(1, 2 * v, 2):
+            low = v
+            for w in values:
+                residue = (a * w) % (2 * v)
+                if not 0 < residue <= v:
+                    break
+                low = min(low, residue)
+            else:
+                bound = Fraction(low, 2 * v)
+                t = Fraction(a, 2 * v)
+                if bound > best or (bound == best and t < witness):
+                    best, witness = bound, t
+    _check(best > 0, "positive half-arc maximum")
+    return best, witness
+
+
+def verify_positive_half():
+    """A multiplicative family of positive half-arc obstructions, including midpoint boundaries."""
+    tests = 0
+    for k in range(4):
+        core = [1]
+        for i in range(k):
+            core.extend(a * 10**i for a in (4, 5, 10))
+        for ell in range(3):
+            V = core + [2**j * 10**k for j in range(1, ell + 1)]
+            value = Fraction(1, 2 ** (ell + 1) * 10**k)
+            _check(len(set(V)) == 3 * k + ell + 1, "positive list size")
+            _check(exact_L_plus(iter(V)) == (value, value), "positive half-arc witness")
+            _check(value * (2 ** len(V)) == Fraction(4, 5) ** k, "positive half-arc separation")
+            tests += 1
+    for speeds, _ in CANONICAL_SETS.values():
+        a, t = exact_L_plus(speeds)
+        _check(all(a <= v * t % 1 <= Fraction(1, 2) for v in speeds), "canonical positive witness")
+        tests += 1
+    return tests
+
+
+def verify_rough_volume():
+    """Independent limiting and fixed-grid integrals on exact gap cells."""
+    F = Fraction
+    N, W = 15, 210
+    slopes = (0, *range(2, 13), 18)
+    U = [1 + W * a for a in slopes]
+    _check(len(U) == N - 2 and all(gcd(v, 420) == 1 for v in U), "rough list")
+    _check(all(gcd(v, w) == 1 for i, v in enumerate(U) for w in U[:i]), "rough pair gcd")
+
+    # All changes of order and all thresholds of consecutive gaps.
+    ds = {a - b for a in slopes for b in slopes if a > b}
+    ticks = sorted(
+        {
+            F(j * N + t, N * d)
+            for d in ds
+            for t in (-2, 0, 2)
+            for j in range(d + 1)
+            if 0 <= j * N + t <= N * d
+        }
+    )
+
+    actual = exact_p_N(U, N)  # Translation by 1/2, since every speed is odd.
+    _check(
+        actual
+        == F(3125517344958857515908216230814900709, 24645029449184155691460555756523787135)
+        < F(2, N),
+        "finite rough volume",
+    )
+    limiting = F(0)
+    pieces = 0
+    for L, R in zip(ticks, ticks[1:]):
+        mid = (L + R) / 2
+        order = sorted(slopes, key=lambda a: a * mid % 1)
+        for a, b in zip(order, order[1:] + order[:1]):
+            left = F(1, N) - (a * mid // 1)
+            right = -F(1, N) - (b * mid // 1) + (b == order[0])
+            length = (b - a) * mid + right - left
+            if length <= 0:
+                continue
+            limiting += (R - L) * length
+            pieces += 1
+    _check(limiting == F(6844417, 54054000), "continuous auxiliary volume")
+    _check(
+        abs(limiting - actual) <= F(len(U), W) and limiting + F(len(U), 2100) < F(2, N), "rough discrepancy"
+    )
+    return len(ticks) - 1, pieces, actual
+
+
+def verify_ray_rounding():
+    """Exact active phases, exceptional products and reduced-center collisions."""
+
+    edges = scans = pairs = 0
+    for n, m, base in [(32, 2, 6), (64, 3, 30), (240, 4, 210)]:
+        samples = []
+        for q in (1 + j * base for j in range(n, 3 * n)):
+            phi = euler_phi(q)
+            if 2 * phi >= q:
+                samples.append(q)
+        _check(len(samples) >= n, "ray rounding line 11")
+        products = [q * k for q in samples[:n] for k in range(1, 2 * m)]
+        _check(len(products) == len(set(products)), "ray rounding line 13")
+        edges += len(products)
+        for r in range(1, 2 * n):
+            phi = euler_phi(r)
+            if 2 * phi < r:
+                continue
+            for s in (1, 2 * m - 1, 2 * m, n * m // 2, (n - 1) * m, n * m, n * m * r + 1):
+                if gcd(r, s) > 1:
+                    continue
+                area = 0
+                for d in range((s - 2 * r * m) // (2 * n * m), 1 + (s + r * m) // (n * m)):
+                    if gcd(d, r) == 1:
+                        c = 2 * n * m * d
+                        area += max(0, min(2 * s, c + 2 * r * m) - max(s, c - 2 * r * m))
+                if r > 1 or s >= 2 * m:
+                    _check(n * area <= 20 * s * phi, "ray rounding line 28")
+                scans += 1
+    for q in range(2, 21):
+        for t in range(q, 21):
+            period = lcm(q, t)
+            diff = [
+                (a * (period // q) - b * (period // t)) % period
+                for a in range(q)
+                for b in range(t)
+                if gcd(a, q) == gcd(b, t) == 1
+            ]
+            _check((0 in diff) == (q == t), "ray rounding line 36")
+            for d in (3, 5, 13, 35):
+                _check(
+                    d * sum(0 < min(j, period - j) * d <= period for j in diff) <= 2 * q * t,
+                    "ray rounding line 38",
+                )
+                pairs += 1
+    return edges, scans, pairs
+
+
 def run_all_checks(verbose=True):
     _check(exact_p_N([2,13,14,16,17,18,19,20,22,23,29,31], 12) > 0, "Transverse band obstruction")
     _check(verify_band_obstructions_exact() == 70, "Missing band tests")
@@ -3433,16 +3939,23 @@ def run_all_checks(verbose=True):
         if verbose:
             print(f"[PASS] {name:22s} |V|={len(V):2d} H={H:2d} p_N={float(p):.6f} K(2H)={K:4d} k_eff={float(ke):.3f} odd3={odd3:3d}")
 
-    # EX_239_240: only the reported mass and cell count are available.
-    # A mass below one contradicts a proposed strict lower bound of one
-    # conditional on feasibility. Cell lengths need not be equal.
-    mass = Fraction(239, 240)
-    _check(1 - mass == Fraction(1, 240) > 0, "Partial-bin mass deficit")
+    _check(verify_239_240_exact(), "verify_239_240_exact failed")
+    _check(verify_dual_and_scales(), "verify_dual_and_scales failed")
+    _check(verify_coprime_window_barriers(), "verify_coprime_window_barriers failed")
+    _check(verify_even_half_barrier(), "verify_even_half_barrier failed")
+    _check(verify_gap_mahler_exact(), "verify_gap_mahler_exact failed")
+    _check(verify_nearest_owner(), "verify_nearest_owner failed")
+    _check(verify_parity_occupancy(), "verify_parity_occupancy failed")
+    _check(verify_positive_half() == 12 + len(CANONICAL_SETS), "verify_positive_half failed")
+    _check(verify_rough_volume()[:2] == (374,632), "verify_rough_volume failed")
+    _check(verify_ray_rounding() == (2096,2021,760), "verify_ray_rounding failed")
     _check(verify_g2_barrier_exact(), "verify_g2_barrier_exact failed")
     _check(verify_f_kill_mass(), "verify_f_kill_mass failed")
     _check(verify_farey_wing_counterexample(), "verify_farey_wing_counterexample failed")
     if verbose:
-        print("[SMOKE] EX_239_240 (mass deficit only, no interval-cell replay)")
+        print("[PASS] EX_239_240 (7,920 open cells and 40 failures at height 3)")
+        print("[PASS] Odd-grid, window, Bohr, nearest-minimum parity, rough-volume, ray-price and positive half barriers")
+        print("[PASS] Dual parity, scaled pair energy and GAP frames")
         print("[PASS] Wave 10 finite examples and two-sided mass")
         print("[PASS] EX_G2_BARRIER (exact pair-density cancellation == mu_K^2)")
         print("[PASS] EX_F_KILL (mass 11/12 + (3-C)/4 < 1; 29/30 at C=14/5)")

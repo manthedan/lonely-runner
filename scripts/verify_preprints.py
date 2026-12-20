@@ -20,6 +20,38 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "phase-maps/check.py": ([], [
+        "Local tests (137634, 32884, 51)",
+        "Maps, lines and rootless matrices (2550, 19218, 1102)",
+        "Squared volume-ratio tests 7936",
+        "Subspaces, full projections, proper images, maps (2825, 928, 783, 144)",
+    ]),
+    "double-angles/check.py": ([], [
+        "preimages (6720, 20160)",
+        "lift (3839, 2464, 7678, 2842)",
+        "centered_paths (106582, 177654, 5536, 30128, 73724)",
+        "directions (8, 44, 1350)",
+        "digits (3458, 3211, 28613, 19373)",
+        "exponents (360, 2)",
+    ]),
+    "odd-paths/check_counts.py": ([], [
+        "Systems, retained clusters, nonzero and multiple 480 9972 464 440",
+        "Even, odd and dense cases 1432 8482 80",
+    ]),
+    "odd-paths/check_paths.py": ([], [
+        "Odd paths, nonzero offsets and prefix recoveries 6104 6104 12208",
+        "Plane rows, mixed denominators, rank two and nonprimitive 30924 13192 24685 18116",
+    ]),
+    "pairing/check_lifts.py": ([], [
+        "charts, equal states, large, lengths 70560 49264 3736 53820",
+        "extensions, true, false, nontrivial 1756 12009 94661 8856",
+        "pairs, diagonal, common, collisions 3236 125 2868 22",
+    ]),
+    "pairing/check_terms.py": ([], [
+        "scaled errors 1482",
+        "shared divisors, strict inequalities 30400 11058",
+        "weighted collisions and prime moments 133 1196",
+    ]),
     "power-strips/check.py": ([], [
         "traced phases and reversed-sign failures 44099 9232",
         "parent memberships and conductors 4890 195000",

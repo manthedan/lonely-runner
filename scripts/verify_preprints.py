@@ -20,6 +20,36 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "phase-dilates/check.py": ([], [
+        "Growth and box sums 648 3480 505",
+        "Fourier identity and equality at the diagonal bound 2960 239",
+        "Shift tests 117 2241 108",
+    ]),
+    "transverse-products/check.py": ([], [
+        "bins, rows, incidences, covers 96 4536 6642 90432",
+        "prime exclusions, surviving terms 2160 8426",
+        "frequencies, restricted, nonzero misses 20944 10340 6642",
+        "clipping comparisons 43923",
+        "center groups, times, retained labels 17510 2892 120304",
+        "split coefficients, weighted rows, lifted centers 18312 511 115940",
+    ]),
+    "late-primes/check.py": ([], [
+        "states, deletions, extensions, shared factors, gcd drops, distinct centers 48300 31520 33560 32704 25420 16780",
+        "window branches, density comparisons, largest dyadic index 13536 6768 2",
+        "inherited, digit tests, anchor agreements, matched colors 8880 376704 57573 55392",
+    ]),
+    "parallel-classes/check_smoothing.py": ([], [
+        "offsets, trivial, repeated, noncoprime 5400 720 640 2736",
+        "lift occurrences, ties, largest 135240 35075 3",
+        "pairs, nonempty, nonprimitive 91560 20119 5251",
+        "cross, directed mass, scale checks 17758 39320 142064",
+    ]),
+    "parallel-classes/check_stars.py": ([], [
+        "ratios 1132 146 65240 270",
+        "phases 264 42768 4356 1584",
+        "strips 1380 626 662",
+        "margins 117 2345 9051 33",
+    ]),
     "independent-inputs/check.py": ([], [
         "cancellations 11569 1289 6911",
         "local 36540 1680 600",

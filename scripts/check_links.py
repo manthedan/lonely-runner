@@ -9,6 +9,16 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "prime-switch/rows.md",
+    "additive-threshold/application.md",
+    "additive-threshold/comparison.md",
+    "additive-threshold/jets.md",
+    "additive-threshold/packing.md",
+    "additive-threshold/rows.md",
+    "additive-threshold/weights.md",
+    "fast-grids/balance.md",
+    "fast-grids/changes.md",
+    "fast-grids/counts.md",
     "strong-bands/amplification.md",
     "strong-bands/arcs.md",
     "strong-bands/checks.md",

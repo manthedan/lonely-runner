@@ -20,6 +20,40 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "prime-switch/check.py": ([], [
+        "row estimates, strict improvements 12288 10240",
+        "kernel inequalities, subsets 6400 1024",
+        "threshold comparisons 5001",
+    ]),
+    "additive-threshold/check_packing.py": ([], [
+        "comparisons 1220 proper spans 860 singular completions 56",
+        "lattice sections 93 thin 12 square pairs 393",
+        "supports 892 consecutive 88 seeds 7254",
+    ]),
+    "additive-threshold/check_sections.py": ([], [
+        "slots 6 W 23/11 M bound 9129609/19712000 threshold 93926376/32086391",
+        "slots 7 W 29689/11774 M bound 72195591198877/176643202680000 threshold 3131942526688984/1119669395343369",
+        "slots 8 W 893/302 M bound 1 threshold 4832/1773",
+        "slots 9 W 1764067/519446 M bound 1 threshold 9869474/3733863",
+        "d 5 alpha 119/125 price 620631/625000",
+        "d 5 alpha 26940/27973 price 1341291503/1398650000",
+        "d 6 alpha 26940/27973 price 1392941503/1398650000",
+        "d 6 alpha 898/909 price 43825339/45450000",
+        "d 7 alpha 898/909 price 44375339/45450000",
+        "d 7 alpha 1 price 49091/50000",
+    ]),
+    "fast-grids/check_small.py": ([], [
+        "running total 2790",
+        "running total 5568",
+        "running total 5628",
+        "certified leaves 5628",
+    ]),
+    "fast-grids/check_tree.py": ([], [
+        "20c in [0, 1]: 210 endpoint tests",
+        "20c in [1, 4]: 210 endpoint tests",
+        "20c in [4, 8]: 210 endpoint tests",
+        "Integral and derivative bounds passed",
+    ]),
     "strong-bands/check.py": ([], [
         "edges, paths, zero anchor coefficients, unequal moduli 50148 35760 2745 17958",
         "two-slope solves, last selections 3784 130",

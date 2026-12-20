@@ -20,6 +20,37 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "mark-modules/check.py": ([], [
+        "Finite frequency products 44100 2116800 48",
+        "Pair maps, Bessel, traces, dilation 70 306 1260 1026",
+    ]),
+    "reciprocal-pivot/check.py": ([], [
+        "normalized rows, shared factors, other products 22815 1110 18229",
+        "Dirichlet tests, forced, neighbors, signed, zero product, nonzero k 13498 1746 9608 1644 1 11932",
+        "sums, prefix rows, shifts, strict, divisor charges 2562 66 660 523 41862",
+        "congruences, soluble, intervals, positive, full 7084 5812 21252 9154 3690",
+        "realizations, collisions, nonexact, zero differences, dropped factors 698 471230 438032 122976 401712",
+        "geometric means, reduced steps 4800 17610",
+    ]),
+    "relative-primes/check.py": ([], [
+        "Menus, excess, slack, disjoint primes 109620 20698 6970 60",
+        "Projected tests, active, gcd, long flags 110360 18166 3932 139",
+        "Conditional rows, classes, equal, strict positive, filtered 178 49652 1738 15172 1912",
+        "Prime example pairs, branches, eligible, restricted 732 7344 1104 360",
+    ]),
+    "primitive-harmonics/check.py": ([], [
+        "Root, cutoff and Ramanujan identities 13824 1200 19526 15172",
+        "Unequal and equal center overlaps 11664 6944 102",
+        "Indices, planes, lines and scalar divisors 549 1105 774 21268",
+        "Records, content, displacements and shared factors 6042 1598 24168 6064",
+    ]),
+    "plane-normals/check.py": ([], [
+        "Transforms 5832 17496 5280",
+        "Local 27 117 513",
+        "Spreads 16125 15",
+        "Axis 20862 21214",
+        "Levels 98980 1708 516",
+    ]),
     "middle-band/check.py": ([], [
         "Blocks (13650, 40950)",
         "Planes (2000, 374182)",

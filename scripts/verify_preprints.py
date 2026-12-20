@@ -20,6 +20,23 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "chart-rigidity/check.py": ([], [
+        "increments 466655 4590 306 1535 94249",
+        "charts 24 6 14400 [(12, 480), (60, 96)]",
+        "subgroups 404 2820350 16 134",
+    ]),
+    "rare-deletions/check.py": ([], [
+        "singleton, certain, nested 1297 1 18483",
+        "records, keys, repeated, adjusted, divisions, two steps 3311 650 571 1327 821 2407",
+        "changes, branches, increased, broad, full, lower, alternatives 459 5463 4737 2916 1827 585 630",
+        "margins, upper, first branch, mean term larger 18200 350 9275 18200",
+    ]),
+    "interval-tails/check.py": ([], [
+        "levels 1680",
+        "pairs 576 72 14926",
+        "cases 16 28 12",
+        "branches 82 4516 1568 649936",
+    ]),
     "inverse-hits/check.py": ([], [
         "Lifts 1040 2938 4182 394 984",
         "Projections 6024 4842 1048",

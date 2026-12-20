@@ -9,6 +9,20 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "chart-rigidity/assignments.md",
+    "chart-rigidity/comparison.md",
+    "chart-rigidity/fragments.md",
+    "rare-deletions/activations.md",
+    "rare-deletions/images.md",
+    "rare-deletions/keys.md",
+    "rare-deletions/lists.md",
+    "rare-deletions/scale.md",
+    "rare-deletions/widths.md",
+    "interval-tails/checks.md",
+    "interval-tails/example.md",
+    "interval-tails/levels.md",
+    "interval-tails/moments.md",
+    "interval-tails/pairs.md",
     "inverse-hits/anchor.md",
     "inverse-hits/checks.md",
     "inverse-hits/common.md",

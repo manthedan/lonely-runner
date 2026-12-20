@@ -242,6 +242,10 @@ def run_all_checks(verbose=True):
     assert p4_twogrid == 0, f"2[2]U3[2] mismatch: {p4_twogrid}"
     assert exact_p_N(TWO_GRID_ZERO, 5) > 0, "2[2]U3[2] should clear 1/5"
 
+    # EX_COPRIME_1347: {1,3,4,7} attains exact 1/5 < 1/4 (Wave 9B)
+    assert exact_p_N([1, 3, 4, 7], 5) == 0, "{1,3,4,7} must have p_5 == 0 (max clearance 1/5)"
+    assert exact_p_N([1, 3, 4, 7], 6) > 0, "{1,3,4,7} must clear 1/6"
+
     v6_12 = gen_V6pp(12)
     assert len(v6_12) == 12
     assert exact_K(v6_12, 12, 24) == 0, "V_6'' must have K(V_6''; 2N) == 0"

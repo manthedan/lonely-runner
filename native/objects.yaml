@@ -122,6 +122,176 @@ objects:
     status: proved_unaudited
     source: "Wave 10B"
 
+  - id: OBJ_W11A_COSINE
+    kind: core_invariant
+    symbol: "M(V), D(V)"
+    definition: "For Phi(x)=cos(2 pi x), M=min_probability_nu max_v int Phi(vt) dnu over T excluding 0. D restricts to a single atom."
+    invariants: ["M<=D=cos(2 pi L)", "M=max over probability weights a on V of min_{[-1,1]} sum a_v T_v"]
+    status: core
+    source: "Wave 11A blueprint.md 0.3, 1.3 + Wave 11E Audit (PASS)"
+  - id: OBJ_W11A_POOL
+    kind: proto_definition
+    symbol: "X, Sigma, sigma, C, R"
+    definition: "X is the proper q-letter shift, Sigma the circular shift at separation 1/q. Round before pooling. For a stationary letter process sigma_hat(n)=(q Pr[f(n)=f(0)]-1)/(q-1). C minimizes the maximum cosine moment on V after deleting DC and renormalizing. R maximizes sum p_a^2 of letter proportions over simple cycles of the legal H-word graph."
+    invariants: ["M<=C=-R/(1-R)", "Every stationary pool before DC deletion is a weak limit of finite mixtures of periodic pools"]
+    status: audited
+    source: "Wave 11A blueprint.md 1.1-1.2 + Wave 11E Audit (PASS)"
+  - id: OBJ_W11A_SQUARE
+    kind: proto_definition
+    symbol: "K_uv, flat"
+    definition: "For q-letter f, d_v(i) in [1,q-1] is the positive residue of f(i+v)-f(i). K_uv(i)=(d_u(i)+d_v(i+u)-d_v(i)-d_u(i+v))/q. For circular f use positive real lifts and denominator 1. Flat means all defined K vanish."
+    invariants: ["K in {-1,0,1}", "For normalized speeds flat feasibility on 0..4H is equivalent to a linear witness"]
+    status: audited
+    source: "Wave 11A blueprint.md 2.1-2.3 + Wave 11E Audit (PASS)"
+  - id: OBJ_W11A_COST
+    kind: proto_definition
+    symbol: "beta(V,q)"
+    definition: "Minimum stationary expectation of sum_{u<v in V} K_uv(0)^2 on the nonempty proper q-letter shift."
+    invariants: ["Minimum cycle mean on legal 2H-word graph", "For gcd V=1, beta=0 or beta>=1/(4H+1)"]
+    status: audited
+    source: "Wave 11A blueprint.md 2.4 + Wave 11E Audit (PASS)"
+  - id: OBJ_W11A_CONTACT
+    kind: proto_definition
+    symbol: "A(name)"
+    definition: "Last coordinate of the root of the Chebyshev contact system in Wave 11A blueprint.md 3.3 in the sup box centered at Wave 11A certificates/name.json z/10^82 with radius 10^-44. The same file fixes active speeds, contacts, reduction h and endpoint flag. Note: certificates/EX_SQRT_GRIDS_4x4.json certifies EX_W11A_SQRT15, not 24246bd EX_SQRT_GRIDS_4x4."
+    invariants: ["Unique algebraic root in each supplied box", "Primal and dual optimality checked using integer interval arithmetic"]
+    status: audited
+    source: "Wave 11A blueprint.md 3.3-3.5 + Wave 11E Audit (PASS-WITH-MINOR-FIX)"
+  - id: OBJ_W11A_FOLD
+    kind: proto_definition
+    symbol: "R_{p,V}"
+    definition: "p odd prime not dividing any speed, h=(p-1)/2, b=floor((p-1)/q). Reduce product over distinct z=v^(-2) mod p and 1<=j<=b of (X-z j^2) modulo X^h-1 in F_p[X]."
+    invariants: ["Multiplication rank equals number of witness pairs", "Degree before reduction strictly below 2h"]
+    status: audited
+    source: "Wave 11A blueprint.md 4.1-4.2 + Wave 11E Audit (PASS)"
+  - id: OBJ_W11A_DOUBLE
+    kind: proto_definition
+    symbol: "U_M, ell, c, m"
+    definition: "For odd M with 2q<M<=3q, U_M is the unit group modulo signs, h=|U_M|, ell=ord_{U_M}(2), c=h/ell. Each distinct unit speed class contributes an edge {x,2x} with x its inverse. m counts these classes."
+    invariants: ["Worst-case survivor count h-min(h,2m,m+c floor(ell/2)) when M divides no speed"]
+    status: audited
+    source: "Wave 11A blueprint.md 4.3-4.4 + Wave 11E Audit (PASS)"
+  - id: OBJ_W11A_NERVE
+    kind: proto_definition
+    symbol: "omega"
+    definition: "On the nerve of individual open bad arcs at 1/q (q>=3), assign an oriented edge the unique integer shift making the second chosen center lift overlap the first."
+    invariants: ["Cocycle class independent of center lifts", "Class zero iff a lonely point exists"]
+    status: audited
+    source: "Wave 11A blueprint.md 5.1 + Wave 11E Audit (PASS)"
+  - id: OBJ_W11A_GUARD
+    kind: proto_definition
+    symbol: "J_v(x)"
+    definition: "For based maps of degrees V satisfying F(t+1/q)=F(t)+V/q and optionally F(-t)=-F(t), J_v(x)={j mod q: ||x+jv/q||<1/q}. An anchor is v divisible by q."
+    invariants: ["Avoidance is equivalent to guarding all indices at every point of the lifted fundamental path"]
+    status: audited
+    source: "Wave 11A blueprint.md 5.2-5.5 + Wave 11E Audit (PASS)"
+  - id: OBJ_W11A_EDGE_SPECTRUM
+    kind: proto_definition
+    symbol: "S, tau, B, a"
+    definition: "Matrix spectral law S of stationary normalized positive edge lifts, tau=tr S, B=dS/dtau, a_v(t)=exp(2 pi i v t)-1."
+    invariants: ["Square cost integral equals integral of ||a||^2 tr B - a* B a against tau", "Zero iff B has range in span(a) off 0 for normalized V"]
+    status: audited
+    source: "Wave 11A blueprint.md 2.8 + Wave 11E Audit (PASS)"
+  - id: OBJ_W11A_BRANCH
+    kind: proto_definition
+    symbol: "[B], Gamma_uv"
+    definition: "On 0..4H, x_i in [0,1) represents f. B(i,j)=1[x_j<x_i]. Take its class modulo integral vertex gradients. Gamma_uv adds u modulo u+v using -v on wraps."
+    invariants: ["Continuous proper path-component invariant", "For gcd V=1 recovered by dB and k-1 periods B(Gamma_uv) at the least u"]
+    status: audited
+    source: "Wave 11A blueprint_phase2.md 3-8 + Wave 11E Phase 2 Audit (PASS)"
+  - id: OBJ_W11A_SECTOR
+    kind: proto_definition
+    symbol: "S, admissible C"
+    definition: "Closed integer C is admissible when (u+v)/q-u <= gcd(u,v) C(Gamma_uv) <= v-(u+v)/q for all u<v. S contains floor(tV) for 0<=t<1 of separation >=1/q."
+    invariants: ["Flat components have classes [-pi b] for b in S", "pi b(i,i+v)=b_v"]
+    status: audited
+    source: "Wave 11A blueprint_phase2.md 9-10 + Wave 11E Phase 2 Audit (PASS)"
+  - id: OBJ_W11A_SLIP
+    kind: proto_definition
+    symbol: "J, D(f), D_b"
+    definition: "J is the signed change of floor of each edge difference along continued real vertex lifts. D counts minimum edge-time collisions on a continuous deformation to flat proper. D_b restricts the final sector to b."
+    invariants: ["J attainable iff dJ=dB and B-J passes the pair tests", "D_b is the maximum absolute winding discrepancy summed over edge-disjoint cycles"]
+    status: audited
+    source: "Wave 11A blueprint_phase2.md 11-14 + Wave 11E Phase 2 Audit (PASS)"
+  - id: OBJ_W11A_PROTECT
+    kind: proto_definition
+    symbol: "P, distinct-edge collision cost"
+    definition: "A protected edge must retain separation >=1/q throughout a deformation to flat proper. The distinct-edge cost minimizes the number of edges ever colliding."
+    invariants: ["P protectable iff B+pi b has zero integral on every P-cycle for some b in S", "Distinct-edge cost is the smallest number of edges that must be left unprotected"]
+    status: audited
+    source: "Wave 11A blueprint_phase2.md 11-12 + Wave 11E Phase 2 Audit (PASS)"
+
+  - id: OBJ_COLORING_SPECTRAL
+    kind: proto_definition
+    symbol: "w_f, nu_f, P_min(V; C), chi_c(G(Z, V)), gamma_pm(f)"
+    definition: "For finite nonempty V subset Z_{>0} (|V|=k) and periodic proper C-coloring f: Z/PZ -> Z/CZ (C>=2), define g_m(n)=e(m*f(n)/C), w_f(r)=(1/(C-1))*sum_{m=1}^{C-1} |g_m_hat(r)|^2 on Z/PZ, normalized measure nu_f = (1/(1-w_f(0)))*sum_{r=1}^{P-1} w_f(r)*delta_{r/P} on T\\{0}, P_min(V; C)=min{P>=1 : G(Z/PZ, V) is C-colorable}, chi_c^{lin}(G(Z,V))=1/L(V), and single-harmonic pair energy gamma_pm(r)=|g_1_hat(r)|^2 + |g_1_hat(-r)|^2 (if 2r!=0 mod P) else |g_1_hat(r)|^2."
+    invariants: ["sum_{r=0}^{P-1} w_f(r)=1", "w_f(0)=(C*sum_c rho_c^2 - 1)/(C-1) in [0,1), =0 iff f balanced", "int cos(2*pi*v*t) d nu_f(t) <= -1/(C-1) for all v in V", "omega <= chi_f <= chi_c <= 1/L(V) <= P_min(V; C)"]
+    status: audited
+    source: "Wave 11C + Wave 12E cross-audit"
+
+  - id: OBJ_POLY_FOLDING_FP
+    kind: proto_definition
+    symbol: "P_{V,B}(x), B', pi_d, W_v cap G^k"
+    definition: "For prime p = m(k+1)+1 and V subset Z_{>0}, |V|=k: strict bad set B={-m..m} (|B|=2m+1), weak bad set B'={-(m-1)..(m-1)} (|B'|=2m-1), product P_{V,B}(x) = prod_{v in V} prod_{b in B} (v*x - b) in F_p[x], subgroup foldings pi_d(x)=x^d (d | p-1, H_d=ker pi_d), and linear-subspace intersection W_v cap G^k where W_v={(vx): x in F_p}, G=F_p\\B."
+    invariants: ["If infinitely many p=m(k+1)+1 admit x with P_{V,B'}(x)!=0 then L(V)>=1/(k+1) by compactness. Strict L(V)>1/(k+1) suffices for all large such primes by grid approximation.", "k*|pi_d(B\\{0})|/|(F_p*)^d| = k*|H_d*(B\\{0})|/(p-1) >= 2k/(k+1) > 1 for k>=2"]
+    status: audited
+    source: "Wave 11D + Wave 12E cross-audit"
+
+  - id: OBJ_TORIC_ARRANGEMENT_NERVE
+    kind: proto_definition
+    symbol: "A_V, M_V(x,y), chi_{A_V}(q), N_V^comp(delta)"
+    definition: "1D toric arrangement A_V = {H_v = (1/v)Z/Z : v in V} on T=R/Z, subgroup intersection poset L(A_V), arithmetic Tutte M_V(x,y)=(x-1)+sum_{S!=empty} gcd(S)(y-1)^{|S|-1}, characteristic polynomial convention chi_{A_V}(t)=(t-1)-|U_v H_v|, torsion quasi-polynomial chi_{A_V}(q)=#{t in T[q]: vt!=0 forall v}, divisor closure D_V={d: exists v in V, d|v}, runner nerve N_V(delta), and component nerve N_V^comp(delta) of the sum_{v} v open arcs I_{v,a} of length 2*delta/v."
+    invariants: ["chi_{A_V}(q) = sum_{d|q, d notin D_V} phi(d)", "N_V(delta) = Delta^{k-1} always", "for 0 < delta < 1/4, L(V) >= delta iff b_1(N_V^comp(delta)) = 0 iff chi(N_V^comp(delta)) = b_0 >= 1"]
+    status: audited
+    source: "Wave 11D + Wave 12E cross-audit"
+
+  - id: OBJ_DM_EQUIV_LOOPS
+    kind: proto_definition
+    symbol: "G_m(V), L_m(V)"
+    definition: "For m >= 1 and V subset Z_{>0}, |V|=k: G_m(V) is the set of C^infty loops gamma: S^1 -> T^k with homology class [gamma]=v in H_1(T^k;Z)=Z^k, gamma(0)=0, and D_m-equivariance gamma(-t)=-gamma(t), gamma(t+1/m)=gamma(t)+v/m (mod Z^k). Pinning floor L_m(V) = max_{1<=a<=m} min_{v in V} ||a*v/(2m)||."
+    invariants: ["linear geodesic C_v(t)=t*v lies in G_m(V) for all m>=1", "inf_{gamma in G_m(V)} sup_t min_i ||gamma_i(t)|| >= L_m(V)", "equality inf = L_2(V) holds for all k>=3; sole exception for k>=2 is k=2 with one odd and one 4|v (L_2=0, inf=1/4)"]
+    status: audited
+    source: "Wave 11D + Wave 12E cross-audit"
+
+  - id: OBJ_W12B_EDGE_SDP
+    kind: proto_definition
+    symbol: "SDP(W, delta), I(w, r)"
+    definition: "For normalized finite V subset Z_{>0} (|V|=k), delta in (0,1/2], r=1/2-delta, and relation subset W subset Lambda_V={w in Z^k : w.V=0}: feasibility of symmetric k x k PSD matrix Sigma with Sigma_{vv}<=r^2 and m_min(w,r)^2 <= w^T Sigma w <= m_max(w,r)^2 for all w in W, where I(w,r)={m-s_w/2 : m in Z, |m-s_w/2|<=||w||_1*r}, s_w=sum w_i, m_min=min_{x in I}|x|, m_max=max_{x in I}|x| (infeasible if I empty). Levels: W_2 (primitive pairwise e_{uv}=(v/g)e_u-(u/g)e_v), W_{2,3}=W_2 U {||w||_1=3}, W_{<=d}={primitive w!=0 : ||w||_1<=d}."
+    invariants: ["Exact collapse of full-lag zero-curvature THM_W11A_EDGE_SPECTRUM Toeplitz SDP with degree-2 closed-walk gap/box constraints", "Infeasibility certifies L(V)<=delta (upper bound); W=empty accepts Sigma=0 at delta=1/2", "On W_{2,3}: exact 1/5 on {1,3,4,7} and [4], exact 1/4 on [3] and EX_TWOGRID_ZERO, exact 2/7 on {1,3,4}, exact 3/7 on RANDOM3, exact 3/13 on RANDOM7", "On W=Lambda_V: Sigma=(1/20)I_k is feasible at delta=1/6 for every sum-free V"]
+    status: audited
+    source: "Wave 12B blueprint.md Steps 0.1-0.4 + Wave 12E cross-audit"
+
+  - id: OBJ_CHI3_COMPONENT_MEAN
+    kind: proto_definition
+    symbol: "b_r, phi, B_P(R), V_M(R)"
+    definition: "For P>=2, f: Z/P -> Z/3 and nonempty symmetric R of nonzero residues such that f(x+r) != f(x) for every x,r, let g=gcd(P,R), H=gZ/PZ, h=P/g. With representatives 1<=r<P put b_r=sum_{x in H} ((f(x+r)-f(x)) mod 3)/3 and phi(r)=b_r mod h on R. Define B_P(R)=max_{1<=a<P} min_{r in R} ||ar/P|| and V_M(R)={r+jP: r in R, 0<=j<M} for integer M>=1."
+    invariants:
+      - "b_r is integral and h/3<=b_r<=2h/3."
+      - "phi extends uniquely to H -> Z/h as a homomorphism, with {phi(g)*r/P}=b_r/h using any integer representative of phi(g)."
+      - "L(V_M(R))=B_P(R)>=1/3 for every M>=1."
+    status: proved_unaudited
+    source: "Wave 12A blueprint.md Steps 4-8,12-14. See Wave 11A Section 2 and Theorem W at https://github.com/decalion89/chromatic-number-of-the-plane#three-colours-and-characters-3-october-2026"
+
+  - id: OBJ_W12C_HALF_TENSION
+    kind: proto_definition
+    symbol: "G_sigma, c_sigma, rho, w"
+    definition: "For V of k>=3 distinct positive integers, q=k+1, H=max V, orient each speed-i edge on 0..4H in direction sigma_i. Require circular increment in [1/q,1/2] along its orientation. In increasing-index coordinates the box has center c_sigma=(1/2)1-rho*sigma and radius rho=(1/2-1/q)/2. A winding w is one additive map from Lambda=ker(V dot) intersect Z^k to Z."
+    invariants:
+      - "Each commuting square has zero lifted circulation."
+      - "Feasibility iff one w satisfies |w(m)-m dot c_sigma| <= rho ||m||_1 on all primitive two-speed relations."
+      - "Projected closed sign boxes cover the full lonely-runner zonotope translate, allowing overlaps."
+    status: proved_unaudited
+    source: "Wave 12C blueprint.md Steps 1-13, following Wave 11A flatness and the Wave 12A square argument."
+  - id: OBJ_W12C_TEST_DEPTH
+    kind: proto_definition
+    symbol: "B_*(V)"
+    definition: "At q=|V|+1, least nonnegative integer B such that for every prescribed sign vector, existence of one integral winding w passing the half-arc box inequalities for every relation of l1 norm <=B implies feasibility of that sign vector."
+    invariants:
+      - "Equivalent to using all walks closed within 0..4H of length <=B with one winding."
+      - "B_*([k])=floor(q/2)+2 for odd q and q+1 for even q, k>=3."
+    status: proved_unaudited
+    source: "Wave 12C blueprint.md Steps 11,15-26."
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set
@@ -238,3 +408,90 @@ counterexamples:
     kind: family
     definition: "For k >= 2, n = k+1, p = floor(k/2)+1, m = k-p+1 = ceil(k/2), T and T' >= 2: primitive U in Z^{k x m} with p rows equal to e_1 and m-1 rows e_2,...,e_m, shift s = (0, 2/n, ..., 2(p-1)/n, 0, ..., 0), and c = (1, R, ..., R^{m-1}) with R > 2*sqrt(p*k)*(T')^k."
     properties: ["sqrt(det(U^T U)) = sqrt(p) = O(sqrt(k)) <= T^{k-m}", "G(U, s; 1/n) = empty on T^m (even for free x in T^m)", "L(U*c, s) <= 1/n yet b_{Lambda_c}(T') = 0 (zero dimension collapse of c)", "sharp obstruction to unconditional general-U iteration of OBJ_FREIMAN_LATTICE_MODEL"]
+
+  - id: EX_W11A_CORNER
+    kind: family
+    definition: "k>=3, q=k+1, V={3} union {1+jq:0<=j<=k-2}, f(i)=i/q mod 1 except f(0)=2/q."
+    properties: ["Sharp minimum nonzero square energy k-1", "Both repair costs equal 1"]
+  - id: EX_W11A_FILL
+    kind: finite_set
+    definition: "V={1,4,5}, q=4, word 121023021013032021013 divided by 4."
+    properties: ["Minimum integral curvature filling cost 7", "Minimum admissible filling cost 8"]
+  - id: EX_W11A_PERIODS
+    kind: finite_set
+    definition: "V=[5], q=6, first 21 letters of periodic 031542 and 013524 divided by 6."
+    properties: ["Identical signed curvature", "Total collision minima 19 and 16"]
+  - id: EX_W11A_SEVEN
+    kind: family
+    definition: "r>=1, H=4r+1, 1<=s<=r, V={1,2,H}, a=H-2s-1. Start at 0 and repeat four times the increments 1^a,2,3^(2s-1),2 in quarter units."
+    properties: ["Energy 7", "Both collision minima 4s, up to H-1"]
+  - id: EX_W11A_RELABEL
+    kind: finite_set
+    definition: "V={1,2,3}, q=4, stationary periodic words 0123 and 0132."
+    properties: ["Identical pooled spectra at all lags", "Mean square costs 0 and 1 respectively"]
+  - id: EX_W11A_PERIOD
+    kind: family
+    definition: "q>=4, P=4 floor(q/2), V=[1..q] minus 2, f(i)=2 floor(i/4)+(i mod 2) for 0<=i<P."
+    properties: ["Proper with q letters", "No a/P reaches 1/q"]
+  - id: EX_W11A_OPTIMAL
+    kind: finite_set
+    definition: "V={1,3,4,7}, q=5, periodic word 01012323. Dual weights (1,2,2,1)/6."
+    properties: ["M=C=-1/3", "Every optimizer gives zero mass to G_{1/5}", "L=1/5"]
+  - id: EX_W11A_QUARTER
+    kind: finite_set
+    definition: "V={1,3,4,5,7,9,11,12}, q=4 independent of k, 8-periodic word 01012323."
+    properties: ["Circular separation 1/4 possible", "Linear optimum 2/15"]
+  - id: EX_W11A_SQRT15
+    kind: finite_set
+    definition: "V={2,3,4,5,6,7,8,9,10,12,14,15,20,21,28}={2,3,5,7}*[1..4] (|V|=15, H=28; stale pre-24246bd EX_SQRT_GRIDS_4x4)."
+    properties: ["L=2/17 at t=1/17", "floor(10^6 M)=-139060 certified by Wave 11A certificates/EX_SQRT_GRIDS_4x4.json", "Distinct from 24246bd EX_SQRT_GRIDS_4x4={5,7,11,13}*[1..4] (|V|=16, H=52, L=1/6)"]
+
+  - id: EX_COLORING_NONLONELY
+    kind: family
+    definition: "For m>=3, P=2^m, k=P/2-1, C=k+1=P/2: V_m^{spec} = {1,3,...,P/2-1} U {odd v : P/2 < v <= P-5} U {P/2} (|V_m^{spec}|=k), with balanced proper C-coloring f_m(2t)=floor(t/2), f_m(2t+1)=P/4+floor(t/2) on Z/PZ (m=3 gives {1,3,4}, P=8, C=4, f=[0,2,0,2,1,3,1,3])."
+    properties: ["w_{f_m}(0)=0 and all k+1 colors used equally", "exact w_{f_m}(r)=2*cos^2(2*pi*r/P)/(P-2) for 1<=r<P", "max_{t in supp(nu_{f_m})} min_{v in V_m^{spec}} ||v*t|| = 1/P = 1/(2(k+1))", "L(V_m^{spec}) > 1/(k+1) for all m>=3 (2/7 at m=3; t=(P-1)/(2P) gives >=5/(2P) for m>=4)", "0 mass on 1/(k+1)-lonely and L(V)-lonely times"]
+
+  - id: EX_CHIC_LT_LIN
+    kind: family
+    definition: "For m>=2, P=2^m: W_m = {v in [1, P^2] : v odd or v == P/2 (mod P)}, with clique {0,1,P/2,P/2+1} and period-P proper 4-coloring f(n)=2*floor((n mod P)/(P/2))+(n mod 2)."
+    properties: ["omega=chi_f=chi_c=chi=4 for all m>=2", "exact L(W_m)=2^{-m} and P_min(W_m; 4)=2^m", "chi_c^{lin}(W_m)/chi_c(W_m) = 2^{m-2} -> +infty"]
+
+  - id: EX_COPRIME_1257
+    kind: finite_set
+    definition: "V = {1, 2, 5, 7} (k = 4, pairwise coprime, sum = 15)."
+    properties: ["exact L(V) = 1/3 at t = 1/3", "shares k=4, sum=15, L(A_V), mu_L, r(A_V)=12, chi_{A_V}(t)=t-13, M_V(x,y), and Gale dual M_V(y,x) identically with EX_COPRIME_1347 (L=1/5)"]
+
+  - id: EX_DIV60_PAIRS
+    kind: family
+    definition: "Fixed-k pairs with identical divisor closure D_V = div(60): k=6 ({1,2,3,4,5,60} vs {1,3,5,15,20,60}) and k=7 ({1,2,3,4,5,6,60} vs {1,4,5,10,12,30,60})."
+    properties: ["identical chi_{A_V}(q) for ALL q>=1 and identical (D_V, mu_{D_V}) within each pair", "k=6: L=10/61 vs L=1/4 (ratio 61/40); k=7: L=1/7 vs L=3/13 (ratio 21/13)"]
+
+  - id: EX_W12B_PAIR_CONSEC4
+    kind: finite_set
+    definition: "V=[4]={1,2,3,4} with explicit exact rational rank-3 PSD matrix Sigma in certs_w12b.json (null vector (2,1,0,-1))."
+    properties: ["Feasible in SDP(W_2, 1/4) despite L([4])=1/5 < 1/4", "Kills pairwise-only W_2 tightness at k=4"]
+
+  - id: EX_W12B_PAIR_1347
+    kind: finite_set
+    definition: "V={1,3,4,7} with explicit exact rational rank-4 PSD matrix Sigma in certs_w12b.json."
+    properties: ["Feasible in SDP(W_2, 1/4) despite L({1,3,4,7})=1/5 < 1/4", "Shows W_2 alone does not shatter {1,3,4,7}; adding l1=3 triples (W_{2,3}) does"]
+
+  - id: EX_W12B_FAKE_L6_1347
+    kind: finite_set
+    definition: "V={1,3,4,7} at delta=1/5 with explicit exact rational rank-4 PSD matrix Sigma in certs_w12b.json."
+    properties: ["Feasible in SDP(W_2 U W_{<=6}, 1/5)", "Strictly positive on u_1=(1,0,1,0) and u_2=(0,1,0,1) orthogonal to the span of centered lifts at optimal times", "Shows SDP(W_2 U W_{<=6}, 1/5) does not force second-moment support onto G_{1/5} even though delta>1/5 is infeasible"]
+
+  - id: EX_W12B_L5_CONSEC5
+    kind: finite_set
+    definition: "V=[5]={1,2,3,4,5} at delta=1/5 with explicit exact rational rank-5 PSD matrix Sigma in certs_w12b.json."
+    properties: ["Feasible in SDP(W_2 U W_{<=5}, 1/5) despite L([5])=1/6 < 1/5", "Requires l1=6 to certify L([5])<=1/6"]
+
+  - id: EX_W12B_L7_CONSEC6
+    kind: finite_set
+    definition: "V=[6]={1,2,3,4,5,6} at delta=3/20 with explicit exact rational rank-6 PSD matrix Sigma in certs_w12b.json."
+    properties: ["Feasible in SDP(W_2 U W_{<=7}, 3/20) despite L([6])=1/7 < 3/20", "Shows even W_{<=k+1} fails to certify L([k])<=1/(k+1) at k=6"]
+
+  - id: EX_W12B_SUMFREE_14
+    kind: finite_set
+    definition: "V={10,24,27,38,44,46,49,53,58,60,66,74,78,79} (k=14, H=79, gcd=1, sum-free) and lacunary extension V_s = V U {100*3^j : 1<=j<=s} for s>=0."
+    properties: ["Sum-free (no u+v=w allowing u=v) for all s>=0", "Exact L(V)=17/132 < 1/6 (at t=47/132), so L(V_s)<=17/132 < 1/6 for all s>=0", "Sigma=(1/20)I_{14+s} satisfies the full infinite-level SDP(Lambda_{V_s}, 1/6) for all s>=0"]

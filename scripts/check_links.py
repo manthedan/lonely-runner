@@ -1,4 +1,4 @@
-"""Check local Markdown destinations and the root preprint and theorem indexes."""
+"""Check local Markdown destinations and the archived preprint and theorem indexes."""
 
 import re
 from urllib.parse import unquote, urlsplit
@@ -2817,7 +2817,7 @@ def check_links():
             links.append((where, target, fragment))
             if page == target.parent / "README.md" and target.relative_to(ROOT).as_posix() in CHAPTERS:
                 chapters.add(target)
-            if page == ROOT / "README.md" and in_table and label:
+            if page == ROOT / "CATALOG.md" and in_table and label:
                 if target.name != "README.md" or not fragment:
                     indexed.add(target)
                 if target.suffix == ".lean":
@@ -2840,12 +2840,12 @@ def check_links():
         raise SystemExit(f"Missing chapter links in preprint indexes: {sorted(required_chapters - chapters)}")
     missing = sorted(str(p.relative_to(ROOT)) for p in required - required_chapters - indexed)
     if missing:
-        raise SystemExit(f"README.md: missing preprints: {missing}")
+        raise SystemExit(f"CATALOG.md: missing preprints: {missing}")
     verified = re.findall(
         r"^#guard_msgs in\n#print axioms (\S+)$", (ROOT / "Verify.lean").read_text(), re.MULTILINE
     )
     if len(verified) != 4 or len(declarations) != 4 or set(verified) != declarations:
-        raise SystemExit("README.md: theorem index must match the four axiom checks in Verify.lean")
+        raise SystemExit("CATALOG.md: theorem index must match the four axiom checks in Verify.lean")
     print(
         f"Verified {len(links)} local links in {len(headings)} files "
         f"and {len(required)} preprint entries.",

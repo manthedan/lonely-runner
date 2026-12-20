@@ -9,6 +9,19 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "four-cosets/lists.md",
+    "four-cosets/maps.md",
+    "four-cosets/model.md",
+    "four-cosets/recovery.md",
+    "split-anchors/checks.md",
+    "split-anchors/recovery.md",
+    "split-anchors/truncation.md",
+    "phase-operator/basis.md",
+    "phase-operator/checks.md",
+    "phase-operator/circle.md",
+    "phase-operator/growth.md",
+    "phase-operator/hits.md",
+    "phase-operator/operator.md",
     "finite-siegel/frequency.md",
     "finite-siegel/lattices.md",
     "finite-siegel/means.md",

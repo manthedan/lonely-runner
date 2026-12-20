@@ -20,6 +20,23 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "four-cosets/check.py": ([], [
+        "maps, real actions, finite actions 128 1520 128",
+        "triple phase masses 12096",
+        "translated coordinate identities 819200",
+        "strip decisions, retained 153424 62140",
+    ]),
+    "split-anchors/check.py": ([], [
+        "pairings, nonzero, off color 712 712 660",
+        "states, admitted, changed, higher rank, present 49632 38880 19152 15216 19728",
+        "agreements, choices, higher anchor, exceptions 2974 29528 8630 8348",
+        "intervals, nonzero, one center, excess 18151 16 6318 1502",
+    ]),
+    "phase-operator/check.py": ([], [
+        "weighted inequalities and off-diagonal equalities (80, 8719)",
+        "minorant coefficients 8379",
+        "lists, targets and largest list length (100, 9454, 6)",
+    ]),
     "finite-siegel/check.py": ([], [
         "subgroups, character memberships, twists 510 46285 202275",
         "residue tests, strict bounds, positive detections 2241 1421 1422",

@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ReplacementRigidity.distance_to_integer",
+    "ReplacementRigidity.strict_measure",
+    "ReplacementRigidity.elementary_replacement",
+    "ReplacementRigidity.matching_bijection",
+    "ReplacementRigidity.paired_equality",
+    "ReplacementRigidity.one_hole",
+    "ReplacementRigidity.cross_hole",
+    "ReplacementRigidity.single_replacement",
+    "ReplacementRigidity.strict_top_replacement",
+    "ReplacementRigidity.six_obstruction",
+    "ReplacementRigidity.factorial_obstruction",
+    "ReplacementRigidity.log_star_bounds",
+    "ReplacementRigidity.uncovered_bound",
+    "ReplacementRigidity.singleton_formula",
+    "ReplacementRigidity.top_deletion",
+    "ReplacementRigidity.prime_deletion",
+    "ReplacementRigidity.singleton_bounds",
+    "ReplacementRigidity.sum_of_singles",
+    "ReplacementRigidity.singleton_maximum",
+    "ReplacementRigidity.sublinear_maximum"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

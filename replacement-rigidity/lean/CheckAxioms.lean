@@ -1,0 +1,23 @@
+module
+import Solution
+
+#print axioms ReplacementRigidity.distance_to_integer
+#print axioms ReplacementRigidity.strict_measure
+#print axioms ReplacementRigidity.elementary_replacement
+#print axioms ReplacementRigidity.matching_bijection
+#print axioms ReplacementRigidity.paired_equality
+#print axioms ReplacementRigidity.one_hole
+#print axioms ReplacementRigidity.cross_hole
+#print axioms ReplacementRigidity.single_replacement
+#print axioms ReplacementRigidity.strict_top_replacement
+#print axioms ReplacementRigidity.six_obstruction
+#print axioms ReplacementRigidity.factorial_obstruction
+#print axioms ReplacementRigidity.log_star_bounds
+#print axioms ReplacementRigidity.uncovered_bound
+#print axioms ReplacementRigidity.singleton_formula
+#print axioms ReplacementRigidity.top_deletion
+#print axioms ReplacementRigidity.prime_deletion
+#print axioms ReplacementRigidity.singleton_bounds
+#print axioms ReplacementRigidity.sum_of_singles
+#print axioms ReplacementRigidity.singleton_maximum
+#print axioms ReplacementRigidity.sublinear_maximum

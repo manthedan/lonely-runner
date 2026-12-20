@@ -1,0 +1,158 @@
+version: v0.4
+project:
+  name: Replacement rigidity and uncovered measure
+  description: >-
+    Replacing speeds in a dilated consecutive template preserves
+    clearance at the elementary threshold. Equality forces matching.
+    The results include the single-insertion classification, iterated
+    factorial examples and extremal estimates for deletion measures.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11J71, 11B25]
+sources:
+  - title: Replacement rigidity and uncovered measure
+    type: research report
+    location: ../README.md
+    relationship: formalizes
+    note: The accompanying report gives the proof and conventions for the exported results.
+related_formalizations: []
+acknowledgements: >-
+  The project setup and verification scripts adapt BandLaws at
+  2c5fbd61a1f44ad5317cf00a4e262ab6a14a46f1. The elementary argument
+  adapts parts of Replacement at 08a5181413af5e94fc589026ea4f6b4f63249bd3.
+status:
+  scope: All exported theorems are unconditional.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: ReplacementRigidity.distance_to_integer
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.strict_measure
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.elementary_replacement
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.matching_bijection
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.paired_equality
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.one_hole
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.cross_hole
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.single_replacement
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.strict_top_replacement
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.six_obstruction
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.factorial_obstruction
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.log_star_bounds
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.uncovered_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.singleton_formula
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.top_deletion
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.prime_deletion
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.singleton_bounds
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.sum_of_singles
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.singleton_maximum
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ReplacementRigidity.sublinear_maximum
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      framework: Codex
+      tool_setup: Lean 4.37.0, Mathlib v4.37.0, LeanExport, Nanoda, Lake Comparator.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    Clearance and equality are expressed by existence of a weak time
+    and absence of a strict time. The unit interval is open. The iterated
+    logarithm bounds use explicit iterates. The maximum estimate quantifies
+    a uniform range for each positive error tolerance.
+review:
+  status: self-assessed
+  notes: >-
+    CheckStatements imports only Challenge. CheckSignatures compares
+    theorem types and shared definition bodies across environments.
+    CheckAxioms lists transitive axioms. Nanoda checks the theorem
+    targets and an extended theorem list. Lake Comparator compares
+    theorem targets with Nanoda enabled. The verification host denied
+    Bubblewrap UID mapping. The local Comparator run used
+    --inadvisably-no-sandbox.
+alignment:
+  namespace: ReplacementRigidity

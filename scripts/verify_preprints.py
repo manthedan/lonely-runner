@@ -20,6 +20,16 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "lift-radial/check.py": ([], [
+        "Harmonics retained and removed 480 2208",
+        "Congruences after basis change 37584",
+        "Scalar projection fibers 159064",
+        "Rational direction branches 9702",
+    ]),
+    "plane-sieve/check.py": ([], [
+        "377 frequencies, 424 plane tests, 47 axis means",
+        "3944 normals assigned, 27108 independent and 1116 dependent reductions",
+    ]),
     "prime-levels/check.py": ([], [
         "projection cases, elected hits 702 8036",
         "orientations, tilted sums 243 18750",

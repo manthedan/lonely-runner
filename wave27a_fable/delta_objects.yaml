@@ -33,6 +33,17 @@ objects:
     status: proved_unaudited
     source: "Wave 27A wave27a_fable/blueprint.md N4, Steps 25-27; verify.py gamma1, q2_parseval"
 
+  - id: OBJ_W27A_GAMMA_BETA
+    kind: proto_definition
+    symbol: "Gamma_beta(F), G(F), P_eps(l), Theta(s)"
+    definition: "For a finite set F of positive integers and beta>0, Gamma_beta(F) = sum over ordered pairs (v,v') of (min(F)/lcm(v,v'))^beta, and G(F) = sum over ordered pairs of gcd(v,v')/sqrt(v v'). P_eps(l) = f(1-f)/(n+f)^2 where 2*eps*l = n+f with n an integer and 0<=f<1. Theta(s) = min(2 sqrt(s), 1 + min over n>=1 of s^(1/n) 6^n e^(n(1+8a))), with a the bit length of ceil(2 log2 s)-1."
+    invariants:
+      - "Gamma_beta is dilation invariant and nonincreasing in beta. Gamma_1(F) <= G(F), and Gamma_1(F) = (1/max D) sum gcd(d,d') for D = {lcm(F)/v}."
+      - "Gamma_2(F) <= s H_s and Gamma_1(F) <= s Theta(s) = s^(1+o(1)) for every s-set F. Gamma_1(F)/s is unbounded: at least (H_s-2)/2 on co-divisor sets."
+      - "P_eps(l) is the sum over i != 0 of |psihat(i l)|^2 for psi uniform on [-eps,eps]. P_eps(l) <= min(1/(2 eps l), 1/(16 eps^2 l^2)), and it vanishes iff 2*eps*l is an integer."
+    status: proved_unaudited
+    source: "Wave 27A Phase 2 wave27a_fable/blueprint_phase2.md P2-P4, Steps 31, 40-48, 51-52; verify_phase2.py P, gamma, gcd_sum, families"
+
 counterexamples:
   - id: EX_W27A_TWO_BLOCK
     kind: family
@@ -56,3 +67,26 @@ counterexamples:
     definition: "V={1,2,25,30} split as S={1,2,30}, F={25}, d=1/5. Wave 27A blueprint.md Step 13."
     properties:
       - "W_{1/5}(S)=1/50 and 25*W=1/2>2d, so THM_W27A_SINGLE_GAP gives L(V)>1/5 although 25<max S."
+
+  - id: EX_W27A_STAR_FLOOR_WITNESS
+    kind: finite_family
+    definition: "Pairs (S, d') with d' < L(S): ({1,2,3}, 1/8), ([6], 1/9), ({7,11,13}, 1/8), ({5,7,11,13,17}, 1/12), ([9], 1/13). Wave 27A blueprint_phase2.md Step 29."
+    properties:
+      - "Measures of G_{d'}(S): 11/24, 23/135, 1669/4004, 14519/39270, 211/1638. Values of 1 - d'/L(S): 1/2, 2/9, 3/4, 5/6, 3/13."
+      - "Each measure is below 1 - d'/L(S) and at least 1 - 2 k_eff(S) d', as THM_W22B_STAR_PROFILE states."
+      - "The same holds for every gcd-1 3-subset of [8] at d' = L/2, 3L/4, 9L/10 (156 cases). One runner gives equality."
+
+  - id: EX_W27A_CODIVISOR
+    kind: family
+    definition: "F_s = {lcm(1..s)/d : 1 <= d <= s}, the co-divisor set of [s]. Wave 27A blueprint_phase2.md Step 52."
+    properties:
+      - "Gamma_1(F_s) = (1/s) sum_{g<=s} phi(g) floor(s/g)^2, so Gamma_1(F_s)/s >= (H_s-2)/2."
+      - "Gamma_1(F_s)/s = 4.44988 at s=1000 and 7.2434 at s=100000, of size (6/pi^2) ln s + O(1)."
+
+  - id: EX_W27A_SMOOTH_WINDOW
+    kind: finite_family
+    definition: "F = {lcm(D)/d : d in D} for D the y-smooth numbers up to N, with (y,N) = (19, 20000) and (47, 200000). Wave 27A blueprint_phase2.md Step 53."
+    properties:
+      - "(19, 20000): s=1641, Gamma_1/s = 6310124/1025625 = 6.152. (47, 200000): s=14114, Gamma_1/s = 26697232901/2822800000 = 9.458."
+      - "Both exceed the co-divisor set of the same size, by factors 1.29 and 1.56. The second equals 0.99 ln s."
+      - "Farey fractions with denominators up to 30 (s=278) give 4.337. Squarefree divisor sets give prod (p+3)/(2p) <= 5/4."

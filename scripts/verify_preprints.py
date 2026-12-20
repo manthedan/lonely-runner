@@ -20,6 +20,21 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "divisor-scales/check.py": ([], [
+        "transport, squares, unit tests, strictly higher 22798 8851 34862 11924",
+        "residual buckets, lists, shifts 4576 2560 80457",
+        "products, activated, q largest, other largest, cells 1176 36736 392 784 98",
+    ]),
+    "mixed-neighbors/check.py": ([], [
+        "35378 35378 72",
+        "1099 33866 38820",
+        "20758 702 10752 15360",
+    ]),
+    "sharp-lines/check.py": ([], [
+        "Projections 16 10352 6876 6380 734",
+        "Reverse 890 75350 13537 19",
+        "Flags 18 53334",
+    ]),
     "product-residuals/check.py": ([], [
         "Colors (4464, 1075)",
         "Paths (84375, 20700, 10785, 2100)",

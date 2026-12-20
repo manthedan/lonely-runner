@@ -9,6 +9,14 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "divisor-scales/count.md",
+    "divisor-scales/inputs.md",
+    "mixed-neighbors/checks.md",
+    "mixed-neighbors/compare.md",
+    "mixed-neighbors/intervals.md",
+    "mixed-neighbors/measure.md",
+    "sharp-lines/fractions.md",
+    "sharp-lines/primitive.md",
     "product-residuals/branches.md",
     "product-residuals/checks.md",
     "product-residuals/paths.md",

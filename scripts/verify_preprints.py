@@ -20,6 +20,31 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "phase-coincidence/check.py": ([], [
+        "pivots 131072 524288 460",
+        "products 512 8221468",
+        "modules 737 34304 652 340",
+        "sieve 112 2310",
+    ]),
+    "prime-growth/check.py": ([], [
+        "Local identities and row comparisons 3745 42",
+        "Resets, changes and retained hits 63257 7855 46262",
+        "Shifts and matching digits 20120 3106",
+        "CRT weights 10080",
+        "Lines and conditional cells 30720 3072",
+        "Interpolation 377",
+    ]),
+    "prime-multipliers/check.py": ([], [
+        "Largest prime, middle prime, product, divisor chains 14641 4147 1211 267247",
+        "Preimages, changed center selections, projected pairs, preimage pairs 2430 1892 7408 7630",
+        "Several branches, several divisors, change of variables 114 100 1407",
+    ]),
+    "prime-paths/check.py": ([], [
+        "Paths 630 3150 74340 40320",
+        "Two bins 13104 13104",
+        "Fixed denominator 1260",
+        "Scale choices 224 784",
+    ]),
     "phase-siegel/check.py": ([], [
         "Line pairs, simultaneous return counts 121 484",
         "Finite Poisson lattices, shifted tests 33 2042",

@@ -20,6 +20,19 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "aligned-pairs/check.py": ([], [
+        "Residues 9028 648324 331676 3",
+        "Ordered gaps 108 39150 8225 3258",
+        "Weights 810 1620 115154",
+        "Short lines 10750 2128 1090 6680",
+    ]),
+    "joint-removal/check.py": ([], [
+        "Affine averages 32 25404 28965",
+        "Member tests 575532 387572 7961",
+        "Residues 19525 19500 5321",
+        "Bins 123420 117654",
+        "Excess 14714 1827 14007",
+    ]),
     "aligned-neighbors/check.py": ([], [
         "Alignment 5099 2007 2800 140533",
         "Rank two 720 382 204 114",

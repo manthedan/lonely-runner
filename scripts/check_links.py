@@ -9,6 +9,14 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "aligned-pairs/common.md",
+    "aligned-pairs/distinct.md",
+    "aligned-pairs/means.md",
+    "joint-removal/bounds.md",
+    "joint-removal/checks.md",
+    "joint-removal/limits.md",
+    "joint-removal/minimum.md",
+    "joint-removal/sampling.md",
     "aligned-neighbors/alignment.md",
     "aligned-neighbors/comparison.md",
     "aligned-neighbors/compression.md",

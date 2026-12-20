@@ -20,6 +20,16 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "relative-digits/check.py": ([], [
+        "inverse branches, outputs, full fibers, both levels positive 115730 2818 2818 92910",
+        "triple lifts, retained, changed numerators, nonunit gcds 61836 35562 106679 33110",
+        "fast interval checks, nonempty, wide hits, lifted hits 57810 524 964 18",
+        "boxes, large classes, several residues, off-diagonal equalities 144 138 44 848848",
+    ]),
+    "finite-poles/check.py": ([], [
+        "Output tests: 17421 positive: 8904 positive above cap: 4562",
+        "Increases after division: 4171 largest tested weight: 2",
+    ]),
     "compressed-steps/check.py": ([], [
         "compression 257 128 8000 6400000 10823",
         "progressions 172876 41755 12249",

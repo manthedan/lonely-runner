@@ -9,6 +9,13 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "relative-digits/checks.md",
+    "relative-digits/fast.md",
+    "relative-digits/levels.md",
+    "relative-digits/prime.md",
+    "relative-digits/progressions.md",
+    "finite-poles/earlier.md",
+    "finite-poles/pairing.md",
     "compressed-steps/steps.md",
     "compressed-tags/checks.md",
     "compressed-tags/rows.md",

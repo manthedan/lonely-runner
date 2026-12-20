@@ -35,15 +35,15 @@ f_v(x)=v^{-1}b(j)\widehat\psi\!\left(\frac{M}{Pv}(n-j\cdot u')\right),
 
 Extend $`b`$ by zero outside the box. These weights vanish off primitive $`x`$ since $`j`$ must be primitive.
 
-For $`a\in\mathbb F_p^2`$ one-dimensional Poisson summation gives
+We index the lifts with a minus sign here. This permutes the uniform residue pairs in the band argument. For $`a\in\mathbb F_p^2`$ one-dimensional Poisson summation gives
 
 ```math
-S((u'+a)/p)-d_p
+S((u'-a)/p)-d_p
   =\frac{1}{W}\sum_x f_{p/P}(x)
   \left(p1_{\{U^t(-a,1)\cdot x=0\bmod p\}}-1\right). \tag{9}
 ```
 
-In fact summing $`\psi(m/M)e(m j\cdot (u'+a)/p)`$ over $`m`$ gives the sum of $`M\widehat\psi((M/p)(n-j\cdot u'))`$ over $`n\equiv j\cdot a\bmod p`$. The unrestricted sum with prefactor $`M/p`$ gives the harmonics in $`d_p`$. The directions of $`U^t(-a,1)`$ for fixed $`p`$ are distinct.
+In fact summing $`\psi(m/M)e(m j\cdot (u'-a)/p)`$ over $`m`$ gives the sum of $`M\widehat\psi((M/p)(n-j\cdot u'))`$ over $`n\equiv j\cdot a\bmod p`$. The unrestricted sum with prefactor $`M/p`$ gives the harmonics in $`d_p`$. The directions of $`U^t(-a,1)`$ for fixed $`p`$ are distinct.
 
 ## 2. Applying the plane estimate
 

@@ -20,6 +20,12 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "power-strips/check.py": ([], [
+        "traced phases and reversed-sign failures 44099 9232",
+        "parent memberships and conductors 4890 195000",
+        "full blocks and reductions 1728 2109",
+        "content comparisons 568",
+    ]),
     "phase-joint/check.py": ([], [
         "Upper sets, allowed and excluded [167, 16, 151]",
         "Individual, triangular and excess cyclic tests (84, 336, 20)",

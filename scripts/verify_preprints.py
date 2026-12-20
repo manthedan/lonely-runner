@@ -20,6 +20,26 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "rational-tags/check_tags.py": ([], [
+        "lifts 5500 16500 12584 9128",
+        "products 7536 392 392 4429",
+        "ambiguity 5776 10312 38692 1478",
+        "cells 16452 11128 5482 6 106599",
+        "margins 20601 3737 1662 326",
+    ]),
+    "split-charts/check.py": ([], [
+        "translations 7286 149296 81936",
+        "splits 69564 8521760 84",
+        "fibers 512 32768 98304",
+        "displacements 12285 122880 12166",
+    ]),
+    "free-charts/check.py": ([], [
+        "origins (5913, 5892, 46232, 362878)",
+        "local_tests (9325, 9206, 9295, 9151)",
+        "exchanges (280, 75180, 69440, 38978)",
+        "insertions (62, 2934, 31)",
+        "boxes (2300, 1963, 71, 141800)",
+    ]),
     "aligned-pairs/check.py": ([], [
         "Residues 9028 648324 331676 3",
         "Ordered gaps 108 39150 8225 3258",

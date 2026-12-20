@@ -9,6 +9,18 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "rational-tags/branches.md",
+    "rational-tags/budget.md",
+    "rational-tags/closure.md",
+    "split-charts/maps.md",
+    "split-charts/separation.md",
+    "free-charts/averaging.md",
+    "free-charts/checks.md",
+    "free-charts/frames.md",
+    "free-charts/locality.md",
+    "free-charts/moments.md",
+    "free-charts/origins.md",
+    "free-charts/transfer.md",
     "aligned-pairs/common.md",
     "aligned-pairs/distinct.md",
     "aligned-pairs/means.md",

@@ -1,32 +1,35 @@
-# LLM-Native Mathematical Research Protocol (v1.0)
+# LLM-Native Mathematical Research Protocol (v2.0 — Zero-Grind, 3x Speed)
 
 **Mandate:** Break the Lonely Runner Conjecture and its major walls via **new unifying definitions, qualitative regime collapses, and cross-paradigm dualities**. Zero decimal-grinding. Zero prose bloat.
 
 ## Fetch in 1 command (Mac or Yukon)
 ```bash
-BASE=https://raw.githubusercontent.com/manthedan/lonely-runner/research-index/native
-for f in PROTOCOL.md objects.yaml claims.jsonl query_graph.py oracle.py; do curl -fsSL "$BASE/$f" -o "$f"; done
+BASE=https://raw.githubusercontent.com/manthedan/lonely-runner/main/native
+for f in PROTOCOL.md objects.yaml claims.jsonl query_graph.py oracle.py lint_repo.py; do curl -fsSL "$BASE/$f" -o "$f"; done
 python3 query_graph.py --validate --open
 python3 oracle.py
 ```
 
-## Five Hard Operating Rules
+## Nine Hard Operating Rules
 
 1. **Barrier-First Gate (Anti-Grind):**
-   Never push a constant inside an existing method (`0.5355 -> 0.5357`, `2 -> 2+c_0`) without first computing the method's sharp impossibility ceiling. If the ceiling lies strictly below the wall (e.g. `g_2 <= 1` capped at `c = 1`, `gain71` Pareto-walled at `0.5360/n`), **ban further tuning** and invent a new object.
+   Never push a constant inside an existing method (`0.5355 -> 0.5357`, `2 -> 2+c_0`) without first computing the method's sharp impossibility ceiling. If capped below the wall, **ban further tuning** and invent a new object.
 2. **Qualitative-Jump Requirement:**
-   Every run must target at least one of:
-   - a **new mathematical definition / invariant / duality** (`objects.yaml`),
-   - a **qualitative regime collapse** (closing an `OPEN_BRIDGE` edge in `claims.jsonl` across all parameters/conductors), or
-   - **crossing a phase boundary** (e.g. exact `1/(n+1)` on an infinite family, or proving a sharp impossibility barrier).
+   Every run must target a **new mathematical object/definition** (`objects.yaml`), a **qualitative regime collapse** (closing an `OPEN_BRIDGE` across all parameters/conductors), or **crossing a phase boundary / proving a sharp barrier**.
 3. **Oracle-First Falsification:**
-   Before writing a single line of proof for a conjectured lemma or definition, test it against `oracle.py` (`CANONICAL_SETS` + continuous/profinite killer objects `EX_F_KILL`, `EX_239_240`, `EX_G2_BARRIER`). A 2-second oracle kill saves a 20-minute dead proof.
-4. **Compressed Proof DAGs (No Prose Preprints):**
-   Output ONLY:
-   - New/updated `objects.yaml` blocks (exact symbolic definitions & invariants),
-   - New/updated `claims.jsonl` cards (`id`, `kind`, `hypotheses`, `conclusion`, `status`, `depends_on`, `killed_by`, `source`),
-   - Numbered logical proof blueprints (`Step k [uses ID1, ID2]: exact quantified statement`),
-   - Exact `Fraction`/`int` verification tests (ZERO binary floats in proof assertions; ZERO proportional partial-bin substitutions!).
-   Expand to human prose or Lean ONLY after a major wall actually falls.
-5. **Explicit Stop-and-Pivot Trigger:**
-   If your best achievable result is an incremental constant tightening inside a known framework with no new structural object, **STOP**, prove the sharpest obstruction/ceiling of that framework, emit a `FALSIFIED` or `BARRIER` card in `claims.jsonl`, and propose the exact new object required to bypass it.
+   Before proving any conjecture or definition, run it against `oracle.py` (`CANONICAL_SETS` + `EX_F_KILL`, `EX_239_240`, `EX_G2_BARRIER`, `EX_COPRIME_1347`). Kill dead ideas in <2s.
+4. **Reuse the Shared Toolbox (`import oracle`):**
+   Never rewrite `exact_p_N`, `exact_L`, `exact_K`, `exact_k_eff`, `exact_B_T`, `find_small_odd_relations`, `greedy_periodic_coloring`, or `verify_lp_dual_exact` from scratch. Import them directly from `native/oracle.py`.
+5. **Single Sharp Hypothesis per Run (15–20 min sprints):**
+   Attack ONE focused hypothesis or alien lens per run — never bundle 2–3 unrelated open targets into a 90-minute monolith.
+6. **Hard Blueprint Cap (`<= 150 lines`, zero prose papers):**
+   Emit ONLY:
+   - `blueprint.md` (<= 150 lines of numbered explicitly-quantified steps `Step k [uses ID1, ID2]: ...`, zero LaTeX essay padding!),
+   - `delta_claims.jsonl` & `delta_objects.yaml` (typed DAG cards ready to merge into `main/native/`),
+   - Exact `Fraction`/`int` verification script (`reproduce.sh`, 0 binary floats in proof assertions, 0 partial-bin approximations!).
+7. **Falsify-First Fast Screening:**
+   For speculative sweeps across many candidate invariants, run a cheap 3–5 min oracle screen first; escalate ONLY live survivors to `ultra`/`xhigh` provers.
+8. **Warm Continuation + Live Main DAG Sync:**
+   Escalate winning breakthrough threads in place (preserving warm context) while fresh cross-model threads audit only the compact `blueprint.md`. Merge audited deltas straight into `main/native/` and verify with `python3 native/lint_repo.py`.
+9. **Explicit Stop-and-Pivot Trigger:**
+   If your best achievable result is an incremental constant tweak inside a known framework, **STOP**, prove the sharp obstruction/ceiling (`BARRIER` / `FALSIFIED` card), and name the new object required to bypass it.

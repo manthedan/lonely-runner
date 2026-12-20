@@ -1397,6 +1397,406 @@ objects:
     status: "double_audited"
     source: "native/blueprints/THM_RETAINED_PAIRS.md Steps 1–2,12"
 
+  - id: OBJ_COPRIME_RESIDUE_PROJECTION
+    kind: "proto_definition"
+    symbol: "P_vh(x,z)"
+    definition: "For residual rational row (a/d)u, gcd(a,d)=1, u integral primitive, h|d, x uniform on [0,1)^r and y uniform modulo d, P_vh is ideal chance of hitting at radius 1/N given x and y=z mod h."
+    invariants: ["Mean 2/N and variance <=2h/(Nd) over x and uniform z for N>=3","At fixed h nonparallel rows have pairwise independent P_vh under the same x,z","h=(Q,d) when previous rows condition on y mod Q"]
+    status: "double_audited"
+    source: "native/blueprints/THM_COPRIME_MAJORITY.md Steps 4–5, native/oracle.py verify_coprime_projections_exact"
+
+  - id: OBJ_LIFT_LOAD
+    kind: "proto_definition"
+    symbol: "A_p(Q)"
+    definition: "For affine events on uniform j modulo Q with denominator B_v dividing Q and coprime numerator u_v, A_p(Q)=Σ_{v:p|B_v} sqrt(p/B_v). When lifting a speed v use B_v=Q/gcd(v,Q)."
+    invariants: ["Upon Q→Q/p each charged denominator is replaced by B_v/p and pays the inverse square root of its new value.","Over an arbitrary prime-removal path each speed pays O(1) total.","A suffix of independent CRT digits of alphabet product D produces a uniform grid of size D given the remaining digits."]
+    status: "double_audited"
+    source: "native/blueprints/THM_FIRST_HEIGHT.md Steps 1–6"
+
+  - id: OBJ_LRC_RECORD
+    kind: "proto_definition"
+    symbol: "d_n, r, λ"
+    definition: "L(V)=max_t min_{v∈V}||vt|| for finite nonempty sets of distinct positive integers. d_j=inf_{1≤|V|≤j} (|V|+1)L(V). For n≥2 use r=d_{n−1}, λ=r/n."
+    invariants: ["1/2≤d_n≤1, nonincreasing and attained","Every proper nonempty sublist of n speeds has L≥λ","d_n=1 iff LRC holds through size n"]
+    status: "double_audited"
+    source: "native/blueprints/THM_RECORD_HEIGHT.md Step 1"
+
+  - id: OBJ_CODIMENSION_SPECTRUM
+    kind: "proto_definition"
+    symbol: "S_k(n), h=n−k+1, F_a"
+    definition: "S_k(n) is the set of L=max_x min_i||v_i x|| on the k-torus with n nonzero integral rows v_i of rank k. Repetitions are allowed. In Giri–Kravitz distance notation this is 1/2 minus their S_k(n). For a>1 choose a sublist F_a maximizing |F|−a rank(F), empty allowed."
+    invariants: ["|F_a|≤n−k+rank(F_a)","For J outside F_a, |J|≤a(rank(F_a∪J)−rank(F_a))","At a fixed attainable F_a phase, each connected fiber leaves the ranks outside F_a equal to these increments."]
+    status: "double_audited"
+    source: "native/blueprints/THM_CODIMENSION_SPECTRUM.md Steps 1–3"
+
+  - id: OBJ_DUAL_SLICES
+    kind: "proto_definition"
+    symbol: "Z, d, W, H, r_i"
+    definition: "A has two integer rows and columns a_i generating Z². Its torus kernel has D=1/2−L. Let Z be the sum of intervals [−a_i,a_i] and d=2D. W is the minimum over nonzero integral u of the sum of |u·a_i|. After unimodular change and signs use y_i≥0 summing to W, H the total horizontal length of columns with y_i=0, and r_j the sorted x_i/y_i repeated y_i times."
+    invariants: ["d is the first dilation of Z contacting a parity point in sum a_i + 2Z².","If d>0 then dW≤2+(W mod 2)."]
+    status: "double_audited"
+    source: "native/blueprints/THM_DUAL_SLICES.md Steps 1–3"
+
+  - id: OBJ_CONTACT_COMPRESSION
+    kind: "proto_definition"
+    symbol: "d, g, v, K, h"
+    definition: "OBJ_DUAL_SLICES, 0<d<1, after separating excess horizontal columns by signs as in Step 2. At a parity contact on the upper horizontal edge of dZ retain one primitive horizontal column a and orient the remaining columns b_i so Y=d(τa+gv) where |τ|≤1, Σb_i=gv, v=(X,Q) primitive, K=gQ>0. Select any 0<h<K coprime to K with hX≡−1 mod Q."
+    invariants: ["P=dK is an integer in [1,Q]","The three positive speeds g,K−h,h realize exactly the original distance"]
+    status: "double_audited"
+    source: "native/blueprints/THM_CONTACT_COMPRESSION.md Steps 2–5"
+
+  - id: OBJ_QUARTER_LIFTS
+    kind: "proto_definition"
+    symbol: "v, β, x=(y+β)/2"
+    definition: "For each nonzero integer covector v on T², the closed quarter-clearance condition at x gives (-1)^(vβ) cos(π v y)≤0 with any chosen real lift of y and β in F₂². For v=2w this is the same condition on w at y."
+    invariants: ["For an odd row v the condition is automatic if vy=1/2 modulo one.","Two independent odd rows modulo two are satisfiable by choosing β."]
+    status: "double_audited"
+    source: "native/blueprints/THM_FIVE_FORMS.md Steps 1–2"
+
+  - id: OBJ_TORSION_EXTENSION
+    kind: "proto_definition"
+    symbol: "U, T[m], E"
+    definition: "For a connected plane T in (R/Z)^6 let T[m] be its m-torsion. U is the image of G with rows (1,0),(0,1),(1,1),(2,1),(3,1),(3,2). For dyadic m≥4 with T[m/2]=U[m/2], the graph of T[m] over its first two coordinates is represented modulo m by G+(m/2)E with binary E zero on the first two rows."
+    invariants: ["Avoiding the closed fifth threshold on T tests every word in T[m] against every translate by T[5].","If E≠0 then T contains a half-column error plus a translate in U of U[m/2], enlarged to U[5m/2] when T[5]=U[5]."]
+    status: "double_audited"
+    source: "native/blueprints/THM_SIX_FORMS.md Steps 9–10, native/oracle.py verify_six_forms"
+
+  - id: OBJ_SLOPE_PRODUCT
+    kind: "proto_definition"
+    symbol: "P, A, B"
+    definition: "With at least one zero reduction choose linear digit coordinates making every nonzero row reduction proportional to X−sY. Let m_s be their slope multiplicity and write P(Z)=∏_s (Z−s)^(2m_s)=Z^p A(Z)+B(Z), deg B<p."
+    invariants: ["Forbidden digit covers kill the leading coefficients of bidegrees below p in each variable.","Saving one line reveals A(s) and saving two reveals a divided difference of A.","Multiple heavy rows force the Wronskian of A,B to vanish."]
+    status: "double_audited"
+    source: "native/blueprints/THM_PRIME_PLANE.md Steps 1–8 under the hypotheses of THM_PRIME_PLANE"
+
+  - id: OBJ_APEX_MOMENTS
+    kind: "proto_definition"
+    symbol: "Q, R, m"
+    definition: "Under the hypotheses of THM_APEX_MOMENTS call an index j an apex when ±v_j are vertices of the real centrally symmetric convex hull and let m count these indices. Over the prime field set Q(u)=sum_i det(u,v_i)^2 and R²=(product_{i≠j}det(v_j,v_i))²."
+    invariants: ["R² independent of j","Each row is paired with an apex at squared determinant R²","All even moments of degree less than min(m,p−1) are powers of Q"]
+    status: "double_audited"
+    source: "native/blueprints/THM_APEX_MOMENTS.md Steps 1–10"
+
+  - id: OBJ_CONIC_OWNERS
+    kind: "proto_definition"
+    symbol: "B, H, O"
+    definition: "In coordinates with Q/R² = X²+DY² and determinant normalized by R, B is the unit conic modulo signs, H its apex directions, O the omissions. An apex owns a row if the determinant is ±1. For each proposed nonapex row, record all prospective owners in B and each forbidden triple of unit points arising from a determinant class other than zero or ±1."
+    invariants: ["Each row is owned","O meets every forbidden triple","O is a union of matched pairs or has mutual graph distance at least three"]
+    status: "double_audited"
+    source: "native/blueprints/THM_CONIC_OWNERS.md Steps 1–5"
+
+  - id: OBJ_DYADIC_TIES
+    kind: "proto_definition"
+    symbol: "z=dβ+u"
+    definition: "For p odd prime and dyadic d, test points (u/d+β)/p in a two-variable form system at radius 1/(2p). A light row v means nonzero modulo p. Its forbidden set is v z=[v u]_d in F_p, where [ ]_d is the signed representative of absolute value strictly below d/2 and the equation is omitted at a tie."
+    invariants: ["At d=2 all lines are concurrent","At d=4 the only nonzero right sides are ±1","Deleting a direction and padding retains the 2p−1 lower bound"]
+    source: "native/blueprints/THM_DOUBLE_PRIME_PLANE.md Steps 1–7"
+    status: "double_audited"
+
+  - id: OBJ_TIE_PAIR
+    kind: "proto_definition"
+    symbol: "λ(f,g)"
+    definition: "When 2p rows are nonzero modulo prime p on a plane, link two indexed rows if the coefficient of X^{p−1}Y^{p−1} in the product of the other 2p−2 linear forms does not vanish modulo p."
+    invariants: ["Invariant under coordinate changes and individual unit scalings","Linked pairs cannot both be deleted from a line cover"]
+    status: "double_audited"
+    source: "native/blueprints/THM_TIE_PENCILS.md Steps 1–2"
+
+  - id: OBJ_COPRIME_WINDING
+    kind: "proto_definition"
+    symbol: "C_k(n)"
+    definition: "Clearances L(T)=max over x in T of min_i ||x_i||, for connected k-subtori T ⊂ (R/Z)^n containing the entire circle tV with V a list of n distinct pairwise coprime positive integers."
+    invariants: ["Nonzero coordinates","Containment passes to larger connected tori in the same ambient dimension","Coordinate restriction preserves existence of the circle"]
+    status: "double_audited"
+    source: "native/blueprints/THM_COPRIME_ANCHORS.md Step 1"
+
+  - id: OBJ_AFFINE_DIGITS
+    kind: "proto_definition"
+    symbol: "(m,k,r,e)"
+    definition: "Affine tests v X + c and p(w X + d) on the grid of denominator p² for an odd prime p, with primitive gradients modulo p after removing the displayed factor. Count m light and k heavy tests. Write r for the combined rank of v,w modulo p and e for the rank of w alone."
+    invariants: ["Affine invertible coordinate changes preserve both rank excesses","A light row parallel to the contracted direction may become a heavy test"]
+    status: "double_audited"
+    source: "native/blueprints/THM_WITT_RANK.md Steps 1–8"
+
+  - id: OBJ_PAIR_CONTENT
+    kind: "proto_definition"
+    symbol: "s"
+    definition: "Maximum p-adic valuation among individual nonzero character rows and nonzero pair wedges, using the minimum entry valuation in each array."
+    invariants: ["Unimodular column changes preserve s","A retained rank-two or larger list supported on one direction modulo p admits a division lowering s"]
+    status: "double_audited"
+    source: "native/blueprints/THM_WITT_RANK.md Steps 12–15"
+
+  - id: OBJ_CARRY_JETS
+    kind: "proto_definition"
+    symbol: "(t_s,h_s)"
+    definition: "On a denominator p² plane each light row excludes p consecutive values plus optionally one adjacent residue. Each extra residue defines a low-digit affine line. At slope s count distinct such lines by t_s and those occurring at least twice by h_s."
+    invariants: ["Counts follow their slopes under invertible affine plane changes","The degree-p mixed carry sum pairs with H via the derivative H', with the allowed derivatives at s controlled by t_s and h_s"]
+    status: "double_audited"
+    source: "native/blueprints/THM_WITT_JETS.md Steps 1–7"
+
+  - id: OBJ_HALF_DIGIT
+    kind: "proto_definition"
+    symbol: "C₀, C_{1/2}, E"
+    definition: "For integral plane rows nonzero modulo odd prime p, individual half phases 0 or 1/2. At denominator p² test clearance (p+1)/(2p²). A shifted row contributes an extra high-digit line exactly on its low kernel."
+    invariants: ["Leading univariate terms of Q−C are 1/24 and −1/12 at p≥5","At full size 2p−2 the degree-p mixed terms define E with triple roots at all missing finite slopes in the missing-infinity chart"]
+    status: "double_audited"
+    source: "native/blueprints/THM_HALF_GRID.md Steps 1–8"
+
+  - id: OBJ_DIGIT_PRIMITIVE
+    kind: "proto_definition"
+    symbol: "E_a, H_j, U_j"
+    definition: "For light plane rows modulo p², each window of p+1 forbidden consecutive residues has a repeated residue modulo p. The corresponding affine line in the low digit is the extra line. Assume parallel extra lines coincide. Under coverage and d=2p−m≥4 form the formal primitives of Steps 4–5 and 9–11 in the two direction cases."
+    invariants: ["If infinity is missing, H_j′=(j+1)H_{j−1}","With full support, a primitive U of order d−1 of the repetition polynomial vanishes to order ≥d−2 on finite singleton directions after sending one singleton to infinity"]
+    status: "double_audited"
+    source: "native/blueprints/THM_DIGIT_PRIMITIVES.md Steps 1–11"
+
+  - id: OBJ_OFFSET_INTERPOLANT
+    kind: "proto_definition"
+    symbol: "B(z,x)"
+    definition: "For a light plane row with p+1 forbidden consecutive residues mod p², the repeated residue mod p specifies an extra affine line. On each finite line x₂+s x₁=b of multiplicity h require divisibility of the high test B(z,x) by (z−s)^h at every x of the line. Bound degrees separately in z and in the two low digit variables x."
+    invariants: ["At low degree R each line costs at most h(R+1) linear conditions","Shifts by powers of z yield square Cauchy systems on each diagonal of the leading part"]
+    status: "double_audited"
+    source: "native/blueprints/THM_OFFSET_INTERPOLATION.md Steps 1–13"
+
+  - id: OBJ_AFFINE_MARGIN
+    kind: "proto_definition"
+    symbol: "Q, t, k−e"
+    definition: "For light rows forbidding p or p+1 residues modulo p², t is their maximum projective multiplicity modulo p. A heavy test forbids one value of a nonzero affine form on low digits. Write k for their number, e for their rank, r for joint rank of both families. On a plane Q is a nonzero polynomial in the low digits required to be nonvanishing."
+    invariants: ["At contraction the new heavy excess increases by at most the number of parallel light tests","Outside excess triggers above 8 ceil sqrt(p) lie in a curve of degree ≤2 ceil sqrt(p) for at most p marked lines"]
+    status: "double_audited"
+    source: "native/blueprints/THM_AFFINE_RANK.md Steps 2–10"
+
+  - id: OBJ_PAIR_DEPTH
+    kind: "proto_definition"
+    symbol: "s, V"
+    definition: "Let ν be the minimum p-adic valuation on entries. Let s be the largest ν of a row or nonzero wedge of two rows. Give active rows weight one and shadows zero, and define V as the largest ν of a nonzero pair wedge plus the two weights of that pair."
+    invariants: ["V decreases on every compression with a surviving nonparallel pair","A terminal row valuation costs at most the initial s+2 less the number of compressions"]
+    status: "double_audited"
+    source: "native/blueprints/THM_AFFINE_DEPTH.md Steps 1–6"
+
+  - id: OBJ_GRID_IDEAL
+    kind: "proto_definition"
+    symbol: "B_δ(V,c)"
+    definition: "The positive denominators b whose grid b⁻¹Zⁿ contains no X with ||v_i X+c_i||≥δ simultaneously for every integral row v_i."
+    invariants: ["Closed under divisors","Direct sums of independent variable blocks give unions","Finite for full row rank and δ<1/2"]
+    status: "double_audited"
+    source: "native/blueprints/THM_GRID_IDEAL.md Steps 1–6"
+
+  - id: OBJ_DIGIT_RANK
+    kind: "proto_definition"
+    symbol: "r(e), e_*"
+    definition: "For odd prime p, r(e) counts nonzero Smith factors with p-adic valuation ≤e. The critical depth e_* is the first e≥0 where the row count minus r(e) is ≤2p−24 ceil sqrt(p), when finite."
+    invariants: ["Invariant under integral unimodular transformations","r(0) is rank modulo p"]
+    status: "double_audited"
+    source: "native/blueprints/THM_GRID_IDEAL.md Steps 7–9"
+
+  - id: OBJ_ESCAPE_COUPLING
+    kind: "proto_definition"
+    symbol: "nu(v, tau, h)"
+    definition: "For independent integer X_i with masses |Fourier(psi_i)|^2 for normalized cosine on [-h_i/2,h_i/2], let X,Y be independent copies conditional on a common Q=v.X. Weight m=X-Y by 1-cos(2 pi tau.m)."
+    invariants: ["If L(v)<=delta and h_i<=||tau_i||-delta then total mass one","Second moment 2 E Cov(X|Q) under these hypotheses","The law escapes every subspace modulo which tau is trivial on integer relations"]
+    status: "double_audited"
+    source: "Yi–Gill–Kim–Bu Theorem 19.1, https://arxiv.org/pdf/2610.40694#page=93 ; normalization in native/blueprints/THM_ESCAPE_PSD.md"
+
+  - id: OBJ_MINOR_PROFILE
+    kind: "proto_definition"
+    symbol: "A(H)"
+    definition: "For a connected subtorus H use any integral row basis M of its annihilator lattice. A(H)=sum_I |det M_I| over maximal minors, equal to one for the full torus."
+    invariants: ["independent of basis","denominator of clearance at most 2 A(H)","rank r>0 permits at most A(H)+r-1 nonzero columns","relative flatness bounds cost of decreasing the dimension while containing a prescribed subtorus"]
+    status: "double_audited"
+    source: "native/blueprints/THM_PROFILE_HEIGHT.md"
+
+  - id: OBJ_THREE_ATOM
+    kind: "proto_definition"
+    symbol: "F_G"
+    definition: "For compact G in T^m write S=sum_i Y_i gamma_i in its discrete dual on coordinate characters gamma_i. Independent Y_i take −1,0,1 with probabilities 33/500,434/500,33/500. F_G(x)=sum_{xi in dual G} sqrt(Pr(S=xi)) xi(x)."
+    invariants: ["Squared L2 norm one","For every i the squared density weights cos(2 pi x_i)−cos(4 pi x_i)/4 to at least 767/2000 even after collisions of characters","Typical truncation costs exp((h+o(1))m) coefficients for h<1/2"]
+    status: "double_audited"
+    source: "native/blueprints/THM_SIGNED_ADJACENCY.md"
+
+  - id: OBJ_HALF_MULTIPLIER
+    kind: "proto_definition"
+    symbol: "M_i"
+    definition: "M_0=1, M_i=8M_(i−1)(2M_(i−1)+1). For x in (0,1/2]^r order the distances to endpoints decreasingly. Keep the longest prefix with ith distance at least 1/(4(2M_(i−1)+1)). Partition each retained coordinate i into M_i/M_(i−1) cells."
+    invariants: ["For prefix length j, two points among 2h x, 0<=h<=M_j, coincide in all retained cells","Twice their positive index difference plus one multiplies the minimum phase by at least three or raises it to the universal target, while staying in the positive half"]
+    status: "double_audited"
+    source: "native/blueprints/THM_POSITIVE_PROFILE.md"
+
+  - id: OBJ_HALF_INTERVAL
+    kind: "proto_definition"
+    symbol: "S -> (a+1)S union {1,a}"
+    definition: "Positive speed sets S with minimum 1, maximum M, whose times t in [0,1) with 0<{st}<=1/2 for each s in S are exactly (0,1/(2M)]."
+    invariants: ["Preserved by every indicated operation with 1<=a<=M","Taking a=M gives new maximum M(M+1) while adding two speeds for M>=2"]
+    status: "double_audited"
+    source: "native/blueprints/THM_POSITIVE_PROFILE.md"
+
+  - id: OBJ_HALF_CHAIN
+    kind: "proto_definition"
+    symbol: "A_i, B_i, D"
+    definition: "For q=2m+e, m>=2, e=0 or 1, H>=160mq a multiple of q, take A_i=H^i, 0<=i<m, B_i=A_(i+1)−A_i, 0<=i<m−1 and D=A_(m−1)+A_0 only when e=1."
+    invariants: ["Exactly q−1 positive integer speeds","Consecutive phases must increase by 1/q or more in any full positive half solution","Every proper restriction supports strict positive half clearance"]
+    status: "double_audited"
+    source: "native/blueprints/THM_MAX_HALF_ARITY.md"
+
+  - id: OBJ_LOCKED_CHAIN
+    kind: "proto_definition"
+    symbol: "Y_i, W_j, D_j, A_j"
+    definition: "Prepend r copies of Y_0 to pairs Y_(2i)=E−X_i, Y_(2i+1)=X_i and read the word W. Set C_j=E+D_j, A_j=A_(j+1)+C_j−W_j with A_L identified with D_(L−1) or free. Choose lengths by Step 2 and specialize by Steps 10–11."
+    invariants: ["Full positive clearance forces the prefix phases to decrease by at least 2/q at each step","Every deletion permits an independent strict prescription","Each odd form is ±1 on the offset vector"]
+    status: "double_audited"
+    source: "native/blueprints/THM_MAX_COPRIME_HALF.md"
+
+  - id: OBJ_BINOMIAL_FIBERS
+    kind: "proto_definition"
+    symbol: "Z(h), Delta(d)"
+    definition: "For S a set of odd speeds and A_u positive integers, sum the weights prod_u binom(2A_u,A_u+a_u) over integer vectors |a_u|<=A_u satisfying sum_u a_u u=h. Call the result Z(h), and set Delta(d)=sup_h |Z(h+d)−Z(h)|/Z(0)."
+    invariants: ["Peak at 0 by finite character orthogonality","Adversarial deletions leave a common near-flat progression under the failure hypotheses","A random rough list exhibits near flatness at every small shift"]
+    status: "double_audited"
+    source: "native/blueprints/THM_BINOMIAL_FIBERS.md"
+
+  - id: OBJ_RESIDUE_PROFILE
+    kind: "proto_definition"
+    symbol: "P(n,G,a/b)"
+    definition: "List the rational subspaces W in n dimensions of codimension j with A(W)<=(2^n b)^(2^j-1), their clearances, and the speed residues modulo b*lcm(1..G). Split each resulting branch by prescribed pair gcds 1 through G."
+    invariants: ["Weak sublevel is the union of the listed subspaces of clearance <=a/b","Within the weak sublevel equality is a residue test at bounded pair gcd","Soluble branches reduce to affine lattices with positive product density or individual points"]
+    status: "double_audited"
+    source: "native/blueprints/THM_COPRIME_PROFILE.md"
+
+  - id: OBJ_DIGIT_CARRY
+    kind: "proto_definition"
+    symbol: "c_i(x), S(x)"
+    definition: "At prime p, write test points on the p² grid with digits x,y. Light rows v_i are nonzero mod p, heavy rows are p times light rows. For L_i=v_i mod p let F=product L_i, Z_i=[F/L_i] mod (Y_1^p,Y_2^p). Center c_i(x)=(v_i x−[v_i x]_p)/p modulo p and S=sum c_i Z_i."
+    invariants: ["Under failure S is supported on heavy kernel lines","Mixed reduced degree-p coefficients recover the deletion span","The annihilator of that span gives a full-multiplicity Wronskian obstruction"]
+    status: "double_audited"
+    source: "native/blueprints/THM_WITT_PLANE.md"
+
+  - id: OBJ_DIGIT_SHADOW
+    kind: "proto_definition"
+    symbol: "D, R"
+    definition: "For each active phase at radius D=(p+1)/(2p²) varying over a p-digit lift, preserve its p-fold phase shifted by 1/2 at radius R=pD−1/2. Such a shadow forbids at most one digit at a later lift."
+    invariants: ["A satisfied shadow prevents double deletion in the pending lift","Basis weight 2 per active and 1 per shadow plus minor valuation drops at each compression"]
+    status: "double_audited"
+    source: "native/blueprints/THM_DIGIT_SHADOW.md Steps 2–7"
+
+  - id: OBJ_WALL_RADIUS
+    kind: "proto_definition"
+    symbol: "R(I), D_i"
+    definition: "R(I) is the radius of the contact polygon around a wall intersection with incident labels I, characterized by sum arcsin(h_i/R)=π/2 over its circumcircle chords. D_i is the largest absolute determinant with row i after passing to the row lattice."
+    invariants: ["Two globally consecutive wall directions fix R and hence force all walls through any of their crossings","Consecutive directions generate the row lattice","D_i+D_(i+1)=n−1"]
+    status: "double_audited"
+    source: "native/blueprints/THM_ROOT_EQUALITY.md Steps 6–11"
+
+  - id: OBJ_NEAR_CORE
+    kind: "proto_definition"
+    symbol: "r, T_B, R_B, ρ_B"
+    definition: "For α≤1/n let r be the smallest number of speeds realizing L≤α. A primitive base B of size r at equality has finite rational maximizers T_B. R_B is the set of residues killing every maximizer modulo their common denominator. ρ_B denotes its density."
+    invariants: ["r>n/2","Distinct minimal bases in an n-set overlap, fixing the ratio of their scales","A single added speed kills every maximizing lift of gB only when it is g times a member of R_B"]
+    status: "double_audited"
+    source: "native/blueprints/THM_NEAR_BRANCHES.md Steps 1–8"
+
+  - id: OBJ_MAXIMAL_WALL_GRID
+    kind: "proto_definition"
+    symbol: "C_i, g_i, b_i, F_i"
+    definition: "In primitive phase on line i, merge forbidden closed intervals. Lift the centers of all widest merged components to C_i ⊂ R, with period group (1/g_i) Z. Rescale the primitive character u_i to b_i=g_i u_i and centers to F_i=g_i C_i."
+    invariants: ["All directions have a widest wall at a common crossing","Each pair of consecutive widest families has precisely the full maximum crossings","Consecutive b_i form bases of a single lattice"]
+    status: "double_audited"
+    source: "native/blueprints/THM_AFFINE_EQUALITY.md Steps 4–9"
+
+  - id: OBJ_COPRIME_STAR
+    kind: "proto_definition"
+    symbol: "α_i, w_i, j, s, y"
+    definition: "For p−1 pairwise coprime speeds, all nonzero residue classes once modulo prime p≥5, H=max V odd, even entry e and D|e, index speeds by i=v_i/H mod p. Set α_i=v_i/H real and w_i=v_i/H mod D. The test at j,s,y asks whether some α_i y−ji+p s w_i/D has distance <1 from pZ."
+    invariants: ["At equality L=1/p every test off the p-grid must pass","With H>2p all t/2 for t=1,…,2p are off-grid"]
+    status: "double_audited"
+    source: "native/blueprints/THM_COPRIME_STAR.md Steps 4–5"
+
+  - id: OBJ_SPARSE_ANNIHILATOR
+    kind: "proto_definition"
+    symbol: "A, W_R, D"
+    definition: "For m continuous characters γ_i on a compact abelian group let A be the set where the mean of H(γ_i), H(t)=cos(2πt)−cos(4πt)/4, reaches 19/50. Let D be its exact annihilator, W_R the ternary sums of at most R signed characters with no repeated index."
+    invariants: ["Even the approximate annihilator at radius 1/80 lies in W_R−W_{R+1}","A shift outside the difference set forces disjoint pair transfers proving C(χ−2γ_i)≥2sqrt(434/33) C(χ−γ_i)"]
+    status: "double_audited"
+    source: "native/blueprints/THM_SPARSE_ANNIHILATOR.md Steps 1–7"
+
+  - id: OBJ_EVEN_TILT
+    kind: "proto_definition"
+    symbol: "A(w), B_u(w)"
+    definition: "At time 1/2+x with one even speed E and odd set U, take product of squared moduli |1+exp(2πiux)|², weighted by a nonnegative mean-one function w of Ex. A is its integral on ||Ex||≥δ. B_u integrates the product with u omitted, over the full circle or the same safe domain."
+    invariants: ["A>4 sin²(πδ) Σ B_u gives clearance δ","The sharp obstruction uses odd speeds 2^i E+1 and an independent set of smaller odd speeds"]
+    status: "double_audited"
+    source: "native/blueprints/THM_EVEN_TILT.md Steps 1–2"
+
+  - id: OBJ_WALL_TORQUE
+    kind: "proto_definition"
+    symbol: "μ_i, Σ h_j(s_j) cos θ_ij"
+    definition: "Weight lifted wall centers on direction i in the maximal wall normalization by Euclidean strip half-width. At a crossing orient each other normal j to have positive determinant against i and sum its half-width times the cosine against i."
+    invariants: ["Every crossing sum vanishes at shifted equality","The projected first coefficient at b_i=b_(i−1)+b_(i+1) tests only the two neighbors under the harmonic hypothesis"]
+    status: "double_audited"
+    source: "native/blueprints/THM_AFFINE_FAN.md Steps 2–6"
+
+  - id: OBJ_HORIZONTAL_FLOW
+    kind: "proto_definition"
+    symbol: "F_E(b)"
+    definition: "For E a bounded finite union of positive intervals, take two measurable endpoint widths between 0 and 1/x depending on x and its full profinite horizontal mark. Require the functional in BARRIER_HORIZONTAL_FLOW Step 1 to be at least one for all such widths."
+    invariants: ["Both determinant marginals have Haar density sum_{a|k,a|I} phi*(I/a)","Zero widths require mass at least 1/2"]
+    status: "double_audited"
+    source: "native/blueprints/BARRIER_HORIZONTAL_FLOW.md"
+
+  - id: OBJ_WEIGHTED_SEAM
+    kind: "proto_definition"
+    symbol: "W(s)"
+    definition: "Infimum of sum |S_m|/M over positive moduli and finitely many unary residue masks requiring for each real t and primitive (i,j) mod M some m≥1,n integral with |mt−n|<s and mi+nj in S_m."
+    invariants: ["Nonincreasing in s","W(s)≤|R|/M whenever L(R)<s/M","W(s)≤13/4 for 2/9<s<1"]
+    status: "double_audited"
+    source: "native/blueprints/FALSE_WEIGHTED_SEAM.md"
+
+  - id: OBJ_WITT_STAR
+    kind: "proto_definition"
+    symbol: "e_r, B_r"
+    definition: "For one repeated light direction along the heavy kernel and p transverse singleton rows, follow the missing upper digit through each affine pencil. Write e_r for the resulting slope corrections and B_r for the lifted row index."
+    invariants: ["Permutation sums give sum e_r = −1","Two second differences force e_r quadratic","At p≥5 the quadratic sum vanishes"]
+    status: "double_audited"
+    source: "native/blueprints/THM_WITT_STAR.md Steps 7–11"
+
+  - id: OBJ_WITT_SECOND
+    kind: "proto_definition"
+    symbol: "A(μ)"
+    definition: "Symmetric matrix indexed by slopes r modulo p with off-diagonal entries (μ_s−μ_r)/(s−r) and diagonal chosen for zero row sums."
+    invariants: ["Weighted ordered two-factor deletions give this matrix up to scalar","The quadratic membership condition on μ is linear and translation invariant","Reduction to the point mass at zero yields a Fermat quotient recurrence"]
+    status: "double_audited"
+    source: "native/blueprints/THM_WITT_ENDPOINT.md Steps 4–9"
+
+  - id: OBJ_WITT_DERIVATIVE
+    kind: "proto_definition"
+    symbol: "T(P)"
+    definition: "Evaluation at light directions paired with their weighted deletion classes, for degree p homogeneous binary forms."
+    invariants: ["Under failure T factors through first derivatives at heavy directions","Each projective interpolation polynomial has nonzero derivative at every different direction"]
+    status: "double_audited"
+    source: "native/blueprints/THM_WITT_MULTI.md Steps 2–4"
+
+  - id: OBJ_JITTER_REPAIR
+    kind: "proto_definition"
+    symbol: "u_j"
+    definition: "One point i+U_i per integer cell, with a stationary sequence of uniform [0,1) jitters pairwise independent at index separation ≥2, randomly translated by an independent uniform global phase. For the even pair deficit h, set u_j=64∫(1−|8t−j|)_+ h(t) dt. Superpose an arbitrary independent stationary point process."
+    invariants: ["At exact constant pair density u_j plus 64η at lag zero is 512 times a covariance sequence","When gaps are at most 15/8, u_16=1/6"]
+    status: "double_audited"
+    source: "native/blueprints/BARRIER_JITTER_REPAIR.md"
+
+  - id: OBJ_LIFT_MULTIPLICITY
+    kind: "proto_definition"
+    symbol: "R(y), S_b(y)"
+    definition: "R counts all (d,j), P≤d<2P and 0≤j<d, with at least T distinct real centers n/v at |v(y+j)/d−n|≤1/W. S_b counts hits at |(v/b)y−k|≤2P/(bW) for b|v, after deleting a most populated center."
+    invariants: ["Each projected pair determines d up to divisors of a nonzero determinant","Compatible lift digits number exactly gcd(d,v,w)"]
+    status: "double_audited"
+    source: "native/blueprints/BARRIER_LIFT_MULTIPLICITY.md"
+
+  - id: OBJ_PROJECTION_TAIL
+    kind: "proto_definition"
+    symbol: "T_A(x)"
+    definition: "On a finite uniform product let x be nonnegative with expectation one, and P_i the average over coordinate i. Assume P_i P_j x=1 for i≠j. T_A(x) is the sum of E[(P_i x)^3 1_{P_i x≥A}] divided by E x³."
+    invariants: ["Each single projection has mean one","Distinct single projections are uncorrelated"]
+    status: "double_audited"
+    source: "native/blueprints/FALSE_PROJECTION_TAIL.md Steps 1–5"
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set
@@ -2295,3 +2695,98 @@ counterexamples:
     kind: "family"
     definition: "For even integers K tending to infinity along the positive sawtooth sequence in BARRIER_SOLENOID_FLOW Step 10, take E=(0,1/K) union (K/2,K/2+3/4−2/K)."
     properties: ["mass 3/4−1/K","all primitive flow constraints hold for sufficiently late K","no strict coverage asserted"]
+
+  - id: EX_PEAK_SIGNS
+    kind: "family"
+    definition: "Take U={1,4} with peaks at 2/5 and 3/5. For M>512 and M=3 mod 5, the old speed at fractional part 2/5 at time 2/5 is 1, the opposite speed is 4, and signed new displacement is +1/5."
+    properties: ["L(U∪{M})=2/5−3/(5(M+1))","The reverse-sign prediction 2/5−1/(5(M+1)) has reduced denominator 5(M+1)>2M","M=513 gives 205/514 versus 1027/2570"]
+
+  - id: EX_QUARTER_DIRECTION
+    kind: "family"
+    definition: "A full lattice example with 2p+1 integral rows, every prime p≥7, none divisible by 4 or p. No denominator-4p point clears at radius 1/(2p), but denominator 8p works."
+    properties: ["p even singleton rows and one class containing p+1 odd rows","The quarter shifts alternate a pencil cover with a parallel cover"]
+
+  - id: EX_VERTICAL_DIGIT
+    kind: "family"
+    definition: "For p odd prime and s≥0 use the p rows (1,p^s j), 0≤j<p, and (0,p^s), adjoining (0,1) when s>0."
+    properties: ["Rows generate Z² and the largest row or nonzero wedge valuation is s","At denominator p^(s+1), clearing 1/(2p) forces an impossible midpoint in the first coordinate","Denominator p^(s+2) suffices"]
+
+  - id: EX_COPRIME_DEPTH
+    kind: "family"
+    definition: "Take u_j=Aj+h_j p^s for j=1..2p−2, h_j=1 except h_p=2lcm(1,..,p−1). Choose A=1 mod p^(s+1) divisible by 2h_p and all primes ≤2ph_p other than p, A>h_p p^s."
+    properties: ["Pairwise coprime","Exactly one even","No speed divisible by p²","L≥1/2−1/(2h_p)","Every time of denominator dividing p^s fails 1/(2p−1)"]
+
+  - id: EX_WITT_FAN
+    kind: "family"
+    definition: "Take (1,pj) for all j=0..p−1. Adjoin (1,s) for s=1..p−1 and (0,1) for 2p light rows, or adjoin only (0,p) for the heavy test."
+    properties: ["Every denominator-p² point has some centered numerator of absolute value at most (p−1)/2","No row is zero modulo p²"]
+
+  - id: EX_UNBOUNDED_CONTACT_GCD
+    kind: "family"
+    definition: "D>=1, d=1+6D, x=1 mod 3 large, y=x^2+3, z=3(dxy(x+y)+1), compare (x,y,x+y,z) and (dx,dy,d(x+y),z)."
+    properties: ["Both primitive with one even label","Agree modulo D and eventually on each affine sign","Clearance below 1/3 and exactly 1/3 respectively"]
+
+  - id: EX_FIVE_RAYS
+    kind: "finite_tuple"
+    definition: "V=((2,5),(4,-5),(3,-2),(3,5),(0,3)). Maximize min_i ||v_i.x|| on T^2."
+    properties: ["L=5/14 at +/-(20,11)/70 only","every connected rational line attaining L increases clearance after every deletion","deleting row 3 first and projecting along (3,-2) gives 5/14"]
+
+  - id: EX_POST_RAY
+    kind: "finite_tuple"
+    definition: "V=((4,4),(3,-6),(7,0),(3,5),(5,5)), L=41/110."
+    properties: ["no connected line after deleting any row has the same clearance","L(1,4,7,109)=41/110"]
+
+  - id: EX_OWNER_TIE
+    kind: "finite_tuple"
+    definition: "V=(1,2,3,4,5), p=(220,622,1113,1176,1225)/4356. E_p(t)=sum_i p_i ||v_i t-1/2||^2/v_i^2."
+    properties: ["minimizing times exactly +/-{131,229,341}/792","all speeds have clearance strictly below 1/6 at some minimizer","L(V)=1/6"]
+
+  - id: EX_ACTIVE_SPLIT
+    kind: "finite_tuple"
+    definition: "Dual columns (-1,-2,8),(-10,-19,85),(-13,-25,111),e1,e2. Saturated sum (-24,-46,204)."
+    properties: ["clearance 73/204","every lattice-generating two-column positive split keeping the tangent basis gives larger clearance","same numerical value on speeds (5,199,14,38)"]
+
+  - id: EX_FINAL_WINDING_PAIR
+    kind: "family"
+    definition: "V=(1,H-1,H), H≡2 mod 4 and H≥6. For sign (-,+,+), d=(3H-6)/4, take the winding of t=(d+7/16)/(H-1)."
+    properties: ["B_*=2H-1","only the pair ±(0,−H,H−1) rejects this winding at lengths up to 2H−1"]
+
+  - id: EX_SATURATED_WINDING
+    kind: "family"
+    definition: "Take b from THM_MAX_COPRIME_HALF at k≡1 mod 4. Set V=Ra+b with a the integer saturation vector and R as in BARRIER_FULL_DEPTH Step 3."
+    properties: ["all proper restrictions strictly feasible","all-plus fails even with endpoints","a/q simultaneously witnesses zero winding up to linear length"]
+
+  - id: EX_EVEN_OWNER
+    kind: "finite_tuple"
+    definition: "V=(4,9,13), x the root of 352x²−676x+81 in (128/1000,129/1000), p=(1/2,x,1/2−x), E_p(t)=sum_i p_i ||v_i t−1/2||²/v_i²."
+    properties: ["p_e=2/(k+1) and e=2 lcm(1,...,floor((k+1)/2))","all odd labels uniquely nearest below 1/4 at some global minimizer","unsigned clearance 7/22"]
+
+  - id: EX_HIGHLY_DIVISIBLE_FLOW
+    kind: "family"
+    definition: "For rational 0<e≤1/4 take E=(0,1/2+e/2) union (n!−e/4,n!+e/4), n sufficiently large depending on e."
+    properties: ["mass 1/2+e","all horizontal clipping constraints hold"]
+
+  - id: EX_SINGLE_EXCESS_MULTIPLE
+    kind: "family"
+    definition: "D,M≥2. Full masks for m=1,...,D−1, and S_{DM}={0}. When D=1 and M≥4 even use the odd residues at m=1 and S_M={0}."
+    properties: ["strictly cover every primitive residue pair and angle throughout a left neighborhood of 1/D","cost (D−1)M+1 at D≥2 or M/2+1 at D=1"]
+
+  - id: EX_SEAM_FOUR
+    kind: "finite_tuple"
+    definition: "At M=4 use odd residues for m=1,3,5,7, residue 0 for m=2,6, both even residues for m=4, and residue 2 for m=8."
+    properties: ["Strict threshold 2/9","Cost 13/4 is below 1/s−1 throughout 2/9<s<4/17"]
+
+  - id: EX_PRIME_BRANCHES
+    kind: "family"
+    definition: "Prime P≥5, K=P²+1, N=2P^(2a), T=N/P, W=P² and y=1/K. Use P(mK±1) for N/2<m≤N/2+T and Kz for NP/2<z≤NP/2+N−2T."
+    properties: ["S_1=S_P=2T, all other S_b zero","Every d=P digit has at least T coprime hits with distinct centers"]
+
+  - id: EX_QUADRIC_PROJECTION
+    kind: "family"
+    definition: "In traceless two by two matrices over F_p choose a small fixed density of projective directions. Select matrices with eigenvalues +1 and −1 having a selected eigenline. Subtract the mean and centered averages over planes generated by pairs of selected nilpotent directions, then scale and add one."
+    properties: ["Double averages exactly one after pulling back to the product","Thresholds tend to infinity and cubic ratios stay above one by a fixed positive amount"]
+
+  - id: EX_LONG_WINDOW
+    kind: "family"
+    definition: "Take the 47 rational slopes of BARRIER_LONG_WINDOW Step 3 with common denominator B and distinct numerators a_i. For G as in Step 5 take e=GB and u_i=Ga_i+1."
+    properties: ["58 strict interval extensions","11 use an odd multiple above one","all labels pairwise coprime","ordinary witness 1/4+1/(45e)"]

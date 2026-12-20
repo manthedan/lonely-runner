@@ -1,0 +1,17 @@
+# FALSE_RAY_REDUNDANCY and FALSE_PRIMITIVE_DUPLICATE
+
+[FALSE_RAY_REDUNDANCY](../claims.jsonl) · AI-assisted proof for independent review.
+
+1. [EX_FIVE_RAYS] Take $`V=((2,5),(4,-5),(3,-2),(3,5),(0,3))`$.
+   A connected line in $`\mathbb T^2`$ of primitive direction r attaining the full clearance would preserve that clearance after deleting either row of a projected duplicate up to sign. Thus a maximizer lying on the connected equality component for some such pair would suffice for this type of [Giri–Kravitz reduction](https://arxiv.org/pdf/2304.01462#page=4).
+2. [1] The clearance is $`L=5/14`$, attained only at $`\pm(20,11)/70`$. It is below $`1/2`$ since rows 1 and 4 at a half force first coordinate zero, and rows 3 and 5 are then incompatible. On each closed cell between consecutive integers in every row phase, maximizing clearance is a linear program in two coordinates and clearance. Its top face has vertices. At each such vertex three signed rows agree modulo one with two independent differences. For their determinant of absolute value d, test coordinates in $`d^{-1}\mathbb Z^2`$ satisfying these equalities. The exact scan in verify_ray_delete gives just the two points above. Any maximizing segment extended within its cell has endpoint vertices and at least one common signed active row at both ends. Reflection reverses all active signs, excluding such a segment.
+3. [2] For deletions in order take witnesses $`(26,53)/63,(3,29)/34,(0,1)/2,(1,1)/2,(1,19)/63`$. They achieve $`L+\Delta=4/9,15/34,1/2,1/2,4/9`$, respectively. With B the largest remaining row $`\ell_1`$-norm, the open square of radius $`\Delta/B`$ around each witness has clearance above L on the deletion. A primitive line r avoiding that square has $`\|r\|_1\le B/(2\Delta)\le 52`$ since $`\det(r,x)`$ avoids integers there. The five integer bounds are $`51,47,31,31,51`$.
+4. [2–3] A line attaining L on V must satisfy $`11r_1-20r_2=0\bmod70`$. There are twelve eligible primitive directions up to sign with norm at most 51. For each direction and each deletion the exact test finds a witness of strictly larger clearance. Thus both reductions fail.
+5. [4] Deleting row 3 *before* choosing the line permits direction $`(3,-2)`$, giving absolute speeds $`(4,22,1,6)`$ with clearance $`5/14`$. In one dimension the maximum is at an opposite-slope collision, so sums of two speeds suffice as test denominators. This construction retains the numerical value without preserving an original maximizer.
+
+## FALSE_POST_DELETE_RAY
+
+6. [EX_POST_RAY, 2] Take $`V=((4,4),(3,-6),(7,0),(3,5),(5,5))`$.
+   Rows 1 and 5 preclude all phases at a half. The same vertex test gives $`L=41/110`$ at $`\pm(53,70)/110`$.
+7. [3,6] Use witnesses $`(1,0)/2,(31,25)/63,(1,8)/81,(13,43)/63,(4,3)/11`$ after deleting each row in turn. They give clearance $`1/2,4/9,4/9,4/9,5/11`$ and norm bounds $`39,69,69,69,55`$.
+8. [5–7] Test all 11648 direction-deletion pairs within their bounds, without requiring any original maximizer. A ray of clearance $`41/110`$ has no zero speed and some two distinct absolute speeds summing to a multiple d of 110. Of the 707 pairs surviving that test, 95 have clearance exactly $`41/110`$ at some time $`a/d`$ for such a d. Every one has a better time elsewhere. The scan verify_post_delete also checks $`L(1,4,7,109)=41/110`$. Thus this kills the numerical projection method and leaves the corresponding spectral equality intact.

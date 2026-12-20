@@ -20,6 +20,52 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "mark-history/check.py": ([], [
+        "Product words 363 1089 1089",
+        "Staggered blocks 108 24497 197 21550",
+        "Channels 484 58564",
+        "Priorities 456 1698 2394",
+        "Prime tests 44100 27648 10080",
+    ]),
+    "phase-marks/check.py": ([], [
+        "Shifts, principal, nonprincipal, shared, empty 1440 64 576 256 800",
+        "Character tests, rows, constant 2996 52524 204",
+        "Projection tests, preserved atoms 804 241",
+        "Residue comparisons, matches, common factors 81920 37376 10962",
+    ]),
+    "phase-rows/check.py": ([], [
+        "rows, shared factors, repeated images 5582 2492 788",
+        "grid, congruences, weighted total 176400 128 322560",
+        "omission patterns, tests, positive cells 128 16384 2187",
+    ]),
+    "phase-fibers/check.py": ([], [
+        "Exchange 9558 3367 192",
+        "Local 1296 46656 33552",
+        "Cosets 236 903 9799",
+        "Incidence 300 207 32",
+    ]),
+    "prime-matrices/check.py": ([], [
+        "representatives, masks, common centers 120528 241056 1134",
+        "rank-three quadruples, excluded, positive 23976 18192 5784",
+        "difference pairs, parallel, independent 16101 555 15546",
+        "clipped trace identities, deletions, positive 960 7127 686",
+    ]),
+    "prime-pressure/check.py": ([], [
+        "Density 30030 1440 632",
+        "Transfer 11188 22376 2100 384",
+        "Products 65536 16640",
+    ]),
+    "prime-mixed/check.py": ([], [
+        "Representation tests 141960, digit checks 395220, losses 3034/67080",
+        "Tilts 192, dyadic groups 10350, choices 12288",
+        "Shared-column groups 19, columns 1419, comparisons 957, single matches 219692",
+        "Grouped moments 1458, sign choices 46656",
+    ]),
+    "prime-colors/check.py": ([], [
+        "Subset rows 2772, clipped entries 2952, sign tests 12288",
+        "Prime bases 180, columns 3180, matches 2628, rows 8954",
+        "Adaptive sign tests 504, cubes 983928, exceptional shifts 153",
+    ]),
     "phase-sequences/check.py": ([], [
         "columns 127 3572 35800",
         "sieve 243 21286 243",

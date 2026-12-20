@@ -20,6 +20,19 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "four-elevenths/check.py": ([], [
+        "Intermediate 336 60146",
+        "Paths 7200 10080 4320 1440 360",
+        "Jitter 67769",
+        "Thinning 962 182032",
+        "Margins 489 783",
+    ]),
+    "inverse-sections/check.py": ([], [
+        "minors, expanded, nonzero, shared 337 6104 337 123",
+        "strict exponent pairs 26",
+        "residues, rows, unordered pairs 13906 4576 760859",
+        "replacement tests, mixed denominators, changed 11999 4030 4030",
+    ]),
     "phase-prefixes/check.py": ([], [
         "Cells, kernel checks, real carry corrections 900 13500 121500",
         "Likelihood tests, strict gains, words 510 438 27136",

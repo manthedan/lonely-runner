@@ -9,6 +9,23 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "winner-tags/examples.md",
+    "winner-tags/lift.md",
+    "winner-tags/sample.md",
+    "winner-tags/slow.md",
+    "digit-graphs/assignment.md",
+    "digit-graphs/inverse.md",
+    "digit-graphs/walks.md",
+    "reciprocal-endpoint/chart.md",
+    "reciprocal-endpoint/incidence.md",
+    "reciprocal-endpoint/ratios.md",
+    "reciprocal-endpoint/transition.md",
+    "finer-rows/counts.md",
+    "finer-rows/dense.md",
+    "finer-rows/graphs.md",
+    "finer-rows/lift.md",
+    "finer-rows/pairing.md",
+    "finer-rows/ranges.md",
     "plane-scores/parts.md",
     "plane-scores/plane.md",
     "fiber-tails/distinct.md",

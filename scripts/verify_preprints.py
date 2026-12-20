@@ -20,6 +20,41 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "explicit-grid/check.py": ([], [
+        "exponent checks 50000",
+        "band comparisons 178920",
+        "partition triples 94161",
+    ]),
+    "winner-tags/check.py": ([], [
+        "thinning 2094 696 42496",
+        "linear_maps 89 7022 8921",
+        "projections 1015 1687 686",
+        "lifted_masks 144425 72553 369",
+        "growth_example 2862 162 100",
+    ]),
+    "digit-graphs/check.py": ([], [
+        "Groups 2204 400 2000",
+        "Growth 141 2045",
+        "Branches 57960 9072",
+        "Walks 6885 32 6885 5108",
+    ]),
+    "reciprocal-endpoint/check.py": ([], [
+        "slopes, congruences, nonunits, determinants, fixed pair 900 18592 16340 498794 14060",
+        "quartic values, edges, blocks, shared numerator, row pairs 1502 14698 14490 3646 208",
+        "minors, nonsingular, common factors, shared numerator 90 90 23 542",
+        "band inequality at 20000 and exponent 4",
+        "band inequality at 50000 and exponent 16/5",
+        "lines, triangles, boundaries, edges, extra 29544 32 169 26129 11241",
+    ]),
+    "finer-rows/check.py": ([], [
+        "Legs, nonzero residues, projections, merged edges 2040 1768 48960 510",
+        "Legs, groups, cross determinants, ordered triples 2160 629 60661 562928",
+        "Q, B, few-right, mixed, positive-area exponents 1944 324 636 2064 24",
+    ]),
+    "finer-rows/check_pairing.py": ([], [
+        "Legs, matches, denominator cancellations, repeated values 694 1018 98 236",
+        "Two-prime classes, distinct pairs, third prime 15219 63133 321",
+    ]),
     "plane-scores/check.py": ([], [
         "Clips 1344 826 4154",
         "Periods 960 4800 14400",

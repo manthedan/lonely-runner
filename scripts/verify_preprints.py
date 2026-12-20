@@ -20,6 +20,34 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "phase-graphs/check.py": ([], [
+        "character calculations: 98 events, 39360 shifts, 56448 partners",
+        "integer boxes: 88894 simultaneous differences, 8 prime choices, 59536 extensions",
+        "prime residues: 948 energy bounds, 630 full differences",
+        "eventual moment inversion: 2875 evaluations",
+    ]),
+    "prime-gap/check.py": ([], [
+        "Input tests, used, negative, nontrivial lift 69568 32846 16320 15588",
+        "Pairs, equal prime, new, inherited, both 166801 53134 13668 72025 4836",
+        "Weighted Cauchy tests 9604",
+        "Exponential moments 12/5 204/25 5508/125 203796/625",
+    ]),
+    "incident-lists/check.py": ([], [
+        "ordered pairs, diagonal, negative ratio, shared g 36104 5160 564 1800",
+        "spacing groups, several ratios 34516 960",
+        "slow third labels, widened by ignoring (7), shared prime 28 25 7",
+        "unrestricted width / spacing at Z=1, integer part 90112 753664 950272 5373952 6946816 7733248 43515904",
+    ]),
+    "prime-product/check.py": ([], [
+        "Splits, nontrivial rough part, mixed inner band 70547 61042 29115",
+        "All ordered records, one per coefficient, equal frequencies, collisions 76826 64080 7436 820",
+        "Pruning, increased mass, unequal-neighbor comparisons 1044 415 5184",
+    ]),
+    "branch-parity/check.py": ([], [
+        "Paths 1512 6804 146160 76104",
+        "Multiplicities 7452 3726",
+        "Margins 672 672 224 1120",
+    ]),
     "phase-coincidence/check.py": ([], [
         "pivots 131072 524288 460",
         "products 512 8221468",

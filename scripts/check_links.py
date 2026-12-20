@@ -9,6 +9,22 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "phase-graphs/grids.md",
+    "phase-graphs/invariance.md",
+    "phase-graphs/limits.md",
+    "phase-graphs/linear.md",
+    "prime-gap/checks.md",
+    "prime-gap/inputs.md",
+    "prime-gap/surplus.md",
+    "prime-gap/transfer.md",
+    "incident-lists/checks.md",
+    "incident-lists/paths.md",
+    "prime-product/bands.md",
+    "prime-product/projection.md",
+    "prime-product/terminal.md",
+    "branch-parity/assign.md",
+    "branch-parity/margins.md",
+    "branch-parity/paths.md",
     "phase-coincidence/comparison.md",
     "phase-coincidence/exchange.md",
     "phase-coincidence/finish.md",

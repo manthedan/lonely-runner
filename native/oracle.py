@@ -605,7 +605,31 @@ def verify_prime_fibers_exact():
     return lifts, values, cuts, silent
 
 
+def verify_band_obstructions_exact():
+    from fractions import Fraction as F
+
+    def gap(x):
+        return F(1,8)<x<F(1,4) or F(3,4)<x<F(4,3) or 2<x
+
+    # Signed candidates at unshifted a/q are kh + m q with |k| < y.
+    checks = 0
+    for y,x,kmax in ((F(12,5),F(11,10),2),(F(11,10),F(23,25),1)):
+        _check(kmax<y<kmax+1 and y<F(8,3) and 0<x<y, 'Check failed: kmax<y<kmax+1 and y<F(8,3) and 0<x<y')
+        if kmax==2:
+            _check(2*x<y, 'Check failed: 2*x<y')
+        else:
+            _check(y<F(4,3), 'Check failed: y<F(4,3)')
+        _check(5*y-kmax*x>3, 'Check failed: 5*y-kmax*x>3')
+        for k in range(-kmax,kmax+1):
+            for m in range(-4,5):
+                if k or m:
+                    _check(gap(abs(k*x+m*y)), 'Check failed: gap(abs(k*x+m*y))')
+                    checks += 1
+    return checks
+
+
 def run_all_checks(verbose=True):
+    _check(verify_band_obstructions_exact() == 70, "Missing band tests")
     _check(verify_prime_fibers_exact() == (8955, 1190, 3570, 59), "PRIME_FIBERS exact replay")
     _check(verify_coprime_shells_exact() == True, "COPRIME_SHELLS exact replay")
     _check(exact_L([3, 7]) == (Fraction(1, 2), Fraction(1, 2)), "Reduced half")

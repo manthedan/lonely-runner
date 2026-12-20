@@ -19,20 +19,20 @@ objects:
     source: "Lonely Runner definitions (native/oracle.py)"
 
   - id: OBJ_K_WITNESS
-    kind: proto_definition
-    symbol: "K(V; D), s(V; H)"
-    definition: "K(V; D) = #{(b,M) : 1<=M<=D, 1<=b<=M, gcd(b,M)=1, N*min_{v in V} dist(b*v, M*Z) > M}; s = K(V; 2H)/H^2 for max V <= H."
-    invariants: ["s^2/24 <= p_N(V) <= 4*sqrt(s) (Lean-verified BandLaws)", "b/M witness iff s=b^{-1} mod M has j*s notin +-V (mod M) for 0<=j<=floor(M/N)"]
-    status: lean_verified
-    source: "Wave 5A + 5B + 6F (formalize-band-laws 2c5fbd61)"
+    kind: "proto_definition"
+    symbol: "K(V;D), s(V;H)"
+    definition: "N≥2 integer, V finite nonempty positive integer speeds. K(V;D)=#{(b,M):1≤M≤D,0≤b<M,gcd(b,M)=1,N min_{v∈V} dist(bv,MZ)>M}. For integer H≥max(N,max V), s=K(V;2H)/H²."
+    invariants: ["s²/24≤p_N(V)≤4√s","For M>1, b/M passes iff js∉±V mod M for every 0≤j≤⌊M/N⌋ where here s=b⁻¹ mod M. M=1 is blocked."]
+    status: "lean_verified"
+    source: "2c5fbd61 band-laws/README.md §§1–3"
 
   - id: OBJ_KEFF
-    kind: proto_definition
+    kind: "proto_definition"
     symbol: "k_eff(V)"
     definition: "sum_{q | some v in V} phi(q) / v_q, where v_q = min{v in V : q | v} (primitive-arc decomposition 2*k*delta = lambda' + W)."
-    invariants: ["L(V) >= 1/(2*k_eff(V)) in 3 lines", "for [N-1], primitive mass -> 12/pi^2 => 0.6079/k ceiling without waste W"]
-    status: audited
-    source: "Wave 1 Fable + Wave 4D Audit"
+    invariants: ["L(V) ≥ 1/(2 k_eff(V)) for nonempty V.","For V=[N−1] and δ=1/N the primitive mass tends to 12/π². Hence a criterion using only primitive mass and seeking c/N cannot have uniform c>π²/12 on these examples."]
+    status: "audited"
+    source: "Wave 4D 6e26b003 audit_report.md §5"
 
   - id: OBJ_BT_B3
     kind: proto_definition
@@ -43,20 +43,20 @@ objects:
     source: "Wave 4A + 5D + 6E + 7B + 8D"
 
   - id: OBJ_PROFINITE_LIMIT
-    kind: proto_definition
-    symbol: "f in L^infty([0, C] x Z_hat)"
-    definition: "Weak-* limit of empirical indicator of V_n subset [1, C*N_n] in R_+ x Z_hat, 0 <= f <= 1, int_0^C int_{Z_hat} f <= 1."
-    invariants: ["Band 0/1/2 congruence laws become exact measurable functional inequalities", "Nonlinear Hunter-Worsley holds across all 8 spanning trees of K_4\\{(1,2)} with profinite-index * real-det = 1 cancellation"]
-    status: double_audited
-    source: "Wave 3B + 5C + 6B + 7A-1 + 7C + 8A"
+    kind: "proto_definition"
+    symbol: "f, F, T(f)"
+    definition: "C≥1 fixed, integers N→∞, V_N⊆[1,CN]∩Z, |V_N|≤N+o(N). Along a weakly convergent subsequence N⁻¹∑_{v∈V_N}δ_(v/N,v)→f dx dr on [0,C]×G with G=Zhat, Haar probability dr. Extend by zero, F(x,r)=f(x,r)+f(−x,−r). T(f)={s∈G× : ∑_{j∈Z}F(x+2j,r+js)=1 for dx dr-a.e. (x,r)}, G× the profinite units."
+    invariants: ["0≤f≤1, ∫f≤1","T(f)≠∅ implies ∫f=1 by integrating over one period","Band inequalities require additional finite hypotheses."]
+    status: "double_audited"
+    source: "Wave 9B 805a1382 report.md statement and §1"
 
   - id: OBJ_MU_STAR_G2
-    kind: proto_definition
-    symbol: "mu_* (g_2 <= 1 extremal constant)"
-    definition: "sup{mu > 0 : every stationary point process on R with intensity mu and pair correlation g_2(r) <= 1 has P(gap > 1) > 0}."
-    invariants: ["3/2 <= mu_* <= 2", "lower bound 3/2 gives c < 3/4 (Lean-verified)", "upper bound 2 from EX_G2_BARRIER (audited Wave 8D)"]
-    status: open_investigation
-    source: "Wave 6E + 7B Thm 3 + 8D + 8E"
+    kind: "proto_definition"
+    symbol: "μ_*"
+    definition: "Infimum of μ>0 admitting a stationary simple locally finite point process X on R with EX(dx)=μ dx, E∑_{x≠y∈X}δ_(x,y)≤μ² dx dy for ordered pairs, and P(X((0,1))=0)=0."
+    invariants: ["Scaling x↦ax for 0<a<1 preserves the assumptions with μ replaced by μ/a.","3/2≤μ_*≤2 for this unmarked unit-window problem.","An implication for arbitrary speeds requires a reduction that handles variable arc lengths."]
+    status: "open_investigation"
+    source: "Wave 8D 1756b6b3 audit_report.md §4, Wave 8E e2d85b0b certificates"
 
   - id: OBJ_DUAL_LATTICE_ZONOTOPE
     kind: proto_definition
@@ -75,11 +75,11 @@ objects:
     source: "Wave 6C Fable + Wave 8B Audit"
 
   - id: OBJ_UNIT_TILING_SET
-    kind: proto_definition
+    kind: "proto_definition"
     symbol: "T subset G^x"
     definition: "For weak-* limit f in L^infty([0,C] x G) (G = Z_hat, 0<=f<=1, int f<=1) and even extension F(x,r) = f(x,r)+f(-x,-r): T = {s in G^x : sum_{j in Z} F(x+2j, r+js) = 1 a.e. in (x,r) in R x G}."
-    invariants: ["T != empty => f factors through finite Z/LZ with no conductor search (Wave 9B §2)", "T != empty => |V_N Delta M[1,N]| = o(N) for integer 1<=M<=C (Wave 9B §§1-6, AUDITED PASS)"]
-    status: audited
+    invariants: ["T≠∅ forces ∫f=1 by integration over one period.","For AC(C) only, T≠∅ gives finite factorization and |V_N Δ M[1,N]|=o(N) for an integer M∈[1,C] by Wave 9B §§1–6."]
+    status: "audited"
     source: "Wave 9B + Wave 10A Audit"
 
   - id: OBJ_MULT_BLOCKER_BOX
@@ -377,6 +377,14 @@ objects:
     status: proved_unaudited
     source: "Wave 13A blueprint_phase2.md Steps 08-12"
 
+  - id: OBJ_ACTUAL_COVER
+    kind: "proto_definition"
+    symbol: "AC(C)"
+    definition: "An OBJ_PROFINITE_LIMIT subsequence with p_N(V_N)→0. Case 1 means T(f)=∅, Case 2 means T(f)≠∅. A denominator q is free when it divides no v∈V_N."
+    invariants: ["Each fixed number of o(N)-size edits preserves vanishing miss and limiting profile."]
+    status: "open_investigation"
+    source: "Wave 9B 805a1382 report.md §§1,7"
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set
@@ -419,9 +427,9 @@ counterexamples:
     properties: ["exact p_12 = 0 (exact cover at 1/12!)", "contains EVERY prime in (2H/3, 2N)"]
 
   - id: EX_F_KILL
-    kind: profinite_function
-    definition: "{0,1} function on [0, C] x Z_hat for C in (8/3, 3) with mass 11/12 + (3-C)/4 < 1 (29/30 at C=14/5)."
-    properties: ["passes Band 0, Band 1 high (C/2, 2), and all 8 Band-2-free HW trees on (C, 3]", "killed independently by Band 1 low at (23/20, 97/100) AND Band 2 blocked at (5/2, 47/40)"]
+    kind: "profinite_function"
+    definition: "For 8/3<C<3 use the indicator of (C/2,2) ∪ (2/3,C/4) ∪ ⋃_{k≥0}(2^(−2k−2),2^(−2k−1)), independent of the profinite coordinate."
+    properties: ["Mass 11/12+(3−C)/4 <1","Passes Band 0, high Band 1 and free Band 2 HW almost everywhere.","Uniform open failures for low Band 1 near (y,x)=(11/10,23/25) and blocked Band 2 near (12/5,11/10)."]
 
   - id: EX_239_240
     kind: profinite_function
@@ -429,9 +437,9 @@ counterexamples:
     properties: ["passes all 7920 open interval cells of Wave 6B Thm 3 at 3 tested heights", "kills proportional partial-bin LP certificates; fails y=3 & HW"]
 
   - id: EX_G2_BARRIER
-    kind: point_process
+    kind: "point_process"
     definition: "Stationary jittered half-lattice (k/2 + U_k + Phi, U_k ~ Unif[-1/4,1/4], Phi ~ Unif[0,1/2]) superposed with independent Poisson K-clusters of Unif[-1/4,1/4] at rate 2/(K(K-1))."
-    properties: ["intensity mu_K = 2 + 2/(K-1) -> 2", "exact ordered pair density (4-2h(r))+2h(r)+4b+b^2 = mu_K^2 => g_2(r) == 1 for ALL r>0", "all gaps <= 1 a.s. (p_0 = 0)", "kills any g_2 <= 1 proof above c = 1"]
+    properties: ["intensity mu_K = 2 + 2/(K-1) -> 2","exact ordered pair density (4-2h(r))+2h(r)+4b+b^2 = mu_K^2 => g_2(r) == 1 for ALL r>0","all gaps <= 1 a.s. (p_0 = 0)","Hence μ_*≤2. No uniform μ>2+ε follows from these pair and cover assumptions."]
 
   - id: EX_FAREY_WING
     kind: finite_tuple
@@ -470,9 +478,9 @@ counterexamples:
     properties: ["Every n in B has j in {1,2} with jnh in V_N", "Positive charges (jnh mod q, +jnh) collide in pairs, yielding E_h sum_{m in B'} z^+(mh) = |B|/2 instead of |B|", "Total E_h sum_{m in B'} z(mh) = (3/2)|B| < (19/10)|B|, refuting Wave 9B line 169 verbatim (repaired via |B'| < (1+1/(8H))|B| and P > max(H, 4H/eta_0))"]
 
   - id: EX_F_KILL_TWO_SIDED
-    kind: profinite_function
-    definition: "For C in (8/3, 3) and 0 < eps < min(C-2, (C-8/3)/4): f_KILL^+(x) = 1_S(x) + 1_{(2/3, C/4)}(x) + 1_{(C/2, 2+eps)}(x), S = union_{k>=0} (2^{-2k-2}, 2^{-2k-1})."
-    properties: ["Exact mass 11/12 + (3-C)/4 + eps < 1 (59/60 at C=14/5, eps=1/60)", "T = empty automatically since 2*int f^+ < 2", "Two-sided saturated on (2-eps, 2+eps) x G (strictly stronger than Omega_{eta_0} and every d-grid!)", "Passes Band 0, Band 1 high (C/2, 2), and all 8 Band-2-free HW trees on (C, 3] (via Tree-Rooting Lemma)", "Killed by Band 1 low at (23/20, 97/100) and Band 2 blocked at (5/2, 23/20)"]
+    kind: "profinite_function"
+    definition: "For 8/3<C<3 and 0<ε<(3C−8)/12 take the union of EX_F_KILL with the indicator of (2,2+ε)."
+    properties: ["Mass 11/12+(3−C)/4+ε<1 and T=∅.","Saturates (2−ε,2+ε) a.e. and passes the same positive band tests as EX_F_KILL. At C=14/5 and ε=1/60 mass equals 59/60."]
 
   - id: EX_SHIFTED_HALF_RANK
     kind: family

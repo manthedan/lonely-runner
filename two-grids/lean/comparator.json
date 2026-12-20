@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TwoGrids.distToInt_eq_min",
+    "TwoGrids.coprime_grid_intersection",
+    "TwoGrids.coprime_grid_card",
+    "TwoGrids.reduce_steps",
+    "TwoGrids.two_grids_rational",
+    "TwoGrids.two_grids_lonely_runner",
+    "TwoGrids.two_grids_measure"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

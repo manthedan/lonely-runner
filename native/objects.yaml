@@ -603,8 +603,8 @@ objects:
       - "l is the primitive zero-sum relation height."
       - "In the range L≥n^(9δ), L≤n^B, fixed δ,B>0, Σ_{x≠y}m_xy²≤n^(2+16δ+o(1))."
       - "Subdivision into Q consecutive positions of each smaller progression at every step u≤8L/Q generates triples of height <Q."
-    status: proved_unaudited
-    source: "Wave 19A blueprint.md Steps 16,24,31–36"
+    status: audited
+    source: "Wave 19A blueprint.md Steps 16,24,31–36 + Wave 22A cross-audit (PASS)"
 
   - id: OBJ_W19A_PAIR_WALK
     kind: proto_definition
@@ -613,18 +613,18 @@ objects:
     invariants:
       - "Choosing the smaller numerator gcd increases the common factor by a ratio at most R min(S,T)."
       - "Within fixed congruence and sign data the primitive slopes have consecutive determinants divisible by RST."
-    status: proved_unaudited
-    source: "Wave 19A blueprint.md Steps 26–30"
+    status: audited
+    source: "Wave 19A blueprint.md Steps 26–30 + Wave 22A cross-audit (PASS)"
 
   - id: OBJ_W19A_WEIGHTED_PROJECTION
     kind: proto_definition
     symbol: "Y(d)"
     definition: "Assign each speed a small nonzero integer d_v and project to the rational set {v/d_v}, clearing denominators by one common multiple."
     invariants:
-      - "H>Kn guarantees distinct images for subpolynomial weights and large n."
+      - "H>Kn guarantees distinct images for subpolynomial weights and large n; globally |Y|>=n/(2 max|d_v|) with no Pi_2 assumption."
       - "If Σb_i d_i=0 the projected triple admits zero-sum coefficients b_i d_i."
-    status: proved_unaudited
-    source: "Wave 19A blueprint.md Steps 39"
+    status: audited
+    source: "Wave 19A blueprint.md Step 39 + Wave 22A cross-audit (PASS)"
 
   - id: OBJ_W19A_PENCIL
     kind: proto_definition
@@ -632,9 +632,9 @@ objects:
     definition: "For each ordered distinct X=(x,y,z,w), consider positive primitive (a,b,c,d) with ax+by=cz+dw, no proper zero signed subsum, height max(a,b,c,d)≤2Kn. Maximize the sum of reciprocal heights on a single rational two-plane in the coefficient kernel, then sum over X to get Ψ. For Ψ_e also require ae_x+be_y≠ce_z+de_w. F_B counts X once with height cutoff B instead, optional |c−d|≤J."
     invariants:
       - "Per quadruple the plane contributes O(Kn)."
-      - "Coprime positive combinations of two shared-pair equations give distinct primitive witnesses after normalization."
-    status: proved_unaudited
-    source: "Wave 19A blueprint_phase2.md Steps 04–11"
+      - "Coprime positive combinations of two shared-pair equations give distinct primitive witnesses after normalization. No cancellations occur when H(x,y)>Kn, r<=Kn/h and s<=Kn/h'."
+    status: audited
+    source: "Wave 19A blueprint_phase2.md Steps 04–11 + Wave 22A cross-audit (PASS WITH NOTE)"
 
   - id: OBJ_W19A_TAIL_SIEVE
     kind: proto_definition
@@ -643,8 +643,8 @@ objects:
     invariants:
       - "A smaller box sum u first divisible by D_j is excluded by its level-j tail."
       - "Large primes are charged to tail count and small primes to a single residue of the j-th coordinate."
-    status: proved_unaudited
-    source: "Wave 19A blueprint_phase2.md Steps 15–19"
+    status: audited
+    source: "Wave 19A blueprint_phase2.md Steps 15–19 + Wave 22A cross-audit (PASS)"
 
   - id: OBJ_W18B_DEFICIT_SPLIT
     kind: proto_definition
@@ -668,6 +668,203 @@ objects:
       - "For M≥2, n≥2, u_n(M)≤p_{ω(M)+n−1} and φ(M)/M≥1/(ω(M)+1)."
     status: audited
     source: "Wave 16B blueprint_phase3.md Steps 50-53, 56 + Wave 21A cross-audit."
+
+  - id: OBJ_W20A_HOLE_OVERFLOW_GRAPH
+    kind: proto_definition
+    symbol: "Gamma(V), H(V), B(V)"
+    definition: "For a k-set V of positive integers put H=[k] minus V (holes) and B=V minus [k] (overflow), so |H|=|B|=r. Gamma(V) is the bipartite graph on H and B with h~b iff h divides b."
+    invariants:
+      - "If L(V)<=1/(k+1) then every m<=k divides some speed, so every hole h>k/2 has an edge."
+      - "The primitive tight set {1,4,5,6,7,11,13} has r=2 and no edges."
+    status: audited
+    source: "Wave 20A cec14b1 blueprint.md N2, Steps 01, 07 + Wave 22A cross-audit (PASS)"
+
+  - id: OBJ_W20A_MULTI_KILLER
+    kind: proto_definition
+    symbol: "K_r(V';d)"
+    definition: "For finite V' and 0<d<1/2, the family of r-sets B of positive integers disjoint from V' with L(V' u B)<=d. For r=1 this is the weak killer spectrum of OBJ_W16B_KILLER_SPECTRUM."
+    invariants:
+      - "B in K_r implies sum_{b in B} 1/b >= W(1-2rd)/(2d(1-2d)) for every component width W of G_d(V'), when 2rd<1."
+      - "Over all hole pairs, the only replacements by two speeds >k with L<=1/(k+1) for 4<=k<=74 are at k=4,7,73 (one each)."
+    status: audited
+    source: "Wave 20A cec14b1 blueprint.md Steps 04, 06, 07, 12 + Wave 22A cross-audit (definition and harmonic invariant PASS; k<=34 replayed) + Wave 25A full replays through k=74."
+
+  - id: OBJ_W22A_PRIME_BAND
+    kind: proto_definition
+    symbol: "P(W,Q)"
+    definition: "For integers 1<=Q<=L, W=8L, and X=floor(W/Q)>=8, the dyadic prime subdivision band P(W,Q)={p prime : X/2 < p <= X} used inside heavy windows of OBJ_W19A_AFFINE_WINDOWS."
+    invariants:
+      - "The prime number theorem and Bertrand give |P(W,Q)| >= c_0 X/log X with absolute c_0>0. For 8<=X<=2000, 23/100 works."
+      - "Any 0<d<W has < log W / log(X/2) prime divisors in P(W,Q) (<=1 when Q<=sqrt(2L)), so multiplicity * log X = O(log W) uniformly."
+    status: audited
+    source: "Wave 22A blueprint.md Step 22 and reproduce.sh + Wave 25A cross-audit."
+
+  - id: OBJ_W22A_PRIMORIAL_STEPS
+    kind: proto_definition
+    symbol: "G_k, M_{gh}"
+    definition: "For integer k>=1 let P_k=prod_{i=1}^k p_i be the k-th primorial, G_k={d in Z_{>0} : d | P_k} of size R=2^k, and M_{gh}=|g[W] cap h[W]| = floor(W/H(g,h)) the step-overlap Gram matrix of Wave 19A Step 32."
+    invariants:
+      - "Exact coprime decomposition (g,h)=(ca,cb) with omega(a)=omega(b)=m gives 1^T M 1/(RW) >= (1/2)*(k/(4m sqrt(p_k)))^(2m) whenever m<=k/4 and p_k^m<=W."
+      - "For W>=exp(C sqrt(log R log log R)) with sufficiently large absolute C, the ratio eventually exceeds every fixed power of log R."
+    status: audited
+    source: "Wave 22A blueprint.md Step 23 and reproduce.sh + Wave 25A cross-audit."
+
+  - id: OBJ_W20B_HIGHER_EDGE_SDP
+    kind: proto_definition
+    symbol: "S(V,delta), SDP_3^SA, SDP_{2m}^{univ}, FULL_SDP_4, c_2(L_min)"
+    definition: "For normalized finite V subset Z_{>0} (|V|=k, gcd=1), delta in [0,1/2], r=1/2-delta, and Lambda_V={w in Z^k : w.V=0}: centered zero-curvature lift set S(V,delta)={Z in [-r,r]^k : w.Z+s_w/2 in Z for all w in Lambda_V} (s_w=sum w_i), gap quadratic g_{w,m}(Z)=(w.Z+s_w/2-m)(w.Z+s_w/2-m-1), and degree-2m parity polynomial p_{2m}(x)=prod_{j=0}^{m-1}(x^2-r_j^2) (r_j=j+1/2 for odd s_w, r_j=j for even s_w). SDP_3^SA augments Wave 12B SDP(Lambda_V,delta) with degree-3 Sherali-Adams cross-walk inequalities m_max(w_1,r)*(w_2^T Sigma w_2 + x(x+1)) >= |2x+1|*|w_1^T Sigma w_2| (x=m-s_{w_2}/2). SDP_{2m}^{univ} enforces M_m>=0, box/walk localizing constraints to degree 2m, and E[p_{2m}(w.Z)]>=0, E[g_{w,m}(Z)]>=0 for every nonzero walk w and every integral gap index (independent of the degree). FULL_SDP_4 additionally enforces M_1(g_{w,m}.)>=0, E[g_{w_1,m_1} g_{w_2,m_2}]>=0, and all mixed degree-4 box/walk/gap products. c_2(L_min) is the supremum delta (including the endpoint 0) where an isotropic Sigma=s I_k (s>0) satisfies SDP(Lambda_V,delta) for all V with lambda_1(Lambda_V,B_1^k)>=L_min."
+    invariants:
+      - "S(V,delta) = -S(V,delta) is centrally symmetric, collapsing pure degree-3 Lasserre/PSD to Wave 12B degree-2"
+      - "c_2(4)=c_2(5)=1/6 exact; c_2(g)=1/2-Theta(g^{-1/2}) for odd g>=5"
+      - "Genuine product measure mu_{1/3,r/3} satisfies FULL_SDP_4(Lambda_V,delta) whenever lambda_1(Lambda_V,B_1^k)>=ceil(27/r^2)"
+    status: audited
+    source: "Wave 20B blueprint.md Steps 0.2-2.4 (extends OBJ_W12B_EDGE_SDP) + Wave 25A cross-audit."
+
+  - id: OBJ_W20B_SCHUR_CERT
+    kind: proto_definition
+    symbol: "C_{k,d}(delta), P_3, P_4, P_5, P_6"
+    definition: "For integers k>=1, d>=1, and delta in [0,1/2), C_{k,d}(delta) is the normalized class of real trigonometric polynomials P(x)=1+sum_{0<||m||_1<=d} c_m e(m.x) on T^k (no sign restriction on c_m) satisfying P(x)<=0 whenever min_i ||x_i||<=delta. Averaging over signed coordinate permutations B_k preserves C_{k,d}(delta) and c_0=1. Schur-2 and Schur-3 certificates are P_3 in C_{3,2}(0) and P_5 in C_{5,3}(0), where c_i=cos(2 pi x_i) and s_i=1+c_i>=0."
+    invariants:
+      - "Membership in C_{k,d}(delta) certifies L(V)>delta for all V with Lambda_V cap B_1(d)={0}"
+      - "C_{k,1}(0)=empty (k>=2); C_{k,2}(0)=empty (k>=4); C_{6,3}(0)=empty"
+      - "P_3(0,x_2,x_3)=-(2/3)(s_2-s_3)^2<=0, P_4(0,x_2,x_3,x_4)=-(1/4)Schur_3(s_2,s_3,s_4)<=0, and P_5(0,x_2..x_5)=-(2/5)sum_{|T|=3} Schur_3(s_T)<=0"
+    status: audited
+    source: "Wave 20B blueprint.md Steps 3.2-3.4 (extends BARRIER_W15C_CLOSED_SUBGROUP_G_EQ_K) + Wave 25A cross-audit."
+
+  - id: OBJ_W21B_MOVING_INTERVAL_DUAL
+    kind: proto_definition
+    symbol: "D(s)"
+    definition: "Nonnegative combination of integrated star rows on real intervals, priced by forced-full fiber sets and exact negative parts of residual step functions, with moving translated endpoints affine in one scalar."
+    invariants:
+      - "The lower bound is affine between endpoint collisions, including for arbitrary measurable profiles."
+      - "For integral intercepts and slopes in {0,1,2}, the only interior collision parameter on [0,1] is 1/2."
+    status: proved_unaudited
+    source: "Wave 21B blueprint.md Steps 12–17, reproduce.sh rows and replay."
+
+  - id: OBJ_W21B_TWO_SCALE_WINDOW
+    kind: proto_definition
+    symbol: "W(e)"
+    definition: "Q=2 sum over both parities on (0,2e), (1−e,1), (2−3e,2+e) for maximal odd left width e≤1/6."
+    invariants:
+      - "The complementary reflected integral gives 2M≥W+2−6e."
+      - "The local dual for even initial width a≤7e/8 gives W≥779e/128."
+    status: proved_unaudited
+    source: "Wave 21B blueprint.md Steps 18–25, reproduce.sh micro_rows."
+
+  - id: OBJ_W21B_PHASE2_RESIDUE_ROWS
+    kind: proto_definition
+    symbol: "B_i, X_1, X_3"
+    definition: "On measurable 2-adic profiles retain B_i, the conditional doubling image mean on 2i+8ℤ₂, and X_r, the mass conditional on r mod 4 over (t−2e,t−e), after normalizing the missing odd boundary residue to 1 mod 4."
+    invariants:
+      - "Conditioning on i mod 4 sends the double to B_i. The fourth multiple lands in one half of the class of B_(2i mod 4)."
+      - "In the local regime the even x-star and mod-4 reflection give J[(e,2e)]+4X+2U≥2e−2a for a<e."
+    status: proved_unaudited
+    source: "Wave 21B blueprint_phase2.md Steps 12–15,21–24."
+
+  - id: OBJ_W21B_UNIT_CENTER_AVERAGE
+    kind: proto_definition
+    symbol: "g, h, r_S"
+    definition: "Average over a product of p-adic factors p≥5 of unit mass r_S>0. Clip the mean g to h=1 where g≥r_S, retaining g elsewhere."
+    invariants:
+      - "Every h-deficit has a positive conditional measure of unit deficits."
+      - "Cancel a deficient center before averaging leaves of slopes ±1,±2. The resulting linear row holds already for g≥r_S h."
+    status: proved_unaudited
+    source: "Wave 21B blueprint_phase3.md Steps 4–6,18–24."
+
+  - id: OBJ_W21B_SIX_WINDOW
+    kind: proto_definition
+    symbol: "W_6"
+    definition: "Six-residue three-window relaxation with residue-1 reflection, zero initial widths, limiting triples, suffix probes, unit left fullness and low and middle doubling."
+    invariants:
+      - "Exact normalized infimum W_6/(6e)=319/108."
+    status: proved_unaudited
+    source: "Wave 21B blueprint_phase3.md Steps 30–35."
+
+  - id: OBJ_W22B_CELL_PROFILE
+    kind: proto_definition
+    symbol: "f_V, F_V(d), U_V(d), L_bar(V), M_p(V), R(V)"
+    definition: "f_V(t)=min_{v in V} ||vt|| on R/Z. Cells are the components of the complement of its zero set Z(V). F_V(d)=mu{f_V>=d}, U_V=1-F_V, L_bar=int f_V=int_0^L F_V, M_p=int f_V^p, R(V)=L(V)/L_bar(V)."
+    invariants:
+      - "f_V is concave on every cell, with end slopes v_z=min{v in V : vz in Z}."
+      - "(1-2 k_eff d)_+ <= F_V(d) <= (1-d/L)_+, hence 1/(4 k_eff) <= L_bar <= L/2 and R(V)>=2."
+      - "R(V)=2 iff V={g} or {g,2g}. L_bar=1/6 on every 2-set. k*L_bar([k]) -> 6 ln 2/pi^2."
+    status: audited
+    source: "Wave 22B @ 1d5e869 blueprint.md N1-N5, Steps 01, 09, 10, 14, 19, 21; Wave 23B cross-audit."
+
+  - id: OBJ_W22B_SPAN_DEFECT
+    kind: proto_definition
+    symbol: "span(B), S_V(d)"
+    definition: "At a noncritical level 0<d<L, lift each component B of {f_V<d} to the line. Its span is the right boundary arc centre minus the left boundary arc centre. S_V(d) is their sum, extended at interior critical levels by the right limit of the sum."
+    invariants:
+      - "For noncritical d, span(B)>=0 and |B|=d/u+d/v+span(B) for boundary speeds u,v."
+      - "For 0<d<L, U_V(d)-d U_V'(d+)=S_V(d) with post-merge components, so U_V(d)/d is nonincreasing."
+      - "S_V vanishes on (0,L) iff the primitive arcs tile, iff V={g} or {g,2g}."
+    status: audited
+    source: "Wave 22B @ 1d5e869 blueprint.md Steps 05-07, 11; Wave 23B cross-audit."
+
+  - id: OBJ_W20A_DIRICHLET_SET
+    kind: proto_definition
+    symbol: "S(t), U_H"
+    definition: "For k>=4, n=k+1 and real t, S(t)={v in [k] : ||vt||<=1/n}, nonempty by Dirichlet. For a hole set H in [k], U_H={t : S(t) subset H}."
+    invariants:
+      - "U_H is the open set where min over [k] minus H of ||vt|| exceeds 1/n."
+      - "For a hole h>k/2 and t=a/h+s/(nh), |s|<=1, a unit a with inverse e: v in S(t), v!=h, iff v=e mod h and s<=-(n-h)/v, or v=-e mod h and s>=(n-h)/v."
+    status: audited
+    source: "Wave 20A-P2 @ 3c7548e blueprint_phase2.md P1, Steps 01-02; Wave 23B cross-audit."
+
+  - id: OBJ_W20A_PRIME_WINDOW
+    kind: proto_definition
+    symbol: "P_h(n)"
+    definition: "For n=k+1 and 1<=h<=k, the set of primes p with n+h<=p<=2n-1."
+    invariants:
+      - "For p in P_h and a=h^{-1} mod p, h is the only speed of [k] within 1/n of an integer at time a/p."
+      - "A hard r-replacement of [k] (n>=max(9,4r,4^(r-1)*(r-1)!)) has |P_h|<=T(r)-1 at every hole, with T(1)=4, T(2)=10, T(r)=3(r+1)(r+2)/2-5 (r>=3)."
+    status: audited
+    source: "Wave 20A-P2 @ 3c7548e blueprint_phase2.md P2, Steps 06-10; Wave 23B cross-audit."
+
+  - id: OBJ_W23B_PALM_GAP_SPECTRUM
+    kind: proto_definition
+    symbol: "h_k(r), H_k(r), Phi_{K,t}"
+    definition: "For a unit-intensity stationary simple point process X on R with ordered factorial density <=1 and P(X((0,mu))=0)=0: under Palm P_0 (...<x_{-1}<x_0=0<x_1<...), h_k is the Lebesgue density of T_k=x_k (k>=1), H_k=sum_{j=1}^k h_j, and Phi_{K,t}=1+2 sum_{k=1}^K (1-k/(K+1)) int_0^inf cos(t(r-k)) h_k(r) dr."
+    invariants:
+      - "sum_{k>=1} h_k(r)<=1 a.e., 0<=H_k<=1 a.e., int h_k=1, int r h_k=k, T_1<=mu a.s."
+      - "Phi_{K,t} = (1/(K+1)) E_0|sum_{n=0}^K e^{it(x_n-n)}|^2 >= 0 for every integer K>=1 and real t."
+      - "Forces mu_* >= 3/2 + 10^-8 in OBJ_MU_STAR_G2 at K=21, t=3pi (THM_W23B_MU_STAR_GT_3Q)."
+    status: audited
+    source: "Wave 23B blueprint.md Steps 03-06; reproduce.sh. + Wave 25A cross-audit."
+
+  - id: OBJ_W22B_SPAN_INTEGRALS
+    kind: proto_definition
+    symbol: "Span_V(d), d_1(V), I_0(V), I_2(V)"
+    definition: "Span_V(d) is the step function sum of span(B) over components B of {f_V<d} (OBJ_W22B_SPAN_DEFECT). d_1(V) is the infimum of levels with overlap of two distinct primitive arcs (k>=2). I_0=int_0^L Span_V(d) dd and I_2=int_0^L Span_V(d)/d^2 dd."
+    invariants:
+      - "1/L = 2 k_eff - I_2 and 2 L_bar = L - I_0, so R(V) = 2L/(L - I_0)."
+      - "For k>=2, 1/(2H-1) <= d_1 <= min over u<v of gcd(u,v)/(u+v), and d_1^2 I_2 <= I_0 <= L^2 I_2."
+      - "I_0 = I_2 = 0 iff V={g} or {g,2g}."
+    status: audited
+    source: "Wave 22B @ 6eb6953d wave22b_fable/blueprint_phase2.md Steps 01-09, 14 + Wave 25A cross-audit."
+
+  - id: OBJ_MULTISCALE_PRIME_PACK
+    kind: proto_definition
+    symbol: "D(Y,X;z,eps)"
+    definition: "For large n, eps > 0, integer h >= 1 (h <= n^{min(eps/2,1-delta_0)} for fixed delta_0>0), X = n/(4h), Y = X e^{-W} (W >= 1), z = (log n)^4, delta = 1/2, bins J_k = [t_k, t_k+1/2) (t_k = log z + k/2) with prime sets P_k restricted to p>z, and 1 <= s <= s_max = floor(log n / (4 log log n)), set b_{s,k} = max(1, floor(eps log n / (4 s (t_k+1/2)))) and partition P_k into Q_{s,k} = ceil(|P_k|/b_{s,k}) blocks B_{s,k,j} of size <= b_{s,k}. D(Y,X;z,eps) = {1} union bigcup_{s=1}^{s_max} {lcm(bigcup_{i=1}^s B_{s,k_i,j_i}) : k_1<=...<=k_s, log Y - s/2 < sum t_{k_i} <= log X, 1<=j_i<=Q_{s,k_i}}."
+    invariants:
+      - "Every squarefree z-rough m in [Y, X] divides at least one d in D(Y,X;z,eps) (100% coverage, zero exceptions)."
+      - "Every d in D satisfies h*d <= n^{1+eps} for all sufficiently large n (since sum_{b=1}(t_{k_i}+1/2) <= log X + s/2 and sum_{b>=2} <= (eps/4) log n)."
+      - "|D(Y,X;z,eps)| = O_eps((W+1) n / (h log n)), via PNT on width-1/2 bins, exact Abel-Stieltjes bound A_k(U) <= (log U)^k/k!, and super-exponential convergence of sum_{s>=1} (W+s+c_1) 2^{s-1} e^{s/2} (16s/eps)^s / (s!(s-1)!)."
+    status: audited
+    source: "Wave 23A blueprint.md, Steps 1.1-1.6 + Wave 25A cross-audit."
+
+  - id: OBJ_EXP_SHELL_THRESH
+    kind: proto_definition
+    symbol: "S_*(A,J)"
+    definition: "Sharpened half-period dyadic shell: choose j uniformly in {0,...,J-1}, then t = 1/2 + x with x uniform on [0, a_j], a_j = 2^{-j}/(4A), for integers A, J >= 1 and radius r in {1/n, 1/(n+1)} (n >= 5)."
+    invariants:
+      - "Exact periodic excess bound: for alpha in {0, 1/2} and all T >= 0, integral_{alpha}^{alpha+T} (1_{||u|| <= r} - 2r) du <= r(1 - 2r)."
+      - "For any v <= A odd, v*a_0 <= 1/4 < 1/2 - r (n >= 5), so hit probability is 0; any odd v > A with v*a_j < 1/2 - r also has hit probability 0."
+      - "For odd v>A or even e>=2^J A, averaging gives hit probability <2r(1+2/J). The excess above 2r is bounded by one quarter of the former 16r/J allowance."
+    status: audited
+    source: "Wave 23A blueprint.md, Steps 2.1-2.2 + Wave 25A cross-audit."
 
 counterexamples:
   - id: EX_CONSEC
@@ -1270,3 +1467,136 @@ counterexamples:
     properties:
       - "k*W*H = 60/91, the minimum over all primitive 7-subsets of [1,18]."
       - "Binding pair (14, 13) with r = 9."
+
+  - id: EX_W20A_SPORADIC_R2
+    kind: finite_set
+    definition: "{1,4,5,6,7,11,13}, k=7, holes {2,3}, overflow {11,13}. Wave 20A blueprint.md Step 07."
+    properties:
+      - "L=1/8 by oracle.exact_L. The only primitive tight r=2 replacement of [k] for 4<=k<=62."
+      - "No hole divides an overflow speed. The holes are covered by 4 and 6."
+
+  - id: EX_W20A_R1_TABLE
+    kind: finite_family
+    definition: "All tight single replacements ([k] minus {h}) u {b}, b>k, 4<=k<=32, as triples (k;h,b): (4;2,7),(5;2,9),(7;6,12),(13;12,24),(19;18,36),(25;24,48),(31;30,60),(31;30,90),(32;30,60). Wave 20A blueprint.md Step 08."
+    properties:
+      - "Exhaustive at unrestricted height by the single-arc ceiling; t=1/(k+1) certifies exact L=1/(k+1) on all 9 entries."
+      - "[29] u {31,32,60} has k=N+2 with N=30."
+
+  - id: EX_W20A_BRIEF_KILL
+    kind: finite_family
+    definition: "[6] u {14} with L=2/15>1/8, [29] u {31,120} with L>1/32, and the tight sets {1,3,4,7}, {1,3,4,5,9}. Wave 20A blueprint.md Step 08(b)."
+    properties:
+      - "The first two satisfy b=mq and 2m(k+1-q)<=k+1 but are not tight."
+      - "The last two are tight (exact L=1/5, 1/6) with b not a multiple of the hole 2."
+
+  - id: EX_W20A_CRT_LIFT
+    kind: family
+    definition: "k>=4, D>=3k, Lambda=lcm(1..D), r=floor(k/2), m=k-r, V=[m] u {v+j_v*Lambda : m<v<=k}, j_v>=1. Wave 20A blueprint.md Step 10."
+    properties:
+      - "Same residues as [k] modulo every divisor of Lambda, so no time a/M with M dividing Lambda has clearance above 1/(k+1)."
+      - "L(V)>1/(k+1) by THM_W20A_BOTTOM_BLOCK. Replayed for k=4..8 with j_v=1,...,r."
+
+  - id: EX_W22A_WIDE_RAND_QUAD
+    kind: family
+    definition: "For any integer-valued growth function M_0(n)>=1, take V = {1} u {M_0(n)*v : v in V_0} where V_0 is EX_W17B_RAND_QUAD (uniform n-subset of (floor(M/2),M], M=floor(10^(-7) n^2)). Wave 22A blueprint.md Step 24."
+    properties:
+      - "With probability 1-o(1): gcd(V)=1, max V > M_0(n)*M/2 (arbitrarily super-polynomial), Pi_2(V)=o(n), E(V)<=(n+1)^(2+o(1)), P(V)>=e^(-2.006)-o(1)>1/10."
+      - "With probability 1-o(1): Psi_e(V)>>_K n^3 for every assignment 0<|e_v|<=n^{o(1)} (including e=1), F_{2Kn}(V)>=n^(8/3-o(1)), and F_{2Kn}(V,J)>=n^(7/3-o(1))."
+
+  - id: EX_W20B_SCHUR_P3_P5
+    kind: finite_family
+    definition: "Explicit rational Fourier polynomials P_3(c)=1-(4/3)sum c_i-(1/3)sum cos(4 pi x_i)+(4/3)sum_{i<j} c_i c_j in C_{3,2}(0), P_4(c)=1-(17/16)sum c_i-(1/4)sum cos(4 pi x_i)-(1/16)sum cos(6 pi x_i)+sum_{i<j} c_i c_j+(1/8)sum_{i!=j} cos(4 pi x_i)c_j-(3/4)sum_{i<j<l} c_i c_j c_l in C_{4,3}(0), and P_5(c)=1-(21/10)sum c_i-sum cos(4 pi x_i)-(3/10)sum cos(6 pi x_i)+2 sum_{i<j} c_i c_j+(2/5)sum_{i!=j} cos(4 pi x_i)c_j-(6/5)sum_{i<j<l} c_i c_j c_l in C_{5,3}(0), where c_i=cos(2 pi x_i)."
+    properties:
+      - "Negative cos(4 pi x_1) coefficients (-1/3 in P_3, -1/4 in P_4, -1 in P_5) bypass BARRIER_W15C_CLOSED_SUBGROUP_G_EQ_K"
+      - "Nonpositive on EX_HALF_PARITY_SUBGROUP measure mu_0 (P_3, P_4 identically 0; P_5=0 at h=0,4 and -32/5 at h=2)"
+      - "Fail for every delta>0: P_3(c_1,0,0)=(2/3)(1-c_1)(c_1+3)>0, P_4(s_1,0,0,0)=(1/4)(2-s_1)(s_1^2+4s_1+24)>0, P_5(c_1,0,0,0,0)=(2/5)(1-c_1)(3c_1^2+8c_1+15)>0"
+
+  - id: EX_W20B_DEG2_DEG3_KILLS
+    kind: finite_family
+    definition: "Exact integer Farkas dual point measures on {x in {0,1/2,1/4}^k : x_1=0} killing C_{k,d}(0): at d=2, k=4 uses p(0,3,0), p(0,0,3) with weights (1,2); at d=2, even k>=6 uses (p(k-1,0,0), p(0,k-1,0), p((k-2)/2,k/2,0), p(0,1,k-2)) with weights (k-2, k, 2(k-1)(k-5), 2k(k-1)); at d=2, odd k>=5 uses the same tuple replacing the third point by p((k-1)/2,(k-1)/2,0) and weights (2(k-2), k(k-3), k(k-5)(k-2), k(k-1)^2); at d=3, k=6 uses ((4,1,0), (0,5,0), (0,0,5), (0,1,4), (0,3,2), (3,2,0)) with weights (15,13,32,120,40,20) summing to 240."
+    properties:
+      - "Each measure annihilates all nonconstant B_k-symmetric Fourier orbit sums through the indicated degree. p(c,h,q) has one fixed zero, c further zeros, h halves and q quarters."
+      - "No sign restriction on c_m is required, strictly strengthening BARRIER_W15C_CLOSED_SUBGROUP_G_EQ_K"
+
+  - id: EX_W21B_SIX_WINDOW
+    kind: profinite_function
+    definition: "Wave 21B blueprint_phase3.md Steps 32–35. Use LOW,HIGH,MID in verify_phase3.py divided by 6 with the alternating dyadic replacement on the first low cell for residues 0 and 3."
+    properties:
+      - "Sharp restricted minimizer. The half extension has mass 1−5e/108 and permits an added right saturation patch."
+      - "Fails the actual Band 1 x-star with score 17/18. Not a Case 1 survivor."
+
+  - id: EX_W21B_PARITY_HALF_LOSS
+    kind: profinite_function
+    definition: "Wave 21B blueprint_phase2.md Steps 1–3. At C=5/2, take 1 throughout support except zero on I=(1/10,1/9) on odds and 2I on 0 mod 4."
+    properties:
+      - "Passes the primitive forest tests and unit saturation before projection. Mass is greater than 1."
+      - "On I the parity means give F_1(x)+F_0(2x)=1/2, the sharp minimum under F_1(x)+K(2x)≥1."
+
+  - id: EX_W22B_SUM_TRIPLE_134
+    kind: finite_set
+    definition: "{1,3,4} (k=3, relation 1+3=4). Wave 22B blueprint.md Step 23."
+    properties:
+      - "L=2/7, L_bar=23/210 < 7/60=L_bar([3]). Minimiser of L_bar over primitive 3-sets in [40]."
+      - "Same phenomenon at k=4, 5: {1,3,4,5} has 41/504 < 2/21 and {1,3,4,5,7} has 32/495 < 37/504."
+
+  - id: EX_W22B_MEAN_CAP_13457
+    kind: finite_set
+    definition: "{1,3,4,5,7} (k=5). Wave 22B blueprint.md Steps 23, 25, ledger B1."
+    properties:
+      - "L=2/11, L_bar=32/495, k*L_bar=32/99, R=45/16."
+      - "Smallest k*L_bar found. Caps any universal mean constant at 32/99."
+
+  - id: EX_W22B_GEOMETRIC_124
+    kind: finite_set
+    definition: "{1,2,4} (k=3). Wave 22B blueprint.md Step 24."
+    properties:
+      - "L=1/3, L_bar=2/15 > 1/8, above the independent-runner value 1/(2(k+1))."
+
+  - id: EX_W22B_PAR_MIN_1234
+    kind: finite_set
+    definition: "[4]={1,2,3,4}. Wave 22B blueprint.md Step 15."
+    properties:
+      - "L=1/5, L_bar=2/21, R=21/10. Smallest R found among sets with at least 3 speeds."
+
+  - id: EX_W20A_K73_R2
+    kind: finite_set
+    definition: "([73] minus {70,72}) u {140,144}, k=73, n=74. Wave 20A-P2 blueprint_phase2.md V0, Step 05."
+    properties:
+      - "L=1/74: every time has a speed within 1/74 of an integer, and t=1/74 attains 1/74."
+      - "Only tight r=2 replacement for 63<=k<=74 (Wave 25A full replay). Replacing either overflow by its tested triple or quadruple of the hole gives strict clearance."
+
+  - id: EX_W20A_ACCEL_FAMILY
+    kind: family
+    definition: "k=73 mod 210 (k>=73), ([k] minus {k-3,k-1}) u {2k-6,2k-2}. Wave 20A-P2 blueprint_phase2.md Step 05."
+    properties:
+      - "L=1/(k+1) for every member. Exact engine replay at k=73 and k=283."
+      - "6 divides k-1 and 70 divides k-3, so no unit of k-1 lies in [2,3] and no unit of k-3 lies in [4,7]."
+
+  - id: EX_W20A_R3_23173
+    kind: finite_set
+    definition: "k=23173, ([k] minus {23166,23170,23172}) u {46332,46340,46344}. Wave 20A-P2 blueprint_phase2.md Step 05(b)."
+    properties:
+      - "Satisfies condition (*) with j=8,4,2 and all multipliers 2, hence L=1/23174 by THM_W20A_TOP_ACCELERATION."
+      - "Only the integer condition (*) is replayed. No interval computation at this size."
+
+  - id: EX_W22B_ANNEAL_8SET
+    kind: finite_set
+    definition: "{1,5,6,7,8,11,13,19} (k=8), best annealed 8-set for the mean. Wave 22B blueprint_phase2.md Step 21."
+    properties:
+      - "L=3/25, L_bar=168821/4176900, k*L_bar=337642/1044225 > 32/99. The k=5 record stands."
+
+  - id: EX_W22B_MOD4_FAMILY
+    kind: family
+    definition: "The first k positive integers not congruent to 2 mod 4. Wave 22B blueprint_phase2.md Step 23."
+    properties:
+      - "Exact integration gives L_bar(V)<L_bar([k]) at k=8,12,16,20,40,80."
+      - "Wave 25A replay with Phase 1 profile: floor(10^6 k L_bar) is respectively 356641, 380343, 369533, 377528, 372984, 379367. No limit assertion."
+
+  - id: EX_PRIME_FIBERS_PACK
+    kind: family
+    definition: "For fixed eps > 0 (e.g. eps = C + 3 >= 4), 1 <= W = o(log n), h <= n^{min(eps/2, 1-delta_0)}, X = n/(4h), Y = X e^{-W}, z = (log n)^4: take A_h = {h*d : d in D(Y,X;z,eps)} subset [1, n^{1+eps}] (and optionally adjoin h times each product of a member of D(Y/(2U),X/U;z,eps/2) and a block LCM from [U,2U), dyadic U<=exp(sqrt(log n)), block size floor(eps log n/(4 log(2U))))."
+    properties:
+      - "S_1(h) = |A_h| = O_eps((W+1) n / (h log n)), strictly o(n/h) by a full 1/log n factor for fixed h and W."
+      - "S_1(hm) >= 1 for 100% of all z-rough squarefree m in [Y, X] (z = (log n)^4), far stronger than S_g(hm) >= 1/1000 on almost all m."
+      - "With dyadic z-smooth block-LCM padding up to T = exp(sqrt(log n)), S_1(hm) >= 1 holds for all but o(1) weight (in sum (log m)/m) of ALL positive integers m in [Y, X] (no roughness or squarefree hypothesis), while keeping S_1(h) = O_eps((W+1) n / (h log n)) and A_h subset [1, n^{1+eps}]."
+      - "Obstructs only the THM_PRIME_FIBERS Step 6->7 single-modulus deduction; does NOT claim p_n(V) < n^{-C-3} for V = V_odd U A_h."

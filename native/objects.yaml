@@ -424,8 +424,8 @@ objects:
     invariants:
       - "In the shifted primitive grid with x uniform on [ρA,A], the unfolded central hit has probability at most Z_g(q,δ/(ρA)) after union."
       - "Positive Z_g(q,qU) bounded below on a positive proportion of q≤n at bounded U is equivalent to positive concentration in a linear interval dilated by g/b with b|g bounded."
-    status: proved_unaudited
-    source: "Wave 15A blueprint.md Steps 18–21, 35–38c"
+    status: audited
+    source: "Wave 15A blueprint.md Steps 18–21, 35–38c + Wave 17B cross-audit (PASS)"
 
   - id: OBJ_W15A_OFFSET_MIXTURE
     kind: proto_definition
@@ -434,8 +434,8 @@ objects:
     invariants:
       - "For W≥n and 0<θ<1/10 the density is O_θ(W/n) by disjoint reduced fractions."
       - "A hit anywhere in M+g{0,...,floor(W)} forces ||qMt||≤qδ+θ."
-    status: proved_unaudited
-    source: "Wave 15A blueprint.md Steps 29–34"
+    status: audited
+    source: "Wave 15A blueprint.md Steps 29–34 + Wave 17B cross-audit (PASS)"
 
   - id: OBJ_W15B_BADIC_LAYERS
     kind: proto_definition
@@ -527,10 +527,10 @@ objects:
     symbol: "d=v−u, y=u+v, x=u"
     definition: "For 1<u<v, u+v<3, take the Band 2 star centered at (d,b) with leaves (u,c),(v,c+b),(2u,2c),(2v,2c+2b),(u+v,2c+b) on primitive (b,c). Zero extend beyond the support."
     invariants:
-      - "Every center-leaf pair is independent as linear forms. The two pairs of parallel leaves need no joint law."
+      - "Every center-leaf pair is independent as linear forms (det in {-1,-2}). The two pairs of parallel leaves need no joint law."
       - "For fixed d the last three leaf slopes in u are 2. For odd b and Haar c they land in even, even, odd residues respectively."
-    status: proved_unaudited
-    source: "Wave 17A blueprint.md Steps 10–16 and 31–33."
+    status: audited
+    source: "Wave 17A f2aa13dc Steps 10–16, 31–33; audited in Wave 18B blueprint.md §0."
 
   - id: OBJ_W17_ROUGH_RADIUS
     kind: proto_definition
@@ -538,8 +538,136 @@ objects:
     definition: "D is the integrated deficit 1−f on (3/2,2)×G. R is the essential supremum of (1/2−d)∏_{p|b}(1−1/p) over odd b and 0<d<1/2 with f(d,b)<1, or 0 for a null set."
     invariants:
       - "0≤R≤1/2. R=1/2 iff for every δ>0 there is a positive measure of nonsaturated points with d<δ and totient deficit below δ."
+    status: audited
+    source: "Wave 17A f2aa13dc Steps 31–37; audited in Wave 18B blueprint.md §0."
+
+  - id: OBJ_W15A_AUDITED_OWNER
+    kind: proto_definition
+    symbol: "B_T, B₃ at D=1003/(500n)"
+    definition: "B_T=D² times the number of ordered distinct pairs with H=max(v,u)/gcd(v,u)≤T/D. Write R=(i+D/2)/v, I_u=1 if [R−sD,R] lies in a closed radius-D/2 u-hit interval and f_u=(1−su)_+. B₃=D³ times the sum over ordered distinct v,u,w of v times the integral on [0,1/v] of [D^(−2) average_{i mod v} I_u I_w−f_u f_w]_+."
+    invariants:
+      - "B_T=(nD)² oracle.exact_B_T(V,T/D). The audited cutoff at this radius is T=10^10."
+      - "Use closed containment for this statistic even when employing strict later edges in the owner proof."
+    status: audited
+    source: "Wave 7B a0b0a711 notation and Wave 8D 1756b6b3 audit_report.md §2, transcribed in Wave 15A blueprint_phase2.md Steps 1–2."
+
+  - id: OBJ_W15A_PACKING
+    kind: proto_definition
+    symbol: "Π₂(V), Π₃(V)"
+    definition: "K=10^9. Maximize total nonnegative weight on unordered pairs of reduced height H≤Kn with weights ≤1/H and each vertex load ≤1. Separately maximize total nonnegative weight on unordered triples admitting a primitive relation with all entries nonzero and least such sup height h≤Kn, weights ≤1/h, each unordered pair load ≤1."
+    invariants:
+      - "Removing the saturated vertices of an optimal pair packing leaves each eligible pair at full weight."
+      - "The triple capacity is imposed on all three pairs simultaneously."
+    status: audited
+    source: "Wave 15A blueprint_phase2.md Steps 17–18, 26–32 + Wave 17B cross-audit (PASS)"
+
+  - id: OBJ_W15A_TRIMMED_CUBIC
+    kind: proto_definition
+    symbol: "X, C₅(X)"
+    definition: "Trim a common time length ℓ from the right of each hit interval, removing intervals shorter than ℓ. Recenter the remaining intervals by the common shift ℓ/2. For the resulting hit count X use C₅(X)=X(X−1) min((X−2)_+,5)."
+    invariants:
+      - "12·1_{X>0}≤12X−5X(X−1)+C₅(X)."
+      - "Scoring each active ordered triple by min(1,5/(X−2)) gives total C₅(X) and at most 5 per ordered pair in fixed positions."
+    status: audited
+    source: "Wave 15A blueprint_phase2.md Steps 20–27 + Wave 17B cross-audit (PASS)"
+
+  - id: OBJ_W14C_INDEX_ROTATION
+    kind: proto_definition
+    symbol: "(t(e); jbar_v(e), rbar_v(e))_{v in V}, J(e)"
+    definition: "For a periodic point e of a carry subshift Y_V(q,p;a,m) (any alphabet width m) with period P and block sum R: window sums S_v(n) = q*j_v(n) + r_v(n) with p <= r_v(n) <= q-p; rotation time t(e) = R/(qP); mean gap index jbar_v and mean residue fraction rbar_v are the period means of j_v and r_v/q; jump set J(e) = {v : j_v not constant}."
+    invariants:
+      - "Mean-index law: v*t(e) = jbar_v + rbar_v with rbar_v in [p/q, 1-p/q], for every alphabet width"
+      - "Corridor: v*t-1+d <= jbar_v <= v*t-d with d = p/q; the corridor contains an integer iff ||v*t|| >= d"
+      - "dist(jbar_v, Z) >= d - ||v*t(e)||: every speed that is bad at t(e) jumps"
+      - "All jbar_v integral implies t(e) is d-lonely; L(V) >= p/q iff some periodic word has integral mean indices"
+      - "Flip word at q = k+1 (mixed parity r=1): t = 1/2, jbar_v = v/2 - 1/2 on even speeds"
+    status: audited
+    source: "Wave 14C (wave11b_fable/blueprint_phase3.md Steps 1-3, verify_phase3.py Q1, Q3) + Wave 17B cross-audit (PASS)"
+
+  - id: OBJ_W17B_SIGNED_SURPLUS
+    kind: proto_definition
+    symbol: "Σ±₃(V)"
+    definition: "In the W15A P2 setup (c=1003/1000, μ=2c, D=μ/n, K=10^9, ρ=1/1000, z=1/3, x=μ−z, trimmed widths a_v=(D−vℓ)_+ on U, b_v=(a_v+2ρ/n)/(1−ρ), ordered capped distinct-center H>Kn scores s_{vuw}, shortest nonzero relation norm λ), define Σ±₃(V)=sum_{λ≤Kn}(s_{vuw}−b_vb_ub_w)."
+    invariants:
+      - "Removes the positive part [·]_+ from THM_W15A_CAPPED_SURPLUS while preserving the >2/5 forced lower bound under P=o(1), Π₂=o(n)."
+      - "Upper-bounded by E[C₅^{dist,H>Kn}(X)]−sum_{λ≤Kn}b_vb_ub_w, killing discrete-quantum shot noise on M=αn² random sets."
+      - "Σ±₃≥Σ_all(s−bbb) because the omitted terms are nonpositive. All sums are ordered, distinct, on U."
+    status: audited
+    source: "Wave 17B blueprint.md Steps 04, 12–13 + Wave 19A Steps 03–07"
+
+  - id: OBJ_W19A_AFFINE_WINDOWS
+    kind: proto_definition
+    symbol: "T_L(A), m_xy"
+    definition: "For each unordered distinct triple of integers, g is the gcd of its two differences from one point and l is span/g. T_L counts l≤L. Retain residue classes mod g in [4Lgj,4Lg(j+2)) meeting A in ≥L n^(−8δ) points, indexed by all positive g and integers j. m_xy counts common retained windows."
+    invariants:
+      - "l is the primitive zero-sum relation height."
+      - "In the range L≥n^(9δ), L≤n^B, fixed δ,B>0, Σ_{x≠y}m_xy²≤n^(2+16δ+o(1))."
+      - "Subdivision into Q consecutive positions of each smaller progression at every step u≤8L/Q generates triples of height <Q."
     status: proved_unaudited
-    source: "Wave 17A blueprint.md Steps 31–37."
+    source: "Wave 19A blueprint.md Steps 16,24,31–36"
+
+  - id: OBJ_W19A_PAIR_WALK
+    kind: proto_definition
+    symbol: "U/V, R,S,T"
+    definition: "Move from one unordered pair to another in a shared triple with primitive distances i,j,k. Raw products U,V multiply by the chosen next distance and the old distance i respectively. Set R=gcd(i,U), S=gcd(j,V), T=gcd(k,V) before moving."
+    invariants:
+      - "Choosing the smaller numerator gcd increases the common factor by a ratio at most R min(S,T)."
+      - "Within fixed congruence and sign data the primitive slopes have consecutive determinants divisible by RST."
+    status: proved_unaudited
+    source: "Wave 19A blueprint.md Steps 26–30"
+
+  - id: OBJ_W19A_WEIGHTED_PROJECTION
+    kind: proto_definition
+    symbol: "Y(d)"
+    definition: "Assign each speed a small nonzero integer d_v and project to the rational set {v/d_v}, clearing denominators by one common multiple."
+    invariants:
+      - "H>Kn guarantees distinct images for subpolynomial weights and large n."
+      - "If Σb_i d_i=0 the projected triple admits zero-sum coefficients b_i d_i."
+    status: proved_unaudited
+    source: "Wave 19A blueprint.md Steps 39"
+
+  - id: OBJ_W19A_PENCIL
+    kind: proto_definition
+    symbol: "Ψ(V), Ψ_e(V), F_B(V,J)"
+    definition: "For each ordered distinct X=(x,y,z,w), consider positive primitive (a,b,c,d) with ax+by=cz+dw, no proper zero signed subsum, height max(a,b,c,d)≤2Kn. Maximize the sum of reciprocal heights on a single rational two-plane in the coefficient kernel, then sum over X to get Ψ. For Ψ_e also require ae_x+be_y≠ce_z+de_w. F_B counts X once with height cutoff B instead, optional |c−d|≤J."
+    invariants:
+      - "Per quadruple the plane contributes O(Kn)."
+      - "Coprime positive combinations of two shared-pair equations give distinct primitive witnesses after normalization."
+    status: proved_unaudited
+    source: "Wave 19A blueprint_phase2.md Steps 04–11"
+
+  - id: OBJ_W19A_TAIL_SIEVE
+    kind: proto_definition
+    symbol: "D_j(h), F_j(h)"
+    definition: "For a proper positive-generator box with decreasing side lengths m_j and positive sum h, set D_0=h and D_j=gcd(h,g_1,…,g_j), F_j=D_{j−1}/D_j. At level j, each tail b divisible by D_j but not D_{j−1} selects one prime dividing D_{j−1}/gcd(D_{j−1},b). Keep numerators avoiding all selected primes."
+    invariants:
+      - "A smaller box sum u first divisible by D_j is excluded by its level-j tail."
+      - "Large primes are charged to tail count and small primes to a single residue of the j-th coordinate."
+    status: proved_unaudited
+    source: "Wave 19A blueprint_phase2.md Steps 15–19"
+
+  - id: OBJ_W18B_DEFICIT_SPLIT
+    kind: proto_definition
+    symbol: "L_{i,o}, L_{i,e}, D_S, E_S, m_Q, W, B_o, B_e"
+    definition: "On G=Zhat, split (0,1) into I_1=(0,1/2) and I_2=(1/2,1), writing L_{i,o}=∫_{I_i×(1+2G)}f and L_{i,e}=∫_{I_i×2G}f. For S in {1+2G, 2+4G, 4G, 2G}, put D_S=∫_{(3/2,2)×S}(1−f) and E_S=∫_{(1,3/2)×S}(1−f). For integer Q≥1, put m_Q=φ(2Q)/(2Q). All integrals use unnormalized restrictions. Write o=1+2G, e=2G. W integrates f(x,r)+f(2x,2r)+f(3−2x,1−2r)−1 on I_1×G. B_s integrates (1−f(x,r)−f(2x,2r))_+ on I_2×s for s=o,e."
+    invariants:
+      - "D = D_o + D_{2+4G} + D_{4G} with D_o = D_{1+2G}."
+      - "m_Q = μ({r in 1+2G : 1−4r in G_Q}); equals φ(Q)/Q for even Q and φ(Q)/(2Q) for odd Q."
+      - "L_{2,o}+B_o≥D_{2+4G}+E_{2+4G} and L_{2,e}+B_e≥D_{4G}+E_{4G}. Band 0 bounds the integrand of B_s by the sum of terms at multiples ≥3."
+    status: audited
+    source: "Wave 18B blueprint.md §§1–2 Steps 2, 7, 10, 12. + Wave 21A cross-audit."
+
+  - id: OBJ_W16B_ESSENTIAL_HOLE
+    kind: proto_definition
+    symbol: "M, c_1(y), v_1(e), u_n(M), mex(V')"
+    definition: "For a (k-1)-set V' with q = k+1: an essential hole is an integer M with 2 <= M < q dividing no speed. c_1(y) is the least c with cy in V'. v_1(e) is the largest speed in the class e mod y. u_n(M) is the n-th positive integer coprime to M. mex(V') is the least positive integer not in V'. Here H=max V', W=W_{1/q}(V'), p(M)=u_2(M) for M≥2 and p_j denotes the j-th prime. Use zero displacement for a missing c_1 and omit a missing v_1 from the minimum."
+    invariants:
+      - "mex(V') <= q-1, and L(V') >= 1/M for every essential hole M."
+      - "W*H >= (1/y)(min((2q-y)/q, (q-y)H/(q v_1(e))) - H/(q c_1(y))) for every unit class e mod y, 2 <= y < q."
+      - "At an essential hole and unit j mod M use e=j^{-1} and R as in THM_W16B_ESSENTIAL_HOLE_FLOOR. The component around j/M has width ≥R(e)+R(−e), with equality on [M−1] ∪ {M+1} for even M≥4."
+      - "For M≥2, n≥2, u_n(M)≤p_{ω(M)+n−1} and φ(M)/M≥1/(ω(M)+1)."
+    status: audited
+    source: "Wave 16B blueprint_phase3.md Steps 50-53, 56 + Wave 21A cross-audit."
 
 counterexamples:
   - id: EX_CONSEC
@@ -1001,18 +1129,144 @@ counterexamples:
     definition: "Wave 17A blueprint.md Steps 3–5. For 2<C<3 and 0<ε<min(1/2,C−2), overwrite the half profile on (0,2)×G (zero elsewhere) by 1 on (2−ε,2+ε)×(1+2G)."
     properties:
       - "Passes the forest laws, factors mod 2, mixed strip saturation on every slice. Has |S_1|=ε(1/2−μΩ)>0 for 0<η<1/4."
-      - "Mass 1+3ε/4, above the cap. Even conditional means do not approach 1."
+      - "Mass 1+3ε/4, above the cap. Even conditional means do not approach 1. Audited in Wave 18B."
 
   - id: EX_W17_AVERAGE
     kind: profinite_function
     definition: "Wave 17A blueprint.md Steps 6–8. C=7/3, indicator of (0,C)×G minus open holes of radius 1/1000 at 3/20 and 17/20 on all residues, 3/10 on odds and 21/20,19/10 on evens."
     properties:
       - "Passes Band 0 and primitive Band 1 and 2 forests. Haar mean fails Band 1 and free HW on open regions. Odd mean fails free HW."
-      - "Both strip sides full for ε=1/100. Mass above 1."
+      - "Both strip sides full for ε=1/100. Mass above 1. Audited in Wave 18B."
 
   - id: EX_W17_MOD4
     kind: profinite_function
     definition: "Wave 17A blueprint.md Step 9. On (0,7/3) take 1 except for zeros on even residues within 1/1000 of 17/20 and on nonzero residues mod 4 within 2/1000 of 17/10."
     properties:
       - "Passes Band 0 and all primitive Band 1 and 2 forest tests. The Haar mean has Band 0 sum 3/4 throughout the lower open interval."
-      - "Full strip for ε=1/100, above the mass cap."
+      - "Full strip for ε=1/100, above the mass cap. Audited in Wave 18B."
+
+  - id: EX_W15A_MANY_BLOCKS
+    kind: family
+    definition: "Wave 15A blueprint_phase2.md Steps 9–16. Use Phase 1 Step 4 compressed divisor cover with U(n)=n. Split remaining labels evenly across floor(sqrt(log₂ n)) consecutive blocks starting at n^14+j n³+j² n⁶+1, j starting at 1."
+    properties:
+      - "Satisfies prime and quotient fiber lower laws at g=1, has audited B_T=o(1) but B₃→∞ even from distinct winning centers after any o(n) deletions."
+      - "Additive energy o(n³), Π₂=o(n), Π₃=o(n²). No positive-density small-doubling subset. Constant positive avoidance at 1003/(1000n)."
+
+  - id: EX_W15A_QUADRATIC
+    kind: family
+    definition: "Wave 15A blueprint_phase2.md Steps 37–42. For primes p≡1 mod 4 take n=p−1 and speeds i(i+p), 1≤i≤n."
+    properties:
+      - "Π₃≫n² even with all three pair capacities, Π₂=o(n), B_T=o(1), liminf B₃>1/1000, S_1(h)≥floor(n/h)."
+      - "Energy n^(2+o(1)), o(n) labels per dilated interval of length n^α for fixed 1≤α<2. A nonsquare modulo p gives clearance ≥2/p."
+      - "At p=13,17 every H≤Kn, so actual s=0. The all-label distinct-center-only auxiliary sweep gives positive-part >2/5 at 17 and negative net aaa excess at both primes."
+
+  - id: EX_W14C_SPLIT_CELLS
+    kind: finite_family
+    definition: "Ternary flip cell Y_V(5,1;1,3) (letters {1,2,3}) for V = {1,3,4,7}, {1,3,4,5}, {1,4,5,7}, {3,4,5,7}; flip word (3,2,3,1,3,2,3,3)."
+    properties:
+      - "{1,3,4,7}: flip component has 77 of 85 states and rotation interval [16/45, 23/45]; binary words (1) at t=1/5 and (2) at t=2/5 are one-state components with no directed path to or from it"
+      - "{1,3,4,5}: flip component 26 of 31 states, interval [9/25, 14/25]; binary word (3,2,2,2,2) at t=11/25 lies in another component, no path either way"
+      - "{1,4,5,7}: one component of 202 states, interval [7/25, 23/45], contains the binary word (1,1,2,2,1,2,2) at t=11/35"
+      - "{3,4,5,7}: one component of 48 states, interval [9/25, 23/45], no binary word in the cell; binary words exist in cell a=0"
+      - "Kills universal compression of the flip word inside its irreducible component or inside its cell"
+
+  - id: EX_W14C_EVADERS
+    kind: family
+    definition: "U_k = {2,...,k+1} and V*_k = {2,...,k} u {2k+2}, k >= 3."
+    properties:
+      - "Neither contains 1; N_b >= floor((k+1)/b) for all 2 <= b <= k+1, so no palette base of THM_W13A_PALETTE applies"
+      - "No time t0 meets the flip hypothesis of THM_W13B_FLIP_RAMP at clearance 1/(k+1); 2^(r+1) > k+1"
+      - "U_k is the only palette-evading k-subset of [k+1] for all k >= 3 (omitting x >= 2 triggers P_x)"
+      - "Both are linearly lonely: U_k at t = 1/(k+3) with clearance 2/(k+3), V*_k at t = 3/(4(k+1))"
+      - "Checked exactly for 3 <= k <= 40"
+
+  - id: EX_W14C_BALANCED_JUMP
+    kind: finite_tuple
+    definition: "V = {1,3,5}, (q,p,a,m) = (4,1,1,3), periodic increment word (1,1,1,3,3,3)."
+    properties:
+      - "Speed 3 has gap indices 0,1,1,2,1,1 (it jumps) with integral mean 1"
+      - "All mean gap indices are integral and t = 1/2 is 1/4-lonely"
+      - "Shows integral mean indices are strictly weaker than jump-freeness"
+
+  - id: EX_W17B_RAND_QUAD
+    kind: family
+    definition: "Uniformly random n-subset V of I=(floor(M/2),M], M=floor(10^(-7)*n^2), n large."
+    properties:
+      - "With probability 1−o(1): gcd(V)=1, p_{1000n/1003}(V)=e^(−2006/1000)+o(1)>1/10, Π₂=o(n), B_T=o(1), E(V)≤n² log n."
+      - "With probability 1−o(1): satisfies THM_PRIME_FIBERS and THM_W15A_MULTISCALE prime-fiber laws at g=1 (with Z₁=S₁)."
+      - "With probability 1−o(1) positive-part capped surplus exceeds 3/5 by support concentration, Wave 19A Steps 14–15."
+      - "With probability 1−o(1): signed excess Σ±₃(V) ≤ o(1) < 2/5, killed by THM_W17B_SIGNED_SURPLUS."
+
+  - id: EX_W17B_MOMENT_LP
+    kind: finite_tuple
+    definition: "Exact 3-point nonnegative integer distributions on {1,2,7} and {0,1,4} matching E[X]=x=2509/1500 and E[(X)_2]=x^2=6295081/2250000."
+    properties:
+      - "{1,2,7}: all weights strictly positive, p_0=0, E[C_5(X)]=22876567/2250000 > 10 > x^3 + 2/5."
+      - "{0,1,4}: p_4=x^2/12, p_1=x-4p_4, p_0=1-p_1-p_4 > 0, E[C_5(X)]=2x^2 > 559/100 > x^3 + 2/5."
+      - "Tests the distributional C₅ bound only. Neither witness claims a realization by speeds."
+
+  - id: EX_W19A_ARITY_TEN
+    kind: family
+    definition: "Wave 19A Step 41. For n≥27, L=10^9 n, M=(5L−1)n−25L use M+[n], coefficients +L at offsets 1..5, −L at n−4..n−1 and 1−L at n, zero elsewhere."
+    properties:
+      - "M>4Ln and the relation is primitive of height L."
+      - "Coefficient sum 1 and offset sum −M force a genuine non-affine relation."
+
+  - id: EX_W19A_NEARCUBIC_BLOCKS
+    kind: family
+    definition: "Wave 19A P2 Step 21. Unpadded balanced R=floor(sqrt(log₂ n)) consecutive blocks of total size n starting at n^14+j n³+j² n⁶ for j=1,…,R."
+    properties:
+      - "Single short core with E=n^(3−o(1)) but E=o(n³), excluding any positive-density bounded-doubling subset."
+      - "Separated blocks give positive constant avoidance. This only obstructs a BSG inference from the exponent."
+
+  - id: EX_W18B_Q2_SWAP_FAIL
+    kind: profinite_function
+    definition: "Q=2 test profile at C=7/3, e=1/20: start from 1/2 on (0,2)×G (0 above 2), then set f_0=f_1=0 on (1−e,1−e/2), f_0=f_1=1 on (1−e/2,1), f_0=1 and f_1=0 on (2−2e,2−e), and f_0=0 and f_1=1 on (2−e,2+e)."
+    properties:
+      - "M_0=1, M_1=21/20, M=41/40. L_0+L_1+A_1=e and D_0=e. Band 0 holds by doubling on (1/2,1) and iterating the input scale below 1/2. Two-term doubling itself fails on (1/2−e/2,1/2−e/4)."
+      - "Killed by Band 1 at (y,x)=(23/16,11809/25360) for (b,c)=(0,1) and (1,0), where y−x in (1−e,1−e/2) and y+x in (2−2e,2−e) give score 3/4<1."
+
+  - id: EX_W18B_Q2_SHRINK_FAIL
+    kind: profinite_function
+    definition: "Q=2 test profile at C=7/3, e=1/20, eps=1/200: start from 1/2 on (0,2)×G (0 above 2), set f_0=f_1=1 on (1/2−e/2,1/2)∪(1−e/2,1), f_0=f_1=0 on (1−e,1−e/2)∪(3/2−e,3/2−e/2), f_0=1,f_1=0 on (2−2e,2−e), f_0=0,f_1=1 on (2−e,2), and f_1=1 on (2,2+eps)."
+    properties:
+      - "Has exact mass M_0=1, M_1=201/200, M=401/400=1+eps/2."
+      - "Killed by Band 0 at x=233/320 in (3/4−e/2,3/4−e/4), where 2x in (3/2−e,3/2−e/2) yields sum 1/2<1."
+
+  - id: EX_W18B_Q2_CASCADE_FAIL
+    kind: profinite_function
+    definition: "EX_W18B_Q2_SHRINK_FAIL with f_0=f_1=1 additionally set on (3/4−e/2,3/4−e/4) to repair Band 0 at 2x in (3/2−e,3/2−e/2)."
+    properties:
+      - "Has exact mass M_0=161/160, M_1=809/800, M=807/800."
+      - "Killed by Band 1 at (y,x)=(1931/1600,391/1600) for all primitive (b,c) in {(0,1),(1,0),(1,1)}, where forms (x,y−x,y,y+x,2y−x) take values (1/2,0,1/2,0,0), giving star score 3/4<1."
+
+  - id: EX_W16B_SHIFTED_UNITS
+    kind: family
+    definition: "For even N ≥6: V' is [N-1] with every unit e <= N/2 of Z/N replaced by N+e, k = N, q = N+1. Example N = 12: {2,3,4,6,7,8,9,10,11,13,17}. Wave 16B blueprint_phase3.md Step 58."
+    properties:
+      - "The only essential hole is N. Each removed e divides 2e<N, which remains. Also min V'=2 and H≤3N/2."
+      - "WH≥N/(4(N+1))>1/5, so kWH grows at least linearly. Exact kWH at N=12,30,42 is 42/13,255/31,483/43 respectively."
+      - "At N = 12, 30, 42 the binding pair of the widest component is (2, H)."
+
+  - id: EX_W16B_TWO_SHADOW
+    kind: family
+    definition: "V' = [M-1] u {M+1, M+3} for even M not divisible by 3, with k = M+2, q = M+3. Wave 16B blueprint_phase3.md Step 54."
+    properties:
+      - "q is itself a speed, so the missing-unit criterion in THM_W16B_UNIT_GAP_FLOOR(b) does not apply."
+      - "k*W*H = 3k/(u_3(M)(M - u_3(M))) for 14 <= M <= 100, with u_3(M) <= 9: 6/11, 24/61, 102/217 at M = 40, 70, 100."
+      - "At M = 20 and M = 40 no w has L(V' u {w}) <= 1/q."
+
+  - id: EX_W16B_13_MINUS_6
+    kind: finite_set
+    definition: "V' = [13] minus {6}, k = 13, q = 14. Wave 16B blueprint_phase3.md Step 55."
+    properties:
+      - "k*W*H = 845/1848, equal to the annulus floor at y = 6 with the class of 11."
+      - "Binding pair (12, 11) with r = 5. The only w with L(V' u {w}) <= 1/14 is w = 6."
+      - "Least value of the doubled-mex floor over [k] minus {m}, 2 <= m <= k/2, 5 <= k <= 40."
+
+  - id: EX_W16B_K8_BOX_MIN
+    kind: finite_set
+    definition: "V' = {2, 9, 11, 12, 13, 14, 15}, k = 8, q = 9. Wave 16B blueprint_phase3.md Step 59."
+    properties:
+      - "k*W*H = 60/91, the minimum over all primitive 7-subsets of [1,18]."
+      - "Binding pair (14, 13) with r = 9."

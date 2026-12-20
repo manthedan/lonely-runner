@@ -20,6 +20,40 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "strong-bands/check.py": ([], [
+        "edges, paths, zero anchor coefficients, unequal moduli 50148 35760 2745 17958",
+        "two-slope solves, last selections 3784 130",
+        "independent systems, corrected rows 3856 15424",
+        "divisibility tests, reduced fractions 83150 81432",
+        "majorants, coefficient counts 140 560",
+        "Fejer coefficient checks 2736",
+        "reduced ratio counts 1344",
+    ]),
+    "projected-angles/check.py": ([], [
+        "Steps 1728 1220 532260",
+        "Conditional densities 4096",
+        "Lifted fractions 115584 34577 20224",
+        "Left vertices, selected primes, edge checks 15440 262420 61368",
+    ]),
+    "theta-sieve/check.py": ([], [
+        "Changed variables, forced zeros, fibers 158022 241 756",
+        "Signed changes, coprimality tests 54339 43200",
+        "Radial evaluations 127",
+        "Gaussian duality evaluations 68",
+    ]),
+    "prime-depth/check.py": ([], [
+        "collisions, equality, relabelings 8091 499 32364",
+        "dualities, reduced tests, intermediate sizes 94 5752 34",
+        "linear forms, compatible forms, quotient cells 569 83 3522",
+    ]),
+    "prime-weyl/check.py": ([], [
+        "unit tests (periods, twists, local powers) 50 160200 4450",
+        "Weyl relations, localized norms 36099 2469",
+        "agreement laws, difference tests 40 57789",
+        "covering tests, feasible, corrections needed, sharp 490313 359 6 2",
+        "phase differences, constrained, nontrivial 321904 9376 3920",
+        "segments, single covers, endpoint costs 45072 5808 204",
+    ]),
     "swept-arcs/check.py": ([], [
         "averaged windows, narrow, wide, fractional 11270 5635 5635 6466",
         "mesh patterns, covered, no common, transient, necessary 52360 26782 15342 2144 477",

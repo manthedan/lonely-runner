@@ -9,6 +9,20 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "strong-bands/amplification.md",
+    "strong-bands/arcs.md",
+    "strong-bands/checks.md",
+    "strong-bands/multipliers.md",
+    "strong-bands/sets.md",
+    "prime-depth/depth.md",
+    "prime-depth/digits.md",
+    "prime-weyl/coordinate.md",
+    "prime-weyl/deletion.md",
+    "prime-weyl/frequencies.md",
+    "prime-weyl/mixed.md",
+    "prime-weyl/phases.md",
+    "prime-weyl/twomarks.md",
+    "prime-weyl/visible.md",
     "swept-arcs/levels.md",
     "swept-arcs/mesh.md",
     "planar-density/balance.md",

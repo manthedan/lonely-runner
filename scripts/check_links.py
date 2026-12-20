@@ -9,6 +9,14 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "pivot-count/count.md",
+    "pivot-count/directions.md",
+    "pivot-count/pairing.md",
+    "pivot-count/shift.md",
+    "lifted-planes/checks.md",
+    "lifted-planes/lift.md",
+    "lifted-planes/planes.md",
+    "lifted-planes/sums.md",
     "finite-copies/conditional.md",
     "finite-copies/copies.md",
     "finite-copies/probabilities.md",

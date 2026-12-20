@@ -20,6 +20,15 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "pivot-count/check.py": ([], [
+        "covariance trials, shifts, losses, capped 540 16605 3523 1914",
+        "paired directions, inputs, powers, exceptions, split 1440 2880 2688 960 864",
+        "shift trials, shifts, good, inverses, rank decreases, extra hits 71 3283 2448 14558 2448 865",
+    ]),
+    "lifted-planes/check.py": ([], [
+        "sections, translations, pairs, dependent residue pairs, good triples: 181 33147 72376 9740 143392",
+        "short kernel points, bounded lifts, automatic planes, pairs spanning lines, index tests: 97 12393 5 1296 8",
+    ]),
     "finite-copies/check.py": ([], [
         "multipliers, rescalings, products, constant cases 125 625 15625 25",
         "conditional masks, vanishing, hidden cancellations 4096 520 488",

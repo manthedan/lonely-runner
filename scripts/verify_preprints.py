@@ -20,6 +20,13 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "box-mesh/check.py": ([], [
+        "check_planes 3017 1582 1231 319",
+        "check_masks 330 48 3025",
+        "check_centered 2160 500",
+        "check_averages 348 28120",
+        "check_hits 180 47 14",
+    ]),
     "prime-counts/check.py": ([], [
         "labels, additive energy, square bound 625 1354345 2149789",
         "lowering norms and ordered comparisons 768 3328",

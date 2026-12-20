@@ -20,6 +20,24 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "rational-products/check.py": ([], [
+        "projection (2628, 2628, 76519, 10640)",
+        "walks (17851, 75864, 64225, 19412)",
+        "pieces (3330, 27000, 37800, 101910)",
+        "fibers (60, 17702)",
+    ]),
+    "rectangles/check.py": ([], [
+        "Frequency products, coefficients, fourth moments 23130 1470 12",
+        "Fiber cases, arrays, excess preimages, rectangles, images 162 1162 3156 45460 26428",
+        "Classes, ordered distinct tags, simultaneous choices total and off diagonal 31680 633600 9228715 6694354",
+        "Cost margins, density settings, second comparisons 3200 123410 1541540",
+    ]),
+    "multilinear-rows/check.py": ([], [
+        "Size tests 512 2048 3072 6144 8192 16384",
+        "606 38 3 5 138",
+        "207 1746 585 5166 1962",
+        "21 21 144 1277 861 995 578 14989",
+    ]),
     "divisor-scales/check.py": ([], [
         "transport, squares, unit tests, strictly higher 22798 8851 34862 11924",
         "residual buckets, lists, shifts 4576 2560 80457",

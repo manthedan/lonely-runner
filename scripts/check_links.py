@@ -9,6 +9,22 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "rational-products/checks.md",
+    "rational-products/diagonal.md",
+    "rational-products/ordinary.md",
+    "rational-products/ratios.md",
+    "rational-products/square.md",
+    "rectangles/covers.md",
+    "rectangles/energy.md",
+    "rectangles/finish.md",
+    "rectangles/products.md",
+    "rectangles/systems.md",
+    "rectangles/tags.md",
+    "multilinear-rows/checks.md",
+    "multilinear-rows/forms.md",
+    "multilinear-rows/graph.md",
+    "multilinear-rows/projection.md",
+    "multilinear-rows/rows.md",
     "divisor-scales/count.md",
     "divisor-scales/inputs.md",
     "mixed-neighbors/checks.md",

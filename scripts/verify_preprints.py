@@ -20,6 +20,12 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "middle-band/check.py": ([], [
+        "Blocks (13650, 40950)",
+        "Planes (2000, 374182)",
+        "Triangles (32582, 3729, 8645)",
+        "Recombined gcds [101, 103, 107]",
+    ]),
     "taller-grid/check.py": ([], [
         "Box matches by rank [86, 142, 315, 10]",
         "Sumsets by rank [0, 4, 70, 86]",

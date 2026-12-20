@@ -20,6 +20,22 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "path-sections/check.py": ([], [
+        "projection 49 340 504 4476 288 5352",
+        "cells 5064 582 1214 9 456",
+        "exponents 20421 14364 18045 8796",
+    ]),
+    "pair-criteria/check.py": ([], [
+        "Root observations, ordered pairs, recoveries, dilations 32 23040 3200 1280",
+        "Transports, unitary cocycle, Gram 24840 8280 8280",
+        "Smaller subgroup projections and character tests 6834 6834",
+        "Coverage counts and rational weight tests 64000 9900",
+    ]),
+    "residual-primes/check.py": ([], [
+        "Factor splits and exceptional primes (23024, 9961)",
+        "Prime blocks and surviving pairs (48, 7501)",
+        "Normalizations 89952",
+    ]),
     "reciprocal-factors/check.py": ([], [
         "Fraction classes by rank (7450, 3086)",
         "Scalar counts 14875",

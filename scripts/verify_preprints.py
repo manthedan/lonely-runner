@@ -20,6 +20,41 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "phase-returns/check.py": ([], [
+        "Vector coefficients and positive values 784 783",
+        "Rescaled character sums 1296",
+        "Return tests, matches and factorial moments 102870 11962 27432",
+        "Multiplicity bounds and equalities 6561 2571",
+        "Interval mass tests 1152",
+    ]),
+    "prime-moving/check.py": ([], [
+        "Digits 93844 57119 747216",
+        "Division 44010 280 5445",
+        "Projected coefficients 6480 43 486",
+        "Taylor entries 792",
+    ]),
+    "line-sieve/check.py": ([], [
+        "valuation 192 190 5096",
+        "residues 2160 108 2338",
+        "multiple roots 27",
+        "parameters 55660 13310 10406 37510",
+    ]),
+    "branch-paths/check.py": ([], [
+        "Overlap systems, hits, separated cases 5184 54696 1796",
+        "Lift systems, shared powers, nonintegral translations, projections, nontrivial defects 4096 3232 2104 73728 27657",
+        "Paths, solutions, nontrivial kernels, sharp bounds 7371 58707 7119 1260",
+        "Parameter sets 253",
+    ]),
+    "switched/check.py": ([], [
+        "systems 1584",
+        "lifts 269775",
+        "shared 255147",
+        "negative 149886",
+        "rank 217520",
+        "multiple 25569",
+        "cauchy 4752",
+        "divisors 8966",
+    ]),
     "phase-rigidity/check.py": ([], [
         "Residue maps and output cells 45375 1365",
         "Rows, accepted, equal pullbacks and new marks 699840 1264 646 742",

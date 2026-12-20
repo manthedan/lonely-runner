@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Wave 16B exact replay. Exits 0 iff every check passes. Writes nothing.
+# Wave 16B Phase 1 + Phase 2 exact replay. Exits 0 iff every check passes. Writes nothing.
 set -euo pipefail
 cd "$(dirname "$0")"
 export PYTHONDONTWRITEBYTECODE=1
@@ -10,10 +10,18 @@ python3 -O -B ../native/oracle.py | tail -1
 echo "== 2/4 Wave 16B exact checks (int/Fraction only) =="
 python3 -O -B verify.py
 
-echo "== 3/4 blueprint cap =="
-n=$(wc -l < blueprint.md | tr -d ' ')
-[ "$n" -le 140 ] || { echo "FAIL: blueprint.md has $n lines (> 140)"; exit 1; }
-echo "[PASS] blueprint.md has $n lines (<= 140)"
+echo "== 2b Wave 16B Phase 2 exact checks (int/Fraction only) =="
+python3 -O -B verify_phase2.py
+
+echo "== 3/4 blueprint caps =="
+cap() {
+  local n
+  n=$(wc -l < "$1" | tr -d ' ')
+  [ "$n" -le "$2" ] || { echo "FAIL: $1 has $n lines (> $2)"; exit 1; }
+  echo "[PASS] $1 has $n lines (<= $2)"
+}
+cap blueprint.md 140
+cap blueprint_phase2.md 120
 
 echo "== 4/4 delta cards merge cleanly into the main DAG (in memory, nothing written) =="
 python3 -B - <<'PYEOF'
@@ -43,14 +51,27 @@ def load(path):
 def obj_ids(path):
     return re.findall(r"^\s*- id:\s*(" + ID + r")\s*$", open(path, encoding="utf-8").read(), re.M)
 
-main, new = load("../native/claims.jsonl"), load("delta_claims.jsonl")
-main_obj, new_obj = obj_ids("../native/objects.yaml"), obj_ids("delta_objects.yaml")
-if len(new_obj) != len(set(new_obj)):
-    fail("duplicate object id in delta_objects.yaml")
-clash = (set(new) | set(new_obj)) & (set(main) | set(main_obj)) | (set(new) & set(new_obj))
-if clash:
-    fail("id collision: " + ", ".join(sorted(clash)))
-merged, all_obj = {**main, **new}, set(main_obj) | set(new_obj)
+main, main_obj = load("../native/claims.jsonl"), obj_ids("../native/objects.yaml")
+# The main DAG is live. A delta id already upstream counts as merged (upstream wins); the rest must be new.
+new, new_obj, report = {}, [], []
+PAIRS = (("delta_claims.jsonl", "delta_objects.yaml"), ("delta_phase2_claims.jsonl", "delta_phase2_objects.yaml"))
+for cpath, opath in PAIRS:
+    cards, objs = load(cpath), obj_ids(opath)
+    if len(objs) != len(set(objs)):
+        fail(opath + ": duplicate object id")
+    fresh = {i: c for i, c in cards.items() if i not in main}
+    fresh_obj = [o for o in objs if o not in main_obj]
+    if new.keys() & fresh.keys() or set(new_obj) & set(fresh_obj):
+        fail("id used by two delta files")
+    if (set(fresh) & set(main_obj)) or (set(fresh_obj) & set(main)):
+        fail("claim/object id clash with upstream")
+    new.update(fresh)
+    new_obj += fresh_obj
+    report.append(f"{cpath}: {len(fresh)} new, {len(cards) - len(fresh)} already upstream; "
+                  f"{opath}: {len(fresh_obj)} new, {len(objs) - len(fresh_obj)} already upstream")
+if set(new) & set(new_obj):
+    fail("an id is used by both a claim and an object")
+merged, all_obj = {**new, **main}, set(main_obj) | set(new_obj)
 for cid, c in new.items():
     if set(c) != set(STR) | set(ARR) or c["status"] not in STATUS.get(c["kind"], ()):
         fail(cid + ": bad fields or kind/status")
@@ -83,27 +104,40 @@ while queue:
             queue.append(v)
 if seen != len(merged):
     fail("cycle in merged DAG")
+OBJ = r'(- )?(id|kind|status): [A-Za-z_][A-Za-z0-9_]*'
+for _, opath in PAIRS:
+    # Dependency-free check of the YAML subset used: plain id/kind/status, double-quoted text, no escapes.
+    for n, line in enumerate(open(opath, encoding="utf-8"), 1):
+        t = line.strip()
+        if not t or t.startswith("#") or t in ("objects:", "counterexamples:", "invariants:", "properties:"):
+            continue
+        if not (re.fullmatch(OBJ, t) or re.fullmatch(r'(symbol|definition|source): "[^"\\]*"', t)
+                or re.fullmatch(r'- "[^"\\]*"', t)):
+            fail(f"{opath}:{n}: line outside the checked YAML subset")
 try:
     import yaml
-    groups = yaml.safe_load(open("delta_objects.yaml", encoding="utf-8"))
-    if set(groups) != {"objects", "counterexamples"}:
-        fail("delta_objects.yaml sections")
-    for card in groups["objects"]:
-        if set(card) != {"id", "kind", "symbol", "definition", "invariants", "status", "source"}:
-            fail("object card fields: " + str(card.get("id")))
-        if (card["kind"], card["status"]) != ("proto_definition", "proved_unaudited"):
-            fail("object kind/status: " + card["id"])
-    for card in groups["counterexamples"]:
-        if set(card) != {"id", "kind", "definition", "properties"}:
-            fail("counterexample card fields: " + str(card.get("id")))
-        if card["kind"] not in {"finite_set", "finite_tuple", "finite_family", "family",
-                                "point_process", "profinite_function"}:
-            fail("counterexample kind: " + card["id"])
+    for _, opath in PAIRS:
+        groups = yaml.safe_load(open(opath, encoding="utf-8"))
+        if set(groups) != {"objects", "counterexamples"}:
+            fail(opath + " sections")
+        for card in groups["objects"]:
+            if set(card) != {"id", "kind", "symbol", "definition", "invariants", "status", "source"}:
+                fail("object card fields: " + str(card.get("id")))
+            if (card["kind"], card["status"]) != ("proto_definition", "proved_unaudited"):
+                fail("object kind/status: " + card["id"])
+        for card in groups["counterexamples"]:
+            if set(card) != {"id", "kind", "definition", "properties"}:
+                fail("counterexample card fields: " + str(card.get("id")))
+            if card["kind"] not in {"finite_set", "finite_tuple", "finite_family", "family",
+                                    "point_process", "profinite_function"}:
+                fail("counterexample kind: " + card["id"])
     note = "PyYAML schema check done"
 except ImportError:
-    note = "PyYAML not installed: YAML field schema not checked, ids and references checked by regex"
+    note = "PyYAML not installed: YAML checked by line grammar and id regex only"
+for line in report:
+    print("       " + line)
 print(f"[PASS] merged DAG valid: {len(main)} upstream + {len(new)} new claims, "
-      f"{len(main_obj)} + {len(new_obj)} objects/examples, 0 id collisions, 0 dangling, 0 cycles ({note})")
+      f"{len(main_obj)} + {len(new_obj)} objects/examples, 0 dangling in new cards, 0 cycles ({note})")
 PYEOF
 
 echo "REPRODUCE OK"

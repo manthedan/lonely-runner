@@ -1,0 +1,41 @@
+# Wave 16B Phase 2 delta: two-sided clearance, the family [N-1] u {N+1}, tight ladder.
+# Schema: objects -> {id, kind, symbol, definition, invariants, status, source}; counterexamples -> {id, kind, definition, properties}
+
+objects:
+  - id: OBJ_W16B_TWO_SIDED_CLEARANCE
+    kind: proto_definition
+    symbol: "a(t), b(t), p(N)"
+    definition: "For t in G_d(V'): a(t) = min over v in V' of the fractional part of vt, b(t) = min over v of the fractional part of -vt. p(N) is the least integer at least 2 that is coprime to N."
+    invariants:
+      - "W_d(V') * max V' >= a(t) + b(t) - 2d for every t in G_d(V')."
+      - "At a maximiser a, b >= L(V'), so W_d * max V' >= 2(L(V') - d)."
+      - "At t = c/q with q dividing no speed, a and b are the least and greatest residues of cV' mod q, scaled by 1/q."
+      - "p(N) > m when N = lcm(1..m). For a primorial p_n# it equals p_{n+1}."
+    status: proved_unaudited
+    source: "Wave 16B blueprint_phase2.md Steps 31-33"
+
+counterexamples:
+  - id: EX_W16B_PRIMORIAL
+    kind: family
+    definition: "V'_N = [N-1] u {N+1} for even N >= 4, with k = N+1, q = N+2, d = 1/q. Wave 16B blueprint_phase2.md Steps 34-38."
+    properties:
+      - "L(V'_N) = 1/N. Exactly phi(N) nondegenerate components, one around each j/N, with r = 2 except r = 4 at j = +-1."
+      - "If phi(N) > 2 then k*W*H = 2k^2/((k+1) p (k-1-p)) with p = p(N), between 2/p and 3/p when 4p <= N."
+      - "Values 961/2576 at N = 30 and 44521/232034 at N = 210. Tends to 0 along N = lcm(1..m)."
+      - "Weak killer spectrum at 1/q is {mN : 2m <= p(N)}. Strict spectrum empty."
+      - "V' mod q is every nonzero class except -2, so it contains every unit. Width ceiling p(N-p)."
+
+  - id: EX_W16B_T30_3
+    kind: finite_set
+    definition: "T = [29] u {31, 90}, k = 31, with V' = [29] u {31} and w = 90. Wave 16B blueprint_phase2.md Step 39."
+    properties:
+      - "L(T) = 1/32, so T is tight. Also L([29] u {31,60}) = 1/32 and L([29] u {31,120}) = 4/127."
+      - "90 > 2*31 and the component mediants of G_{1/32}(V') are only 30 and 60."
+      - "In the killer equation A = B = 3 on every nondegenerate component."
+
+  - id: EX_W16B_SHADOW_BOUNCE
+    kind: finite_family
+    definition: "V'_N u {N+p(N)} for N = 12, 30, 60, a k-1 = N+1 element set with q = N+3. Wave 16B blueprint_phase2.md Step 41."
+    properties:
+      - "W*H = (N+p)/(q(N+1)) >= 1/q, from a component with binding pair (1, N+1) and r = 1."
+      - "The class -1 mod q is a missing unit, so THM_W16B_UNIT_GAP_FLOOR applies."

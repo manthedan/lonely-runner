@@ -20,6 +20,11 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "taller-grid/check.py": ([], [
+        "Box matches by rank [86, 142, 315, 10]",
+        "Sumsets by rank [0, 4, 70, 86]",
+        "Cap, election changes, mesh (7200, 408, 7200)",
+    ]),
     "low-directions/check.py": ([], [
         "projection 5835 5835 1113 360 5512 1135",
         "predictions 65042 29020 7002 29020",

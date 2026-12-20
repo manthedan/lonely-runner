@@ -1,4 +1,11 @@
-# Frontier Index · Daniel Dubats · Updated 2026-12-21 (Post-Wave 7C / 17 Lean Packages)
+# Frontier Index · Daniel Dubats · Updated 2026-12-21 (LLM-Native Engine Live!)
+
+## LLM-Native Research Pack (FASTEST START — fetch in 1 command!)
+- `https://raw.githubusercontent.com/manthedan/lonely-runner/research-index/native/PROTOCOL.md` (5 hard anti-grind & oracle-first rules)
+- `https://raw.githubusercontent.com/manthedan/lonely-runner/research-index/native/objects.yaml` (25 canonical objects, proto-definitions & killer counterexamples)
+- `https://raw.githubusercontent.com/manthedan/lonely-runner/research-index/native/claims.jsonl` (44-node machine-readable Implication & Obstruction DAG — ingest entire frontier in ~3k tokens!)
+- `https://raw.githubusercontent.com/manthedan/lonely-runner/research-index/native/query_graph.py` (`--validate --open --barriers --killed --deps <ID>`)
+- `https://raw.githubusercontent.com/manthedan/lonely-runner/research-index/native/oracle.py` (stdlib-only exact `Fraction` adversarial oracle — test any conjectured lemma in <2s!)
 
 ## How agents should use this file
 1. Read on Mac or Yukon with `curl -fsSL https://raw.githubusercontent.com/manthedan/lonely-runner/research-index/FRONTIER_INDEX.md`

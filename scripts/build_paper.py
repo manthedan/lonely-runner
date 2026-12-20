@@ -25,13 +25,12 @@ def typeset(path):
     source = re.sub(r"^```math\n(.*?)\n```$", r"$$\n\1\n$$", source, flags=re.MULTILINE | re.DOTALL)
     source = source.replace("$`", "$").replace("`$", "$")
     title = source.partition("\n")[0].removeprefix("# ")
-    # GitHub resolves links relative to the repository. Keep local references as
-    # text in the standalone PDFs and preserve clickable external references.
-    source = re.sub(r"\[([^\]\n]+)\]\((?!https?://)[^)]+\)", r"*\1*", source)
     source = re.sub(r"\\tag\{([^}]+)\}", r"\\qquad\\text{(\1)}", source)
     source = source.replace(r"\hbox", r"\text")
     body = pypandoc.convert_text(
-        source, "typst", format="markdown", extra_args=["--wrap=none", "--fail-if-warnings"]
+        source, "typst", format="markdown",
+        extra_args=["--wrap=none", "--fail-if-warnings",
+                    "--lua-filter=" + str(Path(__file__).with_name("paper_links.lua"))],
     )
 
     # Pandoc 3.9 uses a few math symbol aliases that differ from Typst's.

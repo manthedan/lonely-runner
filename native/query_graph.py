@@ -1,42 +1,125 @@
 #!/usr/bin/env python3
-"""Query and validate the LLM-native LRC claim/obstruction DAG (stdlib only)."""
+"""Query and validate the LLM-native LRC claim/obstruction DAG (requires PyYAML)."""
 import argparse
 import json
 import pathlib
 import re
-import sys
 from collections import Counter, deque
+
+import yaml
 
 DIR = pathlib.Path(__file__).resolve().parent
 
 
+CLAIM_STATUSES = {
+    "theorem": {"LEAN_VERIFIED", "DRAFT_REPLAYED", "DRAFT_MAIN_REPO",
+                "AUDITED", "DOUBLE_AUDITED", "PROVED_UNAUDITED"},
+    "barrier": {"AUDITED", "DOUBLE_AUDITED", "PROVED_UNAUDITED"},
+    "falsified": {"FALSIFIED"},
+    "open_bridge": {"OPEN"},
+}
+OBJECT_STATUSES = {
+    "core_invariant": {"core"},
+    "proto_definition": {"lean_verified", "audited", "double_audited",
+                         "open_investigation", "proved_unaudited"},
+}
+EXAMPLE_KINDS = {"finite_set", "finite_tuple", "finite_family", "family",
+                 "point_process", "profinite_function"}
+
+
+def unique_mapping(pairs):
+    result = {}
+    for key, value in pairs:
+        if not isinstance(key, str) or key in result:
+            raise ValueError(f"Invalid or duplicate key {key!r}")
+        result[key] = value
+    return result
+
+
+class CardLoader(yaml.SafeLoader):
+    def construct_mapping(self, node, deep=False):
+        return unique_mapping(self.construct_pairs(node, deep=deep))
+
+
+def check_fields(card, strings, arrays):
+    if not isinstance(card, dict) or card.keys() != strings | arrays:
+        raise ValueError(f"Expected fields {sorted(strings | arrays)}")
+    for field in strings:
+        if not isinstance(card[field], str) or not card[field].strip():
+            raise ValueError(f"Expected nonempty string for {field}")
+    for field in arrays:
+        values = card[field]
+        if not isinstance(values, list) or any(not isinstance(v, str) or not v.strip() for v in values):
+            raise ValueError(f"Expected string array for {field}")
+        if len(set(values)) != len(values):
+            raise ValueError(f"Duplicate entries in {field}")
+    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", card["id"]):
+        raise ValueError(f"Invalid ID {card['id']!r}")
+
+
+def check_claim(card):
+    check_fields(card, {"id", "kind", "status", "hypotheses", "conclusion", "source"},
+                 {"depends_on", "killed_by"})
+    if card["status"] not in CLAIM_STATUSES.get(card["kind"], set()):
+        raise ValueError(f"{card['id']}: invalid kind/status")
+
+
 def load_claims():
     claims = {}
-    with open(DIR / "claims.jsonl") as f:
+    with open(DIR / "claims.jsonl", encoding="utf-8") as f:
         for lineno, line in enumerate(f, 1):
-            line = line.strip()
-            if not line:
+            if not line.strip():
                 continue
-            obj = json.loads(line)
-            cid = obj["id"]
-            if cid in claims:
-                raise ValueError(f"Duplicate claim id {cid} at line {lineno}")
-            claims[cid] = obj
+            try:
+                card = json.loads(line, object_pairs_hook=unique_mapping)
+                check_claim(card)
+                cid = card["id"]
+                if cid in claims:
+                    raise ValueError(f"Duplicate claim id {cid}")
+            except ValueError as exc:
+                raise ValueError(f"claims.jsonl:{lineno}: {exc}") from exc
+            claims[cid] = card
+    if not claims:
+        raise ValueError("Empty claim graph")
     return claims
 
 
 def load_object_ids():
+    with open(DIR / "objects.yaml", encoding="utf-8") as f:
+        groups = yaml.load(f, Loader=CardLoader)
+    if not isinstance(groups, dict) or groups.keys() != {"objects", "counterexamples"}:
+        raise ValueError("Expected objects and counterexamples sections")
     ids = set()
-    with open(DIR / "objects.yaml") as f:
-        for line in f:
-            m = re.match(r"^\s*-\s+id:\s*(\S+)", line)
-            if m:
-                ids.add(m.group(1))
+    for section, cards in groups.items():
+        if not isinstance(cards, list):
+            raise ValueError(f"{section} must be a list")
+        for card in cards:
+            if section == "objects":
+                check_fields(card, {"id", "kind", "symbol", "definition", "status", "source"},
+                             {"invariants"})
+                if card["status"] not in OBJECT_STATUSES.get(card["kind"], set()):
+                    raise ValueError(f"{card['id']}: invalid object kind/status")
+            else:
+                check_fields(card, {"id", "kind", "definition"}, {"properties"})
+                if card["kind"] not in EXAMPLE_KINDS:
+                    raise ValueError(f"{card['id']}: invalid counterexample kind")
+            if card["id"] in ids:
+                raise ValueError(f"Duplicate object id {card['id']}")
+            ids.add(card["id"])
     return ids
 
 
 def validate(claims, obj_ids):
-    errors = []
+    errors = [f"Duplicate claim/object ID: {cid}" for cid in claims.keys() & obj_ids]
+    for cid, card in claims.items():
+        try:
+            check_claim(card)
+            if card["id"] != cid:
+                errors.append(f"{cid}: claim key and ID differ")
+        except ValueError as exc:
+            errors.append(f"{cid}: {exc}")
+    if errors:
+        return errors
     for cid, c in claims.items():
         for dep in c.get("depends_on", []):
             if dep not in claims:
@@ -88,17 +171,19 @@ def main():
     p.add_argument("--deps", metavar="CLAIM_ID")
     args = p.parse_args()
 
-    claims = load_claims()
-    obj_ids = load_object_ids()
-
-    if args.validate or not any([args.summary, args.open, args.killed, args.barriers, args.deps]):
-        errs = validate(claims, obj_ids)
-        if errs:
-            for e in errs:
-                print("ERROR:", e, file=sys.stderr)
-            sys.exit(1)
+    try:
+        claims = load_claims()
+        obj_ids = load_object_ids()
+    except (OSError, ValueError, yaml.YAMLError) as exc:
+        p.error(str(exc))
+    errors = validate(claims, obj_ids)
+    if errors:
+        p.error("\n".join(errors))
+    if args.deps and args.deps not in claims:
+        p.error(f"Unknown claim id: {args.deps}")
+    if args.validate or args.summary or not any([args.open, args.killed, args.barriers, args.deps]):
         counts = Counter(c["status"] for c in claims.values())
-        print(f"DAG VALID: {len(claims)} claims, {len(obj_ids)} objects/counterexamples | {dict(counts)}")
+        print(f"DAG VALID: {len(claims)} claims, {len(obj_ids)} objects/counterexamples, 0 dangling references, 0 cycles | {dict(counts)}")
 
     if args.open:
         print("\n=== OPEN BRIDGES ===")

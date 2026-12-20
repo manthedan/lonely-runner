@@ -4,6 +4,7 @@
 
 ## Fetch in 1 command (Mac or Yukon)
 ```bash
+python3 -m pip install PyYAML  # in a virtual environment, for DAG validation
 BASE=https://raw.githubusercontent.com/manthedan/lonely-runner/main/native
 for f in PROTOCOL.md objects.yaml claims.jsonl query_graph.py oracle.py lint_repo.py; do curl -fsSL "$BASE/$f" -o "$f"; done
 python3 query_graph.py --validate --open
@@ -33,3 +34,9 @@ python3 oracle.py
    Escalate winning breakthrough threads in place (preserving warm context) while fresh cross-model threads audit only the compact `blueprint.md`. Merge audited deltas straight into `main/native/` and verify with `python3 native/lint_repo.py`.
 9. **Explicit Stop-and-Pivot Trigger:**
    If your best achievable result is an incremental constant tweak inside a known framework, **STOP**, prove the sharp obstruction/ceiling (`BARRIER` / `FALSIFIED` card), and name the new object required to bypass it.
+
+## Card conventions
+
+Use the fields and kind/status pairs enforced by `query_graph.py`. Every object requires a source. Every claim requires both reference lists. An empty `killed_by` means no separate witness card is registered. Use `depends_on` for supporting claims and record motivation in the source or hypotheses.
+
+The linter checks that breakthrough subdirectories use a theorem card ID. Reviewers verify which open bridge the theorem closes. For the extended regression tests install `markdown-it-py==3.0.0` alongside PyYAML and run `python3 -OB native/test_regressions.py`.

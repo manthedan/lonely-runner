@@ -7,6 +7,8 @@ Enforces:
   3. native/claims.jsonl + native/objects.yaml pass DAG validation (0 dangling edges, 0 cycles).
   4. native/oracle.py passes all exact-arithmetic adversarial checks.
 """
+import hashlib
+import json
 import pathlib
 import subprocess
 import sys
@@ -14,22 +16,36 @@ import sys
 NATIVE_DIR = pathlib.Path(__file__).resolve().parent
 REPO_ROOT = NATIVE_DIR.parent
 MAX_README_LINES = 160
-APPROVED_EXTRA_DIRS = {"native", "breakthroughs", ".git", ".github"}
+APPROVED_EXTRA_DIRS = {"native", "breakthroughs", ".github"}
+LOCAL_DIRS = {".git", ".lake", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache", "build", "dist"}
+# Frozen archive at cb98f6d. Adding a name to the file must not authorize it.
+LEGACY_SHA256 = "a71f45abcf1a5205434a883a53805bd4e689ad0bef0491538e7b4b134b9212ce"
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=REPO_ROOT, text=True)
+
+
+def sparse_omission(name):
+    return (REPO_ROOT / ".git").exists() and git("ls-files", "-t", "--", name).startswith("S ")
 
 
 def check_readme(errors):
     readme = REPO_ROOT / "README.md"
-    if not readme.exists():
+    if readme.is_file():
+        lines = readme.read_text(encoding="utf-8").splitlines()
+    elif sparse_omission("README.md"):
+        lines = git("show", ":README.md").splitlines()
+    else:
         errors.append("Missing README.md at repository root")
         return 0
-    lines = readme.read_text(encoding="utf-8").splitlines()
     if len(lines) > MAX_README_LINES:
         errors.append(
             f"README.md has {len(lines)} lines (max {MAX_README_LINES}). "
             "Put historical entries in CATALOG.md and typed claims in native/claims.jsonl."
         )
     catalog = REPO_ROOT / "CATALOG.md"
-    if not catalog.exists():
+    if not catalog.is_file() and not sparse_omission("CATALOG.md"):
         errors.append("Missing CATALOG.md (historical preprint index).")
     return len(lines)
 
@@ -39,24 +55,18 @@ def check_top_level_dirs(errors):
     if not legacy_file.exists():
         errors.append("Missing native/legacy_dirs.txt allowlist.")
         return 0
-    allowed = {
-        line.strip()
-        for line in legacy_file.read_text(encoding="utf-8").splitlines()
-        if line.strip()
-    } | APPROVED_EXTRA_DIRS
+    legacy = legacy_file.read_text(encoding="utf-8")
+    if hashlib.sha256(legacy.encode()).hexdigest() != LEGACY_SHA256:
+        errors.append("Unauthorized change to the frozen legacy_dirs.txt allowlist")
+    allowed = set(legacy.splitlines()) | APPROVED_EXTRA_DIRS
 
-    # Use git ls-tree if inside a git repo (works even with sparse-checkout!), else filesystem
-    git_dir = REPO_ROOT / ".git"
-    dirs = set()
-    if git_dir.exists():
-        out = subprocess.check_output(
-            ["git", "-C", str(REPO_ROOT), "ls-tree", "-d", "--name-only", "HEAD"],
-            text=True,
-        )
-        dirs.update(line.strip() for line in out.splitlines() if line.strip())
-    for p in REPO_ROOT.iterdir():
-        if p.is_dir():
-            dirs.add(p.name)
+    dirs = {p.name for p in REPO_ROOT.iterdir() if p.is_dir() and p.name not in LOCAL_DIRS}
+    if (REPO_ROOT / ".git").exists():
+        dirs.update(filter(None, git("ls-tree", "-dz", "--name-only", "HEAD").split("\0")))
+        staged = git("ls-files", "--cached", "-z").split("\0")
+        dirs.update(name.split("/", 1)[0] for name in staged if "/" in name)
+        if git("diff", "--cached", "--name-only", "--", "native/legacy_dirs.txt"):
+            errors.append("Unauthorized staged change to legacy_dirs.txt")
 
     unauthorized = sorted(d for d in dirs if d not in allowed)
     if unauthorized:
@@ -66,6 +76,22 @@ def check_top_level_dirs(errors):
             "and typed cards in native/claims.jsonl (or breakthroughs/ only when an OPEN_BRIDGE falls)."
         )
     return len(dirs)
+
+
+def check_research_layout(errors):
+    for path in (NATIVE_DIR / "blueprints").rglob("*.md"):
+        if path.name != "README.md" and len(path.read_text(encoding="utf-8").splitlines()) > 150:
+            errors.append(f"Blueprint exceeds 150 lines: {path.name}")
+
+    # A matching theorem is necessary. Reviewers still check the proof of closure.
+    root = REPO_ROOT / "breakthroughs"
+    if root.is_dir():
+        with open(NATIVE_DIR / "claims.jsonl", encoding="utf-8") as stream:
+            cards = [json.loads(line) for line in stream if line.strip()]
+        theorems = {c["id"] for c in cards if c["kind"] == "theorem"}
+        for path in root.iterdir():
+            if path.is_dir() and path.name not in theorems:
+                errors.append(f"Unregistered breakthrough (expected theorem ID): {path.name}")
 
 
 def check_subcommand(script_name, args, errors):
@@ -80,6 +106,8 @@ def main():
     readme_lines = check_readme(errors)
     n_dirs = check_top_level_dirs(errors)
     check_subcommand("query_graph.py", ["--validate"], errors)
+    if not errors:
+        check_research_layout(errors)
     check_subcommand("oracle.py", [], errors)
 
     if errors:

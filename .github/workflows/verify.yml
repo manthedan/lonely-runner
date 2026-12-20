@@ -10,6 +10,33 @@ permissions:
   contents: read
 
 jobs:
+  native:
+    name: Validate repository layout, claim DAG and exact oracle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout: |
+            native
+            scripts
+            .github
+            breakthroughs
+      - name: Check frozen directory allowlist
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
+        run: git diff --exit-code "$BASE" HEAD -- native/legacy_dirs.txt
+      - name: Check native cards and run exact regression suite
+        run: |
+          python3 -m venv "$RUNNER_TEMP/native"
+          source "$RUNNER_TEMP/native/bin/activate"
+          python3 -m pip install PyYAML==6.0.2 markdown-it-py==3.0.0
+          python3 -IB native/lint_repo.py
+          python3 -IOB native/oracle.py
+          python3 -OB native/test_regressions.py
+
   asymptotic-gains:
     name: Replay the asymptotic calculation (${{ matrix.directory }})
     strategy:

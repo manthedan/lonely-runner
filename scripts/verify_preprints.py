@@ -6560,8 +6560,13 @@ CHECKS = {
 
 def check_output(name, output):
     lines = output.splitlines()
-    for expected in CHECKS[name][1]:
-        if not any(line == expected or line.startswith(expected + " ") for line in lines):
+    # Consume one output per registration. Match more specific prefixes first.
+    for expected in sorted(CHECKS[name][1], key=len, reverse=True):
+        for index, line in enumerate(lines):
+            if line == expected or line.startswith(expected + " "):
+                lines.pop(index)
+                break
+        else:
             raise SystemExit(f"{name}: missing result: {expected}")
     if name == "coprime-thirds/extrema.cpp":
         counts = re.findall(r" examples=(\d+) ", output)

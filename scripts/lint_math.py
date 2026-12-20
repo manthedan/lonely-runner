@@ -28,6 +28,8 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
+from markdown_it import MarkdownIt
+
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".git", ".lake", "node_modules", ".venv", "__pycache__"}
 
@@ -218,6 +220,7 @@ FENCE = re.compile(r"^((?: {0,3}>)* {0,3})(`{3,}|~{3,})(.*)$")
 
 def blocks(lines: list[str]):
     """Yield half-open line ranges. Only a matching fence can end a block."""
+    code_lines = None
     i = 0
     while i < len(lines):
         match = FENCE.match(lines[i])
@@ -236,7 +239,14 @@ def blocks(lines: list[str]):
                 yield "unclosed", i, len(lines)
                 return
         elif lines[i].startswith(("    ", "\t")):
-            yield "code", i, i + 1
+            # Four spaces can also be prose inside a list or a paragraph.
+            if code_lines is None:
+                code_lines = {
+                    n for token in MarkdownIt().parse("\n".join(lines))
+                    if token.type in ("code_block", "fence") and token.map
+                    for n in range(*token.map)
+                }
+            yield "code" if i in code_lines else "text", i, i + 1
             i += 1
         elif lines[i].strip() == "$$":
             j = i + 1
@@ -495,16 +505,16 @@ def render_github_markdown(text: str, token: str | None) -> str:
 def validate_github_api(files: list[Path]) -> list[str]:
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     issues: list[str] = []
+    # A full run has thousands of pages. Budget 900 starts/hour in CI.
+    interval = 4.0 if len(files) > 900 and os.environ.get("GITHUB_ACTIONS") else 0.5
     next_start = 0.0
     for path in files:
         rp = relpath(path)
         text = path.read_text(encoding="utf-8")
-        # Render each document separately. At two POSTs per second even a
-        # fast runner leaves headroom under GitHub's per-endpoint limit.
         remaining = next_start - time.monotonic()
         if remaining > 0:
             time.sleep(remaining)
-        next_start = time.monotonic() + 0.5
+        next_start = time.monotonic() + interval
         try:
             rendered = render_github_markdown(text, token)
         except urllib.error.HTTPError as exc:

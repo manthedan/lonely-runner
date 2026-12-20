@@ -2791,16 +2791,26 @@ def page_links(parser, page, anchors):
                 raise SystemExit(f"{where}: missing or outside repository")
             if target.is_dir() and (target / "README.md").is_file():
                 target /= "README.md"
-            label = children[j + 1].content if token.type == "link_open" else None
+            label = None
+            if token.type == "link_open":
+                parts = []
+                for child in children[j + 1:]:
+                    if child.type == "link_close":
+                        break
+                    if child.type in ("text", "code_inline", "image"):
+                        parts.append(child.content)
+                label = "".join(parts)
             in_table = blocks[i - 1].type == "td_open"
             yield where, target, unquote(url.fragment), label, in_table
 
 
 def preprint_directories():
+    archive = set((ROOT / "native/legacy_dirs.txt").read_text(encoding="utf-8").splitlines())
+    archive -= {"native", "scripts", "tests", "gain55-preprint"}
     return [
         path.parent
         for path in ROOT.glob("*/README.md")
-        if not path.parent.name.startswith(".") and path.parent.name != "gain55-preprint"
+        if path.parent.name in archive and not path.parent.name.startswith(".")
     ]
 
 

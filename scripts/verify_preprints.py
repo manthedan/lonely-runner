@@ -20,6 +20,51 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "fixed-margin/check.py": ([], [
+        "branches 9801 156816 1452",
+        "lifts 3270 6268 9810 1947",
+        "common 10840 211958 4066",
+        "entropy 648 18",
+        "paths 14148 48637 74448",
+    ]),
+    "relative-heights/check.py": ([], [
+        "center pairs, overlaps, exact hits 6364 4614 210",
+        "deletions, grids, tested moduli 2448 10277 181764",
+        "Cauchy products, scale identities 4096 3927",
+        "exponents, old alpha, high nu, path tests, max length 5089 590 1192 149123 118",
+    ]),
+    "denominators/check_bounds.py": ([], [
+        "mesh, high and low ell, large s in low ell 599272 549491 49781 11159",
+        "two residue ranges and two plane ranges 361018 238254 21527 28254",
+    ]),
+    "denominators/check_directions.py": ([], [
+        "numerators no_unit kernels shifted 9450 42 1320 66198",
+        "indices coprime cross extra_content 990 475 24320 6460",
+    ]),
+    "denominators/check_packing.py": ([], [
+        "arbitrary subsets, shifted coefficients 2059 25515",
+        "orthogonality sums, principal and vanishing lags 2286 5878 11780",
+        "CRT chains, restrictions, shared moduli 7560 22680 960",
+    ]),
+    "peak-cubics/check_bridge.py": ([], [
+        "bridge coefficients, populated, repeated 192 59 576",
+    ]),
+    "peak-cubics/check_centers.py": ([], [
+        "tent counts, center cutoffs 47376 21168",
+        "modular checks, zero cases 59586 2592",
+        "overlap cases, unequal numerators 14032 408064",
+        "two-list images, third-list covers 6144 301056",
+        "level exclusions, forced ties, strip parameters 1620 340 8597",
+    ]),
+    "peak-cubics/check_interior.py": ([], [
+        "shift comparisons, shared prime, local tests, small losses 218415 93078 62298 368",
+        "mask polynomials, coefficients, with negatives 1020 32140 930",
+        "projection pairs, branches 300 29884",
+    ]),
+    "peak-cubics/check_refinement.py": ([], [
+        "forms, integrated cells, refined cells, witnesses 46 2346 8947 13577",
+        "divisor tests, equal slopes, areas 234306 8896 563808",
+    ]),
     "prime-weights/check.py": ([], [
         "projection sites and compressions 4031 2091",
         "geometric comparisons and masks 4096 3069",

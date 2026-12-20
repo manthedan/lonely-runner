@@ -20,6 +20,21 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "assigned-bins/check_bins.py": ([], [
+        "paths 1920 3840 5376 3252",
+        "lists 4688 1003 1071 31",
+        "witnesses 27 11607 27 27",
+        "margins 20601 121135 4611 3",
+    ]),
+    "cycle-denominators/check.py": ([], [
+        "matches 35604 4024 3452 572 31580",
+        "resonances {'total': 56044, 'unique': 51212, 'different': 17444, 'cross': 23000, 'both': 4988, 'one': 24024, 'same_match': 2136, 'zero': 11488, 'same_zero': 3472}",
+        "right 110400 1379 1379 720",
+        "exponents 375 15375 19880 119805",
+    ]),
+    "slope-removal/check.py": ([], [
+        "{'phase': 17556, 'directions': 236, 'horizontal': 16415, 'exchange': 8892, 'transport': 4224, 'survival': 900}",
+    ]),
     "coherent-labels/check_agreement.py": ([], [
         "grid 2960 2781 480 382 659 167",
         "pairs 180 534 1764 1154 76",

@@ -9,6 +9,17 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "assigned-bins/edges.md",
+    "assigned-bins/lower.md",
+    "assigned-bins/paths.md",
+    "cycle-denominators/legs.md",
+    "cycle-denominators/moments.md",
+    "cycle-denominators/resonance.md",
+    "slope-removal/checks.md",
+    "slope-removal/comparison.md",
+    "slope-removal/exchange.md",
+    "slope-removal/frames.md",
+    "slope-removal/observations.md",
     "coherent-labels/agreement.md",
     "cycle-digits/cycles.md",
     "cycle-digits/degrees.md",

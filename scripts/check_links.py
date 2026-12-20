@@ -9,6 +9,17 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "prime-levels/incidence.md",
+    "prime-levels/orientations.md",
+    "prime-levels/separation.md",
+    "harmonic-projections/arcs.md",
+    "harmonic-projections/boxes.md",
+    "harmonic-projections/checks.md",
+    "harmonic-projections/determinant.md",
+    "harmonic-projections/dilations.md",
+    "harmonic-projections/entropy.md",
+    "harmonic-projections/multipliers.md",
+    "harmonic-projections/setup.md",
     "prime-switch/rows.md",
     "additive-threshold/application.md",
     "additive-threshold/comparison.md",

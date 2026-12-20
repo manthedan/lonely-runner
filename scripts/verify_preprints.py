@@ -20,6 +20,27 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "prime-levels/check.py": ([], [
+        "projection cases, elected hits 702 8036",
+        "orientations, tilted sums 243 18750",
+        "phase moments 392",
+    ]),
+    "harmonic-projections/check_boxes.py": ([], [
+        "Growth tests, extensions, stops: 2146 1068 1078",
+        "Kernel counts, quotient coordinates, tilted lifts: 196 1224 2624",
+        "Determinants with all b, skipped b: 72 72",
+        "Endpoint cases, excess bound: 36 8033/250000000",
+    ]),
+    "harmonic-projections/check_entropy.py": ([], [
+        "Exact spectra: 9900",
+        "Cyclic averages, Jensen terms: 720 5640",
+        "Projection tests, entropy prefixes: 1560 6240",
+    ]),
+    "harmonic-projections/check_ratios.py": ([], [
+        "Energy lifts, products, paths, distinct product pairs: 9200 48400 14641 415",
+        "Signed residues, popular sums, projections: 12288 12840 16",
+        "Ratio sets, first missing steps, greatest depth: 984 522 2",
+    ]),
     "prime-switch/check.py": ([], [
         "row estimates, strict improvements 12288 10240",
         "kernel inequalities, subsets 6400 1024",

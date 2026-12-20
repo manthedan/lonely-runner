@@ -20,6 +20,18 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "phase-prefixes/check.py": ([], [
+        "Cells, kernel checks, real carry corrections 900 13500 121500",
+        "Likelihood tests, strict gains, words 510 438 27136",
+        "Convolution bounds, equalities 684 100",
+        "Permutation and target samples, disclosure outcomes 158323 769",
+    ]),
+    "shifted-strips/check.py": ([], [
+        "Root laws, points 480 6480",
+        "Preimages, retained, negative second numerator 411840 12010 6005",
+        "Equal, transverse, longitudinal, differences 5472 176 6362 6846",
+        "Area tests, rank two, rank one 7500 2840 3130",
+    ]),
     "phase-returns/check.py": ([], [
         "Vector coefficients and positive values 784 783",
         "Rescaled character sums 1296",

@@ -9,6 +9,16 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "finite-siegel/frequency.md",
+    "finite-siegel/lattices.md",
+    "finite-siegel/means.md",
+    "finite-siegel/primes.md",
+    "anchor-lifts/application.md",
+    "anchor-lifts/proof.md",
+    "rigid-normals/checks.md",
+    "rigid-normals/minors.md",
+    "rigid-normals/propagation.md",
+    "rigid-normals/short.md",
     "phase-dilates/checks.md",
     "phase-dilates/growth.md",
     "phase-dilates/hits.md",

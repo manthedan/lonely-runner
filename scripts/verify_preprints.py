@@ -20,6 +20,21 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "finite-siegel/check.py": ([], [
+        "subgroups, character memberships, twists 510 46285 202275",
+        "residue tests, strict bounds, positive detections 2241 1421 1422",
+        "prime index lattices, sections, above half rank 120 1560 660",
+    ]),
+    "anchor-lifts/check.py": ([], [
+        "lift tests, hits, reductions 55352 145946 110160",
+        "rounding, relations, empty, repeated 9740 8320 3504 1886",
+        "direction boxes, candidate labels 234 7458",
+        "basis tests, integral coordinates, on axis 555841 176079 17745",
+    ]),
+    "rigid-normals/check.py": ([], [
+        "Triples, positions and nontrivial gcd reductions 7995 23985 6571",
+        "Certificates, groups, modular tests, singular minors, failures 400 20 5200 2271 1813",
+    ]),
     "phase-dilates/check.py": ([], [
         "Growth and box sums 648 3480 505",
         "Fourier identity and equality at the diagonal bound 2960 239",

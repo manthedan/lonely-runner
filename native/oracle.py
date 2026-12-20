@@ -14492,8 +14492,93 @@ def verify_vertical_tilt():
     return _verify_vertical_local(), _verify_vertical_sieve(), _verify_vertical_force()
 
 
+def verify_effective_coprime():
+    """Exact diagnostics of the growing-pivot and sparse-digit argument."""
+    from fractions import Fraction as Q
+    from itertools import product,combinations
+    from math import gcd,prod
+    from collections import Counter
+
+    expansions=0
+    for n in (24,35,63,80):
+        # Schur triples, all edge weights 1/2 and pair load at most one.
+        rows=[(x,y,x+y) for x in range(1,n) for y in range(x+1,n-x+1)]
+        pair=Counter(pair for row in rows for pair in combinations(row,2))
+        _check(max(pair.values())<=2,"Schur pair cap")
+        for init in (1,2,n//2,n):
+            seen={init}
+            degree=min(sum(x in r for r in rows) for x in seen)
+            while len(seen)<=n//8:
+                exits={}
+                for row in rows:
+                    if len(seen.intersection(row))!=1:continue
+                    u,v=set(row)-seen
+                    for y,z in ((u,v),(v,u)):
+                        exits.setdefault(y,set()).add(z)
+                y,targets=max(exits.items(),key=lambda yz:len(yz[1]))
+                # For each captured row at most 2|seen| incident edges lost.
+                _check(len(targets)*n>=len(seen)*(degree-2*len(seen)),"pivot expansion")
+                seen.update(targets)
+                seen.add(y)
+                degree=min(sum(x in r for r in rows) for x in seen)
+                expansions+=1
+
+    folds=digits=0
+    for a,b in product(range(-2,3),repeat=2):
+        C=((1,0),(0,1),(a,b))
+        for r,s in product(range(-1,2),repeat=2):
+            # An ambient lifted difference in E, rounded into E cap Z^3.
+            z=(Q(r)+Q(1,1000),Q(s)-Q(2,1000))
+            v=tuple(u*z[0]+w*z[1] for u,w in C)
+            k=tuple(round(x) for x in v)
+            _check(k[2]==a*k[0]+b*k[1],"projected close lifts")
+            folds+=1
+        for ds in ((2,3),(3,4),(2,3,5),(3,5)):
+            raw=((1,0,1),(1,2,-1),(0,1,1))
+            data=[]
+            for row,d in zip(raw,ds):
+                m,n=(sum(x*u[i] for x,u in zip(row,C)) for i in range(2))
+                g=gcd(m,n,d)
+                data.append((m//g,n//g,d//g))
+            L=prod(q for _,_,q in data)
+            f=Counter(tuple((m*i+n*j)%q for m,n,q in data)
+                      for i,j in product(range(L),repeat=2))
+            _check(len(f)==L and set(f.values())=={L},"separated primitive digits")
+            digits+=1
+
+    # Moments on the falling-factorial basis, interpolation at 0,1,2,3.
+    def coefficients(phi):
+        row=[phi(i) for i in range(4)]
+        c=[]
+        for i,fact in enumerate((1,1,2,6)):
+            c.append(Q(row[0],fact))
+            row=[b-a for a,b in zip(row,row[1:])]
+        return c
+    cubics=0
+    for u in (Q(j,37) for j in range(38,75)):
+        c=coefficients(lambda x:(x-1)*((u-1)*x-u*u)**2)
+        _check(c[3]==(u-1)**2 and
+               sum(c[i]*u**i for i in range(4))==-(u-1)*(2-u)*u*u,
+               "conditional cubic")
+        for m in (u,Q(1),Q(0),u/2):
+            f=lambda t:t**3-2*t*t+2*t
+            _check(f(m)<=f(u) and u*u-f(u)==u*(u-1)*(2-u),"cubic gap")
+            cubics+=1
+    _check(coefficients(lambda x:x*(x-2)*(x-3))==[0,2,-2,1],"complement cubic")
+
+    cutoffs=0
+    for x in range(11,81):
+        for d in range(x*(x-1)//2+1):
+            # Ordered triples with at least one edge have at most 6(x−2)d records.
+            T=max(0,(x-2)*(x*(x-1)-6*d))
+            _check(x**3<=20*d*x+3*T,"truncated count")
+            cutoffs+=1
+    return expansions,folds,digits,cubics,cutoffs
+
+
 def run_extended_checks():
     """Long exact replays run by native/test_regressions.py and CI."""
+    _check(verify_effective_coprime()==(30,225,100,148,85225), "finite coprime reduction")
     _check(verify_vertical_tilt() == ((3024,57612,91536,57612),(20,8,1767),(1944,216,1512)), "vertical exclusions and finite certificates")
     _check(verify_affine_pair_trace()==(210,3), "pair recovery on affine layers")
     _check(verify_two_increments(CANONICAL_SETS)==(37908,6138,10198,1626,135,680,15),"two increments totals")

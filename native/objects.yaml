@@ -2226,6 +2226,22 @@ objects:
     status: audited
     source: Wave 29A blueprint.md Steps 4-7. Wave 30A cross-audit.
 
+  - id: OBJ_GROWING_PIVOTS
+    kind: "proto_definition"
+    symbol: "D d_v v = a_v·g, r≤A_j log n"
+    definition: "At stage j maximize the number of represented rows with logarithmically many pivots, a common denominator of log size B, and individual denominators of log size A_j(log n)^2. Include pivot one and every small speed."
+    invariants: ["A triple with one old and one fresh pivot increases individual height by a factor ≤2n","At a stage of small growth the complement admits no dense nonnegative triple family with unit pair loads and coefficients through height n"]
+    status: "double_audited"
+    source: "native/blueprints/THM_EFFECTIVE_COPRIME.md Steps 1–3"
+
+  - id: OBJ_PROJECTED_DIGITS
+    kind: "proto_definition"
+    symbol: "C, M_v, P, q_v"
+    definition: "Use the saturated integral kernel of the stable span of short annihilators on the pivots. Reduce denominators on this lattice before absorbing prime powers that are small or occur frequently."
+    invariants: ["The remaining digit graph has degree below sqrt(n)","Ambient close lifts along the stable kernel control all phase errors without inverting C"]
+    status: "double_audited"
+    source: "native/blueprints/THM_EFFECTIVE_COPRIME.md Steps 4–10"
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set

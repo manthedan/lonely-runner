@@ -9,6 +9,19 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "coherent-labels/agreement.md",
+    "cycle-digits/cycles.md",
+    "cycle-digits/degrees.md",
+    "cycle-digits/moves.md",
+    "cycle-digits/transport.md",
+    "repeated-marks/example.md",
+    "repeated-marks/finite.md",
+    "repeated-marks/matches.md",
+    "repeated-marks/origins.md",
+    "projective-lines/checks.md",
+    "projective-lines/marks.md",
+    "projective-lines/model.md",
+    "projective-lines/triples.md",
     "chart-rigidity/assignments.md",
     "chart-rigidity/comparison.md",
     "chart-rigidity/fragments.md",

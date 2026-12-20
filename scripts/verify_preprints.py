@@ -20,6 +20,29 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "coherent-labels/check_agreement.py": ([], [
+        "grid 2960 2781 480 382 659 167",
+        "pairs 180 534 1764 1154 76",
+        "paths 2880 12960 1368",
+        "margins 2103948 2094309 2089263 137478",
+    ]),
+    "cycle-digits/check.py": ([], [
+        "cycles 3912 1304 3144 30957 54",
+        "groups 43776 3360 3360 10944 13536",
+        "rectangles 43776 298496 1808384 345984",
+        "degrees 44771 32871 12341 861",
+    ]),
+    "repeated-marks/check.py": ([], [
+        "Rooted {'models': 504, 'roots': 6048, '2 matches': 3240, 'reroots': 10584, '1 matches': 2160, 'campbell': 66528, '3 matches': 648}",
+        "Anchors {'patterns': 804, 'entries': 41760, 'scales': 8688, 'origins': 6516}",
+        "Midpoint 5040 1008 210",
+    ]),
+    "projective-lines/check.py": ([], [
+        "real 6364 980 1468",
+        "local 7144 488 9984",
+        "poles 83 2953 14118",
+        "segments 26880 978 20",
+    ]),
     "chart-rigidity/check.py": ([], [
         "increments 466655 4590 306 1535 94249",
         "charts 24 6 14400 [(12, 480), (60, 96)]",

@@ -3882,7 +3882,129 @@ def verify_ray_rounding():
     return edges, scans, pairs
 
 
+def _verify_retained_sample():
+    from collections import Counter
+    from fractions import Fraction as F
+    from itertools import product
+
+    count = sample = pair = 0
+    for n in range(4, 110):
+        for i in range(1, 10):
+            p = F(i, 9 * n)
+            for B in (1, 2, 4):
+                _check(1 - (1 - p / B) ** (n // 2) >= F(i, 36 * B), "batch inclusion")
+                count += 1
+    for B, (n, a) in product(
+        [1, 2],
+        [(4, [1, 2, 3]), (4, [1, 1, 1, 1, 1]), (5, [1, 1, 2, 2, 1]), (4, [3, 3, 3, 3])],
+    ):
+        b = max(max(a), -(-sum(a) // n))
+        c = a + [n * b * B - sum(a)]
+        ns = Counter()
+        for word in product(range(len(c)), repeat=n):
+            w = 1
+            for j in word:
+                w *= c[j]
+            ns[frozenset(word) - {len(a)}] += F(w, sum(c) ** n)
+        alpha = [F(i, b) for i in a]
+        for i, j in product(range(len(a)), repeat=2):
+            _check(
+                sum(q for u, q in ns.items() if i in u and j in u)
+                >= alpha[i] * alpha[j] / (16 * B * B),
+                "pair inclusion",
+            )
+            pair += 1
+        for x in product([0, F(1, 7), 1], repeat=len(a)):
+            Sf = 2 * sum(i * j for i, j in zip(x, alpha)) / n
+            E = F(0)
+            E2 = F(0)
+            for u, q in ns.items():
+                s = F(2, n) * sum(x[j] for j in u)
+                E += q * s
+                E2 += q * s * s
+            _check(
+                E <= Sf / B and E2 <= (Sf / B) ** 2 + 2 * Sf / (B * n), "sample moments"
+            )
+            sample += 1
+    return count, pair, sample
+
+
+def _verify_turnover_profiles():
+    from fractions import Fraction as F
+    from itertools import combinations, pairwise
+    from math import gcd
+
+    def ratio_moments(V, L):
+        # Include every break or change of minimizing speed. Integrate f and f^2 by exact interpolation.
+        den = {2 * u for u in V}
+        for u, v in combinations(V, 2):
+            den.update((u + v, abs(v - u)))
+        knots = sorted({F(i, d) for d in den for i in range(d + 1)})
+        vals = [min(dist_to_int(t * v) for v in V) / L for t in knots]
+        mean = sq = F(0)
+        for (s, t), (a, b) in zip(pairwise(knots), pairwise(vals)):
+            mean += (t - s) * (a + b) / 2
+            sq += (t - s) * (a * a + a * b + b * b) / 3
+        return mean, sq
+
+    profile = exception = small = distinct = 0
+    ratios = []
+    for n in range(1, 8):
+        for V in combinations(range(1, 8), n):
+            L = exact_L(V)[0]
+            k = exact_k_eff(V)
+            m, s = ratio_moments(V, L)
+            eq = n == 1 or (n == 2 and V[1] == 2 * V[0])
+            _check(
+                (2 * k * L == 1) == eq
+                and (m == F(1, 2)) == eq
+                and (s == F(1, 3)) == eq,
+                "small-list equality classification",
+            )
+            _check(
+                2 * k * L >= 1
+                and k >= sum(F(1, i) for i in range(1, n + 1))
+                and m <= F(1, 2)
+                and s <= F(1, 3),
+                "exact bounds",
+            )
+            for x in (F(1, 5), F(1, 2), F(9, 10), F(1)):
+                U = 1 - exact_p_N(V, 1 / (x * L))
+                _check(x <= U <= 2 * k * L * x, "profile bounds")
+                profile += 1
+            exception += int(eq)
+            small += 1
+            if n >= 3:
+                ratios.append((1 / m, V))
+    _check(min(ratios) == (F(21, 10), (1, 2, 3, 4)), "finite upper witness")
+    for V, _ in CANONICAL_SETS.values():
+        _check(
+            exact_k_eff(V) >= sum(F(1, i) for i in range(1, len(V) + 1)),
+            "prime election bound",
+        )
+    for u, v in combinations(range(1, 24), 2):
+        for d in (F(1, 10), F(1, 20), F(1, 3)):
+            # Two distinct groups. Product error by adjacent left and right sums on the difference grid.
+            joint = 4 * d - (1 - exact_p_N((u, v), 1 / d))
+            _check(
+                abs(joint - 4 * d * d) <= 2 * d * gcd(u, v) / v,
+                "cross-group product error",
+            )
+            distinct += 1
+    return small, exception, profile, distinct, min(ratios)[0]
+
+
+def verify_turnover_profiles():
+    result = (_verify_retained_sample(), _verify_turnover_profiles())
+    _check(
+        result[0] == (2862, 150, 1188) and result[1][:4] == (127, 10, 508, 759),
+        "turnover diagnostics counts",
+    )
+    return result
+
+
 def run_all_checks(verbose=True):
+    _check(verify_turnover_profiles()[1][-1] == Fraction(21,10), "Retained intervals and normalized moments")
     _check(exact_p_N([2,13,14,16,17,18,19,20,22,23,29,31], 12) > 0, "Transverse band obstruction")
     _check(verify_band_obstructions_exact() == 70, "Missing band tests")
     _check(verify_prime_fibers_exact() == (8955, 1190, 3570, 59), "PRIME_FIBERS exact replay")

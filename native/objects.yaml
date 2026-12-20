@@ -1125,6 +1125,14 @@ objects:
     status: "double_audited"
     source: "native/blueprints/THM_GAP_MAHLER.md"
 
+  - id: OBJ_RETAINED_SAMPLE
+    kind: "proto_definition"
+    symbol: "U"
+    definition: "For retained fractions α_v with 2Σα_v/N≤A, take N independent draws giving v probability α_v/(N max(1,A/2)) and a dummy all remaining mass. U is the set of distinct nondummy outcomes."
+    invariants: ["At most N labels even before averaging","Two disjoint batches dominate pair weights","Fixed original masks are preserved on sublists"]
+    status: "double_audited"
+    source: "native/blueprints/THM_RETAINED_SIZE.md Steps 1–4"
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set

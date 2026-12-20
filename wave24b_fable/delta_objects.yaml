@@ -1,0 +1,63 @@
+# Wave 24B delta. Merge the two lists into the matching sections of native/objects.yaml.
+objects:
+  - id: OBJ_W24B_LIFT_COST
+    kind: proto_definition
+    symbol: "N_{m,v,d}(s), c_m(v;d), Delta_m(V;d)"
+    definition: "For m>=2 and m not dividing v, g=gcd(v,m): N_{m,v,d}(s)=#{0<=j<m : ||v(s+j)/m||<d}, c_m(v;d)=g*ceil(2dm/g), Delta_m(V;d)=m-sum_{v in V_rem(m)} c_m(v;d)."
+    invariants:
+      - "N = g(ceil(dm/g-theta)+ceil(dm/g+theta)-1) with theta={vs/g}. Its maximum is c_m and its mean is 2dm."
+      - "max(g, 2dm) <= c_m(v;d) < 2dm+g."
+      - "Delta_m(V;d)>0 and L(V_div(m))>=d imply L(V)>=d and mu_d(V) >= (Delta_m/m) mu_d(V_div(m))."
+    status: proved_unaudited
+    source: "Wave 24B wave24b_fable/blueprint.md N3-N5, Steps 03-06"
+
+  - id: OBJ_W24B_LIFT_CLOSURE
+    kind: proto_definition
+    symbol: "Cl_d(Base)"
+    definition: "Least class of finite speed sets containing Base (sets with certified L>=d, e.g. |W|<=1/(2d) or empty) and containing V whenever some m>=2 has Delta_m(V;d)>0 and V_div(m) in the class."
+    invariants:
+      - "Every member has L>=d. Each stage needs |V_rem(m)|<1/(2d) at the fixed level d."
+      - "Contains every set whose p-adic valuation classes have fewer than p/ceil(2dp) elements."
+      - "At d=1/(k+1), trivial base: 342/560 (k=3, H=16), 174/715 (k=4, H=13), 148/792 (k=5, H=12), 0/462 (k=6, H=11) box sets."
+    status: proved_unaudited
+    source: "Wave 24B wave24b_fable/blueprint.md Steps 12-14; verify.py in_closure"
+
+  - id: OBJ_W24B_TRANSFER_PAIRING
+    kind: proto_definition
+    symbol: "T_n, <T_{v'}1_G, T_{m'}1_B>"
+    definition: "T_n h(z)=(1/n)sum_{i<n} h((z+i)/n), the transfer operator of x -> nx on R/Z. The pairing int T_{v'}1_G * T_{m'}1_B with v'=v/gcd(v,m), m'=m/gcd(v,m), B={||y||<d}."
+    invariants:
+      - "Equals mu{t : mt in G, ||vt||<d}, the mass that speed v removes from the lifted good set."
+      - "Lies in [2d floor(v'|I|)/v', 2d ceil(v'|I|)/v'] for an interval G=I. Equals 2d*mu(G) when N*lcm(V_div(m)) | v'."
+      - "The signed part int (T_{v'}1_G - mu(G))(T_{m'}1_B - 2d) is the only term that could pass the majority barrier."
+    status: proved_unaudited
+    source: "Wave 24B wave24b_fable/blueprint.md N6, Steps 15-19, O1"
+
+counterexamples:
+  - id: EX_W24B_AVG_ONLY_3_6_50_77
+    kind: finite_set
+    definition: "{3,6,50,77} (k=4, m=3, V_div={1,2}). Wave 24B blueprint.md Step 21."
+    properties:
+      - "Delta_m(V;1/5)<=0 for every m>=2, so no pointwise lift certificate exists."
+      - "Component-averaged bound 142/1925 > 0. Exact mu{f_V>=1/5} = 1411/9625 and L = 1/3."
+
+  - id: EX_W24B_POINT_ONLY_1_2_5_10
+    kind: finite_set
+    definition: "{1,2,5,10} (k=4, m=5, V_div={1,2}). Wave 24B blueprint.md Steps 08, 21."
+    properties:
+      - "Delta_5(V;1/5) = 5 - 4 = 1, an exact-divisibility lift at r = 2 = floor(k/2)."
+      - "The averaged bound is negative on both components of G_{1/5}({1,2}). Exact mu = 4/25 and L = 1/3."
+
+  - id: EX_W24B_TOWER_6
+    kind: finite_set
+    definition: "{1,2,4,6,12,18} = {1} u 2({1,2} u 3{1,2,3}) (k=6). Wave 24B blueprint.md Step 14."
+    properties:
+      - "Two-stage lift at d=1/7: Delta_2 = 1, then Delta_3 = 1 on {1,2,3,6,9}, trivial base {1,2,3}."
+      - "No single-stage certificate with a trivial base. L = 1/4."
+
+  - id: EX_W24B_RESISTANT_FAMILIES
+    kind: finite_family
+    definition: "[k] (k>=2), U_k={2..k+1} (4<=k<=40), V'_N=[N-1]u{N+1} (even 4<=N<=40), {1,3,4,7}, {1,3,4,5,9}, {1,2,3,4,5,7,12}, EX_SQRT_GRIDS_4x4. Wave 24B blueprint.md profile table, ledger B1-B2."
+    properties:
+      - "Delta_m(V;1/(k+1))<=0 for every m>=2: no single-stage or recursive lift certificate."
+      - "[k] fails the gcd-sum test for m<k, has c_k(1)=2 at m=k, and fails the majority test for m>k. The sqrt grid has d_V(p)=4<8."

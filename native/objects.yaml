@@ -1078,43 +1078,44 @@ objects:
   - id: OBJ_W26B_CONTACT_PATCH
     kind: proto_definition
     symbol: Patch(R,L,sigma,J)
-    definition: Finite simple planar strips in the square of Step 48. Mark separated sites with supporting contact on an active P strip, w in [1/K,K].
-      Impose the twenty radius tests of Step 60, absolute sine >=sigma for local P versus distinct strips, and <=J walls up to radius 10L/sigma with
-      the buffers of Step 62.
+    definition: Finite simple planar strips in the square of Wave 26B P1 Step 48. Mark separated sites with supporting contact on an active P strip, w in
+      [1/K,K]. Impose the twenty radius tests of Step 60, absolute sine >=sigma for local P versus distinct strips, and <=J walls up to radius 10L/sigma
+      with the buffers of Step 62.
     invariants:
-    - Chord graph is trivalent internally, non-frame faces have even degree at least six.
+    - Chord graph is trivalent internally, non-frame faces have even degree at least six. Degree-7 frame faces give total bad degree <=25b+14<=40b (b>=4).
     - A radius J^2+10 hexagonal patch about a marked edge forces a straight progression crossing its forbidden wall.
-    status: proved_unaudited
-    source: Wave 26B blueprint.md Steps 48–66
+    - RCF elimination enumerates m_0 in {1,...,M} and is_P[i] in {0,1} explicitly with closed distance complements of strict bad events.
+    status: audited
+    source: Wave 26B blueprint.md Steps 48-66 | Wave 29A blueprint.md Step 1
   - id: OBJ_W26B_LINE_BAND
     kind: proto_definition
     symbol: B(U,c)
     definition: Minimum sup norm of integral h with h.Uc=0 but U^T h nonzero, infinity if none.
     invariants:
-    - B>=2D gives discrepancy <=100k/D by squared Fejer smoothing.
-    status: proved_unaudited
-    source: Wave 26B blueprint.md Steps 75
+    - B>=2D gives discrepancy <=4k/D<=100k/D by squared Fejer smoothing.
+    status: audited
+    source: Wave 26B blueprint.md Step 75 | Wave 29A blueprint.md Step 1
   # P2 additions
   - id: OBJ_W26B_PROJECTED_BAND
     kind: proto_definition
     symbol: P_H(U)
-    definition: Primitive parts of all nonzero U^T h for integral ||h||_infty <= H. With H=2D-2 the squared Fejer smoothing matches exactly
-      iff no member annihilates c.
+    definition: Primitive parts of all nonzero U^T h for integral ||h||_infty <= H. With H=2D-2 the squared Fejer smoothing matches joint phase laws iff
+      no member annihilates c.
     invariants:
     - Raw image l1 radius H max_{s in {+1,-1}^m} ||Us||_1.
-    - "The maximum primitive norm is a sufficient cutoff. The exact coprime-only minimum is obtained by Steps 7a\u20137f."
-    status: proved_unaudited
-    source: "Wave 26B blueprint_phase2.md Steps 2\u20137f"
+    - The maximum primitive norm is a sufficient cutoff. The exact coprime-only minimum is obtained by Wave 26B P2 Steps 7a-7f (with CRT residue z=1 mod
+      p for p in S' per Wave 29A Step 2).
+    status: audited
+    source: Wave 26B blueprint_phase2.md Steps 2-7f | Wave 29A blueprint.md Step 2
   - id: OBJ_W26B_CONTENT_BUDGET
     kind: proto_definition
     symbol: Delta(W), g_i(W)
-    definition: For saturated dual basis U of Z^n intersect W-perp, Delta=sqrt(det(U^T U)), g_i=gcd of maximal minors containing row i
-      in absolute value.
+    definition: For saturated dual basis U of Z^n intersect W-perp, Delta=sqrt(det(U^T U)), g_i=gcd of maximal minors containing row i in absolute value.
     invariants:
     - g_i equals row content and is at most Delta. On nontrivial parallel classes representing coprime speeds it equals v_i.
     - Each projected extension G has exact multiplicative cost sqrt(det(GG^T))/saturation index.
-    status: proved_unaudited
-    source: "Wave 26B blueprint_phase2.md Steps 8\u201311"
+    status: audited
+    source: Wave 26B blueprint_phase2.md Steps 8-11 | Wave 29A blueprint.md Step 1
   # P2 end
 
   - id: OBJ_GAP_FRAME
@@ -2092,6 +2093,138 @@ objects:
     invariants: ["Horizontal and coefficient marginals unchanged","Every finite truncation absolutely continuous","All denominator-b gates need vertical data only at primes dividing b","Summable raw hit tails uniformly in prescriptions"]
     status: "double_audited"
     source: "native/blueprints/LEM_VERTICAL_TILT.md Steps 1–6"
+
+  - id: OBJ_W26A_MU_IND
+    kind: proto_definition
+    symbol: mu_ind(V), chi_f(G(Z,V))
+    definition: mu_ind(V)=sup of upper densities of S subset Z with (S-S) cap V empty. Equals 1/chi_f(G(Z,V)) and the maximum cycle mean of the de Bruijn
+      graph on V-free binary words of length max V, with weight the appended bit.
+    invariants:
+    - L(V) <= 1/chi_c(G(Z,V)) <= mu_ind(V) <= 1/2, and mu_ind(uV)=mu_ind(V) for every integer u>=1.
+    - Attained by a periodic set. An integer potential h with h(s)+q*w-p<=h(s') on every edge certifies mu_ind<=p/q and bounds every color class density.
+    - mu_ind<=1/omega and mu_ind<=(g-1)/(2g) for odd girth g. mu_ind=1/2 iff L=1/2.
+    status: audited
+    source: Wave 26A wave26a_fable/blueprint.md N1-N2; audited Wave 27B (python3 -OB replay + proof check).
+
+  - id: OBJ_W26A_BALANCED_DENSITY
+    kind: proto_definition
+    symbol: mu^(B)(V), D(V)
+    definition: 'mu^(B)(V)=sup of upper densities of V-free words in {0,1}^Z whose equal-length factors have sums differing by at most B. D(V)=max{d in
+      (0,1/2] : ||v d||>=d for all v in V}, the lonely-runner condition on the diagonal t=d.'
+    invariants:
+    - mu^(1)(V)=D(V)<=L(V)=sup_u D(uV), and mu^(B) increases to mu_ind(V) as B grows.
+    - 'D(V) is the largest feasible point of {(j+1)/(v+1) : v in V, 0<=j<=floor((v-1)/2)} united with {1/2}. D(V)>=1/(max V+1).'
+    - mu^(B)({p,...,q-p})=B/(B+q-p) for 1<=B<=p and q>=max(2p,3p-2).
+    status: audited
+    source: Wave 26A wave26a_fable/blueprint.md N3-N4, Steps 14-25; audited & repaired Wave 27B (v=1 typo fixed, D(4mV) upgraded to all m>=1).
+
+  - id: OBJ_W26A_CIND
+    kind: proto_definition
+    symbol: c_ind
+    definition: 'c_ind=sup{mu_ind(V) : V finite, mu_ind(V)>L(V)}, the least c such that mu_ind(V)>c forces mu_ind(V)=L(V).'
+    invariants:
+    - 14/41 <= c_ind <= 1/2, with gaps at mu_ind=1/3 exactly and above it.
+    - c_ind<1/2 iff some level below bipartite forces mu_ind(V)=L(V). The odd-girth window 1/2-k/(2g)<L<=mu_ind<=1/2-1/(2g) does not decide this. Here g
+      is finite.
+    status: open_investigation
+    source: Wave 26A wave26a_fable/blueprint.md Steps 11-13, O1-O2; Wave 27B audit.
+
+  - id: OBJ_W27B_VALUATION_LATTICE
+    kind: proto_definition
+    symbol: F_a(x), K_p(alpha,beta), r_T
+    definition: For G=Z_S=prod_{p in S} Z_p, the G^x-orbit average F_a(x)=E[f(x,g) | v_S(g)=a] indexed by a in Z_{>=0}^{|S|} with independent geometric
+      coordinates Pr(a_p=j)=(1-1/p)p^{-j} (the product law can be nonatomic). Multiplication by k shifts a->a+v_S(k) with zero loss; difference kernel K_p
+      governs v_p(b+-r). For S={2,3} U T (T subset [5,inf)), r_T=prod_{p in T}(1-1/p).
+    invariants:
+    - Zero 1/2 or 1/3 projection loss under multiplication by primes in S.
+    - Exact kernel K_p(a,b)=delta_{min(a,b)} for a!=b, K_p(k,k)=((p-2)/(p-1))delta_k+sum_{m>=1} p^{-m} delta_{k+m}.
+    - The augmented seven-family dual gives 26/9+r_T/6 when prod_{p in T}(p-2)/(p-1)>=1/2. Its bound crosses 3 iff r_T>2/3.
+    status: audited
+    source: Wave 27B blueprint.md Steps 08-18; verify.py. Wave 30A cross-audit.
+
+  - id: OBJ_W27B_HORBIT_LATTICE
+    kind: proto_definition
+    symbol: H=(1+4Z_2)x(1+3Z_3)
+    definition: H-orbits retain the unit part mod 4 at every finite 2-valuation and mod 3 at every finite 3-valuation. The finite projection in EX_W27B_HORBIT_284
+      forgets these signs at positive valuations and caps the tails.
+    invariants:
+    - Multiplication transports true orbit Haar exactly. In the projection, pool odd 2-adic signs before doubling, negate the 3-unit sign, and account for
+      partial images in the 2-adic tail.
+    - A fixed unit translates 4Z_2 onto only one of the two odd mod-4 classes. For opposite 3-unit signs a-b=-a mod 3.
+    status: audited
+    source: Wave 27B Step 20, corrected and audited in Wave 30A.
+
+  - id: OBJ_W28B_SPARSE_TESTS
+    kind: proto_definition
+    symbol: S,U,rho_*,J,K
+    definition: S is a set of primes at least 5 with product of (1-1/p) at least 4/5. U avoids S, rho_* is the totient product outside S, J=(7/4,9/4), K=(2-5/24,2+5/24).
+      Missing mass means the integral of 1-f over the indicated region.
+    invariants:
+    - For each open subinterval of J, positive odd missing mass in U implies positive missing mass at arbitrarily small total totient loss.
+    - For each open subinterval of K, positive odd missing mass implies positive missing mass at arbitrarily small loss outside S.
+    status: proved_unaudited
+    source: Wave 28B blueprint.md Steps 1–2, 14
+
+  - id: OBJ_W28B_COPRIME_CONTACT
+    kind: proto_definition
+    symbol: M,u,B,R
+    definition: For a free odd denominator q in the central window, M is selected mass coprime to q normalized by n, u is the limiting totient ratio, z
+      counts signed lifts, B=(z-1)_+ and R(v)=B(v)-1_{z(v/2)=0} modulo q.
+    invariants:
+    - The signed fold is summed on coprime sign pairs, preserved by doubling.
+    - Right negative terms with even source j at most D are charged to missing q-j, separately from the odd budget.
+    status: proved_unaudited
+    source: Wave 28B blueprint.md Steps 3–7
+
+  - id: OBJ_W28B_PAIRED_CONTACTS
+    kind: proto_definition
+    symbol: U,r,a,b,A,L,R
+    definition: U avoids S, any set of odd primes with positive avoidance density r. On every open subinterval of J=(7/4,9/4), a positive odd omission density
+      in U implies positive omissions at arbitrarily small totient loss. The right and capped left widths of odd U fullness about 2 are b and a. A=a/b.
+    invariants:
+    - The right telescope retains B(2h) for even h in (D/2,D] by cancelling a_0(h) at h.
+    - L and R are the two budget differences divided by bn. L is needed only when A<1.
+    status: proved_unaudited
+    source: Wave 28B blueprint_phase2.md Steps 1–7
+
+  - id: OBJ_W28B_SCALAR_PATHS
+    kind: proto_definition
+    symbol: G_w(r,A)
+    definition: Integrate over odd cores x with measure dx/2 on (0,1). Use the chain of Step 7 with z_j in [0,1] and adjacent sums at least one. Replace
+      each high-low product by the positive part of the sum of its scalar marginal probabilities minus one, with high probability r. G_w minimizes L+wR
+      in this relaxation.
+    invariants:
+    - State values 0,1-r,r,1 suffice for each chain minimum.
+    - For 1/5<=A<=1/3 the two parity tails sum by a two-step additive recurrence.
+    status: proved_unaudited
+    source: Wave 28B blueprint_phase2.md Steps 7–8 and 11–13
+
+  - id: OBJ_W29A_SMOOTHED_EXCESS
+    kind: proto_definition
+    symbol: A_F(t; r_0, Delta)
+    definition: For finite positive integer speeds F, radius r_0 in (0,1/2), and shift half-width Delta>0, define A_F(t; r_0, Delta) = (2*Delta)^{-1} int_{-Delta}^{Delta}
+      sum_{f in F} 1_{||f(t+x)|| < r_0} dx.
+    invariants:
+    - Mean E[A_F] = 2*r_0*|F|. If A_F(t_0) < 1 - eps then at least an eps fraction of x in [-Delta, Delta] avoids all speeds in F at radius r_0.
+    - For pairwise-coprime F of size <=n/2 with min(F) >= G*v_r, Delta = gamma/(n*v_r), and r_0 = 101/(100n), Fourier Parseval gives Diag <= 20402/(10000*gamma*G)
+      (n cancels) and Off-diag <= (101/100)^2 * |F|^2 / (3*gamma^2*G^4*v_r^2).
+    - Each nonzero harmonic k of speed f has magnitude <=2 r_0 min(1,1/(2 pi |k| f Delta)). Sum the squared minimum over k>=1 by the decreasing integral
+      <=2/(2 pi f Delta). Common frequencies for distinct speeds are jff′, so summing both signs costs at most r_0^2/(3 f^2 f′^2 Delta^2) per ordered pair.
+    status: audited
+    source: Wave 29A blueprint.md Steps 11-14. Wave 30A cross-audit.
+
+  - id: OBJ_W29A_ANISO_COVARIANCE
+    kind: proto_definition
+    symbol: Sigma, Sigma_tilde(U)
+    definition: For a positive definite Gaussian Fourier parameter Sigma (physical covariance Sigma/(2 pi)) on F=W^perp (orthonormal basis U(U^T U)^{-1/2},
+      rows u_i^{on}=(U^T U)^{-1/2} u_i), define the pullback Sigma_tilde = (U^T U)^{-1/2} Sigma (U^T U)^{-1/2} in pivot coordinates of U.
+    invariants:
+    - For every pivot row u_i=e_i, (u_i^{on})^T Sigma u_i^{on} = Sigma_tilde_{ii}.
+    - For every pivot-supported relation h, g = (U^T U)^{-1/2} h satisfies g^T Sigma g = h^T Sigma_tilde h with zero (U^T U) loss.
+    - For m>=2 and E=c^perp, on any rank-(m-1) sublattice L_0 in Z^m intersect c^perp, det(Sigma_tilde|_E^{1/2} L_0)^2 = c_hat^T adj(Sigma_tilde) c_hat
+      * det(L_0)^2 <= m*(delta/(m-1))^{2(m-1)} * det(L_0)^2 whenever sum_{i<=m} sqrt(Sigma_tilde_{ii}) <= delta.
+    status: audited
+    source: Wave 29A blueprint.md Steps 4-7. Wave 30A cross-audit.
 
 counterexamples:
   - id: EX_CONSEC
@@ -3086,3 +3219,115 @@ counterexamples:
     kind: "family"
     definition: "Take the 47 rational slopes of BARRIER_LONG_WINDOW Step 3 with common denominator B and distinct numerators a_i. For G as in Step 5 take e=GB and u_i=Ga_i+1."
     properties: ["58 strict interval extensions","11 use an odd multiple above one","all labels pairwise coprime","ordinary witness 1/4+1/(45e)"]
+
+  - id: EX_W26A_FRAC_GAP_2679
+    kind: finite_set
+    definition: '{2,6,7,9}, with companion {1,3,4,12}. Both reduce mod 15 to the circulant C_15(1,3,4) up to a unit (8*{2,6,7,9} mod 15 = {1,3,11,12}).
+      Wave 26A blueprint.md Steps 04-06; audited Wave 27B.'
+    properties:
+    - mu_ind=4/15 by {0,1,4,5} mod 15, resp. {0,2,7,9} mod 15.
+    - L=1/4, so chi_c=4 by THM_W15B, while chi_f=15/4.
+    - Least max V among gaps with mu_ind>1/4, and least cardinality in the screened boxes.
+
+  - id: EX_W26A_FRAC_GAP_1_3_11_12
+    kind: finite_set
+    definition: '{1,3,11,12}. Wave 26A blueprint.md Step 07; audited Wave 27B.'
+    properties:
+    - L=1/chi_c=6/23>1/4 and mu_ind=4/15 by {0,2,7,9} mod 15.
+    - A fractional gap inside the range where circular and linear already agree.
+
+  - id: EX_W26A_FRAC_GAP_THIRD
+    kind: finite_set
+    definition: '{7,11,12,13,17}, triangle-free. Wave 26A blueprint.md Step 09; audited Wave 27B.'
+    properties:
+    - mu_ind=1/3 by {0,1,2,4,5,6,10,20} mod 24.
+    - L=1/chi_c=7/24, so chi_f=3<24/7=chi_c.
+    - '4-set at the same level: {1,5,12,19} with mu_ind=1/3 by {3,6,10,13,17,19,21,23} mod 24 and L=3/10.'
+
+  - id: EX_W26A_FRAC_GAP_ABOVE_THIRD
+    kind: finite_set
+    definition: '{4,7,20,21}, triangle-free. Wave 26A blueprint.md Step 10; audited Wave 27B.'
+    properties:
+    - mu_ind=14/41 by {0,1,2,3,11,14,16,17,19,25,27,28,30,33} mod 41.
+    - L=1/chi_c=8/25, so chi_f=41/14<3<25/8=chi_c.
+    - 'Predecessor {3,5,15,16}: mu_ind=10/31 by {0,1,2,8,10,12,14,20,21,22} mod 31, L=6/19. At m=5, {5,9,25,26} has L=6/17 at t=5/17 and Bohr witness {0,1,4,7,11,14}
+      mod 17.'
+
+  - id: EX_W26A_STAIRCASE
+    kind: family
+    definition: V_{p,q}={p,...,q-p} for p>=1 and q>=max(2p,3p-2). Wave 26A blueprint.md Steps 20-24; audited Wave 27B.
+    properties:
+    - L=1/chi_c=mu_ind=p/q at t=1/q.
+    - mu^(B)=B/(B+q-p) for 1<=B<=p, e.g. 1/8, 2/9, 3/10 on {3,...,7}.
+    - The extremal set {0,...,p-1} mod q has balance defect p.
+
+  - id: EX_W27B_ZHAT_26_9
+    kind: profinite_function
+    definition: Exact rational valuation-lattice LP survivor at r_T=0 (Zhat) on 8 states {'0','1','E_ev','E_od'} x {'0','1+'}, with H linear ramp [1/3,7/18,4/9,1/2]
+      on 3 nmid g and [1/3,2/9,1/9,0] on 3|g, plus separate 5-window witness (L,M,P,H,Q,Q_R). Wave 27B blueprint.md Step 19.
+    properties:
+    - Wave 27B Step 19 finite tests only. Order v2 classes 0,1,even>=2,odd>=3, each with 3-unit then 3-divisible. In units 1/72 the (L0,L1,M) triples are
+      (30,30,42),(12,12,60),(46,38,46),(72,48,62),(30,30,21),(30,12,72),(30,54,72),(72,12,30). W/e=26/9 with pooled doubling as below.
+    - Five-window W_tot=65509/18000<15/4. Each state lists L[4], M[3], P, H[8], Q, Q_R in order, entries divided by 1000. Cell weights 1/2 except Q,Q_R
+      at 1/4, times state Haar weights.
+    - Both use middle doubling pooled by 3-class on all, odd and even inputs (each cell hits two H cells), low doubling on v2=0, even>=2 and pooled odd
+      valuations. Use the unit kernel for L reflection into opposite H cells around the midpoint, and M self-reflection in the three-window case. In five
+      windows also double Q to P as for middle, reflect M[0] with P, M[1] with M[2] and Q with Q_R in both directions (zero-based). H triples at integer
+      cell displacements with both neighbors inside, at least one 3-unit, and v2 kernel defined in Wave 27B verify.py (one index 0 or 1). No full profile
+      asserted.
+    - State 1 = 284 167 167 334 1000 300 500 500 500 500 500 500 500 500 500 500 1000 0
+    - State 2 = 334 1000 0 0 1000 700 1000 500 0 0 0 0 0 0 0 0 1000 0
+    - State 3 = 934 500 667 1000 500 750 500 0 500 500 900 500 500 500 500 500 1000 0
+    - State 4 = 334 1000 0 0 500 500 1000 0 0 0 600 0 0 0 1000 0 1000 0
+    - State 5 = 500 500 500 500 500 250 500 0 500 500 500 500 500 500 500 500 1000 0
+    - State 6 = 500 1000 0 0 500 500 700 0 1000 0 0 500 300 0 0 0 1000 0
+    - State 7 = 500 500 500 500 500 250 500 0 500 500 500 500 500 500 500 500 1000 0
+    - State 8 = 0 1000 0 0 500 500 1000 0 0 1000 1000 1000 0 0 0 0 1000 0
+
+  - id: EX_W27B_HORBIT_284
+    kind: profinite_function
+    definition: Wave 30A replacement for Wave 27B Step 20. Write X=(L0,L1,M,H0,H1,H2,H3). State order at 2 is +1,-1 mod 4, then valuations 1,2,3,>=4. Within
+      each use residues 1,0,-1 mod 3, repeating the 0 entry for both v3=1 and >=2. Weight by Haar.
+    properties:
+    - 'Numerators over 4 in state order: 0042040 2022000 0042440 1001040 0001000 2001440 3340400 3340240 3440040 2044004 2004004 2024004 0404404 0404444
+      0404004 0404404 0404044 0404044. Mass 45/16. Set the first L1 to 1173/2000 for 22891/8000.'
+    - All entries in [0,1], H2=1 on units. For each v2 group (pool the two odd signs) and 3-state use L0(a)+(L0+L1)(2a)/2>=1 and M(a)+(H1+H2)(2a)/2>=1 in
+      state means. When the target is the >=4 tail, multiply its terms by 2 as its image fills half the tail.
+    - For each input a mod 12 take Haar means of M(a)+M(1-a), L_i(a)+H_{1-i}(1-a)+H_{2+i}(1+a), i=0,1. For odd a also use H_j(a)+H_{j-d}(a-10)+H_{j+d}(a+10)
+      for d=0, j=0,1,2 and d=1, j=1,2. All >=1. These means are finite counts mod 144.
+    - 'Stronger pointwise version: same rows on residues 0..11 mod 12 with actual doubling (no factor or pooling). Numerators over 12 with a=10,c=12: 80600c0
+      206c0c0 8c600cc 0070000 8070c00 206ccc0 cc60a00 20600c0 806ca0c 007c000 8c7cc0c 2c60cc0. Mass 35/12. No AC(C) realization claimed.'
+
+  - id: EX_W28B_MOD15_PATHS
+    kind: family
+    definition: Take A=1/3, endpoint marks both 1 modulo 15. For each core cell and residue at k<12 minimize lexicographically (2l+3r,l,r) for the chain
+      costs of Step 7 before budget subtraction. Set all remaining bits to one.
+    properties:
+    - Both reduced signed budgets are strictly negative at density 8/15.
+    - No full-frame or actual almost-cover conclusion.
+
+  - id: EX_W29A_MID_PLANE_ADV
+    kind: family
+    definition: For any n>=4 and integer K >= 2^200 * n^3, let p_1 < ... < p_n be the first n primes, U in Z^{n x 2} with rows (1, p_i), c = (1, M) where
+      M = p_n! * K, and v = U c = (1 + p_i * M)_{i=1}^n.
+    properties:
+    - Distinct positive pairwise-coprime speeds (gcd(1+p_i*M, 1+p_j*M) = gcd(1+p_i*M, (p_j-p_i)*M) = 1 since 0 < p_j - p_i < p_n).
+    - Rank 2, saturated (p_2 - p_1 = 1), Delta(W) = sqrt(n*sum p_i^2 - (sum p_i)^2) = Theta(n^2 log n), Gamma = proj_F(Lambda) has rank 1 and generator
+      norm ||v||_2 / Delta(W) > T = 10*(ceil(log_2(2n))+2)*2^154*n, passing both the box stop D=800n*2^150 and Gaussian stop sigma=2^(-154)/n. Indeed Delta<=n
+      p_n and ||v||>=M p_n. Also M>2Dn forces sum h_i=0 and then sum h_i p_i=0 for any box relation.
+    - All n rows lie in one plane (n > (1-2^{-50})n) and every direction has 1 <= 21n/40 row, lying strictly in the excluded middle of THM_W26B_EXPLICIT_KERNEL_SHELL.
+    - Verified constructively in pure int arithmetic for n=16, 32 in verify.py.
+
+  - id: EX_W29A_SUPEREXP_NO_GAP
+    kind: family
+    definition: For every integer n >= 8192, let k_n = ceil(log_2 n), M = n^{floor(n/4)}, I_j = floor(M * (1 + 2*k_n/n)^j) for 0 <= j <= n, e = ceil(M /
+      L_n) * L_n in (I_0, I_1], and greedily choose v_j in (I_j, I_{j+1}] (1 <= j <= n-1) coprime to e and all prior v_i via Bonferroni inclusion-exclusion
+      at odd r = 20*floor(log_2 n) + 1. Finite constructive analogues (exact greedy coprime) built for n = 52, 56 in verify.py.
+    properties:
+    - Distinct positive pairwise-coprime n-set with L_n | e and min(V) >= n^{floor(n/4)} >> L_n (defeats THM_COPRIME_EXP_SHELL even upgraded from L_{floor((n-1)/2)}
+      to L_n).
+    - Consecutive gap ratios satisfy v_{r+1}/v_r <= (1 + 2*k_n/n)^2 < 1 + 10*(log_2 n)/n -> 1 for all 1 <= r < n (defeats THM_W29A_MEDIAN_GAP and all fixed-ratio
+      lacunary bounds).
+    - Dyadic shell occupancy <= n/k_n = O(n/log n) = o(n) (defeats dense-shell pigeonhole).
+    - Total span v_n / v_1 > n > n/2 (defeats the small-t window 1/(n*v_1) < 1/(2*v_n)).
+    - This obstructs those specific sufficient tests. No assertion that L(V)<=1/n.

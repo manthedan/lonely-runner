@@ -866,6 +866,119 @@ objects:
     status: audited
     source: "Wave 23A blueprint.md, Steps 2.1-2.2 + Wave 25A cross-audit."
 
+  - id: OBJ_PROJECTIVE_MARGINAL
+    kind: proto_definition
+    symbol: "tau_(P,R)"
+    definition: "For p>P, k_p distinct projective kernels of R nonzero mod-p forms, k_p<=p. Sample a kernel line with mass 1/p on each tested direction and (p-k_p)/(p(p+1-k_p)) on each unused direction, then uniform nonzero residue there and Haar on its two lifts. Multiply independently over p>P."
+    invariants: ["primitive", "each tested form Haar", "sharp total variation k_p/p^2 at p"]
+    status: audited
+    source: "native/blueprints/THM_PROJECTIVE_MARGINAL.md"
+  - id: OBJ_CONNECTED_RAY_FACTOR
+    kind: proto_definition
+    symbol: "K=Hom(Q^(I),R/Z)"
+    definition: "For unary hit, miss or finite radial status indicators choose countable large Fourier modes. Mod rational phases and O(1/N) retain Q-independent generators theta_i. Embed n as (n/N,n,(v -> n v.theta mod 1))."
+    invariants: ["K compact connected uniquely divisible", "conditional on real-profinite inputs, any two nonparallel ray coordinates are independent Haar", "three rays retain their exact integral linear dependence"]
+    status: audited
+    source: "native/blueprints/THM_THREE_RAYS.md"
+  - id: OBJ_NIL_PENCIL
+    kind: proto_definition
+    symbol: "W(H,L)"
+    definition: "For a connected joined nilmanifold component with rational subgroup H and forms L_i=(m_i,n_i), take all w=(w_i) in the fiber Lie algebras with both (m_i w_i) and (n_i w_i) in Lie H. Use rational w with exp w_i in the lattice and right translates by exp(t w_i/p) for t in F_p on Følner lifts."
+    invariants: ["full horizontal projections for ergodic directional joinings", "exact wrap in each marginal", "joint displacements in H"]
+    status: double_audited
+    source: "native/blueprints/LEM_NIL_PENCILS.md"
+  - id: OBJ_PHASE_DISJUNCTION
+    kind: proto_definition
+    symbol: "U(x)=(f(jx):1<=j<=3/x)"
+    definition: "For a scalar weak profile, approach the vertical lattice with columns (x,beta/x),(0,1/x). Among j with |j beta-n|<x group by n/j, assuming one n per j. Use a common U across phases."
+    invariants: ["one group of mass at least one or total mass at least two", "branch before averaging", "affine whole-cell transport"]
+    status: double_audited
+    source: "native/blueprints/THM_SCALAR_THREE.md"
+  - id: OBJ_DIGIT_FROBENIUS
+    kind: proto_definition
+    symbol: "I_q=(X^q,Y^q)"
+    definition: "For q a p-power, track leading products in the characteristic-p monomial ideal I_q. Aggregate per-digit exponent sums across the entire residue tree. Use two surviving axis capacities when changing characteristic."
+    invariants: ["digit carries preserve membership", "critical bound via Wronskian descent", "primitive defect controlled before scaling"]
+    status: double_audited
+    source: "native/blueprints/LEM_DIGIT_FROBENIUS.md, native/blueprints/THM_TAIL_PENCILS.md"
+  - id: OBJ_ORDERED_STRIPS
+    kind: proto_definition
+    symbol: "L_q"
+    definition: "Normalized strict-miss mass in the right strips at reduced residues of a missing q=n−d, summed over g lifts and divided by g. Sort paired holes by increasing d."
+    invariants: ["sum n L_q/q ≤ n²p_n", "later paired insertions cannot obstruct tests F<n/2 with xF<d", "uniform under arbitrary positive integer dilution"]
+    status: double_audited
+    source: "native/blueprints/THM_QUADRATIC_ISOLATION.md"
+  - id: OBJ_DIVISOR_PROFILE
+    kind: proto_definition
+    symbol: "D_d(x)"
+    definition: "For an actual weak profile f at real x and profinite r set D_d(x)=d times the integral of f(x,r) over multiples of d."
+    invariants: ["all D_d determine the average over unit orbits", "fixed-prefix counts on finite meshes determine their primitives"]
+    status: double_audited
+    source: "native/blueprints/THM_DIVISOR_PROFILE.md"
+  - id: OBJ_SHIFTED_CONTACT
+    kind: proto_definition
+    symbol: "R_q(u)"
+    definition: "On an odd free modulus q=2n+D let z(u) count signed representatives in V and a(u)=1_{z(u)=0}. The signed excess R_q(u)=z(u)−1+a(u)−a(u/2) separates occupancy from transport through inverse doubling."
+    invariants: ["sum over positive half grid equals |V|−n−(D−1)/2", "even prefixes telescope", "exposed negative terms require either a small signed speed or a ternary hole below D=n/4"]
+    status: double_audited
+    source: "native/blueprints/THM_RIGHT_CONTACT.md adapting Wave 9B §7"
+  - id: OBJ_DIGIT_MATCHING
+    kind: proto_definition
+    symbol: "G_lambda"
+    definition: "Group forms by projective class at p. For each digit prefix set c_i to the conditional sum of the unary means in the class clipped to one. Test 1−sum c_i+sum lambda_ij c_i c_j for nonnegative edge weights of vertex sum at most one."
+    invariants: ["weakly decreasing on the cube", "independent digit pairs for distinct classes", "prefix inequality transfers through clipping"]
+    status: double_audited
+    source: "native/blueprints/THM_ONE_PUNCTURE.md"
+  - id: OBJ_TRANSVERSE_FIBER
+    kind: proto_definition
+    symbol: "D_S(x)"
+    definition: "When an integer form x is unimodular with all other forms, D_S is the fraction of y giving a primitive pair on primes in S. Use tilted laws at remaining primes. Missing activation at x forces other means to sum to at least D_S(x)."
+    invariants: ["D_S stochastically dominates uniform for S={2,3,5}", "fails at {2,3,5,7}", "applicable after shear deletion of the exceptional six rays"]
+    status: double_audited
+    source: "native/blueprints/THM_FRAME_MASS.md"
+  - id: OBJ_FRAME_DEFECT
+    kind: proto_definition
+    symbol: "eta"
+    definition: "Subtract one from the sum of unrestricted profinite means of the individually fused primitive rays of a strict frame."
+    invariants: ["nonnegative through C≤3", "controls unrestricted L1 distance to a primitive cover modulo 120", "tight transverse pivot has a mask from a four-element list"]
+    status: double_audited
+    source: "native/blueprints/THM_FINITE_FRAME.md"
+  - id: OBJ_EXCLUSIVE_INPUT
+    kind: proto_definition
+    symbol: "b(t)"
+    definition: "For a selected residue t in a primitive mask cover, the proportion among all partners on its line which yield a primitive pair and no other selected input."
+    invariants: ["4/15 lower bound on nonpivots of exact transverse covers modulo 120", "2/15 lower bound on a pivot", "product with the higher-prime primitive fraction prices any deletion"]
+    status: double_audited
+    source: "native/blueprints/THM_PRIMORIAL_PRICE.md"
+  - id: OBJ_LOCAL_WINDOWS
+    kind: proto_definition
+    symbol: "V(N,S,epsilon)"
+    definition: "All labels up to CN outside closed windows of radius epsilon N centered at NS, where S has at most k elements and C>k."
+    invariants: ["k+1 orbit labels in one short arc", "a miss forces consecutive ordered gaps to coalesce", "only arithmetic progressions of centers can obstruct"]
+    status: double_audited
+    source: "native/blueprints/THM_DOUBLE_APERTURE.md"
+  - id: OBJ_CONTACT_WEDGE
+    kind: proto_definition
+    symbol: "T_L"
+    definition: "At x=(k+1−C)/k let u=Nx−d, v=d′−CN. Read primitive pairs in 0<u≤L/k and 0<v<ku, weighted by ku−v."
+    invariants: ["exact time intervals from lattice companions", "rational center controls common divisors", "irrational rotation can realize simultaneous congruence obstructions"]
+    status: double_audited
+    source: "native/blueprints/THM_CONTACT_WINDOW.md"
+  - id: OBJ_BINARY_DIVISOR_PROFILE
+    kind: proto_definition
+    symbol: "F_j(x)"
+    definition: "Mean speed indicator in weak position x at v₂(r)=j, unchanged after conditioning on d|r for each fixed odd d."
+    invariants: ["arbitrary odd unit dependence allowed", "modulo-four midpoint transfer", "valuation law of integral linear forms read modulo 32 in the binary contact certificate"]
+    status: double_audited
+    source: "native/blueprints/THM_BINARY_CONTACT.md"
+  - id: OBJ_HIDDEN_HOLES
+    kind: proto_definition
+    symbol: "Y_c"
+    definition: "Relative closed support on (5/4,2)∪(2,9/4) of the missing-label density in odd residue class c modulo 4. A hidden interval meets this support in positive missing mass while every near-unit there is present in the limit for some fixed threshold."
+    invariants: ["rough representatives admit one-sided midpoint and fold tests", "detected support endpoints force odd saturation", "grid isolation makes the directional obstruction uniform"]
+    status: double_audited
+    source: "native/blueprints/THM_HIDDEN_HOLES.md"
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set
@@ -1600,3 +1713,16 @@ counterexamples:
       - "S_1(hm) >= 1 for 100% of all z-rough squarefree m in [Y, X] (z = (log n)^4), far stronger than S_g(hm) >= 1/1000 on almost all m."
       - "With dyadic z-smooth block-LCM padding up to T = exp(sqrt(log n)), S_1(hm) >= 1 holds for all but o(1) weight (in sum (log m)/m) of ALL positive integers m in [Y, X] (no roughness or squarefree hypothesis), while keeping S_1(h) = O_eps((W+1) n / (h log n)) and A_h subset [1, n^{1+eps}]."
       - "Obstructs only the THM_PRIME_FIBERS Step 6->7 single-modulus deduction; does NOT claim p_n(V) < n^{-C-3} for V = V_odd U A_h."
+
+  - id: EX_SHIFTED_PAIR
+    kind: finite_family
+    definition: "N=6 x=4 z=11 V=[3,5,7,9,12,13] omits 2x. N=7 x=6 z=11 V=[7,10,12,13,16] omits z-x."
+    properties: ["primitive x,z and 2N<x+z<3N", "all |t|<=4 see a signed row"]
+  - id: EX_TRANSVERSE_12
+    kind: finite_set
+    definition: "N=12, V=[2,13,14,16,17,18,19,20,22,23,29,31]"
+    properties: ["K(3N)=0", "passes all transverse singleton tests", "p_N=216006907/9334424880"]
+  - id: EX_LINEAR_ALL_FRAMES
+    kind: profinite_function
+    definition: "Three real shells (0,1/2],(1/2,1],(1,2], no residue dependence. Alternate U and 1−U on doubling within an entire ray. Profiles (1/2,3/4,1/4) and (1/2,1/2,1/2)."
+    properties: ["Every linear test after fusing rays at positive mass 7/8", "All individual-frame pair tests at mass 1", "Both violate THM_THREE_RAYS"]

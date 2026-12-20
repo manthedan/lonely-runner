@@ -18,6 +18,9 @@ import verify_preprints
 
 
 class Regressions(unittest.TestCase):
+    def test_extended_replays(self):
+        self.assertTrue(oracle.run_extended_checks())
+
     def test_clearance_and_witness(self):
         # Every tent peak or intersection has reduced denominator <= 2*max(V).
         # Enumerate the whole half-circle independently of the oracle's candidates.

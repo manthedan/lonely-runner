@@ -628,7 +628,2756 @@ def verify_band_obstructions_exact():
     return checks
 
 
+def verify_height_profiles_exact():
+    """Primitive frames, divisor-conditioned phases, quantitative grid isolation."""
+    from fractions import Fraction as F
+    from math import gcd
+
+    def projective_tests():
+        from collections import Counter
+        from itertools import combinations, product
+
+        tests = lines = 0
+        for p in (2, 3, 5, 7):
+            kernels = [(1, b) for b in range(p)] + [(0, 1)]
+            for k in range(1, p + 1):
+                for forms in combinations(kernels, k):
+                    mass = Counter()
+                    for a, b in kernels:
+                        weight = F(1, p) if (a, b) in forms else F(p - k, p * (p + 1 - k))
+                        for t in range(1, p):
+                            mass[(-b * t % p, a * t % p)] = weight / (p - 1)
+                    _check((sum(mass.values()) == 1 and not mass[0, 0]), "height projective_tests 75")
+                    for a, b in forms:
+                        out = Counter()
+                        for (r, s), w in mass.items():
+                            out[(a * r + b * s) % p] += w
+                        _check(
+                            (len(out) == p and min(out.values()) == F(1, p)), "height projective_tests 80"
+                        )
+                        lines += 1
+                    _check(
+                        (
+                            sum(abs(mass[i, j] - F(1, p * p)) for i, j in product(range(p), repeat=2))
+                            == F(2 * k, p * p)
+                        ),
+                        "height projective_tests 82",
+                    )
+                    tests += 1
+        return tests, lines
+
+    def shifted_deletions():
+        # Explicit open-window failures of simultaneous double-mandatory claim.
+        total = 0
+        examples = [(6, 4, 11, [3, 5, 7, 9, 12, 13], 8), (7, 6, 11, [7, 10, 12, 13, 16], 5)]
+        for N, x, z, V, missing in examples:
+            q = x + z
+            _check((gcd(x, z) == 1 and 0 < x < N < z < 2 * N < q < 3 * N), "height shifted_deletions 96")
+            _check(
+                (len(V) <= N and max(V) < q and {x, z, missing}.isdisjoint(V)),
+                "height shifted_deletions 97",
+            )
+            inv = pow(x, -1, q)
+            intervals = []
+            for v in V:
+                for k in range(-q - 4 * v, q + 4 * v + 1):
+                    if k % q != inv * v % q:
+                        continue
+                    intervals.append((F(-q - k * N, v), F(q - k * N, v)))
+            top = F(-4)
+            for lo, hi in sorted(intervals):
+                if lo <= top < hi:
+                    top = hi
+                    total += 1
+            _check((top >= 4), "height shifted_deletions 110")
+        return len(examples), total
+
+    def transverse():
+        N = 12
+        V = [2, 13, 14, 16, 17, 18, 19, 20, 22, 23, 29, 31]
+        _check((exact_K(V, N, 3 * N) == 0), "height transverse 117")
+        _check((exact_p_N(V, N) == F(216006907, 9334424880)), "height transverse 118")
+        trials = cells = 0
+        for q in range(1, N):
+            if q in V:
+                continue
+            top = min(F(1), F(2 * N - q, max(V)))
+            if top <= F(1, 2):
+                continue
+            for h in range(1, q + 1):
+                if gcd(h, q) > 1:
+                    continue
+                trials += 1
+                choices = [v for v in V if v % q == h % q]
+                intervals = [(F(N - q, v), F(N + q, v)) for v in choices]
+                reached = F(1, 2)
+                for lo, hi in sorted(intervals):
+                    if lo <= reached < hi:
+                        reached = hi
+                        cells += 1
+                _check((reached >= top), "height transverse 137")
+        return trials, cells
+
+    def ray_systems():
+        counts = det_pairs = small = 0
+        for C in (F(5, 2), F(14, 5), F(3), F(15, 4), F(5)):
+            for m in range(1, 22):
+                for s in range(11):
+                    for b in (-1, 0, 1):
+                        X = F(m, 6)
+                        Y = F(s, 7)
+                        # matrix rows (X,Y), (b,(1+bY)/X)
+                        r = F(1 + b * Y, X)
+                        rays = []
+                        for u in range(int(C * abs(r) + Y) + 1):
+                            for v in range(-int(C * abs(b) + X), int(C * abs(b) + X) + 1):
+                                if not u and v <= 0 or gcd(u, v) != 1:
+                                    continue
+                                if abs(X * u + Y * v) > C or abs(b * u + r * v) > 1:
+                                    continue
+                                rays.append((u, v))
+                        _check((len(rays) <= 4 * C), "height ray_systems 165")
+                        for i, (u, v) in enumerate(rays):
+                            for a, c in rays[:i]:
+                                _check((1 <= abs(u * c - v * a) <= 2 * C), "height ray_systems 168")
+                                det_pairs += 1
+                        small += int(len(rays) <= 1)
+                        counts += 1
+        return counts, det_pairs, small
+
+    def three_rays():
+        counts = sharp = triples = 0
+        for p in (2, 3, 5, 7):
+            for mask in range(1, 1 << p):
+                A = [i for i in range(p) if mask >> i & 1]
+                for beta in range(1, 1 << p):
+                    B = [i for i in range(p) if beta >> i & 1]
+                    sums = {(a + b) % p for a in A for b in B}
+                    _check((len(sums) >= min(p, len(A) + len(B) - 1)), "height three_rays 187")
+                    if len(sums) < p:
+                        _check((len(A) + len(B) + p - len(sums) <= p + 1), "height three_rays 189")
+                        sharp += int(len(A) + len(B) + p - len(sums) == p + 1)
+                        triples += 1
+                    counts += 1
+        return counts, triples, sharp
+
+    def frame_oracle(Dmax=24):
+        # Integer records are (i,j,X) in units 1/D. Tie convention positive j.
+        def quarter(X, D):
+            x = abs(X)
+            return 4 if not x else 2 if 2 * x <= D else 3 if x <= D else 1
+
+        def mask(X, D, p):
+            if not X:
+                return 15
+            odd = 0
+            z = abs(X)
+            while z < D:
+                z *= 2
+                odd ^= 1
+            if z >= 2 * D:
+                odd ^= 1
+            return ((1 << p) - 1) << (4 - p if odd else 0)
+
+        total = doubles = lin_ties = hw_ties = raw = 0
+        for D in range(1, Dmax + 1):
+            for a in range(1, D * D + 1):
+                if D * D % a:
+                    continue
+                c = D * D // a
+                for b in range(a):
+                    rays = {}
+                    for j in range(D // c + 1):
+                        for i in range(-((2 * D + j * b) // a), (2 * D - j * b) // a + 1):
+                            if not j and i <= 0:
+                                continue
+                            g = gcd(i, j)
+                            key = (i // g, j // g)
+                            X = i * a + j * b
+                            _check((abs(X) <= 2 * D and j * c <= D), "height frame_oracle 233")
+                            rays.setdefault(key, []).append((g, X))
+                    _check(
+                        (any(abs(X) <= D for ray in rays.values() for g, X in ray)),
+                        "height frame_oracle 235",
+                    )
+                    total += 1
+                    sums = [0, 0]
+                    peak = 0
+                    hasdouble = False
+                    for ray in rays.values():
+                        raw += len(ray)
+                        ray.sort()
+                        _check(
+                            ([g for g, _ in ray] == list(range(1, len(ray) + 1))), "height frame_oracle 243"
+                        )
+                        hasdouble |= len(ray) > 1
+                        for r in range(2):
+                            coin = 0
+                            for g, X in ray:
+                                coin |= mask(X, D, quarter(X, D) if r == 0 else 2)
+                            val = coin.bit_count()
+                            if len(ray) > 1:
+                                _check((val == 4), "height frame_oracle 251")
+                            sums[r] += val
+                            if r == 1:
+                                peak = max(peak, val)
+                    doubles += int(hasdouble)
+                    _check((hasdouble or len(rays) >= 3), "height frame_oracle 256")
+                    _check((sums[0] >= 4), "height frame_oracle 257")
+                    lin_ties += sums[0] == 4
+                    # Maximum forest cost is attained by a star at a largest marginal.
+                    hunter = 4 * sums[1] - peak * (sums[1] - peak)
+                    _check((hunter >= 16), "height frame_oracle 261")
+                    hw_ties += hunter == 16
+        return total, doubles, raw, lin_ties, hw_ties
+
+    def shell_oracle(T=80):
+        # Two AP templates and a three-ray template with strict endpoint gap.
+        def frame(x, y, r, s):
+            _check((x * s - y * r == 1), "height shell_oracle 269")
+            I = int(2 * abs(s) + abs(r))
+            J = int(2 * abs(y) + abs(x))
+            return sorted(
+                abs(i * x + j * r)
+                for i in range(I + 1)
+                for j in range(-J, J + 1)
+                if (i or j > 0) and abs(i * x + j * r) <= 2 and abs(i * y + j * s) <= 1
+            )
+
+        _check((frame(F(1, 8), F(2, 5), F(-5, 2), F(0)) == [F(1, 8), F(1, 4)]), "height shell_oracle 279")
+        _check((frame(F(4, 5), F(0), F(0), F(5, 4)) == [F(4, 5), F(8, 5)]), "height shell_oracle 280")
+        _check(
+            (
+                frame(F(6, 5), F(-2, 5), F(13, 10), F(2, 5))
+                == [
+                    F(1, 10),
+                    F(6, 5),
+                    F(13, 10),
+                ]
+            ),
+            "height shell_oracle 281",
+        )
+        n_linear = n_hunter = tie_linear = tie_hunter = 0
+        for a in range(T // 2, T + 1):
+            for b in range(T + 1):
+                for c in range(T + 1):
+                    if min(2 * a, b + c, a + 2 * c) < T:
+                        continue
+                    n_linear += 1
+                    fourmass = 2 * a + 2 * b + 4 * c
+                    _check((2 * fourmass >= 7 * T), "height shell_oracle 294")
+                    tie_linear += 2 * fourmass == 7 * T
+                    if (T - a) * (2 * c - T) < 0:
+                        continue
+                    n_hunter += 1
+                    _check((fourmass >= 4 * T), "height shell_oracle 299")
+                    tie_hunter += fourmass == 4 * T
+        return n_linear, tie_linear, n_hunter, tie_hunter
+
+    def cover_parities():
+        from itertools import combinations, product
+
+        readings = 0
+        for m in range(8):
+            for indices in combinations(range(8), 3):
+                states = [
+                    u
+                    for u in product([0, 1], repeat=8)
+                    if sum(u[i] ^ (m >> j & 1) for j, i in enumerate(indices)) % 2
+                ]
+                _check((len(states) == 128), "height cover_parities 320")
+                for i, j in combinations(range(8), 2):
+                    _check((sum(u[i] * u[j] for u in states) == 32), "height cover_parities 322")
+                    _check(
+                        (sum(u[i] for u in states) == sum(u[j] for u in states) == 64),
+                        "height cover_parities 323",
+                    )
+                    readings += 1
+        return readings
+
+    def finite_pencils():
+        from itertools import combinations, product
+
+        polynomial = crossed = boxes = sharp = 0
+
+        def mul(f, g, p):
+            out = [0] * (len(f) + len(g) - 1)
+            for i, x in enumerate(f):
+                for j, y in enumerate(g):
+                    out[i + j] = (out[i + j] + x * y) % p
+            return out
+
+        for p in (2, 3, 5, 7, 11):
+            for h in range(1, min(2 if p == 11 else 4, p - 1) + 1):
+                for roots in combinations(range(1, p), h):
+                    q = [1]
+                    for u in roots:
+                        q = mul(q, [1, u], p)
+                    for exps in product(range(p), repeat=h):
+                        m = sum(exps)
+                        if m > 2 * p - h - 1:
+                            continue
+                        g = [1]
+                        for u, t in zip(roots, exps):
+                            for _ in range(t):
+                                g = mul(g, [1, u], p)
+                        r = [0] * h
+                        for u, t in zip(roots, exps):
+                            poly = [u * t]
+                            for w in roots:
+                                if w != u:
+                                    poly = mul(poly, [1, w], p)
+                            r = [(a + b) % p for a, b in zip(r, poly)]
+                        _check((r[-1] == m * q[-1] % p), "height finite_pencils 365")
+                        if m:
+                            _check(
+                                (mul([j * g[j] for j in range(1, m + 1)], q, p) == mul(g, r, p)),
+                                "height finite_pencils 367",
+                            )
+                        polynomial += 1
+                        crossed += m >= p
+                        for a in range(1, p + 1):
+                            b = m + h + 1 - a
+                            if not 1 <= b <= p:
+                                continue
+                            _check(
+                                (any(g[i] for i in range(max(0, m + 1 - b), min(m, a - 1) + 1))),
+                                "height finite_pencils 376",
+                            )
+                            boxes += 1
+                        if m >= p and not any(g[m - p + 1 : p]):
+                            raise AssertionError((p, roots, exps))
+        examples = 0
+        for p, k in ((2, 3), (3, 4), (5, 4), (7, 3)):
+            sets = [tuple(i for i in range(p) if mask >> i & 1) for mask in range(1, 1 << p)]
+            for A, B in product(sets, repeat=2):
+                sums = {}
+                for x, y in product(A, B):
+                    sums.setdefault((x + y) % p, 0)
+                    sums[(x + y) % p] |= 1 << ((x - y) % p)
+                if k == 3:
+                    if len(sums) == p:
+                        continue
+                    costs = [2 * p - len(A) - len(B) + len(sums)]
+                else:
+                    costs = []
+                    for S in sets:
+                        U = 0
+                        for t in S:
+                            U |= sums.get(t, 0)
+                        if U.bit_count() < p:
+                            costs.append(3 * p - len(A) - len(B) - len(S) + U.bit_count())
+                examples += len(costs)
+                for d in costs:
+                    _check((d >= 2 * p - k + 2), "height finite_pencils 406")
+                    sharp += d == 2 * p - k + 2
+        return polynomial, crossed, boxes, examples, sharp
+
+    def cyclic_joining():
+        from collections import Counter
+        from itertools import product
+
+        tuples = fibres = rows = 0
+        for p, k in ((3, 3), (5, 4), (7, 5)):
+            directions = [(0, 1)] + [(1, j) for j in range(k - 1)]
+            seen = Counter()
+            for delta in product(range(p), repeat=k):
+                x = sum(d * b for (_, b), d in zip(directions, delta)) % p
+                y = -sum(d * a for (a, _), d in zip(directions, delta)) % p
+                seen[(x, y)] += 1
+                tuples += 1
+                for i, (a, b) in enumerate(directions):
+                    eval1 = (a * x + b * y) % p
+                    eval2 = (
+                        sum(
+                            (a * v - b * u) * d
+                            for j, ((u, v), d) in enumerate(zip(directions, delta))
+                            if j != i
+                        )
+                        % p
+                    )
+                    _check((eval1 == eval2), "height cyclic_joining 434")
+                    rows += 1
+            _check(
+                (len(seen) == p * p and min(seen.values()) == max(seen.values()) == p ** (k - 2)),
+                "height cyclic_joining 436",
+            )
+            fibres += len(seen)
+        return tuples, fibres, rows
+
+    def nilcharacters():
+        from itertools import product
+
+        def mul(x, y):
+            return (x[0] + y[0], x[1] + y[1], x[2] + y[2] + x[0] * y[1])
+
+        def mod(x):
+            return x[0] % 1, x[1] % 1, (x[2] - x[0] * (x[1] // 1)) % 1
+
+        h = F(1, 11), F(-5, 7), F(11, 4)
+        pairs = comm = chars = periods = 0
+        for p in (3, 5, 7):
+            for a, b, c in product(range(-1, 2), repeat=3):
+
+                def curve(t, p=p, a=a, b=b, c=c):
+                    z = F(t, p)
+                    return a * z, b * z, c * z + z * (z - 1) * a * b / 2
+
+                for n in range(p):
+                    _check((mod(mul(h, curve(n))) == mod(mul(h, curve(n + p)))), "height nilcharacters 462")
+                    periods += 1
+                    for m in range(p):
+                        _check((mul(curve(m), curve(n)) == curve(m + n)), "height nilcharacters 465")
+                        pairs += 1
+                    for d, e in ((1, 0), (0, 1), (-1, 1)):
+                        gamma = d, e, 1
+                        rot = d * b - e * a
+                        got = mod(mul(mul(h, gamma), curve(n)))
+                        _check(
+                            (got == mod(mul(h, mul(curve(n), (0, 0, F(n * rot, p)))))),
+                            "height nilcharacters 471",
+                        )
+                        comm += 1
+                        if rot % p:
+                            _check(
+                                (sorted(i * rot % p for i in range(p)) == list(range(p))),
+                                "height nilcharacters 474",
+                            )
+                            chars += 1
+        return periods, pairs, comm, chars
+
+    def word_derivatives():
+        from itertools import product
+        from math import factorial, prod
+
+        tests = nonzero = 0
+        for d in (2, 3):
+            for b in range(1, 6):
+                powers = [u for u in product(range(b + 1), repeat=d) if sum(u) == b]
+                for row in product(range(-1, 2), repeat=d):
+                    if not any(row):
+                        continue
+                    for vec in product(range(3), repeat=d):
+                        dot = sum(x * y for x, y in zip(row, vec))
+                        for i in range(d):
+                            got = sum(
+                                u[i]
+                                * (factorial(b) // prod(factorial(j) for j in u))
+                                * prod(x**j for x, j in zip(row, u))
+                                * prod(y ** (r - (k == i)) for k, (y, r) in enumerate(zip(vec, u)))
+                                for u in powers
+                                if u[i]
+                            )
+                            _check((got == row[i] * b * dot ** (b - 1)), "height word_derivatives 510")
+                            tests += 1
+                            nonzero += int(bool(got))
+        # Exact joint law in a finite surface, with independent one-bit rounding
+        # at each row slot and a preset common law of row tables at p=3.
+        from collections import Counter
+
+        p = 3
+        forms = ((1, 0), (0, 1), (1, 1), (1, -1))
+        sam = Counter()
+        target = Counter()
+        for seed in (0, 1):
+            for coins in product(range(2), repeat=p * len(forms)):
+                tables = [
+                    [min(1, max(0, (2 * j + i + seed) % 3 - coins[p * i + j])) for j in range(p)]
+                    for i in range(len(forms))
+                ]
+                for x, y in product(range(p), repeat=2):
+                    w = tuple(tables[i][(a * x + b * y) % p] for i, (a, b) in enumerate(forms))
+                    sam[w] += 1
+            for x, y in product(range(p), repeat=2):
+                for word in product(range(2), repeat=len(forms)):
+                    weights = [(2 * ((a * x + b * y) % p) + i + seed) % 3 for i, (a, b) in enumerate(forms)]
+                    target[word] += prod(r if bit else 2 - r for r, bit in zip(weights, word)) * 2 ** (
+                        len(forms) * (p - 1)
+                    )
+        _check((sam == target), "height word_derivatives 544")
+        return tests, nonzero, len(sam), sum(sam.values())
+
+    def ap_offsets(max_cells=13):
+        # Unit cells for B. In doubled spacing, a triple i≤j≤k occurs on
+        # d∈[ max_{a<b} 2(i_b-i_a-1)/(b-a), min_{a<b} 2(i_b-i_a+1)/(b-a) ].
+        totals = tight = aps = anchors = 0
+        for n in range(1, max_cells + 1):
+            intervals = {}
+            for i in range(n):
+                for j in range(i, n):
+                    for k in range(j, n):
+                        lo = max(0, 2 * (j - i - 1), 2 * (k - j - 1), k - i - 1)
+                        hi = min(2 * (j - i + 1), 2 * (k - j + 1), k - i + 1)
+                        if lo >= hi:
+                            continue
+                        intervals[i, j, k] = ((1 << hi) - 1) ^ ((1 << lo) - 1)
+            for mask in range(1, 1 << n):
+                B = [i for i in range(n) if mask >> i & 1]
+                M = 0
+                for (i, j, k), interval in intervals.items():
+                    if mask >> i & 1 and mask >> j & 1 and mask >> k & 1:
+                        M |= interval
+                        aps += 1
+                width = B[-1] + 1 - B[0]
+                _check((M.bit_count() >= 2 * len(B) - width), "height ap_offsets 574")
+                tight += int(M.bit_count() == 2 * len(B) - width)
+                totals += 1
+                # Endpoint at left and right. Doubled midpoint coordinates
+                # and doubled differences run over one whole small cell.
+                for i in (B[0], B[-1] + 1):
+                    for j in B:
+                        diff = j - i if j >= i else i - j - 1
+                        _check(
+                            ((M >> diff & 1) or not (mask >> ((i + j) // 2) & 1)), "height ap_offsets 582"
+                        )
+                        anchors += 1
+        return totals, tight, aps, anchors
+
+    def offset_cells():
+        # Support C below 3. T=2−q+epsilon, 2q−2T>C.
+        hulls = cells = transfers = 0
+        for n in range(4, 29):
+            for C in (3 * n - 1, 3 * n - 2, (5 * n) // 2):
+                for y in range(C // 2 + 1, 2 * n):
+                    for T in range(2 * n - y + 1, y // 2 + 1):
+                        if not (2 * y - 2 * T > C and y - T > n):
+                            continue
+                        hulls += 1
+                        for i in range(T):
+                            for j in range(i + 1, T + 1):
+                                h = j - i
+                                q = 2 * y - i - j
+                                _check((2 * n < q < 4 * n and 2 * q - h > 2 * C), "height offset_cells 601")
+                                _check(
+                                    (q - h == 2 * (y - j) and q + h == 2 * (y - i)),
+                                    "height offset_cells 602",
+                                )
+                                cells += 1
+                        for t in range(T):
+                            _check((t < y / 2 and 2 * y - t > C), "height offset_cells 605")
+                            transfers += 1
+        return hulls, cells, transfers
+
+    def quantile_transport():
+        from itertools import product
+
+        counts = weighted = 0
+        for x, y in product(range(1, 6), repeat=2):
+            for n, m in product(range(1, 7), repeat=2):
+                alpha = F(x, 5)
+                beta = F(y, 5)
+                a, b = F(n, 6), F(m, 6)
+                for u, v in ((1, 1), (2, 1), (1, 2), (2, 2), (2, 3), (3, 2)):
+                    slope = u * a / alpha + v * b / beta
+                    _check((slope * max(alpha, beta) >= u * a + v * b), "height quantile_transport 621")
+                    counts += 1
+                    if a <= alpha and b <= beta:
+                        _check((slope >= u * a + v * b), "height quantile_transport 624")
+                        weighted += 1
+        return counts, weighted
+
+    SCALAR_DUAL = """S 210 8246
+    S 211 8246
+    S 212 9192
+    S 213 9192
+    S 214 9192
+    S 215 9192
+    S 216 9257
+    S 217 9257
+    S 218 9257
+    S 219 9257
+    S 220 9257
+    S 221 9257
+    S 222 9257
+    S 223 9257
+    S 224 9873
+    S 225 9873
+    S 226 9873
+    S 227 9873
+    S 228 9873
+    S 229 9873
+    S 230 9873
+    S 231 9754
+    S 232 9521
+    S 233 9521
+    S 234 9293
+    S 235 9293
+    S 236 9293
+    S 237 9293
+    S 238 9293
+    S 239 9293
+    P 180 186 1164
+    P 181 187 119
+    P 182 188 61
+    P 183 189 212
+    P 186 192 1499
+    P 192 198 11
+    P 200 206 888
+    P 204 210 580
+    Q 0 2595
+    Q 1 2595
+    Q 3 7129
+    Q 4 9135
+    Q 5 9135
+    Q 6 6436
+    Q 7 6436
+    Q 8 5095
+    Q 9 2719
+    Q 17 648
+    Q 18 2068
+    Q 19 1983
+    Q 35 1654
+    Q 36 4060
+    Q 37 2729
+    L 4 121 0 497
+    L 4 122 0 288
+    L 4 124 0 720
+    L 4 125 8 1118
+    L 4 126 10 2034
+    L 4 127 10 1220
+    L 4 127 12 892
+    L 4 128 14 1490
+    L 4 129 14 13
+    L 4 129 16 1085
+    L 4 130 16 872
+    L 4 131 10 24
+    L 4 131 12 213
+    L 4 131 16 1785
+    L 4 132 12 471
+    L 4 133 14 420
+    L 4 133 16 159
+    L 4 135 16 359
+    L 4 139 12 155
+    L 4 141 16 6
+    L 4 144 12 330
+    L 4 147 10 127
+    L 4 150 14 370
+    L 4 153 16 141
+    L 4 156 16 639
+    L 4 158 10 296
+    L 4 159 10 168
+    L 4 159 16 135
+    L 4 161 12 209
+    L 4 164 10 16
+    L 4 166 12 16
+    L 4 173 14 73
+    L 4 175 16 44
+    L 4 176 16 642
+    L 4 178 62 924
+    L 4 178 64 21
+    L 4 179 64 12
+    L 4 179 66 451
+    L 4 181 68 66
+    L 4 182 62 363
+    L 4 183 62 316
+    L 4 188 54 202
+    L 4 190 52 310
+    L 4 191 54 297
+    L 4 192 54 72
+    L 4 194 74 1061
+    L 4 194 76 180
+    L 4 195 74 687
+    L 4 197 76 128
+    L 4 200 68 432
+    L 4 200 84 61
+    L 4 201 84 547
+    L 4 201 86 349
+    L 4 202 62 547
+    L 4 202 66 238
+    L 4 202 86 73
+    L 4 203 92 71
+    L 4 204 92 193
+    L 4 206 84 178
+    L 4 206 92 567
+    L 4 207 84 832
+    L 4 207 94 131
+    L 4 207 96 525
+    L 4 208 60 34
+    L 4 208 72 441
+    L 4 208 74 763
+    L 4 208 84 350
+    L 4 208 94 98
+    L 4 209 84 206
+    L 4 209 92 1235
+    L 4 209 98 252
+    L -4 122 4 247
+    L -4 123 4 605
+    L -4 124 4 469
+    L -4 127 12 233
+    L -4 128 16 949
+    L -4 129 18 1232
+    L -4 130 14 1258
+    L -4 130 18 437
+    L -4 131 16 145
+    L -4 132 18 1037
+    L -4 132 20 695
+    L -4 133 20 862
+    L -4 134 4 7
+    L -4 134 18 167
+    L -4 134 20 1119
+    L -4 135 20 115
+    L -4 136 18 174
+    L -4 136 20 325
+    L -4 144 14 115
+    L -4 144 16 312
+    L -4 145 14 284
+    L -4 148 14 95
+    L -4 153 20 110
+    L -4 157 16 56
+    L -4 157 20 238
+    L -4 158 14 37
+    L -4 159 20 131
+    L -4 165 16 16
+    L -4 167 20 16
+    L -4 170 14 9
+    L -4 176 20 152
+    L -4 177 66 1001
+    L -4 178 66 89
+    L -4 179 66 619
+    L -4 180 72 183
+    L -4 182 66 162
+    L -4 187 56 110
+    L -4 189 56 911
+    L -4 191 58 4
+    L -4 192 58 1316
+    L -4 193 80 1337
+    L -4 194 78 97
+    L -4 195 78 55
+    L -4 200 90 402
+    L -4 202 90 37
+    L -4 203 70 149
+    L -4 203 88 584
+    L -4 205 96 121
+    L -4 206 88 85
+    L -4 206 96 179
+    L -4 208 90 64
+    L -4 208 98 25
+    L -4 208 100 208
+    L -4 209 76 80
+    L -4 209 96 208
+    D 20 40392 7855 6362 11959 6362 7855 9348 8973 7855 7855 10466 0 7855 7855 6362 5244 9348 8973
+    D 21 39451 7855 9164 11959 11782 13268 7855 7855 15886 5237 0 1309 7855 13268 6546 6546 15886 15517
+    D 22 54758 7855 12945 14347 19612 7855 12945 12945 14522 6492 0 14522 12945 12945 14347 12945 12945
+    D 23 44360 7855 12168 12168 12168 12168 12168 12168 12168 0 0 12168 12168 12168 12168 12168
+    D 24 37187 8302 8302 12282 8302 8302 12282 11821 8763 0 3980 8302 12623 8302 8302
+    D 25 36588 8302 8566 11023 8697 8697 10893 11023 8697 0 10893 8697 14672 10893 8432
+    D 26 34617 8302 11336 8517 10416 7382 10416 7382 6463 2054 7382 10416 13630 10416
+    D 27 37451 9094 14899 7517 14899 9094 16476 5940 5940 4364 3153 14899 13458 14899
+    D 28 34682 9094 14363 10211 6284 9094 13021 11553 1015 13021 11553 14363 8079
+    D 29 35028 9094 13747 9307 7534 9094 10867 12187 2880 10867 12187 13747 6214
+    D 30 32011 10000 12011 10000 12011 10000 12011 0 12011 10000 10000 10000
+    D 31 32879 10000 10000 12879 10000 10000 12879 0 10000 12879 10000 10000
+    D 32 30000 10000 10000 10000 10000 10000 10000 0 10000 10000 10000 10000
+    D 33 30000 10000 10000 10000 10000 10000 10000 0 10000 10000 10000
+    D 34 29029 9676 9676 9676 9676 9676 9676 0 9676 9676 9676
+    D 35 17916 8022 9893 6898 8022 9893 0 2996 8022 11018 9893
+    D 36 12397 4906 7491 3872 4906 7491 0 7491 4906 8525
+    D 37 13729 6237 7491 1254 6237 7491 0 7491 6237 12474
+    D 38 19506 9008 10497 1489 9008 10497 0 10497 9008 18017
+    D 39 22478 9008 13500 5289 8979 13470 0 13470 8979 17189
+    D 40 17960 6819 11141 6160 8061 3080 11800 3739 9899
+    D 41 18627 6819 11808 6877 8369 3438 11750 3381 10258
+    D 42 10836 5418 5418 5418 5418 0 5418 5418 5418
+    D 43 10836 5418 5418 5418 5418 0 5418 5418 5418
+    D 44 7055 3528 3528 3528 3528 0 3528 3528 3528
+    D 45 7055 3528 3528 4641 3528 0 5942 3528
+    D 46 7832 3916 3916 5753 3916 0 5995 3916
+    D 47 7832 3916 3916 4699 3916 0 7049 3916
+    D 48 14538 5849 8689 5849 8689 2925 8689 2925
+    D 49 14539 5849 8690 5849 8690 2925 8690 2925
+    D 50 11434 5717 5717 5717 5717 2858 5717 2858
+    D 51 11002 5501 5501 5501 5501 5501 5501 0
+    D 52 7568 3784 3784 3784 3784 3784 3784
+    D 53 3784 3784 3784 3784 0 3784 3784
+    D 54 1056 1056 1056 1056 0 1056 1056
+    D 55 1056 1056 1056 1056 0 1056 1056
+    D 56 1657 1657 1657 1657 0 1657 1657
+    D 57 1685 1685 1685 1685 0 1685 1685
+    D 58 2465 2465 2465 2465 0 2465 2465
+    D 59 2465 2465 2465 2465 0 2465 2465
+    D 69 726 726 726 726 726 726
+    D 81 333 333 333 333 333
+    D 84 231 231 231 231 231
+    D 85 231 231 231 231 231
+    D 87 301 301 301 301 301
+    D 92 1023 1023 1023 1023
+    D 93 63 63 63 63
+    D 102 279 279 279 279
+    D 103 279 279 279 279
+    D 104 708 708 708 708"""
+
+    def scalar_phases(N, x):
+        out = set()
+        if x > F(1, 2):
+            return [(tuple(range(1, N + 1)),)]
+        cut = {F(0), F(1, 2)}
+        for j in range(1, N + 1):
+            for r in range(j // 2 + 2):
+                for sig in (-1, 1):
+                    t = (r + sig * x) / j
+                    if 0 < t < F(1, 2):
+                        cut.add(t)
+        for t in cut:
+            C = {}
+            for j in range(1, N + 1):
+                n = round(j * t)
+                if abs(n - j * t) < x:
+                    C.setdefault(F(n, j), []).append(j)
+            out.add(tuple(sorted(tuple(v) for v in C.values())))
+        return sorted(out, key=lambda C: sum(map(len, C)))
+
+    def scalar_packing(w, rows):
+        n = len(w)
+        # Search for a nonnegative linear combination with total costs <= w.
+        # The search tableau uses fraction-free pivots. Only the independently
+        # checked multiplier inequalities below are needed for soundness.
+        R = []
+        for s, d in sorted(set(rows), key=lambda u: (-u[1], len(u[0]), u[0])):
+            if not any(set(t) <= set(s) and e >= d for t, e in R):
+                R.append((s, d))
+        m = len(R)
+        T = [
+            [int(i in s) for s, d in R] + [int(i == j) for j in range(1, n + 1)] + [w[i - 1]]
+            for i in range(1, n + 1)
+        ]
+        T.append([-d for s, d in R] + [0] * (n + 1))
+        b = list(range(m, m + n))
+        scale = 1
+        for _ in range(10000):
+            q = next((j for j, y in enumerate(T[-1][:-1]) if y < 0), None)
+            if q is None:
+                break
+            p = min(
+                (i for i in range(n) if T[i][q] > 0),
+                key=lambda i: (F(T[i][-1], T[i][q]), b[i]),
+            )
+            pivot = T[p][q]
+            for i in range(n + 1):
+                if i == p:
+                    continue
+                c = T[i][q]
+                T[i] = [(u * pivot - v * c) // scale for u, v in zip(T[i], T[p])]
+            b[p] = q
+            scale = pivot
+        # verify lower by checking dual capacity and primal feasibility explicitly
+        y = [(R[v][0], R[v][1], T[i][-1]) for i, v in enumerate(b) if v < m]
+        _check((scale > 0), "height scalar_packing 925")
+        lb = verify_lp_dual_exact(
+            [[int(i in s) for i in range(1, n + 1)] for s, d, a in y],
+            [d for s, d, a in y],
+            [u * scale for u in w],
+            [a for s, d, a in y],
+        )
+        x = [0] + T[-1][m : m + n]
+        _check((all(u >= 0 for u in x)), "height scalar_packing 933")
+        _check((sum(w[i - 1] * x[i] for i in range(1, n + 1)) == lb), "height scalar_packing 934")
+        _check((all(sum(x[i] for i in s) >= d * scale for s, d in rows)), "height scalar_packing 935")
+        return x, lb, scale
+
+    def scalar_radial(i, L, m=120):
+        target, *w = L
+        clauses = scalar_phases(len(w), F(i + 1, m))
+
+        def ss(a):
+            return tuple(sorted(sum(a, ())))
+
+        R = [(ss(a), 1) for a in clauses]
+        size = 0
+        depth = 0
+
+        def branch(R0, k=0):
+            nonlocal size, depth
+            size += 1
+            depth = max(depth, k)
+            x, lb, d = scalar_packing(w, R0)
+            if lb >= d * (target - 1):
+                return F(lb, d)
+            bad = []
+            for A in clauses:
+                z = [sum(x[j] for j in g) for g in A]
+                if sum(z) < 2 * d and max(z) < d:
+                    bad.append((len(A), max(sum(z), 2 * max(z)), A))
+            if not bad:
+                return F(lb, d)
+            A = min(bad)[-1]
+            alt = [(s, 1) for s in A]
+            if len(A) > 2:
+                alt.append((ss(A), 2))
+            return min(branch(R0 + [a], k + 1) for a in alt)
+
+        v = branch(R)
+        return v, size, depth, len(clauses)
+
+    def scalar_three():
+        m, T = 120, 10000
+        costs = [F(0)] * (3 * m)
+        gain = F(0)
+        sizes = [0] * 5
+        branches = depth = phases = 0
+
+        def interval(a, b, w):
+            a, b = sorted((a, b))
+            _check((a != b and a * b >= 0 and w >= 0), "height scalar_three 983")
+            l, r = sorted((abs(a), abs(b)))
+            for v in range(l, min(3 * m, r)):
+                costs[v] += F(w, r - l)
+
+        for row in SCALAR_DUAL.splitlines():
+            key, *v = row.split()
+            v = list(map(int, v))
+            _check((v[-1] >= 0), "height scalar_three 991")
+            sizes["SPLQD".index(key)] += 1
+            if key == "S":
+                i, d = v
+                _check((7 * m <= 4 * i and i < 2 * m), "height scalar_three 995")
+                gain += d
+                costs[i] += d
+            if key == "P":
+                i, j, d = v
+                _check((2 * i >= 3 * m and i < j <= 2 * m and not (j - i) % 2), "height scalar_three 1000")
+                gain += d * ((j - i) // 2)
+                for u in [*range(i, j), *range((j - i) // 2)]:
+                    costs[u] += d
+            if key == "Q":
+                i, d = v
+                _check((0 <= i and 3 * (i + 1) <= m), "height scalar_three 1006")
+                gain += d
+                for j in (1, 2, 3):
+                    interval(j * i, j * (i + 1), d)
+            if key == "L":
+                s, i, j, d = v
+                _check((abs(s) == 4 and m <= i < 2 * m), "height scalar_three 1012")
+                _check((0 <= j < i and 0 <= j + s < i + 1), "height scalar_three 1013")
+                gain += d
+                for k in (1, 2):
+                    interval(k * i, k * (i + 1), d)
+                for k in range(-3, 4):
+                    interval(j + k * i, j + s + k * (i + 1), d)
+            if key == "D":
+                i, h, *w = v
+                _check(
+                    (m // 6 <= i < m and len(w) == (3 * m - 1) // i and min(w) >= 0),
+                    "height scalar_three 1021",
+                )
+                val, c, dp, p = scalar_radial(i, [h, *w], m)
+                branches += c
+                depth = max(depth, dp)
+                phases += p
+                gain += val
+                for j, d in enumerate(w, 1):
+                    interval(j * i, j * (i + 1), d)
+        excess = sum(max(0, u - T) for u in costs)
+        lower = (gain - excess) / (m * T)
+        _check((lower > 1), "height scalar_three 1031")
+        return tuple(sizes), phases, branches, depth, gain, excess, lower
+
+    def frobenius_tower():
+        """q-th power ideals, digit carries, omission of nonprimitive classes."""
+        from functools import lru_cache
+        from itertools import product
+
+        @lru_cache(None)
+        def lead(p, tail):
+            # X=1, factors 1+cY, c from 1 through len(tail)
+            coef = [1]
+            for c, d in enumerate(tail, 1):
+                for _ in range(d):
+                    coef = [(u + c * v) % p for u, v in zip([*coef, 0], [0, *coef])]
+            return tuple(i for i, a in enumerate(coef) if a)
+
+        def vanishes(p, q, A):
+            a, b, *tail = A
+            return not any(b + j < q and a + sum(tail) - j < q for j in lead(p, tuple(tail)))
+
+        records = zero = touch = 0
+        for p, n, k in ((2, 4, 3), (3, 2, 4), (5, 2, 4)):
+            q = p**n
+            for tail in product(range(q), repeat=k - 2):
+                J = lead(p, tail)
+                t = sum(tail)
+                for a, b in product(range(q), repeat=2):
+                    records += 1
+                    if any(b + j < q and a + t - j < q for j in J):
+                        continue
+                    zero += 1
+                    _check((p * (a + b + t) >= q * (2 * p - k + 2)), "height frobenius_tower 1070")
+                    touch += p * (a + b + t) == q * (2 * p - k + 2)
+        # Three axes, all Z/4 line exponents 0,1,2.  A row with value 2
+        # saturates.  Other points need total at least 3 for the ideal (X²,Y²).
+        words = tuple(product(range(3), repeat=4))
+        table = {
+            (x, y): sum(1 << i for i in (x, 4 + y, 8 + (x + y) % 4)) for x in range(4) for y in range(4)
+        }
+        common = (1 << 16) - 1
+        test = {}
+        for role in range(3):
+            for w in words:
+                test[role, w] = tuple(
+                    sum(
+                        1 << j
+                        for j, M in enumerate(table.values())
+                        if any(z >= v and M & (1 << (4 * role + i)) for i, z in enumerate(w))
+                    )
+                    for v in [1, 2]
+                )
+        inc = full = 0
+        for x, y, z in product(words, repeat=3):
+            a, b = test[0, x]
+            c, d = test[1, y]
+            e, f = test[2, z]
+            good = b | d | f | (a & c & e)
+            if (good | 0x0505) != common:
+                continue
+            inc += 1
+            if good == common:
+                full += 1
+                _check((vanishes(2, 8, (sum(x), sum(y), sum(z)))), "height frobenius_tower 1105")
+            for u, v in ((0, 1), (1, 0), (1, 1)):
+                A = (x[u] + x[u + 2], y[v] + y[v + 2], z[(u + v) % 2] + z[(u + v) % 2 + 2])
+                _check((vanishes(2, 4, A)), "height frobenius_tower 1108")
+        _check((full and full < inc), "height frobenius_tower 1109")
+        return records, zero, touch, inc, full
+
+    def tail_pencil_costs():
+        """Overlap, axes, and primitivity error checks for THM_TAIL_PENCILS."""
+        from itertools import product
+
+        masks = atoms = reserved = scale = 0
+        for k in range(2, 11):
+            for A in product((0, 1), repeat=k):
+                n = sum(A)
+                _check(
+                    (max(0, n - 1) <= A[0] * A[1] + sum(A[j] * sum(A[:j]) for j in range(2, k))),
+                    "height tail_pencil_costs 1121",
+                )
+                masks += 1
+            for a, b, x, y in product(range(7), repeat=4):
+                # i=1,2 costs f equal 1 on event masses a/6,b/6, means x/6,y/6
+                if a > x or b > y:
+                    continue
+                for D in range(4):
+                    if x + y + D > 12:
+                        continue
+                    _check(
+                        (D * a * b + 6 * min(a, b) * (12 - D - x - y) <= 6 * (a * (6 - x) + b * (6 - y))),
+                        "height tail_pencil_costs 1132",
+                    )
+                    atoms += 1
+            for p in (24 * k * k, 24 * k * k + 17, 100 * k * k):
+                delta = F(12 * k * k, p)
+                _check((delta / 2 >= F(1, p) and delta <= F(1, 2)), "height tail_pencil_costs 1138")
+                _check((delta / (6 * k * k) > F(1, p)), "height tail_pencil_costs 1139")
+                _check((2 * p - p * delta / 2 + k - 1 <= 2 * p - (k + 1)), "height tail_pencil_costs 1140")
+                for a, b in product((0, 1, p - 2, p - 1), repeat=2):
+                    c = (p - a, p - b)
+                    _check((min(c) >= 1), "height tail_pencil_costs 1143")
+                    for q in (p, p * p):
+                        _check(
+                            (
+                                (a * q + c[0] * q - 1, b * q + c[1] * q - 1)
+                                == (
+                                    p * q - 1,
+                                    p * q - 1,
+                                )
+                            ),
+                            "height tail_pencil_costs 1145",
+                        )
+                        reserved += 1
+            P = 48 * k * k
+            loss = F(0)
+            prod = F(1)
+            for p in range(P, P + 40):
+                e = F(6 * k * k, p * p)
+                loss += e
+                prod *= 1 - e
+                _check((1 - prod <= loss <= F(6 * k * k, P - 1)), "height tail_pencil_costs 1157")
+                bound = prod * (2 - F(12 * k * k, P) - 4 * loss / (6 * k * k))
+                _check((bound >= 2 - F(25 * k * k, P - 1)), "height tail_pencil_costs 1159")
+                scale += 1
+        return masks, atoms, reserved, scale
+
+    def shell_tower():
+        """Cyclic filling and gcd spill used in LEM_SHELL_TOWER."""
+        tested = sums = capacities = 0
+        for p in (2, 3, 5, 7, 11, 13):
+            for mask in range(1, 1 << p):
+                S = {a for a in range(p) if mask >> a & 1}
+                if len(S) < 2:
+                    continue
+                T = {0}
+                for t in range(1, p):
+                    T = {(a + b) % p for a in T for b in S}
+                    _check((len(T) >= min(p, 1 + t * (len(S) - 1))), "height shell_tower 1180")
+                    sums += 1
+                    if len(T) == p:
+                        break
+                _check((len(T) == p), "height shell_tower 1184")
+                tested += 1
+        # All lengths in shell-width units. The circle length H is between
+        # the original block length L and 2L. Mesh width H/p is in [1,2].
+        for p in (101, 127, 131, 211):
+            for H in range(p, 2 * p + 1):
+                for L in (H, (H + 1) // 2, 3 * H // 4):
+                    js = [p * (j % H) // H for j in range(L, 2 * L)]
+                    _check((max(js.count(j) for j in range(p)) <= 2), "height shell_tower 1192")
+                    _check((8 * L >= 4 * p), "height shell_tower 1193")
+                    capacities += 1
+        _check((F(80 * 3 + 2, 8192) < F(1, 16)), "height shell_tower 1195")
+        return tested, sums, capacities
+
+    def grid_prefixes():
+        """Retained strip endpoints and the later-insertion deletion."""
+        cases = retained = late = zero = 0
+        for n in range(8, 43):
+            for q in range(1, n):
+                d = n - q
+                for F0 in range(d, n):
+                    if gcd(F0, q) != 1:
+                        continue
+                    p = (-pow(F0, -1, q)) % q
+                    for a in range(7, 12):
+                        b = 12
+                        if a * F0 >= b * d:
+                            continue
+                        for u in range(1, n):
+                            if u == q:
+                                continue
+                            z = u * (p * n * b + a) % (q * n * b)
+                            _check((q * b < z < q * n * b - q * b), "height grid_prefixes 1217")
+                            retained += 1
+                        cases += 1
+        for n in range(20, 77):
+            for d in range(1, n // 4):
+                q = n - d
+                for f in range(d, (n + 1) // 2):
+                    if gcd(f, q) != 1:
+                        continue
+                    for dp in range(d + 1, n // 4 + 1):
+                        for k in range(2, (n - 1) // (2 * dp) + 1):
+                            # Any possible e obeys e f < (k(n-d')d + q f)/n.
+                            A = k * (n - dp) * d + q * f
+                            _check((0 < n * k * (dp - d) + A < n * q), "height grid_prefixes 1230")
+                            late += 1
+        for n in (12, 19, 32):
+            for g in (2, 3, 4, 6):
+                for v in range(1, 6 * g * n):
+                    if v % g == 0:
+                        continue
+                    a, b = v // gcd(v, g), g // gcd(v, g)
+                    charged = sum(1 for q in range(1, n) if not a % q and a // q * (n - q) < 2 * b * n)
+                    _check((charged <= 2 * b), "height grid_prefixes 1241")
+                    zero += 1
+        return cases, retained, late, zero
+
+    def grid_mass():
+        """Pay each certified strip once and compare with shared exact_p_N."""
+        samples = cells = visible = top = 0
+        J = 12
+        for n in range(7, 16):
+            for g in (1, 2, 6):
+                for mode in range(3):
+                    holes = {n - 1, n - 2, 1 + mode}
+                    V = {g * i for i in range(1, n) if i not in holes}
+                    V |= {g * (n + 2), 2 * g * (n - 1) + 1, (mode + 2) * g * n - 1}
+                    mass = F(0)
+                    for q in holes:
+                        for U in range(g * q):
+                            if gcd(U, q) != 1:
+                                continue
+                            D = J * g * q * n
+                            for j in range(J):
+                                a = U * n * J + j
+                                # No multiple of D lies between va−D/n and
+                                # v(a+1)+D/n, including the two endpoints.
+                                if all((v * a - D // n - 1) // D == (v * (a + 1) + D // n) // D for v in V):
+                                    mass += F(1, D)
+                                    visible += 1
+                                cells += 1
+                    _check((mass <= exact_p_N(V, n)), "height grid_mass 1273")
+                    samples += 1
+        for n in range(8, 30):
+            for r in range(1, n // 4 + 1):
+                V = [*range(1, n - r), *(2 * q for q in range(n - r, n))]
+                _check((exact_p_N(V, n) <= 8 * F(r, n) ** 2), "height grid_mass 1278")
+                top += 1
+        _check((exact_p_N([1, 2, 3, 4, 5, 7, 12], 8) == 0), "height grid_mass 1280")
+        return samples, cells, visible, top
+
+    def exact_grid_edge():
+        """Disjoint replacements and unrestricted-price tower examples."""
+        from itertools import combinations, product
+
+        tested = terms = recursions = diff = 0
+        for n in range(5, 35):
+            for K in range(2, 7):
+                candidates = [q for q in range(1, n) if q * (K + 1) > K * n]
+                for size in range(1, 1 + min(3, len(candidates))):
+                    for Q in combinations(candidates, size):
+                        choices = [k for k in range(2, K + 1) if gcd(*Q) % k == 0]
+                        for ks in product(choices, repeat=size):
+                            V = set(range(1, n)) - set(Q) | {q * k for q, k in zip(Q, ks)}
+                            values = [
+                                2 * (F(n - q, f) - F(1, k)) / (n * q)
+                                for q, k in zip(Q, ks)
+                                for f in range(n - q, k * (n - q))
+                                if gcd(q, f) == 1
+                            ]
+                            _check((sum(values) == exact_p_N(V, n)), "height exact_grid_edge 1309")
+                            tested += 1
+                            terms += len(values)
+                            diff += len(set(ks)) > 1
+        # Mixed multipliers require at least two holes divisible by 6.
+        for n in (31, 37, 50, 61):
+            Q = tuple(q for q in range(6, n, 6) if 4 * q > 3 * n)
+            for ks in product((2, 3), repeat=len(Q)):
+                V = set(range(1, n)) - set(Q) | {q * k for q, k in zip(Q, ks)}
+                values = [
+                    2 * (F(n - q, f) - F(1, k)) / (n * q)
+                    for q, k in zip(Q, ks)
+                    for f in range(n - q, k * (n - q))
+                    if gcd(q, f) == 1
+                ]
+                _check((sum(values) == exact_p_N(V, n)), "height exact_grid_edge 1324")
+                tested += 1
+                terms += len(values)
+                diff += len(set(ks)) > 1
+        # Use only prime divisibility actually in [d,2d). This also
+        # tests small primorial variants and a nonzero charge in the union.
+        for d, n in ((2, 8), (2, 14), (2, 20), (4, 214)):
+            for s in range(d // 2):
+                holes = {n - d} | {n - 2 * j for j in range(1, s + 1)}
+                _check((all(gcd(n - d, a) > 1 for a in range(d, 2 * d))), "height exact_grid_edge 1333")
+                V = set(range(1, n)) - holes | {2 * q for q in holes}
+                val = exact_p_N(V, n)
+                _check((val <= 8 * F(s, n) ** 2), "height exact_grid_edge 1336")
+                if s:
+                    _check((val == F(1, 136104)), "height exact_grid_edge 1338")
+                recursions += 1
+        from math import factorial
+
+        for s in range(17):
+            d = 2 * s + 4
+            q = factorial(2 * d)
+            _check(
+                (2 * d < q and all(gcd(q, a) > 1 for a in range(d, 2 * d))), "height exact_grid_edge 1345"
+            )
+            recursions += 1
+        return tested, terms, diff, recursions
+
+    def divisor_averages():
+        """Unit-invariant tests for THM_DIVISOR_PROFILE, all integers exact."""
+        affine = cond = balanced = digits = 0
+        for m in [4, 6, 8, 12, 24, 36, 60, 81, 90, 120, 210]:
+            A = range(m)
+            U = [a for a in A if gcd(a, m) == 1]
+            y = [int((a * a + 3 * a + 5) % 13 < 6) for a in A]
+            x = [y[a] * len(U) - sum(y[a * u % m] for u in U) for a in A]
+            for d in range(1, m + 1):
+                if not m % d:
+                    _check((sum(x[a] for a in A if not a % d) == 0), "height divisor_averages 1364")
+                    _check((sum(x[a] for a in A if gcd(a, m) == d) == 0), "height divisor_averages 1365")
+                    balanced += 1
+            for a in A:
+                B = [b for b in A if gcd(m, a, b) == 1]
+                _check((sum(x[(b * a) % m] for b in U) == 0), "height divisor_averages 1369")
+                cond += 1
+                for k in range(-4, 5):
+                    _check((sum(x[(b + k * a) % m] for b in B) == 0), "height divisor_averages 1372")
+                    affine += 1
+            for h in range(1, 5):
+                for k in range(-3, 4):
+                    # A fixed move at the next digit is invisible on the base.
+                    _check(
+                        (all((h * u + k * m) % m == (h * u) % m for u in U)), "height divisor_averages 1377"
+                    )
+                    digits += 1
+        return affine, cond, balanced, digits
+
+    def qualified_prefix():
+        """Integer checks on exact contamination and qualified grids."""
+        grids = divisors = multiples = edits = 0
+        for n in range(10, 40):
+            for g in (1, 2, 11):
+                for j in (1, 2, 3):
+                    V = [v * j * g for v in range(1, n)]
+                    W = [v // g for v in V if v % g == 0 and v <= 3 * g * n]
+                    if j == 1:
+                        for d in range(1, 7):
+                            for m in range(1, 7):
+                                A = [x for x in W if x * 6 <= 3 * n * m]
+                                _check(
+                                    (abs(d * sum(x % d == 0 for x in A) - len(A)) < d),
+                                    "height qualified_prefix 1398",
+                                )
+                                divisors += 1
+                    for k in [2, 3]:
+                        _check(
+                            (sum(v % k != 0 for v in W) == (0 if j == k else n - 1 - (n - 1) // k)),
+                            "height qualified_prefix 1401",
+                        )
+                        multiples += 1
+                    grids += 1
+        for n in range(5, 19):
+            for g in (2, 3, 4):
+                V = {g * v for v in range(1, n, 2)} | {1, 3 * g * n + 1}
+                W = {v // g for v in V if v % g == 0 and v <= 3 * g * n}
+                _check(
+                    (exact_p_N(W, n) == exact_p_N([g * v for v in W], n)), "height qualified_prefix 1410"
+                )
+                _check(
+                    (0 <= exact_p_N(W, n) - exact_p_N(V, n) <= F(2 * (len(V) - len(W)), n)),
+                    "height qualified_prefix 1411",
+                )
+                edits += 1
+        return grids, divisors, multiples, edits
+
+    def contact_cases():
+        """Exact next blocker after pushing one signed residue out."""
+        primary = escaped = terminal = comparisons = 0
+        for n in range(8, 96):
+            for D in range(1, (n + 3) // 4, 2):
+                q = 2 * n + D
+                for h in range(1, (q + 1) // 2):
+                    for j in (-2, -1, 0, 1):
+                        v = 2 * h + j * q
+                        if abs(v) > 3 * n:
+                            continue
+                        if (j == 0 and h <= D) or (j == -1 and abs(v) <= D):
+                            primary += 1
+                            continue
+                        _check((D < abs(v)), "height contact_cases 1438")
+                        possible = []
+                        for e in range(3, 6):
+                            for a in range(-4, 2):
+                                w = e * h + a * q
+                                if abs(w) > 3 * n or v * w >= 0:
+                                    continue
+                                comparisons += 1
+                                if (e * n - q) * abs(v) <= D * abs(w):
+                                    possible.append((e, w))
+                        if possible:
+                            _check(
+                                (possible == [(3, 3 * h)] and j == -1 and n - D <= h < n),
+                                "height contact_cases 1449",
+                            )
+                            terminal += 1
+                        else:
+                            escaped += 1
+        n, q, h, v, w = 8, 19, 5, 10, -23
+        _check((2 * h == v and w == 3 * h - 2 * q and 4 * (q - 2 * n) > n), "height contact_cases 1454")
+        _check(((3 * n - q) * v < (q - 2 * n) * (-w)), "height contact_cases 1455")
+        _check((2 * n - v >= -q and 3 * n + w >= -q), "height contact_cases 1456")
+        return primary, escaped, terminal, comparisons
+
+    def contact_telescope():
+        """Charges via exact interval unions and all even prefixes."""
+        from collections import Counter
+        from random import Random
+
+        rng = Random(7351)
+        tests = prefixes = losses = tight = 0
+        for n in range(9, 54, 2):
+            for D in range(1, (n + 3) // 4, 2):
+                q = 2 * n + D
+                half = (q - 1) // 2
+                for z0 in range(4):
+                    V = set(rng.sample([x for x in range(1, 3 * n + 1) if x != q], n - 1))
+                    if z0 == 0:
+                        V = set(range(1, n))
+                    if z0 == 1:
+                        V = set(range(2, 2 * n, 2))
+                    Z = Counter(t % q for v in V for t in (v, -v))
+                    A = [int(Z[j] == 0) for j in range(q)]
+                    R = [Z[j] - 1 + A[j] - A[(j * (q + 1) // 2) % q] for j in range(q)]
+                    _check(
+                        (R[0] == -1 and sum(R[1 : half + 1]) == len(V) - n - (D - 1) // 2),
+                        "height contact_telescope 1480",
+                    )
+                    T = sum(3 * h in V and h not in V and 2 * h not in V for h in range(n - D, n))
+                    J = 0
+                    for h in range(1, half + 1):
+                        if R[2 * h % q] >= 0:
+                            continue
+                        losses += 1
+                        if gcd(h, q) > 1:
+                            J += 1
+                            continue
+                        intervals = []
+                        for e in range(-5, 6):
+                            for k in range(-4, 5):
+                                v = e * h + k * q
+                                if v not in V:
+                                    continue
+                                intervals.append((F(-q - e * n, v), F(q - e * n, v)))
+                        top = F(-1)
+                        for a, b in sorted(intervals):
+                            if a <= top:
+                                top = max(top, b)
+                        if top < 1:
+                            J += 1
+                        else:
+                            _check(
+                                (
+                                    (h <= D and 2 * h in V)
+                                    or (0 < q - 2 * h <= D and q - 2 * h in V)
+                                    or (n - D <= h < n and 3 * h in V and 2 * h not in V)
+                                ),
+                                "height contact_telescope 1507",
+                            )
+                    for L in range(D, 2 * D + 1):
+                        E = sum(v in V for v in range(2, L + 1, 2))
+                        M = sum(q - v not in V for v in range(2, L + 1, 2))
+                        deficit = M + T + J + len(V) - n + 1 - E
+                        _check((deficit >= 0), "height contact_telescope 1516")
+                        tight += not deficit
+                        prefixes += 1
+                    tests += 1
+        return tests, prefixes, losses, tight
+
+    def one_puncture():
+        from itertools import product
+        from math import prod
+
+        parity = stars = children = pairs = small = large = 0
+        # Arbitrary signed offsets, one pair at each prime with opposed collisions.
+        for a in product(range(17), repeat=3):
+            b = sum((16 - a[i - 1]) * (16 - a[i - 2]) for i in range(3))
+            _check((16 * sum(a) + b >= 2 * 16**2), "height one_puncture 1535")
+            _check(
+                ((16 * sum(a) + b - 2 * 16**2) * 16 == prod(a) + prod(16 - t for t in a)),
+                "height one_puncture 1536",
+            )
+            parity += 1
+        for p in (3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
+            for h in range(32, 16 * p + 1):
+                v = F(h, 16)
+                W = p - v
+                lhs = (p - 1) * v / (p - W / p) + (v - 1) / (p - 1 - W / p) - v
+                rhs = (p - v) * (v * v / p + (p - 2) * v - (p - 1)) / ((p * (p - 1) + v) * (p - 2 + v / p))
+                _check((lhs == rhs >= 0), "height one_puncture 1548")
+                _check(((lhs == 0) == (not W)), "height one_puncture 1549")
+                stars += 1
+        for p, depth in ((2, 5), (3, 3), (5, 2), (7, 2)):
+            for e in range(1, depth):
+                d = p**e
+                for r, s in product(range(d), repeat=2):
+                    if r % p == s % p == 0:
+                        continue
+                    by = [[] for _ in range(p + 1)]
+                    for x, y in product(range(p), repeat=2):
+                        a = r + x * d
+                        b = s + y * d
+                        for i in range(p + 1):
+                            m = a + i * b if i < p else b
+                            # Combine three forms reducing to the same direction.
+                            raw = sum(((m + k * p * b + k * p * a) // d + k * k) % p for k in range(3))
+                            by[i].append(min(raw, p))
+                    sums = list(map(sum, by))
+                    for i in range(len(by)):
+                        for j in range(i):
+                            _check(
+                                (sums[i] * sums[j] == p * p * sum(u * v for u, v in zip(by[i], by[j]))),
+                                "height one_puncture 1572",
+                            )
+                            pairs += 1
+                    children += 1
+        for d in range(1, 25):
+            for a in range(1, d * d + 1):
+                if d * d % a:
+                    continue
+                c = d * d // a
+                for b in range(a):
+                    R = []
+                    for j in range((d - 1) // c + 1):
+                        for i in range(-((3 * d + j * b - 1) // a), (3 * d - j * b - 1) // a + 1):
+                            if (j or i > 0) and gcd(i, j) == 1:
+                                R.append((i, j))
+                    _check((R), "height one_puncture 1590")
+                    exhausted = 0
+                    for p in (2, 3, 5, 7, 11):
+                        K = {i * pow(j, -1, p) % p if j % p else p for i, j in R}
+                        _check((len(K) <= p + 1), "height one_puncture 1594")
+                        exhausted += len(K) > p
+                    if exhausted <= 1:
+                        small += 1
+                    else:
+                        large += 1
+        _check((small and large), "height one_puncture 1600")
+        return parity, stars, children, pairs, small, large
+
+    def frame_mass():
+        from itertools import combinations
+        from math import prod
+
+        law = [prod(F(p - 1, p) for p in (2, 3, 5) if not x % p) for x in range(30)]
+        values = sorted(set(law))
+        quantiles = [sum(u <= v for u in law) for v in values]
+        _check(([30 * x for x in values] == [8, 10, 12, 15, 16, 20, 24, 30]), "height frame_mass 1615")
+        _check((quantiles == [1, 5, 7, 15, 16, 20, 22, 30]), "height frame_mass 1616")
+        _check((all(sum(u <= v for u in law) <= 30 * v for v in values)), "height frame_mass 1617")
+        _check(
+            (
+                sum(prod(F(p - 1, p) for p in (2, 3, 5, 7) if not x % p) <= F(1, 2) for x in range(210))
+                > 105
+            ),
+            "height frame_mass 1618",
+        )
+
+        def det(a, b):
+            return abs(a[0] * b[1] - a[1] * b[0])
+
+        def max_det(rows):
+            poly = []
+            for (i, j), (k, l) in combinations(rows, 2):
+                d = i * l - j * k
+                for z in (-1, 1):
+                    x, y = F(l - j * z, d), F(i * z - k, d)
+                    if all(abs(x * a + y * b) <= 1 for a, b in rows):
+                        poly.append((x, y))
+            return max(det(a, b) for a, b in combinations(poly, 2))
+
+        candidates = surviving = pivots = exception = 0
+        for d in range(1, 6):
+            for a in range(d):
+                if gcd(d, a) != 1:
+                    continue
+                fixed = [(1, 0), (a, d)]
+                choices = []
+                for j in range(1, d + 1):
+                    for i in range(-1, d + 1):
+                        if (i, j) in fixed or gcd(i, j) > 1 or abs(d * i - a * j) > d:
+                            continue
+                        if j + abs(d * i - a * j) <= d:
+                            fixed.append((i, j))
+                        else:
+                            choices.append((i, j))
+                for v in range(1 << len(choices)):
+                    rows = fixed + [r for l, r in enumerate(choices) if v >> l & 1]
+                    if any(det(i, j) > d for i, j in combinations(rows, 2)):
+                        continue
+                    candidates += 1
+                    if max_det(rows) <= F(1, 3):
+                        continue
+                    surviving += 1
+                    _check((len(rows) <= 7), "height frame_mass 1662")
+                    _check(((d == 1 and len(rows) <= 3) or (d >= 2 and not v)), "height frame_mass 1663")
+                    pivot = any(all(det(i, j) <= 1 for i in rows) for j in rows)
+                    if pivot:
+                        pivots += 1
+                        _check((not (d == 5 and a in (2, 3))), "height frame_mass 1667")
+                    else:
+                        exception += 1
+                        _check((d == 5 and a in (2, 3)), "height frame_mass 1670")
+                        if a == 3:
+                            rows = [(j - i, j) if j else (i, j) for i, j in rows]
+                        _check(
+                            (set(rows) == {(1, 0), (2, 5), (0, 1), (1, 1), (1, 2), (1, 3)}),
+                            "height frame_mass 1673",
+                        )
+                        _check((max_det(rows) == F(2, 5)), "height frame_mass 1674")
+                        for i in rows:
+                            m = max(det(i, j) for j in rows)
+                            _check((m == 2 if i in {(0, 1), (1, 2)} else m >= 3), "height frame_mass 1677")
+        _check((surviving == 12 and exception == 2), "height frame_mass 1678")
+        tests = 0
+        for a in range(-100, 101):
+            for b in range(-100, 101):
+                if max(abs(2 * b + a), abs(b - 2 * a)) >= 100:
+                    continue
+                _check((min(abs(a), abs(b)) <= 50), "height frame_mass 1684")
+                tests += 1
+        return len(law), candidates, surviving, pivots, exception, tests
+
+    def transverse_masks():
+        from itertools import product
+
+        charge = []
+        masks = degrees = lines = choices = 0
+        for x, y in product(range(30), repeat=2):
+            if gcd(x, y, 30) == 1:
+                for m in (1, 2, 6, 0):
+
+                    def test(z, m=m):
+                        return int(bool(m) and gcd(z, m) == 1)
+
+                    active = test(x) or test(y) or test(y + x) if m else 1
+                    _check((active), "height transverse_masks 1706")
+                    masks += 1
+            if x == 15 and gcd(y, 15) == 1:
+                charge.append((x, y, 5))
+            if gcd(x, 30) == 2 and y % 2:
+                i = (y * pow(x, -1, 15)) % 15
+                if 1 <= i <= 7:
+                    charge.append((x, y, min(3, i, 8 - i)))
+        _check((sum(c for x, y, c in charge) == 200), "height transverse_masks 1714")
+        _check(
+            (max(sum(c for x, y, c in charge if x == z) for z in range(30)) == 80),
+            "height transverse_masks 1715",
+        )
+        _check(
+            (all(gcd(x, y, 30) == 1 and (x % 2 == 0 or x == 15) for x, y, c in charge)),
+            "height transverse_masks 1716",
+        )
+        for j in range(6):
+            for t in range(30):
+                odd = sum(c for x, y, c in charge if x != 15 and (y + j * x) % 30 == t)
+                even = sum(c for x, y, c in charge if x == 15 and (y + j * x) % 30 == t)
+                _check(
+                    (odd == ({1: 7, 3: 10, 5: 12, 15: 0}[gcd(t, 15)] if t % 2 else 0)),
+                    "height transverse_masks 1721",
+                )
+                _check((odd + even <= 12), "height transverse_masks 1722")
+                degrees += 1
+        # Summing on a line with a fixed jth value.
+        for i, t, j, u in product(range(7), repeat=4):
+            actual = sum((t + (j - i) * b) % 7 == u for b in range(1, 7))
+            expected = 7 * int(j == i and t == u) + 1 - int(j == i) - int(t == u)
+            _check((actual == expected), "height transverse_masks 1728")
+            lines += 1
+        for z in product((0, 2, 3, 6), repeat=7):
+            dif = [k - z[0] for k in z[1:]]
+            ans = sum(dif)
+            if ans + z[0] <= 6 and min(dif) * 7 >= ans:
+                _check((len(set(z)) == 1), "height transverse_masks 1734")
+            choices += 1
+        return masks, len(charge), degrees, lines, choices
+
+    def finite_frame():
+        from itertools import product
+
+        def ramanujan(order, delta):
+            ans = 1
+            for q in (2, 3, 5, 7):
+                v = 1
+                while order % q == 0:
+                    v *= q
+                    order //= q
+                if v > 1:
+                    ans *= v * (delta % v == 0) - (v // q) * (delta % (v // q) == 0)
+            _check((order == 1), "height finite_frame 1755")
+            return ans
+
+        def determinant(matrix):
+            A = [list(map(F, row)) for row in matrix]
+            v = F(1)
+            for j in range(len(A)):
+                # Positive semidefinite by construction
+                if A[j][j] == 0:
+                    _check((all(row[j] == 0 for row in A[j:])), "height finite_frame 1764")
+                    return 0
+                _check((A[j][j] > 0), "height finite_frame 1766")
+                v *= A[j][j]
+                for i in range(j + 1, len(A)):
+                    w = A[i][j] / A[j][j]
+                    A[i] = [a - w * b for a, b in zip(A[i], A[j])]
+            _check((v.denominator == 1), "height finite_frame 1771")
+            return int(v)
+
+        test = gram = 0
+        keep = []
+        for l in range(1, 12601):
+            if 12600 % l:
+                continue
+            G = [[ramanujan(l, i - j) for i in range(6)] for j in range(6)]
+            positive = determinant(G) > 0
+            _check((positive == (G[0][0] > 5)), "height finite_frame 1781")
+            if positive:
+                gram += 1
+            else:
+                keep.append(l)
+                for p in (1, 2, 3):
+                    for d in (l, p * l):
+                        _check((720 % d == 0), "height finite_frame 1788")
+            test += 1
+        _check((keep == [1, 2, 3, 4, 5, 6, 8, 10, 12]), "height finite_frame 1790")
+        rounded = models = 0
+        for a, b, c in product(range(11), repeat=3):
+            h = F(a + b + c, 30)
+            dist = sum(abs(F(k, 10) - int(h >= F(1, 2))) for k in (a, b, c)) / 3
+            _check((dist == min(h, 1 - h) <= 2 * h * (1 - h)), "height finite_frame 1795")
+            _check(
+                (300 * h * (1 - h) == sum(F(k * (10 - k)) + (k - 10 * h) ** 2 for k in (a, b, c))),
+                "height finite_frame 1796",
+            )
+            rounded += 1
+        # The primitive covering condition may require factors 5 and 8 in the abstract row statement.
+        for M, rows in [
+            (5, [((0, 1), {0}), ((5, 1), set(range(1, 5)))]),
+            (8, [((1, 0), {1, 3, 5, 7}), ((0, 1), {1}), ((4, 1), {3, 5, 7})]),
+            (6, [((1, 0), {1, 5}), ((0, 1), {1, 5}), ((1, 1), {1, 5})]),
+        ]:
+            _check((sum(len(A) for u, A in rows) == M), "height finite_frame 1806")
+            _check(
+                (any(all({(t + h) % M for t in A} != A for h in range(1, M)) for u, A in rows)),
+                "height finite_frame 1807",
+            )
+            for x, y in product(range(M), repeat=2):
+                if gcd(x, y, M) == 1:
+                    _check(
+                        (any((x * a + y * b) % M in B for (a, b), B in rows)), "height finite_frame 1812"
+                    )
+                    models += 1
+        return test, gram, len(keep), rounded, models
+
+    def nine_masks():
+        from itertools import product
+
+        # Bit j*M+t records activation on input t at y+jx.  Rows are positive clauses.
+        M = 72
+
+        def slot(j, t):
+            return 1 << (j * M + t % M)
+
+        clauses = set()
+        exclude = [0] * (6 * M)
+        for x, y in product(range(M), repeat=2):
+            if gcd(x, 6) == 1 or gcd(x, y, M) > 1:
+                continue
+            row = sum(slot(j, y + j * x) for j in range(6) if (y + j * x) % 3)
+            clauses.add(row)
+            if x % 6 == 3:
+                _check((row.bit_count() == 6), "height nine_masks 1838")
+                for j in range(6):
+                    t = y + j * x
+                    exclude[j * M + t % M] |= row ^ slot(j, t)
+        ordered = sorted(clauses, key=lambda r: (r.bit_count(), r))
+        visits = 0
+
+        def feasible(active, forbidden):
+            nonlocal visits
+            visits += 1
+            size = 7
+            choices = 0
+            for row in ordered:
+                if active & row:
+                    continue
+                rest = row & ~forbidden
+                if not rest:
+                    return False
+                if rest.bit_count() < size:
+                    choices = rest
+                    size = rest.bit_count()
+                    if size == 1:
+                        break
+            if size == 7:
+                return True
+            while choices:
+                first = choices & -choices
+                if feasible(active | first, forbidden | exclude[first.bit_length() - 1]):
+                    return True
+                choices ^= first
+                forbidden |= first
+            return False
+
+        branches = 0
+        for j, t in product(range(3), (1, 2, 4, 5)):
+            first = slot(j, t)
+            _check(
+                (not feasible(first, slot(j, t + 24) | exclude[first.bit_length() - 1])),
+                "height nine_masks 1874",
+            )
+            branches += 1
+        return M, len(ordered), branches, visits
+
+    def singleton_costs():
+        # Exact equality at x=3 mod 6 and each t mod 3 first.
+        cells = [(x, y) for x in range(1, 8, 2) for y in range(8)]
+        columns = [
+            sum(1 << h for h, (x, y) in enumerate(cells) if (y + j * x) % 8 == t)
+            for j in range(6)
+            for t in range(8)
+        ]
+        options = [[k for k, mask in enumerate(columns) if (mask >> h) & 1] for h in range(32)]
+
+        def split(todo, marks):
+            if not todo:
+                yield marks
+                return
+            h = (todo & -todo).bit_length() - 1
+            for k in options[h]:
+                arc = columns[k]
+                if (todo & arc) == arc:
+                    yield from split(todo ^ arc, marks | (1 << k))
+
+        all_c = list(split((1 << 32) - 1, 0))
+        missing = [
+            sum(1 << (8 * j + ((y + j * x) % 8)) for j in range(6))
+            for x in range(0, 8, 2)
+            for y in range(1, 8, 2)
+        ]
+        cand = [c for c in all_c if all(c & line for line in missing)]
+        # Positive clauses for even x not divisible by 3 split by the two signs modulo 3.
+        grids = [(x, y) for x in range(0, 24, 2) if x % 3 for y in range(1, 24, 2)]
+
+        def use(x, y, r):
+            return sum(1 << (8 * j + ((y + j * x) % 8)) for j in range(6) if (y + j * x) % 3 == r)
+
+        alt = []
+        for r in (1, 2):
+            masks = [use(x, y, r) for x, y in grids]
+            alt.append([sum(1 << h for h, u in enumerate(masks) if not u & c) for c in cand])
+        pairs = singles = 0
+        for i, A in enumerate(cand):
+            for l, B in enumerate(cand):
+                if alt[0][i] & alt[1][l]:
+                    continue
+                marks = {
+                    (j, t)
+                    for j in range(6)
+                    for t in range(24)
+                    if t % 3 and (A if t % 3 == 1 else B) >> (8 * j + t % 8) & 1
+                }
+                _check((len(marks) == 16), "height singleton_costs 1937")
+                pairs += 1
+                for j, t in marks:
+                    _check((gcd(t, 6) == 1), "height singleton_costs 1940")
+                    weight = sum(
+                        all(k == j or (k, (t + (k - j) * x) % 24) not in marks for k in range(6))
+                        for x in range(24)
+                        if gcd(x, 6) > 1
+                    )
+                    _check((weight >= 8), "height singleton_costs 1949")
+                    singles += 1
+        # Low pivot, fixing x_5=0. Every positive split with Y_j=y+jx has a unique direction modulo 5.
+        cases = 0
+        for i in range(5):
+            for t in range(5):
+                for u in range(5):
+                    for j in range(5):
+                        cross = sum((u - t - (j - i) * x) % 5 == 0 for x in range(1, 5))
+                        _check(
+                            (cross == (4 if (i, t) == (j, u) else int(t != u and i != j))),
+                            "height singleton_costs 1958",
+                        )
+                        cases += 1
+        return len(all_c), len(cand), pairs, singles, cases
+
+    def primorial_price():
+        residues = replacements = 0
+        for M in (30, 210, 2310):
+            units = [r for r in range(M) if gcd(r, M) == 1]
+            # Sharp price for moving one forbidden input on y to y+5x.
+            additions = {5 * r % (5 * M) for r in units}
+            _check((len(additions) == len(units)), "height primorial_price 1969")
+            for x in range(5 * M):
+                for y in range(0, 5 * M, M):
+                    if gcd(x, y, M) > 1:
+                        continue
+                    if y == 0:
+                        _check((5 * x % (5 * M) in additions), "height primorial_price 1975")
+                        replacements += 1
+                    residues += 1
+            # Separate transverse-pivot price where F*(x)=1 iff x is a unit mod M.
+            for x in range(M):
+                if gcd(x, M) == 1:
+                    _check((x in units), "height primorial_price 1981")
+        return residues, replacements
+
+    def aperture_test():
+        from itertools import combinations
+
+        lists = chains = corners = brackets = splits = 0
+        for k in range(1, 7):
+            for sites in combinations(range(1, 15), k):
+                finite = all(b - a in sites for a, b in combinations(sites, 2))
+                _check(
+                    (finite == all(t == sites[0] * i for i, t in enumerate(sites, 1))),
+                    "height aperture_test 1996",
+                )
+                lists += 1
+                chains += finite
+            for z in range(1, 12):
+                C = k + F(z, 8)
+                x = F(1, 2)
+                if k >= 2 and (k + 1 - C) / k < x < C / (k + 1):
+                    _check(((k + 2) * x < C), "height aperture_test 2003")
+                    splits += 1
+                for u in range(1, 48):
+                    x = F(u, 48)
+                    if not (k + 1 - C) / k < x < C / (k + 1):
+                        continue
+                    for r in range(9):
+                        e = (F(8 - r, k + 1) + F(r, k)) / 8
+                        lower = max(k * x, (1 - x) / e)
+                        upper = min(C, (1 + x) / e)
+                        _check((upper - lower > x), "height aperture_test 2013")
+                        corners += 1
+                        for i in range(7):
+                            b = x * i / 7
+                            w = b + (1 + (lower - b) // x) * x
+                            _check(
+                                (lower < w < upper and abs((e * w - 1) / x) < 1),
+                                "height aperture_test 2018",
+                            )
+                            brackets += 1
+        return lists, chains, corners, brackets, splits
+
+    def strict_holes():
+        full = shifted = witnesses = 0
+        # Exact lattice examples with clearance strictly inside the nominal strips.
+        for k in range(1, 6):
+            n = 12
+            H = 12 * k + 7
+            grid = range(1, H + 1)
+            omit = [6 * j for j in range(1, k + 1)]
+            for delta in (-1, 0, 1):
+                holes = [omit[0] + delta] + omit[1:]
+                if delta and k == 1:
+                    continue
+                V = [v for v in grid if v not in holes]
+                _check((exact_p_N(V, n + F(1, 100 * n)) == 0), "height strict_holes 2036")
+                full += 1
+                shifted += bool(delta)
+            for h in (1, 11):
+                # C=k+1/3. The upper test needs 11/12>C/(k+1) and the lower needs 1/12<(k+1-C)/k.
+                V = [v for v in range(1, k * n + 5) if v not in {j * h for j in range(1, k + 1)}]
+                _check((exact_p_N(V, n) > 0), "height strict_holes 2046")
+                witnesses += 1
+        return full, shifted, witnesses
+
+    def chain_endpoint():
+        tests = positive = strips = 0
+        for k, n, d, h in [
+            (1, 20, 7, 2),
+            (1, 21, 8, 2),
+            (1, 24, 9, 2),
+            (2, 26, 8, 1),
+            (2, 29, 7, 1),
+            (2, 32, 11, 1),
+            (3, 44, 9, 1),
+        ]:
+            x = F(d + h, n)
+            C = k + 1 - k * x
+            _check((k < C and (k + 1) * x < C), "height chain_endpoint 2068")
+            eps = F(k * h, n)
+            V = [
+                v
+                for v in range(1, int(C * n) + 1)
+                if all(abs(F(v, n) - j * x) > eps for j in range(1, k + 1))
+            ]
+            target = F(0)
+            for v in range(d, d + h):
+                X = F(v, n)
+                for w in range(int(C * n) + 1, (k + 1) * n - k * v):
+                    Q = F(w, n)
+                    if gcd(v, w) > 1:
+                        continue
+                    upper = (1 - X) / (Q - X)
+                    lower = F(1, k + 1)
+                    _check((lower < upper < F(1, k)), "height chain_endpoint 2084")
+                    target += 2 * (upper - lower) / (v * n)
+                    strips += 1
+            actual = exact_p_N(V, n)
+            _check((target == actual), "height chain_endpoint 2088")
+            tests += 1
+            positive += actual > 0
+        return tests, positive, strips
+
+    def moving_windows():
+        from math import isqrt
+
+        def obstruct(k, L):
+            N = A = 0
+            mod = 1
+            q = 2 * L + k + 2
+            for a in range(L + 1):
+                for b in range(-2 * k, k * L + 1):
+                    while any(q % p == 0 for p in range(2, isqrt(q) + 1)):
+                        q += 1
+                    target = ((k * a - b) * pow(k + 1, -1, q)) % q
+                    N += mod * ((target - N) * pow(mod, -1, q) % q)
+                    A += mod * ((a - A) * pow(mod, -1, q) % q)
+                    mod *= q
+                    q += 1
+            N += 2 * mod
+            return N, A, mod
+
+        # A prescribed residue for floor(N*x) is tested first as an independent integer.
+        blocked = divisors = increments = 0
+        for k, L in ((1, 2), (2, 3), (3, 4), (4, 5)):
+            N, A, mod = obstruct(k, L)
+            for a in range(L + 1):
+                for b in range(-2 * k, k * L + 1):
+                    _check((gcd(A - a, (k + 1) * N - k * A + b, mod) > 1), "height moving_windows 2123")
+                    blocked += 1
+
+        for k in (1, 2, 3, 4):
+            a, b = 1, k + 2
+            x = F(a, b)
+            C = k + 1 - k * x
+            for N in range(200, 210):
+                old = set()
+                for L in range(1, 16):
+                    pairs = set()
+                    for d in range(int(N * x) - L, int(N * x) + 1):
+                        if not (x * N - F(L, k) <= d < x * N):
+                            continue
+                        for z in range(int(C * N) + 1, (k + 1) * N - k * d):
+                            det = a * z - (b * (k + 1) - k * a) * d
+                            _check((0 < det <= b * (k + 1) * L), "height moving_windows 2139")
+                            _check((det % gcd(d, z) == 0), "height moving_windows 2140")
+                            divisors += 1
+                            pairs.add((d, z))
+                    _check((old <= pairs and len(pairs - old) <= L), "height moving_windows 2143")
+                    old = pairs
+                    increments += 1
+        return blocked, divisors, increments
+
+    def binary_contact():
+        """Rational dual, averaging over marked cosets separately on each affine ray."""
+        signed = """Q 0 1 0 39299
+    Q 0 0 1 122060
+    Q 0 2 1 122060
+    Q 1 1 0 25528
+    Q 1 0 1 125000
+    Q 1 2 1 28467
+    Q 2 0 1 30007
+    Q 2 2 1 12764
+    Q 3 1 0 71004
+    Q 4 1 0 230641
+    Q 4 0 1 12764
+    Q 4 2 1 12764
+    Q 5 1 0 256169
+    Q 5 0 1 107756
+    Q 5 2 1 25528
+    Q 6 1 0 16618
+    Q 6 2 1 68767
+    Q 7 0 1 3952
+    Q 8 0 1 14304
+    D 5 45 182 1 0 531985
+    D 5 45 182 1 2 531985
+    D 5 11 70 2 1 38441
+    D 6 1 4 1 1 1237241
+    D 6 3 8 1 0 38145
+    D 6 3 8 1 2 152681
+    D 6 5 12 1 2 206192
+    D 6 5 12 0 1 277031
+    D 6 5 12 2 1 277031
+    D 8 65 196 1 0 375740
+    D 8 65 196 1 3 627216
+    D 9 5 56 1 0 381186
+    D 9 5 56 0 1 127939
+    D 9 5 56 2 1 59171
+    D 9 47 98 1 0 112505
+    D 9 47 98 1 2 112505
+    D 10 17 168 1 0 234007
+    D 10 17 168 0 1 115175
+    D 10 17 168 2 1 115175
+    D 10 39 140 1 0 40159
+    D 11 17 35 1 0 1022
+    D 11 17 35 1 2 1022
+    D 11 3 28 1 2 232985
+    D 11 3 28 0 1 115175
+    D 11 3 28 2 1 115175
+    D 11 2 7 1 3 53583
+    D 12 69 140 1 0 486042
+    D 12 69 140 1 1 8392
+    D 12 69 140 1 2 67898
+    D 12 13 112 1 1 9536
+    D 12 41 112 0 1 6200
+    D 12 41 112 2 1 6200
+    D 13 1 8 0 1 6200
+    D 13 1 8 2 1 6200
+    D 13 3 8 1 1 20793
+    D 14 13 28 0 1 95794
+    D 14 13 28 2 1 11355
+    D 14 5 28 1 2 121459
+    D 14 41 112 1 2 65036
+    D 19 3 7 1 1 50657
+    D 20 3 8 1 1 1828
+    D 20 1 4 1 1 149034
+    D 20 1 4 1 3 101153
+    D 21 0 1 1 0 478996
+    D 21 17 42 0 1 511
+    D 22 0 1 1 0 500000
+    D 23 0 1 1 0 500000
+    D 24 0 1 1 0 23076
+    D 24 0 1 0 1 2210
+    D 24 0 1 2 1 2210
+    D 26 0 1 2 1 209072
+    D 27 0 1 0 1 171193
+    D 27 0 1 2 1 171193
+    L 36 31 4 1 1 22105
+    L 37 2 4 1 1 52508
+    L 37 31 4 1 1 8817
+    L 37 32 4 1 1 7368
+    L 44 26 4 0 1 6918
+    L 44 31 4 0 1 33771
+    L 45 15 4 1 3 14573
+    L 45 25 4 1 0 87270
+    L 45 25 4 1 1 5034
+    L 45 25 4 2 1 8842
+    L 45 30 -4 0 1 100072
+    L 45 30 -4 2 1 92833
+    L 46 25 4 0 1 8842
+    L 46 26 4 0 1 4002
+    L 46 26 4 2 1 62036
+    L 46 27 4 1 0 87270
+    L 46 27 4 1 1 33347
+    L 46 27 4 2 1 53186
+    L 46 28 4 0 1 122899
+    L 47 19 -4 1 0 82751
+    L 47 19 -4 0 1 158167
+    L 47 29 4 1 0 4518
+    L 47 29 4 1 1 168758
+    L 47 29 4 1 3 34066
+    L 48 17 4 1 1 138439
+    L 48 20 -4 1 1 10446
+    L 48 20 -4 0 1 6592
+    L 48 28 4 1 1 35472
+    L 48 30 4 0 1 36460
+    L 48 31 4 1 1 40506
+    L 48 31 4 0 1 97628
+    L 48 33 -4 0 1 8842
+    L 50 28 4 1 0 2210
+    L 50 28 4 1 2 11538
+    L 51 30 4 1 0 2210
+    L 51 30 4 1 2 11538
+    L 52 31 4 1 0 36159
+    L 52 31 4 1 2 13636
+    L 53 31 4 1 0 34092
+    L 53 31 4 1 2 13636
+    L 53 32 4 1 0 2067
+    L 54 33 4 1 0 55287
+    L 54 33 4 1 2 57508
+    L 55 28 4 1 0 55287
+    L 55 28 4 1 2 40622
+    L 70 28 4 1 3 72168
+    L 70 32 4 1 0 8258
+    L 70 32 4 1 1 288932
+    L 70 32 4 1 3 143767
+    L 70 34 4 1 0 3168
+    L 70 38 -4 0 1 9514
+    L 71 33 4 1 0 86810
+    L 71 37 -4 1 1 10334
+    L 71 37 -4 1 3 205076
+    L 71 40 4 0 1 24828
+    L 72 28 4 1 1 40458
+    L 72 28 4 0 1 151573
+    L 72 28 4 2 1 60883
+    L 72 33 4 1 0 12315
+    L 72 33 4 1 2 20574
+    L 72 39 -4 2 1 10161
+    L 72 41 4 1 1 30483
+    L 72 41 4 1 3 152084
+    L 72 41 4 0 1 340814
+    L 73 14 4 1 3 61402
+    L 73 28 4 1 1 6200
+    L 73 34 4 1 0 11050
+    L 73 38 -4 1 1 155381
+    L 73 42 -4 2 1 111608
+    L 73 56 4 0 1 221237
+    L 74 39 -4 1 1 8328
+    L 74 46 -4 1 1 89305
+    L 74 56 4 0 1 194648
+    L 75 16 4 1 1 39889
+    L 75 16 4 1 3 21672
+    L 75 40 -4 1 1 196708
+    L 75 40 -4 1 3 24717
+    L 76 35 4 1 1 296068
+    L 76 41 -4 1 1 104536
+    L 76 56 4 0 1 117006
+    L 76 56 4 2 1 149863
+    L 76 60 -4 0 1 75255
+    L 77 36 4 1 0 196029
+    L 77 38 4 2 1 65106
+    L 77 40 -4 2 1 129060
+    L 77 43 4 1 1 13336
+    L 77 43 4 1 3 191974
+    L 78 31 4 0 1 76048
+    L 78 36 4 2 1 142848
+    L 78 42 -4 2 1 14974
+    L 78 44 4 0 1 116888
+    L 78 74 4 1 0 442766
+    L 79 17 4 1 1 39889
+    L 79 17 4 1 3 83075
+    L 79 37 4 1 0 61378
+    L 80 45 4 1 1 68017
+    L 80 75 4 1 1 246684
+    L 81 60 4 0 1 63188
+    L 81 80 -4 1 3 482662
+    L 83 3 4 0 1 15808
+    L 83 73 4 1 2 18925
+    L 83 73 4 1 3 206302
+    L 83 74 4 1 0 101240
+    L 83 74 4 1 1 340904
+    L 83 74 4 1 2 238834
+    L 83 74 4 1 3 177514
+    L 83 74 4 0 1 1032426
+    L 83 79 -4 1 2 67400
+    L 83 80 -4 1 1 115581
+    L 83 80 -4 1 3 63820"""
+        m, scale = 28, 10**6
+        freq = (16, 8, 4, 2, 1, 1)
+        H = 5 * m // 2
+        costs = [[F(0)] * H for _ in freq]
+        kinds = [0] * 4
+        gain = 0
+        terms = 0
+        for line in signed.splitlines():
+            key, *parts = line.split()
+            i, *p, a, b, w = map(int, parts)
+            _check((0 <= a < 4 and 0 <= b < 4 and (a | b) & 1 and w > 0), "height binary_contact 2347")
+            gain += w
+            images = []
+            if key == "Q":
+                _check((not p and 0 <= i and 3 * (i + 1) <= m), "height binary_contact 2351")
+                K = 2 if 4 * (i + 1) <= m else 3
+                _check((5 * m // 2 + K * (i + 1) <= (K + 1) * m), "height binary_contact 2353")
+                images = [(j, 0, j * i, j * (i + 1)) for j in range(1, K + 1)]
+                kinds[0] += 1
+            elif key == "D":
+                num, den = p
+                _check((5 <= i < m and 0 <= 2 * num <= den and den > 0), "height binary_contact 2358")
+                for j in range(1, (H - 1) // i + 1):
+                    for n in range(j + 1):
+                        if m * abs(j * num - n * den) < (i + 1) * den:
+                            images.append((j, -n, j * i, j * (i + 1)))
+                kinds[1] += 1
+            else:
+                h, s = p
+                _check(
+                    (key == "L" and abs(s) == 4 and 0 <= h <= i and 0 <= h + s <= i + 1),
+                    "height binary_contact 2366",
+                )
+                if m <= i < 2 * m:
+                    pairs = [(0, 1), (0, 2)] + [(1, k) for k in range(-3, 4)]
+                    kinds[2] += 1
+                else:
+                    _check((H <= i < 3 * m), "height binary_contact 2371")
+                    pairs = [(j, k) for j in (1, 2) for k in range(-2, 2)]
+                    kinds[3] += 1
+                for j, k in pairs:
+                    left = j * h + k * i
+                    images.append((j, k, left, left + j * s + k))
+            _check((images), "height binary_contact 2377")
+            terms += len(images)
+            for j, k, left, right in images:
+                _check((left != right), "height binary_contact 2380")
+                # Given independent Haar lifts of a,b mod 4 the output is Haar on
+                # j*a+k*b + 4 gcd(j,k) Z_2. Compute all six probabilities mod 32.
+                g = gcd(j, k)
+                d = 4 * (g & -g)
+                _check((32 % d == 0), "height binary_contact 2385")
+                c = (j * a + k * b) % d
+                numerators = [0] * 6
+                for z in range(c, 32, d):
+                    e = (z & -z).bit_length() - 1 if z else 5
+                    numerators[e] += d
+                _check((sum(numerators) == 32), "height binary_contact 2391")
+                low, high = sorted((left, right))
+                for e, n in enumerate(numerators):
+                    if n:
+                        mult = F(w * n, 32 * (high - low))
+                        for t in range(low, high):
+                            v = t if t >= 0 else -1 - t
+                            if v < H:
+                                costs[e][v] += mult
+        excess = F(0)
+        for e, price in enumerate(freq):
+            for v, c in enumerate(costs[e]):
+                diff = c - F(scale * price, 32)
+                excess += diff if e == 0 and 7 * m <= 4 * v < 9 * m else max(0, diff)
+        lower = F(gain - excess, m * scale)
+        _check((lower > 1), "height binary_contact 2406")
+        return tuple(kinds), terms, gain, excess, lower
+
+    def hidden_holes():
+        """Odd valuations unrestricted, including both mod-3 classes."""
+        signed = """D 7 25 99 1 0 1 0 6226796
+    D 7 25 99 1 2 1 0 1645342
+    D 8 5 12 1 0 1 1 184395
+    D 8 5 12 1 2 1 1 1392645
+    D 8 5 12 0 1 1 0 69308
+    D 8 5 12 2 1 1 1 911553
+    D 8 13 40 1 3 1 1 3202445
+    D 9 41 126 1 1 1 1 3436090
+    D 10 47 216 1 1 1 0 328360
+    D 10 47 216 2 1 1 0 20392
+    D 11 1 3 1 0 1 1 13422688
+    D 11 1 3 1 3 1 1 5718820
+    D 12 23 252 1 0 1 0 2709272
+    D 12 23 252 0 1 1 0 1354636
+    D 12 23 252 2 1 1 0 1354636
+    D 12 59 216 1 2 1 2 1085151
+    D 12 59 216 0 1 1 2 70233
+    D 13 11 108 1 0 1 0 2709272
+    D 13 11 108 0 1 1 0 1354636
+    D 13 11 108 2 1 1 0 1354636
+    D 14 5 48 1 2 1 0 828405
+    D 14 5 48 0 1 1 0 943300
+    D 14 5 48 2 1 1 0 943300
+    D 15 1 9 1 0 1 0 828405
+    D 15 1 9 0 1 1 0 943300
+    D 15 1 9 2 1 1 0 943300
+    D 15 22 45 1 0 1 0 2290727
+    D 16 19 144 1 1 1 0 114024
+    D 16 19 144 1 3 1 0 15231
+    D 16 19 144 0 1 1 2 69568
+    D 16 19 144 2 1 1 2 69568
+    D 16 55 144 1 2 1 1 20627
+    D 17 1 8 1 3 1 2 88472
+    D 17 3 8 1 2 1 1 25452
+    D 17 3 8 1 2 1 2 24559
+    D 17 3 8 0 1 1 2 69568
+    D 17 3 8 2 1 1 2 69568
+    D 18 0 1 1 0 1 0 369516
+    D 18 17 36 0 1 1 2 233004
+    D 18 17 36 2 1 1 1 24823
+    D 18 17 36 2 1 1 2 136942
+    D 18 19 72 1 2 1 0 443526
+    D 18 19 144 1 0 1 1 808006
+    D 20 7 24 1 0 1 2 100734
+    D 20 7 24 1 2 1 2 32031
+    D 24 0 1 2 1 1 0 1067481
+    D 25 0 1 0 1 1 0 77881
+    D 25 0 1 2 1 1 0 1145363
+    D 26 0 1 0 1 1 0 77881
+    D 26 0 1 2 1 1 0 1145363
+    D 26 1 4 1 1 1 0 655877
+    D 26 1 4 1 1 1 1 89833
+    D 26 1 4 1 3 1 0 122352
+    D 26 1 4 1 3 1 1 535101
+    D 27 0 1 1 0 1 0 4753368
+    D 27 0 1 0 1 1 0 1145363
+    D 28 0 1 1 0 1 0 4995088
+    D 29 0 1 1 0 1 0 4995088
+    D 30 0 1 1 0 1 0 5000000
+    D 31 0 1 1 0 1 0 5000000
+    D 32 0 1 1 0 1 0 4707665
+    D 32 0 1 0 1 1 0 1906273
+    D 32 0 1 2 1 1 0 1906273
+    D 33 0 1 1 0 1 0 65667
+    D 33 0 1 2 1 1 0 1885881
+    D 34 0 1 2 1 1 0 1906273
+    D 35 0 1 2 1 1 0 1885881
+    D 35 0 1 2 1 0 1 13594
+    L 48 42 4 1 1 1 2 23422
+    L 48 42 4 0 1 1 0 11711
+    L 48 42 4 0 1 0 1 113664
+    L 55 17 4 1 1 1 1 327457
+    L 57 22 4 1 1 1 1 989512
+    L 57 22 4 1 1 1 2 57264
+    L 58 19 4 1 1 1 1 327457
+    L 58 20 -4 1 1 1 1 96486
+    L 58 20 -4 1 1 1 2 655877
+    L 58 34 4 0 1 0 1 129961
+    L 58 35 4 0 1 0 1 222335
+    L 59 20 4 1 1 1 1 415854
+    L 59 35 4 1 1 1 2 1429550
+    L 59 35 4 1 1 0 1 169109
+    L 59 35 4 1 2 1 2 2455
+    L 59 35 4 2 1 1 2 81568
+    L 59 40 -4 2 1 0 1 506408
+    L 60 24 -4 1 1 1 1 332253
+    L 60 24 -4 1 3 1 1 535101
+    L 60 24 -4 0 1 1 2 1381207
+    L 60 24 -4 2 1 1 1 486229
+    L 60 24 -4 2 1 1 2 311424
+    L 60 36 4 0 1 1 2 146679
+    L 60 36 4 0 1 0 1 215288
+    L 60 37 4 1 0 1 2 935291
+    L 60 39 4 0 1 0 1 390526
+    L 61 22 4 1 0 1 2 628167
+    L 61 23 -4 1 0 1 2 62059
+    L 61 24 -4 1 3 1 1 526035
+    L 61 36 4 1 1 1 2 233644
+    L 61 36 4 1 3 1 2 233644
+    L 61 39 4 1 0 1 2 245063
+    L 61 39 4 1 1 1 2 294821
+    L 61 39 4 1 3 1 2 485298
+    L 61 39 4 0 1 1 2 437251
+    L 61 39 4 0 1 0 1 248194
+    L 61 40 -4 0 1 1 2 1123383
+    L 61 40 -4 2 1 1 2 270620
+    L 61 40 -4 2 1 0 1 523127
+    L 62 19 4 1 1 1 1 170639
+    L 62 23 -4 1 1 1 1 68484
+    L 62 23 -4 1 1 1 2 53083
+    L 62 25 -4 1 1 1 2 382664
+    L 62 26 -4 1 0 1 2 665261
+    L 62 26 -4 1 1 1 1 74412
+    L 62 26 -4 1 3 1 1 552709
+    L 62 35 4 0 1 1 2 344974
+    L 62 38 4 0 1 1 2 119333
+    L 62 38 4 0 1 0 1 579211
+    L 62 38 4 2 1 1 2 107801
+    L 62 39 4 0 1 0 1 25686
+    L 62 41 4 1 1 1 2 1598660
+    L 62 42 -4 0 1 1 2 108275
+    L 62 43 -4 1 0 1 2 278039
+    L 62 43 -4 0 1 0 1 404394
+    L 63 36 4 1 0 1 2 497576
+    L 63 41 4 1 0 1 2 435900
+    L 63 41 4 1 0 0 1 9823
+    L 64 36 4 1 0 0 1 593726
+    L 64 36 4 1 2 0 1 146167
+    L 65 38 4 1 0 0 1 593726
+    L 65 38 4 1 2 0 1 146167
+    L 66 27 -4 1 0 1 1 614118
+    L 66 27 -4 1 2 1 1 230051
+    L 67 27 -4 1 0 1 1 335186
+    L 67 27 -4 1 0 1 2 278931
+    L 67 27 -4 1 2 1 1 230051
+    L 68 23 4 1 0 1 2 593726
+    L 68 23 4 1 2 1 2 262885
+    L 69 42 4 1 0 1 2 593726
+    L 69 42 4 1 2 1 2 262885
+    L 70 23 4 1 0 1 2 593726
+    L 70 43 4 1 2 1 2 262885
+    L 71 36 4 1 0 0 1 614118
+    L 71 36 4 1 2 0 1 262885
+    L 90 36 4 1 1 1 0 466668
+    L 90 36 4 1 1 0 1 120943
+    L 90 36 4 1 3 0 1 1223433
+    L 90 45 4 1 0 1 1 525554
+    L 92 36 4 1 1 1 0 1050042
+    L 92 36 4 0 1 0 1 788348
+    L 92 47 -4 1 1 1 0 3679698
+    L 92 47 -4 1 1 0 1 108757
+    L 92 48 -4 1 0 0 1 1079509
+    L 93 18 4 1 3 1 0 1031380
+    L 93 36 4 1 1 0 1 587612
+    L 93 36 4 0 1 1 1 1773231
+    L 93 36 4 0 1 0 1 503403
+    L 93 36 4 2 1 1 0 895909
+    L 93 36 4 2 1 1 1 138288
+    L 93 36 4 2 1 0 1 1291751
+    L 93 45 4 1 0 1 0 231422
+    L 93 45 4 1 2 1 0 290645
+    L 93 45 4 0 1 1 0 34443
+    L 93 45 4 2 1 1 0 258100
+    L 93 57 -4 0 1 1 1 2972317
+    L 94 19 4 1 1 1 0 1879345
+    L 94 19 4 1 1 1 1 560145
+    L 94 19 4 1 3 1 0 335618
+    L 94 19 4 1 3 1 1 241312
+    L 94 46 4 1 2 1 0 345256
+    L 94 46 4 0 1 1 0 140749
+    L 94 47 4 1 0 1 0 3687
+    L 94 47 4 1 3 1 0 939996
+    L 94 47 4 1 3 1 1 139137
+    L 94 47 4 1 3 0 1 74731
+    L 94 52 4 2 1 1 0 493262
+    L 95 20 4 1 1 1 0 1088285
+    L 95 44 4 1 0 0 1 831732
+    L 95 47 4 1 2 0 1 34026
+    L 95 47 4 0 1 1 0 505209
+    L 95 47 4 0 1 0 1 185516
+    L 95 48 -4 0 1 0 1 1147046
+    L 95 48 -4 2 1 0 1 1784252
+    L 95 48 4 1 0 1 0 255775
+    L 95 48 4 1 1 1 0 1619438
+    L 95 48 4 2 1 1 0 1909380
+    L 96 18 4 1 3 1 0 648664
+    L 96 44 4 2 1 0 1 129988
+    L 96 50 4 1 1 1 1 22564
+    L 96 50 4 2 1 1 1 276432
+    L 96 55 4 1 3 1 0 554275
+    L 97 0 4 0 1 1 0 537672
+    L 97 0 4 2 1 1 0 577396
+    L 97 43 4 0 1 0 1 185516
+    L 97 49 4 0 1 1 0 34443
+    L 98 45 4 1 1 1 0 3253447
+    L 98 45 4 2 1 1 0 536380
+    L 98 94 4 1 0 1 0 845220
+    L 99 47 4 2 1 1 0 1317837
+    L 99 47 4 2 1 1 1 35133
+    L 99 47 4 2 1 0 1 185516
+    L 99 50 -4 1 3 1 0 804019
+    L 99 50 -4 1 3 0 1 189081
+    L 99 50 -4 0 1 1 0 86588
+    L 99 50 -4 2 1 1 0 435535
+    L 99 99 -4 1 0 1 0 6247693
+    L 100 40 4 1 1 1 0 2177384
+    L 100 40 4 1 1 0 1 628490
+    L 100 40 4 1 2 1 0 491634
+    L 100 40 4 0 1 1 0 1581276
+    L 100 40 4 0 1 0 1 1370515
+    L 100 41 4 1 3 0 1 7367
+    L 100 41 4 0 1 0 1 415711
+    L 100 41 4 2 1 1 0 739033
+    L 100 41 4 2 1 0 1 415711
+    L 100 43 -4 1 1 1 0 18292
+    L 100 43 -4 1 2 1 0 1071537
+    L 100 44 -4 2 1 1 0 786796
+    L 100 44 -4 2 1 0 1 2099757
+    L 100 48 4 1 2 1 0 64945
+    L 100 50 4 1 0 1 0 684957
+    L 100 50 4 1 1 1 0 1240531
+    L 100 50 4 1 2 1 0 1856849
+    L 100 50 4 1 2 0 1 189081
+    L 100 50 4 2 1 1 0 417724
+    L 100 52 4 1 1 1 0 581248
+    L 100 52 4 1 1 1 1 887180
+    L 100 52 4 1 3 1 1 311783
+    L 100 75 4 0 1 1 0 387930
+    L 100 76 4 0 1 0 1 808006
+    L 100 76 4 2 1 1 0 985953
+    L 100 76 4 2 1 0 1 24878
+    L 100 79 -4 0 1 1 0 1156178
+    L 100 79 -4 0 1 0 1 195283
+    L 101 2 4 1 0 1 0 2643322
+    L 101 2 4 0 1 1 0 3820738
+    L 101 2 4 2 1 1 0 3820738
+    L 101 23 4 1 1 1 0 1575904
+    L 101 23 4 1 1 1 1 569445
+    L 103 49 4 1 2 1 0 706622
+    L 105 78 4 0 1 1 0 1050132
+    L 105 78 4 0 1 0 1 596124
+    L 106 22 4 1 2 1 1 30455
+    L 106 79 4 0 1 1 0 1544108
+    L 106 79 4 0 1 0 1 195283
+    L 106 98 4 1 0 1 0 4468288
+    L 106 98 4 1 1 1 0 421012
+    L 107 6 4 1 2 1 0 888513
+    L 107 6 4 1 2 1 2 706794
+    L 107 6 4 0 1 1 2 561350
+    L 107 6 4 2 1 1 2 128844
+    L 107 12 -4 1 0 1 2 2635154
+    L 107 12 -4 1 1 1 2 10507372
+    L 107 12 -4 1 2 1 0 811407
+    L 107 12 -4 1 2 1 2 1546746
+    L 107 12 -4 0 1 1 2 3720454
+    L 107 12 -4 2 1 1 2 5617911
+    L 107 14 4 1 0 1 0 4232785
+    L 107 95 4 1 2 1 0 1207411
+    L 107 96 4 1 1 1 2 161409
+    L 107 97 4 1 3 1 2 324378
+    L 107 98 4 1 0 1 2 1207411
+    L 107 101 -4 1 1 1 2 2102804
+    Q 0 1 0 1 0 758018
+    Q 0 0 1 1 0 763515
+    Q 0 2 1 1 0 753584
+    Q 1 0 1 1 0 768376
+    Q 1 2 1 1 0 717045
+    Q 3 0 1 1 0 42991
+    Q 3 2 1 1 0 33060
+    Q 5 2 1 1 0 119945
+    Q 6 0 1 1 0 373894
+    Q 6 2 1 1 0 1042918
+    Q 7 1 0 1 0 822671
+    Q 7 0 1 1 0 666169
+    Q 7 2 1 1 0 1227068
+    Q 11 1 0 1 0 167768
+    Q 11 0 1 1 0 494756
+    Q 11 2 1 1 0 20392"""
+        m, scale = 36, 10**7
+        freq = (16, 8, 4, 2, 1, 1)
+        H = 5 * m // 2
+        costs = [[[F(0)] * H for _ in range(2)] for _ in freq]
+        oddcases = [0, 0, 0]
+        kinds = [0] * 4
+        gain = 0
+        terms = 0
+        for line in signed.splitlines():
+            key, *parts = line.split()
+            i, *p, a, b, r, s0, w = map(int, parts)
+            _check((0 <= r < 3 and 0 <= s0 < 3 and r + s0 > 0), "height hidden_holes 2705")
+            _check((0 <= a < 4 and 0 <= b < 4 and (a | b) & 1 and w > 0), "height hidden_holes 2706")
+            gain += w
+            images = []
+            if key == "Q":
+                _check((not p and 0 <= i and 3 * (i + 1) <= m), "height hidden_holes 2710")
+                K = 2 if 4 * (i + 1) <= m else 3
+                _check((5 * m // 2 + K * (i + 1) <= (K + 1) * m), "height hidden_holes 2712")
+                images = [(j, 0, j * i, j * (i + 1)) for j in range(1, K + 1)]
+                kinds[0] += 1
+            elif key == "D":
+                num, den = p
+                _check((7 <= i < m and 0 <= 2 * num <= den and den > 0), "height hidden_holes 2717")
+                for j in range(1, (H - 1) // i + 1):
+                    for n in range(j + 1):
+                        if m * abs(j * num - n * den) < (i + 1) * den:
+                            images.append((j, -n, j * i, j * (i + 1)))
+                kinds[1] += 1
+            else:
+                h, s = p
+                _check(
+                    (key == "L" and abs(s) == 4 and 0 <= h <= i and 0 <= h + s <= i + 1),
+                    "height hidden_holes 2725",
+                )
+                if m <= i < 2 * m:
+                    pairs = [(0, 1), (0, 2)] + [(1, k) for k in range(-3, 4)]
+                    kinds[2] += 1
+                else:
+                    _check((H <= i < 3 * m), "height hidden_holes 2730")
+                    pairs = [(j, k) for j in (1, 2) for k in range(-2, 2)]
+                    kinds[3] += 1
+                for j, k in pairs:
+                    left = j * h + k * i
+                    images.append((j, k, left, left + j * s + k))
+            _check((images), "height hidden_holes 2736")
+            directions = set()
+            for j, k, x, y in images:
+                if min(x, y) < H and max(x, y) > -H:
+                    g = gcd(j, k)
+                    directions.add((j // g, k // g))
+            _check((1 <= len(directions) <= 4), "height hidden_holes 2742")
+            terms += len(images)
+            for j, k, left, right in images:
+                _check((left != right), "height hidden_holes 2745")
+                # Given independent Haar lifts of a,b mod 4 the output is Haar on
+                # j*a+k*b + 4 gcd(j,k) Z_2. Compute all six probabilities mod 32.
+                g = gcd(j, k)
+                d = 4 * (g & -g)
+                _check((32 % d == 0), "height hidden_holes 2750")
+                c = (j * a + k * b) % d
+                numerators = [0] * 6
+                for z in range(c, 32, d):
+                    e = (z & -z).bit_length() - 1 if z else 5
+                    numerators[e] += d
+                _check((sum(numerators) == 32), "height hidden_holes 2756")
+                # At 3 force one projective form to be a unit. Every transverse form
+                # has Haar output. A multiple by 3 must be of the second kind.
+                odd = g // (g & -g)
+                transverse = (j // g * r + k // g * s0) % 3 != 0
+                if odd == 1 and transverse:
+                    bias = (2, 1)
+                    oddcases[0] += 1
+                elif odd == 1:
+                    bias = (3, 0)
+                    oddcases[1] += 1
+                else:
+                    _check((odd == 3 and transverse), "height hidden_holes 2768")
+                    bias = (0, 3)
+                    oddcases[2] += 1
+                low, high = sorted((left, right))
+                for e, n in enumerate(numerators):
+                    if n:
+                        mult = F(w * n, 32 * (high - low))
+                        for t in range(low, high):
+                            v = t if t >= 0 else -1 - t
+                            if v < H:
+                                for p3, u in enumerate(bias):
+                                    costs[e][p3][v] += mult * u / 3
+        excess = F(0)
+        for e, price in enumerate(freq):
+            for p3, t in enumerate((2, 1)):
+                for v, c in enumerate(costs[e][p3]):
+                    diff = c - F(scale * price * t, 96)
+                    excess += diff if e == 0 and 7 * m <= 4 * v < 9 * m else max(0, diff)
+        lower = F(gain - excess, m * scale)
+        _check((lower > 1), "height hidden_holes 2787")
+        return tuple(kinds), tuple(oddcases), terms, gain, excess, lower
+
+    def aperture_marks():
+        """Endpoint roles and the signed two-step telescope at 2."""
+        from itertools import product
+
+        pairs = small = occ = 0
+        for n in range(7, 65):
+            for u in range(5 * n // 4 + 1, 2 * n):
+                if not u % 2:
+                    continue
+                for v in range(5 * n // 4 + 1, 2 * n):
+                    if u == v or (u - v) % 4:
+                        continue
+                    q, h = (u + v) // 2, (u - v) // 2
+                    _check((q % 2 and not h % 2 and gcd(u, h) == gcd(q, h)), "height aperture_marks 2808")
+                    actual = {
+                        abs(j * h + k * q)
+                        for j, k in product(range(-2, 3), range(-4, 5))
+                        if n * abs(j) <= q and 0 < 2 * abs(j * h + k * q) <= 5 * n
+                    }
+                    _check((actual == {abs(h), u, v, q}), "height aperture_marks 2814")
+                    pairs += 1
+            for h in range(1, (n + 3) // 4):
+                for q in range((5 * n + 4 * h) // 2 + 1, 3 * n):
+                    actual = {
+                        abs(j * h + k * q)
+                        for j, k in product(range(-2, 3), range(-4, 5))
+                        if n * abs(j) <= q and 0 < 2 * abs(j * h + k * q) <= 5 * n
+                    }
+                    _check((actual == {h, 2 * h}), "height aperture_marks 2823")
+                    small += 1
+        for z1, z2, z4 in product(range(1, 7), repeat=3):
+            for f2, f4 in product(range(2), repeat=2):
+                if z2 < 1 + f2 or z4 < 1 + f4 or f2 + f4 < 1:
+                    continue
+                a1, a2, a4 = (int(z == 0) for z in (z1, z2, z4))
+                _check((z2 - 1 + a2 - a1 + z4 - 1 + a4 - a2 >= 1), "height aperture_marks 2830")
+                occ += 1
+        return pairs, small, occ
+
+    _check(projective_tests() == (336, 1239), "height projective_tests replay")
+    _check(shifted_deletions() == (2, 15), "height shifted_deletions replay")
+    _check(transverse() == (21, 56), "height transverse replay")
+    _check(ray_systems() == (3465, 42731, 412), "height ray_systems replay")
+    _check(three_rays() == (17148, 6925, 3837), "height three_rays replay")
+    _check(frame_oracle() == (9100, 6340, 39288, 2988, 7218), "height frame_oracle replay")
+    _check(shell_oracle() == (133081, 1, 103361, 2), "height shell_oracle replay")
+    _check(cover_parities() == 12544, "height cover_parities replay")
+    _check(finite_pencils() == (21207, 12501, 90005, 31602, 3694), "height finite_pencils replay")
+    _check(cyclic_joining() == (17459, 83, 86616), "height cyclic_joining replay")
+    _check(nilcharacters() == (405, 2241, 1215, 810), "height nilcharacters replay")
+    _check(word_derivatives() == (11250, 6470, 16, 73728), "height word_derivatives replay")
+    _check(ap_offsets() == (16369, 575, 354988, 196610), "height ap_offsets replay")
+    _check(offset_cells() == (1622, 57747, 11780), "height offset_cells replay")
+    _check(quantile_transport() == (5400, 1536), "height quantile_transport replay")
+    _check(frobenius_tower() == (401282, 199763, 8, 57580, 34968), "height frobenius_tower replay")
+    _check(tail_pencil_costs() == (2044, 24435, 864, 360), "height tail_pencil_costs replay")
+    _check(shell_tower() == (10365, 27232, 1722), "height shell_tower replay")
+    _check(grid_prefixes() == (10591, 315222, 123072, 4158), "height grid_prefixes replay")
+    _check(grid_mass() == (81, 38232, 10370, 94), "height grid_mass replay")
+    _check(exact_grid_edge() == (888, 2947, 22, 22), "height exact_grid_edge replay")
+    _check(divisor_averages() == (5859, 651, 95, 308), "height divisor_averages replay")
+    _check(qualified_prefix() == (270, 3240, 540, 42), "height qualified_prefix replay")
+    _check(contact_cases() == (6996, 96008, 4477, 429032), "height contact_cases replay")
+    _check(contact_telescope() == (356, 2000, 2195, 540), "height contact_telescope replay")
+    _check(one_puncture() == (4913, 2779, 407, 2949, 3802, 5298), "height one_puncture replay")
+    _check(frame_mass() == (30, 30, 12, 10, 2, 7921), "height frame_mass replay")
+    _check(transverse_masks() == (2304, 72, 180, 2401, 16384), "height transverse_masks replay")
+    _check(finite_frame() == (72, 63, 9, 1331, 96), "height finite_frame replay")
+    _check(nine_masks() == (72, 1728, 12, 3929), "height nine_masks replay")
+    _check(singleton_costs() == (2500, 475, 56, 896, 625), "height singleton_costs replay")
+    _check(primorial_price() == (13400, 2680), "height primorial_price replay")
+    _check(aperture_test() == (6475, 32, 22122, 154854, 55), "height aperture_test replay")
+    _check(strict_holes() == (13, 8, 10), "height strict_holes replay")
+    _check(chain_endpoint() == (7, 7, 7), "height chain_endpoint replay")
+    _check(moving_windows() == (328, 11688, 600), "height moving_windows replay")
+    _check(
+        hidden_holes()
+        == (
+            (16, 68, 75, 119),
+            (1513, 338, 35),
+            1886,
+            271407947,
+            F(-18873562069, 210),
+            F(75869230939, 75600000000),
+        ),
+        "height hidden_holes",
+    )
+    _check(aperture_marks() == (5488, 4720, 510), "height aperture_marks")
+    _check(
+        binary_contact()
+        == ((19, 53, 45, 65), 1139, 21048039, F(-489897193, 70), F(1963259923, 1960000000)),
+        "height binary_contact",
+    )
+    _check(
+        scalar_three()
+        == (
+            (30, 8, 126, 15, 50),
+            1570,
+            5340,
+            9,
+            F(31366185, 26),
+            F(40604787, 680680),
+            F(273708706171, 272272000000),
+        ),
+        "height scalar_dual",
+    )
+    return True
+
+
+def run_extended_checks():
+    """Long exact replays run by native/test_regressions.py and CI."""
+    _check(verify_height_profiles_exact(), "height profiles")
+    return True
+
+
 def run_all_checks(verbose=True):
+    _check(exact_p_N([2,13,14,16,17,18,19,20,22,23,29,31], 12) > 0, "Transverse band obstruction")
     _check(verify_band_obstructions_exact() == 70, "Missing band tests")
     _check(verify_prime_fibers_exact() == (8955, 1190, 3570, 59), "PRIME_FIBERS exact replay")
     _check(verify_coprime_shells_exact() == True, "COPRIME_SHELLS exact replay")

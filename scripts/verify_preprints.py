@@ -20,6 +20,29 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "phase-rigidity/check.py": ([], [
+        "Residue maps and output cells 45375 1365",
+        "Rows, accepted, equal pullbacks and new marks 699840 1264 646 742",
+        "Trees and occupied branch nodes 65535 835071",
+        "Finite Parseval instances and digits 2025 15795",
+        "Simultaneous approximations, rows and differences 324 276048 24806",
+    ]),
+    "prime-broad/check.py": ([], [
+        "Shared, retained, monotonicity (38250, 4566, 281520)",
+        "Low, first, higher, active (8676, 4668, 9036, 8076)",
+        "Forms, commutator, ordered (6480, 1620, 200)",
+        "CRT and sums (6724, 56)",
+    ]),
+    "own-slope/check.py": ([], [
+        "Systems, lifts and distinct triples, residue classes, collisions, pairs and distinct 189 (280605, 172372, 16147, 101496, 278280, 210484)",
+        "Grid extractions 126186",
+    ]),
+    "dense-completion/check.py": ([], [
+        "Projection systems and classes (120, 135000)",
+        "Fibers, first pairs, completed and extra (47995, 25604, 81601, 29358)",
+        "Entropy tests and strict gains 160 152",
+        "Compressed, lifted, reduced and unique denominator cases 166536 18048 8547 1272",
+    ]),
     "phase-maps/check.py": ([], [
         "Local tests (137634, 32884, 51)",
         "Maps, lines and rootless matrices (2550, 19218, 1102)",

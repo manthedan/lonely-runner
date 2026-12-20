@@ -9,6 +9,16 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "phase-rigidity/concentration.md",
+    "phase-rigidity/exchange.md",
+    "phase-rigidity/multiplicity.md",
+    "prime-broad/average.md",
+    "prime-broad/shared.md",
+    "prime-broad/shifts.md",
+    "prime-broad/support.md",
+    "dense-completion/assignments.md",
+    "dense-completion/completion.md",
+    "dense-completion/entropy.md",
     "phase-maps/lines.md",
     "phase-maps/local.md",
     "phase-maps/proof.md",

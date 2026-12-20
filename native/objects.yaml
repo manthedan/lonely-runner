@@ -54,9 +54,9 @@ objects:
     kind: "proto_definition"
     symbol: "μ_*"
     definition: "Infimum of μ>0 admitting a stationary simple locally finite point process X on R with EX(dx)=μ dx, E∑_{x≠y∈X}δ_(x,y)≤μ² dx dy for ordered pairs, and P(X((0,1))=0)=0."
-    invariants: ["Scaling x↦ax for 0<a<1 preserves the assumptions with μ replaced by μ/a.","3/2≤μ_*≤2 for this unmarked unit-window problem.","An implication for arbitrary speeds requires a reduction that handles variable arc lengths."]
+    invariants: ["Scaling x↦ax for 0<a<1 preserves the assumptions with μ replaced by μ/a.","3/2+10^(-8)≤μ_*≤ν≤19/12","Attained and computable by THM_STATIONARY_WORDS. THM_VARIABLE_PALM treats unequal lengths."]
     status: "open_investigation"
-    source: "Wave 8D 1756b6b3 audit_report.md §4, Wave 8E e2d85b0b certificates"
+    source: "Wave 8D 1756b6b3 audit_report.md §4, Wave 8E e2d85b0b certificates, native/blueprints/THM_CP_GAPS.md"
 
   - id: OBJ_DUAL_LATTICE_ZONOTOPE
     kind: "proto_definition"
@@ -1132,6 +1132,62 @@ objects:
     invariants: ["At most N labels even before averaging","Two disjoint batches dominate pair weights","Fixed original masks are preserved on sublists"]
     status: "double_audited"
     source: "native/blueprints/THM_RETAINED_SIZE.md Steps 1–4"
+
+  - id: OBJ_ADJACENT_JITTER
+    kind: "proto_definition"
+    symbol: "X_i"
+    definition: "One point in each shifted unit cell, with within-cell probability density (1+ε_{i+1} A_j)(1+ε_i B_j) on bin j of eight. Here ε_i are independent fair signs, A=(1,1,1,0,0,−1,−1,−1), B=(1,0,−1,1,−1,0,1,−1) and the shift is independently uniform."
+    invariants: ["Independent jitters at distance at least two","Adjacent joint density 1+A_j B_k","Every gap below 15/8 before compression"]
+    status: "double_audited"
+    source: "native/blueprints/THM_ADJACENT_JITTER.md Steps 2–5"
+
+  - id: OBJ_STATIONARY_WORD_LP
+    kind: "proto_definition"
+    symbol: "j_n"
+    definition: "Least j between n and 2n permitting a distribution on integer words of length 2n² with symbols 0 to 512n, every n consecutive cells nonempty in total, all means in [p−p²/(512n),p] and ordered factorial expectations at most p² for p=j/n²."
+    invariants: ["No stationarity assumed on a finite word","Random cuts join words","A second independent block process compensates for restoring the intensities"]
+    status: "double_audited"
+    source: "native/blueprints/THM_STATIONARY_WORDS.md Steps 1–7"
+
+  - id: OBJ_CORRECTED_GAPS
+    kind: "proto_definition"
+    symbol: "R_j"
+    definition: "From a typical center 0 in disjoint intervals indexed by increasing centers x_j with lengths a_j, set R_j=x_j−(a_0+a_j)/2 for j≥1. The tested cumulative measure sums the laws of (R_j,a_0,a_j) over the first k indices."
+    invariants: ["Cyclic or stationary reindexing","Uses only residual prefixes [0,z]","Includes both endpoint marks"]
+    status: "double_audited"
+    source: "native/blueprints/THM_MARKED_PACKING.md Steps 3–7"
+
+  - id: OBJ_VARIABLE_DEFECT
+    kind: "proto_definition"
+    symbol: "Ξ"
+    definition: "For intervals of positive lengths ℓ_v at all grid centers j/v for distinct positive integers v, sum min(vwℓ_vℓ_w, gcd(v,w) min(ℓ_v,ℓ_w)) over ordered distinct labels v,w."
+    invariants: ["Includes all raw labels","Omits same-label pairs","Symmetric in v,w"]
+    status: "double_audited"
+    source: "native/blueprints/THM_VARIABLE_PALM.md Steps 1,8,10,13"
+
+  - id: OBJ_FACTORIAL_CLUSTER
+    kind: "proto_definition"
+    symbol: "C_j(w)"
+    definition: "For a finite vector w of nonnegative eighth-bin counts extended by zero, C_j(w)=Σ_i w_i w_{i+j}−1_{j=0}Σ_i w_i. Each independent cluster has w_i iid uniform children in bin i relative to its parent."
+    invariants: ["C_j=C_{−j}","Each displacement contributes the density 8(1−|8r−j|)_+"]
+    status: "double_audited"
+    source: "native/blueprints/THM_EXACT_JITTER.md Steps 3–5"
+
+  - id: OBJ_HORN_DEFECT
+    kind: "proto_definition"
+    symbol: "A, U"
+    definition: "For the ordered factorial deficit h of an unmarked stationary process, A is its matrix of averages across [i,i+3/5) × [j,j+3/5), 0≤i,j<5. The Horn matrix U has entries −1 for cyclic neighbors and 1 elsewhere."
+    invariants: ["U is copositive","A is positive semidefinite for a positive semidefinite continuous h"]
+    status: "double_audited"
+    source: "native/blueprints/BARRIER_CP_HORN.md"
+
+  - id: OBJ_CP_DEFECT
+    kind: "proto_definition"
+    symbol: "D"
+    definition: "Ordered factorial deficit, the intensity product minus the second factorial measure. Require that on any finite disjoint bounded family of continuity cells the deficit matrix is a sum of zzᵀ for nonnegative vectors z."
+    invariants: ["Preserved by spatial rescaling and continuous mark maps","Distinguishes weak-limit losses from general pair upper bounds"]
+    status: "double_audited"
+    source: "native/blueprints/THM_CP_COMPLETION.md"
 
 counterexamples:
   - id: EX_CONSEC

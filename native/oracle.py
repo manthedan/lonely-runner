@@ -3376,8 +3376,308 @@ def verify_height_profiles_exact():
     return True
 
 
+def verify_adjacent_jitter():
+    """The stationary process needs only finite sign and bin calculations."""
+    from fractions import Fraction as F
+    from itertools import product
+
+    A = (1, 1, 1, 0, 0, -1, -1, -1)
+    B = (1, 0, -1, 1, -1, 0, 1, -1)
+    n = len(A)
+    signs = (-1, 1)
+    bins = range(n)
+
+    def p(i, a, b):
+        return F((1 + b * A[i]) * (1 + a * B[i]), n)
+
+    for a, b in product(signs, repeat=2):
+        law = [p(i, a, b) for i in bins]
+        _check(min(law) >= 0 and sum(law) == 1, "jitter conditional probability")
+    for i in bins:
+        _check(
+            sum(p(i, a, b) for a, b in product(signs, repeat=2)) == F(4, n),
+            "uniform jitter",
+        )
+    D = {m: 0 for m in range(-n, n + 1)}
+    count = 0
+    for i, j in product(bins, repeat=2):
+        adj = sum(p(i, a, b) * p(j, b, c) for a, b, c in product(signs, repeat=3)) / 8
+        far = (
+            sum(p(i, a, b) * p(j, c, d) for a, b, c, d in product(signs, repeat=4)) / 16
+        )
+        _check(adj == F(1 + A[i] * B[j], n * n) and far == F(1, n * n), "jitter pairs")
+        _check(not adj or j - i <= n - 2, "jitter gap")
+        D[j - i] += n * adj
+        count += int(adj > 0)
+
+    def tent(k):
+        return max(F(0), 1 - F(abs(k), n))
+
+    for m in range(n + 1):
+        _check(0 <= D[m] <= tent(m) and 0 <= D[-m] <= 1, "jitter diagonal")
+    for r in range(3 * n + 1):
+        density = D.get(r - n, 0) + sum(tent(r - n * h) for h in range(2, 5))
+        _check(0 <= density <= 1, "jitter pair density")
+    mu = 1 + max(F(m + 1, n) for m in D if D[m] > 0)
+    _check(mu == F(15, 8), "jitter intensity")
+    return len(signs) ** 2, n * n, count, len(D), 3 * n + 1, mu
+
+
+def verify_stationary_word_witness(n, j, weights):
+    """Exact sparse primal test for Step 1. weights maps tuples to integer/Fraction masses."""
+    from fractions import Fraction as F
+
+    _check(
+        type(n) is int and type(j) is int and n >= 2 and n <= j <= 2 * n,
+        "word parameters",
+    )
+    p, K, r = F(j, n * n), 512 * n, 2 * n * n
+    _check(
+        all(type(u) in (F, int) and u >= 0 for u in weights.values())
+        and sum(weights.values()) == 1,
+        "word law",
+    )
+    for w in weights:
+        _check(
+            len(w) == r and all(type(t) is int and 0 <= t <= K for t in w),
+            "word alphabet",
+        )
+        _check(all(any(w[i : i + n]) for i in range(r - n + 1)), "word nonempty")
+    for i in range(r):
+        _check(
+            p - p * p / K <= sum(w[i] * u for w, u in weights.items()) <= p, "word mean"
+        )
+        for k in range(i, r):
+            _check(
+                sum(w[i] * (w[k] - (i == k)) * u for w, u in weights.items()) <= p * p,
+                "word factorial",
+            )
+    return True
+
+
+def verify_stationary_words():
+    """Finite guard, restored moments and exact first nontrivial feasibility."""
+    from collections import Counter
+    from fractions import Fraction as F
+    from itertools import pairwise, product
+
+    cuts = cap = restored = 0
+    for n in range(2, 32):
+        K, M = 512 * n, n * n
+        for k in list(range(0, 2 * K + 1, 11)) + [K, K + 1, 2 * K - 1]:
+            _check(K * max(0, k - K) <= k * (k - 1), "stationary capping")
+            cap += 1
+        for j in range(n, 2 * n + 1):
+            p = F(j, n * n)
+            delta = p * p / K
+            for u, v in product((p, p - delta, p - delta / 2), repeat=2):
+                increment = u * (p - v) + v * (p - u) + (p - u) * (p - v)
+                _check(
+                    increment <= 2 * p * delta <= F(1, 32 * M * M),
+                    "guard absorbs cross terms",
+                )
+                _check(2 * u * (p - u) <= 2 * p * delta, "factorial diagonal")
+                _check(
+                    (n + 1) * (p + F(5, 4 * M)) - F(j - 1, n) <= F(5, n), "word bracket"
+                )
+                restored += 1
+    for M in range(1, 15):
+        for h in range(3 * M + 2):
+            for width in (M, 4 * M):
+                pair = F(sum(int((u + h) // width > 0) for u in range(width)), width**3)
+                _check(pair == F(min(h, width), width**3), "block displacement")
+                if width == 4 * M and h <= 2 * M:
+                    _check(
+                        F(1, width**2) - pair >= F(1, 32 * M**2),
+                        "guard saves on all distances",
+                    )
+                cuts += 1
+    law = Counter()
+    for bits in product((0, 1), repeat=9):
+        w = tuple(int(a <= b) for a, b in pairwise(bits))
+        law[w] += F(1, 512)
+    _check(verify_stationary_word_witness(2, 3, law), "nondecreases LP")
+    return cap, restored, cuts, len(law)
+
+
+def _verify_marked_arcs(canonical):
+    from fractions import Fraction as F
+    from itertools import pairwise
+    from math import gcd
+
+    bins = area = threshold = phase = 0
+    for lo, hi, r in (
+        (F(0), F(1, 8), F(3)),
+        (F(1, 8), F(2, 7), F(5)),
+        (F(2, 7), F(1, 2), F(9, 5)),
+    ):
+        j = int(2 * lo * r + 1) // 2
+        _check(
+            j - F(1, 2) < lo * r <= hi * r < j + F(1, 2), "marked arcs grid identity"
+        )
+        _check(((r // 2) + j) % 2 == 1, "marked arcs grid identity")
+        bins += 1
+    for U, N in canonical.values():
+        D = F(3, 2 * N)
+        for L in [D / 4, D / (2 * N), D / (3 * N**2)]:
+            for v in U:
+                for w in U:
+                    z, t = D / v, D / w
+                    a, b = abs(z - t) / 2, (z + t) / 2
+                    zv, zw = min(z, L), min(t, L)
+                    u = b - (zv + zw) / 2
+                    _check(
+                        (b - u) ** 2 - max(0, a - u) ** 2 == zv * zw,
+                        "marked arcs grid identity",
+                    )
+                    area += 1
+                    g = gcd(v, w)
+                    q = v * w // g
+                    d = min(z - zv, t - zw)
+                    _check(d * D * (v + w) <= 2 * D**2, "marked arcs grid identity")
+                    threshold += 1
+                    if v > 90 or w > 90 or v > w:
+                        continue
+                    h = F(5, 4)
+                    xs = sorted(
+                        {F(0), u, a, b, h * a, h * b, h * u}
+                        | {F(j, q) for j in range(1, 2 + int(h * b * q))}
+                    )
+
+                    def value(x, a=a, h=h, u=u, b=b):
+                        lo = max(a, x / h, u)
+                        hi = min(b, x)
+                        if hi <= lo:
+                            return 0
+                        return ((hi - u) ** 2 - (lo - u) ** 2) / (2 * x)
+
+                    ys = list(map(value, xs))
+                    _check(
+                        sum(abs(i - j) for i, j in pairwise(ys)) <= 2 * (b - a),
+                        "marked arcs grid identity",
+                    )
+                    for M in [F(0), F(1, 3), F(8, 9)]:
+                        start = M * u * q
+                        for width in [F(1, 5), F(2), F(15, 8)]:
+                            rows = (
+                                ((start + width) // 1)
+                                - (start // 1)
+                                + int(start > 0 and start % 1 == 0)
+                            )
+                            _check(
+                                rows - width <= min(1, start),
+                                "marked arcs grid identity",
+                            )
+                            phase += 1
+    return bins, area, threshold, phase
+
+
+def _verify_marked_giant():
+    from fractions import Fraction as F
+    from math import gcd
+
+    count = large = cumul = 0
+    for v in range(1, 21):
+        for w in range(1, 21):
+            if v == w:
+                continue
+            g = gcd(v, w)
+            for D in [F(1, 3), F(1, 2), F(3, 4)]:
+                s = D / v
+                for C in [F(1, 10), F(1, 3), F(7, 9)]:
+                    t = C / w
+                    Xi = min(C * D, g * min(s, t))
+                    A = min(t, s / 3)
+                    m = sum(
+                        2 * min((v * j) % w, w - (v * j) % w) > w * (D + v * A)
+                        for j in range(w)
+                    )
+                    _check(
+                        abs(m - (1 - D) * w) * A <= v * A * w * A + 2 * Xi / D,
+                        "marked giant grid identity",
+                    )
+                    cumul += 1
+                    for S, T in [(s, t), (s - A, t - A), (s, A)]:
+                        b = (S + T) / 2
+                        q = v * w // g
+                        I = g * (
+                            min(S, T)
+                            + 2
+                            * sum(
+                                max(0, min(b - F(j, q), min(S, T)))
+                                for j in range(1, int(b * q) + 1)
+                            )
+                        )
+                        _check(
+                            abs(I - v * w * S * T) <= Xi / D,
+                            "marked giant grid identity",
+                        )
+                        count += 1
+                    large += int(g * min(s, t) >= C * D)
+    return count, cumul, large
+
+
+def _verify_marked_cycles():
+    from itertools import product
+
+    # Twice the distance between consecutive centers, with the chosen gap.
+    moments = reindexings = thresholds = 0
+    for n in range(1, 5):
+        for d in product((1, 2, 3), repeat=n):
+            for gap in product((1, 2), repeat=n):
+                D = sum(d)
+                P = D + sum(gap)
+                x = [0]
+                for i in range(3 * n):
+                    x.append(x[-1] + d[i % n] + d[(i + 1) % n] + 2 * gap[i % n])
+                for j in range(1, 2 * n + 1):
+                    res = [x[i + j] - x[i] - d[i] - d[(i + j) % n] for i in range(n)]
+                    _check(
+                        min(res) > 0 and sum(res) == 2 * (j * P - D),
+                        "two-end residual sum",
+                    )
+                    _check(
+                        sum(x[i + j] - x[i] for i in range(n)) == 2 * j * P,
+                        "mean cyclic spacing",
+                    )
+                    _check(
+                        sorted((d[(i + j) % n], gap[(i + j) % n]) for i in range(n))
+                        == sorted(zip(d, gap)),
+                        "mark reindexing",
+                    )
+                    reindexings += n
+                    moments += 1
+            for G in product((0, 1), repeat=n):
+                counts = [sum(u for u, a in zip(G, d) if a > t) for t in range(max(d))]
+                _check(
+                    sum(counts) == sum(u * a for u, a in zip(G, d)),
+                    "marked threshold integral",
+                )
+                thresholds += 1
+    return moments, reindexings, thresholds
+
+
+def verify_variable_palm():
+    """Integer or exact rational diagnostics for Marked Packing and Variable Palm."""
+    result = (
+        _verify_marked_cycles(),
+        _verify_marked_arcs(CANONICAL_SETS),
+        _verify_marked_giant(),
+    )
+    _check(
+        result == ((11820, 45660, 1554), (3, 6912, 6912, 32940), (10260, 3420, 301)),
+        "marked diagnostics count",
+    )
+    return result
+
+
+def verify_stationary_intervals():
+    return verify_adjacent_jitter(), verify_stationary_words(), verify_variable_palm()
+
+
 def run_extended_checks():
     """Long exact replays run by native/test_regressions.py and CI."""
+    _check(len(verify_stationary_intervals()) == 3, "Stationary windows and marked gaps")
     _check(verify_height_profiles_exact(), "height profiles")
     return True
 
@@ -4003,7 +4303,138 @@ def verify_turnover_profiles():
     return result
 
 
+def verify_exact_jitter():
+    """Complete the eight-bin pair deficit by independent finite Poisson clusters."""
+    from fractions import Fraction as F
+    from itertools import product
+    A = (1, 1, 1, 0, 0, -1, -1, -1)
+    B = (1, 0, -1, 1, -1, 0, 1, -1)
+    N = 8
+    bins = range(N)
+    for s,t in product((-1,1), repeat=2):
+        p = [(1+s*x)*(1+t*y) for x,y in zip(A,B)]
+        _check(sum(p)==N and min(p)>=0, "jitter orientation")
+    _check(1+A[0]*B[-1]==0, "no 0 to 7 adjacent transition")
+    q = (8,8,7,5,4,2,1,0,0,0,0,0,0,0,0,1,0)
+    families = (
+        (1236,(1,1,2,2,2,1,1)),
+        (360,(2,1,3,3,3,1,2)),
+        (951,(2,2,4,4,4,2,2)),
+        (1530,(2,4,4,3,4,4,2)),
+        (3960,(3,2,4,3,4,2,3)),
+        (1800,(3,3,4,3,4,3,3)),
+        (2160,(3,4,4,2,4,4,3)),
+        (9320,(3,)+(0,)*14+(3,)),
+    )
+    D = 83880
+    _check(all(c>0 and len(w)<=16 and min(w)>=0 for c,w in families),
+           "nonnegative finite cluster templates")
+    for j,d in enumerate(q):
+        adj = sum(1+A[i]*B[k] for i,k in product(bins, repeat=2) if k-i==j-N)
+        far = max(j-N,0)
+        _check(d==N-adj-far, "hat deficit at knot")
+        def pairs(w,j=j):
+            return sum(a*b for a,b in zip(w,w[j:]))-(sum(w) if j==0 else 0)
+        _check(sum(c*pairs(w) for c,w in families)==D*d, "cluster repair at knot")
+    eta = F(sum(c*sum(w) for c,w in families), N*N*D)
+    mu = F(15,8)*(1+eta)
+    _check(F(1,1500)<eta<F(1,15), "repair cost interval")
+    _check(mu==F(945435,477184) and mu<2, "exact pair unit-window intensity")
+    return len(families),len(q),eta,mu
+
+
+def verify_cp_horn():
+    """An averaged five-cycle obstruction to independent repair."""
+    from fractions import Fraction as Q
+    from itertools import product
+
+    def c(k):
+        return (5, 3, 0, 0, 3)[k % 5]
+
+    def horn(k):
+        return (1, -1, 1, 1, -1)[k % 5]
+
+    def h(k):
+        return c(k) * max(0, 1-Q(abs(k), 20))
+
+    _check(7**2 - 3**2 * 5 == 4, "five-cycle eigenvalue")
+    rows = pairs = words = 0
+    for i in range(20):
+        degree = sum(c(i-j) for j in range(20) if j != i)
+        _check(degree == 39 and 44 - degree == 5, "cell lower bound")
+        rows += 1
+        for j in range(20):
+            cov = sum(
+                ((i == a) - (i == b)) * ((j == a) - (j == b)) * c(a-b)
+                for a in range(20) for b in range(a)
+            )
+            _check(cov == 44*(i == j)-c(i-j), "signed block covariance")
+            pairs += 1
+    for z in product(range(4), repeat=5):
+        v = sum(horn(i-j)*z[i]*z[j] for i, j in product(range(5), repeat=2))
+        _check(v >= 0, "Horn form")
+        words += 1
+    d = Q(3, 5)
+    eta = Q(1, 7)
+    charge = Q(0)
+    for i, j in product(range(5), repeat=2):
+        k = i-j
+        avg = (1-d/3)*h(k) + d/6*(h(k-1)+h(k+1))
+        charge += horn(k)*avg
+    _check(charge == -Q(131, 100), "integrated defect charge")
+    _check(charge+5*eta**2+5*eta/d == -Q(257,14700), "independent intensity obstruction")
+    return rows, pairs, words, charge
+
+
+def verify_cp_completion():
+    """Finite complete positivity, anchoring and cluster intensity identities."""
+
+    from fractions import Fraction as Q
+    from itertools import product
+    from collections import Counter
+
+    cases = levels = checks = anchors = 0
+    for d in range(2, 6):
+        rows = list(product(range(3), repeat=d))
+        for i, u in enumerate(rows[1:]):
+            v = rows[(7 * i + 3) % len(rows)]
+            Z = [r for r in (u, v) if sum(r)]
+            H = [[sum(z[m] * z[n] for z in Z) for n in range(d)] for m in range(d)]
+            L = sum(map(sum, H))
+            _check(L == sum(sum(z) ** 2 for z in Z), "CP finite identity")
+            D = Counter()
+            for z in Z:
+                S = sum(z)
+                for j in range(d):
+                    w = Q(S * z[j], L)
+                    for k, ell in product(range(d), repeat=2):
+                        D[(ell - j) - (k - j)] += w * Q(z[k] * z[ell], S * S)
+                    _check(sum(Q(z[k], S) for k in range(d)) == 1, "CP finite identity")
+                    anchors += 1
+            for k in range(-d + 1, d):
+                _check(
+                    D[k] == Q(sum(H[j][j + k] for j in range(d) if 0 <= j + k < d), L),
+                    "CP finite identity",
+                )
+                checks += 1
+            for eta in (Q(1, 25), Q(1, 2), Q(5, 7), Q(13)):
+                mass = Q(L, d)
+                k = 2 + int(mass / eta)
+                lam = mass / (k * (k - 1))
+                rem = eta - lam * k
+                _check(
+                    rem >= 0 and lam * k * (k - 1) * d == L and lam * k + rem == eta,
+                    "CP finite identity",
+                )
+                levels += 1
+            cases += 1
+    return cases, anchors, checks, levels
+
+
 def run_all_checks(verbose=True):
+    _check(verify_cp_completion() == (356,3234,2892,1424), "Complete positivity and cluster completion")
+    _check(verify_cp_horn() == (20,400,1024,Fraction(-131,100)), "Five-cell copositive obstruction")
+    _check(verify_exact_jitter() == (8,17,Fraction(3381,59648),Fraction(945435,477184)), "Exact cluster superposition")
     _check(verify_turnover_profiles()[1][-1] == Fraction(21,10), "Retained intervals and normalized moments")
     _check(exact_p_N([2,13,14,16,17,18,19,20,22,23,29,31], 12) > 0, "Transverse band obstruction")
     _check(verify_band_obstructions_exact() == 70, "Missing band tests")

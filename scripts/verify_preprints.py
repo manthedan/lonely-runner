@@ -20,6 +20,23 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "joint-gaps/check.py": ([], [
+        "mixtures, strict gains, support checks, equalities 256 52 3584 828",
+        "individual and whole-label error bounds 16668 403",
+        "rectangles, contained, nonconstant contained, outside 7680 528 480 432",
+        "span tests and exceptional primes 16896 2336",
+        "kernel indices and strict increases 1784 1768",
+    ]),
+    "last-prime/check.py": ([], [
+        "states, reversed, third prime, lower, both, coincidences, negative 2431 11937 6866 2481 1399 131 5966",
+        "widths, inverse errors, harmonic sums 30240 120960 36",
+    ]),
+    "clique-rows/check_rows.py": ([], [
+        "dimension bounds at r,m [(512, 192), (2048, 854), (4096, 1844), (32768, 15565)]",
+        "columns, first pivots, support, repeated-vector identities 252 46 47 2250",
+        "evaluations, nonzero, with common factors, exact gcd loss 1565 1485 1415 3",
+        "columns, selected, exceptional, groups, ordered pairs, upper 527 5773 11551 5470 606 391690",
+    ]),
     "finite-frames/check.py": ([], [
         "frame changes, vectors, included 96 3744 1248",
         "branches, powers, commutations 3888 7776 972",

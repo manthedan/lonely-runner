@@ -9,6 +9,18 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "joint-gaps/agreement.md",
+    "joint-gaps/graph.md",
+    "joint-gaps/order.md",
+    "joint-gaps/rectangles.md",
+    "joint-gaps/rules.md",
+    "last-prime/average.md",
+    "last-prime/finish.md",
+    "last-prime/input.md",
+    "last-prime/pairing.md",
+    "last-prime/reversal.md",
+    "clique-rows/jets.md",
+    "clique-rows/rows.md",
     "finite-frames/frames.md",
     "finite-frames/groups.md",
     "finite-frames/orbits.md",

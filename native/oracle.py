@@ -14238,8 +14238,264 @@ def verify_two_increments(canonical_sets):
     return words,folded,cuts,covered,layers,matchings,sharp
 
 
+def verify_affine_pair_trace():
+    """Two calculations of the ordered distinct-center mass with a short grid hit."""
+    from fractions import Fraction as F
+    from itertools import combinations
+    from math import gcd, lcm
+
+    def determinant_pairs(V, color, g, R, L):
+        # Radius 1/L, r = N/L. Partition by equal/different color.
+        N = len(V)
+        grid = [g * j for j in range(1, R * N + 1)]
+        den = lcm(*V, *grid) * L
+        tot = [0] * 4
+
+        def wins(i, n):
+            return all(w * n % V[i] for w in V[:i])
+
+        for i, j in combinations(range(N), 2):
+            v, w = V[i], V[j]
+            d = gcd(v, w)
+            a, b = v // d, w // d
+            # Reduced displacement a*m - b*n = h > 0. Reflection and order give four copies.
+            for h in range(1, 1 + (a + b) // L):
+                for z in range(d):
+                    n = pow(-b, -1, a) * h % a + a * z
+                    m = (h + b * n) // a
+                    if not wins(i, n) or not wins(j, m):
+                        continue
+                    lo = max(
+                        (n * L - 1) * (den // (v * L)), (m * L - 1) * (den // (w * L))
+                    )
+                    hi = min(
+                        (n * L + 1) * (den // (v * L)), (m * L + 1) * (den // (w * L))
+                    )
+                    if hi <= lo:
+                        continue
+                    slot = 2 * int(color[i] != color[j])
+                    tot[slot] += 4 * (hi - lo)
+                    ranges = []
+                    for f in grid:
+                        width = den // f
+                        side = R * (width // L)
+                        for k in range((lo - side) // width, 1 + (hi + side) // width):
+                            if k * width + side > lo and k * width - side < hi:
+                                ranges.append(
+                                    (
+                                        max(lo, k * width - side),
+                                        min(hi, k * width + side),
+                                    )
+                                )
+                    last = lo
+                    for left, right in sorted(ranges):
+                        if right > last:
+                            tot[slot + 1] += 4 * (right - max(last, left))
+                            last = right
+        return tuple(F(x * L * L, den * 4 * N * N) for x in tot)
+
+    def all_cells(V, color, g, R, L):
+        N = len(V)
+        grid = [g * j for j in range(1, R * N + 1)]
+        den = lcm(*V, *grid) * L
+        cut = {0, den}
+        for fs, m in ((V, 1), (grid, R)):
+            for f in fs:
+                for k in range(f):
+                    for sign in (-1, 1):
+                        cut.add(((L * k + m * sign) * (den // (f * L))) % den)
+        cut = sorted(cut)
+        tot = [0] * 4
+        for left, right in zip(cut, cut[1:]):
+            t = left + right
+            n = 2 * den
+
+            def err(v):
+                return (v * t + den) % n - den
+
+            centers = {}
+            for i, v in enumerate(V):
+                if abs(err(v)) * L < n:
+                    centers.setdefault(F(v * t - err(v), v * n), color[i])
+            witnessed = any(abs(err(f)) * L < R * n for f in grid)
+            for x, y in combinations(centers.values(), 2):
+                slot = 2 * int(x != y)
+                tot[slot] += 2 * (right - left)
+                if witnessed:
+                    tot[slot + 1] += 2 * (right - left)
+        return tuple(F(x * L * L, den * 4 * N * N) for x in tot)
+
+    cases = 0
+    for V in combinations(range(1, 9), 4):
+        color = tuple(v % 2 for v in V)
+        for g, R, L in ((1, 1, 7), (2, 1, 5), (3, 2, 11)):
+            args = V, color, g, R, L
+            _check(
+                determinant_pairs(*args) == all_cells(*args),
+                "grid trace, independent cell sweep",
+            )
+            cases += 1
+    g, h, z = 10007, 2971, 7093
+    labels = [(h + i * g, 1) for i in range(4)]
+    labels += [(2 * h + i * g, 1) for i in range(1, 5)]
+    labels += [(z + i * g, 2) for i in range(4)]
+    V, color = zip(*sorted(labels))
+    prior = None
+    for L in (240, 1200, 2400):
+        inside, seen, cross, both = determinant_pairs(V, color, g, 3, L)
+        _check(
+            inside == seen > 0 and 0 < both < cross, "direction trace on two offsets"
+        )
+        _check(
+            prior is None or both < prior,
+            "restricted cross mass on the three finite samples",
+        )
+        prior = both
+    return cases, 3
+
+
+def _verify_vertical_local():
+    from itertools import product
+
+    rows = kept = tests = fiber = 0
+    for p in (3, 5, 7):
+        P = p * p
+        dirs = [(1, j) for j in range(p)] + [(0, 1)]
+        for a, b in product(range(P), repeat=2):
+            if a % p:
+                f, g = 0, pow(a, -1, P)
+            elif b % p:
+                f, g = -pow(b, -1, P), 0
+            else:
+                continue
+            rows += 1
+            for r in range(1, p - 1):
+                missing = {
+                    (-(s * f + u * g) * pow(s * a + u * b, -1, p)) % p
+                    for s, u in dirs[:r]
+                    if (s * a + u * b) % p
+                }
+                _check(len(missing) <= r, "completion forbidden classes")
+                kept += p - len(missing)
+                for i, (s, u) in enumerate(dirs):
+                    J = s * a + u * b
+                    if J % p == 0:
+                        continue
+                    k = (-(s * f + u * g) * pow(J, -1, P)) % P
+                    good = int(k % p not in missing)
+                    _check(good == int(i >= r), "forbidden directions")
+                    _check(good * (p - r) <= p - len(missing), "tilted density")
+                    tests += 1
+                    eligible = sum(
+                        ((s * f + u * g) + z * J) % P == 0 and z % p not in missing
+                        for z in range(P)
+                    )
+                    _check(eligible == good, "unique lift")
+                    fiber += eligible
+    return rows, kept, tests, fiber
+
+
+def _verify_vertical_sieve():
+    from collections import Counter
+    from fractions import Fraction as Q
+    from itertools import combinations, product
+    from math import gcd, prod
+
+    crt = intersections = gcd_counts = 0
+    for base in [(3, 5), (5, 7), (3, 5, 7), (7, 11)]:
+        m = prod(base)
+        rules = {p: [(1, j) for j in range((p - 1) // 2)] for p in base}
+        counts = Counter()
+        for s, u in product(range(m), repeat=2):
+            hits = tuple(
+                p for p in base if any((a * u - b * s) % p == 0 for a, b in rules[p])
+            )
+            counts[hits] += 1
+        for hit, n in counts.items():
+            actual = 1
+            for p in base:
+                bad = (p - 1) * len(rules[p]) + 1
+                actual *= bad if p in hit else p * p - bad
+            _check(n == actual, "line counts by CRT")
+            crt += 1
+        for k in range(0, len(base) + 1, 2):
+            trunc = 0
+            for i in range(k + 1):
+                for d in combinations(base, i):
+                    trunc += (-1) ** i * sum(
+                        n for hits, n in counts.items() if set(d) <= set(hits)
+                    )
+            _check(trunc >= counts[()], "Bonferroni")
+            intersections += 1
+
+    for j in range(1, 301):
+        actual = Counter(gcd(j, z) for z in range(j))
+        for g, count in actual.items():
+            _check(
+                Q(count, j)
+                == Q(1, g)
+                * prod(
+                    1 - Q(1, p)
+                    for p in range(2, j // g + 1)
+                    if (j // g) % p == 0 and all(p % q for q in range(2, p))
+                ),
+                "conditional gcd kernel",
+            )
+            gcd_counts += 1
+    return crt, intersections, gcd_counts
+
+
+def _verify_vertical_force():
+    from itertools import product
+
+    # At the basis rows I=(1,0), W=(t,1), combine a frozen
+    # low-prime coordinate and simultaneous high-prime exclusions.
+    inputs = preserved = certs = 0
+    for p in (5, 7, 11, 13):
+        forms = [(1, j) for j in range(2)]
+        for low, h in product(range(6), range(2, 11)):
+            old = []
+            new = []
+            for t in range(low, 6 * p, 6):
+                small = []
+                full = []
+                valid = all((a * t + b) % p for a, b in forms)
+                for a, b in forms:
+                    M = (1, 2, 3, 6)
+                    pairs = [
+                        (l, d)
+                        for d in M
+                        for l in range(1, d * h + 1)
+                        if (a * t + b) % d == 0
+                    ]
+                    small.append(pairs)
+                    large = [
+                        (l, d)
+                        for d in (p, 2 * p)
+                        for l in range(1, d * h + 1)
+                        if (a * t + b) % d == 0
+                    ]
+                    full.append(pairs + large)
+                old.append(small)
+                if valid:
+                    _check(full == small, "every target keeps only low denominators")
+                    new.append(full)
+                    certs += 1
+                inputs += 1
+            _check(len(old) == p and len(new) == p - 2, "simultaneous projection")
+            _check(all(x == old[0] for x in new + old), "low coordinate preservation")
+            preserved += 1
+    return inputs, preserved, certs
+
+
+def verify_vertical_tilt():
+    return _verify_vertical_local(), _verify_vertical_sieve(), _verify_vertical_force()
+
+
 def run_extended_checks():
     """Long exact replays run by native/test_regressions.py and CI."""
+    _check(verify_vertical_tilt() == ((3024,57612,91536,57612),(20,8,1767),(1944,216,1512)), "vertical exclusions and finite certificates")
+    _check(verify_affine_pair_trace()==(210,3), "pair recovery on affine layers")
     _check(verify_two_increments(CANONICAL_SETS)==(37908,6138,10198,1626,135,680,15),"two increments totals")
     _check(verify_augmented_clique() == (3971,3934,142,6583,190,319,94985,2860),"augmented clique totals")
     _check(verify_coprime_completion() == (10306,8277,5004,83,922), "CRT and budget replays")

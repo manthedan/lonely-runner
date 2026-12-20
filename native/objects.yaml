@@ -2069,6 +2069,30 @@ objects:
     status: "double_audited"
     source: "native/blueprints/THM_TWO_INCREMENTS.md Steps 5–7"
 
+  - id: OBJ_AFFINE_DIRECTION
+    kind: "proto_definition"
+    symbol: "A(b,h)"
+    definition: "Positive-density pieces of translated progressions h+b[CN] are grouped under fixed rational changes of b and replacement of h by a nonzero fixed rational multiple plus b times a rational of bounded denominator and size O(N). Take subsequences to stabilize bounded tests."
+    invariants: ["A bounded prefix of a class has representations dv=bj+kh with d fixed, |j|=O(N), 0<|k|=O(1)","For lists sparse on centered grids, distinct classes have negligible mass of common hit centers"]
+    source: "native/blueprints/THM_AFFINE_TRACE.md Steps 3–8"
+    status: "double_audited"
+
+  - id: OBJ_AFFINE_TRACE
+    kind: "proto_definition"
+    symbol: "Γ_g"
+    definition: "After extraction, normalized expected ordered distinct-center hits at radius r/N restricted to some return on g[RN] at Rr/N, divided by 4r². Take N first, then r down to zero, then R to infinity, using inner upper or lower limits."
+    invariants: ["Equals the sum of squared limiting normalized effective sizes of affine classes at steps comparable to g","Vanishes precisely on the subsequential absence of positive-density layers at that step"]
+    source: "native/blueprints/THM_AFFINE_TRACE.md Steps 1–2,9–11"
+    status: "double_audited"
+
+  - id: OBJ_VERTICAL_TILT
+    kind: "proto_definition"
+    symbol: "W | I, (S_p)_p"
+    definition: "On a chosen compact real frame patch, fix independently prescribed finite sets S_p of projective directions modulo p within the growth bound in LEM_VERTICAL_TILT. Given the unchanged horizontal row I, take the product over primes of uniform determinant-one vertical completions W conditioned on Wv nonzero modulo p for all v in S_p."
+    invariants: ["Horizontal and coefficient marginals unchanged","Every finite truncation absolutely continuous","All denominator-b gates need vertical data only at primes dividing b","Summable raw hit tails uniformly in prescriptions"]
+    status: "double_audited"
+    source: "native/blueprints/LEM_VERTICAL_TILT.md Steps 1–6"
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set

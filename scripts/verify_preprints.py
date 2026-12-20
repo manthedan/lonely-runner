@@ -20,6 +20,18 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "real-hulls/check.py": ([], [
+        "module paths, cocycles, congruences 183 1098 3294",
+        "laws, prefix identities, maximal bounds 254 8128 1016",
+        "profiles, translates, stabilizers, selections 108 4680 4680 108",
+        "rank drops, identifications, simple reductions 4116 4116 3276",
+        "normalizations, lattice transfers 1296 32400",
+    ]),
+    "path-repetitions/check.py": ([], [
+        "sections, independent triples, shifts, witnesses 70 18598 12576 7880",
+        "lifts, changed records, classes 1656 1584 552",
+        "parameter settings, second counts 16310 922",
+    ]),
     "pivot-count/check.py": ([], [
         "covariance trials, shifts, losses, capped 540 16605 3523 1914",
         "paired directions, inputs, powers, exceptions, split 1440 2880 2688 960 864",

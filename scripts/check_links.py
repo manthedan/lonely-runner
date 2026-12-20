@@ -9,6 +9,16 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "real-hulls/coding.md",
+    "real-hulls/cost.md",
+    "real-hulls/groups.md",
+    "real-hulls/modules.md",
+    "real-hulls/primes.md",
+    "real-hulls/profiles.md",
+    "real-hulls/stability.md",
+    "real-hulls/windows.md",
+    "path-repetitions/alternative.md",
+    "path-repetitions/energy.md",
     "pivot-count/count.md",
     "pivot-count/directions.md",
     "pivot-count/pairing.md",

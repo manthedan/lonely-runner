@@ -20,6 +20,24 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "stable-orbits/check.py": ([], [
+        "block chains, steps, eighths 99 2500 49",
+        "nested pairs, inequalities, nonempty 6561 78732 6480",
+        "decreasing sets, event splits, cuts, sharp 20 775 3174 30",
+        "pairs, residues, actives, splits, marks, extra zero 2625 12395 6630 8442 9455 9493",
+    ]),
+    "finite-neighbors/check.py": ([], [
+        "frame_changes 20 13685 655 295",
+        "lines 686 61299 51791 87585 26286",
+        "change 156 21008 183820 7758",
+        "intervals 17496 93 38556 31104",
+    ]),
+    "product-branches/check.py": ([], [
+        "Lifted points (288, 2640, 816, 23976)",
+        "Tables (66, 43162, 5530)",
+        "Exponent bounds (4, 1001)",
+        "Lengths 60",
+    ]),
     "path-sections/check.py": ([], [
         "projection 49 340 504 4476 288 5352",
         "cells 5064 582 1214 9 456",

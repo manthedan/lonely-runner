@@ -9,6 +9,18 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "stable-orbits/orbits.md",
+    "stable-orbits/rate.md",
+    "stable-orbits/windows.md",
+    "finite-neighbors/frames.md",
+    "finite-neighbors/lines.md",
+    "finite-neighbors/neighbors.md",
+    "finite-neighbors/transfer.md",
+    "product-branches/checks.md",
+    "product-branches/count.md",
+    "product-branches/freeze.md",
+    "product-branches/intervals.md",
+    "product-branches/moments.md",
     "path-sections/count.md",
     "path-sections/projection.md",
     "path-sections/right.md",

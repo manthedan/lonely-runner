@@ -20,6 +20,27 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "prime-layers/check.py": ([], [
+        "tile overlaps and variances 1622 22",
+        "tested and sharp subset bounds 1482 224",
+        "transport inputs and outputs 167616 32592",
+        "dual pairs and same-place obstructions 17028 1354",
+        "annihilating and nonannihilating 163 719",
+        "posterior ratios 832",
+    ]),
+    "prime-exceptions/check.py": ([], [
+        "tested centers and retained winners 256275 160480",
+        "local projections and sites 112 725032",
+        "damping matrices 1500",
+        "orientation bounds 9375",
+    ]),
+    "power-heights/check.py": ([], [
+        "Prime patterns and assignments: 2197 62736",
+        "Reduced rows, nontrivial divisions: 10773 4339",
+        "Rank two, lower rank, Ramanujan sums: 4865 5035 92154",
+        "Overlap bounds, equal centers: 2880 900",
+        "Exponent and path checks: 104448",
+    ]),
     "coprime-selection/check.py": ([], [
         "multiplicities 26625 6459",
         "lifts 10875 10083 3596",

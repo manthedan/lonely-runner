@@ -9,6 +9,19 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "prime-layers/change.md",
+    "prime-layers/choices.md",
+    "prime-layers/phase.md",
+    "prime-layers/short.md",
+    "prime-exceptions/angles.md",
+    "prime-exceptions/blocks.md",
+    "prime-exceptions/moments.md",
+    "power-heights/centers.md",
+    "power-heights/checks.md",
+    "power-heights/fourier.md",
+    "power-heights/paths.md",
+    "power-heights/projection.md",
+    "power-heights/reduction.md",
     "smooth-paths/fourier.md",
     "lift-radial/bands.md",
     "lift-radial/example.md",

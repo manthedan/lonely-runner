@@ -9,6 +9,18 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "prime-counts/application.md",
+    "prime-counts/moments.md",
+    "prime-counts/products.md",
+    "phase-digits/collisions.md",
+    "phase-digits/concentration.md",
+    "phase-digits/place.md",
+    "threshold-cubics/graph.md",
+    "threshold-cubics/lift.md",
+    "threshold-cubics/mixed.md",
+    "threshold-cubics/transfer.md",
+    "small-dilates/groups.md",
+    "small-dilates/steps.md",
     "prime-layers/change.md",
     "prime-layers/choices.md",
     "prime-layers/phase.md",

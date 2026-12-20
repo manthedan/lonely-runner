@@ -20,6 +20,34 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "prime-counts/check.py": ([], [
+        "labels, additive energy, square bound 625 1354345 2149789",
+        "lowering norms and ordered comparisons 768 3328",
+        "binomial tests 9648",
+        "triangular identities 1620",
+    ]),
+    "phase-digits/check.py": ([], [
+        "subset edges, edges retaining other users 1792 512",
+        "dual rows, digit tests, collisions 1728 43200 720",
+        "conditional Parseval 4924",
+        "agreement samples 6575",
+    ]),
+    "threshold-cubics/check.py": ([], [
+        "odd 43848 17620 4293 3150",
+        "planes 35424 17712 14592",
+        "lifts 3630 1180 770 14520",
+        "energy tests 2035 7278",
+        "mixed 39852 20004",
+    ]),
+    "strip-covers/check.py": ([], [
+        "ranks one, two, three 1755 2026 4115",
+        "local inequalities, records, spaced labels 47696 64265 30612",
+    ]),
+    "small-dilates/check.py": ([], [
+        "solutions, nonunit reductions, signed differences, common steps 1677 868 454874 3525",
+        "shifted pairs, parts, nonsingleton parts, nonunit x 140000 78257 28082 71600",
+        "eligible triples, low ranks, full rank, strict index 40910 245 455 414",
+    ]),
     "prime-layers/check.py": ([], [
         "tile overlaps and variances 1622 22",
         "tested and sharp subset bounds 1482 224",

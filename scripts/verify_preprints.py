@@ -20,6 +20,17 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "coprime-selection/check.py": ([], [
+        "multiplicities 26625 6459",
+        "lifts 10875 10083 3596",
+        "choosing 8379 18948 195520",
+    ]),
+    "smooth-paths/check.py": ([], [
+        "prefix choices 2389 1294",
+        "copies 16688 2632 49756",
+        "repeated 32400 27654 14463",
+        "short images 5355 16617 12211 112 64260",
+    ]),
     "lift-radial/check.py": ([], [
         "Harmonics retained and removed 480 2208",
         "Congruences after basis change 37584",

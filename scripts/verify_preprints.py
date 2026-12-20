@@ -20,6 +20,38 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "phase-sequences/check.py": ([], [
+        "columns 127 3572 35800",
+        "sieve 243 21286 243",
+        "convolution 41 1261",
+        "exchange 144534 20640 576",
+        "differences 21 193536 344",
+    ]),
+    "fractional-switch/check.py": ([], [
+        "Input and pair tests 40988 54434",
+        "Revealed factor, proper divisor, unequal coefficients 35280 22358 48954",
+        "Fractional numerators, nontrivial reductions, negative displacements 54434 23507 21341",
+        "New prime, both kinds, divisor tests 294 13 11214",
+    ]),
+    "box-outside/check.py": ([], [
+        "pair branches, periodicities, squared mask means 73062 15129 7623",
+        "cross products, retained, excluded, nontrivial divisor terms 6217 8410 10241 19082",
+        "offset phases, zero offsets, nonzero offsets, lift fibers 10500 9 2091 4360",
+        "complete grid terms, dilated fibers 25792 19044",
+    ]),
+    "assigned-peaks/check.py": ([], [
+        "Branches 29676 23111 3937 30020",
+        "Lattice 6678 5614 1064",
+        "Cost 1120 2007",
+        "Sampling 2300 98900 2730",
+    ]),
+    "active-lifts/check.py": ([], [
+        "Lifts 7680 1205 12280",
+        "Paths 240 2880 10704",
+        "Neighbors 160",
+        "Loops 1078 2156 540",
+        "Margins 24 63 30 666 1",
+    ]),
     "phase-graphs/check.py": ([], [
         "character calculations: 98 events, 39360 shifts, 56448 partners",
         "integer boxes: 88894 simultaneous differences, 8 prime choices, 59536 extensions",

@@ -1,0 +1,122 @@
+version: v0.4
+project:
+  name: Uniform lonely runner clearance for sparse reduced pairs
+  description: >-
+    Every fixed c below 1/sqrt(2) gives a uniform positive measure of
+    times with strict clearance c/n for large pairwise-coprime sets of
+    n positive speeds. A finite density condition suffices for n at least
+    two. The singleton boundary, the discrete kernel limit and the
+    explicit case c = 7/10 are included.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11J71, 11B25]
+sources:
+  - title: Uniform lonely runner clearance for sparse reduced pairs
+    type: research report
+    location: ../README.md
+    relationship: formalizes
+    note: Self-contained proof of Theorem A using translated interval sections.
+related_formalizations: []
+acknowledgements: >-
+  The Lake configuration and verification scripts adapt MissingReplacements
+  at commit 6731bc26d5aef36ef94b5ca64dbba9a247f25fff.
+status:
+  scope: All exported results are unconditional.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: CoprimeClearance.low_ratio_clearance
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeClearance.low_ratio_nonempty
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeClearance.singleton_obstruction
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeClearance.pairwise_coprime_clearance
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeClearance.prime_speeds_clearance
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeClearance.concrete_070_clearance
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeClearance.concrete_070_density
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeClearance.distToInt_eq_round
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeClearance.kernel_uniform_error
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeClearance.kernel_global_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeClearance.master_fubini_limit
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeClearance.kernel_maximum
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeClearance.kernel_maximum_limit
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      framework: Codex
+      tool_setup: Lean 4.37.0, Mathlib v4.37.0, LeanExport, Nanoda, Lake Comparator.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The off-diagonal density vanishes on singletons. The general theorem
+    assumes at least two speeds and a second version admits singletons
+    exactly when c is below one half. The proof counts translated interval
+    sections and uses a second moment with a free cutoff for missed wings.
+review:
+  status: self-assessed
+  notes: >-
+    CheckStatements uses the challenge alone. CheckSignatures compares
+    theorem types and shared definition bodies. CheckAxioms reports
+    transitive dependencies. Nanoda replays exported and extended lists.
+    Lake Comparator checks theorem targets. Bubblewrap denied UID-map
+    setup on the verification host. The local Comparator run used
+    --inadvisably-no-sandbox.
+alignment:
+  namespace: CoprimeClearance

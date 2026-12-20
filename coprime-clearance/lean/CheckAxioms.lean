@@ -1,0 +1,17 @@
+module
+
+import Solution
+
+#print axioms CoprimeClearance.low_ratio_clearance
+#print axioms CoprimeClearance.low_ratio_nonempty
+#print axioms CoprimeClearance.singleton_obstruction
+#print axioms CoprimeClearance.pairwise_coprime_clearance
+#print axioms CoprimeClearance.prime_speeds_clearance
+#print axioms CoprimeClearance.concrete_070_clearance
+#print axioms CoprimeClearance.concrete_070_density
+#print axioms CoprimeClearance.distToInt_eq_round
+#print axioms CoprimeClearance.kernel_uniform_error
+#print axioms CoprimeClearance.kernel_global_bound
+#print axioms CoprimeClearance.master_fubini_limit
+#print axioms CoprimeClearance.kernel_maximum
+#print axioms CoprimeClearance.kernel_maximum_limit

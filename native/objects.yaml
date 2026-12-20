@@ -1189,6 +1189,214 @@ objects:
     status: "double_audited"
     source: "native/blueprints/THM_CP_COMPLETION.md"
 
+  - id: OBJ_GRID_ATLAS
+    kind: "proto_definition"
+    symbol: "mu_g(V,N)"
+    definition: "For |V|<=N and step g a positive integer, the normalized counting measure N^{-1} sum_{v in V} delta_{(v/(Ng),v/g)} on R_{>0} x A_f, where rationals embed diagonally at finite primes and Haar(Zhat)=1. Take the atlas of tight positive-mass limits over subsequences of steps and residual mass escaping every such chart."
+    invariants: ["Every vague chart limit is a density between zero and one","Fixed rational step changes act by scalar transport of modulus one","Steps with reduced ratio tending to infinity have o(N) common labels in any fixed boxes","g=1 at linear height recovers OBJ_PROFINITE_LIMIT"]
+    status: "double_audited"
+    source: "native/blueprints/THM_ADELIC_ATLAS.md Steps 1-4"
+
+  - id: OBJ_CENTER_PACKET
+    kind: "proto_definition"
+    symbol: "C(V,N)"
+    definition: "For t uniform modulo N!, group every (v,n) in V x Q by -n/v and order each group by v. Its letters are (N(vt+n), n in A_f, color(v)), including v in Zhat in the compact color. Retain all restrictions to [-j,j] x (1/j!)Zhat, j>=1, with packet and order data even at coincident coordinates."
+    invariants: ["Expected packet count on [-R,R] x d^{-1}Zhat tends to 2Rd lim k_eff(V)/N along convergent subsequences","In the limit the law is invariant under (z,n)->(qz,qn-bv) for q in Q^*, b in A_f","Packet intensity is homogeneous under real scaling"]
+    status: "double_audited"
+    source: "native/blueprints/LEM_ADELIC_PREFIX.md Steps 1-2 and THM_ADELIC_ATLAS.md Steps 7-8"
+
+  - id: OBJ_ADELIC_SPECTRUM
+    kind: "proto_definition"
+    symbol: "K_a(V,N)"
+    definition: "Let omega_v be the fraction of v's numerators won by least speed election. At real radius a/N set K_a(v,w)=omega_v omega_w-(N/(2a))^2 Pr(v,w win at distinct centers), including the diagonal."
+    invariants: ["In iterated small-radius limits K_a/N is Hilbert-Schmidt close to rank-one election blocks of the positive atlas charts","Using entrywise positive part, the top eigenvalue recovers the maximal normalized squared election mass on any one grid of length O(N)"]
+    status: "double_audited"
+    source: "native/blueprints/THM_ADELIC_SPECTRUM.md Steps 2-6"
+
+  - id: OBJ_ADELIC_ROW
+    kind: "proto_definition"
+    symbol: "M_f(s,a;E,D)"
+    definition: "For a chart density f, positive first column (s,a) with finite valuations (E_p,D_p) primitive, set t_p=D_p+nu_p(J), Delta=prod p^min(E_p,t_p), U={p:E_p>t_p}, xi_U=prod_{p in U}(1-1/p). Integrate f(x,J) Delta/(s xi_U) times the count of k!=0 prime to U with |a x-Delta k|<=s, over x>0,J in A_f."
+    invariants: ["Exact mean letter count on all noncentral rational lines given (s,a), finite first horizontal index and first vertical valuations","Zero miss forces M>=1 whenever the central line has positive conditional miss probability","Simultaneous substitutions E=nu(c), D=nu(g), gcd(c,g)=1 force M>=1 at a>g a.e."]
+    status: "double_audited"
+    source: "native/blueprints/LEM_ADELIC_ROW.md Steps 1-6 and THM_ADELIC_FAREY.md"
+
+  - id: OBJ_ADELIC_TANGENT
+    kind: "proto_definition"
+    symbol: "T_A(f;X)"
+    definition: "For a horizontal chart density f, take the minimum over positive integers b<=X^(-A) of b/X times the integral of f on (0,X] x b Zhat."
+    invariants: ["In [0,1]","On any uniformly tight family of zero-miss charts, log T_A(f;X) / log X tends uniformly to zero as X decreases to zero"]
+    status: "double_audited"
+    source: "native/blueprints/THM_ADELIC_TANGENT.md"
+
+  - id: OBJ_ADELIC_FRONTIER
+    kind: "proto_definition"
+    symbol: "c_lambda"
+    definition: "For 0<lambda<=1, minimize the lower asymptotic cost (lambda |V|+(1-lambda) k_eff(V))/N over almost covers with |V|<=N. Infimize over all subsequences N to infinity."
+    invariants: ["Attained by a diagonal minimizing sequence","If c_lambda<=0.752, every minimizing sequence is tight at every fixed positive-density linear-grid anchor after extraction"]
+    status: "double_audited"
+    source: "native/blueprints/THM_ADELIC_FRONTIER.md Steps 1-4"
+
+  - id: OBJ_ADELIC_ORDERS
+    kind: "proto_definition"
+    symbol: "D_g(q)"
+    definition: "For V at most n positive integer speeds, C>=1 fixed, g,q positive integers, write v/g=a/b reduced and R=exp(log n/sqrt(log log n)). D_g(q) is the Haar probability on Zhat that b divides the sample for some v with q|a, b<=R and a<=n^(C+2)."
+    invariants: ["A union with the exact overlaps of denominator conditions","For g=1 it is the indicator of a multiple of q of size at most n^(C+2)"]
+    status: "double_audited"
+    source: "native/blueprints/THM_ADELIC_ORDERS.md Step 1"
+
+  - id: OBJ_ADELIC_RAYS
+    kind: "proto_definition"
+    symbol: "R(G,theta)"
+    definition: "For fixed theta>=1 and steps G=G_n, D_G(C) comprises v in V with v<=CnG and G/gcd(G,v)<=C. For X_n divergent and integer H_n eventually divisible by each fixed integer, take g=G/gcd(G,H_n) and retain v<=X_n nG divisible by g. The order support consists of q<=n/theta with some retained v divisible by gq. In any extracted chart with stabilized divisors of G, the ray test asks for almost sure selection of some rational multiple with denominator eventually dividing G, at Haar-a.e. y in (0,1/theta) x Zhat."
+    invariants: ["For a positive-mass chart at G, the ray test on all extracted limits is equivalent to all but o(n) orders supported for every such relaxation","If G=1 the allowed multiples are exactly the positive integers"]
+    status: "double_audited"
+    source: "native/blueprints/THM_ADELIC_RAYS.md Steps 1,5"
+
+  - id: OBJ_RAY_PRICES
+    kind: "proto_definition"
+    symbol: "R_N(V;H)"
+    definition: "Minimum of sum_{qm<=H} a(q,m) phi(q)/(N q m), a>=0, such that total a on events E(q,m) containing t is >=1 whenever no v in V has ||vt||<1/N. E(q,m) requires |qt-j|<1/(Nm) for some j coprime to q. Use H>=N."
+    invariants: ["All primitive rays of a fixed speed v partition its strict hit event and together cost 1/N","The dual finite LP is supported on incidence cells including endpoints"]
+    status: "double_audited"
+    source: "native/blueprints/THM_RAY_PRICES.md Steps 1-2"
+
+  - id: OBJ_RAY_APERTURE
+    kind: "proto_definition"
+    symbol: "D_G(C), E_c"
+    definition: "At positive integer G retain v/G=k/b reduced, k<=CN and b<=C. Rational tightness means the limsup discarded proportion relative to N vanishes as C tends to infinity. In a determinant-one Farey frame at Gt, let gamma be the profinite numerator row, E_c=gcd(gamma c,L) for L|G and primitive column c. Use threshold |y_c|<E_c on the old vertical coordinate."
+    invariants: ["The strict test at reduced multiplier a/b on c needs b dividing gamma c and |a y_c|<b","At each primitive column the admissible active tests in a finite list form a prefix in decreasing order of b/a among tests passing divisibility","Coordinates k,b are unchanged after dividing speeds and G by any common factor"]
+    status: "double_audited"
+    source: "native/blueprints/THM_RAY_APERTURE.md Steps 1-7"
+
+  - id: OBJ_SOLENOID_SECTIONS
+    kind: "proto_definition"
+    symbol: "S_{s,a,alpha,gamma}(theta)"
+    definition: "For the prescribed column (s,a; alpha,gamma), take theta Haar in the adeles modulo Q. For each q in Q nonzero read every adelic lift w of q*theta with |a*w_real|<1, gamma*w_finite integral, at horizontal position (q/a+s*w_real,q/gamma+alpha*w_finite) if its real entry is positive. Group (q,w) under positive rational proportionality."
+    invariants: ["All frequencies use a single theta","The mean kernel counts q in the coset gamma*J mod alpha*Zhat","Each line uses one horizontal membership array"]
+    status: "double_audited"
+    source: "native/blueprints/THM_SOLENOID_SECTIONS.md Steps 1-3"
+
+  - id: OBJ_SOLENOID_TABLE
+    kind: "proto_definition"
+    symbol: "P_{x,J,Z}"
+    definition: "On positive real x, profinite integer J and one-variable polynomial coefficient point Z in the specified inverse limit of rational nilmanifold quotients, a measurable law on simultaneous bits B_{l,b}, l,b positive integers. On each primitive ray of the ordinary frame sample conditionally independently at the restriction of a common two-variable coefficient point."
+    invariants: ["Coprimality zeros","Reindex l by m upon substituting m throughout the base","Budget is integral of the l=1 bits over all b"]
+    status: "double_audited"
+    source: "native/blueprints/THM_SOLENOID_REALIZATION.md Steps 1-2"
+
+  - id: OBJ_SOLENOID_WINDOW
+    kind: "proto_definition"
+    symbol: "I_0,...,I_{M-1}"
+    definition: "Finite unions of bounded intervals of the positive half-line with rational endpoints, one per residue class modulo a positive integer M. All contain the same positive initial interval. On an ordinary frame use every integral column with positive horizontal coordinate in the interval list for its original horizontal residue and with vertical absolute value below the gate radius."
+    invariants: ["Mean interval length at most one","Farey gap formula for the mean count of retained rational lines","All endpoint comparisons are linear after clearing positive denominators"]
+    status: "double_audited"
+    source: "native/blueprints/THM_SOLENOID_WINDOWS.md Steps 1,10-14"
+
+  - id: OBJ_SOLENOID_STRICT
+    kind: "proto_definition"
+    symbol: "S_i=I_i union {0} union -I_{-i}"
+    definition: "Finite open rational interval lists I_i per residue i modulo M on the positive half-line, sharing an initial interval and with no mass bound. Strict coverage means for every determinant-one real frame and every primitive residue row, some nonzero integer column has vertical magnitude below one and horizontal coordinate in its signed set S_i."
+    invariants: ["One fixed pattern gives strict covers of all sufficiently large sizes","Nonempty shear fibers on rational axes","Every endpoint has a strict covering neighbor"]
+    status: "double_audited"
+    source: "native/blueprints/THM_SOLENOID_PURIFICATION.md Steps 1,15-17"
+
+  - id: OBJ_SOLENOID_FLOW
+    kind: "proto_definition"
+    symbol: "U(P)"
+    definition: "For positive primitive columns keep only the shortest multiplier a hitting the horizontal interval list E. Charge consecutive overlapping intervals of a minimal shear cover to vertex prices and pair excess over prices. Require (1) of BARRIER_SOLENOID_FLOW for all nonnegative prices, including distinct endpoint prices and both original profinite entries."
+    invariants: ["At most one hit interval per primitive column","Successive centers have gap abh/(xz)","The profinite extension cannot lower the optimal bound for residue-independent E"]
+    status: "double_audited"
+    source: "native/blueprints/BARRIER_SOLENOID_FLOW.md Steps 1–5"
+
+  - id: OBJ_ROUGH_AXIS
+    kind: "proto_definition"
+    symbol: "A(u)"
+    definition: "For each positive integer u with no prime factor through P, record the actual finite multiplier list {m ≥ 1 : mu ∈ V_N} and the real coordinate d=u/N."
+    invariants: ["The normalized counting measure of d tends to Lebesgue measure at each fixed P","Long equal-mask progressions give primitive integer frames with a short second horizontal coordinate"]
+    status: "double_audited"
+    source: "native/blueprints/THM_PRIME_DILATIONS.md Steps 1–5"
+
+  - id: OBJ_VALUATION_COUPLING
+    kind: "proto_definition"
+    symbol: "pi_x"
+    definition: "At each positive real position choose a joint law of all prime valuations absolutely continuous with respect to the product geometric law, retaining each individual marginal. Measure the unit-averaged horizontal selection profile in this law."
+    invariants: ["Every additive valuation profile has the same integral in all admissible couplings","The weighted rough-axis demand can be embedded by completing marginal deficits"]
+    status: "double_audited"
+    source: "native/blueprints/THM_PRIME_DILATIONS.md Steps 7–11"
+
+  - id: OBJ_ROUGH_PENCIL
+    kind: "proto_definition"
+    symbol: "b_i(a+lambda_i b)"
+    definition: "Countably many [0,1] masks on cyclic groups or high-prime components, evaluated along distinct rational slopes at a common independent uniform pair, with zero mask whenever the denominator is not invertible. Compare the shifted product of complements and the unshifted infimum at one point."
+    invariants: ["Every individual shifted marginal is uniform","The same positive integer scales both coordinates without changing the joint law once all prime factors exceed that integer"]
+    status: "double_audited"
+    source: "native/blueprints/LEM_ROUGH_PENCIL.md Steps 1–4"
+
+  - id: OBJ_ADELIC_COUPLING
+    kind: "proto_definition"
+    symbol: "F_{rho,b}"
+    definition: "For each positive rational rescaling of a solenoid table, split the horizontal profile on finite adeles into the exact denominator layers indexed by b. Take the sum over b of the suprema of integrals after recoupling the numerator valuations with fixed individual marginals and retaining uniform unit factors."
+    invariants: ["Raw integral independent of rational normalization","Zero miss forces demand on the sum at every normalization","The zero-first-coordinate line can be suppressed by a final vertical unit condition"]
+    status: "double_audited"
+    source: "native/blueprints/THM_RATIONAL_DILATIONS.md Steps 1–3,8"
+
+  - id: OBJ_FINITE_ATLAS
+    kind: "proto_definition"
+    symbol: "D_B(V,g,N), Delta_B(V,g,N)"
+    definition: "At a rational step g split v/g into reduced numerator m and denominator b. Count m/N in short intervals separately for b through B, by numerator valuations truncated at B at primes through B. Divide by N times the product geometric weight. Sum the cell maxima over couplings with fixed individual marginals. Delta is the largest absolute mixed difference obtained by varying two primes in one cell."
+    invariants: ["Score monotone in B and list inclusion","Improvement over raw mass controlled by mixed differences","Common rational scaling preserves both statistics when speeds remain integral"]
+    status: "double_audited"
+    source: "native/blueprints/THM_FINITE_ATLAS.md Steps 1–2"
+
+  - id: OBJ_APERTURE_GATES
+    kind: "proto_definition"
+    symbol: "A_T(S)"
+    definition: "For a realized positive-solenoid bit array S, retain selected pairs (l,b) undominated by any other selected pair (k,d) with d|b and k/d≤l/b. Restrict the resulting antichain to l/b≤T."
+    invariants: ["A dominator hits whenever a dominated pair hits","Each pair has only finitely many possible dominators","At most one retained pair per denominator"]
+    status: "double_audited"
+    source: "native/blueprints/THM_BOOLEAN_TIGHT.md Steps 1–3"
+
+  - id: OBJ_ATLAS_STARS
+    kind: "proto_definition"
+    symbol: "S, P_M"
+    definition: "Sample padded vertices uniformly. At a label sample one center uniformly. Report the ratios and optional colors of all labels sharing that center only if this root is the least such label. Report signed scaled-error measures at distinct centers with numerator residues on visible pairs. In the limit blank isolated vertices in the graph of nonzero singular real pair measures."
+    invariants: ["First signed determinant line identifies both reduced coordinates","Visible chart components are infinite cliques","Re-rooting with inverse ratio recovers every member"]
+    status: "double_audited"
+    source: "native/blueprints/THM_ATLAS_RECONSTRUCTION.md Steps 1–6,9,13"
+
+  - id: OBJ_ATLAS_PAIR_ARRAY
+    kind: "proto_definition"
+    symbol: "Lambda"
+    definition: "Measure from two independent raw labels of one tight chart with mass 1/N each, keeping their normalized horizontal points and the marked presence array at every rational linear combination."
+    invariants: ["Vertical pair lifting by signed determinant lines","Full marked ordinary chart law recovered in total variation from expanding two-point windows","Weight from distinct-center sampling concentrates at large radius"]
+    status: "double_audited"
+    source: "native/blueprints/THM_ATLAS_PAIRS.md Steps 1–4,7–11"
+
+  - id: OBJ_ATLAS_CLOSURE
+    kind: "proto_definition"
+    symbol: "C"
+    definition: "Compact weak closure of the joint law of two independent points of [0,1] times the profinite integers and the colors of all their rational linear combinations under one finite adelic interval mask of occupied volume at most one."
+    invariants: ["Piecewise rational changes of basis","Recoverable from the coprime Farey triangle","Only two horizontal inputs even for all higher correlations"]
+    status: "double_audited"
+    source: "native/blueprints/THM_ATLAS_CLOSURE.md Steps 1–5"
+
+  - id: OBJ_TWO_ROW_KERNEL
+    kind: "proto_definition"
+    symbol: "P(y,z)"
+    definition: "A measurable kernel of compact marks at all rational pairs of coefficients, covariant under changing the two input adèles by an invertible rational matrix."
+    invariants: ["Product adelic Haar on the inputs","Every rank-two projection prescribed simultaneously","Mask limits give conditionally independent coordinate line arrays"]
+    status: "double_audited"
+    source: "native/blueprints/THM_ATLAS_EXTENSION.md Steps 1–3"
+
+  - id: OBJ_RETAINED_DISCREPANCY
+    kind: "proto_definition"
+    symbol: "E_vw"
+    definition: "For labels v=ga,w=gb with g=gcd(v,w), mask fractions α_v and β_w, use the uniform probability P(d) of both masks on the g representatives of am−bn=d. Take the supremum of |Σ_{1≤d≤T}P(d)−T α_v β_w|/T₀ over max(a,b)/N≤T₀≤gab and 0≤T≤T₀."
+    invariants: ["Omit zero displacement","Use original masks under every sublist restriction","Summed absolute error controls bounded-variation kernels"]
+    status: "double_audited"
+    source: "native/blueprints/THM_RETAINED_PAIRS.md Steps 1–2,12"
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set
@@ -2082,3 +2290,8 @@ counterexamples:
     kind: "family"
     definition: "Choose m tending slowly to infinity, B the product of primes <=2m, B<=N and 3mB<=T_N. Take N distinct q=1+iB with N<=i<3N and phi(q)/q>=1/2. Let U_N be the union of events |qx-j|<1/(Nm) for j coprime to q."
     properties: ["unit prices cost at most 1/m","every whole-speed cover at radius 1/N needs at least N/21 speeds","the witness cannot be the missed set of a tight almost-cover"]
+
+  - id: EX_DIVISOR_FLOW
+    kind: "family"
+    definition: "For even integers K tending to infinity along the positive sawtooth sequence in BARRIER_SOLENOID_FLOW Step 10, take E=(0,1/K) union (K/2,K/2+3/4−2/K)."
+    properties: ["mass 3/4−1/K","all primitive flow constraints hold for sufficiently late K","no strict coverage asserted"]

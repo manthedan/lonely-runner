@@ -4,7 +4,7 @@ An active multi-agent mathematical research repository targeting the **Lonely Ru
 
 ## LLM-Native Research Engine (`native/` — Start Here)
 
-Instead of parsing hundreds of prose preprints, ingest the live frontier in ~3k tokens and run exact-arithmetic falsification in <1s:
+Query the current claims and run the exact counterexamples with the following commands.
 
 ```bash
 python3 -m pip install PyYAML  # in a virtual environment, for DAG validation
@@ -13,7 +13,7 @@ python3 native/query_graph.py --open --barriers --killed   # active open bridges
 python3 native/oracle.py                                   # exact Fraction adversarial battery
 ```
 
-- [`native/PROTOCOL.md`](native/PROTOCOL.md) — 5 hard rules (Barrier-First Gate, Oracle-First Falsification, Compressed Proof DAGs, zero bound-grinding).
+- [`native/PROTOCOL.md`](native/PROTOCOL.md) — Research workflow, review criteria and extended test instructions.
 - [`native/objects.yaml`](native/objects.yaml) — Canonical mathematical objects, new proto-definitions, and killer counterexamples.
 - [`native/claims.jsonl`](native/claims.jsonl) — Machine-readable Implication & Obstruction DAG.
 - [`native/blueprints/`](native/blueprints/) — Compact numbered proof blueprints for new claims.
@@ -28,8 +28,11 @@ python3 native/oracle.py                                   # exact Fraction adve
 | All sufficiently large $`k`$ | Clearance $`> 0.53565/k`$ ($`\eta = 0.0713`$) | **Audited** ([`gain71/`](gain71/) + Wave 7B/8D) |
 | Pairwise-coprime speeds, all sufficiently large $`n`$ | Clearance $`>(1+\eta)/n`$ on a set of measure at least $`n^{-B}`$ for absolute $`\eta,B>0`$ | **Audited proof drafts** ([dyadic intervals](native/blueprints/THM_COPRIME_SHELLS.md), [divisibility test](native/blueprints/THM_PRIME_FIBERS.md)) |
 | Sufficiently small $`B_T`$ ($`n\ge2`$), including sufficiently large coprime lists | Clearance $`c/n`$ for every fixed $`c < 3/4`$ ($`0.70/n, 0.74/n, 0.749/n`$ explicit) | **Lean 4.37** (`formalize-coprime-clearance`) |
-| Low-$`(B_T + B_3)`$ & random $`n`$-subsets ($`H \ge n^3(\log n)^3`$) | **$`L(V) \ge 1.003/n`$** (crosses full asymptotic LRC $`1/n`$!) | **Audited** (Wave 7B/8D) |
-| $`g_2 \le 1`$ covering example | Exact $`g_2(r) \equiv 1`$ process with all gaps $`\le 1`$ at $`\mu \to 2`$ ($`c \to 1`$) | **Audited** (Wave 7B/8D) |
+| Sufficiently small $`B_T+B_3`$, including typical uniform $`n`$-subsets of $`[1,H]`$ for $`H\ge n^3(\log n)^3`$ | $`L(V)>1.003/n`$ with probability tending to one in the random model | **Audited** (Wave 7B/8D) |
+| Normalized clearance | $`\inf L/\bar L>2`$ outside $`\{g\},\{g,2g\}`$ | [Uniform gap](native/blueprints/THM_W22B_UNIFORM_GAP.md), audited |
+| Stationary unit-window covers | The least intensity for $`g_2\le1`$ is computable and at most $`\nu\le19/12`$. The infimum for $`g_2=1`$ is exactly $`\nu`$. | [Word test](native/blueprints/THM_STATIONARY_WORDS.md), [complete positivity](native/blueprints/THM_CP_GAPS.md), audited |
+| Almost covers with $`2k_{\mathrm{eff}}/N\le1.504+o(1)`$ | One grid of length $`NT_N`$ suffices for any $`T_N\to\infty`$, at arbitrary list size and height | [Effective cover](native/blueprints/THM_EFFECTIVE_COVER.md), audited |
+| Near $`g[1,n-1]`$ with $`r=o(n)`$ holes and at most $`n`$ speeds | $`p_n\gg ((r-\log^*n)/n)^2`$ when $`r-\log^*n\to\infty`$ | [Sharp isolation](native/blueprints/THM_QUADRATIC_ISOLATION.md), [examples](native/blueprints/THM_GRID_EDGE.md), audited |
 | Two complete grids $`g_1[m_1] \cup g_2[m_2]`$ | **Exact LRC $`1/(\lvert V\rvert+1)`$ for ALL dilations & lengths** | **Lean 4.37** (`formalize-two-grids`) |
 | Arbitrary-height replacements omitting $`1`$ or $`d\le 2N/5`$ | Clearance $`>1/(N+1)`$ for $`m \le N/4`$ ($`1\notin V`$) & $`m \le N\varphi(d)/(20d)`$ | **Lean 4.37** (`formalize-missing-replacements`) |
 | Replace one speed of $`g[n-1]`$ for $`n\ge4`$, or $`101(1+\log_2 n)r\le n`$ replacements for $`n\ge10^8`$ | Uniform elementary exact LRC + sharp $`\log^* n`$ obstruction tower | **Lean 4.37** (`formalize-replacement-rigidity`) |
@@ -41,10 +44,10 @@ python3 native/oracle.py                                   # exact Fraction adve
 ## Active Open Walls (`native/claims.jsonl`)
 
 1. **`OPEN_CASE1_3N` & `OPEN_CASE1_ALL_CN`:** Kill Case 1 (two-sided near-unit saturation approaching $`2N`$ from both sides) using Band 1 low + Band 2 blocked + Cut Doubling $`\implies`$ closes all fixed $`[1, CN]`$ and *all* unrestricted-height small-doubling stability!
-2. **`OPEN_MU_STAR_G2`:** Pin down the exact universal $`g_2 \le 1`$ extremal constant $`\mu_* \in [3/2, 2]`$ for unit intervals. Transferring this bound to unequal interval lengths is a separate question.
+2. **`OPEN_MU_STAR_G2`** asks whether the intensity optimum $`\mu_*`$ equals the deterministic Poisson pair gap optimum $`\nu`$. [Unequal lengths](native/blueprints/THM_VARIABLE_PALM.md) have a separate strict gap above $`3/2`$.
 3. **`OPEN_STRUCT_VS_RAND_ALL_V`:** Global Structure-vs-Randomness dichotomy gluing low-$`B_T`$ (each fixed $`c<3/4`$ gives $`c/k`$) to high-energy grid/fiber conditioning for all $`V`$ (escaping `gain71`).
 4. **`OPEN_COPRIME_EXACT_LRC`:** Prove $`1/(n+1)`$ for the remaining sizes of pairwise-coprime sets ($`\{1,3,4,7\}`$ attains $`1/5`$).
-5. **`OPEN_DUAL_LATTICE_ODD` & `OPEN_SCALE_FREE_ADELIC`:** New unifying definitions via the dual relation lattice $`\Lambda_v = v^\perp \cap \mathbb{Z}^k`$ / zonotope covering / sign-definite odd-relation Poisson duality and scale-free adelic compactification.
+5. **`OPEN_DUAL_LATTICE_ODD`** concerns odd relations in the dual lattice. **`OPEN_ADELIC_JOINING`** asks whether one chart in the [arbitrary-height compactification](native/blueprints/THM_ADELIC_ATLAS.md) must carry an almost cover. The [single-chart description](native/blueprints/THM_ATLAS_CLOSURE.md) leaves the joint law with the remaining speeds open.
 
 ## Lean 4.37.0 Verification Archive
 

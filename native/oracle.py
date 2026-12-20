@@ -3675,8 +3675,3080 @@ def verify_stationary_intervals():
     return verify_adjacent_jitter(), verify_stationary_words(), verify_variable_palm()
 
 
+def verify_packet_actions(canonical_sets, k_eff):
+    """Rational affine transforms of whole packets and masses at nested gates."""
+    from fractions import Fraction as F
+
+    def rows(t, d, R):
+        out = {}
+        for v in V:
+            y = -v * t * d
+            for i in range(-((-y + d * R / N) // 1), (y + d * R / N) // 1 + 1):
+                n = F(i, d)
+                out.setdefault(-n / v, []).append((v, n, N * (v * t + n)))
+        return out
+
+    masses = actions = letters = multiple = 0
+    for V, N in canonical_sets.values():
+        V = sorted(V)
+        for d in (1, 2, 6):
+            winners = {}
+            for v in V:
+                for i in range(d * v):
+                    winners.setdefault(F(i, d * v), v)
+            _check(
+                (sum(F(1, v) for v in winners.values()) == d * k_eff(V)),
+                "verify_packet_actions test 2",
+            )
+            masses += 1
+            for t in (F(0), F(1, 7), F(7, 13), F(-1, 11), F(1, 2 * N)):
+                for q, b in ((F(1), F(0)), (F(2, 3), F(1, 5)), (F(-3, 2), F(-2, 7))):
+                    R = F(1)
+                    target = rows(q * t + b, d, R)
+                    source = rows(t, d * b.denominator * abs(q.numerator), R / abs(q))
+                    shifted = {
+                        q * c + b: [
+                            (v, q * n - b * v, q * z)
+                            for v, n, z in word
+                            if (d * (q * n - b * v)).denominator == 1
+                        ]
+                        for c, word in source.items()
+                    }
+                    _check(
+                        (target == {c: w for c, w in shifted.items() if w}),
+                        "verify_packet_actions test 3",
+                    )
+                    actions += 1
+                    letters += sum(map(len, target.values()))
+                    multiple += sum(len(word) > 1 for word in target.values())
+    _check((multiple), "verify_packet_actions test 1")
+    return masses, actions, letters, multiple
+
+
+def verify_packet_prefix(canonical_sets):
+    from collections import Counter
+    from fractions import Fraction as F
+
+    prefix_checks = changed = raw = counts = 0
+    for V, N in canonical_sets.values():
+        W = sorted(V)
+        for v in W:
+            for n in range(-v, 2 * v):
+                for M, p in [
+                    (1, 2),
+                    (2, 3),
+                    (3, 7),
+                    (4, 5),
+                    (6, 7),
+                    (8, 17),
+                    (10, 31),
+                    (12, 13),
+                ]:
+
+                    def entries(a, v=v, W=W, M=M):
+                        return [
+                            (w, (w * a // v) % M) for w in W if w < v and w * a % v == 0
+                        ]
+
+                    X, Y = entries(n), entries(n * p)
+                    _check(
+                        (set(X) <= set(Y) and n % M == n * p % M),
+                        "verify_packet_prefix test 2",
+                    )
+                    prefix_checks += 1
+                    changed += len(X) < len(Y)
+                    # Equal sizes preserve arbitrary predicates by exact tuple identity.
+                    if len(X) == len(Y):
+                        _check((X == Y), "verify_packet_prefix test 5")
+        C = {F(n, v) for v in W for n in range(-v, 2 * v)}
+        for c in C:
+            hits = [w for w in W if (w * c).denominator == 1]
+            for j in range(len(hits)):
+                _check(
+                    (sum(i <= j for i in range(len(hits))) <= j + 1),
+                    "verify_packet_prefix test 1",
+                )
+                counts += 1
+            for r in (0, F(1, 3), F(1), F(2)):
+                for v in hits:
+                    labels = [w for w in hits if w * r <= v]
+                    raw += 1
+                    _check(
+                        (labels == hits[: len(labels)]), "verify_packet_prefix test 3"
+                    )
+                    lhs = Counter({tuple(labels): 1}) if labels else Counter()
+                    rhs = Counter()
+                    for i in range(len(labels)):
+                        rhs[tuple(labels[: i + 1])] += 1
+                        if i:
+                            rhs[tuple(labels[:i])] -= 1
+                    _check((lhs == rhs), "verify_packet_prefix test 4")
+    return prefix_checks, changed, counts, raw
+
+
+def verify_packet_spectrum(canonical_sets):
+    from fractions import Fraction as F
+    from itertools import combinations, combinations_with_replacement
+    from math import gcd
+
+    def spectrum(V, N, eps):
+        V = sorted(V)
+        centers = set()
+        winners = {}
+        for v in V:
+            A = {i for i in range(v) if F(i, v) not in centers}
+            centers.update(F(i, v) for i in range(v))
+            winners[v] = A
+        r = eps / N
+        _check((r < F(1, 4)), "verify_packet_spectrum test 1")
+        pairs = grid = diag = whole = 0
+        for v, w in combinations_with_replacement(V, 2):
+            pairs += 1
+            omega = F(len(winners[v]) * len(winners[w]), v * w)
+            big = r / v
+            small = r / w
+            # Distinct-center intersections on circle at exact distances.
+            raw = hits = 0
+            cutoff = r * (v + w)
+            for i in range(v):
+                for j in range(w):
+                    dist = abs(i * w - j * v)
+                    dist = min(dist, v * w - dist)
+                    if dist and dist < cutoff:
+                        length = min(2 * small, big + small - F(dist, v * w))
+                        raw += length
+                        if i in winners[v] and j in winners[w]:
+                            hits += length
+            denom = 4 * r * r
+            K = omega - hits / denom
+            _check(
+                (0 <= hits <= raw <= denom and -1 <= K <= 1),
+                "verify_packet_spectrum test 2",
+            )
+            if 2 * r * w <= gcd(v, w):
+                _check((K == omega), "verify_packet_spectrum test 3")
+                grid += 1
+            whole += bool(hits)
+            diag += int(v == w)
+        return (pairs, grid, diag, whole)
+
+    cases = list(canonical_sets.values()) + [
+        (V, 4) for V in combinations(range(1, 14), 4)
+    ]
+    counts = [0] * 4
+    for V, N in cases:
+        for eps in map(F, ["1/2", "1/4", "1/9", "1/40"]):
+            row = spectrum(V, N, eps)
+            counts = [a + b for a, b in zip(counts, row)]
+    return len(cases), *counts
+
+
+def verify_adelic_rows():
+    from collections import Counter
+    from fractions import Fraction as F
+    from itertools import product
+
+    tests = 0
+    for p in (2, 3, 5, 7):
+        for E, D in product(range(4), repeat=2):
+            if min(E, D) > 0:
+                continue
+            for h in range(-3, 4):
+                t = D + h
+                common = min(t, -3)
+                M = p ** (E - common)
+                m = p ** max(1, E - t)
+                for unit in (1, -1, p + 1):
+                    ctr = Counter(
+                        (unit * g * p ** (t - common)) % M for g in range(1, m) if g % p
+                    )
+                    for b in range(-3, 4):
+                        r = min(t, E)
+                        for u in (1, -1, 2 * p + 1):
+                            val = F(p**E * ctr[(u * p ** (b - common)) % M], m - m // p)
+                            expect = F(p) ** r * (
+                                (b >= r) if t >= E else F(p, p - 1) * (b == r)
+                            )
+                            _check((val == expect), "verify_adelic_rows test 2")
+                            tests += 1
+    # A complete block of rational q=k/M, positive k. Mean factor 1.
+    agg = 0
+    for a, b in product(range(-2, 3), repeat=2):
+        for E, F0 in product(range(3), repeat=2):
+            M = 36
+            L = M * (2**E) * (3**F0)
+
+            def val(p, k):
+                i = 0
+                while k % p == 0:
+                    k //= p
+                    i += 1
+                return i - 2
+
+            def w(p, e, t, k):
+                x = val(p, k)
+                return F(p) ** min(e, t) * (
+                    (x >= e) if t >= e else F(p, p - 1) * (x == t)
+                )
+
+            avg = sum(w(2, E, a, i) * w(3, F0, b, i) for i in range(1, L + 1))
+            _check((avg == L // M), "verify_adelic_rows test 1")
+            agg += 1
+    return tests, agg
+
+
+def verify_adelic_tangent():
+    """Exact finite stresses, including a spike in the unaveraged quotient."""
+    from fractions import Fraction as F
+    from functools import cache
+    from math import gcd, prod
+
+    primes = tuple(p for p in range(2, 80) if all(p % d for d in range(2, p)))
+
+    wheel = prod(primes[:6])
+    prefix = [0]
+    for j in range(1, wheel + 1):
+        prefix.append(prefix[-1] + (gcd(j, wheel) == 1))
+
+    def count(pr, X):
+        if not pr or X <= 1:
+            return X
+        if len(pr) == 6:
+            parts, rem = divmod(X, wheel)
+            return parts * prefix[-1] + prefix[rem]
+        return count(pr[:-1], X) - count(pr[:-1], X // pr[-1])
+
+    @cache
+    def distribution(pr, b):
+        # Number of residues z modulo H with each possible gcd(z,H).
+        t = {1: 1}
+        for p in pr:
+            t = {
+                n * p**i: v * (1 if i == b else (p - 1) * p ** (b - i - 1))
+                for n, v in t.items()
+                for i in range(b + 1)
+            }
+        _check((sum(t.values()) == prod(pr) ** b), "verify_adelic_tangent test 4")
+        return t
+
+    def expect(mpr, Hpr, b, R):
+        m = prod(mpr)
+        H = prod(Hpr) ** b
+        total = sum(
+            g * v * count(mpr, (m * R) // g)
+            for g, v in distribution(Hpr, b).items()
+            if g <= m * R
+        )
+        return F(total, H * prod(p - 1 for p in mpr)) / R
+
+    fixed = []
+    for j in range(11):
+        for factors, b in (
+            (primes[j : j + 5], 1),
+            (primes[j : j + 3], 5),
+            (primes[j : j + 9], 1),
+        ):
+            fixed.extend(
+                expect(primes[:j], factors, b, F(R))
+                for R in (F(1, 2), 1, 2, 5, 20, 200)
+            )
+    _check(
+        ((len(fixed), max(fixed)) == (198, F(180, 143))), "verify_adelic_tangent test 1"
+    )
+    logs = []
+    for T in (12, 24, 36, 72):
+        for w in (2, 3):
+            for k in (1, 3, 5, 7, 10, 12):
+                mpr = primes[:k]
+                for Hpr in ((), primes[:3], primes[k : k + 5]):
+                    for x in (F(1), F(1, 2**T), F(2**T)):
+                        for d in (1, 2 ** (T // 2), 2**T):
+                            values = []
+                            for j in range(T // 2, T + 1, 6):
+                                R = (F(1, 2**j) + 2 * x * F(1, 2 ** (j // w))) / d
+                                values.append(expect(mpr, Hpr, 1, R))
+                            logs.append(sum(values) / len(values))
+    _check(
+        ((len(logs), max(logs)) == (1296, F(77888, 32895))),
+        "verify_adelic_tangent test 2",
+    )
+    mpr = primes[:12]
+    spike = expect(mpr, (), 1, F(1, prod(mpr)))
+    _check(
+        (spike == F(prod(mpr), prod(p - 1 for p in mpr)) and spike > max(logs)),
+        "verify_adelic_tangent test 3",
+    )
+    distribution.cache_clear()
+    return len(fixed), max(fixed), len(logs), max(logs), spike
+
+
+def verify_adelic_frames():
+    from math import gcd
+
+    frames = columns = rich = bonf = 0
+    for n in range(2, 10):
+        for Q in (23, 31):
+            for k in range(Q):
+                D = []
+                rays = {}
+                for v in range(1, 2 * n + 1):
+                    for w in range(-v - 1, 2):
+                        z = n * (k * v + Q * w)
+                        g = gcd(v, w)
+                        if 0 < z < Q and v <= n and g == 1:
+                            D.append((v, w))
+                        if abs(z) <= 2 * Q:
+                            rays.setdefault((v // g, w // g), []).append((g, v, w))
+                _check((len(D) <= 1), "verify_adelic_frames test 2")
+                frames += 1
+                if not D:
+                    continue
+                columns += 1
+                rich += len(rays) > 1
+                d = D[0]
+                _check((d in rays), "verify_adelic_frames test 3")
+                for width in [1, 2, 5]:
+                    zero = allmiss = other = mixed = 0
+                    for i in range(11):
+                        for j in range(11):
+                            active = {
+                                u
+                                for u, A in rays.items()
+                                if any(
+                                    (a * i + b * j + g * g) % 11 < width
+                                    for g, a, b in A
+                                )
+                            }
+                            miss = d not in active
+                            zero += miss
+                            count = len(active - {d})
+                            other += count
+                            mixed += count * miss
+                            allmiss += not active
+                    _check((121 * mixed == zero * other), "verify_adelic_frames test 4")
+                    _check(
+                        (121 * allmiss >= zero * max(0, 121 - other)),
+                        "verify_adelic_frames test 5",
+                    )
+                    bonf += 1
+    _check(
+        ((frames, columns, rich, bonf) == (432, 283, 267, 849)),
+        "verify_adelic_frames test 1",
+    )
+    return frames, columns, rich, bonf
+
+
+def verify_adelic_frontier(CANONICAL_SETS, exact_k_eff, euler_phi):
+    from fractions import Fraction as F
+    from itertools import combinations
+
+    total = saturated = 0
+    for V, N in CANONICAL_SETS.values():
+        a = exact_k_eff(V)
+        for d in (1, 2, len(V) - 1):
+            for R in combinations(V, d):
+                W = set(V) - set(R)
+                b = exact_k_eff(W)
+                _check((a >= b), "verify_adelic_frontier test 3")
+                _check((a - b <= d), "verify_adelic_frontier test 4")
+                saturated += a == b
+                for mix in [F(1, 3), F(1, 2), F(1)]:
+                    _check(
+                        (
+                            (mix * len(V) + (1 - mix) * a)
+                            - (mix * len(W) + (1 - mix) * b)
+                            >= mix * d
+                        ),
+                        "verify_adelic_frontier test 5",
+                    )
+                    total += 1
+    for n in range(1, 65):
+        _check(
+            (
+                exact_k_eff(range(1, n + 1))
+                == sum(F(euler_phi(j), j) for j in range(1, n + 1))
+            ),
+            "verify_adelic_frontier test 2",
+        )
+    _check(
+        (
+            (total, n)
+            == (
+                3
+                * sum(
+                    2 * len(V) + len(V) * (len(V) - 1) // 2
+                    for V, N in CANONICAL_SETS.values()
+                ),
+                64,
+            )
+        ),
+        "verify_adelic_frontier test 1",
+    )
+    return total, saturated, n
+
+
+def verify_adelic_atlas(canonical_sets, k_eff, phi):
+    """Mergeable block, run with verify_adelic_atlas(CANONICAL_SETS, exact_k_eff, euler_phi)."""
+    return {
+        "actions": verify_packet_actions(canonical_sets, k_eff),
+        "prefix": verify_packet_prefix(canonical_sets),
+        "spectrum": verify_packet_spectrum(canonical_sets),
+        "rows": verify_adelic_rows(),
+        "frames": verify_adelic_frames(),
+        "tangent": verify_adelic_tangent(),
+        "frontier": verify_adelic_frontier(canonical_sets, k_eff, phi),
+        "annuli": verify_adelic_annuli(),
+        "orders": verify_adelic_orders(),
+        "tilt": verify_adelic_tilt(),
+        "fan": verify_adelic_fan(),
+        "rays": verify_adelic_rays(),
+    }
+
+
+def verify_adelic_annuli():
+    from collections import Counter
+    from fractions import Fraction as F
+    from math import gcd, lcm
+
+    def divisors(q):
+        ds = {1: 1}
+        for p in range(2, q + 1):
+            if q % p:
+                continue
+            ds.update({p * d: -mu for d, mu in ds.items()})
+            while q % p == 0:
+                q //= p
+            if q == 1:
+                break
+        return ds
+
+    def primitive(z, period, B):
+        turns, y = divmod(z, period)
+        return 2 * B * turns + min(y, B) + max(0, y - period + B)
+
+    covered = [0, 0, 0]
+    tested = wij = 0
+    for q in range(2, 80):
+        ds = divisors(q)
+        H = F(sum(gcd(j, q) == 1 for j in range(q)), q)
+        for b in (1, 2, 5):
+            N = b * q
+            for D in (F(1, 7), F(1, 13), F(1, 60)):
+                for T in (F(1, 5), F(1, 2), F(1), F(7), F(8), F(27), F(64), F(65)):
+                    W = max(T, N * D)
+                    if W < F(1, 2):
+                        continue
+                    K = max(k for k in range(1, 6) if k == 1 or k**3 <= W)
+                    short = {d: v for d, v in ds.items() if d <= K}
+                    weights = Counter()
+                    for d, u in short.items():
+                        for e, v in short.items():
+                            weights[lcm(d, e)] += u * v
+                    main = sum(F(v, d) for d, v in weights.items())
+                    bound = sum(
+                        F(3 ** (len(divisors(d)).bit_length() - 1), d)
+                        for d in ds
+                        if d > K
+                    )
+                    _check((abs(main - H) <= bound), "verify_adelic_annuli test 2")
+                    c = lcm(D.denominator, T.denominator)
+                    period = N * c
+                    B = period * D.numerator // D.denominator
+                    R = c * T.numerator // T.denominator
+                    s = t = 0
+                    for j in range(N):
+                        w = sum(v for d, v in short.items() if j % d == 0) ** 2
+                        _check(
+                            (w >= int(gcd(j, q) == 1)), "verify_adelic_annuli test 4"
+                        )
+                        z = primitive(j * c + R, period, B) - primitive(
+                            j * c, period, B
+                        )
+                        t += w * z
+                        if gcd(j, q) == 1:
+                            s += z
+                        wij += 1
+                    _check(
+                        (
+                            s <= t
+                            and abs(F(t, N * R) - 2 * D * main) <= 2 * D * K * K / W
+                        ),
+                        "verify_adelic_annuli test 3",
+                    )
+                    covered[1 + (T > N * D) - (T < N * D)] += 1
+    for a in range(1, 401):
+        dist = Counter(gcd(u, a) for u in range(a))
+        for X in [F(j, 3) for j in range(1, 80, 3)] + [F(a), F(10 * a + 7)]:
+            actual = Counter(gcd(q, a) for q in range(-(-X // 1), -(-2 * X // 1)))
+            _check(
+                (
+                    sum(max(0, actual[d] - X * size / a) for d, size in dist.items())
+                    <= len(dist) ** 2
+                ),
+                "verify_adelic_annuli test 1",
+            )
+            tested += 1
+    return (*covered, wij, tested)
+
+
+def verify_adelic_orders():
+    from collections import Counter
+    from math import gcd, lcm
+
+    count = nc = kl = 0
+    for n in (12, 17, 21, 32, 40):
+        g = lcm(*range(1, (n + 3) // 4))
+        for q in range(1, n):
+            for ell in range(q):
+                if gcd(q, ell) > 1:
+                    continue
+                for a in (q, 2 * q, 3 * q, 5 * q):
+                    bs = [b for b in range(1, (n + 3) // 4) if gcd(b, a) == 1]
+                    for b in bs:
+                        for k in range(b):
+                            residue = (a // q * (q * k + ell)) % b
+                            close = (q * k + ell) % b == 0
+                            # For all 0<=a*x<=1/n^2 the signed residual lies
+                            # in [residue,residue+1/n^2] modulo b.
+                            R = n**2 * residue
+                            if close:
+                                _check(
+                                    ((R + 1) * 200 <= 201 * n * b),
+                                    "verify_adelic_orders test 2",
+                                )
+                            else:
+                                _check(
+                                    (min(R, n**2 * b - R - 1) * 200 > 201 * n * b),
+                                    "verify_adelic_orders test 3",
+                                )
+                            count += 1
+                    if a == q:
+                        good = [b for b in bs if b >= 2]
+                        projected = Counter(
+                            tuple(d for d in good if (q * k + ell) % d == 0)
+                            for k in range(g)
+                        )
+                        desired = Counter(
+                            tuple(d for d in good if r % d == 0) for r in range(g)
+                        )
+                        _check((projected == desired), "verify_adelic_orders test 1")
+                        nc += 1
+                        kl += g
+    return count, nc, kl
+
+
+def verify_adelic_tilt():
+    """Uniform law after tilting and exact classification on tiny windows."""
+    from collections import Counter
+    from math import gcd, lcm
+
+    count = overlap = tiny = shift = pos = part = 0
+    for g in tuple(range(1, 29)) + (30, 36, 48, 60, 72, 84, 105, 120):
+        for n in (5, 11, 23):
+            R = gcd(g, lcm(*range(1, n + 1)))
+            for q in range(1, n + 1):
+                vals = []
+                for ell in range(q):
+                    if gcd(q, ell) != 1:
+                        continue
+                    kk = [q * k + ell for k in range(g) if gcd(q * k + ell, R) == 1]
+                    if vals:
+                        _check((len(vals[0]) == len(kk)), "verify_adelic_tilt test 1")
+                    vals.append(kk)
+                for b in range(1, g + 1):
+                    if g % b:
+                        continue
+                    for a in [1, 2, 3, q, 2 * q, 5 * q, 7 * q, 10, 15, 21]:
+                        if gcd(a, b) != 1:
+                            continue
+                        d = gcd(a, q)
+                        Q = q // d
+                        L = b * Q
+                        c = Counter(((a // d) * v) % L for row in vals for v in row)
+                        _check((len(set(c.values())) == 1), "verify_adelic_tilt test 2")
+                        _check(
+                            (
+                                set(c)
+                                == {j for j in range(L) if gcd(j, Q * gcd(b, R)) == 1}
+                            ),
+                            "verify_adelic_tilt test 3",
+                        )
+                        count += 1
+                        overlap += gcd(b, q) > 1
+                        part += gcd(b, R) < b and gcd(b, R) > 1
+                        if Q == 1 and 2 * b < n:
+                            tiny += 1
+                            pos += b == 1
+                            for j in c:
+                                # y in [0,1/n] to force T≤1/n.
+                                _check(
+                                    ((n * j + 1 <= b) == (b == 1)),
+                                    "verify_adelic_tilt test 4",
+                                )
+                                if b != 1:
+                                    _check(
+                                        (b < n * j and n * j + 1 < n * b - b),
+                                        "verify_adelic_tilt test 5",
+                                    )
+                                shift += 1
+    return count, overlap, part, tiny, pos, shift
+
+
+def verify_adelic_fan():
+    """Divisor fan on [n/4,n] and the prescribed common-step transfer."""
+    from fractions import Fraction as F
+    from math import gcd, isqrt
+
+    c = gcount = 0
+    for a in list(range(1, 400)) + [2520, 30030, 45360, 720720]:
+        div = sorted(
+            {w for z in range(1, isqrt(a) + 1) if a % z == 0 for w in (z, a // z)}
+        )
+        for n in list(range(1, min(a + 1, 45))) + [
+            a // k for k in (1, 2, 10, 70) if k <= a
+        ]:
+            fan = [d for d in div if n <= 4 * d <= 4 * n]
+            for q in fan:
+                u = a // q
+                H = 4 * a // n
+                C = len(fan)
+                small = {a // r for r in fan if n * gcd(a // r, q) ** 3 <= a}
+                _check(
+                    (n * len(small) ** 3 <= a * sum(u % d == 0 for d in div) ** 3),
+                    "verify_adelic_fan test 1",
+                )
+                primes = [
+                    p
+                    for p in div
+                    if p > 1
+                    and q % p == 0
+                    and not any(p % d == 0 for d in range(2, isqrt(p) + 1))
+                ]
+                loads = sum(F(p.bit_length(), p - 1) for p in primes)
+                _check(
+                    (
+                        (C - len(small)) * max(0, (a // n).bit_length() - 1)
+                        <= 3 * H * loads
+                    ),
+                    "verify_adelic_fan test 2",
+                )
+                c += 1
+    for n in range(2, 33):
+        for gs in range(1, 81):
+            for d in range(1, min(gs, n) + 1):
+                if gs % d:
+                    continue
+                for f in range(d, n + 1, d):
+                    if gs % f:
+                        continue
+                    g = gs // f
+                    for h in (1, 2, 4):
+                        for k in (1, n, n ** (h + 1) * d):
+                            v = (gs // d) * k
+                            _check(
+                                (
+                                    v <= n * gs * n**h
+                                    and v % g == 0
+                                    and v // g <= n ** (h + 2)
+                                ),
+                                "verify_adelic_fan test 3",
+                            )
+                            gcount += 1
+    return c, gcount
+
+
+def verify_adelic_rays():
+    """Projection in both directions and partial tilts at Q=1."""
+    from fractions import Fraction as F
+    from math import factorial, gcd
+
+    checks = 0
+    for G in range(1, 55):
+        for H in (1, 2, 4, 6, 10, 12, 24, 60, 360, 2520):
+            d = gcd(G, H)
+            g = G // d
+            for b in range(1, d + 1):
+                if d % b:
+                    continue
+                for a in range(1, 21):
+                    if gcd(a, b) != 1:
+                        continue
+                    for n in (7, 15, 28):
+                        for q in range(1, n + 1):
+                            v = G * q * a // b
+                            _check(
+                                (v % (g * q) == 0 and v * b == G * q * a),
+                                "verify_adelic_rays test 4",
+                            )
+                            _check(
+                                ((v <= 5 * n * G) == (q * a <= 5 * n * b)),
+                                "verify_adelic_rays test 5",
+                            )
+                            checks += 1
+
+    reverse = tiny = clipped = excluded = 0
+    for G in range(1, 27):
+        for H in (1, 6, 60, 2520):
+            d = gcd(G, H)
+            g = G // d
+            for q in range(1, 12):
+                for v in range(1, 16 * G + 1):
+                    r = F(v, G * q)
+                    _check(
+                        ((v % (g * q) == 0) == (d % r.denominator == 0)),
+                        "verify_adelic_rays test 1",
+                    )
+                    reverse += 1
+    for b in range(1, 33):
+        # Q=1, primes through p forbidden and j uniform on the allowed set
+        for p in (1, 2, 5, 7, 13):
+            h = gcd(b, factorial(p))
+            S = [j for j in range(b) if gcd(j, h) == 1]
+            for n in (2 * b + 1, 4 * b + 3, 16 * b + 5):
+                delta = F(1, n)
+                for T in (F(1, 3 * n), F(1, n), F(1, 7), F(2, 5)):
+                    _check((max(T, b * delta) < F(1, 2)), "verify_adelic_rays test 2")
+                    hit = sum(max(0, min(T, b * delta - j)) for j in S) / (T * len(S))
+                    target = 0 if h > 1 else min(F(1, b), delta / T)
+                    _check((hit == target), "verify_adelic_rays test 3")
+                    tiny += 1
+                    clipped += h == 1 and T > b * delta
+                    excluded += h > 1
+    return checks, reverse, tiny, clipped, excluded
+
+
+def verify_ray_prices():
+    """Primitive disintegration and exact finite fractional repair with endpoint checks."""
+    from collections import Counter
+
+    check = globals()["_check"]
+
+    verify_dual = globals()["verify_lp_dual_exact"]
+    from fractions import Fraction as F
+    from itertools import pairwise
+    from math import gcd
+
+    def phi(n):
+        return sum(gcd(i, n) == 1 for i in range(1, n + 1))
+
+    def prices(V, n, h):
+        # Include every endpoint and one test per open cell.
+        ends = sorted(
+            {F(0), F(1)}
+            | {
+                F(n * j + e, n * v)
+                for v in range(1, h + 1)
+                for j in range(v + 1)
+                for e in (-1, 1)
+                if 0 < n * j + e < n * v
+            }
+        )
+        cuts = []
+        for t in ends[:-1] + [(a + b) / 2 for a, b in pairwise(ends)]:
+            w = []
+            for v in range(1, h + 1):
+                j = round(v * t)
+                if abs(v * t - j) < F(1, n):
+                    if v in V:
+                        break
+                    m = gcd(j, v)
+                    w.append((v // m, m))
+            else:
+                check((w), "Ray prices exact check 1 failed")
+                cuts.append(frozenset(w))
+        words = sorted(set(cuts), key=lambda w: (len(w), sorted(w)))
+        words = [w for i, w in enumerate(words) if not any(u < w for u in words[:i])]
+        if not words:
+            return F(0), 0, 0, 0
+        arcs = sorted(set().union(*words))
+        costs = [F(phi(q), n * q * m) for q, m in arcs]
+        a, b = len(arcs), len(words)
+        # Maximize dual mass. Slack columns recover the primal prices.
+        rows = [
+            [F(e in w) for w in words] + [F(k == j) for k in range(a)] + [costs[j]]
+            for j, e in enumerate(arcs)
+        ]
+        obj = [F(-1)] * b + [F(0)] * (a + 1)
+        basic = list(range(b, b + a))
+        rounds = 0
+        while min(obj[:-1]) < 0:
+            j = next(i for i, v in enumerate(obj[:-1]) if v < 0)
+            _, _, l = min(
+                (r[-1] / r[j], basic[i], i) for i, r in enumerate(rows) if r[j] > 0
+            )
+            normal = [s / rows[l][j] for s in rows[l]]
+            for i, r in enumerate(rows + [obj]):
+                if i != l and r[j]:
+                    r[:] = [z - r[j] * w for z, w in zip(r, normal)]
+            rows[l] = normal
+            basic[l] = j
+            rounds += 1
+        dual = [F(0)] * b
+        for i, l in enumerate(basic):
+            if l < b:
+                dual[l] = rows[i][-1]
+        primal = dict(zip(arcs, obj[b:-1]))
+        check(
+            (min(dual) >= 0 and min(primal.values()) >= 0),
+            "Ray prices exact check 2 failed",
+        )
+        check(
+            (sum(dual) == obj[-1] == sum(c * primal[e] for c, e in zip(costs, arcs))),
+            "Ray prices exact check 3 failed",
+        )
+        for w in cuts:
+            check(
+                (sum(primal.get(e, 0) for e in w) >= 1),
+                "Ray prices exact check 4 failed",
+            )
+        check(
+            (
+                verify_dual(
+                    [[int(e in w) for e in arcs] for w in words], [1] * b, costs, dual
+                )
+                == obj[-1]
+            ),
+            "Ray prices exact check 5 failed",
+        )
+        return obj[-1], len(cuts), b, rounds
+
+    A = B = 0
+    for v in range(1, 1001):
+        check(
+            (sum(phi(v // m) for m in range(1, v + 1) if v % m == 0) == v),
+            "Ray prices exact check 6 failed",
+        )
+        A += 1
+    for M in [2, 4, 8, 9, 12, 18, 24, 30, 45, 60, 72, 105]:
+        for H in [j for j in range(1, M + 1) if M % j == 0 and gcd(j, M // j) == 1]:
+            D = M // H
+            high = [p for p in range(2, H + 1) if H % p == 0 and phi(p) == p - 1]
+            for a, b in [
+                (1, 0),
+                (0, 1),
+                (1, -1),
+                (3, 2),
+                (-5, 2),
+                (5, 6),
+                (7, 10),
+                (2, 15),
+            ]:
+                if gcd(a, b, M) > 1:
+                    continue
+                pts = [
+                    (x, y)
+                    for x in range(M)
+                    for y in range(M)
+                    if gcd(x, y, M) == 1 and (x - 1) % D == 0 and (y - 2) % D == 0
+                ]
+                obs = Counter((a * x + b * y) % M for x, y in pts)
+                for j in range((a + 2 * b) % D, M, D):
+                    f = F(1)
+                    for p in high:
+                        f *= F(p * p - (p if j % p == 0 else 0), p * p - 1)
+                    check(
+                        (F(H * obs[j], len(pts)) == f),
+                        "Ray prices exact check 7 failed",
+                    )
+                    B += 1
+    cases = missed = rows = pivots = 0
+    for n in range(4, 13):
+        values = []
+        for k in range(1, n):
+            score, m, r, p = prices(set(range(1, n)) - {k}, n, 2 * n)
+            values.append(score)
+            check((0 < score <= F(2, n)), "Ray prices exact check 8 failed")
+            cases += 1
+            missed += m
+            rows += r
+            pivots += p
+        if n == 4:
+            check(
+                (values == [F(5, 16), F(3, 16), F(11, 48)]),
+                "Ray prices exact check 9 failed",
+            )
+        if n == 12:
+            check(
+                ((min(values), max(values)) == (F(1, 24), F(7, 72))),
+                "Ray prices exact check 10 failed",
+            )
+    return A, B, cases, missed, rows, pivots
+
+
+def verify_ray_aperture():
+    """Exact reductions and conditional primitive frame counts, with Adversary."""
+    from collections import Counter
+
+    check = globals()["_check"]
+    from fractions import Fraction as F
+    from functools import lru_cache
+    from itertools import product
+    from math import gcd, isqrt
+
+    @lru_cache(None)
+    def phi(n):
+        return sum(gcd(i, n) == 1 for i in range(n))
+
+    @lru_cache(None)
+    def divisors(n):
+        return [j for j in range(1, n + 1) if n % j == 0]
+
+    a = b = c = 0
+    for G in range(1, 51):
+        for q in range(1, 41):
+            counts = Counter()
+            for j in range(G * q):
+                if gcd(j, q) != 1:
+                    continue
+                D = gcd(j, G)
+                check(
+                    (gcd(D, q) == gcd(j // D, q * G // D) == 1),
+                    "Ray aperture exact check 11 failed",
+                )
+                check(
+                    (F(j, G * q) == F(j // D, G * q // D)),
+                    "Ray aperture exact check 12 failed",
+                )
+                c += 1
+                counts[D] += 1
+            check(
+                (counts == {D: phi(G * q // D) for D in divisors(G) if gcd(D, q) == 1}),
+                "Ray aperture exact check 13 failed",
+            )
+            a += len(counts)
+            for m in divisors(G):
+                obs = Counter(gcd(z, m) for z in range(m) if gcd(z, gcd(q, m)) == 1)
+                for e in divisors(m):
+                    wt = sum(phi(G * q // D) for D in counts if gcd(D, m) == e)
+                    check(
+                        (F(wt, G * q) == F(phi(q), q) * F(obs[e], sum(obs.values()))),
+                        "Ray aperture exact check 14 failed",
+                    )
+                    b += 1
+    first = (a, b, c)
+    cases = entries = gains = 0
+    for Q in (2, 3, 4, 6, 8, 9, 10, 12, 15, 16, 18, 24):
+        mats = [
+            A
+            for A in product(range(Q), repeat=4)
+            if (A[0] * A[3] - A[1] * A[2]) % Q == 1
+        ]
+        vecs = [(i, j) for i, j in product(range(Q), repeat=2) if gcd(i, j, Q) == 1]
+        check((len(mats) == Q * len(vecs)), "Ray aperture exact check 15 failed")
+        for M in range(1, Q + 1):
+            if Q % M:
+                continue
+            mat = Counter(tuple(a % M for a in A) for A in mats)
+            targets = Counter((i % M, j % M) for i, j in vecs)
+            for x, y in [(1, 0), (0, 1), (1, 1), (3, 4), (2, 5), (-3, 10)]:
+                obs = Counter(
+                    (
+                        tuple(a % M for a in A),
+                        ((A[0] * x + A[1] * y) % Q, (A[2] * x + A[3] * y) % Q),
+                    )
+                    for A in mats
+                )
+                for (A, (i, j)), n in obs.items():
+                    check(
+                        (n * targets[i % M, j % M] == mat[A]),
+                        "Ray aperture exact check 16 failed",
+                    )
+                    gains += 1
+                cases += 1
+            for b in range(1, Q + 1):
+                if Q % b:
+                    continue
+                d = gcd(b, M)
+                cnt = Counter((i % M, j % M) for i, j in vecs if j % b == 0)
+                pre = Counter((i % M, j % M) for i, j in vecs if j % d == 0)
+                check((set(pre) == set(cnt)), "Ray aperture exact check 17 failed")
+                for key, k in cnt.items():
+                    check((k * b <= pre[key] * d), "Ray aperture exact check 18 failed")
+                    entries += 1
+    second = (cases, gains, entries)
+    A = B = C = D = 0
+    for E in range(1, 601):
+        for d in divisors(E):
+            ans = F(E, phi(E))
+            terms = [e for e in divisors(E) if gcd(d, e) == 1]
+            w = F(d, phi(d))
+            B += ans != w * sum(F(1, phi(e)) for e in terms)
+            check(
+                (
+                    ans
+                    == w
+                    * sum(
+                        F(1, phi(e))
+                        for e in terms
+                        if all(e % (p * p) for p in range(2, isqrt(e) + 1))
+                    )
+                ),
+                "Ray aperture exact check 19 failed",
+            )
+            A += 1
+    for M in range(1, 21):
+        for x, y in product(range(M), repeat=2):
+            if gcd(x, y, M) > 1:
+                continue
+            check(
+                (
+                    sum(
+                        1
+                        for u, v in product(range(M), repeat=2)
+                        if gcd(u, v, M) == 1 and (x * u + y * v) % M == 0
+                    )
+                    == phi(M)
+                ),
+                "Ray aperture exact check 20 failed",
+            )
+            obs = Counter(
+                (pow(t, -1, M) * x + v * y) % M
+                for t, v in product(range(M), repeat=2)
+                if gcd(t, M) == 1
+            )
+            E = gcd(y, M)
+            check(
+                (
+                    all(
+                        obs[k] * phi(E) == (phi(M) * E if gcd(k, E) == 1 else 0)
+                        for k in range(M)
+                    )
+                ),
+                "Ray aperture exact check 21 failed",
+            )
+            C += 1
+            for X, Y in [(3, 5), (9, 12), (M, 2 * M)]:
+                S = Counter(
+                    gcd(M, u * x + v * y)
+                    for u in range(-X, X + 1)
+                    for v in range(-Y, Y + 1)
+                    if gcd(u, v) == 1
+                )
+                for d in divisors(M):
+                    cost = sum(
+                        n * d * F(E, phi(E))
+                        for E, n in S.items()
+                        if E % d == 0 and E <= min(X, Y)
+                    )
+                    check(
+                        (2 * cost <= 27 * X * Y), "Ray aperture exact check 22 failed"
+                    )
+                    D += 1
+    third = (A, B, C, D)
+    P = (2, 3, 5, 7, 11, 13)
+
+    def table(W, H, I, L, c, d):
+        @lru_cache(None)
+        def tail(x):
+            w = F(1)
+            for p in P:
+                if x % p == 0 and L % p:
+                    w *= F(p - 1, p)
+            return w
+
+        tot = F(0)
+        for n in range(H + 1):
+            s = F(0)
+            for m in range(-W, W + 1):
+                a = gcd(m, n)
+                if not a or a * a > W or I % a:
+                    continue
+                if gcd((c * m + d * n) // a, gcd(I // a, L)) != 1:
+                    continue
+                s += a * tail(I // a)
+            if n == 0:
+                check((s <= 2 * W), "Ray aperture exact check 23 failed")
+            tot += s * (2 if n else 1)
+        return tot / F(W * H)
+
+    B = F()
+    n = 0
+    for W in (4, 16, 64):
+        for H in (1, isqrt(W), W):
+            for I in [1, 60, 360, 2310, 30030]:
+                for L in [1, 6, 35, 30030]:
+                    for c, d in [
+                        (0, 1),
+                        (1, 0),
+                        (2, 3),
+                        (-5, 6),
+                        (6, 5),
+                        (7, 30),
+                        (30, -7),
+                        (15, 2),
+                    ]:
+                        n += 1
+                        B = max(B, table(W, H, I, L, c, d))
+
+    check(((n, B) == (1440, F(5))), "Ray aperture exact check 24 failed")
+    normalized = nonempty = labels = 0
+    from math import factorial
+
+    core = globals()
+    for V, N in list(core["CANONICAL_SETS"].values()) + [([1, 3, 4, 7], 5)]:
+        for G in (1, 2, 3, 6, 8, 12, 15, 30, 72, 420, 17325):
+            for C in (1, 2, 3, 4, 5, 7):
+                H = gcd(G, factorial(C))
+                step = G // H
+                U = []
+                for v in V:
+                    k = v // gcd(G, v)
+                    b = G // gcd(G, v)
+                    if k <= C * N and b <= C:
+                        check((v % step == 0), "Ray aperture exact check 25 failed")
+                        u = v // step
+                        check(
+                            (u <= N * C * factorial(C)),
+                            "Ray aperture exact check 26 failed",
+                        )
+                        check(
+                            (F(u, H) == F(k, b)), "Ray aperture exact check 27 failed"
+                        )
+                        U.append(u)
+                        labels += 1
+                if U:
+                    check(
+                        (
+                            core["exact_p_N"](U, N)
+                            == core["exact_p_N"]([step * u for u in U], N)
+                        ),
+                        "Ray aperture exact check 28 failed",
+                    )
+                    nonempty += 1
+                normalized += 1
+    return first, second, third, (n, B), (normalized, nonempty, labels)
+
+
+def verify_solenoid_sections():
+    """Signed lifts, rational spacings and optimum void laws, with Adversary."""
+    check = globals()["_check"]
+    from collections import Counter
+    from math import gcd
+
+    lifts = maps = cases = 0
+    for c in range(-5, 7):
+        for d in range(1, 8):
+            if not c or gcd(c, d) != 1:
+                continue
+            L = 5
+            for R in [1, 3, 4, 5, 6]:
+                counts = Counter()
+                # t=j/(|c|L) in [0,1) and z mod dR.
+                for j in range(abs(c) * L):
+                    y0 = j if c > 0 else -j
+                    for z in range(d * R):
+                        for k in range(-d - abs(c), d + abs(c) + 1):
+                            y = y0 + k * L
+                            if -d * L <= y < d * L and (c * z + k) % d == 0:
+                                w = (c * z + k) // d % R
+                                counts[(y, w)] += 1
+                                lifts += 1
+                check(
+                    len(counts) == 2 * d * L * R and set(counts.values()) == {abs(c)},
+                    "solenoid test 19",
+                )
+                maps += 1
+    for d in range(1, 20):
+        for z in range(d):
+            for a in range(1, 17):
+                for b in range(1, 7):
+                    # centre a/8, radius b/4
+                    m = sum(
+                        1
+                        for k in range(-3 * d, 5 * d)
+                        if k % d == z and abs(8 * k - a * d) <= 2 * b * d
+                    )
+                    check(2 * m <= 2 + b, "solenoid test 27")
+                    cases += 1
+    from fractions import Fraction as F
+    from itertools import combinations_with_replacement
+    from math import prod
+
+    lists = atoms = pairs = 0
+    for n in range(1, 7):
+        for p in combinations_with_replacement([F(j, 5) for j in range(6)], n):
+            a = p[-1]
+            ratios = [z / max(1, sum(p[:-1])) for z in p[:-1]]
+            m = n - 1
+            law = [F(0)] * (1 << n)
+            law[1 << m] = a * (1 - a)
+            law[0] = (1 - a) * (1 - sum(ratios))
+            for i, r in enumerate(ratios):
+                law[1 << i] += (1 - a) * r
+            for mask in range((1 << m) if a else 0):
+                law[mask + (1 << m)] += (
+                    a
+                    * a
+                    * prod(
+                        r / a if mask >> i & 1 else 1 - r / a
+                        for i, r in enumerate(ratios)
+                    )
+                )
+            for i, r in enumerate(ratios):
+                if p[i] == r:
+                    continue
+                add = (p[i] - r) / (1 - r)
+                for mask in range(1 << n):
+                    if not (mask >> i & 1):
+                        law[mask | (1 << i)] += law[mask] * add
+                        law[mask] *= 1 - add
+            check(
+                law[0] == (1 - a) * max(1 - sum(p[:-1]), 0)
+                and sum(law) == 1
+                and min(law) >= 0,
+                "solenoid test 50",
+            )
+            for i in range(n):
+                check(
+                    sum(w for mask, w in enumerate(law) if mask >> i & 1) == p[i],
+                    "solenoid test 52",
+                )
+                for j in range(i):
+                    check(
+                        sum(
+                            w
+                            for mask, w in enumerate(law)
+                            if mask >> i & 1 and mask >> j & 1
+                        )
+                        == p[i] * p[j],
+                        "solenoid test 54",
+                    )
+                    pairs += 1
+            lists += 1
+            atoms += len(law)
+    return lifts, maps, cases, lists, atoms, pairs
+
+
+def verify_solenoid_averaging():
+    """Frame uniformity after conditioning on two unit entries, with Adversary."""
+    from collections import Counter
+    from itertools import product
+    from math import gcd
+
+    check = globals()["_check"]
+    total = vectors = 0
+    for q in (2, 4, 8, 3, 9, 5, 7, 6, 10, 12):
+        frames = [
+            (a, b, c, d)
+            for a, b, c, d in product(range(q), repeat=4)
+            if (a * d - b * c) % q == 1
+        ]
+        hits = Counter()
+        for i, j in product(range(q), repeat=2):
+            if gcd(i, j, q) != 1:
+                continue
+            kept = [
+                (a, b, c, d)
+                for a, b, c, d in frames
+                if gcd(a * i + b * j, q) == gcd(c * i + d * j, q) == 1
+            ]
+            check(
+                len(kept) == q * sum(gcd(t, q) == 1 for t in range(q)) ** 2,
+                "solenoid unit restriction",
+            )
+            hits.update(kept)
+            vectors += 1
+        check(
+            len(hits) == len(frames) and len(set(hits.values())) == 1,
+            "solenoid primitive averaging",
+        )
+        total += len(frames)
+    return total, vectors
+
+
+def verify_solenoid_realization():
+    """Basis changes and coherence on integer orbits, with Adversary."""
+    check = globals()["_check"]
+    from itertools import product
+    from math import gcd
+
+    T = B = E = 0
+    M = [
+        (a, b, c, d)
+        for a, b, c, d in product(range(-2, 3), repeat=4)
+        if a * d - b * c == 1
+    ]
+    for G in range(1, 10):
+        for N in range(3, 9):
+            for v in range(1, 37):
+                h = gcd(v, G)
+                u = v // h
+                b = G // h
+                for q in range(1, 9):
+                    for p in range(q):
+                        i = (2 * p * v + q) // (2 * q)
+                        l = gcd(u, i * b)
+                        k, j = u // l, i * b // l
+                        check(
+                            gcd(l, b) == gcd(k, b) == gcd(k, j) == 1 and j % b == 0,
+                            "solenoid primitive test 14",
+                        )
+                        check(
+                            G * l * k // b == v and l * j // b == i,
+                            "solenoid primitive test 15",
+                        )
+                        dist = abs(k * G * p - j * q)
+                        check(
+                            (N * abs(v * p - i * q) < q) == (l * N * dist < b * q),
+                            "solenoid primitive test 17",
+                        )
+                        E += int(N * abs(v * p - i * q) == q)
+                        a0, b0, c0, d0 = M[T % len(M)]
+                        x = d0 * k + b0 * j
+                        y = -c0 * k - a0 * j
+                        check(gcd(x, y) == 1, "solenoid primitive test 21")
+                        check(
+                            a0 * x + b0 * y == k and c0 * x + d0 * y == -j,
+                            "solenoid primitive test 22",
+                        )
+                        check((c0 * x + d0 * y) % b == 0, "solenoid primitive test 23")
+                        T += 1
+                        B += int(N * abs(v * p - i * q) < q)
+
+    def residual(n, m):
+        for p in range(2, m + 1):
+            while n % p == 0:
+                n //= p
+        return n
+
+    def evalp(P, t, q):
+        return (P[0] * t + P[1] * t * t) % q
+
+    def scale(P, a, q):
+        return (P[0] * a % q, P[1] * a * a % q)
+
+    nc = ne = ns = 0
+    for m in range(2, 9):
+        for q in range(2, 14):
+            P = (q - 1, (q - 3) % q)
+            for k in range(1, 121):
+                j = residual(k, m)
+                a0 = k // j
+                for a in range(1, m + 1):
+                    check(residual(a * k, m) == j, "solenoid primitive test 43")
+                    check(
+                        evalp(scale(scale(P, j, q), a0, q), a, q) == evalp(P, a * k, q),
+                        "solenoid primitive test 44",
+                    )
+                    check(
+                        scale(scale(P, j, q), a * a0, q) == scale(P, a * k, q),
+                        "solenoid primitive test 45",
+                    )
+                    nc += 1
+        N = 48
+        forms = [(1, 0), (0, 1), (1, 1), (2, -1), (1, -1), (2, 3), (1, -3)]
+        for u in range(1, N + 1):
+            for v in range(1, N + 1):
+                if gcd(u, v) != 1:
+                    continue
+                for i, (a, b) in enumerate(forms):
+                    k = a * u + b * v
+                    if k < 1:
+                        continue
+                    for c, d in forms[:i]:
+                        l = c * u + d * v
+                        if l < 1 or a * d == b * c:
+                            continue
+                        check(
+                            (a * d - b * c) % gcd(k, l) == 0,
+                            "solenoid primitive test 58",
+                        )
+                        ne += 1
+                        if residual(k, m) == residual(l, m):
+                            check(
+                                (a * d - b * c) % residual(k, m) == 0,
+                                "solenoid primitive test 61",
+                            )
+                            ns += 1
+
+    return T, B, E, len(M), nc, ne, ns
+
+
+def verify_solenoid_sampling():
+    """Compare expectations under rough-part sampling with deterministic lists."""
+    from fractions import Fraction as F
+    from itertools import pairwise, product
+    from math import gcd, prod
+
+    check = globals()["_check"]
+    counts = cells = examples = 0
+    for G, N, K in product((2, 3, 6), (5, 8), (5, 7, 9)):
+        classes = {}
+        for k in range(1, K + 1):
+            j = k
+            for p in (2, 3):
+                while j % p == 0:
+                    j //= p
+            for b in range(1, G + 1):
+                if G % b or gcd(k, b) > 1:
+                    continue
+                # One common 3-way sample for all these k,b with the same j.
+                mask = {h for h in range(3) if (k + h * b + b * b) % 5 < 2}
+                classes[G * k // b] = (j, mask)
+        cuts = {F(0), F(1)}
+        for v in classes:
+            cuts.update(
+                F(i * N + s, N * v)
+                for i in range(v + 1)
+                for s in (-1, 1)
+                if 0 < i * N + s < N * v
+            )
+        y = sorted(cuts)
+        miss = lines = raw = F()
+
+        def none(mask):
+            return prod((1 - F(len(r), 3) for r in mask.values()), start=F(1))
+
+        for x, z in pairwise(y):
+            t = (x + z) / 2
+            accepting = {}
+            by_line = {}
+            for v, (j, mask) in classes.items():
+                i = int(t * v + F(1, 2))
+                if abs(t * v - i) * N >= 1:
+                    continue
+                accepting.setdefault(j, set()).update(mask)
+                by_line.setdefault(F(i, v), {}).setdefault(j, set()).update(mask)
+                raw += (z - x) * F(len(mask), 3)
+            miss += (z - x) * none(accepting)
+            lines += (z - x) * sum(1 - none(r) for r in by_line.values())
+            cells += 1
+        roots = sorted({j for j, _ in classes.values()})
+        size = defect = effective = F()
+        for sample in product(range(3), repeat=len(roots)):
+            values = dict(zip(roots, sample))
+            V = [v for v, (j, mask) in classes.items() if values[j] in mask]
+            size += len(V)
+            defect += globals()["exact_p_N"](V, N) if V else F(1)
+            effective += globals()["exact_k_eff"](V) if V else F()
+            examples += 1
+        H = 3 ** len(roots)
+        check(
+            (miss * H, lines * H, raw * H) == (defect, 2 * effective / N, 2 * size / N),
+            "sampling identities",
+        )
+        counts += 1
+    return counts, cells, examples
+
+
+def solenoid_window_zero(windows, radius=1):
+    """Decide p(radius)=0 for rational interval/residue windows with a common low band.
+
+    windows[i] is a list of positive-length endpoint pairs, interpreted up to null
+    sets. Return (zero, cells_tested, witness). For nonzero miss the witness gives
+    (residue i, residue j, X, Y, u, left, right) in the Farey triangle and an
+    open interval (left, right) of missed u. All divisions use Fraction.
+    """
+    from fractions import Fraction as F
+    from itertools import combinations, product
+    from math import gcd
+
+    def rational(t):
+        if type(t) not in (int, F):
+            raise ValueError("Use int or Fraction")
+        return F(t)
+
+    r = rational(radius)
+    rows = [[(rational(a), rational(b)) for a, b in row] for row in windows]
+    M = len(rows)
+    if not rows or r <= 0 or any(not 0 <= a < b for row in rows for a, b in row):
+        raise ValueError("Invalid radius or endpoints")
+    if any(not any(a == 0 for a, b in row) for row in rows):
+        raise ValueError("Each residue needs an initial interval")
+    C = max(b for row in rows for _, b in row)
+    delta = min(min(max(b for a, b in row if a == 0) for row in rows), 1 / (4 * r))
+    L = delta + max(C / (1 - r * delta), 1 / r) + 1 / (16 * r)
+    bound = int(C / delta + r * L)
+    initial = [(delta, L), (delta, L - delta), (L - delta, delta), (L, delta), (L, L)]
+
+    def mid(cell):
+        return tuple(sum(a) / len(cell) for a in zip(*cell))
+
+    def signed(line, P):
+        return line[0] * P[0] + line[1] * P[1] + line[2]
+
+    def cut(cell, line):
+        A = []
+        B = []
+        P = cell[-1]
+        p = signed(line, P)
+        for Q in cell:
+            q = signed(line, Q)
+            if p * q < 0:
+                W = ((p * Q[0] - q * P[0]) / (p - q), (p * Q[1] - q * P[1]) / (p - q))
+                A.append(W)
+                B.append(W)
+            if q >= 0:
+                A.append(Q)
+            if q <= 0:
+                B.append(Q)
+            P, p = Q, q
+        # Strict signs on both sides suffice for two positive-area pieces.
+        return (
+            [A, B]
+            if any(signed(line, U) > 0 for U in A)
+            and any(signed(line, U) < 0 for U in B)
+            else [cell]
+        )
+
+    def halfplane(cell, line):
+        for part in cut(cell, line):
+            if signed(line, mid(part)) > 0:
+                return part
+        return []
+
+    def refine(cell, lines):
+        cuts = set()
+        for x, y, c in lines:
+            if not x and not y:
+                continue
+            k = F(x or y)
+            line = (x / k, y / k, c / k)
+            vals = [signed(line, P) for P in cell]
+            if min(vals) < 0 < max(vals):
+                cuts.add(line)
+        out = [cell]
+        for line in sorted(cuts):
+            out = [sub for parent in out for sub in cut(parent, line)]
+        return out
+
+    active = []
+    lines = []
+    endpoints = sorted({t for row in rows for interval in row for t in interval})
+    # Both m,n positive would force x>=X+Y>L>C.
+    for m, n in product(range(1, bound + 1), range(-int(r * L), 1)):
+        cell = initial
+        for line in ((m, n, 0), (-m, -n, C), (r, 0, n)):
+            cell = halfplane(cell, line)
+            if not cell:
+                break
+        if not cell:
+            continue
+        for a, b in ((m, n), (n, m)):
+            active.append((a, b))
+            lines.extend((a, b, -t) for t in endpoints)
+            lines.extend((e * r, 0, b) for e in (-1, 1))
+            lines.extend((0, e * r, -a) for e in (-1, 1))
+
+    def arcs(X, Y):
+        for m, n in active:
+            x = m * X + n * Y
+            if not 0 < x < C:
+                continue
+            lo = (n * Y - r * X * Y) / x
+            hi = (n * Y + r * X * Y) / x
+            if lo < 1 and hi > 0:
+                yield m, n, x, lo, hi
+
+    tests = 0
+    residues = [(i, j) for i, j in product(range(M), repeat=2) if gcd(i, j, M) == 1]
+    for cell in refine(initial, lines):
+        ends = []
+        for m, n, _, lo, hi in arcs(*mid(cell)):
+            if lo > 0:
+                ends.append((m, n, -1))
+            if hi < 1:
+                ends.append((m, n, 1))
+        order = [
+            (r * (e * u - f * m), r * (e * v - f * n), n * u - v * m)
+            for (m, n, e), (u, v, f) in combinations(ends, 2)
+        ]
+        for part in refine(cell, order):
+            X, Y = mid(part)
+            opts = list(arcs(X, Y))
+            tests += 1
+            for i, j in residues:
+                intervals = sorted(
+                    (max(F(0), lo), min(F(1), hi))
+                    for m, n, x, lo, hi in opts
+                    if any(a < x < b for a, b in rows[(m * i + n * j) % M])
+                )
+                right = F(0)
+                for lo, hi in intervals + [(F(1), F(1))]:
+                    if lo > right:
+                        return False, tests, (i, j, X, Y, (lo + right) / 2, right, lo)
+                    right = max(right, hi)
+    return True, tests, None
+
+
+def verify_solenoid_windows():
+    from fractions import Fraction as F
+
+    check = globals()["_check"]
+    cases = polygons = misses = 0
+    for windows, r, yes in [
+        ([[(0, 1)]], 1, True),
+        ([[(0, 1)]] * 3, 1, True),
+        ([[(0, F(1, 2))]], 2, True),
+        ([[(0, 1)]], F(3, 4), False),
+        ([[(0, F(1, 4))]], 1, False),
+        ([[(0, F(3, 2))], [(0, F(1, 4))]], 1, False),
+        ([[(0, F(1, 4)), (F(1, 3), F(7, 6))], [(0, F(1, 3))]], 1, False),
+    ]:
+        ok, n, witness = solenoid_window_zero(windows, r)
+        check(ok == yes and n >= 1, "solenoid window decision")
+        cases += 1
+        polygons += n
+        if ok:
+            continue
+        i, j, X, Y, u, a, b = witness
+        check(0 <= a < u < b <= 1, "strict missed interval")
+        misses += 1
+        # Independent search without pruning by signs or residue.
+        bound = (
+            int(max(t for row in windows for _, t in row) / min(X, Y) + r * max(X, Y))
+            + 1
+        )
+        for m in range(-bound, bound + 1):
+            for k in range(-bound, bound + 1):
+                x = m * X + k * Y
+                if any(l < x < h for l, h in windows[(m * i + k * j) % len(windows)]):
+                    check(abs(m * u / Y + k * (u - 1) / X) > r, "window witness")
+    return cases, polygons, misses
+
+
+def verify_solenoid_seeds():
+    """Full rank including nonunit rescalings, with Adversary."""
+    check = globals()["_check"]
+    from itertools import combinations
+    from math import gcd, prod
+
+    def det(A):
+        n = len(A)
+        k = s = 1
+        for i in range(n - 1):
+            if not A[i][i]:
+                j = next(j for j in range(i + 1, n) if A[j][i])
+                A[j], A[i] = A[i], A[j]
+                s = -s
+            p = A[i][i]
+            for j in range(i + 1, n):
+                for t in range(i + 1, n):
+                    A[j][t] = (p * A[j][t] - A[i][t] * A[j][i]) // k
+            k = p
+        return s * A[-1][-1]
+
+    pts = [
+        (a, b)
+        for a in range(4)
+        for b in range(-3, 4)
+        if gcd(a, b) == 1 and (a > 0 or b > 0)
+    ]
+    r = 0
+    for h in range(1, 9):
+        for P in combinations(pts, h + 1):
+            rows = [
+                (x * (60 // (1 + (r + j) % 5)), y * (60 // (1 + (r + j) % 5)))
+                for j, (x, y) in enumerate(P)
+            ]
+            D = det([[x ** (h - i) * y**i for i in range(h + 1)] for x, y in rows])
+            check(
+                D
+                and D
+                == prod(x * v - y * u for (x, y), (u, v) in combinations(rows, 2)),
+                "Veronese seed rank",
+            )
+            r += 1
+    return r
+
+
+def solenoid_strict_window(windows):
+    """Decide (1) of THM_SOLENOID_PURIFICATION, returning a rational witness on failure.
+
+    windows[i] lists OPEN rational intervals for residue i modulo len(windows).
+    A common initial (0,delta) is required. A failed axis gives ('axis',j,d).
+    A failed contact gives ('contact',i,j,a,x,h) in that theorem's notation.
+    The second return value counts exact one-dimensional coverage tests.
+    """
+    from fractions import Fraction as F
+    from itertools import combinations, product
+    from math import gcd
+
+    def rational(t):
+        if type(t) not in (int, F):
+            raise ValueError("Use int or Fraction")
+        return F(t)
+
+    def merge(parts):
+        out = []
+        for lo, hi in sorted(parts):
+            if not 0 <= lo < hi:
+                raise ValueError("Endpoints must satisfy 0<=lo<hi")
+            if out and lo < out[-1][1]:
+                out[-1] = (out[-1][0], max(out[-1][1], hi))
+            else:
+                out.append((lo, hi))
+        if not out or out[0][0]:
+            raise ValueError("Each residue needs an initial interval")
+        return out
+
+    rows = [merge((rational(a), rational(b)) for a, b in row) for row in windows]
+    M = len(rows)
+    if not M:
+        raise ValueError("Nonempty window required")
+    C = max(row[-1][1] for row in rows)
+    delta = min(F(1), min(row[0][1] for row in rows))
+    signed = []
+    for i, row in enumerate(rows):
+        neg = rows[-i % M]
+        signed.append(
+            [(-neg[0][1], row[0][1]), *row[1:], *((-hi, -lo) for lo, hi in neg[1:])]
+        )
+
+    def gap(parts, start, end):
+        # The target is closed. Equal consecutive open endpoints leave a hole.
+        point = start
+        for lo, hi in sorted(parts):
+            if lo >= point:
+                break
+            point = max(point, hi)
+            if point > end:
+                return None
+        return point
+
+    tests = 0
+    bound = int(C / delta)
+    for j in range(M):
+        if gcd(j, M) > 1:
+            continue
+        tests += 1
+        d = gap(
+            (
+                (lo / n, hi / n)
+                for n in range(1, bound + 1)
+                for lo, hi in rows[n * j % M]
+            ),
+            delta,
+            F(1),
+        )
+        if d is not None:
+            return False, tests, ("axis", j, d)
+
+    for i, j in product(range(M), repeat=2):
+        if gcd(i, j, M) > 1:
+            continue
+        for a in range(1, bound + 2):
+            if a > 1 and a * delta >= C:
+                break
+            domain = rows[a * i % M]
+            cuts = {r for part in domain for r in part}
+            lines = {(F(0), F(0)), (F(1, a), F(0))}
+            free = []
+            for m in range(1, a):
+                for lo, hi in rows[m * i % M]:
+                    free.append((a * lo / m, a * hi / m))
+                    cuts.update(free[-1])
+            bands = []
+            for n in range(1, int(2 * C / a) + 1):
+                if a * n >= 2 * C:
+                    break
+                # Bounds on h are affine functions (slope, intercept).
+                for m in range(1 - a - n, a + n):
+                    y0 = (F(-a - m, a * n), F())
+                    y1 = (F(a - m, a * n), F())
+                    if y0[0] >= F(1, a) or y1[0] <= 0:
+                        continue
+                    for lo, hi in signed[(m * i + n * j) % M]:
+                        if hi <= -a * n - C or lo >= -a * n + C:
+                            continue
+                        x0 = (F(-m, a * n), a + lo / n)
+                        x1 = (F(-m, a * n), a + hi / n)
+                        bands.append((x0, y0, x1, y1))
+                        lines.update(bands[-1])
+
+            for (u, v), (s, t) in combinations(lines, 2):
+                if u != s:
+                    q = (t - v) / (u - s)
+                    if 0 < q < C:
+                        cuts.add(q)
+            ordered = sorted(cuts)
+            slices = ordered + [
+                (q + ordered[k + 1]) / 2 for k, q in enumerate(ordered[:-1])
+            ]
+            for x in slices:
+                if not any(lo < x < hi for lo, hi in domain):
+                    continue
+                if any(lo < x < hi for lo, hi in free):
+                    continue
+                tests += 1
+                parts = (
+                    (max(u * x + v, w * x), min(s * x + t, z * x))
+                    for (u, v), (w, _), (s, t), (z, _) in bands
+                )
+                h = gap(parts, F(), x / a)
+                if h is not None:
+                    return False, tests, ("contact", i, j, a, x, h)
+    return True, tests, None
+
+
+def verify_strict_windows():
+    from fractions import Fraction as F
+    from math import gcd
+
+    check = globals()["_check"]
+    cases = contacts = axis = tests = 0
+    for M in (1, 2, 3, 4):
+        for eps in (F(-1, 8), F(), F(1, 8)):
+            # All entries of residue zero alone force a hit when length>M.
+            # At equality d=1 and j=1 defeat the open endpoint.
+            rows = [[(0, M + eps)]] + [[(0, F(2, 3))]] * (M - 1)
+            ok, n, w = solenoid_strict_window(rows)
+            check(ok == (eps > 0), "strict Minkowski axis")
+            tests += n
+            cases += 1
+            if ok:
+                continue
+            check(w[0] == "axis" and w[-1] == (M + eps) / M, "open endpoint d=1")
+            axis += 1
+
+    for rows in (
+        [[(0, F(1, 4)), (F(1, 2), F(3, 2))]],
+        [[(0, F(1, 2))], [(0, F(3, 2))]],
+        [[(0, F(1, 8))], [(0, 2)], [(0, 2)]],
+        [[(0, F(2, 3))], [(0, 2)], [(0, F(1, 2))], [(0, 2)]],
+    ):
+        ok, n, w = solenoid_strict_window(rows)
+        check(not ok and w[0] == "contact", "strict contact")
+        tests += n
+        cases += 1
+        contacts += 1
+        _, i, j, a, x, h = w
+        M = len(rows)
+        check(gcd(i, j, M) == 1 and 0 <= h <= x / a, "primitive shear frame")
+        check(any(l < x < r for l, r in rows[(a * i) % M]), "active contact")
+        # Independently enumerate both signs and all possible small coefficients.
+        for m in range(-24, 25):
+            for b in range(-16, 17):
+                if not m and not b:
+                    continue
+                y = F(m, a) + b * h / x
+                if abs(y) >= 1:
+                    continue
+                z = x * y - a * b
+                k = (m * i + b * j) * (1 if z >= 0 else -1) % M
+                check(
+                    z != 0 and not any(l < abs(z) < r for l, r in rows[k]),
+                    "missed witness",
+                )
+    return cases, tests, axis, contacts
+
+
+def verify_solenoid_projections():
+    """Conditional torus sheets, primitive residues and simultaneous rough arrays."""
+    from collections import Counter
+    from itertools import product
+    from math import gcd
+
+    check = globals()["_check"]
+    sheets = positions = crt = rough = full = 0
+    for d, h in ((2, 1), (3, 1), (5, 1), (2, 2), (3, 2), (2, 3)):
+        b = d**h
+        q = 7
+        for x, y in ((1, 0), (0, 1), (1, -2), (-2, 3), (3, 5)):
+            coeff = [x**i * y ** (h - i) for i in range(h + 1)]
+            fixed = [(x + i * y) % q for i in range(h + 1)]
+            values = Counter(
+                sum(c * (f + q * u) for c, f, u in zip(coeff, fixed, lifts)) % (q * b)
+                for lifts in product(range(b), repeat=h + 1)
+            )
+            anchor = sum(c * f for c, f in zip(coeff, fixed)) % q
+            check(
+                values == Counter({anchor + q * i: b**h for i in range(b)}),
+                "all sheets",
+            )
+            sheets += sum(values.values())
+            positions += len(values)
+    # Residue compatibility at horizontal projections, with Adversary.
+    for M in range(1, 17):
+        for i, j in product(range(M), repeat=2):
+            if gcd(i, j, M) > 1:
+                continue
+            for a in range(1, 9):
+                unit = {
+                    (a * r) % M
+                    for r in range(M)
+                    if gcd(M, r) == 1 and (r - i) % gcd(M, j) == 0
+                }
+                options = {(a * i + t * j) % M for t in range(M)}
+                check(unit and unit <= options, "axis residue")
+                crt += 1
+
+    def core(k, A):
+        for p in range(2, A + 1):
+            while k % p == 0:
+                k //= p
+        return k
+
+    for A in range(2, 9):
+        for k in range(1, 200):
+            j = core(k, A)
+            potential = []
+            for m in range(1, A + 1):
+                t = core(m * k, A)
+                check(j == t, "compatible rough part")
+                potential.append({h for h in range(7) if (h + t + m * k // t) % 5 <= 1})
+                if len(set.union(*potential)) == 7:
+                    for seed in range(7):
+                        check(
+                            any(
+                                (seed + j + a * k // j) % 5 <= 1
+                                for a in range(1, m + 1)
+                            ),
+                            "guaranteed line",
+                        )
+                    full += 1
+                rough += 1
+    return sheets, positions, crt, rough, full
+
+
+def verify_solenoid_flow():
+    """Primitive shear, divisor identities, tangent and divisor fluctuation."""
+    from fractions import Fraction as F
+    from math import gcd
+
+    # For first column (X,Y) use second basis member (t X,t Y+1/X).
+    # Integral coefficients (m,-h) produce a primitive column when (m,h)=1.
+    columns = overlaps = 0
+    for t in [F(i, 7) for i in range(7)]:
+        for m in range(1, 8):
+            for h in range(1, 8):
+                if gcd(m, h) != 1 or m <= h * t:
+                    continue
+                for X in (F(1, 2), F(1), F(2)):
+                    Y = -F(3, 5)
+                    Z = (m - h * t) * X
+                    W = (m - h * t) * Y - h / X
+                    gap = Y / X - W / Z
+                    for a in range(1, 5):
+                        for b in range(1, 5):
+                            x, z = a * X, b * Z
+                            _check(gap == a * b * h / (x * z), "center gap")
+                            good = abs(1 / x - 1 / z) < gap < 1 / x + 1 / z
+                            _check(
+                                good == (abs(x - z) < a * b * h < x + z), "active pair"
+                            )
+                            columns += 1
+                            overlaps += int(good)
+
+    phi = [sum(gcd(j, r) == 1 for j in range(r)) for r in range(141)]
+    div = [[a for a in range(1, r + 1) if r % a == 0] for r in range(141)]
+    for r in range(1, 141):
+        _check(sum(phi[r // b] for b in div[r]) == r, "inner divisor weight")
+        total = sum(phi[r // a // b] for a in div[r] for b in div[r // a])
+        _check(total == sum(r // d for d in div[r]), "outer divisor weight")
+
+    blocks = curved = 0
+    for k in range(6, 61, 2):
+        mu = F(3, 4) - F(2, k)
+        for a in range(1, k // 2 + 1):
+            R = F(k, a)
+            weight = sum(
+                F(phi[r // b], r)
+                for r in range(k // (3 * a) + 1, k // a + 1)
+                for b in div[r]
+                if 2 * b <= k
+            )
+            g = mu / a**2 - (2 * mu**2 / (a * k)) * weight
+            _check(abs(a * k * g) <= 5, "tangent gradient")
+            blocks += 1
+            for j in range(-4, 21):
+                u = F(j, 12)
+                if R * abs(u) < 8:
+                    continue
+                count = 0
+                for h in range(1, k // a + 1):
+                    v = h / R - F(1, 3)
+                    if not min(0, u / 4) < v < max(0, u / 4):
+                        continue
+                    value = max(0, v - u) - max(0, v) + int(v > 0) * u
+                    _check(value >= 3 * abs(u) / 4, "hinge excess")
+                    count += 1
+                _check(count >= R * abs(u) / 8, "integers in hinge interval")
+                curved += 1
+
+    # Floor the sum over integer multiples of d. Round zeta(2) upward by
+    # rounding every reciprocal up and using the integral tail bound.
+    unit = 10**16
+    limit = 10**5
+    upper = (
+        sum((unit + i * i - 1) // (i * i) for i in range(1, limit + 1)) + unit // limit
+    )
+    scaled = []
+    for k in (6, 60, 840, 2520, 27720, 720720):
+        lower = 0
+        for d in range(1, k + 1):
+            t, u = k // d, k // (3 * d)
+            lower += unit * (t * (t + 1) - u * (u + 1)) // 2 - (
+                unit * k * (t - u) + 3 * d - 1
+            ) // (3 * d)
+        scaled.append((9 * lower - 2 * upper * k * k) * 10000 // (9 * k * unit))
+    _check(scaled == [5456, 7707, 10475, 10902, 12125, 13394], "scaled lower bounds")
+    return columns, overlaps, 140, blocks, curved, tuple(scaled)
+
+
+def verify_prime_dilations():
+    """Rough axes, the exact dilation dual and its valuation marginals."""
+    from fractions import Fraction as F
+    from math import gcd, lcm
+
+    frames = positions = 0
+    for bits in range(1, 32):
+        mask = [m for m in range(1, 6) if bits & (1 << (m - 1))]
+        radius, theta = exact_L(mask)
+        _check(radius >= F(1, 6), "small list")
+        for s in (60, 120):
+            u = 24001 + 60 * bits
+            _check(gcd(s, u) == 1, "primitive basis")
+            N = 7 * u
+            j = pow(s, -1, u)
+            k = (s * j - 1) // u
+            d = F(u, N)
+            z = F(s, N)
+            for tau in (-F(1, 210), F(0), F(1, 210)):
+                t = F(j, u) + theta / (u * u) + tau / (N * u)
+                Y, Z = N * (u * t - j), N * (s * t - k)
+                _check(d * Y == theta + tau * d and d * Z - z * Y == 1, "Bezout shear")
+                frames += 1
+                for m in mask:
+                    for n in range(-8, 9):
+                        v = m * u + n * s
+                        y = m * Y + n * Z
+                        _check(
+                            s % m == 0 and v == m * (u + n * (s // m)), "integer column"
+                        )
+                        _check(
+                            N * (v * t - (m * j + n * k)) == y and abs(y) > 1,
+                            "missed column",
+                        )
+                        positions += 1
+
+    primes = (2, 3, 5, 7, 11, 13, 17)
+    weights = [F()]
+    for j in range(1, 14):
+        weights.append(
+            min(
+                F(p - 1, p) - sum(weights[j // m] / m for m in range(2, j + 1) if m % p)
+                for p in primes
+            )
+        )
+    _check(min(weights) >= 0, "nonnegative weights")
+    demand = sum(
+        weights[j]
+        * sum(max(F(), min(F(1, 14), F(1, k) - F(j, 14))) for k in range(1, 14))
+        for j in range(1, 14)
+    )
+    _check(demand == F(3873307, 5045040) and demand > F(3, 4), "demand")
+
+    scale = lcm(*range(1, 512), *(u.denominator for u in weights))
+    units = [int(w * scale) for w in weights]
+    caps = marginals = 0
+    for p in primes:
+        sums = []
+        for n in range(512):
+            current = sum(
+                units[n // m] * (scale // m)
+                for m in range(n // 14 + 1, n + 1)
+                if p == 17 or m % p
+            )
+            _check(p * current <= (p - 1) * scale * scale, "normalized dilation")
+            sums.append(current)
+            caps += 1
+        if p == 17:
+            _check(max(sums) * 14 == 13 * scale * scale, "unrestricted maximum")
+            continue
+        for n in range(1, 512):
+            exact = {}
+            for m in range(n // 14 + 1, n + 1):
+                q = 1
+                while m % (q * p) == 0:
+                    q *= p
+                exact[q] = exact.get(q, 0) + units[n // m] * (scale // m)
+            for q, value in exact.items():
+                _check(value * q == sums[n // q], "individual valuation mass")
+                marginals += 1
+    log_upper = sum(
+        weights[j] * sum(F(1, r) for r in range(100 * j, 100 * (j + 1)))
+        for j in range(1, 14)
+    )
+    error = sum(weights[j] * (j + 1) / 512 for j in range(1, 14))
+    _check(
+        log_upper + 2 * error < 1 and log_upper + error < F(16, 17), "discrepancy tails"
+    )
+    return frames, positions, caps, marginals, demand
+
+
+def verify_rough_pencil():
+    """CRT primitive rows, common content, and scaled finite slopes."""
+    from math import gcd
+
+    forms = ((1, 0), (1, 1), (3, -1), (2, 3))
+    entries = rows = lifts = 0
+    for level, prime in [(12, 5), (12, 7), (6, 11), (12, 13)]:
+        for g in (1, 2, 3, 6):
+            _check(gcd(g, prime) == 1, "rough scaling")
+            for alpha in range(level):
+                for gamma in range(level):
+                    if gcd(alpha, gamma, level) != 1:
+                        continue
+                    pairs = set()
+                    for i in range(prime):
+                        for j in range(prime):
+                            u, v = alpha + i * level, gamma + j * level
+                            if gcd(u, v, prime) != 1:
+                                continue
+                            a, b = g * u % prime, g * v % prime
+                            pairs.add((a, b))
+                            for m, n in forms:
+                                r = pow(m, -1, prime)
+                                _check(
+                                    (g * (m * u + n * v) * r) % prime
+                                    == (a + n * r * b) % prime,
+                                    "shifted pencil",
+                                )
+                                _check((g * m * u * r) % prime == a, "unshifted pencil")
+                                entries += 1
+                            lifts += 1
+                    _check(
+                        len(pairs) == prime * prime - 1 and (0, 0) not in pairs,
+                        "row marginal",
+                    )
+                    rows += 1
+    return rows, lifts, entries
+
+
+def verify_tight_dilations():
+    """Local densities under the low and high prime changes of law."""
+    from collections import Counter
+    from math import gcd
+
+    tests = rows = boxes = 0
+    for p in (2, 3, 5, 7, 11):
+        for k in range(1, 6):
+            modulus = p**k
+            if modulus > 36:
+                break
+            for level in range(-1, k + 1):
+                # level=-1 means both Haar. level=k already forces j=0.
+                units = [i for i in range(modulus) if level < 0 or i % p]
+                steps = range(0, modulus, p ** max(0, level))
+                total = len(units) * len(steps)
+                counts = Counter()
+                for X in range(1, 21):
+                    layer = [(X, n) for n in range(-X, 1)] + [
+                        (m, -X) for m in range(1, X)
+                    ]
+                    for m, n in layer:
+                        raw = Counter(
+                            (i * m + j * n) % modulus for i in units for j in steps
+                        )
+                        h = gcd(modulus, m)
+                        cutoff = gcd(modulus, n * steps.step)
+                        for a in range(modulus):
+                            if level < 0 or h >= cutoff:
+                                G = gcd(h, cutoff)
+                                expected = total * G * int(a % G == 0)
+                                _check(modulus * raw[a] == expected, "uniform subgroup")
+                            else:
+                                expected = total * h * p * int(gcd(a, modulus) == h)
+                                _check(
+                                    modulus * raw[a] * (p - 1) == expected,
+                                    "fixed valuation",
+                                )
+                            tests += 1
+                        counts.update(raw)
+                        rows += 1
+                    cap = 4 * X * X if level < 0 else 2 * X * (X + 1)
+                    _check(
+                        modulus * max(counts.values()) <= total * cap,
+                        "joint active marginal",
+                    )
+                    boxes += 1
+    return rows, tests, boxes
+
+
+def verify_rational_dilations():
+    """Prescribed vertical units and projected angular inequalities."""
+    from fractions import Fraction as F
+    from itertools import product
+    from math import gcd, lcm
+
+    laws = good = angles = ties = 0
+    for p, k in ((2, 1), (2, 2), (2, 3), (3, 2), (5, 1), (7, 1)):
+        b = p**k
+        for i, j in product(range(b), repeat=2):
+            if gcd(i, j, p) > 1:
+                continue
+            lifts = [
+                (w, d)
+                for w, d in product(range(b), repeat=2)
+                if (i * d - j * w) % b == 1 and d % p != 0
+            ]
+            _check(len(lifts) == b - b // p * int(j % p != 0), "unit fiber")
+            for m, n in product(range(b), repeat=2):
+                if gcd(m, n, p) > 1:
+                    continue
+                f = sum((m * w + n * d) % b == 0 for w, d in lifts)
+                _check(
+                    f == int(m % p != 0 and (m * i + n * j) % p != 0),
+                    "single retained lift",
+                )
+                laws += 1
+                good += f
+            if j:
+                continue
+            for w, d in lifts:
+                for m in range(1, 8):
+                    for t in (F(0), F(3, 7), F(5, 6), F(1)):
+                        for s in (F(1, 5), F(7, 9), F(1, 2)):
+                            rhs = dist_to_int(m * (t - i * w) / b)
+                            hit = any(
+                                (m * w + n * d) % b == 0 and abs(m * t + n) < s * b
+                                for n in range(-b - m, b + 1)
+                            )
+                            _check((rhs < s) == hit, "projected angular gate")
+                            angles += 1
+                            ties += rhs == s
+
+    grids = slopes = 0
+    for P in range(1, 8):
+        D = lcm(*range(1, P + 1))
+        velocities = [
+            m * (D // b)
+            for m, b in product(range(1, P + 1), repeat=2)
+            if gcd(m, b) == 1
+        ]
+        _check(len(set(velocities)) == len(velocities), "distinct cleared speeds")
+        for H in (1, 2, 3, 5, 7):
+            cells = {(t - H * r) % (H * D) for r, t in product(range(D), range(H))}
+            _check(len(cells) == H * D, "uniform cleared grid")
+            grids += 1
+            slopes += len(cells)
+    return laws, good, angles, ties, grids, slopes
+
+
+def verify_rational_marginals():
+    """Signed interval and single-prime upper bounds in Steps 5–7."""
+    from math import gcd
+
+    boxes = positions = 0
+    for q, p in ((2, 2), (4, 2), (8, 2), (16, 2), (3, 3), (9, 3), (5, 5), (7, 7)):
+        for L in (-1, 0, 1, 2):
+            for X in range(1, 34):
+                # Densities with the common denominator p-1.
+                totals = [0] * q
+                for m in range(1, X + 1):
+                    a = gcd(q, m)
+                    for n in range(m * m - 7 * m, m * m - 7 * m + X + 1):
+                        b = gcd(q, n * p ** max(0, L))
+                        g = gcd(a, b)
+                        for t in range(q):
+                            if L < 0 or a >= b:
+                                totals[t] += g * (p - 1) * int(t % g == 0)
+                            else:
+                                totals[t] += a * p * int(gcd(t, q) == a)
+                        positions += 1
+                _check(max(totals) <= 8 * X * X * (p - 1), "signed marginal")
+                boxes += 1
+    return boxes, positions
+
+
+def _finite_atlas_cache(fn):
+    from functools import lru_cache
+
+    return lru_cache(maxsize=512)(fn)
+
+
+@_finite_atlas_cache
+def _finite_atlas_transport(weights, h, k):
+    """Two exact valuation marginals, one finite weight matrix."""
+    from fractions import Fraction as F
+
+    nr, nc = len(h), len(k)
+    n = nr + nc
+    pairs = [(i, j) for i in range(nr) for j in range(nc)]
+    A = dict(zip(pairs, weights))
+    flow = {(i, j): h[i] * k[j] for i, j in pairs}
+    pivots = 0
+    while True:
+        # A positive residual cycle strictly increases the objective.
+        edges = [(i, nr + j, A[i, j]) for i, j in pairs]
+        edges.extend((nr + j, i, -A[i, j]) for i, j in pairs if flow[i, j])
+        P = [0] * n
+        prev = [None] * n
+        for _ in range(n):
+            changed = None
+            for u, v, w in edges:
+                if P[v] < P[u] + w:
+                    P[v] = P[u] + w
+                    prev[v] = u
+                    changed = v
+            if changed is None:
+                break
+        if changed is None:
+            break
+        v = changed
+        for _ in range(n):
+            v = prev[v]
+        start = v
+        add, remove = [], []
+        while True:
+            u = prev[v]
+            if u < nr:
+                add.append((u, v - nr))
+            else:
+                remove.append((v, u - nr))
+            v = u
+            if v == start:
+                break
+        _check(sum(A[e] for e in add) > sum(A[e] for e in remove), "improving cycle")
+        inc = min(flow[e] for e in remove)
+        _check(inc > 0, "cycle support")
+        for e in remove:
+            flow[e] -= inc
+        for e in add:
+            flow[e] += inc
+        pivots += 1
+
+    # Dual for min -A, equalities represented by two inequalities.
+    cost = -sum(flow[e] * A[e] for e in pairs)
+    T = [[int(i == r or nr + j == r) for i, j in pairs] for r in range(n)]
+    b = h + k
+    for r, row in enumerate(T):
+        _check(sum(z * flow[e] for z, e in zip(row, pairs)) == b[r], "marginal")
+    _check(all(w >= 0 for w in flow.values()), "nonnegative coupling")
+    dual = P[:nr] + [-p for p in P[nr:]]
+    dualvalue = verify_lp_dual_exact(
+        T + [[-u for u in r] for r in T],
+        list(b) + [-z for z in b],
+        [-A[e] for e in pairs],
+        [max(0, y) for y in dual] + [max(0, -y) for y in dual],
+    )
+    _check(dualvalue == cost, "two-prime exact optimum")
+    return F(-cost), pivots
+
+
+def finite_atlas_two_primes(V, g, N, B=3):
+    """Return D_B, rectangle maximum, captured raw mass, LP count, pivots."""
+    from fractions import Fraction as F
+    from itertools import combinations, product
+    from math import factorial
+
+    if type(B) is not int or B not in (3, 4) or type(N) is not int or N <= 0:
+        raise ValueError("Requires B=3 or 4 and a positive integer N")
+    if type(g) not in (int, F) or g <= 0:
+        raise ValueError("Positive integer or Fraction step required")
+    V = tuple(V)
+    if any(type(v) is not int or v <= 0 for v in V) or len(set(V)) != len(V):
+        raise ValueError("Use distinct positive integer speeds")
+
+    def val(m, p):
+        i = 0
+        while i < B and m % p == 0:
+            i += 1
+            m //= p
+        return i
+
+    def h(p):
+        return [F(p - 1, p ** (i + 1)) for i in range(B)] + [F(1, p**B)]
+
+    u, v = h(2), h(3)
+    w = factorial(B)
+    cells = {}
+    for speed in V:
+        r = F(speed) / g
+        m, b = r.numerator, r.denominator
+        j = m * w // N
+        if b > B or j < 1 or j >= w * B:
+            continue
+        row = cells.setdefault((b, j), {})
+        z = val(m, 2), val(m, 3)
+        row[z] = 1 + row.get(z, 0)
+    total = rect = raw = F(0)
+    pivots = 0
+    positions = range(B + 1)
+    cuts = tuple(combinations(positions, 2))
+    for row in cells.values():
+        A = {
+            (i, j): F(row.get((i, j), 0), N) / u[i] / v[j]
+            for i, j in product(positions, repeat=2)
+        }
+        value, moves = _finite_atlas_transport(tuple(A.values()), tuple(u), tuple(v))
+        gain = value - F(sum(row.values()), N)
+        d = max(
+            abs(A[i, j] - A[i, jj] - A[ii, j] + A[ii, jj])
+            for (i, ii), (j, jj) in product(cuts, repeat=2)
+        )
+        _check(0 <= gain <= 2 * d, "bounded by mixed difference")
+        pivots += moves
+        total += value
+        rect = max(rect, d)
+        raw += F(sum(row.values()), N)
+    _check(
+        total <= F(len(V), N) + 2 * B * (w * B - 1) * rect, "finite atlas comparison"
+    )
+    return total, rect, raw, len(cells), pivots
+
+
+def verify_finite_atlas():
+    from fractions import Fraction as F
+
+    systems = cells = cycles = positive = retained = 0
+    for V, N in CANONICAL_SETS.values():
+        for g in (1, 2, 3, F(2, 3), F(3, 2), F(5, 3)):
+            prev = F(0)
+            for B in (3, 4):
+                total, rect, raw, count, pivots = finite_atlas_two_primes(V, g, N, B)
+                _check(total >= prev, "monotone levels")
+                prev = total
+                smaller = finite_atlas_two_primes(V[::2], g, N, B)
+                _check(smaller[0] <= total, "monotone inclusion")
+                restored = finite_atlas_two_primes([7 * v for v in V], 7 * g, N, B)
+                _check(
+                    restored == (total, rect, raw, count, pivots), "rational scaling"
+                )
+                systems += 3
+                cells += 2 * count + smaller[3]
+                cycles += 2 * pivots + smaller[4]
+                positive += int(total > raw)
+                retained += raw * N
+    # A full period gives exactly product Haar on each of the 17 cells.
+    V = range(216, 18 * 216)
+    score = finite_atlas_two_primes(V, 1, 6 * 216)
+    _check(score[:3] == (F(17, 6), 0, F(17, 6)), "complete periods")
+    return systems, cells, cycles, positive, retained, score[3]
+
+
+def verify_boolean_tight():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import ceil, gcd
+
+    def partial(j, A):
+        d = 1
+        for a in range(2, A + 1):
+            while j % a == 0:
+                j //= a
+                d *= a
+        return d
+
+    coherence = 0
+    for A in range(1, 9):
+        for j, m in product(range(1, 1111), range(1, A + 1)):
+            _check(
+                partial(j * m, A) == m * partial(j, A),
+                "shared array under substitution",
+            )
+            coherence += 1
+
+    # Eligible pairs with m,b<=4 have exact gate endpoints on the 1/12 mesh.
+    pairs = [(m, b) for m, b in product(range(1, 5), repeat=2) if gcd(m, b) == 1]
+
+    def radius(items, w):
+        return max([0] + [12 * b // m for m, b in items if not w % b])
+
+    antichain = changed = 0
+    for mask in range(1 << len(pairs)):
+        S = [v for j, v in enumerate(pairs) if mask >> j & 1]
+        keep = [
+            (m, b)
+            for m, b in S
+            if not any((j, c) != (m, b) and not b % c and c * m >= b * j for j, c in S)
+        ]
+        for A in (1, 2, 3):
+            # Here T=4, so all late gates are charged at their primitive inputs.
+            G = [(m, b) if m <= A else (1, 1 if m >= b else b) for m, b in keep]
+            for w in range(12):
+                r = radius(S, w)
+                rr = radius(G, w)
+                _check(r == radius(keep, w) <= rr, "preservation of all covered angles")
+                changed += int(r < rr)
+                antichain += 1
+
+    compressed = witness = 0
+    for L, b in [(15, 31), (50, 101), (110, 223), (251, 509)]:
+        for k in range(1, 241):
+            x = F(k, 60)
+            m = ceil(L / x)
+            _check(
+                L <= x * m < L + 4 and m <= 60 * L + 1 and 4 * m >= L, "compressed gate"
+            )
+            compressed += 1
+            if 1 <= x <= 2:
+                for j in range(1, b):
+                    _check(
+                        m <= L < b
+                        and x * m < L + 2
+                        and gcd(m * j, b) == 1
+                        and not m * j % m,
+                        "high denominator",
+                    )
+                    witness += 1
+
+    levels = [0, 4]
+    cutoffs = (3, 2, 5, 2, 2, 3)
+    for A in cutoffs:
+        levels.append(levels[-1] * A)
+    captured = overlaps = 0
+    for j in range(1, 8 * levels[-2] + 1):
+        x = F(j, 8)
+        i = next(k for k in range(len(cutoffs)) if x <= levels[k + 1])
+        seen = sum(levels[k] < x <= levels[k + 2] for k in range(len(cutoffs)))
+        _check(seen == 1 + int(x > levels[1]), "overlapping ranges")
+        overlaps += seen
+        for ell in range(1, cutoffs[i] + 1):
+            _check(
+                levels[i] < ell * x <= levels[i + 2],
+                "common cutoff retains this multiple",
+            )
+            captured += 1
+    return coherence, antichain, changed, compressed, witness, overlaps, captured
+
+
+def verify_aperture_gate_moments():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import lcm
+
+    moments = tuples = 0
+    for B in range(1, 11):
+        nums = range(1, B + 1)
+        L = lcm(*nums)
+        counts = [sum(j % m == 0 for m in nums) for j in range(L)]
+        for k in range(2, 5):
+            rhs = {}
+            for vals in product(nums, repeat=k):
+                n = lcm(*vals)
+                rhs[n] = rhs.get(n, 0) + 1
+                tuples += 1
+            _check(
+                F(sum(x**k for x in counts), L) == sum(F(c, n) for n, c in rhs.items()),
+                "truncated divisor moment",
+            )
+            for n, c in rhs.items():
+                _check(c <= sum(n % i == 0 for i in nums) ** k, "lcm tuple bound")
+            moments += 1
+    return moments, tuples
+
+
+def verify_atlas_reconstruction():
+    from collections import Counter, defaultdict
+    from fractions import Fraction as F
+    from itertools import combinations, permutations, product
+    from math import gcd, lcm
+
+    pairs = triangles = queries = incidences = vertices = 0
+    for V, N in CANONICAL_SETS.values():
+        for v, w in combinations(V, 2):
+            g = gcd(v, w)
+            u, z = v // g, w // g
+            k = pow(u, -1, z)
+            j = (u * k - 1) // z
+            t = F(5, 7)
+            _check(
+                F(z, N) * N * (v * t - j) - F(u, N) * N * (w * t - k) == 1,
+                "first signed level",
+            )
+            for M in range(2, 9):
+                residues = Counter(
+                    ((j + h * u) % M, (k + h * z) % M) for h in range(g * M)
+                )
+                _check(
+                    len(residues) == M and set(residues.values()) == {g},
+                    "full residue fiber",
+                )
+                recovered = [
+                    (a, b)
+                    for a, b in product(range(M), repeat=2)
+                    if all((a * y - b * x) % M == 1 for x, y in residues)
+                ]
+                _check(recovered == [(u % M, z % M)], "unique coefficients")
+                pairs += 1
+        for v, w, s in permutations(V, 3):
+            a = gcd(v, w)
+            b = gcd(v, s)
+            r = F(v, N * a) / F(v, N * b)
+            _check(F(s, N * b) * r == F(s, N * a), "anchored physical scale")
+            _check(F(s, b) * r == F(s, a), "anchored finite coordinate")
+            triangles += 1
+
+        grouped = defaultdict(list)
+        for v in sorted(V):
+            for j in range(v):
+                grouped[F(j, v)].append(v)
+        counts = defaultdict(F)
+        for star in grouped.values():
+            y = star[0]
+            for w in star:
+                r = F(w, y)
+                weight = F(1, y) / r
+                _check(weight == F(1, w), "winner change")
+                counts[w, ()] += weight
+                for k in (1, 2):
+                    for A in combinations(star, k):
+                        counts[w, A] += weight
+                incidences += 1
+        for w in V:
+            _check(counts[w, ()] == 1, "all numerators restored")
+            for k in (1, 2):
+                for A in combinations(sorted(V), k):
+                    D = lcm(*(F(a, w).denominator for a in A))
+                    _check(counts[w, A] * D == 1, "simultaneous divisibility")
+                    queries += 1
+            vertices += 1
+    return pairs, triangles, queries, incidences, vertices
+
+
+def verify_atlas_pairs():
+    """Signed Cramer recovery, cleared content, and ordered-pair mass."""
+    from collections import Counter
+    from fractions import Fraction as F
+    from itertools import combinations
+    from math import gcd, lcm
+
+    def saw(q):
+        # Sum of (q-h)_+ over h=1,2,...
+        k = q // 1
+        return k * q - F(k * (k + 1), 2)
+
+    cramer = negative = retained = degrees = tails = nontrivial = trapezoids = 0
+    for V, N in CANONICAL_SETS.values():
+        for D, G in ((1, 1), (2, 1), (2, 3), (3, 2), (4, 4), (5, 6), (6, 10)):
+            W = [v for v in V if D * v % G == 0 and D * v // G < 5 * N]
+            for L in (1, 2, 5, 10):
+                centers = Counter()
+                lost = estimate = 0
+                for v in W:
+                    u = D * v // G
+                    for a in range(D * v):
+                        if gcd(u, D * a) <= L:
+                            centers[F(a, v)] += 1
+                            retained += 1
+                        else:
+                            _check(gcd(u, a) * D > L, "cleared content threshold")
+                            lost += F(1, D * v)
+                    estimate += sum(
+                        F(1, d) for d in range(1, u + 1) if u % d == 0 and d * D > L
+                    )
+                    nontrivial += int(v % u != 0)
+                _check(not centers or max(centers.values()) <= L, "one-line degree")
+                _check(lost <= estimate, "divisor tail")
+                tails += int(lost > 0)
+                degrees += 1
+
+            t = F(7, 11)
+            for v, w in combinations(W, 2):
+                j = v * t // 1
+                k = w * t // 1
+                H = v * k - w * j
+                if not H:
+                    continue
+                for z in W:
+                    h = -((-z * t) // 1)
+                    a, b = F(k * z - w * h, H), F(v * h - j * z, H)
+                    _check(
+                        a * v + b * w == z and a * j + b * k == h,
+                        "ordered pair reconstruction",
+                    )
+                    _check(
+                        a * N * (v * t - j) + b * N * (w * t - k) == N * (z * t - h),
+                        "signed error",
+                    )
+                    m = lcm(a.denominator, b.denominator)
+                    _check(
+                        (a * (j % m) + b * (k % m)).denominator == 1 and H % m == 0,
+                        "rational lift",
+                    )
+                    cramer += 1
+                    negative += int(a < 0 or b < 0)
+        for v, w in combinations(V, 2):
+            g = gcd(v, w)
+            x, y = F(v, N * g), F(w, N * g)
+            for R in (F(1, 3), F(2), F(19, 2), F(25)):
+                mass = 2 * (saw((x + y) * R) - saw(abs(x - y) * R)) / (x * y)
+                _check(
+                    0 <= 4 * R**2 - mass <= 4 * R / max(x, y),
+                    "integrated ordered-pair mass",
+                )
+                trapezoids += 1
+    return cramer, negative, retained, degrees, tails, nontrivial, trapezoids
+
+
+def verify_atlas_closure():
+    """Horizontal basis changes, probes and finite Farey gap readout."""
+    from fractions import Fraction as F
+    from itertools import product
+    from math import gcd, lcm
+
+    probes = nonintegral = 0
+    coeffs = (F(-1, 2), F(1, 3), F(2, 5), F(1), F(1, 2))
+    for N in range(2, 16):
+        for q, r in product(range(1, N + 1), repeat=2):
+            d = gcd(q, r)
+            u, z = q // d, r // d
+            ell = (N - z) // u
+            w = z + ell * u
+            _check(
+                u + w > N and 0 < u <= N and 0 < w <= N and gcd(u, w) == 1,
+                "square to Farey",
+            )
+            k = pow(u, -1, w)
+            j = (u * k - 1) // w
+            for a, b in product(coeffs, repeat=2):
+                D = lcm(a.denominator, b.denominator)
+                A, B = d * (a - ell * b), d * b
+                value = a * q + b * r
+                s = D * value
+                _check(A * u + B * w == value and s.denominator == 1, "cleared probes")
+                G = 6
+                _check(G * s / D == G * value, "same speed")
+                if (
+                    (A * j + B * k).denominator > 1
+                    and G * value > 0
+                    and (G * value).denominator == 1
+                ):
+                    nonintegral += 1
+                probes += 1
+
+    readings = gaps = intervals = fractions = 0
+    for V, N in CANONICAL_SETS.values():
+        for G in (1, 2, 6):
+            raw = effective = miss = weight = F(0)
+            for q in range(1, N + 1):
+                for r in range(N + 1 - q, N + 1):
+                    if gcd(q, r) > 1:
+                        continue
+                    k0 = pow(q, -1, r) or r
+                    j0 = (q * k0 - 1) // r
+                    _check(0 <= j0 < q and q * k0 - r * j0 == 1, "oriented Farey pair")
+                    wt = F(1, G * q * r)
+                    for shift in range(G):
+                        j, k = j0 + shift * q, k0 + shift * r
+                        lines = {}
+                        for v in V:
+                            lo = (v * j * N - G * q) // (N * G * q) + 1
+                            hi = -((-v * k * N - G * r) // (N * G * r))
+                            for h in range(lo, hi):
+                                A, B = k * v - r * h * G, q * h * G - j * v
+                                _check(
+                                    A * q + B * r == v and A * j + B * k == G * h,
+                                    "rational lift",
+                                )
+                                fractions += int(A % G != 0 or B % G != 0)
+                                # (a,b)=(A/G,B/G), horizontal x=v/(GN)
+                                center = F(B * r, v)
+                                half = F(q * r * G, N * v)
+                                length = min(1, center + half) - max(0, center - half)
+                                _check(length > 0, "strict open gate")
+                                raw += wt * length
+                                lines[center] = max(lines.get(center, 0), half)
+                                intervals += 1
+                        right = F(0)
+                        for center, half in sorted(
+                            lines.items(), key=lambda term: term[0] - term[1]
+                        ):
+                            left, end = max(0, center - half), min(1, center + half)
+                            effective += wt * (end - left)
+                            miss += wt * max(0, left - right)
+                            right = max(right, end)
+                        miss += wt * (1 - right)
+                        weight += wt
+                        gaps += 1
+            _check(weight == 1 and raw == F(2 * len(V), N), "mass conservation")
+            _check(effective == 2 * exact_k_eff(V) / N, "direction conservation")
+            _check(miss == exact_p_N(V, N), "uncovered fraction")
+            readings += 1
+    return probes, nonintegral, readings, gaps, intervals, fractions
+
+
+def verify_atlas_extension():
+    """Index, primitive content, residue lifts and independent copied rows."""
+    from fractions import Fraction as F
+    from itertools import product
+    from math import gcd
+
+    cases = pairs = common = 0
+    peak = F(0)
+    for M in range(1, 8):
+        box = range(-M, M + 1)
+        for h in range(1, 2 * M + 1):
+            columns = [
+                (x, y, u, v)
+                for x, y, u, v in product(box, repeat=4)
+                if x * v - y * u == h
+            ]
+            for Y, Z in product(range(h), repeat=2):
+                g = gcd(Y, Z, h)
+                index = h // g
+                lattice = [
+                    (x, y)
+                    for x, y in product(range(h), repeat=2)
+                    if (x * Z - y * Y) % h == 0
+                ]
+                _check(len(lattice) * index == h * h, "kernel index")
+                total = 0
+                for x, y, u, v in columns:
+                    if (x * Z - y * Y) % h or (u * Z - v * Y) % h:
+                        continue
+                    d = gcd(x, y, (x * Z - y * Y) // h)
+                    _check(
+                        g % d == 0 and (x // d * Z - y // d * Y) % h == 0,
+                        "lattice content",
+                    )
+                    total += 1
+                    common += int(g > 1)
+                tau = sum(g % i == 0 for i in range(1, g + 1))
+                peak = max(peak, F(total * h, M * M * g * tau))
+                pairs += total
+                cases += 1
+    _check(peak == 20, "finite determinant comparison")
+    maps = translations = 0
+    for M in range(2, 6):
+        for x, y, u, v in product(range(-2, 3), repeat=4):
+            h = x * v - y * u
+            if h == 0:
+                continue
+            q = M * abs(h)
+            for D in range(1, 4):
+                maps += 1
+                seen = {}
+                for a, b in product(range(M * D), repeat=2):
+                    r, s = (x * a + u * b) % q, (y * a + v * b) % q
+                    _check(
+                        (v * r - u * s) % h == 0 and (-y * r + x * s) % h == 0,
+                        "adjugate divisibility",
+                    )
+                    residues = (a % M, b % M)
+                    _check(
+                        residues
+                        == ((v * r - u * s) // h % M, (-y * r + x * s) // h % M),
+                        "residue recovery",
+                    )
+                    _check(
+                        seen.setdefault((r, s), residues) == residues,
+                        "compatible inverse",
+                    )
+                    translations += 1
+    copies = 0
+    for k, l, j in product(range(-3, 4), repeat=3):
+        # First column of this unimodular matrix is (1,k,l).
+        # Two test rows w_i annihilate it, v does not.
+        for p, q in product(range(-2, 3), repeat=2):
+            if j + p * k + q * l == 0:
+                continue
+            a = j + p * k + q * l
+            rows = [
+                (s + t * k + u * l, t, u)
+                for s, t, u in ((-k, 1, 0), (-l, 0, 1), (j, p, q))
+            ]
+            _check(rows == [(0, 1, 0), (0, 0, 1), (a, p, q)], "isolate one row")
+            # Duplicating the first slot gives a nonzero 2x2 minor.
+            first, second = (a, 0, p, q), (0, a, p, q)
+            _check(first[0] * second[1] != first[1] * second[0], "copied rank")
+            copies += 1
+    return cases, pairs, common, peak, maps, translations, copies
+
+
+def verify_bounded_atlas():
+    return {
+        "verify_adelic_atlas": verify_adelic_atlas(
+            CANONICAL_SETS, exact_k_eff, euler_phi
+        ),
+        "verify_ray_prices": verify_ray_prices(),
+        "verify_ray_aperture": verify_ray_aperture(),
+        "verify_solenoid_sections": verify_solenoid_sections(),
+        "verify_solenoid_averaging": verify_solenoid_averaging(),
+        "verify_solenoid_realization": verify_solenoid_realization(),
+        "verify_solenoid_sampling": verify_solenoid_sampling(),
+        "verify_solenoid_windows": verify_solenoid_windows(),
+        "verify_solenoid_seeds": verify_solenoid_seeds(),
+        "verify_strict_windows": verify_strict_windows(),
+        "verify_solenoid_projections": verify_solenoid_projections(),
+        "verify_solenoid_flow": verify_solenoid_flow(),
+        "verify_prime_dilations": verify_prime_dilations(),
+        "verify_rough_pencil": verify_rough_pencil(),
+        "verify_tight_dilations": verify_tight_dilations(),
+        "verify_rational_dilations": verify_rational_dilations(),
+        "verify_rational_marginals": verify_rational_marginals(),
+        "verify_finite_atlas": verify_finite_atlas(),
+        "verify_boolean_tight": verify_boolean_tight(),
+        "verify_aperture_gate_moments": verify_aperture_gate_moments(),
+        "verify_atlas_reconstruction": verify_atlas_reconstruction(),
+        "verify_atlas_pairs": verify_atlas_pairs(),
+        "verify_atlas_closure": verify_atlas_closure(),
+        "verify_atlas_extension": verify_atlas_extension(),
+    }
+
+
+def _verify_retained_pairs():
+
+    from functools import cache
+    from math import gcd, prod
+
+    @cache
+    def divs(n):
+        return [k for k in range(1, n + 1) if n % k == 0]
+
+    @cache
+    def ps(n):
+        return [k for k in divs(n) if len(divs(k)) == 2]
+
+    def masks(v):
+        ds = divs(v)
+        for c in range(1, 1 << len(ds)):
+            A = {d for i, d in enumerate(ds) if c >> i & 1}
+            if any(x % y == 0 for x in A for y in set(ds) - A):
+                continue
+            yield tuple(int(gcd(j, v) in A) for j in range(v))
+
+    N = 26
+    F = {v: list(masks(v)) for v in range(1, N + 1)}
+    X = Y = Z = W = push = 0
+    for v, vmasks in F.items():
+        for p in ps(v):
+            D = v
+            while D % p == 0:
+                D //= p
+            P = v // D
+            for f in vmasks:
+                for M in (1, 2, 3, 5):
+                    if M % p == 0:
+                        continue
+                    x = [0] * (D * M)
+                    y = [0] * (D * M)
+                    for j in range(v * M):
+                        x[j % (D * M)] += f[j % v]
+                        y[p * j % (D * M)] += f[j % v]
+                    _check(x == y, "retained arithmetic identity")
+                    push += 1
+                for j in range(D):
+                    t = sum(f[j::D])
+                    for a in range(P):
+                        _check(
+                            sum(f[(j + (a + k) * D) % v] for k in range(P)) == t,
+                            "retained arithmetic identity",
+                        )
+                        _check(
+                            sum(
+                                abs(f[j + k * D] - f[(j + (k + a) * D) % v])
+                                for k in range(P)
+                            )
+                            * (p - 1)
+                            <= 2 * t,
+                            "retained arithmetic identity",
+                        )
+                        _check(
+                            t * (p - 1) <= P * (p - 1) * max(f[j::D]) <= p * t,
+                            "retained arithmetic identity",
+                        )
+                        W += 1
+        for w, wmasks in F.items():
+            g = gcd(v, w)
+            a = v // g
+            b = w // g
+            for h in range(1, 13):
+                J = [
+                    (n, m)
+                    for n in range(v)
+                    for m in range(w)
+                    if (a * m - b * n - h) % (g * a * b) == 0
+                ]
+                _check(len(J) == g, "retained arithmetic identity")
+                d = prod(ps(a * b * h))
+                e = prod(p - 1 for p in ps(d))
+                for f in vmasks:
+                    for r in wmasks:
+                        _check(
+                            sum(f[j] * r[k] for j, k in J) * v * w * e * e
+                            <= sum(f) * sum(r) * d * d * g,
+                            "retained arithmetic identity",
+                        )
+                        X += 1
+                        for p in ps(g):
+                            if d % p == 0:
+                                continue
+                            D = g
+                            while D % p == 0:
+                                D //= p
+                            P = g // D
+                            for j, k in J:
+                                if j % (a * D) >= a or k % (b * D) >= b:
+                                    continue
+                                I = [
+                                    ((j + a * D * t) % v, (k + b * D * t) % w)
+                                    for t in range(P)
+                                ]
+                                T = sum(f[x] * r[y] for x, y in I) * P
+                                B = sum(f[x] for x, y in I) * sum(r[y] for x, y in I)
+                                _check(
+                                    0 <= (B - T) * (p - 1) ** 2 <= B,
+                                    "retained arithmetic identity",
+                                )
+                                Y += 1
+                                Z += T < B
+    return X, Y, Z, W, push
+
+
+def _verify_effective_cover():
+    from fractions import Fraction as F
+    from itertools import combinations
+    from math import gcd
+
+    groups = dup = grid = 0
+    for V, _ in CANONICAL_SETS.values():
+        for steps in ((2, 3), (5, 4, 3, 2), (11, 7, 5, 3, 2)):
+            pieces = {}
+            for v in V:
+                d = next((d for d in steps if v % d == 0), 1)
+                pieces.setdefault(d, []).append(v)
+            # Every center with a given reduced denominator has the same inverse-speed charge.
+            cross = F(0)
+            for q in {a for v in V for a in range(1, 1 + v) if v % a == 0}:
+                best = [
+                    min(v for v in piece if v % q == 0)
+                    for piece in pieces.values()
+                    if any(v % q == 0 for v in piece)
+                ]
+                charge = sum(F(1, max(i, j)) for i, j in combinations(best, 2))
+                cross += euler_phi(q) * charge
+                dup += int(len(best) > 1)
+            _check(
+                sum(exact_k_eff(p) for p in pieces.values()) <= exact_k_eff(V) + cross,
+                "common-center comparison",
+            )
+            groups += 1
+        for v in V:
+            for G in (2, 3, 6, 17):
+                r = v // gcd(v, G)
+                for C in (1, 2, 5, 13, 37):
+                    count = sum(gcd(k, r) >= C for k in range(1, 50))
+                    bound = 49 * sum(F(1, d) for d in range(C, 50) if r % d == 0)
+                    _check(count <= bound, "mixed grid count")
+                    grid += 1
+    mu = F(53, 100)
+    e = F(461, 100000)
+    M = F(1504, 1000)
+    margin = e - (1 + mu - M + e / mu) ** 2 / 2 - (M - F(3, 2))
+    _check(
+        margin == F(45059, 5618000000) and 1 + mu - F(3, 2) + e / mu < 1,
+        "Grid Bessel substitution",
+    )
+    return groups, dup, grid, margin
+
+
+def verify_effective_cover():
+    result = (_verify_retained_pairs(), _verify_effective_cover())
+    _check(
+        result[0] == (153228, 104050, 24265, 3138, 596)
+        and result[1][:3] == (30, 109, 2720),
+        "retained test counts",
+    )
+    return result
+
+
 def run_extended_checks():
     """Long exact replays run by native/test_regressions.py and CI."""
+    _check(verify_effective_cover()[1][-1] == Fraction(45059,5618000000), "Effective cover marginal")
+    _check(len(verify_bounded_atlas()) == 24, "Rational charts, packets and primitivity")
     _check(len(verify_stationary_intervals()) == 3, "Stationary windows and marked gaps")
     _check(verify_height_profiles_exact(), "height profiles")
     return True

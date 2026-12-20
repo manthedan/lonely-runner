@@ -20,6 +20,18 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "finite-blocks/check.py": ([], [
+        "tv_windows 1008 707 840",
+        "forms 948 750 17058 1068",
+        "shifts 144 1152 8064",
+        "dilation 1385 4155 274230",
+        "weights 405504 1",
+    ]),
+    "anchor-determinants/check.py": ([], [
+        "anchors 232 13396 1302 69856 7904 9228 88",
+        "starts 374852 456336 798880 113198",
+        "exponents 44 242 726",
+    ]),
     "terminal-tags/check.py": ([], [
         "carries, negative, cancellation, double 22290 5623 4244 356",
         "strips, rank two, perturbed 23155 14715 6983",

@@ -9,6 +9,14 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "finite-blocks/components.md",
+    "finite-blocks/contraction.md",
+    "finite-blocks/cover.md",
+    "finite-blocks/spaces.md",
+    "anchor-determinants/groups.md",
+    "anchor-determinants/high.md",
+    "anchor-determinants/incidences.md",
+    "anchor-determinants/mixed.md",
     "terminal-tags/checks.md",
     "terminal-tags/forward.md",
     "terminal-tags/transfer.md",

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Wave 11B exact replay. Exits 0 iff every check passes. Writes nothing outside this directory.
+# Wave 11B (Phase 1) + Wave 13B (Phase 2) exact replay. Exits 0 iff every check passes. Writes nothing outside this directory.
 set -euo pipefail
 cd "$(dirname "$0")"
 export PYTHONDONTWRITEBYTECODE=1
@@ -10,10 +10,16 @@ python3 -O -B ../native/oracle.py | tail -1
 echo "== 2/4 Wave 11B exact checks (int/Fraction only) =="
 python3 -O -B verify.py
 
-echo "== 3/4 blueprint cap =="
+echo "== 2b Wave 13B (Phase 2) exact checks (int/Fraction only) =="
+python3 -O -B verify_phase2.py
+
+echo "== 3/4 blueprint caps =="
 lines=$(wc -l < blueprint.md | tr -d ' ')
 [ "$lines" -le 150 ] || { echo "FAIL: blueprint.md has $lines lines (> 150)"; exit 1; }
 echo "[PASS] blueprint.md has $lines lines (<= 150)"
+lines2=$(wc -l < blueprint_phase2.md | tr -d ' ')
+[ "$lines2" -le 120 ] || { echo "FAIL: blueprint_phase2.md has $lines2 lines (> 120)"; exit 1; }
+echo "[PASS] blueprint_phase2.md has $lines2 lines (<= 120)"
 
 echo "== 4/4 delta cards merge cleanly into the main DAG (in memory, nothing written) =="
 python3 -B - <<'EOF'

@@ -20,6 +20,24 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "independent-inputs/check.py": ([], [
+        "cancellations 11569 1289 6911",
+        "local 36540 1680 600",
+        "projected 5824 992 9664",
+        "coupled 10640 18",
+        "covering 20 18 1140",
+    ]),
+    "dual-triples/check_adjacent.py": ([], [
+        "classes 144 194 6260 40868",
+        "progressions 4298 2480 88480 45392",
+        "exponents 441 2541",
+    ]),
+    "dual-triples/check_dual.py": ([], [
+        "index, kernel points, trivial evaluations 30 27000 810000",
+        "residues, missing checks, nontrivial missing 1493184 8208 3024",
+        "full, repeated clusters, largest cluster, incidences 8920 1964 10 27176",
+        "in the two test squares, including full 2038 310",
+    ]),
     "relative-digits/check.py": ([], [
         "inverse branches, outputs, full fibers, both levels positive 115730 2818 2818 92910",
         "triple lifts, retained, changed numerators, nonunit gcds 61836 35562 106679 33110",

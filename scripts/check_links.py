@@ -9,6 +9,14 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "independent-inputs/cover.md",
+    "independent-inputs/directions.md",
+    "independent-inputs/exchanges.md",
+    "independent-inputs/fourth.md",
+    "independent-inputs/frequencies.md",
+    "independent-inputs/location.md",
+    "dual-triples/adjacent.md",
+    "dual-triples/dual.md",
     "relative-digits/checks.md",
     "relative-digits/fast.md",
     "relative-digits/levels.md",

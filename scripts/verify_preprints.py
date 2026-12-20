@@ -20,6 +20,21 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "finite-frames/check.py": ([], [
+        "frame changes, vectors, included 96 3744 1248",
+        "branches, powers, commutations 3888 7776 972",
+        "compact charts, pairs, same coset 2166 1192326 241320",
+        "quadratic examples, reductions, rank loss one 96 96 32",
+        "splittings, hits, primal, dual, mixed 23382 4104 768 768 1649",
+    ]),
+    "dual-clusters/check_clusters.py": ([], [
+        "residues, endpoints, paths, rank one, rank two 2006 16124 35328 3970 5770",
+        "rows, pairs, close, scaled 139 848152 474 1896",
+        "systems, rank three, overdetermined, both coefficients nonzero 2278 516 411 333",
+    ]),
+    "convex-steps/check.py": ([], [
+        "cases, residue injections, distinct output tests 320 91150 65614",
+    ]),
     "four-cosets/check.py": ([], [
         "maps, real actions, finite actions 128 1520 128",
         "triple phase masses 12096",

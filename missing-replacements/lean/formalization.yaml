@@ -1,0 +1,116 @@
+version: v0.4
+project:
+  name: Strict lonely runner bounds with a missing speed
+  description: >-
+    At scale N a finite set of positive integer speeds admits strict
+    clearance above 1/(N+1) if 1 is absent and at most N/4 speeds exceed N,
+    or if some positive d at most 2N/5 is absent and at most N phi(d)/(20d)
+    speeds exceed N. Both results include rational witnesses and positive
+    uncovered measure.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11J71, 11B25]
+sources:
+  - title: Strict lonely runner bounds with a missing speed
+    type: research report
+    location: ../README.md
+    relationship: formalizes
+    note: Self-contained presentation of the two finite counting proofs from the Wave 4D audit.
+related_formalizations: []
+acknowledgements: >-
+  The Lake configuration and verification scripts adapt TwoGrids
+  at commit 2bf20272fe5d19198bb051953de3c951e5ee4e72.
+status:
+  scope: All exported theorems are unconditional.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: MissingReplacements.distToInt_eq_infDist
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MissingReplacements.distToInt_eq_min
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MissingReplacements.clear_dilate
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MissingReplacements.clear_exact
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MissingReplacements.clear_measure
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MissingReplacements.mesh_measure
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MissingReplacements.missing_one_rational
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MissingReplacements.missing_d_rational
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MissingReplacements.missing_one_strict
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MissingReplacements.missing_d_strict
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MissingReplacements.missing_one_measure
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MissingReplacements.missing_d_measure
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      tool_setup: Lean 4.37.0, Mathlib v4.37.0, LeanExport, Nanoda and Lake Comparator.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The proof uses one injection for both finite counts. It imposes no
+    cardinality bound at the external scale N. An additional estimate
+    gives an explicit interval length from the rational denominator and
+    a bound on the speeds.
+review:
+  status: self-assessed
+  notes: >-
+    The isolated statement tests use the challenge and its dependencies.
+    CheckSignatures compares theorem types and shared definition bodies.
+    CheckAxioms reports transitive dependencies. Nanoda checks both exported
+    and extended theorem lists. Comparator checks the theorem targets.
+    Bubblewrap denied UID-map setup on the verification host, so the local
+    Comparator run used --inadvisably-no-sandbox.
+alignment:
+  namespace: MissingReplacements

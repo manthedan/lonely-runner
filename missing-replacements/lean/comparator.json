@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MissingReplacements.distToInt_eq_infDist",
+    "MissingReplacements.distToInt_eq_min",
+    "MissingReplacements.clear_dilate",
+    "MissingReplacements.clear_exact",
+    "MissingReplacements.clear_measure",
+    "MissingReplacements.mesh_measure",
+    "MissingReplacements.missing_one_rational",
+    "MissingReplacements.missing_d_rational",
+    "MissingReplacements.missing_one_strict",
+    "MissingReplacements.missing_d_strict",
+    "MissingReplacements.missing_one_measure",
+    "MissingReplacements.missing_d_measure"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

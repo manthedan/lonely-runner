@@ -20,6 +20,32 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "aligned-neighbors/check.py": ([], [
+        "Alignment 5099 2007 2800 140533",
+        "Rank two 720 382 204 114",
+        "Weights 1820 8205 1280",
+        "Intervals 129200 425",
+    ]),
+    "parity-contact/check.py": ([], [
+        "Local tests 20592 29 28 255",
+        "Subcovers 20349 12791",
+        "Length sums 440 180 308",
+        "Weights 61568 2241/1250 71766912009/40960000000",
+    ]),
+    "marked-harmonics/check.py": ([], [
+        "cutoffs (27648, 74183, 11320)",
+        "expansion (1920, 5080, 21236)",
+        "numerators (7260, 206976)",
+        "margins 500",
+    ]),
+    "tagged-grid/check.py": ([], [
+        "pairs (324, 6376, 3130)",
+        "menus (12, 48, 6, 22127)",
+        "normals (8856, 34556, 10257, 12081, 2250, 2512)",
+        "classes (3559, 5038)",
+        "masses (1830, 137, 1156)",
+        "steps 5580",
+    ]),
     "rational-products/check.py": ([], [
         "projection (2628, 2628, 76519, 10640)",
         "walks (17851, 75864, 64225, 19412)",

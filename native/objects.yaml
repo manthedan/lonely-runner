@@ -363,8 +363,8 @@ objects:
     invariants:
       - "A saturated length-m alphabet cannot be changed within the same budget."
       - "For EX_W13A_TRAPS the unique maximal continuation has length D-1 even with adaptive m-intervals."
-    status: proved_unaudited
-    source: "Wave 13A blueprint.md Steps 20-26"
+    status: audited
+    source: "Wave 13A blueprint.md Steps 20-26 + Wave 15B cross-audit (PASS)"
 
   - id: OBJ_W13A_BALANCED_CYCLES
     kind: proto_definition
@@ -372,10 +372,10 @@ objects:
     definition: "On 0..N label each positive speed edge by gap j in [0,2v]. Add independent unit edges. On directed walks let K sum j+1 forward and -j backward over the R speed traversals. Count P forward and M backward unit steps. Balance means P=M. U_N is optimum N-step clearance at width w."
     invariants:
       - "Balanced tests reduce to simple cycles and pairs with opposite unit imbalance, in canceling multiplicities."
-      - "Signed speed vector belongs to the integral relation lattice."
-      - "A label jump of magnitude one gives a rectangle with K=0,P=M=1,R=2."
-    status: proved_unaudited
-    source: "Wave 13A blueprint_phase2.md Steps 08-12"
+      - "On balanced walks λ∈Λ_V counts signed speed traversals, R=‖λ‖₁+2S with S canceled pairs, and 2K−R=Σλ_i−2w_tilde with w_tilde the negative signed sum of speed gap labels."
+      - "A label jump of magnitude one gives a rectangle with K=0,P=M=1,R=2; commuting squares have lambda=0,P=M=0,R=4."
+    status: audited
+    source: "Wave 13A blueprint_phase2.md Steps 08-12 + Wave 15B cross-audit (PASS) + Wave 16A verification of Wave 15B §§01–04"
 
   - id: OBJ_ACTUAL_COVER
     kind: "proto_definition"
@@ -384,6 +384,69 @@ objects:
     invariants: ["Each fixed number of o(N)-size edits preserves vanishing miss and limiting profile."]
     status: "open_investigation"
     source: "Wave 9B 805a1382 report.md §§1,7"
+
+  - id: OBJ_UNIT_SHIFT_PRIM_COUPLE
+    kind: proto_definition
+    symbol: "E_{P,M,r_0} subset P_prim"
+    definition: "For G=Zhat, 0<η<1/4, integer P>max(4,1/η), Q=P!, multiply successive primes >P until their product M first satisfies 1−φ(M)/M≥η. Intersect (u+QG)×(1−u+QG) with primitive pairs (r,s) satisfying M | r+s."
+    invariants:
+      - "η≤1−φ(M)/M≤2η, so r+s lies outside Ω_η."
+      - "Haar product mass ≥1/(4Q²M) by CRT, φ(M)/M≥1/2 and Σ_{p>P}1/p²<1/P."
+      - "For either coordinate a bad subset B of its cylinder has conditional probability ≤4Qμ(B) since its numerator is ≤μ(B)/(QM). The limiting pair (u,1−u) has uniform marginals for Haar u."
+    status: audited
+    source: "Wave 10A Phase 2 §1 + Wave 16A."
+
+  - id: OBJ_CASE1_SAT_EXCESS
+    kind: proto_definition
+    symbol: "S_1, B, b_*, Δ_sat"
+    definition: "G=Zhat, 2<C<3, 0<ε<min(1/2,C−2), 0<η<1/4. Write Ω={r:1−∏_{p|r}(1−1/p)<η}, P_sat=(2−ε,2+ε)×Ω. For measurable f:[0,C]×G→[0,1] equal to 1 a.e. on P_sat, S_1={f=1} in ((0,2)×G) outside P_sat. Let B={f<1/2} in (0,2−ε)×G, b_* the essential supremum of x on B (0 for null B), Δ_sat=(3/2)εμ(Ω)."
+    invariants:
+      - "Under THM_CASE1_NON_SAT_CLOSED, μ(S_1)=0 forces mass ≥1+εμ(Ω)."
+      - "Under THM_CASE1_Q1_BSTAR_RIGIDITY(a), b_*=0 forces mass ≥1+Δ_sat. The strip outside Ω needs a separate estimate."
+      - "Under part (b) for Q=1, b_*=2−ε forces mass ≥1+ε/6."
+    status: audited
+    source: "Wave 10A Phase 2 §§2–3 + Wave 16A."
+
+  - id: OBJ_Q1_DYADIC_CERT_3_8
+    kind: proto_definition
+    symbol: "L(z) >= (3/8)z for a >= z/16"
+    definition: "Let z>0 and f:[0,z]→[0,1] be measurable with f(u)+f(2u)≥1 a.e. on (0,z/2) and f=1 a.e. on (0,a), 0≤a≤z. Let I_0,...,I_4 be its integrals between successive endpoints 0,z/16,z/8,z/4,z/2,z. Write L(z)=ΣI_i."
+    invariants:
+      - "If a≥z/16, weight I_0≥z/16 and I_i+I_{i+1}/2≥2^{i−1}z/16 for i=1,2,3 by 1,1,1/2,3/4 respectively. Column weights (1,1,1,1,3/8) give L(z)≥3z/8."
+      - "Always L(z)≥z/3. Integrate doubling from a to z/2, bounding overlap by (z/2−2a)_+/2, to get L(z)≥min(z/4+a,z/2). For a≥z/2 this follows immediately."
+    status: audited
+    source: "Wave 14A Phase 3 §2 + Wave 16A."
+
+  - id: OBJ_W15A_QUOTIENT_WINDOW
+    kind: proto_definition
+    symbol: "Z_g(q,Y)"
+    definition: "For v/g=a/b reduced, sum 1/b over speeds with q dividing a and a/b ≤ Y. In particular Z_g(q,qU) restricts the physical quotient v/(gq) to ≤ U."
+    invariants:
+      - "In the shifted primitive grid with x uniform on [ρA,A], the unfolded central hit has probability at most Z_g(q,δ/(ρA)) after union."
+      - "Positive Z_g(q,qU) bounded below on a positive proportion of q≤n at bounded U is equivalent to positive concentration in a linear interval dilated by g/b with b|g bounded."
+    status: proved_unaudited
+    source: "Wave 15A blueprint.md Steps 18–21, 35–38c"
+
+  - id: OBJ_W15A_OFFSET_MIXTURE
+    kind: proto_definition
+    symbol: "ν(g,W,θ)"
+    definition: "Choose q uniformly from [θn,2θn] with φ(q)/q≥1−θ. Independently conditional on q, take k uniform mod g, ℓ uniform among units mod q and x uniform on [θ²/(qW),θ/(qW)]. Take t=(k+ℓ/q+x)/g modulo one."
+    invariants:
+      - "For W≥n and 0<θ<1/10 the density is O_θ(W/n) by disjoint reduced fractions."
+      - "A hit anywhere in M+g{0,...,floor(W)} forces ||qMt||≤qδ+θ."
+    status: proved_unaudited
+    source: "Wave 15A blueprint.md Steps 29–34"
+
+  - id: OBJ_W15B_BADIC_LAYERS
+    kind: proto_definition
+    symbol: "r_b(V), e_i, omega_i"
+    definition: "For finite nonempty positive V and integer base b>=2, let e_1 < ... < e_r be the distinct maximal exponents e>=1 such that b^e divides v and b^{e+1} does not divide v for some v in V. Put r_b(V)=r and omega_i(n)=floor(n/b^{e_i}) mod b in {0..b-1}."
+    invariants:
+      - "For b=2, r counts distinct valuations of even speeds and ω_i=(1−σ_i)/2 with σ_i=(−1)^floor(n/2^{e_i})."
+      - "Composite b=2^a collapses up to a consecutive 2-adic valuations into one layer."
+      - "r_b(V)=0 iff no element of V is divisible by b."
+    status: audited
+    source: "Wave 15B blueprint.md Steps 11-14 + Wave 16A"
 
 counterexamples:
   - id: EX_CONSEC
@@ -703,3 +766,50 @@ counterexamples:
       - "Pairwise coprime. Period 8 ternary flip with increments in {1,2,3}."
       - "No period-8 binary solution, no binary solution avoiding zero."
       - "Linear time 1/10 clears 3/10."
+
+  - id: EX_HALF_TWO_SIDED_SAT
+    kind: profinite_function
+    definition: "For the parameters of OBJ_CASE1_SAT_EXCESS use 1 on P_sat, 1/2 elsewhere in (0,2)×G and 0 otherwise."
+    properties:
+      - "Mass 1+(3/2)εμ(Ω)>1, so T(f) is empty. The Haar average is strictly below 1 throughout the left strip."
+      - "Passes Band 0, Band 1, blocked Band 2 and HW, also 3L and 3R when C<5/2. A 1 roots its forest component at score ≥1. Otherwise three or more halves suffice. Two parallel halves have no admissible edge: x,2x for x<1 in Band 2 or 3L, and the first two multiples in Band 0. For x≥1 in Band 2 use x,y−x,y−2x. In Band 1 use y,x,y−x. In 3R use θ/2>C−2."
+      - "For d≥2 the half baseline covers each period by two sheets. Mass on G_d is φ(d)/d+(3/2)εμ(Ω∩G_d). For b_d∈dG× the map r↦b_d−r sends S_d into Ω∩G_d, giving the strict bound in THM_TWO_SIDED_DGRID_STRICT."
+
+  - id: EX_NON_SAT_HOLE_KILL
+    kind: profinite_function
+    definition: "Under the parameter bounds of THM_CASE1_NON_SAT_CLOSED with μ(Ω)<1/4, use 1 on P_sat, 1/2 on (0,2−ε)×G and 0 elsewhere."
+    properties:
+      - "Mass 1−ε/2+2εμ(Ω)<1 with μ(S_1)=0."
+      - "Fails Band 1 for 2−ε<y<2 with b outside Ω, x near y−C/2 and primitive (b,c). The three values at y,x,y−x are 0,1/2,1/2. The star centered at y−x scores 3/4<1."
+
+  - id: EX_PRIMORIAL_23_KILL
+    kind: profinite_function
+    definition: "C=7/3, 0<ε<1/3, Q=23#=223092870, U=G_Q, O=(1+2G)∖U, D=⋃_{k≥1}2^k U, S=⋃_{j≥0}(4^(−j)/3,2·4^(−j)/3). Take the indicator of ((0,2+ε)×U) ∪ ((1,2)×2O) ∪ ((2/3,1)×D) ∪ (S×(G∖U)). This factors mod 2Q a.e. since 2O requires exact 2-adic valuation one."
+    properties:
+      - "With a=φ(Q)/Q, μ(2O)=(1/2−a)/2, μ(D)=a and |S|=4/9. Mass (2+ε)a+(1/2−a)/2+a/3+(4/9)(1−a)=22430575/24337404+ε·110592/676039<1. As ε↓0 the formula 25/36+25a/18 first falls below 1 at 11# (7# gives 85/84)."
+      - "Band 0 holds a.e. on U∪O∪D: below 2/3 use x or 2x in S for nonunits, above 2/3 use x for D or 2x for O. It fails near (x,r)=(3/4,10) on 2O since all three multiples miss."
+      - "Band 1 fails near (y,x,b,c)=(3/2,1/4,2,5). The four active forms y,x,y−x,y+x have residues 2,5,−3,7 and all miss. Both failures persist on cylinders mod 2Q."
+
+  - id: EX_W15A_TRANSLATED_FAREY
+    kind: family
+    definition: "Wave 15A blueprint.md Steps 3–17. r→∞ a power of two, s=r or 2^r, n=4rs, D=n^10 lcm(1,...,r). Take all D u/d for 1≤u≤s, 1≤d≤r, gcd(u,d)=1, optionally pad with the Step 4 compressed divisor cover, and fill to n with consecutive speeds starting at n^7+1."
+    properties:
+      - "S_1(h)≥floor(m/h) for translated length m≥(3/4−o(1))n and fixed C≥15. Padding gives Z_1(q,qU(n))≥1 simultaneously for q≤n for any prescribed U(n)→∞."
+      - "B_{λn}≫_λ1 for every fixed λ>0 under the oracle convention. The expected number of winning hit triples grows at least logarithmically."
+      - "s=r has o(n) labels in every g[n^a] uniformly in g for fixed 1≤a<7. s=2^r has polynomial height and o(n) in every g[Kn] for fixed K."
+      - "The translated majority theorem gives positive constant avoidance. This is a barrier to deductions from statistics alone."
+
+  - id: EX_W15A_FINITE_16
+    kind: finite_set
+    definition: "Wave 15A blueprint.md Step 17. Unpadded finite specialization r=s=2 with free offsets M=50, D=128, giving {51,...,63,64,128,256}."
+    properties:
+      - "L=1/3 at t=1/96, p_16=17215046792153139/141936461211184640 and oracle B_16=7/64."
+
+  - id: EX_W15B_NONCLIQUE_R0
+    kind: family
+    definition: "For q=k+1>=3 and integer t>=2 (t odd if q=3), V_{q,t} = {2,...,q-1,tq}; also at q=4, m>=2, {2m,2m+1,2m+2}."
+    properties:
+      - "Both families omit 1 and have gcd 1. After adding 1 the unique possible clique of size q+1 with minimum 0 contains all distances as vertices. It misses the edge from 1 to tq in the first family and the difference 2 in the second."
+      - "Adding 1 gives χ=q+1 by the greedy upper bound and the following obstructions. In the first family every q-window must use all q colors, forcing q-periodicity and a collision at tq."
+      - "In the second family put A=2m+1. Each translate of {0,1,A,A+1} is a 4-clique. For any color indicator x, x_n+x_{n+A} must alternate 0 and 1. Zeros on one parity force x identically zero since A is odd."
+      - "For V_{q,t} with t≥1, time (1−1/(2t))/q clears 1/q and yields only increments 0,1 after scaling by q and flooring."

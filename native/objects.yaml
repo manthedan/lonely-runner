@@ -448,6 +448,99 @@ objects:
     status: audited
     source: "Wave 15B blueprint.md Steps 11-14 + Wave 16A"
 
+  - id: OBJ_INDEX2_ODD_COSET_ZONOTOPE
+    kind: proto_definition
+    symbol: "Lambda_v^even, L_0, L_1, x_*, K_v, lambda_1(L_1 \\ L_0, K_v), mu(L_0, K_v)"
+    definition: "For distinct positive integer speeds V (|V|=k>=2) with primitive v=V/gcd(V) and Lambda_v^odd != empty (iff L(V)<1/2 iff v has both even and odd entries): Lambda_v^even = {m in Lambda_v : 1.m == 0 mod 2} (index 2 in Lambda_v, det=2||v||_2); dual lattices in v^perp are L_0 = Lambda_v^* = pi_{v^perp}(Z^k) (det=1/||v||_2) and L_1 = (Lambda_v^even)^* = L_0 sqcup (L_0 + x_*) (det=1/(2||v||_2)) where x_* = pi_{v^perp}((1/2)1) is a 2-torsion point of v^perp/L_0; zonotope K_v = pi_{v^perp}([-1/2,1/2]^k) has vol_{k-1}(K_v) = ||v||_1/||v||_2, vol_{k-1}(K_v)/det(L_1) = 2||v||_1, polar K_v^circ = {m in v^perp : ||m||_1 <= 2}, and facet norm ||pi_{v^perp}(b)||_{K_v} = max_{1<=i<j<=k} 2|b_i v_j - b_j v_i|/(v_i + v_j)."
+    invariants:
+      - "Unshifted LRC: lambda_1(L_1 \\ L_0, K_v) = dist_{K_v}(x_*, L_0) = 1 - 2 L(V)"
+      - "Shifted LRC: mu(L_0, K_v) = 1 - 2 L_shift(V) >= lambda_1(L_1 \\ L_0, K_v), so L_shift(V) <= L(V)"
+      - "Non-product Poisson identity: sum_{y in L_1 \\ L_0} hat{phi}(y) = ||v||_2 (sum_{Lambda_v^even} phi - sum_{Lambda_v^odd} phi) for Schwartz phi with hat{phi}>=0, supp(hat{phi}) subseteq (1-2d) relint(K_v)"
+      - "Even-coset upper bound: lambda_1(L_0, K_v) <= 2 v_{k-1}/(v_{k-1}+v_k) < 1 for sorted distinct v; equals 2/3 identically on [k] for all k>=2"
+    status: audited
+    source: "Wave 15C blueprint.md Steps 1-9 (refines OBJ_DUAL_LATTICE_ZONOTOPE) + Wave 18A cross-audit"
+
+  - id: OBJ_W16C_FLOW_VO
+    kind: proto_definition
+    symbol: "B, phi_c^mod(B), phi_c^R(B), phi_Z^mod(B), F_B(q)"
+    definition: "For finite nonempty V subset Z_{>0} (k=|V|, g=gcd(V), V_0=V/g sorted strictly increasing), let B in Z^{(k-1) x k} be any Z-basis matrix of the saturated relation lattice Lambda_V = {m in Z^k : m . V_0 = 0} (0 x 1 matrix when k=1). Define the modular circular flow number phi_c^mod(B) = inf{r >= 2 : exists f in [1,r-1]^k, B f in r Z^{k-1}}, real circular flow number phi_c^R(B) = inf{r >= 2 : exists g in ker_R(B), |g_i| in [1,r-1]}, discrete modular flow number phi_Z^mod(B) = min{r in Z_{>=2} : exists f in {1..r-1}^k, B f in r Z^{k-1}}, and mod-q flow count F_B(q) = #{f in (Z/qZ \\ {0})^k : B f = 0 mod q}. The same definitions apply to any integer matrix A in Z^{m x k} (in particular totally unimodular A). Empty feasible sets give +infinity."
+    invariants:
+      - "phi_c^mod(B) = 1/L(V) identically (attained at r = 1/L(V))"
+      - "phi_Z^mod(B) = q_min(V_0) = min(Z_{>0} \\ D_{V_0}) and F_B(q) = chi_{A_{V_0}}(q) for all q >= 1"
+      - "For every totally unimodular A and real r >= 2, phi_c^mod(A) = phi_c^R(A)"
+      - "Signed maximal minors of B equal +/- V_0, so max_i |det(B_{\\i})| = max(V_0)"
+    status: audited
+    source: "Wave 16C (linking Bienia-Goddyn-Gvozdjak-Sebo-Tarsi / Goddyn-Tarsi-Zhang flow theory to main/native/) + Wave 18A cross-audit"
+
+  - id: OBJ_W16C_VO_POLYTOPE
+    kind: proto_definition
+    symbol: "Q_d(V), P_d(V), H_{ij}(d), w(Q_d(V)), lambda_1(Lambda_V, B_1^k)"
+    definition: "For finite nonempty V subset Z_{>0} (k=|V|>=2, V_0=V/gcd(V)) with v_i the entries of V_0 and 0 < d <= 1/2, define the view-obstruction polyhedron Q_d(V) = {z in R^k : exists t in R with d <= v_i t - z_i <= 1-d for all i} = R*V_0 + [-(1/2-d), 1/2-d]^k - (1/2)*1, the bounded lift P_d(V) = {(t, z) in [0,1] x R^k : d <= v_i t - z_i <= 1-d for all i}, and the k(k-1) pairwise halfspaces H_{ij}(d) = {z in R^k : v_j z_i - v_i z_j <= (1-d)v_i - d v_j} (i != j). Set lattice width w(Q_d(V)) = min_{m in Z^k \\ {0}} (sup_{Q_d} m.z - inf_{Q_d} m.z) and lambda_1(Lambda_V, B_1^k) = min{||m||_1 : m in Lambda_V \\ {0}}."
+    invariants:
+      - "L(V) >= d iff Q_d(V) cap Z^k != empty iff ((1-2d)K_V - pi((1/2)*1)) cap Lambda_V^* != empty"
+      - "Q_d(V) = cap_{i != j} H_{ij}(d) with all k(k-1) facets irredundant for 0 < d < 1/2"
+      - "w(Q_d(V)) = (1-2d) * lambda_1(Lambda_V, B_1^k) = 2(1-2d) * lambda_1(Lambda_V, K_V^circ)"
+      - "Vol_{k+1}(P_d(V)) = (1-2d)^k and Vol_{k-1}((1-2d)K_V)/det(Lambda_V^*) = (1-2d)^{k-1} * sum(V_0)"
+    status: audited
+    source: "Wave 16C (view-obstruction polytope / lattice-width / Doignon-Bell-Scarf lens) + Wave 18A cross-audit"
+
+  - id: OBJ_W16B_GOOD_SET
+    kind: proto_definition
+    symbol: "G_d(V'), W_d(V'), mu_d(V'), component data (u, i, v, i'', Delta, r)"
+    definition: "For finite nonempty V' in Z_{>0} and 0<d<1/2, G_d(V') = {t in R/Z : ||vt|| >= d for all v in V'}. W_d is the largest component width (zero for the empty set) and mu_d the measure. A component is [(i+d)/u, (i''-d)/v] with binding pair u,v in V'. Delta = i''u - iv. At d = 1/q, r = q*Delta - u - v."
+    invariants:
+      - "Width = (Delta - d(u+v))/(uv). At d = 1/q width = r/(q u v) with r a nonnegative integer, r = -(u+v) mod q."
+      - "W_d(gV') = W_d(V')/g, so W_d(V')*max V' is dilation invariant."
+      - "G_{1/(k+1)}([k-1]) has phi(k) intervals with r = 1 and phi(k+1)-2 isolated points."
+      - "Isolated points are local maxima of value exactly d. They matter only for the strict spectrum."
+    status: audited
+    source: "Wave 16B blueprint.md Steps 00-03, 10 + Wave 18A cross-audit"
+
+  - id: OBJ_W16B_KILLER_SPECTRUM
+    kind: proto_definition
+    symbol: "K_d(V'), K_d^<=(V'), lambda_{V'}(w)"
+    definition: "lambda_{V'}(w) = L(V' u {w}) for w in Z_{>0}. K_d(V') = {w : lambda_{V'}(w) < d} and K_d^<=(V') = {w : lambda_{V'}(w) <= d}."
+    invariants:
+      - "LRC(k) iff K_{1/(k+1)}(V') is empty for every (k-1)-set V'."
+      - "A k-set V has L(V) <= 1/(k+1) iff v lies in K_{1/(k+1)}^<=(V minus v) for one, equivalently every, v in V."
+      - "w in K_d^<= iff every nondegenerate component of G_d(V') lies in one closed bad arc of w."
+      - "For W_d>0, K_d^<= is contained in [1, 2d/W_d]. lambda_{V'}(w) >= L(V') w/(w + max V')."
+      - "K_d^<=([k-1]) = {jk : j/(jk+1) <= d} for d < 1/k."
+      - "K_d(gV') = g K_d(V') for d < min(1/4, L(V'))."
+    status: audited
+    source: "Wave 16B blueprint.md Steps 00, 02, 04, 07, 11, 13 + Wave 18A cross-audit"
+
+  - id: OBJ_W16B_TWO_SIDED_CLEARANCE
+    kind: proto_definition
+    symbol: "a(t), b(t), p(N)"
+    definition: "For t in G_d(V'): a(t) = min over v in V' of the fractional part of vt, b(t) = min over v of the fractional part of -vt. p(N) is the least integer at least 2 that is coprime to N."
+    invariants:
+      - "W_d(V') * max V' >= a(t) + b(t) - 2d for every t in G_d(V')."
+      - "At a maximizer when L(V')>=d, a,b>=L(V'). Thus W_d * max V' >= 2(L(V') - d), also trivial when L(V')<d."
+      - "At t=c/q with c a unit mod q and q dividing no speed, write rho_v in [1,q-1] for cv mod q. Then a=min rho_v/q and b=1-(max rho_v)/q."
+      - "p(N) > m when N = lcm(1..m). For a primorial p_n# it equals p_{n+1}."
+    status: audited
+    source: "Wave 16B blueprint_phase2.md Steps 31-33 + Wave 18A cross-audit"
+
+  - id: OBJ_W17_DIFFERENCE_STAR
+    kind: proto_definition
+    symbol: "d=v−u, y=u+v, x=u"
+    definition: "For 1<u<v, u+v<3, take the Band 2 star centered at (d,b) with leaves (u,c),(v,c+b),(2u,2c),(2v,2c+2b),(u+v,2c+b) on primitive (b,c). Zero extend beyond the support."
+    invariants:
+      - "Every center-leaf pair is independent as linear forms. The two pairs of parallel leaves need no joint law."
+      - "For fixed d the last three leaf slopes in u are 2. For odd b and Haar c they land in even, even, odd residues respectively."
+    status: proved_unaudited
+    source: "Wave 17A blueprint.md Steps 10–16 and 31–33."
+
+  - id: OBJ_W17_ROUGH_RADIUS
+    kind: proto_definition
+    symbol: "R, D"
+    definition: "D is the integrated deficit 1−f on (3/2,2)×G. R is the essential supremum of (1/2−d)∏_{p|b}(1−1/p) over odd b and 0<d<1/2 with f(d,b)<1, or 0 for a null set."
+    invariants:
+      - "0≤R≤1/2. R=1/2 iff for every δ>0 there is a positive measure of nonsaturated points with d<δ and totient deficit below δ."
+    status: proved_unaudited
+    source: "Wave 17A blueprint.md Steps 31–37."
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set
@@ -813,3 +906,113 @@ counterexamples:
       - "Adding 1 gives χ=q+1 by the greedy upper bound and the following obstructions. In the first family every q-window must use all q colors, forcing q-periodicity and a collision at tq."
       - "In the second family put A=2m+1. Each translate of {0,1,A,A+1} is a 4-clique. For any color indicator x, x_n+x_{n+A} must alternate 0 and 1. Zeros on one parity force x identically zero since A is odd."
       - "For V_{q,t} with t≥1, time (1−1/(2t))/q clears 1/q and yields only increments 0,1 after scaling by q and flooring."
+
+  - id: EX_HALF_PARITY_SUBGROUP
+    kind: family
+    definition: "For odd k>=3, H_k = {x in {0,1/2}^k : sum_{i=1}^k 2 x_i == 0 mod 2} subset T^k; for even k>=4, H_k = H_{k-1} x {0,1/2} subset T^k. Let mu_0 be uniform on {eps/2 : eps in {0,1}^k, sum eps_i opposite in parity to k}."
+    properties:
+      - "Exact odd girth g(H_k) = 2*floor((k-1)/2)+1 (equals k for odd k, k-1 for even k)"
+      - "L(H_k)=0, attaining the non-strict closed subgroup bound for odd k."
+      - "Every support point has a zero coordinate. For ||m||_1<k, hat{mu}_0(m)=1_{(2Z)^k}(m)."
+
+  - id: EX_ODD_GIRTH_FAMILY_1_2M1_2M2
+    kind: family
+    definition: "For integer m>=1, V_m = {1, 2m+1, 2m^2} (k=3, primitive, gcd=1)."
+    properties:
+      - "Exact odd girth g(V_m) = 2m+1 for all m>=1 (witness (m, -m, 1))"
+      - "Exact L(V_m) = (m^2 - m + 1)/(2m^2 + 1) for all m>=3 (L=1/3 at m=2, L=1/4 at m=1)"
+      - "For m>=2 the exact product (1 - 2 L(V_m)) * g(V_m) = (4m^2 - 1)/(2m^2 + 1) -> 2 = k - 1 as m -> inf"
+
+  - id: EX_W16C_SP_FLOW
+    kind: family
+    definition: "For integer m >= 1, set T_1 = (m^2+3m+2)/2 and T_j = T_1 - j(j-1)/2 (1 <= j <= m), so T_m = 2m+1. Let G_m be the oriented series-parallel multigraph (vertices w_0..w_{m-1}, t) with 2m+1 edges: return edge t->w_0 (flow T_1), spine w_{j-1}->w_j (flow T_{j+1}, 1<=j<=m-1), spokes w_{j-1}->t (flow j, 1<=j<=m), and parallel final edge w_{m-1}->t (flow m+1). Its distinct edge flow set is V_m = [m+1] U {T_1..T_m} (k = 2m+1)."
+    properties:
+      - "Underlying graph has treewidth 2 for m>=2 and 1 for m=1. It is bridgeless and series-parallel with circular flow number 3."
+      - "Explicit nowhere-zero Z/3Z-flow: f(t->w_0)=1, outgoing edges at w_j carry 2^{j+1} mod 3"
+      - "Contains [m+1], hence L(V_m) <= 1/(m+2) -> 0 as m -> inf (at m=5, k=11: L(V_5) = 3/23 <= 1/7 < 1/6)"
+
+  - id: EX_W16C_WIDTH2_FAMILY
+    kind: family
+    definition: "For integer r >= 2, V_r = {1, 2r+1, 2r^2} (k = 3, pairwise primitive, gcd = 1)."
+    properties:
+      - "Exact clearance L(V_r) = (r^2 - r + 1)/(2r^2 + 1) for all r >= 2"
+      - "Exact relation minimum lambda_1(Lambda_{V_r}, B_1^3) = 2r + 1 (witnessed by (r, -r, 1) and (r+1, r-1, -1))"
+      - "Exact lattice width w(Q_{L(V_r)}(V_r)) = (4r^2 - 1)/(2r^2 + 1) = 2 - 3/(2r^2 + 1) -> 2^- as r -> inf"
+      - "Unbounded mod-to-real flow gap phi_c^R(B)/phi_c^mod(B) = r^2 - r + 1 = Theta(r^2)"
+
+  - id: EX_W16B_1345
+    kind: finite_set
+    definition: "V' = {1,3,4,5}, k = 5, d = 1/6. Wave 16B blueprint.md Steps 15, 18."
+    properties:
+      - "L(V') = 2/9 at t = 4/9. Widest component [13/30, 11/24] has binding pair (5,4), r = 3, width 1/40."
+      - "W*H = 1/8 < 1/6, the value for [4]."
+      - "K_{1/6}^<= = {2, 9}. 9 = 5+4 is the mediant, allowed because r = 3 <= 4. Floored width ceiling 13, trivial ceiling 25."
+
+  - id: EX_W16B_TIGHT_TABLE
+    kind: finite_family
+    definition: "All primitive (k-1)-sets with k = 3,...,7 and max at most 40, 26, 18, 15, 13, at d = 1/(k+1). Wave 16B blueprint.md Step 14."
+    properties:
+      - "Nonempty weak spectrum only for subsets of [k], {1,3,4,7}, {1,3,4,5,9}, {1,2,3,4,5,7,12}, {1,4,5,6,7,11,13}."
+      - "Killers above max V' admit mediants with (u,v,r) = (1,k-1,1), (3,4,3), (5,4,3), (7,5,4), (7,6,3)."
+      - "Width minima W*H = 1/4, 1/5, 1/8, 3/28, 3/40 at {1,2}, {1,2,3}, {1,3,4,5}, {1,3,4,5,7}, {1,2,5,6,7,8}."
+
+  - id: EX_W16B_TWO_BLOCK
+    kind: finite_family
+    definition: "V' = [a] u [x, x+k-2-a] at d = 1/(k+1), 5 <= k <= 24, 1 <= a <= k-2, a < x < 3k. Wave 16B blueprint.md Step 16."
+    properties:
+      - "Replayed instances: (k,a,x) = (13,5,7) gives W*H = 65/1848, (16,5,11) gives 25/867, (24,7,16) gives 279/10000."
+      - "Wave 18A exact replay over the stated ranges puts each minimum of k*W*H in [9/20,4/5]."
+
+  - id: EX_W16B_CONSEC_LADDER
+    kind: family
+    definition: "V' = [k-1] with the thresholds d_j = j/(jk+1), j >= 1, k >= 2. Wave 16B blueprint.md Steps 11, 17."
+    properties:
+      - "L([k-1] u {jk}) = j/(jk+1) and L([k-1] u {w}) = 1/k when k does not divide w."
+      - "At d_j the top weak killer is jk and the width ceiling is 2j(k-1)."
+      - "Sporadic ladders: L({1,3,4,7j}) = 2j/(7j+3) for j <= 5, L({1,3,4,5,9j}) = 2j/(9j+4) for j = 2,3,4 and 1/6 at j = 1."
+
+  - id: EX_W16B_PRIMORIAL
+    kind: family
+    definition: "V'_N = [N-1] u {N+1} for even N >= 4, with k = N+1, q = N+2, d = 1/q. Wave 16B blueprint_phase2.md Steps 34-38."
+    properties:
+      - "L(V'_N) = 1/N. Exactly phi(N) nondegenerate components, one around each j/N, with r = 2 except r = 4 at j = +-1."
+      - "If phi(N) > 2 then k*W*H = 2k^2/((k+1) p (k-1-p)) with p = p(N), between 2/p and 3/p when 4p <= N."
+      - "Values 961/2576 at N = 30 and 44521/232034 at N = 210. Tends to 0 along N = lcm(1..m)."
+      - "Weak killer spectrum at 1/q is {mN : 2m <= p(N)}. Strict spectrum empty."
+      - "V' mod q is every nonzero class except -2, so it contains every unit. Width ceiling p(N-p) if phi(N)>2, otherwise (N^2-1)/2."
+
+  - id: EX_W16B_T30_3
+    kind: finite_set
+    definition: "T = [29] u {31, 90}, k = 31, with V' = [29] u {31} and w = 90. Wave 16B blueprint_phase2.md Step 39."
+    properties:
+      - "L(T) = 1/32, so T is tight. Also L([29] u {31,60}) = 1/32 and L([29] u {31,120}) = 4/127."
+      - "90 > 2*31 and the component mediants of G_{1/32}(V') are only 30 and 60."
+      - "In the killer equation A = B = 3 on every nondegenerate component."
+
+  - id: EX_W16B_SHADOW_BOUNCE
+    kind: finite_family
+    definition: "V'_N u {N+p(N)} for N = 12, 30, 60, a k-1 = N+1 element set with q = N+3. Wave 16B blueprint_phase2.md Step 41."
+    properties:
+      - "W*H = (N+p)/(q(N+1)) >= 1/q, from a component with binding pair (1, N+1) and r = 1."
+      - "The class -1 mod q is a missing unit, so THM_W16B_UNIT_GAP_FLOOR applies."
+
+  - id: EX_W17_ODD_HALF
+    kind: profinite_function
+    definition: "Wave 17A blueprint.md Steps 3–5. For 2<C<3 and 0<ε<min(1/2,C−2), overwrite the half profile on (0,2)×G (zero elsewhere) by 1 on (2−ε,2+ε)×(1+2G)."
+    properties:
+      - "Passes the forest laws, factors mod 2, mixed strip saturation on every slice. Has |S_1|=ε(1/2−μΩ)>0 for 0<η<1/4."
+      - "Mass 1+3ε/4, above the cap. Even conditional means do not approach 1."
+
+  - id: EX_W17_AVERAGE
+    kind: profinite_function
+    definition: "Wave 17A blueprint.md Steps 6–8. C=7/3, indicator of (0,C)×G minus open holes of radius 1/1000 at 3/20 and 17/20 on all residues, 3/10 on odds and 21/20,19/10 on evens."
+    properties:
+      - "Passes Band 0 and primitive Band 1 and 2 forests. Haar mean fails Band 1 and free HW on open regions. Odd mean fails free HW."
+      - "Both strip sides full for ε=1/100. Mass above 1."
+
+  - id: EX_W17_MOD4
+    kind: profinite_function
+    definition: "Wave 17A blueprint.md Step 9. On (0,7/3) take 1 except for zeros on even residues within 1/1000 of 17/20 and on nonzero residues mod 4 within 2/1000 of 17/10."
+    properties:
+      - "Passes Band 0 and all primitive Band 1 and 2 forest tests. The Haar mean has Band 0 sum 3/4 throughout the lower open interval."
+      - "Full strip for ε=1/100, above the mass cap."

@@ -16,8 +16,19 @@ def pairCost (D p : ℝ) (v u : ℕ) := cost v u p (D / v) (D / u)
 
 def coeff (p T : ℝ) := (1 + 2 * p) / (1 + p) + (1 + 1 / p) / T
 
-theorem coeff_pos {p T : ℝ} (hp : 0 < p) (hT : 0 < T) : 0 < coeff p T := by
-  unfold coeff; positivity
+theorem depth_tail {v u : ℕ} (hu : 0 < u)
+    {p D T : ℝ} (hp : 0 < p) (hD : 0 < D) (hT : 0 < T)
+    (ht : T * Nat.gcd v u ≤ (u : ℝ) * D) :
+    (depth p (D / v) (D / u) + depth p (D / u) (D / v)) * Nat.gcd v u ≤
+      (1 + 1 / p) / T * D ^ 2 := by
+  have he : depth p (D / v) (D / u) + depth p (D / u) (D / v) ≤ (1 + 1 / p) * (D / u) := by
+    refine (add_le_add (min_le_right ..) (min_le_left ..)).trans ?_
+    exact le_of_eq (by ring)
+  refine (mul_le_mul_of_nonneg_right he (Nat.cast_nonneg _)).trans ?_
+  rw [mul_assoc, div_mul_eq_mul_div (1 + 1 / p), mul_div_assoc]
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  field_simp
+  linarith [mul_le_mul_of_nonneg_right ht hD.le]
 
 theorem pair_tail {v u : ℕ} (hv : 0 < v) (hu : 0 < u) (hvu : v ≤ u)
     {p D T : ℝ} (hp : 0 < p) (hD : 0 < D) (hT : 0 < T)
@@ -33,16 +44,7 @@ theorem pair_tail {v u : ℕ} (hv : 0 < v) (hu : 0 < u) (hvu : v ≤ u)
   rw [show 2 - 1 / (1 + p) = (1 + 2 * p) / (1 + p) by field_simp; ring] at h₁
   have h₂ := mul_le_mul_of_nonneg_right h₁ (show 0 ≤ v * (u : ℝ) by positivity)
   rw [mul_assoc ((1 + 2 * p) / (1 + p)), show D / v * (D / u) * (v * (u : ℝ)) = D ^ 2 by field_simp] at h₂
-  have h₃ : (depth p (D / v) (D / u) + depth p (D / u) (D / v)) * Nat.gcd v u ≤
-      (1 + 1 / p) / T * D ^ 2 := by
-    have he : depth p (D / v) (D / u) + depth p (D / u) (D / v) ≤ (1 + 1 / p) * (D / u) := by
-      refine (add_le_add (min_le_right ..) (min_le_left ..)).trans ?_
-      exact le_of_eq (by ring)
-    refine (mul_le_mul_of_nonneg_right he (Nat.cast_nonneg _)).trans ?_
-    rw [mul_assoc, div_mul_eq_mul_div (1 + 1 / p), mul_div_assoc]
-    apply mul_le_mul_of_nonneg_left _ (by positivity)
-    field_simp
-    linarith [mul_le_mul_of_nonneg_right ht hD.le]
+  have h₃ := depth_tail hu hp hD hT ht
   unfold coeff pairCost
   linarith
 
@@ -87,28 +89,22 @@ theorem pair_empty {v u : ℕ} (hv : 0 < v) (hu : 0 < u)
     linarith [mul_le_mul_of_nonneg_left hu' hp.le, mul_le_mul_of_nonneg_right hm' hg.le]
   rw [he, measureReal_empty]
 
-theorem pair_bound {v u : ℕ} (hv : 0 < v) (hu : 0 < u)
-    {p D T : ℝ} (hp : 0 < p) (hp' : p ≤ 1 / 2) (hD : 0 < D) (hT : 0 < T) :
-    pairCost D p v u + pairCost D p u v ≤ coeff p T * D ^ 2 +
-      if (max v u : ℕ) * D ≤ T * Nat.gcd v u then (6 + 2 / p) * D ^ 2 else 0 := by
-  split
-  · apply le_add_of_nonneg_of_le (mul_nonneg (coeff_pos hp hT).le (sq_nonneg _))
-    rcases lt_or_ge ((max v u : ℕ) * D) ((1 / (1 + p)) * Nat.gcd v u) with h | h
-    · rw [pair_empty hv hu hp hD h,
-        pair_empty hu hv hp hD (by rwa [max_comm, Nat.gcd_comm]), add_zero]
-      positivity
-    refine (pair_far hv hu hp hD (by positivity) h).trans ?_
-    apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
-    unfold coeff
-    have h₁ : (1 + 2 * p) / (1 + p) ≤ 2 := by rw [div_le_iff₀ (by positivity)]; linarith
-    have h₂ : (1 + 1 / p) / (1 / (1 + p)) ≤ 2 * (1 + 1 / p) := by
-      rw [show (1 + 1 / p) / (1 / (1 + p)) = (1 + p) * (1 + 1 / p) by field_simp]
-      gcongr
-      linarith
-    rw [show 2 / p = 2 * (1 / p) by ring]
+theorem pair_global {v u : ℕ} (hv : 0 < v) (hu : 0 < u)
+    {p D : ℝ} (hp : 0 < p) (hp' : p ≤ 1 / 2) (hD : 0 < D) :
+    pairCost D p v u + pairCost D p u v ≤ (6 + 2 / p) * D ^ 2 := by
+  rcases lt_or_ge ((max v u : ℕ) * D) ((1 / (1 + p)) * Nat.gcd v u) with h | h
+  · rw [pair_empty hv hu hp hD h,
+      pair_empty hu hv hp hD (by rwa [max_comm, Nat.gcd_comm]), add_zero]
+    positivity
+  refine (pair_far hv hu hp hD (by positivity) h).trans ?_
+  apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
+  unfold coeff
+  have h₁ : (1 + 2 * p) / (1 + p) ≤ 2 := by rw [div_le_iff₀ (by positivity)]; linarith
+  have h₂ : (1 + 1 / p) / (1 / (1 + p)) ≤ 2 * (1 + 1 / p) := by
+    rw [show (1 + 1 / p) / (1 / (1 + p)) = (1 + p) * (1 + 1 / p) by field_simp]
+    gcongr
     linarith
-  · rename_i h
-    rw [add_zero]
-    exact pair_far hv hu hp hD hT (le_of_not_ge h)
+  rw [show 2 / p = 2 * (1 / p) by ring]
+  linarith
 
 end CoprimeClearance

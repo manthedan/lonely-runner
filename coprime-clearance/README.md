@@ -7,7 +7,7 @@ $$
 U_c(V)=\{t\in[0,1]:\ \|vt\|>c/n\text{ for every }v\in V\}.
 $$
 
-**Theorem A.** For every real $c<1/\sqrt 2$ there are positive constants
+**Theorem A.** For every real $c<3/4$ there are positive constants
 $T,\varepsilon,\delta$ such that, whenever $n\ge2$ and
 $B_T(V)\le\varepsilon$, the Lebesgue measure of $U_c(V)$ is at least
 $\delta$. Here $D=2c/n$ and the density counts ordered pairs,
@@ -22,12 +22,13 @@ reduced speed and the normalization $1/N^2$.
 **Consequences.** For pairwise-coprime speeds, including distinct primes,
 the conclusion holds for all sufficiently large $n$ depending only on $c$.
 Thus for each $\eta>0$ all sufficiently large such sets admit a time
-at which every runner clears $(1/\sqrt2-\eta)/n$ strictly. The theorem
-leaves the endpoint $c=1/\sqrt2$ open.
+at which every runner clears $(3/4-\eta)/n$ strictly. The theorem
+leaves the endpoint $c=3/4$ open.
 
-At **$c=7/10$**, one may take $T=25000$, $\varepsilon=10^{-5}$ and
-$\delta=1/20{,}000{,}000$. These are finite sufficient conditions. The
-size threshold for the coprime corollary is existential.
+For example, at $c=749/1000$ one may take $T=10^7$,
+$\varepsilon=10^{-7}$ and $\delta=1/4{,}000{,}000{,}000$.
+Section 4 gives three finite sufficient conditions. The size threshold
+for the coprime corollary is existential.
 
 The size restriction matters. A singleton has $B_T=0$ for every $T$,
 but $U_c$ is empty if $c\ge1/2$. The [Lean interface](lean/Challenge.lean)
@@ -42,9 +43,9 @@ of exact integer hits is excluded. For $0<c<1/2$ each speed covers
 measure $2c/n$ in a period, so the union bound gives $|U_c|\ge1-2c$.
 This also proves the admissible singleton case.
 
-Assume $0<c<1/\sqrt2$ and $n\ge2$. Let $\mu=nD=2c$. Pick
+Assume $1/2\le c<3/4$ and $n\ge2$. Let $\mu=nD=2c$. Pick
 $0<p\le1/2$ with $c(1+p)<1$. This implies $D(1+p)<1$.
-The outside width in the uniform pairing is $w=2p$. The one-sided
+Write $w=2p$ for the width parameter of the grid kernel. The one-sided
 construction only needs the outside point to precede the next hit.
 There is no separate lower bound on $N$ in the statement.
 
@@ -62,10 +63,18 @@ one period use $R-z$ for $z\le R$ and $R-z+1$ for $z>R$. The two pieces
 are disjoint in $z$ and both maps preserve length. Thus a bound on the
 allowed $z$-length is a valid charge even at the seam.
 
-Pair this inside point with $R+pz$. In terms of $q=z/a$ the two points
-are $i/v+(1-2q)a/2$ and $i/v+(1+wq)a/2$. Uniform $q$ gives exactly
-the uniform outside multiplier on $[1,1+w]$. The point $z=0$ costs
-zero measure. Otherwise $R+pz>R$ and it lies strictly before the next
+**A common cutoff.** Write $a_v=D/v$. Choose $\lambda\in[0,D]$ with
+
+$$
+A_v=\min(a_v,\lambda),\qquad \sum_{v\in V}vA_v=1.
+$$
+
+The [sum](lean/CoprimeClearance/Truncation.lean) varies continuously from zero to $\mu\ge1$, so such a
+$\lambda>0$ exists. Charge all distances $z>A_v$ directly, at total
+cost at most $\sum_v v(a_v-A_v)=\mu-1$. For the remaining distances
+the following pairing uses the original right endpoint.
+
+Pair $R-z$ with $R+pz$. The point $z=0$ costs zero measure. Otherwise $R+pz>R$ and it lies strictly before the next
 hit of speed $v$ since $(1+p)a<1/v$. It belongs to $[0,1]$.
 
 If the outside point is covered, choose a partner speed $u\ne v$ and
@@ -89,15 +98,16 @@ C(v,u)=\sum_{0\le i<v}\sum_{0\le j\le u}
  |S_{a,b}(j/u-i/v)|.
 $$
 
-For outside points in $U=U_c(V)$ retain only the slowest representative
-at each center and count the right wings $[R,R+pa]$ of those intervals.
+Write $C_\lambda(v,u)$ for the same sum with each slice intersected
+with $[0,A_v]$. For outside points in $U=U_c(V)$ retain only the slowest
+representative at each center and count the right wings $[R,R+pa]$ of those intervals.
 Let $Y$ be the sum of their indicators. The map $z\mapsto R+pz$ gives
 a charge at most $p^{-1}\int_U Y$. Taking the union of the possible
 charges proves
 
 $$
-1\le |U|+p^{-1}\int_U Y+
-       \sum_{v\in V}\sum_{u\in V\setminus\{v\}}C(v,u).
+1\le |U|+(\mu-1)+p^{-1}\int_U Y+
+       \sum_{v\in V}\sum_{u\in V\setminus\{v\}}C_\lambda(v,u).
 \tag{2}
 $$
 
@@ -227,50 +237,81 @@ $1-1/(2k)=(1+w)/(2+w)$, tending to $1/2$ from above as $w\downarrow0$.
 For $0<w\le2$ the grid kernel vanishes if $(1+p)y<1$. Otherwise
 $2y\ge1$ and (7) gives $K_w(s,y)\le3+2/w$.
 
-## 4. Combining the estimates
+## 4. Summing the truncated costs
 
-Suppose $v\le u$, so $a\ge b$, and let $y=Du/g$. Homogeneity of
-(4) and the maximum just computed show that (6) gives
-
-$$
-\frac{C(v,u)+C(u,v)}{2}
-\le D^2\left(\frac{1+2p}{2(1+p)}+\frac{1+1/p}{2y}\right).
-$$
-
-Here $Pab=D^2$ and $gb=D^2/y$. If $(1+p)y<1$, even the first positive
-displacement exceeds $(1+p)a$, so both costs vanish. Otherwise
-$y\ge1/(1+p)$ and the parenthesis is at most $3+1/p$.
-Symmetrizing the ordered sum, bounding large pairs at $y=T$ and
-adding the global cost for the small pairs yields, by (2) and (3),
+Write $A_k(a,b)$ for the integral in (4), with its slope displayed.
+For a primary of length $a=a_v$ and partner of length $b=a_u$, put
+$d'=d-(a-A_v)/2$. Then $d'-(A_v+b)/2=r$, so the inequalities in
+(1) for $z\le A_v$ still hold with length $A_v$ and displacement $d'$.
+If $d'\le0$, then $z\ge(A_v+b)/2$ implies $b\le A_v$, whereas
+$pz\le(b-A_v)/2$ contradicts $z>0$. Thus the shifted slice satisfies
+the nonzero displacement condition too. Translating both ends in (5)
+back by $(a-A_v)/2$ leaves the width unchanged. Applying (6) gives
 
 $$
-1\le \left(1+\frac{L}{2p}\right)|U|
- +\left(\frac{1+2p}{2(1+p)}+\frac{1+1/p}{2T}\right)\mu^2
- +(3+1/p)B_T(V)+\frac{p\mu+2p\mu^2}{2Lp}.
+C_\lambda(v,u)\le P A_k(A_v,b)+g\min(A_v,b/p).
+$$
+
+For $0\le z\le A_v$ we have $z\le\lambda$ and hence
+$\min(kz,b)\le k\min(z,A_u)$. The two integrals at slope one
+partition a rectangle along its diagonal,
+
+$$
+A_1(A_v,A_u)+A_1(A_u,A_v)=A_v A_u.
+$$
+
+Thus the two main terms together cost at most $k(vA_v)(uA_u)$.
+Summing over ordered pairs, including the diagonal for this upper
+bound, and dividing by two gives $k/2$ by the cutoff equation.
+
+Suppose $v\le u$, so $a\ge b$, and write $y=Du/g$. The two counting
+errors together are at most $(1+1/p)gb=(1+1/p)D^2/y$. For $y>T$
+use $T$ in the denominator. For $y\le T$ use $C_\lambda\le C$.
+If $(1+p)y<1$ no positive gap can contribute. Otherwise (6) and the
+continuum maximum give
+
+$$
+C(v,u)+C(u,v)\le D^2\left(\frac{1+2p}{1+p}+\frac{1+1/p}{y}\right)
+\le (6+2/p)D^2.
+$$
+
+Only distinct pairs receive this last charge. Combining (2) and (3)
+with the ordered sum yields
+
+$$
+1\le \left(1+\frac{L}{2p}\right)|U|+(\mu-1)+\frac{1+p}{2}
++\frac{(1+1/p)\mu^2}{2T}+(3+1/p)B_T(V)
++\frac{2\mu^2+\mu}{2L}.
 \tag{8}
 $$
 
-For $0<c<1/\sqrt2$ take
+For $1/2\le c<3/4$ take
 
 $$
-p=(1-2c^2)/16,\qquad T=p^{-2},\qquad
+p=(3/2-\mu)/8,\qquad T=p^{-2},\qquad
 \varepsilon=p^2,\qquad L=4/p .
 $$
 
-Then $0<p\le1/16$, $c<3/4$ and $c(1+p)<1$. Twice the coefficient
-of $\mu^2$ in (8) is at most $1+4p$, and $6+2/p\le12/p$. The sum of
-the two pair terms is at most $(1+4p)(1-16p)+6p\le1-6p$.
-The last term is at most $p$ since $\mu+2\mu^2\le8$.
-In particular $\delta=p/(1+2/p^2)>0$ works.
-
-For the concrete result take $c=7/10$, $p=1/100$ (so $w=0.02$),
-$T=25000$, $B_T\le1/100000$ and $L=1000$. Equation (8) gives
+Then $0<p\le1/16$ and $D(1+p)\le c(1+p)<1$ even at $n=2$.
+When $B_T(V)\le\varepsilon$, the excess above $\mu-1/2$ in the
+terms independent of $|U|$ is at most
 
 $$
-1\le 50001 |U|+\frac{251831423}{252500000},
-\qquad
-|U|\ge\frac{31837}{601202500000}>\frac1{20000000}.
+p/2+(p+p^2)\mu^2/2+3p^2+p+(2\mu^2+\mu)p/8 < 4p
 $$
+
+by $\mu\le3/2$ and $p\le1/16$. Since $3/2-\mu=8p$,
+$\delta=p/(1+2/p^2)>0$ suffices.
+
+The [numerical corollaries](lean/CoprimeClearance/Consequences.lean)
+substitute the following choices directly into (8) using exact rational
+arithmetic. Each row applies when $n\ge2$ and $B_T(V)\le\varepsilon$.
+
+| $c$ | $p$ | $L$ | $T$ | $\varepsilon$ | Lower bound for $\lvert U\rvert$ |
+| --- | --- | --- | --- | --- | --- |
+| $7/10$ | $1/100$ | $1000$ | $25000$ | $10^{-5}$ | $1/20{,}000{,}000$ |
+| $37/50$ | $1/100$ | $500$ | $10^5$ | $10^{-5}$ | $1/4{,}000{,}000$ |
+| $749/1000$ | $1/1000$ | $5000$ | $10^7$ | $10^{-7}$ | $1/4{,}000{,}000{,}000$ |
 
 ## 5. Pairwise-coprime and prime speeds
 

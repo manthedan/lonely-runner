@@ -110,13 +110,14 @@ theorem outside_volume (D : ℝ) {p : ℝ} (hp : 0 < p) (v i : ℕ) (S : Set ℝ
     ENNReal.toReal_mul, abs_of_pos (inv_pos.mpr hp), ENNReal.toReal_ofReal (by positivity)]
   rfl
 
-theorem bill_bound (V : Finset ℕ) (c D : ℝ) {p : ℝ} (hp : 0 < p) (v i : ℕ) :
+theorem bill_bound (V : Finset ℕ) (c D ℓ : ℝ) {p : ℝ} (hp : 0 < p) (v i : ℕ) :
     volume.real (bill V c D p v i) ≤
-      p⁻¹ * volume.real (uncovered V c ∩ wing V D p v i) +
+      (D / v - min (D / v) ℓ) + (p⁻¹ * volume.real (uncovered V c ∩ wing V D p v i) +
       ∑ u ∈ V.erase v, ∑ j ∈ range (u + 1),
-        volume.real (slice p (D / v) (D / u) (gap v u (i, j))) := by
+        volume.real (slice p (D / v) (D / u) (gap v u (i, j)) ∩ Iic ℓ)) := by
   let A := outside D p v i ⁻¹' (uncovered V c ∩ wing V D p v i)
-  let B := ⋃ u ∈ V.erase v, ⋃ j ∈ range (u + 1), slice p (D / v) (D / u) (gap v u (i, j))
+  let B := ⋃ u ∈ V.erase v, ⋃ j ∈ range (u + 1),
+    slice p (D / v) (D / u) (gap v u (i, j)) ∩ Iic ℓ
   have hf : volume A < ⊤ := by
     have h : volume (uncovered V c ∩ wing V D p v i) ≠ ⊤ :=
       measure_ne_top_of_subset Set.inter_subset_left (uncovered_fin V c)
@@ -129,12 +130,25 @@ theorem bill_bound (V : Finset ℕ) (c D : ℝ) {p : ℝ} (hp : 0 < p) (v i : �
     intro z hz
     obtain ⟨u, _, hu⟩ := Set.mem_iUnion₂.mp hz
     obtain ⟨j, _, hj⟩ := Set.mem_iUnion₂.mp hu
-    exact hj.1
+    exact hj.1.1
   have hfin : volume (({0} ∪ A) ∪ B) < ⊤ :=
     measure_union_lt_top (measure_union_lt_top (by simp) hf)
       (measure_ne_top_of_subset hb (by finiteness)).lt_top
-  refine (measureReal_mono (show bill V c D p v i ⊆ ({0} ∪ A) ∪ B from
-    Set.inter_subset_right) hfin.ne).trans ((measureReal_union_le _ _).trans ?_)
+  let E := Set.Icc (min (D / v) ℓ) (D / v)
+  have hsub : bill V c D p v i ⊆ E ∪ (({0} ∪ A) ∪ B) := by
+    rintro z ⟨hz, h⟩
+    rcases le_total ℓ z with hℓ | hℓ
+    · exact Or.inl ⟨(min_le_right ..).trans hℓ, hz.2⟩
+    refine Or.inr ?_
+    rcases h with h | h
+    · exact Or.inl h
+    obtain ⟨u, hu, hj⟩ := Set.mem_iUnion₂.mp h
+    obtain ⟨j, hj, h⟩ := Set.mem_iUnion₂.mp hj
+    exact Or.inr (Set.mem_iUnion₂.mpr ⟨u, hu, Set.mem_iUnion₂.mpr ⟨j, hj, h, hℓ⟩⟩)
+  have he : volume E < ⊤ := by unfold E; finiteness
+  refine (measureReal_mono hsub (measure_union_lt_top he hfin).ne).trans
+    ((measureReal_union_le _ _).trans (add_le_add ?_ ((measureReal_union_le _ _).trans ?_)))
+  · exact (Real.volume_real_Icc_of_le (min_le_left ..)).le
   apply add_le_add
   · refine (measureReal_union_le _ _).trans ?_
     rw [show volume.real ({0} : Set ℝ) = 0 by simp [measureReal_def], zero_add]

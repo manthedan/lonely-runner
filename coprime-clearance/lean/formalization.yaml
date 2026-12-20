@@ -2,11 +2,11 @@ version: v0.4
 project:
   name: Uniform lonely runner clearance for sparse reduced pairs
   description: >-
-    Every fixed c below 1/sqrt(2) gives a uniform positive measure of
+    Every fixed c below 3/4 gives a uniform positive measure of
     times with strict clearance c/n for large pairwise-coprime sets of
     n positive speeds. A finite density condition suffices for n at least
     two. The singleton boundary, the discrete kernel limit and the
-    explicit case c = 7/10 are included.
+    explicit cases c = 7/10, 37/50 and 749/1000 are included.
   authors: ["Daniel Dubats"]
   responsible_maintainers: ["Daniel Dubats"]
   license: MIT
@@ -20,7 +20,7 @@ sources:
     type: research report
     location: ../README.md
     relationship: formalizes
-    note: Self-contained proof of Theorem A using translated interval sections.
+    note: Self-contained proof of Theorem A using a common cutoff and translated interval sections.
 related_formalizations: []
 acknowledgements: >-
   The Lake configuration and verification scripts adapt MissingReplacements
@@ -66,6 +66,26 @@ status:
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
+    - declaration: CoprimeClearance.concrete_074_clearance
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeClearance.concrete_074_density
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeClearance.concrete_0749_clearance
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: CoprimeClearance.concrete_0749_density
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
     - declaration: CoprimeClearance.distToInt_eq_round
       file: Solution.lean
       sorry_count: 0
@@ -107,8 +127,10 @@ fidelity:
   divergences: >-
     The off-diagonal density vanishes on singletons. The general theorem
     assumes at least two speeds and a second version admits singletons
-    exactly when c is below one half. The proof counts translated interval
-    sections and uses a second moment with a free cutoff for missed wings.
+    exactly when c is below one half. For c at least one half, a common cutoff
+    retains one unit of primary interval length counted with multiplicity.
+    The proof counts translated sections and bounds missed wings by a
+    second moment.
 review:
   status: self-assessed
   notes: >-

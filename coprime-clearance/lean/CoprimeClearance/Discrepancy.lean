@@ -50,20 +50,31 @@ theorem remainder_integral {ι : Type} (I : Finset ι) (d : ι → ℝ) (P : ℝ
     slice_layer hp ha, Set.inter_eq_self_of_subset_left
       (show layer p a b (d i) ⊆ Set.Icc 0 (depth p a b) from Set.inter_subset_left)]
 
-theorem cost_sharp {v u : ℕ} (hv : 0 < v) (hu : 0 < u)
+/-- Translating both window endpoints preserves the breadth and the counting error. -/
+theorem shifted_cost_sharp (r : ℝ) {v u : ℕ} (hv : 0 < v) (hu : 0 < u)
     {p a b : ℝ} (hp : 0 < p) (ha : 0 < a) (hb : 0 < b) :
-    cost v u p a b ≤ area (1 + p) a b * (v * (u : ℝ)) + depth p a b * Nat.gcd v u := by
-  obtain ⟨hi, he⟩ := remainder_integral (centers v u) (gap v u) (v * (u : ℝ)) hp ha hb
-  have h : (∫ t in Set.Icc 0 (depth p a b), remainder (centers v u) (gap v u) p a b
+    (∑ q ∈ centers v u, volume.real (slice p a b (gap v u q - r))) ≤
+      area (1 + p) a b * (v * (u : ℝ)) + depth p a b * Nat.gcd v u := by
+  obtain ⟨hi, he⟩ := remainder_integral (centers v u) (fun q => gap v u q - r) (v * (u : ℝ)) hp ha hb
+  have h : (∫ t in Set.Icc 0 (depth p a b), remainder (centers v u) (fun q => gap v u q - r) p a b
       (v * (u : ℝ)) t) ≤ ∫ _ in Set.Icc 0 (depth p a b), (Nat.gcd v u : ℝ) := by
     apply setIntegral_mono_on hi integrableOn_const measurableSet_Icc
     intro t ht
     rw [remainder_eq _ _ _ _ _ _ ht, sub_le_iff_le_add', breadth]
-    exact count_window hv hu (filter_subset ..) (layer_bounds hp ha ht).2.1
-      fun _ hq => (mem_filter.mp hq).2
+    rw [show rightEnd p a b t - leftEnd p a b t =
+      (rightEnd p a b t + r) - (leftEnd p a b t + r) by ring]
+    apply count_window hv hu (filter_subset ..) (add_le_add_left (layer_bounds hp ha ht).2.1 r)
+    intro q hq
+    obtain ⟨hl, hr⟩ := (mem_filter.mp hq).2
+    exact ⟨le_sub_iff_add_le.mp hl, sub_le_iff_le_add.mp hr⟩
   rw [he, setIntegral_const, smul_eq_mul, Real.volume_real_Icc_of_le
     (depth_pos hp ha hb).le, sub_zero] at h
   exact sub_le_iff_le_add'.mp h
+
+theorem cost_sharp {v u : ℕ} (hv : 0 < v) (hu : 0 < u)
+    {p a b : ℝ} (hp : 0 < p) (ha : 0 < a) (hb : 0 < b) :
+    cost v u p a b ≤ area (1 + p) a b * (v * (u : ℝ)) + depth p a b * Nat.gcd v u := by
+  simpa only [cost, sub_zero] using shifted_cost_sharp 0 hv hu hp ha hb
 
 theorem grid_error {p a b y : ℝ} (hp : 0 < p) (ha : 0 < a) (hb : 0 < b) (hy : 0 < y) :
     |gridSum p a b y - area (1 + p) a b * y| ≤ depth p a b := by

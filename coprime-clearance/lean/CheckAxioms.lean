@@ -9,6 +9,10 @@ import Solution
 #print axioms CoprimeClearance.prime_speeds_clearance
 #print axioms CoprimeClearance.concrete_070_clearance
 #print axioms CoprimeClearance.concrete_070_density
+#print axioms CoprimeClearance.concrete_074_clearance
+#print axioms CoprimeClearance.concrete_074_density
+#print axioms CoprimeClearance.concrete_0749_clearance
+#print axioms CoprimeClearance.concrete_0749_density
 #print axioms CoprimeClearance.distToInt_eq_round
 #print axioms CoprimeClearance.kernel_uniform_error
 #print axioms CoprimeClearance.kernel_global_bound

@@ -78,23 +78,41 @@ theorem cover_bills {V : Finset ℕ} (hv : ∀ v ∈ V, 0 < v) {c D p : ℝ}
   exact cover_of_last hv he (by nlinarith) _ hf (fun hv' hi hl =>
     pay_last hv he hD hp hs hv' hi hl)
 
-def total (V : Finset ℕ) (D p : ℝ) := ∑ v ∈ V, ∑ u ∈ V.erase v, pairCost D p v u
+/-- Length retained at speed v after cutting every primary at distance ℓ. -/
+def kept (D ℓ : ℝ) (v : ℕ) := min (D / v) ℓ
 
-theorem pairing {V : Finset ℕ} (hv : ∀ v ∈ V, 0 < v) {c D p : ℝ}
+/-- Total retained length over the v centers. -/
+def mass (D ℓ : ℝ) (v : ℕ) := (v : ℝ) * kept D ℓ v
+
+def cutCost (D p ℓ : ℝ) (v u : ℕ) :=
+  ∑ q ∈ centers v u, volume.real (slice p (D / v) (D / u) (gap v u q) ∩ Iic ℓ)
+
+def total (V : Finset ℕ) (D p ℓ : ℝ) :=
+  ∑ v ∈ V, ∑ u ∈ V.erase v, cutCost D p ℓ v u
+
+theorem pairing (ℓ : ℝ) {V : Finset ℕ} (hv : ∀ v ∈ V, 0 < v) {c D p : ℝ}
     (he : D / 2 = c / V.card) (hD : 0 < D) (hp : 0 < p) (hs : D * (1 + p) < 1) :
     1 ≤ volume.real (uncovered V c) +
-      (p⁻¹ * (∑ v ∈ V, ∑ i ∈ range v, volume.real (uncovered V c ∩ wing V D p v i)) +
-        total V D p) := by
+      ((V.card * D - ∑ v ∈ V, mass D ℓ v) +
+        (p⁻¹ * (∑ v ∈ V, ∑ i ∈ range v, volume.real (uncovered V c ∩ wing V D p v i)) +
+          total V D p ℓ)) := by
   refine (cover_bills hv he hD hp hs).trans (add_le_add le_rfl ?_)
-  refine (sum_le_sum fun v _ => sum_le_sum fun i _ => bill_bound V c D hp v i).trans ?_
+  refine (sum_le_sum fun v _ => sum_le_sum fun i _ => bill_bound V c D ℓ hp v i).trans ?_
   simp only [sum_add_distrib, ← mul_sum]
+  apply add_le_add
+  · rw [← nsmul_eq_mul, ← sum_const, ← sum_sub_distrib]
+    apply sum_le_sum
+    intro v h
+    have hv' := hv v h
+    rw [sum_const, card_range, nsmul_eq_mul, mul_sub, mul_div_cancel₀ _ (by positivity)]
+    exact le_rfl
   apply add_le_add le_rfl
   apply sum_le_sum
   intro v _
   rw [sum_comm]
   apply sum_le_sum
   intro u _
-  unfold pairCost cost centers
+  unfold cutCost centers
   rw [sum_product]
 
 end CoprimeClearance

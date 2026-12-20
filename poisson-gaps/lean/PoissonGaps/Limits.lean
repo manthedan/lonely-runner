@@ -8,7 +8,7 @@ open Finset MeasureTheory Filter Topology
 namespace PoissonGaps
 noncomputable section
 
-variable {x : ℕ → ℝ} {G : ℝ}
+variable {x : ℕ → ℝ} {G w : ℝ}
 
 def dist (x : ℕ → ℝ) (p : ℕ × ℕ) := x p.2 - x p.1
 
@@ -40,17 +40,17 @@ theorem empirical_limit (h : StrictMono x) (hp : PoissonPairs x) (u : ℝ) (hu :
   · simp [hij,hij.ne]
   · simp [hij]
 
-def testMean (x : ℕ → ℝ) (G : ℝ) (n : ℕ) :=
-  (∑ p ∈ pairs (n+1), test G (dist x p)) / (n + 1 : ℝ)
+def testMean (x : ℕ → ℝ) (w G : ℝ) (n : ℕ) :=
+  (∑ p ∈ pairs (n+1), probe w G (dist x p)) / (n + 1 : ℝ)
 
-theorem test_limit (h : StrictMono x) (hp : PoissonPairs x) (hG : 3/2 ≤ G) :
-    Tendsto (testMean x G) atTop (𝓝 (area G)) := by
+theorem test_limit (h : StrictMono x) (hp : PoissonPairs x) (hw : 0 < w) (hG : 125*w ≤ G) :
+    Tendsto (testMean x w G) atTop (𝓝 (area w G)) := by
   apply (transform_limit _ (empirical_mono x) (empirical_nonneg x)
-    (empirical_limit h hp) hG).congr'
+    (empirical_limit h hp) hw hG).congr'
   refine Eventually.of_forall fun n ↦ ?_
   dsimp only [testMean]
-  rw [test_sum _ _ hG (fun _ hm ↦ (dist_pos h hm).le)]
-  exact transform_scale _ _ _
+  rw [test_sum _ _ hw hG (fun _ hm ↦ (dist_pos h hm).le)]
+  exact transform_scale _ _ _ _
 
 theorem tent_limit (h : StrictMono x) (hp : PoissonPairs x) {T : ℝ} (ht : 0 ≤ T) :
     Tendsto (fun n : ℕ ↦
@@ -76,42 +76,46 @@ theorem span_limit (hx : UnitSpacing x) :
     Tendsto (fun n : ℕ ↦ (x n - x 0) / (n + 1 : ℝ)) atTop (𝓝 1) := by
   simpa only [← sub_div, sub_zero] using hx.2.2.sub (const_limit (x 0))
 
-theorem long_finite (h : StrictMono x) (hG : 3/2 ≤ G) (n : ℕ) :
-    (x n-x 0) / (n + 1 : ℝ) - (n : ℝ)/(n+1)/2 - testMean x G n/4176 ≤ longMass x G n := by
-  have ha := finite_bound h hG n
-  have e : (∑ i ∈ range n, debit G (gap x i)) =
-      4176 * (x n-x 0 - n/2 -
-        ∑ i ∈ range n, if G < gap x i then gap x i - 1/2 else 0) := by
-    have es : (∑ i ∈ range n, (gap x i - 1/2)) = x n-x 0 - n/2 := by
-      rw [sum_sub_distrib, sum_const, card_range, nsmul_eq_mul]
+def margin (w G : ℝ) := 1-47*w - (G-47*w)^2/2 + gain*w^2
+
+theorem area_margin (w G : ℝ) : 1-47*w - area w G = margin w G := by
+  have e : moment = -2*gain := by norm_num [moment,gain]
+  rw [area,margin,e]
+  ring
+
+/-- Center at 1/2 for all widths. Replacing 47w by this smaller
+number can only increase the measured mass of the long gaps. -/
+theorem long_finite (h : StrictMono x) (hw : 1/2 ≤ 47*w) (hG : 125*w ≤ G) (n : ℕ) :
+    (x n-x 0) / (n + 1 : ℝ) - (n : ℝ)/(n+1)*(47*w) - testMean x w G n ≤ longMass x G n := by
+  have ha := scaled_bound h (by linarith : 0 < w) hG n
+  have e : x n-x 0 - n*(47*w) -
+      (∑ i ∈ range n, if G < gap x i then gap x i - 1/2 else 0) ≤
+        ∑ i ∈ range n, price w G (gap x i) := by
+    have es : (∑ i ∈ range n, (gap x i - 47*w)) = x n-x 0 - n*(47*w) := by
+      rw [sum_sub_distrib,sum_const,card_range,nsmul_eq_mul]
       unfold gap
       rw [sum_range_sub]
-      ring
-    rw [← es, ← sum_sub_distrib, mul_sum]
-    refine sum_congr rfl fun i _ ↦ ?_
-    unfold debit
+    rw [← es,← sum_sub_distrib]
+    refine sum_le_sum fun i _ ↦ ?_
+    unfold price
     split_ifs <;> linarith
-  rw [e] at ha
   unfold testMean longMass dist
-  have hd : (0 : ℝ) < n+1 := by positivity
-  rw [div_right_comm (n : ℝ), div_right_comm (∑ p ∈ pairs (n+1), test G (x p.2-x p.1)),
-    ← sub_div, ← sub_div]
-  apply div_le_div_of_nonneg_right _ hd.le
-  linarith
+  rw [div_mul_eq_mul_div,← sub_div,← sub_div]
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  linarith only [e,ha]
 
-def margin (G : ℝ) := 1/2 - (G-1/2)^2/2 + 2023/(48*4176)
-
-theorem mass_eventually (hx : UnitSpacing x) (hp : PoissonPairs x) (hG : 3/2 ≤ G)
-    {a : ℝ} (ha : a < margin G) : ∀ᶠ n in atTop, a < longMass x G n := by
-  have hl := ((span_limit hx).sub ((tendsto_natCast_div_add_atTop (1 : ℝ)).div_const 2)).sub
-    ((test_limit hx.2.1 hp hG).div_const 4176)
-  have he : 1 - (1 : ℝ)/2 - area G/4176 = margin G := by unfold margin area; ring
-  rw [he] at hl
+theorem mass_eventually (hx : UnitSpacing x) (hp : PoissonPairs x)
+    (hw : 1/2 ≤ 47*w) (hG : 125*w ≤ G)
+    {a : ℝ} (ha : a < margin w G) : ∀ᶠ n in atTop, a < longMass x G n := by
+  have hl := ((span_limit hx).sub ((tendsto_natCast_div_add_atTop (1 : ℝ)).mul_const (47*w))).sub
+    (test_limit hx.2.1 hp (by linarith) hG)
+  rw [one_mul,area_margin] at hl
   filter_upwards [hl.eventually_const_lt ha] with n hn
-  exact hn.trans_le (long_finite hx.2.1 hG n)
+  exact hn.trans_le (long_finite hx.2.1 hw hG n)
 
-theorem mass_bound (hx : UnitSpacing x) (hp : PoissonPairs x) (hG : 3/2 ≤ G) :
-    margin G ≤ liminf (longMass x G) atTop := by
+theorem mass_bound (hx : UnitSpacing x) (hp : PoissonPairs x)
+    (hw : 1/2 ≤ 47*w) (hG : 125*w ≤ G) :
+    margin w G ≤ liminf (longMass x G) atTop := by
   have hu : IsBoundedUnder (· ≤ ·) atTop (longMass x G) := by
     apply isBoundedUnder_of_eventually_le (a := (2 : ℝ))
     filter_upwards [hx.2.2.eventually_lt_const (by norm_num : (1:ℝ) < 2)] with n hn
@@ -126,7 +130,7 @@ theorem mass_bound (hx : UnitSpacing x) (hp : PoissonPairs x) (hG : 3/2 ≤ G) :
     refine Eventually.of_forall fun n ↦ div_nonneg (sum_nonneg ?_) (by positivity)
     intro i _
     split <;> linarith
-  exact (le_liminf_iff hu.isCoboundedUnder_ge hl).mpr fun _ ↦ mass_eventually hx hp hG
+  exact (le_liminf_iff hu.isCoboundedUnder_ge hl).mpr fun _ ↦ mass_eventually hx hp hw hG
 
 end
 end PoissonGaps

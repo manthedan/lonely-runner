@@ -48,7 +48,21 @@ def tail (x : ℕ → ℝ) (T : ℝ) (n : ℕ) :=
 def frequency (x : ℕ → ℝ) (G : ℝ) (n : ℕ) :=
   (∑ i ∈ range n, if G < gap x i then (1 : ℝ) else 0) / (n + 1 : ℝ)
 
-def threshold : ℝ := 1/2 + Real.sqrt (1 + 2023/100224)
+/-- Width of a mesh cell for the sequence bound. -/
+def meshWidth : ℝ := 30403247 / 2500000000
+
+/-- Negative integral of the inner kernel in mesh units. -/
+def gain : ℝ :=
+  4896826549288930661258554473371211114091453407 /
+  33709591772181140349752654465382941414391808
+
+def threshold : ℝ :=
+  47*meshWidth + Real.sqrt (2*(1-47*meshWidth + gain*meshWidth^2))
+
+/-- Infimum of the gap limsup over all admissible sequences, in the extended reals. -/
+def nu : EReal :=
+  sInf {L | ∃ x : ℕ → ℝ, UnitSpacing x ∧ PoissonPairs x ∧
+    L = limsup (fun i ↦ (gap x i : EReal)) atTop}
 
 /-- Every nonzero residue has a unique ordered representation. -/
 def PerfectDifferences {v : ℕ} (A : Finset (ZMod v)) : Prop :=

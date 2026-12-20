@@ -1,146 +1,120 @@
 module
 
-public import PoissonGaps.Bounds
+public import PoissonGaps.Missing
 
 @[expose] public section
 open Finset
 namespace PoissonGaps
 noncomputable section
+open scoped Classical
 
-variable {x : ℕ → ℝ} {n : ℕ}
+variable {x : ℕ → ℝ} {n i j : ℕ}
 
-abbrev short (x : ℕ → ℝ) (n i : ℕ) := i < n ∧ gap x i ≤ 7/24
-abbrev marked (x : ℕ → ℝ) (n i : ℕ) :=
-  short x n i ∨ (0 < i ∧ short x n (i-1))
+/-- Only the first unselected gap in a given direction can bill that side. -/
+def fromLeft (x : ℕ → ℝ) (n : ℕ) (p : ℕ × ℕ) :=
+  p.1+1 < p.2 ∧ ¬selected x n p.1 ∧
+    ∀ k, p.1 < k → k+1 < p.2 → selected x n k
 
-def budget (x : ℕ → ℝ) (n : ℕ) (w : ℝ → ℝ) (i : ℕ) : ℝ :=
-  if short x n i then w (gap x i) else 0
+def fromRight (x : ℕ → ℝ) (n : ℕ) (p : ℕ × ℕ) :=
+  p.1+1 < p.2 ∧ ¬selected x n (p.2-1) ∧
+    ∀ k, p.1 < k → k+1 < p.2 → selected x n k
 
--- These predicates also allow pairs whose endpoints are both marked.
--- Paying for this larger class simplifies the two injections.
-abbrev leftMiss (x : ℕ → ℝ) (p : ℕ × ℕ) :=
-  p.1+1 < p.2 ∧ x p.2 - x p.1 ≤ 1/2 ∧ 7/24 < gap x p.1
+def chargeL (x : ℕ → ℝ) (n : ℕ) (p : ℕ × ℕ) :=
+  if fromLeft x n p then payL x n (p.2-1) else 0
 
-abbrev rightMiss (x : ℕ → ℝ) (p : ℕ × ℕ) :=
-  p.1+1 < p.2 ∧ x p.2 - x p.1 ≤ 1/2 ∧ 7/24 < gap x (p.2-1)
+def chargeR (x : ℕ → ℝ) (n : ℕ) (p : ℕ × ℕ) :=
+  if fromRight x n p then payR x n p.1 else 0
 
-abbrev largeAdj (x : ℕ → ℝ) (n : ℕ) (p : ℕ × ℕ) :=
-  p.2 = p.1+1 ∧ 1/2 < gap x p.1 ∧ marked x n p.1
+theorem chargeL_nonneg (x : ℕ → ℝ) (n : ℕ) (p : ℕ × ℕ) : 0 ≤ chargeL x n p := by
+  unfold chargeL
+  split
+  · exact payL_nonneg ..
+  · exact le_rfl
 
-theorem gap_pos (h : StrictMono x) (i : ℕ) : 0 < gap x i :=
-  sub_pos.mpr (h (Nat.lt_succ_self _))
+theorem chargeR_nonneg (x : ℕ → ℝ) (n : ℕ) (p : ℕ × ℕ) : 0 ≤ chargeR x n p := by
+  unfold chargeR
+  split
+  · exact payR_nonneg ..
+  · exact le_rfl
 
-theorem first_last (h : StrictMono x) {i j : ℕ} (hij : i+1 < j) :
-    gap x i + gap x (j-1) ≤ x j - x i := by
-  unfold gap
-  rw [Nat.sub_add_cancel (by omega : 1 ≤ j)]
-  linarith [h.monotone (show i+1 ≤ j-1 by omega)]
+theorem two_left (x : ℕ → ℝ) (n i : ℕ) :
+    chargeL x n (i,i+2) = if selected x n i then 0 else payL x n (i+1) := by
+  have h : fromLeft x n (i,i+2) ↔ ¬selected x n i :=
+    ⟨fun a ↦ a.2.1,fun a ↦ ⟨by omega,a,fun _ _ _ ↦ by omega⟩⟩
+  simp [chargeL,h]
 
-theorem left_unique (h : StrictMono x) {i k j : ℕ}
-    (hi : leftMiss x (i,j)) (hk : leftMiss x (k,j)) : i = k := by
-  have aux (a b : ℕ) (ha : leftMiss x (a,j)) (hb : leftMiss x (b,j)) (hab : a < b) :
-      False := by
-    simp only [leftMiss, gap] at ha hb
-    linarith [h.monotone (show a+1 ≤ b from hab), h (show b+1 < j from hb.1)]
-  exact le_antisymm (le_of_not_gt (aux k i hk hi)) (le_of_not_gt (aux i k hi hk))
+theorem two_right (x : ℕ → ℝ) (n i : ℕ) :
+    chargeR x n (i,i+2) = if selected x n (i+1) then 0 else payR x n i := by
+  have h : fromRight x n (i,i+2) ↔ ¬selected x n (i+1) :=
+    ⟨fun a ↦ a.2.1,fun a ↦ ⟨by omega,a,fun _ _ _ ↦ by omega⟩⟩
+  simp [chargeR,h]
 
-theorem right_unique (h : StrictMono x) {i j k : ℕ}
-    (hj : rightMiss x (i,j)) (hk : rightMiss x (i,k)) : j = k := by
-  have aux (a b : ℕ) (ha : rightMiss x (i,a)) (hb : rightMiss x (i,b)) (hab : a < b) :
-      False := by
-    simp only [rightMiss, gap] at ha hb
-    rw [Nat.sub_add_cancel (by omega : 1 ≤ a)] at ha
-    rw [Nat.sub_add_cancel (by omega : 1 ≤ b)] at hb
-    linarith [h.monotone (show a ≤ b-1 by omega), h (show i < a-1 by omega)]
-  exact le_antisymm (le_of_not_gt (aux k j hk hj)) (le_of_not_gt (aux j k hj hk))
+theorem missing_cost (h : StrictMono x) (hij : i+1 < j) (hj : j ≤ n)
+    (ht : x j-x i ≤ 47) (hm : ¬(marked x n i ∧ marked x n j)) :
+    47-(x j-x i) ≤ chargeL x n (i,j) + chargeR x n (i,j) := by
+  have he : ¬selected x n i ∨ ¬selected x n (j-1) := by
+    by_contra! he
+    exact hm ⟨Or.inl he.1,Or.inr ⟨by omega,he.2⟩⟩
+  rcases (show i+2 ≤ j by omega).eq_or_lt with rfl|ha
+  · rw [two_left,two_right]
+    exact two_cost (by omega) he
+  rcases he with hi|hi
+  · have a : fromLeft x n (i,j) := by
+      refine ⟨hij,hi,fun k hk hk' ↦ ?_⟩
+      exact (suffix_link h (unselected (by omega : i < n) hi) hj ht hk hk').both.1
+    rw [chargeL,ite_eq_left a]
+    exact (left_cost h ha hj ht hi).trans (le_add_of_nonneg_right (chargeR_nonneg ..))
+  · have a : fromRight x n (i,j) := by
+      refine ⟨hij,hi,fun k hk hk' ↦ ?_⟩
+      have b := prefix_link h (unselected (by omega : j-1 < n) hi) hj ht
+        (by omega : i ≤ k-1) (by omega)
+      simpa [Nat.sub_add_cancel (show 1 ≤ k by omega)] using b.both.2
+    rw [chargeR,ite_eq_left a]
+    exact (right_cost h ha hj ht hi).trans (le_add_of_nonneg_left (chargeL_nonneg ..))
 
-/-- An injective assignment spends at most the sum of all budgets. -/
-theorem allocate (P : ℕ × ℕ → Prop) [DecidablePred P] (f : ℕ × ℕ → ℕ)
-    (w : ℝ → ℝ) (hw : ∀ g, g ≤ 7/24 → 0 ≤ w g)
-    (hs : ∀ p ∈ pairs (n+1), P p → short x n (f p))
+theorem allocate (P : ℕ × ℕ → Prop) (f : ℕ × ℕ → ℕ) (w : ℕ → ℝ)
+    (hw : ∀ i, 0 ≤ w i) (hs : ∀ p ∈ pairs (n+1), P p → f p < n)
     (hinj : ∀ p q, P p → P q → f p = f q → p = q) :
-    (∑ p ∈ pairs (n+1), if P p then w (gap x (f p)) else 0) ≤
-      ∑ i ∈ range n, budget x n w i := by
+    (∑ p ∈ pairs (n+1), if P p then w (f p) else 0) ≤ ∑ i ∈ range n, w i := by
   let S := (pairs (n+1)).filter P
   have hi : Set.InjOn f ↑S := by
     intro p hp q hq
     exact hinj p q (mem_filter.mp hp).2 (mem_filter.mp hq).2
-  rw [← sum_filter]
-  calc
-    _ = ∑ i ∈ S.image f, budget x n w i := by
-      rw [sum_image hi]
-      exact sum_congr rfl fun p hp ↦ by
-        obtain ⟨h1,h2⟩ := mem_filter.mp hp
-        rw [budget, ite_eq_left (hs p h1 h2)]
-    _ ≤ _ := by
-      apply sum_le_sum_of_subset_of_nonneg
-      · intro i hi'
-        obtain ⟨p,hp,rfl⟩ := mem_image.mp hi'
-        obtain ⟨h1,h2⟩ := mem_filter.mp hp
-        exact mem_range.mpr (hs p h1 h2).1
-      · intro i _ _
-        unfold budget
-        split
-        · next h => exact hw _ h.2
-        · exact le_rfl
+  rw [← sum_filter,← sum_image hi]
+  apply sum_le_sum_of_subset_of_nonneg
+  · intro i hi'
+    obtain ⟨p,hp,rfl⟩ := mem_image.mp hi'
+    obtain ⟨h1,h2⟩ := mem_filter.mp hp
+    exact mem_range.mpr (hs p h1 h2)
+  · exact fun i _ _ ↦ hw i
 
-theorem left_budget (h : StrictMono x) (n : ℕ) :
-    (∑ p ∈ pairs (n+1), if leftMiss x p then charge (gap x (p.2-1)) else 0) ≤
-      ∑ i ∈ range n, budget x n charge i := by
-  apply allocate (leftMiss x) (fun p ↦ p.2-1) charge (fun _ ↦ charge_nonneg)
-  · intro p hp hm
+theorem left_budget (x : ℕ → ℝ) (n : ℕ) :
+    (∑ p ∈ pairs (n+1), chargeL x n p) ≤ ∑ i ∈ range n, payL x n i := by
+  apply allocate (fromLeft x n) (fun p ↦ p.2-1) _ (payL_nonneg x n)
+  · intro p hp _
     rw [mem_pairs] at hp
-    obtain ⟨a,b,c⟩ := hm
-    exact ⟨by omega, by linarith [first_last h a]⟩
-  · rintro ⟨i,j⟩ ⟨k,l⟩ hi hk he
-    have a : i+1 < j := hi.1
-    have b : k+1 < l := hk.1
-    change j-1 = l-1 at he
+    omega
+  · rintro ⟨i,j⟩ ⟨k,l⟩ hi hk (he : j-1 = l-1)
+    simp only [fromLeft] at hi hk
     obtain rfl : j = l := by omega
-    rw [left_unique h hi hk]
+    rcases lt_trichotomy i k with h|rfl|h
+    · exact False.elim (hk.2.1 (hi.2.2 k h hk.1))
+    · rfl
+    · exact False.elim (hi.2.1 (hk.2.2 i h hi.1))
 
-theorem right_budget (h : StrictMono x) (n : ℕ) :
-    (∑ p ∈ pairs (n+1), if rightMiss x p then charge (gap x p.1) else 0) ≤
-      ∑ i ∈ range n, budget x n charge i := by
-  apply allocate (rightMiss x) Prod.fst charge (fun _ ↦ charge_nonneg)
-  · intro p hp hm
+theorem right_budget (x : ℕ → ℝ) (n : ℕ) :
+    (∑ p ∈ pairs (n+1), chargeR x n p) ≤ ∑ i ∈ range n, payR x n i := by
+  apply allocate (fromRight x n) Prod.fst _ (payR_nonneg x n)
+  · intro p hp _
     rw [mem_pairs] at hp
-    obtain ⟨a,b,c⟩ := hm
-    exact ⟨by omega, by linarith [first_last h a]⟩
+    omega
   · rintro ⟨i,j⟩ ⟨k,l⟩ hi hk (he : i = k)
     subst k
-    rw [right_unique h hi hk]
-
-theorem previous {i : ℕ} (hm : marked x n i) (hg : 1/2 < gap x i) :
-    0 < i ∧ short x n (i-1) := by
-  rcases hm with h|h
-  · linarith [h.2]
-  · exact h
-
-theorem adj_budget (x : ℕ → ℝ) (n : ℕ) :
-    (∑ p ∈ pairs (n+1), if largeAdj x n p then (293 : ℝ) else 0) ≤
-      ∑ i ∈ range n, budget x n (fun _ ↦ 293) i := by
-  apply allocate (largeAdj x n) (fun p ↦ p.1-1) (fun _ ↦ 293) (by intros; norm_num)
-  · exact fun _ _ h ↦ (previous h.2.2 h.2.1).2
-  · rintro ⟨i,j⟩ ⟨k,l⟩ hi hk (he : i-1 = k-1)
-    have a : 0 < i := (previous hi.2.2 hi.2.1).1
-    have b : 0 < k := (previous hk.2.2 hk.2.1).1
-    have c : j = i+1 := hi.1
-    have d : l = k+1 := hk.1
-    exact Prod.ext (by dsimp; omega) (by dsimp; omega)
-
-theorem diag_budget (x : ℕ → ℝ) (n : ℕ) :
-    (∑ i ∈ range (n+1), if marked x n i then (573 : ℝ)/2 else 0) ≤
-      ∑ i ∈ range n, budget x n (fun _ ↦ 573) i := by
-  let f := budget x n (fun _ ↦ 573)
-  calc
-    _ ≤ ∑ i ∈ range (n+1), (f i + (if 0 < i then f (i-1) else 0))/2 := by
-      refine sum_le_sum fun i _ ↦ ?_
-      unfold f budget marked
-      split_ifs <;> norm_num <;> tauto
-    _ = _ := by
-      rw [← sum_div, sum_add_distrib, sum_range_succ f, sum_range_succ']
-      simp [f, budget, short]
+    simp only [fromRight] at hi hk
+    rcases lt_trichotomy j l with h|rfl|h
+    · exact False.elim (hi.2.1 (hk.2.2 (j-1) (by omega) (by omega)))
+    · rfl
+    · exact False.elim (hk.2.1 (hi.2.2 (l-1) (by omega) (by omega)))
 
 end
 end PoissonGaps

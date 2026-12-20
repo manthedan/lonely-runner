@@ -1,6 +1,6 @@
 module
 
-public import PoissonGaps.Bounds
+public import PoissonGaps.Scale
 
 @[expose] public section
 open Finset MeasureTheory
@@ -31,84 +31,88 @@ theorem step_area {a b : ℝ} (hab : a ≤ b) (t : ℝ) :
     ring
   · rw [max_eq_right h, max_eq_right (by linarith : a-t ≤ 0), sub_zero]
 
-def edge (j : ℕ) : ℝ := j/24
+def edge (w : ℝ) (j : ℕ) : ℝ := j*w
 
-theorem edge_succ (j : ℕ) : edge (j+1) = edge j + 1/24 := by
+theorem edge_succ (w : ℝ) (j : ℕ) : edge w (j+1) = edge w j + w := by
   unfold edge
   push_cast
   ring
 
-theorem edge_le (j : ℕ) : edge j ≤ edge (j+1) := by rw [edge_succ]; linarith
+variable {w G t : ℝ}
 
-def low (m : ℕ) (t : ℝ) :=
-  ∑ j ∈ range m, 24 * (fall j : ℝ) * ramp (edge j) (edge (j+1)) t
+theorem edge_le (hw : 0 < w) (j : ℕ) : edge w j ≤ edge w (j+1) := by
+  rw [edge_succ]; linarith
 
-theorem low_end {m : ℕ} {t : ℝ} (ht : edge m ≤ t) : low m t = 0 := by
+def low (w : ℝ) (m : ℕ) (t : ℝ) :=
+  ∑ j ∈ range m, fall j * ramp (edge w j) (edge w (j+1)) t
+
+theorem low_end (hw : 0 < w) {m : ℕ} (ht : edge w m ≤ t) : low w m t = 0 := by
   apply sum_eq_zero
   intro j hj
-  have h : edge (j+1) ≤ t := by
+  have h : edge w (j+1) ≤ t := by
     refine le_trans ?_ ht
     unfold edge
     gcongr
     exact mem_range.mp hj
-  have h' := (edge_le j).trans h
+  have h' := (edge_le hw j).trans h
   simp [ramp, max_eq_right (sub_nonpos.mpr h), max_eq_right (sub_nonpos.mpr h')]
 
-theorem low_eval {t : ℝ} (ht : 0 ≤ t) (m : ℕ) (hm : m ≤ 12) (he : t ≤ edge m) :
-    low m t = kernel t - knot m := by
+theorem low_eval (hw : 0 < w) (ht : 0 ≤ t) (m : ℕ) (hm : m ≤ 47) (he : t ≤ edge w m) :
+    low w m t = w * (kernel (t/w) - value m) := by
   induction m with
   | zero =>
-    have ht' : t = 0 := by simpa [edge] using le_antisymm he (by simpa [edge] using ht)
-    rw [ht', kernel_zero, show knot 0 = 573 by decide]
-    norm_num [low]
+    have ht' : t = 0 := le_antisymm (by simpa [edge] using he) ht
+    simp [ht',kernel_zero,value_zero,low]
   | succ j ih =>
-    rw [low, sum_range_succ]
-    change low j t + _ = _
+    rw [low,sum_range_succ]
+    change low w j t + _ = _
     rw [edge_succ] at he ⊢
-    rcases le_total t (edge j) with h|h
-    · rw [ih (by omega) h, ramp, max_eq_left (by linarith : 0 ≤ edge j + 1/24 - t),
-        max_eq_left (sub_nonneg.mpr h), fall, Int.cast_sub]
+    rcases le_total t (edge w j) with h|h
+    · rw [ih (by omega) h,ramp,max_eq_left (by linarith : 0 ≤ edge w j + w - t),
+        max_eq_left (sub_nonneg.mpr h),fall]
       ring
-    · rw [low_end h, ramp, max_eq_left (by linarith : 0 ≤ edge j + 1/24 - t),
-        max_eq_right (sub_nonpos.mpr h), fall, Int.cast_sub]
+    · rw [low_end hw h,ramp,max_eq_left (by linarith : 0 ≤ edge w j + w - t),
+        max_eq_right (sub_nonpos.mpr h),fall]
       unfold edge at *
-      rw [kernel_interp (by omega : j < 36) (by linarith) (by linarith)]
+      rw [kernel_interp (by omega : j < 189) ((le_div_iff₀ hw).mpr h)
+        ((div_le_iff₀ hw).mpr (by linarith))]
+      field_simp
       ring
 
-/-- Summation by parts for the test function. Integrate the cumulative
-count against the negative slopes and add the jump at G. -/
-def transform (G : ℝ) (F : ℝ → ℝ) :=
-  (∑ j ∈ range 12, 24 * (fall j : ℝ) * ∫ u in edge j..edge (j+1), F u) +
-    4176 * ((G-1/2)*F G - ∫ u in (1/2)..G, F u)
+/-- Integrate the cumulative count against negative slopes, with one jump at G. -/
+def transform (w G : ℝ) (F : ℝ → ℝ) :=
+  (∑ j ∈ range 47, fall j * ∫ u in edge w j..edge w (j+1), F u) +
+    ((G-47*w)*F G - ∫ u in (47*w)..G, F u)
 
-theorem test_eq {G : ℝ} (hG : 3/2 ≤ G) {t : ℝ} (ht : 0 ≤ t) :
-    test G t = transform G (step t) := by
+theorem test_eq (hw : 0 < w) (hG : 125*w ≤ G) (ht : 0 ≤ t) :
+    probe w G t = transform w G (step t) := by
   unfold transform
-  simp_rw [step_area (edge_le _) t, step_area (by linarith : 1/2 ≤ G) t]
-  change test G t = low 12 t + _
-  have e : edge 12 = 1/2 := by norm_num [edge]
-  by_cases hb : t ≤ 1/2
-  · rw [low_eval ht _ le_rfl (e.symm ▸ hb), show knot 12 = 0 by decide, test,
-      ite_eq_left hb, step, ite_eq_left (by linarith : t ≤ G), ramp,
-      max_eq_left (by linarith : 0 ≤ G-t), max_eq_left (sub_nonneg.mpr hb)]
-    push_cast
+  simp_rw [step_area (edge_le hw _) t,step_area (by linarith : 47*w ≤ G) t]
+  change probe w G t = low w 47 t + _
+  have e : edge w 47 = 47*w := by norm_num [edge]
+  by_cases hb : t ≤ 47*w
+  · rw [low_eval hw ht _ le_rfl (by rw [e]; exact hb),value_break,probe,test,
+      ite_eq_left ((div_le_iff₀ hw).mpr hb),step,ite_eq_left (by linarith : t ≤ G),ramp,
+      max_eq_left (by linarith : 0 ≤ G-t),max_eq_left (sub_nonneg.mpr hb)]
     ring
-  rw [low_end (by rw [e]; linarith), test, ite_eq_right hb, step, ramp,
-    max_eq_right (by linarith : 1/2-t ≤ 0)]
-  split
-  · rw [max_eq_left (by linarith : 0 ≤ G-t)]
+  rw [low_end hw (by rw [e]; linarith),probe,test,ite_eq_right (mt (div_le_iff₀ hw).mp hb),
+    step,ramp,max_eq_right (by linarith : 47*w-t ≤ 0)]
+  by_cases h : t ≤ G
+  · rw [ite_eq_left h,ite_eq_left (div_le_div_of_nonneg_right h hw.le),
+      max_eq_left (by linarith : 0 ≤ G-t),mul_sub,mul_div_cancel₀ _ hw.ne']
     ring
-  · rw [max_eq_right (by linarith : G-t ≤ 0)]
+  · rw [ite_eq_right h,ite_eq_right (mt (div_le_div_iff_of_pos_right hw).mp h),
+      max_eq_right (by linarith : G-t ≤ 0)]
     ring
 
-def area (G : ℝ) := -2023/48 + 4176*(G-1/2)^2/2
+def area (w G : ℝ) := moment*w^2/2 + (G-47*w)^2/2
 
-theorem transform_id (G : ℝ) : transform G id = area G := by
-  have he (j : ℕ) : 24 * (fall j : ℝ) * ((edge (j+1)^2 - edge j^2)/2) =
-      (fall j : ℝ) * (2*(j : ℝ)+1) / 48 := by
-    rw [edge_succ, edge]
+theorem transform_id (w G : ℝ) : transform w G id = area w G := by
+  have he (j : ℕ) : fall j * ((edge w (j+1)^2 - edge w j^2)/2) =
+      fall j * (2*(j : ℝ)+1) * w^2 / 2 := by
+    rw [edge_succ,edge]
     ring
-  simp only [transform, id_eq, integral_id, he, ← sum_div, kernel_area, area]
+  simp only [transform,id_eq,integral_id,he,← sum_div,← sum_mul,kernel_area,area]
   ring
 
 end

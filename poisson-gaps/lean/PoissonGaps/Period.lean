@@ -1,11 +1,13 @@
 module
 
-public import PoissonGaps.Finite
+public import PoissonGaps.Scale
 
 @[expose] public section
 open Finset
 namespace PoissonGaps
 noncomputable section
+
+def circleWidth : ℝ := 380037/31250000
 
 def forward (k : ℕ) :=
   ((range k) ×ˢ (range (2*k))).filter (fun p ↦ p.1 < p.2 ∧ p.2 < p.1+k)
@@ -18,22 +20,22 @@ def forward (k : ℕ) :=
 variable {x : ℕ → ℝ} {L G : ℝ} {k : ℕ}
 
 def cycleTest (x : ℕ → ℝ) (G : ℝ) (k : ℕ) :=
-  ∑ p ∈ forward k, test G (x p.2-x p.1)
+  ∑ p ∈ forward k, probe circleWidth G (x p.2-x p.1)
 
 def lineTest (x : ℕ → ℝ) (G : ℝ) (n : ℕ) :=
-  ∑ p ∈ pairs (n+1), test G (x p.2-x p.1)
+  ∑ p ∈ pairs (n+1), probe circleWidth G (x p.2-x p.1)
 
 def bill (x : ℕ → ℝ) (G : ℝ) (n : ℕ) :=
-  ∑ i ∈ range n, debit G (gap x i)
+  ∑ i ∈ range n, price circleWidth G (gap x i)
 
 theorem first_period (h : StrictMono x) (hp : ∀ i, x (i+k) = x i+L)
-    (hg : 3/2 ≤ G) (hl : G < L) {n : ℕ} (hn : k ≤ n) :
+    (hg : 125*circleWidth ≤ G) (hl : G < L) {n : ℕ} (hn : k ≤ n) :
     cycleTest x G k = ∑ i ∈ range k, ∑ j ∈ range (k+(n+1)),
-      if i < j then test G (x j-x i) else 0 := by
+      if i < j then probe circleWidth G (x j-x i) else 0 := by
   unfold cycleTest
-  rw [← sum_product' (f := fun i j ↦ if i < j then test G (x j-x i) else 0)]
+  rw [← sum_product' (f := fun i j ↦ if i < j then probe circleWidth G (x j-x i) else 0)]
   change _ = ∑ p ∈ (range k) ×ˢ (range (k+(n+1))),
-    if p.1 < p.2 then test G (x p.2-x p.1) else 0
+    if p.1 < p.2 then probe circleWidth G (x p.2-x p.1) else 0
   rw [← sum_filter]
   apply sum_subset
   · intro p
@@ -41,15 +43,15 @@ theorem first_period (h : StrictMono x) (hp : ∀ i, x (i+k) = x i+L)
     omega
   · intro p ha hb
     simp only [mem_forward, mem_filter, mem_product, mem_range] at ha hb
-    apply test_off hg
+    apply probe_off (by norm_num [circleWidth]) hg
     linarith [h.monotone (show p.1+k ≤ p.2 by omega), hp p.1]
 
 theorem period_step (h : StrictMono x) (hp : ∀ i, x (i+k) = x i+L)
-    (hg : 3/2 ≤ G) (hl : G < L) {n : ℕ} (hn : k ≤ n) :
+    (hg : 125*circleWidth ≤ G) (hl : G < L) {n : ℕ} (hn : k ≤ n) :
     lineTest x G (k+n) = cycleTest x G k + lineTest x G n := by
   unfold lineTest
-  rw [Nat.add_assoc, sum_pairs _ (fun i j ↦ test G (x j-x i)), sum_range_add,
-    ← first_period h hp hg hl hn, sum_pairs _ (fun i j ↦ test G (x j-x i))]
+  rw [Nat.add_assoc, sum_pairs _ (fun i j ↦ probe circleWidth G (x j-x i)), sum_range_add,
+    ← first_period h hp hg hl hn, sum_pairs _ (fun i j ↦ probe circleWidth G (x j-x i))]
   congr 1
   refine sum_congr rfl fun i _ ↦ ?_
   rw [sum_range_add, sum_eq_zero (s := range k), zero_add]
@@ -71,7 +73,7 @@ theorem bill_step (hp : ∀ i, x (i+k) = x i+L) (n : ℕ) :
 /-- Repeating the list changes the excess by a fixed amount per period.
 A negative change contradicts nonnegativity on a sufficiently long line. -/
 theorem periodic_bound (h : StrictMono x) (hp : ∀ i, x (i+k) = x i+L)
-    (hg : 3/2 ≤ G) (hl : G < L) : bill x G k ≤ cycleTest x G k := by
+    (hg : 125*circleWidth ≤ G) (hl : G < L) : bill x G k ≤ cycleTest x G k := by
   let E (n : ℕ) := lineTest x G n - bill x G n
   have he (m : ℕ) : E ((m+1)*k) = E k + m*(cycleTest x G k - bill x G k) := by
     induction m with
@@ -85,7 +87,7 @@ theorem periodic_bound (h : StrictMono x) (hp : ∀ i, x (i+k) = x i+L)
   by_contra! hb
   obtain ⟨m,hm⟩ := exists_nat_gt (E k / (bill x G k - cycleTest x G k))
   have ht := (div_lt_iff₀ (sub_pos.mpr hb)).mp hm
-  have hn : 0 ≤ E ((m+1)*k) := sub_nonneg.mpr (finite_bound h hg _)
+  have hn : 0 ≤ E ((m+1)*k) := sub_nonneg.mpr (scaled_bound h (by norm_num [circleWidth]) hg _)
   rw [he] at hn
   linarith
 

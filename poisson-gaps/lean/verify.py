@@ -45,7 +45,7 @@ def project():
         code = file.read_text()
         challenge = file.name == "Challenge.lean"
         lengths.append(len(code.splitlines()))
-        ensure(code.startswith("module\n") and lengths[-1] <= (220 if challenge else 400), file)
+        ensure(code.startswith("module\n") and lengths[-1] <= (300 if challenge else 400), file)
         if challenge:
             imports = re.findall(r"^(?:public )?import (.+)$", code, re.M)
             ensure(imports and all(s.startswith("Mathlib.") for s in imports), "Challenge imports")
@@ -53,7 +53,7 @@ def project():
             ensure(["PoissonGaps." + h.split()[0] for h in heads] == names, "Challenge coverage")
             ensure(all(h.count(":= by\n  sorry\n") == 1 for h in heads), "Challenge holes")
             code = code.replace(":= by\n  sorry\n", "")
-        ensure(not re.search(r"\b(sorry|admit|axiom|native_decide|unsafe|implemented_by)\b", code), file)
+        ensure(not re.search(r"\b(sorry|admit|axiom|native_decide|unsafe|implemented_by|extern)\b", code), file)
     challenge_lines = len(Path("Challenge.lean").read_text().splitlines())
     print(f"{len(files)} Lean files, {sum(lengths)} lines, longest {max(lengths)}, "
           f"Challenge {challenge_lines}")
@@ -120,7 +120,7 @@ def main():
         ensure(axioms.splitlines() == [
             f"'{n}' depends on axioms: [{', '.join(AXIOMS)}]" for n in names
         ], "Axiom audit")
-        extended = roots.read_text().splitlines()
+        extended = sorted(set(roots.read_text().splitlines()))
         ensure(set(names) < set(extended), "Extended theorem coverage")
         replay(temp, names)
         replay(temp, extended)

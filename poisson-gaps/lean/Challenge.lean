@@ -44,7 +44,21 @@ def tail (x : ℕ → ℝ) (T : ℝ) (n : ℕ) :=
 def frequency (x : ℕ → ℝ) (G : ℝ) (n : ℕ) :=
   (∑ i ∈ range n, if G < gap x i then (1 : ℝ) else 0) / (n + 1 : ℝ)
 
-def threshold : ℝ := 1/2 + Real.sqrt (1 + 2023/100224)
+/-- Width of a mesh cell for the sequence bound. -/
+def meshWidth : ℝ := 30403247 / 2500000000
+
+/-- Negative integral of the inner kernel in mesh units. -/
+def gain : ℝ :=
+  4896826549288930661258554473371211114091453407 /
+  33709591772181140349752654465382941414391808
+
+def threshold : ℝ :=
+  47*meshWidth + Real.sqrt (2*(1-47*meshWidth + gain*meshWidth^2))
+
+/-- Infimum of the gap limsup over all admissible sequences, in the extended reals. -/
+def nu : EReal :=
+  sInf {L | ∃ x : ℕ → ℝ, UnitSpacing x ∧ PoissonPairs x ∧
+    L = limsup (fun i ↦ (gap x i : EReal)) atTop}
 
 /-- Every nonzero residue has a unique ordered representation. -/
 def PerfectDifferences {v : ℕ} (A : Finset (ZMod v)) : Prop :=
@@ -60,7 +74,14 @@ theorem poisson_gap {x : ℕ → ℝ} (hx : UnitSpacing x) (hp : PoissonPairs x)
     (threshold : EReal) ≤ limsup (fun i ↦ (gap x i : EReal)) atTop := by
   sorry
 
-theorem threshold_numeric : 151004/100000 < threshold := by
+theorem threshold_numeric : 30403247/20000000 < threshold := by
+  sorry
+
+theorem poisson_gap_numeric {x : ℕ → ℝ} (hx : UnitSpacing x) (hp : PoissonPairs x) :
+    ((30403247/20000000 : ℝ) : EReal) < limsup (fun i ↦ (gap x i : EReal)) atTop := by
+  sorry
+
+theorem nu_numeric : ((30403247/20000000 : ℝ) : EReal) < nu := by
   sorry
 
 theorem arbitrarily_late {x : ℕ → ℝ} (hx : UnitSpacing x) (hp : PoissonPairs x)
@@ -68,26 +89,39 @@ theorem arbitrarily_late {x : ℕ → ℝ} (hx : UnitSpacing x) (hp : PoissonPai
   sorry
 
 theorem long_gap_mass {x : ℕ → ℝ} (hx : UnitSpacing x) (hp : PoissonPairs x)
-    {G : ℝ} (hg : 3/2 ≤ G) :
-    1/2 - (G-1/2)^2/2 + 2023/(48*4176) ≤ liminf (longMass x G) atTop := by
+    {w G : ℝ} (hw : 1/2 ≤ 47*w) (hg : 125*w ≤ G) :
+    1-47*w - (G-47*w)^2/2 + gain*w^2 ≤ liminf (longMass x G) atTop := by
   sorry
 
 theorem mass_at_151 {x : ℕ → ℝ} (hx : UnitSpacing x) (hp : PoissonPairs x) :
-    1/25000 < liminf (longMass x (151/100)) atTop := by
+    95/10000 < liminf (longMass x (151/100)) atTop := by
+  sorry
+
+theorem mass_at_152016235 {x : ℕ → ℝ} (hx : UnitSpacing x) (hp : PoissonPairs x) :
+    59/10^10 < liminf (longMass x (30403247/20000000)) atTop := by
   sorry
 
 theorem cs_tail {x : ℕ → ℝ} (hx : UnitSpacing x) (hp : PoissonPairs x)
     {T : ℝ} (ht : 0 < T) : limsup (tail x T) atTop ≤ 1/(1+T) := by
   sorry
 
+theorem frequency_bound {x : ℕ → ℝ} (hx : UnitSpacing x) (hp : PoissonPairs x)
+    {w G T : ℝ} (hw : 1/2 ≤ 47*w) (hg : 125*w ≤ G) (ht : 1/2 < T) :
+    (1-47*w - (G-47*w)^2/2 + gain*w^2 - 1/(1+T))/(T-1/2) ≤
+      liminf (frequency x G) atTop := by
+  sorry
+
+theorem frequency_at_151 {x : ℕ → ℝ} (hx : UnitSpacing x) (hp : PoissonPairs x) :
+    1/45000 < liminf (frequency x (151/100)) atTop := by
+  sorry
+
 theorem positive_frequency {x : ℕ → ℝ} (hx : UnitSpacing x) (hp : PoissonPairs x) :
-    4/10^10 < (1/25000 - 1/50001)/(50000-1/2 : ℝ) ∧
-      (1/25000 - 1/50001)/(50000-1/2) < liminf (frequency x (151/100)) atTop := by
+    87/10^19 < liminf (frequency x (30403247/20000000)) atTop := by
   sorry
 
 theorem perfect_difference_gap {k : ℕ} {A : Finset (ZMod (k*k-k+1))}
     (hk : 100000 ≤ k) (ha : A.card = k) (hp : PerfectDifferences A) :
-    ∃ a d, CyclicGap A a d ∧ 151*k < 100*d := by
+    ∃ a d, CyclicGap A a d ∧ 380037*k < 250000*d := by
   sorry
 
 theorem interval_conventions (x : ℕ → ℝ) : PoissonPairs x ↔

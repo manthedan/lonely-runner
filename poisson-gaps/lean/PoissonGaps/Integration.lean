@@ -7,47 +7,6 @@ open Finset MeasureTheory Filter Topology
 namespace PoissonGaps
 noncomputable section
 
-theorem tent_area {a : ℝ} (ha : 0 ≤ a) (hb : a ≤ 1/2) :
-    (∫ t in (0 : ℝ)..(1/2), max (a-t) 0) = a^2/2 := by
-  have hc : Continuous (fun t : ℝ ↦ max (a-t) 0) := by fun_prop
-  rw [← intervalIntegral.integral_add_adjacent_intervals
-    (hc.intervalIntegrable 0 a) (hc.intervalIntegrable a (1/2))]
-  have e : (∫ t in (0 : ℝ)..a, max (a-t) 0) = ∫ t in (0 : ℝ)..a, a-t := by
-    apply intervalIntegral.integral_congr
-    rw [Set.uIcc_of_le ha]
-    exact fun t ht ↦ max_eq_left (sub_nonneg.mpr ht.2)
-  have f : (∫ t in a..(1/2), max (a-t) 0) = ∫ _ in a..(1/2), (0 : ℝ) := by
-    apply intervalIntegral.integral_congr
-    rw [Set.uIcc_of_le hb]
-    exact fun t ht ↦ max_eq_right (sub_nonpos.mpr ht.1)
-  rw [e, f, intervalIntegral.integral_sub (g := fun t ↦ t) intervalIntegrable_const
-    (continuous_id.intervalIntegrable ..), integral_id, intervalIntegral.integral_const,
-    intervalIntegral.integral_const, smul_eq_mul, smul_eq_mul]
-  ring
-
-theorem kernel_integral : (∫ t in (0 : ℝ)..(1/2), kernel t) = -2023/48 := by
-  have e : Set.EqOn kernel (low 12) (Set.uIcc 0 (1/2)) := by
-    rw [Set.uIcc_of_le (by norm_num : (0 : ℝ) ≤ 1/2)]
-    intro t ht
-    rw [low_eval ht.1 12 le_rfl (by norm_num [edge]; exact ht.2), show knot 12 = 0 by decide]
-    simp
-  have hc (a : ℝ) : Continuous (fun t : ℝ ↦ max (a-t) 0) := by fun_prop
-  have hr (j : ℕ) : Continuous (fun t ↦ 24 * (fall j : ℝ) * ramp (edge j) (edge (j+1)) t) :=
-    continuous_const.mul ((hc _).sub (hc _))
-  rw [intervalIntegral.integral_congr e]
-  unfold low
-  rw [intervalIntegral.integral_finsetSum (fun j _ ↦ (hr j).intervalIntegrable ..),
-    ← kernel_area, sum_div]
-  refine sum_congr rfl fun j hj ↦ ?_
-  have h : (j : ℝ)+1 ≤ 12 := by exact_mod_cast mem_range.mp hj
-  rw [intervalIntegral.integral_const_mul]
-  unfold ramp
-  rw [intervalIntegral.integral_sub ((hc _).intervalIntegrable ..)
-    ((hc _).intervalIntegrable ..), edge_succ]
-  unfold edge
-  rw [tent_area (by positivity) (by linarith), tent_area (by positivity) (by linarith)]
-  ring
-
 variable {ι : Type} (S : Finset ι) (d : ι → ℝ)
 
 def countTo (u : ℝ) := ∑ i ∈ S, step (d i) u
@@ -62,16 +21,16 @@ theorem count_integral (a b : ℝ) :
     (∫ u in a..b, countTo S d u) = ∑ i ∈ S, ∫ u in a..b, step (d i) u :=
   intervalIntegral.integral_finsetSum fun i _ ↦ (step_mono (d i)).intervalIntegrable
 
-theorem test_sum {G : ℝ} (hG : 3/2 ≤ G) (hd : ∀ i ∈ S, 0 ≤ d i) :
-    (∑ i ∈ S, test G (d i)) = transform G (countTo S d) := by
-  rw [sum_congr rfl (fun i hi ↦ test_eq hG (hd i hi))]
+theorem test_sum {w G : ℝ} (hw : 0 < w) (hG : 125*w ≤ G) (hd : ∀ i ∈ S, 0 ≤ d i) :
+    (∑ i ∈ S, probe w G (d i)) = transform w G (countTo S d) := by
+  rw [sum_congr rfl (fun i hi ↦ test_eq hw hG (hd i hi))]
   unfold transform
-  rw [sum_add_distrib, sum_comm, ← mul_sum, sum_sub_distrib, ← mul_sum]
+  rw [sum_add_distrib, sum_comm, sum_sub_distrib, ← mul_sum]
   simp_rw [count_integral, mul_sum]
   rw [countTo, mul_sum]
 
-theorem transform_scale (G c : ℝ) (F : ℝ → ℝ) :
-    transform G (fun u ↦ F u / c) = transform G F / c := by
+theorem transform_scale (w G c : ℝ) (F : ℝ → ℝ) :
+    transform w G (fun u ↦ F u / c) = transform w G F / c := by
   simp only [transform, intervalIntegral.integral_div, ← mul_div_assoc,
     ← sub_div, ← sum_div, ← add_div]
 
@@ -98,15 +57,15 @@ theorem integral_limit (F : ℕ → ℝ → ℝ) (hm : ∀ n, Monotone (F n))
 theorem transform_limit (F : ℕ → ℝ → ℝ) (hm : ∀ n, Monotone (F n))
     (hp : ∀ n u, 0 ≤ F n u)
     (hl : ∀ u : ℝ, 0 ≤ u → Tendsto (fun n ↦ F n u) atTop (𝓝 u))
-    {G : ℝ} (hG : 3/2 ≤ G) :
-    Tendsto (fun n ↦ transform G (F n)) atTop (𝓝 (area G)) := by
+    {w G : ℝ} (hw : 0 < w) (hG : 125*w ≤ G) :
+    Tendsto (fun n ↦ transform w G (F n)) atTop (𝓝 (area w G)) := by
   rw [← transform_id]
   unfold transform
   apply Tendsto.add
   · exact tendsto_finsetSum _ fun j _ ↦ (integral_limit F hm hp hl
-      (by unfold edge; positivity) (edge_le j)).const_mul _
+      (by unfold edge; positivity) (edge_le hw j)).const_mul _
   · exact (((hl G (by linarith)).const_mul _).sub
-      (integral_limit F hm hp hl (by norm_num) (by linarith))).const_mul _
+      (integral_limit F hm hp hl (by positivity) (by linarith)))
 
 end
 end PoissonGaps

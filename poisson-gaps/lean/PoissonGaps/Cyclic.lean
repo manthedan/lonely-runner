@@ -29,7 +29,7 @@ theorem scaled_period (hp : Lifted k y) (i : ℕ) :
   rw [scaled, scaled, hp.2.1, Nat.cast_add, add_div]
 
 theorem cyclic_sum (hp : Lifted k y) (G : ℝ) :
-    cycleTest (scaled k y) G k = ∑ d ∈ Ico 1 (k*k-k+1), test G (grid k d) := by
+    cycleTest (scaled k y) G k = ∑ d ∈ Ico 1 (k*k-k+1), probe circleWidth G (grid k d) := by
   let f (p : ℕ × ℕ) := y p.2 - y p.1
   have hf (p : ℕ × ℕ) (hm : p ∈ forward k) :
       0 < f p ∧ f p < k*k-k+1 ∧ y p.2 = y p.1 + f p := by
@@ -57,42 +57,43 @@ theorem cyclic_sum (hp : Lifted k y) (G : ℝ) :
     rw [scaled, scaled, grid, ← sub_div, ← Nat.cast_sub (hp.1 (mem_forward.mp hm).2.1).le]
 
 theorem cyclic_bill (hp : Lifted k y)
-    (hb : ∀ i < k, gap (scaled k y) i ≤ 151/100) :
-    bill (scaled k y) (151/100) k =
-      4176 * (((k*k-k+1 : ℕ) : ℝ)/k - k/2) := by
-  have he : ∀ i ∈ range k, debit (151/100) (gap (scaled k y) i) =
-      4176 * (gap (scaled k y) i - 1/2) := by
+    (hb : ∀ i < k, gap (scaled k y) i ≤ 380037/250000) :
+    bill (scaled k y) (380037/250000) k =
+      ((k*k-k+1 : ℕ) : ℝ)/k - k*(47*circleWidth) := by
+  have he : ∀ i ∈ range k, price circleWidth (380037/250000) (gap (scaled k y) i) =
+      gap (scaled k y) i - 47*circleWidth := by
     intro i hi
-    rw [debit, ite_eq_left (hb i (mem_range.mp hi))]
-  rw [bill, sum_congr rfl he, ← mul_sum, sum_sub_distrib, sum_const, card_range, nsmul_eq_mul]
+    rw [price, ite_eq_left (hb i (mem_range.mp hi))]
+  rw [bill, sum_congr rfl he, sum_sub_distrib, sum_const, card_range, nsmul_eq_mul]
   unfold gap
   rw [sum_range_sub, show scaled k y k = scaled k y 0 + ((k*k-k+1 : ℕ) : ℝ)/k by
     simpa using scaled_period hp 0]
   ring
 
 theorem cycle_gap (hk : 100000 ≤ k) (hp : Lifted k y) :
-    ∃ i < k, 151*k < 100*(y (i+1)-y i) := by
+    ∃ i < k, 380037*k < 250000*(y (i+1)-y i) := by
   have h0 : 0 < k := by omega
   have hr : (100000:ℝ) ≤ k := by exact_mod_cast hk
   have hk' : (0:ℝ) < k := by positivity
   have he : ((k*k-k+1 : ℕ) : ℝ) = (k:ℝ)*k - k + 1 := by
     rw [Nat.cast_add, Nat.cast_sub (Nat.le_mul_of_pos_right k h0), Nat.cast_mul, Nat.cast_one]
-  have hv : (k:ℝ)*(151/100) < ((k*k-k+1 : ℕ) : ℝ) := by
+  have hv : (k:ℝ)*(380037/250000) < ((k*k-k+1 : ℕ) : ℝ) := by
     rw [he]
     linarith [mul_le_mul_of_nonneg_right hr hk'.le]
-  have hl : (151:ℝ)/100 < ((k*k-k+1 : ℕ) : ℝ)/k :=
+  have hl : (380037:ℝ)/250000 < ((k*k-k+1 : ℕ) : ℝ)/k :=
     (lt_div_iff₀ hk').mpr (by linarith)
   by_contra! hn
-  have hb (i : ℕ) (hi : i < k) : gap (scaled k y) i ≤ 151/100 := by
-    have h : (100:ℝ) * ((y (i+1):ℝ) - y i) ≤ 151*k := by
+  have hb (i : ℕ) (hi : i < k) : gap (scaled k y) i ≤ 380037/250000 := by
+    have h : (250000:ℝ) * ((y (i+1):ℝ) - y i) ≤ 380037*k := by
       rw [← Nat.cast_sub (hp.1 (Nat.lt_succ_self i)).le]
       exact_mod_cast hn i hi
     rw [gap, scaled, scaled, ← sub_div]
     exact (div_le_iff₀ hk').mpr (by linarith)
-  have ha := periodic_bound (scaled_mono hp h0) (scaled_period hp) (by norm_num) hl
+  have ha := periodic_bound (scaled_mono hp h0) (scaled_period hp) (by norm_num [circleWidth]) hl
   rw [cyclic_bill hp hb, cyclic_sum hp] at ha
-  have hc := ha.trans (grid_bound h0 hv)
-  rw [he, area] at hc
+  have hc := ha.trans (grid_bound (by norm_num [circleWidth]) (by norm_num [circleWidth]) hr hv)
+  rw [he,area] at hc
+  norm_num [circleWidth,peak,moment] at hc
   have hd : (k:ℝ)-1 ≤ ((k:ℝ)*k-k+1)/k := (le_div_iff₀ hk').mpr (by linarith)
   linarith only [hc,hd,hr]
 

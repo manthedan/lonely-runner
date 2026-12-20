@@ -1,140 +1,196 @@
 # Large gaps under Poisson pair correlations
 
-For every strictly increasing sequence of positive reals with mean spacing
-one and ordered Poisson pair correlations, Lean proves
+For a strictly increasing sequence of positive reals with mean spacing one
+and ordered Poisson pair correlations, let $g_i=x_{i+1}-x_i$. Lean proves
 
 ```math
-1.51004 < \frac12+\sqrt{1+\frac{2023}{100224}}
-\ \le\ \limsup_{i\to\infty}(x_{i+1}-x_i).
+1.52016235 < \theta \le \nu \le \limsup_{i\to\infty} g_i,
+\qquad
+\theta = 47h + \sqrt{2(1-47h+Ch^2)}.
 ```
 
-This improves the $3/2+10^{-9}$ bound of
-[Altman and Chase](https://arxiv.org/abs/2210.17466).
-Gaps above $1.51$ also have lower frequency greater than $4\cdot10^{-10}$.
-For a cyclic perfect difference set of size $k\ge100000$ in
-$\mathbb Z/(k^2-k+1)$, some cyclic gap exceeds $1.51k$.
+Here $\nu$ is the infimum of these gap limsups over all such sequences.
+The same $\theta$ works for every sequence, so taking the infimum preserves
+the strict improvement over $1.52016235$. Gaps above this cutoff have
+lower frequency greater than $8.7\cdot10^{-18}$.
 
-The nine unconditional results in [Solution.lean](Solution.lean) formalize
-[the lower bound](https://github.com/manthedan/lonely-runner/blob/e4b151d79e15347245a821ada9ef32e9377e03df/poisson-gaps/lower.md)
-and [the cyclic application](https://github.com/manthedan/lonely-runner/blob/e4b151d79e15347245a821ada9ef32e9377e03df/poisson-gaps/applications.md).
-The analytic results apply to each sequence individually. They require no
-existence or computability result about an optimum.
+For a cyclic perfect difference set of size $k\ge100000$ modulo
+$k^2-k+1$, some consecutive step $d$ satisfies
+$250000d>380037k$, or equivalently **$d>1.520148k$**.
 
-## Reading the statements
+[Challenge.lean](Challenge.lean) gives the statements using Mathlib alone.
+[Solution.lean](Solution.lean) proves all fourteen results. The package
+includes the complete integer certificate.
 
-`UnitSpacing x` means that every term is positive, the sequence is
-strictly increasing and $x_n/n\to1$ in one-based notation. Lean counts from
-zero, so it writes $x(i)/(i+1)\to1$. The gap `gap x i` is $x(i+1)-x(i)$.
-The limsup is the limit of the suprema of all tails of this gap sequence.
-It lives in the extended reals to allow $+\infty$. The radical in the
-display is `threshold`.
+## Definitions and conventions
 
-For a set $S$ of real numbers, `pairRate x S n` counts the ordered pairs
-$i,j<n$ with $i\ne j$ and $x(j)-x(i)\in S$, divided by $n$.
-`PoissonPairs x` requires this rate to tend to $b-a$ on every $(a,b]$ with
-$a\le b$. The equivalent version in `interval_conventions` allows any set
-between $(a,b)$ and $[a,b]$. This includes either choice at each endpoint,
-signed intervals, singletons and intervals starting at zero. Arbitrarily
-short positive differences count.
+* `UnitSpacing x` means that every term is positive, $x$ is strictly
+  increasing and $x(i)/(i+1)\to1$. Lean indexes the first point by zero.
+  `gap x i` is $x(i+1)-x(i)$.
+* `pairRate x S n` counts ordered pairs $i,j<n$ with $i\ne j$ and
+  $x(j)-x(i)\in S$, divided by $n$. `PoissonPairs x` says this rate tends
+  to $b-a$ for every $(a,b]$ with $a\le b$. The interval can be signed
+  or touch zero. Arbitrarily small nonzero differences count.
+* `nu` takes the infimum described above. Each limsup is the limit of
+  suprema over successive tails of the gap sequence. Extended reals allow
+  unbounded gaps.
+* `meshWidth` is $h=30403247/2500000000$, so $125h=1.52016235$ exactly.
+  `gain` is $C$, the negative integral of the interpolated kernel on
+  $[0,47]$ in mesh units. `threshold` is the radical $\theta$ above.
 
-The following quantities use the first $n$ gaps, hence $n+1$ points.
-Each sum is divided by $n+1$. Write $g_i=x(i+1)-x(i)$.
+```math
+C = \frac{4896826549288930661258554473371211114091453407}
+         {33709591772181140349752654465382941414391808}.
+```
 
-* `longMass x G n` sums $g_i-1/2$ over the gaps strictly above $G$.
-* `tail x T n` sums the excess $\max(g_i-T,0)$ over all gaps.
-* `frequency x G n` counts gaps strictly above $G$.
+The following statistics use the first $n$ gaps and divide by the number
+of points, $n+1$. Strict cutoffs exclude equality.
 
-A cyclic perfect difference set is a set $A$ of $k$ residues modulo
-$v=k^2-k+1$ such that every nonzero residue occurs exactly once as $b-a$
-for an ordered pair in $A^2$ (`PerfectDifferences A`). A cyclic gap
-`CyclicGap A a d` starts at $a\in A$, ends at $a+d\in A$ and has no
-point of $A$ at steps $1,\ldots,d-1$. The step $d$ is a positive integer
-at most $v$. All additions of steps to residues wrap modulo $v$.
+| Definition | Numerator |
+| --- | --- |
+| `longMass x G n` | Sum of $g_i-1/2$ over $g_i>G$ |
+| `tail x T n` | Sum of $\max(g_i-T,0)$ over all gaps |
+| `frequency x G n` | Number of gaps with $g_i>G$ |
+
+`PerfectDifferences A` means every nonzero residue occurs exactly once as
+$b-a$ for an ordered pair in $A^2$. In `CyclicGap A a d`, the start $a$
+and end $a+d$ belong to $A$, and none of $a+1,\ldots,a+d-1$ do. The
+integer step is positive and at most the modulus. Addition wraps around.
 
 ## Theorems in `PoissonGaps`
 
+For any cell width $w$ with $47w\ge1/2$ and cutoff $G\ge125w$, write
+
+```math
+M(w,G)=1-47w-\tfrac12(G-47w)^2+Cw^2.
+```
+
 | Declaration | Conclusion |
 | --- | --- |
-| `poisson_gap` | Gap limsup at least the exact threshold |
-| `threshold_numeric` | Threshold strictly above $151004/100000$ |
-| `arbitrarily_late` | For any smaller cutoff and any starting index, some later or current gap exceeds the cutoff |
-| `long_gap_mass` | For $G\ge3/2$, lower limiting mass at least $1/2-(G-1/2)^2/2+2023/(48\cdot4176)$ |
-| `mass_at_151` | Lower limiting mass above $1/25000$ at $G=1.51$ |
-| `cs_tail` | Upper limiting excess at most $1/(1+T)$ for every $T>0$ |
-| `positive_frequency` | At $G=1.51$, lower frequency exceeds $(1/25000-1/50001)/(50000-1/2)>4\cdot10^{-10}$ |
-| `perfect_difference_gap` | A cyclic step $d$ with $100d>151k$ for $k\ge100000$ |
-| `interval_conventions` | Half-open and arbitrary bounded interval laws are equivalent |
+| `poisson_gap` | Each gap limsup is at least $\theta$ |
+| `threshold_numeric` | $1.52016235<\theta$ |
+| `poisson_gap_numeric` | Each gap limsup exceeds $1.52016235$ |
+| `nu_numeric` | $\nu>1.52016235$ |
+| `arbitrarily_late` | For every $G<\theta$ and index $N$, some $i\ge N$ has $g_i>G$ |
+| `long_gap_mass` | Lower limiting mass is at least $M(w,G)$ |
+| `mass_at_151` | At $G=1.51$ the lower limiting mass exceeds $0.0095$ |
+| `mass_at_152016235` | At $G=1.52016235$ it exceeds $5.9\cdot10^{-9}$ |
+| `cs_tail` | Upper limiting tail is at most $1/(1+T)$ for every $T>0$ |
+| `frequency_bound` | Lower frequency is at least $(M(w,G)-1/(1+T))/(T-1/2)$ for $T>1/2$ |
+| `frequency_at_151` | Lower frequency above $1.51$ exceeds $1/45000$ |
+| `positive_frequency` | Lower frequency above $1.52016235$ exceeds $87/10^{19}$ |
+| `perfect_difference_gap` | Some cyclic step exceeds $1.520148k$ for $k\ge100000$ |
+| `interval_conventions` | The pair law is equivalent to convergence on every set between $(a,b)$ and $[a,b]$, including singletons |
 
-## Proof guide
+## How the proof works
 
-1. [Knots](PoissonGaps/Knots.lean) checks all autocorrelation values of
-   the 36 integer heights by kernel reduction. [Kernel](PoissonGaps/Kernel.lean)
-   integrates products of translated unit boxes and proves linear
-   interpolation. The resulting even kernel has $K(0)=573$, $K(1/2)=0$
-   and $\int_0^{1/2} K=-2023/48$. [Bounds](PoissonGaps/Bounds.lean)
-   integrates a square to prove positivity on any marked subset.
-2. [Charges](PoissonGaps/Charges.lean) marks both ends of every gap
-   $g\le7/24$. Each such gap can pay for at most one missing pair in
-   each orientation. The linear allowance $(4176(1/2-g)-866)/2$ per
-   orientation leaves $573+293$ for diagonal and adjacent terms.
-   [Finite](PoissonGaps/Finite.lean) adds these inequalities to prove (3).
-3. [Ramps](PoissonGaps/Ramps.lean) writes the test as a sum of integrated
-   steps and one jump. [Integration](PoissonGaps/Integration.lean) and
-   [Limits](PoissonGaps/Limits.lean) apply dominated convergence to the
-   finite counting functions, bounded on each interval by the right endpoint
-   count. [Threshold](PoissonGaps/Threshold.lean) varies $G$ below the root.
-4. [Cover](PoissonGaps/Cover.lean) clips each length-$T$ interval at the
-   next start to compute covered length. The quadratic Cauchy–Schwarz
-   inequality with multiplier $1+T$ gives the tail bound.
-   [Frequency](PoissonGaps/Frequency.lean) takes $T=50000$.
-5. [Period](PoissonGaps/Period.lean) repeats a list on the line.
-   [Grid](PoissonGaps/Grid.lean) bounds the grid count error by one
-   and sums the resulting variation costs. [Cyclic](PoissonGaps/Cyclic.lean)
-   applies the bound to a periodic lift. [Residues](PoissonGaps/Residues.lean)
-   constructs that lift by sorting least representatives of a finite set.
+**Kernel.** [Knots](PoissonGaps/Knots.lean) checks all autocorrelations
+of the 189 integer heights. With $D$ the denominator and the heights
+extended by zero, the value at $j$ is $K(j)=\sum_i a_i a_{i+j}/D$.
+[Kernel](PoissonGaps/Kernel.lean) integrates products of translated unit
+boxes. This gives linear interpolation and a nonnegative marked quadratic
+form by integrating a square. [Certificate](PoissonGaps/Certificate.lean)
+checks the integer inequalities, including all $79\cdot48$ vertices of
+the two-gap comparison. [Spare](PoissonGaps/Spare.lean) interpolates on
+triangles and uses the smaller one-sided value at the jump.
+
+**Finite lists.** In mesh units the test equals $K(t)$ through 47,
+$t-47$ through $L\ge125$, and zero afterwards. For
+$e(g)=\delta+\max(13-g,0)/2$ and $\delta=(34-K(0))/2$,
+[Selection](PoissonGaps/Selection.lean) selects gaps at most 13 and both
+members of each neighboring pair with sum at most
+$47-\max(e(a),e(g))$. Mark the endpoints of these gaps.
+
+[Missing](PoissonGaps/Missing.lean) bounds the cost of a pair with an
+unmarked endpoint. [Charges](PoissonGaps/Charges.lean) assigns at most
+one charge per gap side. [Transfer](PoissonGaps/Transfer.lean) splits
+each long marked adjacency between its two neighboring pairs.
+[Blocks](PoissonGaps/Blocks.lean) partitions the selected gaps into
+singles, pairs and triples, including the possible interior charge on a
+short gap. [Finite](PoissonGaps/Finite.lean) sums the inequalities. The
+sum of the test over forward pairs dominates the sum of $g_i-47$ over
+gaps at most $L$.
+
+**Limit.** [Scale](PoissonGaps/Scale.lean) returns to physical lengths.
+[Ramps](PoissonGaps/Ramps.lean) and [Integration](PoissonGaps/Integration.lean)
+integrate the cumulative pair counts against the slopes, adding the jump
+at $G$. [Limits](PoissonGaps/Limits.lean) obtains the mass bound by
+dominated convergence. Centering at $1/2$ instead of $47w$ only increases
+the long-gap contribution. [Threshold](PoissonGaps/Threshold.lean) varies
+$G$ up to the positive root. [Cover](PoissonGaps/Cover.lean) proves the
+Cauchy–Schwarz tail bound. [Frequency](PoissonGaps/Frequency.lean)
+converts it into a frequency bound, used at $T=210$ and $T=340000000$.
+
+**Circle.** [Residues](PoissonGaps/Residues.lean) sorts least representatives.
+[Period](PoissonGaps/Period.lean) repeats a list on the line.
+[Cyclic](PoissonGaps/Cyclic.lean) scales steps by $1/k$, so perfect
+differences give one copy of each grid distance below the circumference.
+With $G=1.520148$ and $w=G/125$, [Grid](PoissonGaps/Grid.lean) uses
+$r=ku-\lfloor ku\rfloor$ to compute the integrated grid count exactly,
+
+```math
+\int_0^u\lfloor kt\rfloor\,dt
+=\frac{ku^2}{2}-\frac{u}{2}+\frac{r(1-r)}{2k}.
+```
+
+The remainder lies in $[0,1/800000]$ for $k\ge100000$. Summing the
+segment errors costs at most $71/800000$ before division by $k$.
+Keeping the linear endpoint correction leaves a strictly positive margin
+even at $k=100000$.
 
 ## Verification
 
-Use Lean and Mathlib v4.37.0. The [manifest](lake-manifest.json) pins
-[Mathlib at b19a33db3379b26e9dd8e640ee93c4f0548fca0a](https://github.com/leanprover-community/mathlib4/commit/b19a33db3379b26e9dd8e640ee93c4f0548fca0a).
+The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin
+Lean v4.37.0 and [Mathlib v4.37.0 at b19a33db3379b26e9dd8e640ee93c4f0548fca0a](https://github.com/leanprover-community/mathlib4/commit/b19a33db3379b26e9dd8e640ee93c4f0548fca0a).
 With Python 3.10+, PyYAML, jsonschema, LeanExport and Nanoda available,
-run the following from this directory.
+run these commands from this directory.
 
 ```sh
 lake exe cache get
 lake build
+python3 -IB certificate.py
 python3 verify.py
 ```
 
-The only expected warnings are nine deliberate theorem placeholders in
-[Challenge.lean](Challenge.lean). The challenge imports only Mathlib.
+The only expected build warnings are the fourteen deliberate theorem
+placeholders in the challenge. [certificate.py](certificate.py) independently
+recomputes the integer correlations and rational margins with the Python
+standard library. Lean checks the certificate internally.
+
 [verify.py](verify.py) validates [formalization.yaml](formalization.yaml)
 against the [official v0.4 schema](https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json)
-and accepts a local schema file as an optional argument. It also runs these checks.
+and accepts a local schema file as an optional argument.
 
-* [CheckStatements.lean](CheckStatements.lean) tests the statements in
-  a fresh directory with only the challenge and its dependencies. Examples
-  exercise tiny differences, the diagonal exclusion, strict cutoffs and wraparound.
-* [CheckSignatures.lean](CheckSignatures.lean) loads separate environments
-  and compares universe parameters, all nine elaborated theorem types and
-  all ten definition bodies by exact expression equality. It rejects a
-  solution importing the challenge.
-* [CheckAxioms.lean](CheckAxioms.lean) prints the transitive axioms of each
-  export. The script requires exactly `propext`, `Classical.choice` and `Quot.sound`.
-* Nanoda checks the proof closure of the nine exports and then repeats the
-  check with public supporting theorems and generated equation lemmas added.
+* [CheckStatements.lean](CheckStatements.lean) tests the challenge in a
+  fresh directory with its dependencies alone. It checks all statements
+  and exercises strict cutoffs, tiny differences, diagonal exclusion and
+  cyclic wraparound.
+* [CheckSignatures.lean](CheckSignatures.lean) loads separate environments,
+  rejects a solution importing the challenge and compares universe
+  parameters, all fourteen elaborated theorem types and all thirteen shared
+  definition bodies by exact expression equality.
+* [CheckAxioms.lean](CheckAxioms.lean) reports the transitive axioms.
+  Each export must use exactly `propext`, `Classical.choice` and `Quot.sound`.
+* Nanoda checks the proof closure of all exports and then a larger set
+  including supporting theorems and generated equation lemmas.
 
-Run `lake comparator` separately in a fresh checkout on a Linux host with
-Bubblewrap support. [comparator.json](comparator.json) compares the nine
-exported theorems with `definition_names: []` and `enable_nanoda: true`.
-Definition-body comparison belongs to the separate signature check.
+Run `lake comparator` separately from a fresh checkout on a Linux host with
+Bubblewrap support. [comparator.json](comparator.json) checks the fourteen
+theorem targets with `"definition_names": []` and `"enable_nanoda": true`.
+The separate signature audit checks definition bodies. On the verification
+host Bubblewrap reported `setting up uid map: Permission denied`.
+The local Comparator run used `lake comparator --inadvisably-no-sandbox`
+with cached dependencies and a fresh project build. This disables process
+isolation. The isolated statement audit ran separately.
 
-The proofs were written from Mathlib. The Lake configuration and audit
-tools adapt the [two-groups verification tooling](https://github.com/manthedan/lonely-runner/tree/3dd6930914d905f034d01e70746031659ac1d16f/two-groups/lean).
+## Sources and license
 
-## License
+The selected-block argument and integer data come from sections 2–3 of
+*A lower bound above 1.52016235 and a test for excess at critical height*.
+The [earlier kernel](../lower.md) and [cyclic application](../applications.md)
+describe the preceding bounds. [Altman and Chase](https://arxiv.org/abs/2210.17466)
+provide background on the gap problem. The audit scripts and Lake configuration
+adapt the [two-groups tooling](https://github.com/manthedan/lonely-runner/tree/3dd6930914d905f034d01e70746031659ac1d16f/two-groups/lean).
 
-The [MIT license](LICENSE) covers both the checked-in Lean code and the
-checked-in documentation in this directory, including this README, as well
-as the scripts and configuration. Separately hosted manuscripts carry
-their own terms.
+The [MIT license](LICENSE) covers this directory, including the Lean code,
+documentation, scripts and configuration.

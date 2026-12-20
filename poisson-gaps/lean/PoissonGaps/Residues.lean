@@ -97,7 +97,7 @@ theorem lift_perfect {A : Finset (ZMod (k*k-k+1))} (hk : 0 < k) (ha : A.card = k
 
 theorem residue_gap {A : Finset (ZMod (k*k-k+1))} (hk : 100000 ≤ k) (ha : A.card = k)
     (hp : PerfectDifferences A) :
-    ∃ a d, CyclicGap A a d ∧ 151*k < 100*d := by
+    ∃ a d, CyclicGap A a d ∧ 380037*k < 250000*d := by
   have hk' : 0 < k := by omega
   obtain ⟨y,hp',hm,hr⟩ := lift_perfect hk' ha hp
   obtain ⟨i,_,hg⟩ := cycle_gap hk hp'

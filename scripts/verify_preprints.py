@@ -20,6 +20,45 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "relative-cuts/check.py": ([], [
+        "ratio and gcd identities 108000",
+        "level probabilities 3375",
+        "conditional counts and collisions 1606 216",
+    ]),
+    "mark-queries/check.py": ([], [
+        "Residues 2880 14400 20160",
+        "Intervals 141372 36652",
+        "Information 18900 3780 8",
+        "Coverage 729 65536",
+    ]),
+    "transverse-tags/check.py": ([], [
+        "Denominators 17789 6618 11792",
+        "Branches 4464 30436 737",
+        "Clipping 14240 236",
+    ]),
+    "two-sections/check.py": ([], [
+        "shapes and expansions 34 880 76 2",
+        "minors, nonzero, shared moduli, overlapping factors 10339 9671 3465 5991",
+        "prime powers, roots, normalized polynomials 2350 3644 7744",
+        "divided differences and nonzero minors 26250 18258",
+        "ranges inside and outside 11178 5022",
+    ]),
+    "relative-harmonics/check.py": ([], [
+        "preparation 37023 21166 92151 23792",
+        "partitions 4260 438688 1506",
+        "endpoints 38490 6538 2888 2571",
+        "rows 82 2460 116159",
+    ]),
+    "paired-lattices/check.py": ([], [
+        "Preimage cells, diagonal and cross terms 3013 3604 2074",
+        "Weighted cells, legs, nonzero residues, repeated cells 31 56178 36358 6238",
+        "Reversed paths, paired exceptions, independent records 18584 10688 1044",
+    ]),
+    "paired-lattices/check_lattices.py": ([], [
+        "Three-prime tests, two-prime classes, nonsingletons, pairs 13305 10123 6065 18803",
+        "Starts, hits, triples, short-side cases 129694 91696 17062 1098",
+        "Box points, equal-image pairs, quotient tests, nonzero shifts 161 73 6216 5328",
+    ]),
     "explicit-grid/check.py": ([], [
         "exponent checks 50000",
         "band comparisons 178920",

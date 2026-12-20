@@ -20,6 +20,18 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "finite-copies/check.py": ([], [
+        "multipliers, rescalings, products, constant cases 125 625 15625 25",
+        "conditional masks, vanishing, hidden cancellations 4096 520 488",
+        "site tests, meetings, sites 11988 48906 67716",
+        "enlargements, meetings, sharp cases 1188 10942 111",
+        "conditional minima, reference cuts 192 384",
+    ]),
+    "residue-phases/check.py": ([], [
+        "Sibling systems, phases, observed changes 84 53280 9817",
+        "Separate minima 1296",
+        "Union tests, equalities 7842 166",
+    ]),
     "joint-gaps/check.py": ([], [
         "mixtures, strict gains, support checks, equalities 256 52 3584 828",
         "individual and whole-label error bounds 16668 403",

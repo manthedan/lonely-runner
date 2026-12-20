@@ -20,6 +20,57 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "low-directions/check.py": ([], [
+        "projection 5835 5835 1113 360 5512 1135",
+        "predictions 65042 29020 7002 29020",
+        "centering 49091 7735 2506 12964",
+    ]),
+    "cluster-heights/check.py": ([], [
+        "Restrictions, zeroed, lifts, equal norms 10322 6583 25866 83",
+        "Digit tests, nonzero, bounds, nonzero sums 101130 8480 59 53",
+        "Pairs of grid points, overlaps, positive 246016 17983 17983",
+        "Scale tests, largest product length 23681 200",
+    ]),
+    "peak-strips/check.py": ([], [
+        "quadruples, common factors, strict divisibility, strict signs, products 65536 24832 7678 14694 9409",
+        "grids, reduced choices, groups, multiroot groups 484 234256 113040 17437",
+        "arcs, upper half, tested endpoints, discarded 2804 2110 394092 5514",
+    ]),
+    "composite-classes/check.py": ([], [
+        "hits, tests, nonunits, intermediate, repeated prime 19171 50819 18166 15218 4181",
+        "triples, shared with e, forced residue, large overlap 93396 48700 83096 4176",
+        "groups, extensions, overlap sum, large-factor exclusions 92 4780 21944 884",
+        "exponents, k>1, borderline Q 645668 209825 339970",
+    ]),
+    "large-divisors/check.py": ([], [
+        "exponents, extreme multiplicities, k > 1 147137 9984 62398",
+        "centers, repeated, double and triple intersections 18895 1881 29414 1564",
+        "sources, tied, branches at first hits, ordered pairs 200 32 3902 7628",
+        "common fractions, retained denominator, all primes divide 13343 2637 10706",
+    ]),
+    "raw-normals/check.py": ([], [
+        "Normals, unequal, lifts, larger multiples, long overlaps 2103 2037 3962 1859 1994",
+        "Pair phases, common centers, multiple centers 194856 27050 630",
+        "Systems, records, equal products, synthetic records 14 80370 12150 33940",
+        "Transfers, nonzero errors 280 235",
+    ]),
+    "moving-switch/check.py": ([], [
+        "rough bands, rough values 63 7122",
+        "restricted divisor moments, terms 14400 34368",
+        "candidate triples, outside factors, shared factors, lifts, negative 1148 54 61 24462 12420",
+        "scale endpoints 38376",
+    ]),
+    "gcd-digits/check.py": ([], [
+        "mask systems, pairs, densities, orthogonal checks 486 5690 7776 2916",
+        "prime shifts, rank tests, proper denominators, possible collisions 117248 23744 92912 24336",
+        "inherited, both higher, matching colors 18535 798 73143",
+    ]),
+    "gcd-primes/check.py": ([], [
+        "triples, nonzero lifts, negative displacements, nontrivial gcd 34256 21102 26835 6236",
+        "projected centers, repeated preimages, cap attained, wide rows, comparisons 43173 555 8 457 396",
+        "label triples, thresholds, positive lower level with gap 2040 20400 153",
+        "exponent checks 29799",
+    ]),
     "exterior-scores/check.py": ([], [
         "Signs 333 9730 108",
         "Marks 384 12480 65520 21563",

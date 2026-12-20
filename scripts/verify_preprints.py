@@ -20,6 +20,16 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "plane-scores/check.py": ([], [
+        "Clips 1344 826 4154",
+        "Periods 960 4800 14400",
+        "Matching 496 24304 12864",
+        "Charges 51381 558 61731",
+    ]),
+    "fiber-tails/check.py": ([], [
+        "fiber points, sampling choices, repeated contracted labels (2448, 2330, 105)",
+        "mixed integrals, cells, triples (48, 3302, 1296)",
+    ]),
     "mark-modules/check.py": ([], [
         "Finite frequency products 44100 2116800 48",
         "Pair maps, Bessel, traces, dilation 70 306 1260 1026",

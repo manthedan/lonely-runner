@@ -31,11 +31,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Run 50288636149 checked the original tree. Run 50478254391 checked
-          # all changes through the baseline below with the same validator.
+          # Run 50288636149 checked the original tree. Runs 50478254391 and
+          # 50598403991 checked every change through this baseline with the
+          # same validator.
           # Always compare with this baseline, including after a failed run.
           # A manual run or a validator change requests a fresh full render.
-          baseline=f40fe41b59daecce205dc39ad2d96f5f07f75cc2
+          baseline=14e9c965216710f4a47c7bc84a182fbbf2156232
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] ||
              ! git diff --quiet "$baseline" HEAD -- scripts/lint_math.py; then
             python3 scripts/lint_math.py --check --github-api

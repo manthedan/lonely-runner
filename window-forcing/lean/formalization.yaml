@@ -1,0 +1,231 @@
+version: v0.4
+project:
+  name: Finite window forcing and doubling covers
+  description: >-
+    Rational witnesses for bounded positive speeds give finite estimates
+    for doubling covers, missing differences, folded residue windows and
+    prime rigidity. The top interval estimate includes its parity cutoff,
+    prime gap and logarithmic error.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11J71, 11B25]
+sources:
+  - title: Finite window forcing and doubling covers
+    type: research report
+    location: ../README.md
+    relationship: formalizes
+    note: Self-contained finite proofs incorporating the Wave 8B corrections.
+related_formalizations: []
+acknowledgements: >-
+  The finite laws follow the Wave 6C report at 7033c4b.
+  The band, transfer, sieve and totient arguments and verification
+  layout adapt BandLaws at 2c5fbd61a1f44ad5317cf00a4e262ab6a14a46f1.
+status:
+  scope: All exported results are unconditional.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: WindowForcing.nearest_integer
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.weak_measure
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.exact_zero
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.weak_iff_strict
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.band_law
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.strip_count
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.strip_reductions
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.ladder
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.top_fullness
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.missing_difference
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.doubling_minimum
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.doubling_error
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.cover_with_holes
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.pair_witnesses
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.pair_forcing
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.pair_cost
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.doubling_forcing
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.half_witness
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.half_law
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.half_budget
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.doubles_edge
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.doubles_sharp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.four_windows
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.additive_pairs
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.three_windows
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.middle_cover
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.middle_free
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.top_budget
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.conservation
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.parity_threshold
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.two_thirds
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.density_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.three_primes
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.rigidity_cost
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: WindowForcing.one_prime
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      framework: Codex
+      tool_setup: Lean 4.37.0, Mathlib v4.37.0, LeanExport, Nanoda, Lake Comparator.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The strict open-interval measure equals the weak measure by weak_measure.
+    Natural-number budgets clear denominators and use truncated subtraction
+    for positive parts. The density estimate keeps its finite errors.
+review:
+  status: self-assessed
+  notes: >-
+    CheckStatements imports only Challenge. CheckSignatures compares
+    elaborated theorem types and shared definition bodies. CheckAxioms
+    lists transitive dependencies. Nanoda checks the target and extended
+    theorem lists. Lake Comparator checks theorem targets with Nanoda
+    enabled. Bubblewrap denied UID mapping on the verification host,
+    so the local run used --inadvisably-no-sandbox.
+alignment:
+  namespace: WindowForcing

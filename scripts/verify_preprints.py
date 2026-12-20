@@ -20,6 +20,20 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "phase-joint/check.py": ([], [
+        "Upper sets, allowed and excluded [167, 16, 151]",
+        "Individual, triangular and excess cyclic tests (84, 336, 20)",
+        "Projection, uniform and interaction tests 2 (256, 191, 15)",
+        "Projection, uniform and interaction tests 3 (256, 191, 15)",
+        "Projection, uniform and interaction tests 4 (256, 191, 15)",
+        "Projection, uniform and interaction tests 5 (256, 191, 15)",
+    ]),
+    "prime-telescope/check.py": ([], [
+        "Telescope 768 49152 49152",
+        "Weight masks 2187 12288",
+        "Interpolation 1088",
+        "Lowered elections 10949 816",
+    ]),
     "rough-planes/check.py": ([], [
         "local incidence pairs 22117",
         "frequencies, projected entries 4274 270",

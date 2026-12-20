@@ -9,6 +9,14 @@ from markdown_it import MarkdownIt
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
+    "phase-joint/mixture.md",
+    "phase-joint/tests.md",
+    "prime-telescope/early.md",
+    "prime-telescope/incidence.md",
+    "prime-telescope/input.md",
+    "prime-telescope/pairings.md",
+    "prime-telescope/rows.md",
+    "prime-telescope/scores.md",
     "rough-planes/deletion.md",
     "rough-planes/normals.md",
     "rough-planes/planar.md",

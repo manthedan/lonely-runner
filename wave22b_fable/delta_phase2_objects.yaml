@@ -1,0 +1,26 @@
+# Wave 22B Phase 2 delta. Merge the two lists into the matching sections of native/objects.yaml.
+objects:
+  - id: OBJ_W22B_SPAN_INTEGRALS
+    kind: proto_definition
+    symbol: "Span_V(d), d_1(V), I_0(V), I_2(V)"
+    definition: "Span_V(d) is the step function sum of span(B) over components B of {f_V<d} (OBJ_W22B_SPAN_DEFECT). d_1(V) is the first level at which two primitive arcs overlap. I_0=int_0^L Span_V(d) dd and I_2=int_0^L Span_V(d)/d^2 dd."
+    invariants:
+      - "1/L = 2 k_eff - I_2 and 2 L_bar = L - I_0, so R(V) = 2L/(L - I_0)."
+      - "1/(2H-1) <= d_1 <= min over u<v of gcd(u,v)/(u+v), and d_1^2 I_2 <= I_0 <= L^2 I_2."
+      - "I_0 = I_2 = 0 iff V={g} or {g,2g}."
+    status: proved_unaudited
+    source: "Wave 22B wave22b_fable/blueprint_phase2.md Steps 01-09, 14"
+
+counterexamples:
+  - id: EX_W22B_ANNEAL_8SET
+    kind: finite_set
+    definition: "{1,5,6,7,8,11,13,19} (k=8), best annealed 8-set for the mean. Wave 22B blueprint_phase2.md Step 21."
+    properties:
+      - "L=3/25, L_bar=168821/4176900, k*L_bar=337642/1044225 > 32/99. The k=5 record stands."
+
+  - id: EX_W22B_MOD4_FAMILY
+    kind: family
+    definition: "The first k positive integers not congruent to 2 mod 4. Wave 22B blueprint_phase2.md Step 23."
+    properties:
+      - "L_bar is below L_bar([k]) exactly at k=8, 12, 16."
+      - "Float screen only: k*L_bar is about 0.37 to 0.38 at k=20, 40, 80. No limit is proved."

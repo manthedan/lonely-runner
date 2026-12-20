@@ -20,6 +20,20 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "inverse-hits/check.py": ([], [
+        "Lifts 1040 2938 4182 394 984",
+        "Projections 6024 4842 1048",
+        "Records 6827 87147 73320 9642",
+        "Directions 1052 5028 36780 3148",
+        "Dimensions 4704",
+        "Branches 26125 103950 4071 42666",
+    ]),
+    "point-charts/check.py": ([], [
+        "graphs 1024 728 8740 1500 3620",
+        "volumes 70470 180 774",
+        "dyadic 128 28 7168 3584 57344",
+        "refinement 2280 71060",
+    ]),
     "weighted-rows/check.py": ([], [
         "CRT, solutions, primitive, shared, same 64664 90000 32400 11519 300",
         "unions, raw hits, duplicates, shifts, reduced, translations 174 2732 336 8752 2732 2732",

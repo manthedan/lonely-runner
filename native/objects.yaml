@@ -292,6 +292,22 @@ objects:
     status: proved_unaudited
     source: "Wave 12C blueprint.md Steps 11,15-26."
 
+  - id: OBJ_COPRIME_SHELLS
+    kind: proto_definition
+    symbol: "S(q,A,J)"
+    definition: "Choose j uniformly in {0,...,J-1}, then choose t uniformly in 1/q+[0,2^(-j)/(4qA)]. Here q>=2 and J>=1 are integers and A>=1."
+    invariants: ["For r<1/(2q), each v<=A with q not dividing v is safe", "If q does not divide v or v>=2^J A, the hit probability at radius r<1/(2q) is at most 2r(1+4q/J)", "Density at most 2^(J+1)qA"]
+    status: double_audited
+    source: "native/blueprints/THM_COPRIME_SHELLS.md, Step 7"
+
+  - id: OBJ_PRIME_FIBERS
+    kind: proto_definition
+    symbol: S_g(d)
+    definition: "At height exponent C for V of n distinct positive integer speeds and an integer g≥1 write v/g=a_v/b_v in lowest terms. S_g(d) sums 1/b_v over a_v≤n^(C+4) divisible by d."
+    invariants: ["S_g(d)≤#{v:d divides v}", "For q=hp the uniform k mod g and unit ℓ mod q give v(k+ℓ/q)/g uniform over j/(b_v Q_v) with gcd(j,Q_v)=1 and Q_v=q/gcd(q,a_v).", "If p does not divide a_v then Q_v=p h/gcd(h,a_v)."]
+    status: double_audited
+    source: "native/blueprints/THM_PRIME_FIBERS.md Steps 1–4"
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set

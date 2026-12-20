@@ -475,7 +475,139 @@ def verify_wave10_examples():
         _check(exact_L(V)[0] == Fraction(a+b-1, 2*(a+b)), "Geometric clearance")
 
 
+def verify_coprime_shells_exact():
+    from math import lcm
+
+    def primitive(x, r):
+        # Primitive of 1_{||t||<=r}, periodic increments 2r.
+        b = x // 1
+        u = x - b
+        return 2*r*b + min(r, u) + max(0, u+r-1)
+
+    def hit(y, T, r):
+        return (primitive(y+T, r)-primitive(y, r))/T
+
+    # Exact clipping, independent of the primitive. No proportional partial bins.
+    for r in (Fraction(1, 7), Fraction(201, 20000), Fraction(1, 240)):
+        for a in range(24):
+            y = Fraction(a, 24)
+            for k in range(1, 53):
+                T = Fraction(k, 8)
+                area = sum(max(0, min(y+T, b+r)-max(y, b-r)) for b in range(10))
+                _check(hit(y, T, r)*T == area, 'Check failed: hit(y, T, r)*T == area')
+                _check(area <= 2*r*(T+1), 'Check failed: area <= 2*r*(T+1)')
+
+    _check(2*Fraction(49, 100)*Fraction(201, 200)*Fraction(101, 100) < Fraction(199, 200), 'Check failed: 2*Fraction(49, 100)*Fraction(201, 200)*Fraction(101, 100) < Fraction(199, 200)')
+    for q in (2, 4, 6, 13):
+        J, A = 400*q, 191
+        r = Fraction(201, 200*(5*q))
+        _check(r < Fraction(1, 2*q), 'Check failed: r < Fraction(1, 2*q)')
+        for v in (1, A, 2*A, (2*A) << (J//2), A << J, (A << (J+3))+1):
+            start = Fraction(v % q, q)
+            if not start and v < A << J:
+                continue
+            # Unit period D, radius R. Each interval has integer length T
+            # independent of j after clearing that scale's denominators.
+            total = cost = 0
+            T = v*r.denominator
+            for j in range(J):
+                d = (4*q*A) << j
+                D = d*r.denominator
+                R = d*r.numerator
+                y = (v % q)*(D//q)
+
+                def area(z):
+                    b, t = divmod(z, D)
+                    return 2*R*b + min(R, t) + max(0, t+R-D)
+
+                x = area(y+T)-area(y)
+                if v <= A or 2*q*T < D:
+                    _check(x == 0, 'Check failed: x == 0')
+                else:
+                    _check(D*x <= 2*R*(T+D), 'Check failed: D*x <= 2*R*(T+D)')
+                    cost += D
+                total += x
+            _check(cost <= 4*q*T, 'Check failed: cost <= 4*q*T')
+            _check(total <= 2*r*(J+4*q)*T, 'Check failed: total <= 2*r*(J+4*q)*T')
+
+    L = 1
+    for h in range(1, 501):
+        L = lcm(L, h)
+        _check(L >= 1 << (h-1), 'Check failed: L >= 1 << (h-1)')
+    for e in (2, 12, 120, 840, 2*L, 1 << 800):
+        h = e.bit_length()+1
+        _check(any(e % (2*d) for d in range(1, h+1)), 'Check failed: any(e % (2*d) for d in range(1, h+1))')
+    return True
+
+
+def verify_prime_fibers_exact():
+    from collections import Counter
+    from fractions import Fraction as F
+    from math import gcd
+
+    def mobius(d):
+        out = {1: (0, 1)}
+        for p in range(2, d+1):
+            if d % p == 0:
+                out.update({p*u: (k+1, -z) for u, (k, z) in out.items()})
+                while d % p == 0:
+                    d //= p
+        return out
+
+    def check_lifts(a, b, g, q):
+        Q = q // gcd(q, a)
+        reduced = a // gcd(q, a)
+        R = Counter(reduced*(k*q+l) % (b*Q)
+                    for k in range(g) for l in range(q) if gcd(l, q) == 1)
+        _check(len(set(R.values())) == 1, 'Check failed: len(set(R.values())) == 1')
+        _check(sorted(R) == [r for r in range(b*Q) if gcd(r, Q) == 1], 'Check failed: sorted(R) == [r for r in range(b*Q) if gcd(r, Q) == 1]')
+
+    def integral(x, radius):
+        n = x//1
+        y = x-n
+        return 2*n*radius + min(y, radius) + max(0, y-1+radius)
+
+    lifts = values = cuts = silent = 0
+    for q in range(1, 46):
+        for a in range(1, 14):
+            for g in range(1, 9):
+                for b in range(1, g+1):
+                    if g % b == 0 and gcd(a, b) == 1:
+                        check_lifts(a, b, g, q)
+                        lifts += 1
+    for Q in [*range(1, 16), 24, 30, 42, 70, 210]:
+        mu = mobius(Q)
+        H = sum(F(z, d) for d, (_, z) in mu.items())
+        for b in [1, 2, 7]:
+            N = b*Q
+            for r in [F(1, 7), F(1, 2*N+1), F(1, 2*N), F(1, 2*N-1)]:
+                if r >= F(1, 2):
+                    continue
+                for T in [F(1, 3), F(1, 2), F(7, 8), F(9, 2), F(53, 6)]:
+                    shift = T/N
+                    inc = [(integral(F(j,N)+shift, r)-integral(F(j,N), r))/shift
+                           for j in range(N)]
+                    mass = sum(inc[j] for j in range(N) if gcd(j, Q) == 1)/N
+                    if Q > 1 and max(T, r*N) < F(1, 2):
+                        _check(mass == 0, 'Check failed: mass == 0')
+                        silent += 1
+                    if Q > 1:
+                        _check(mass <= 6*r, 'Check failed: mass <= 6*r')
+                    err = min(F(1,N), 2*r/T)
+                    for e in mu:
+                        _check(abs(sum(inc[::e])/N-2*r/e) <= err, 'Check failed: abs(sum(inc[::e])/N-2*r/e) <= err')
+                    for k in (0, 2, 4):
+                        u = [d for d, (w, _) in mu.items() if w<=k]
+                        top = sum(F(mu[d][1], d) for d in u)
+                        _check(H<=top and mass <= 2*r*top + len(u)*err, 'Check failed: H<=top and mass <= 2*r*top + len(u)*err')
+                        cuts += 1
+                    values += 1
+    return lifts, values, cuts, silent
+
+
 def run_all_checks(verbose=True):
+    _check(verify_prime_fibers_exact() == (8955, 1190, 3570, 59), "PRIME_FIBERS exact replay")
+    _check(verify_coprime_shells_exact() == True, "COPRIME_SHELLS exact replay")
     _check(exact_L([3, 7]) == (Fraction(1, 2), Fraction(1, 2)), "Reduced half")
     _check(exact_L([1, 7, 8]) == (Fraction(1, 3), Fraction(1, 3)), "Reduced third")
     _check(exact_K(iter(W32_OUTLIER), 32, 122) == 4, "W32 witness cutoff")

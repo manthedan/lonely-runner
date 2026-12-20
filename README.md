@@ -26,6 +26,7 @@ python3 native/oracle.py                                   # exact Fraction adve
 | --- | --- | --- |
 | All $`k \ge 2`$ moving speeds | Clearance $`> 0.5275/k`$ (measure $`> 10^{-14}`$) | **Lean 4.37** ([`gain55-preprint/`](gain55-preprint/)) |
 | All sufficiently large $`k`$ | Clearance $`> 0.53565/k`$ ($`\eta = 0.0713`$; Pareto wall at $`0.5360/k`$) | **Audited** ([`gain71/`](gain71/) + Wave 7B/8D) |
+| Pairwise-coprime speeds, all sufficiently large $`n`$ | Clearance $`>(1+\eta)/n`$ on a set of measure at least $`n^{-B}`$ for absolute $`\eta,B>0`$ | **Audited proof drafts** ([dyadic intervals](native/blueprints/THM_COPRIME_SHELLS.md), [divisibility test](native/blueprints/THM_PRIME_FIBERS.md)) |
 | Pairwise-coprime / all-prime / low-$`B_T`$ ($`n \ge 2`$) | Clearance $`c/n`$ for every fixed $`c < 3/4`$ ($`0.70/n, 0.74/n, 0.749/n`$ explicit) | **Lean 4.37** (`formalize-coprime-clearance`) |
 | Low-$`(B_T + B_3)`$ & random $`n`$-subsets ($`H \ge n^3(\log n)^3`$) | **$`L(V) \ge 1.003/n`$** (crosses full asymptotic LRC $`1/n`$!) | **Audited** (Wave 7B/8D) |
 | $`g_2 \le 1`$ universal barrier | Exact $`g_2(r) \equiv 1`$ process with all gaps $`\le 1`$ at $`\mu \to 2`$ ($`c \to 1`$) | **Audited** (Wave 7B/8D) |
@@ -42,7 +43,7 @@ python3 native/oracle.py                                   # exact Fraction adve
 1. **`OPEN_CASE1_3N` & `OPEN_CASE1_ALL_CN`:** Kill Case 1 (two-sided near-unit saturation approaching $`2N`$ from both sides) using Band 1 low + Band 2 blocked + Cut Doubling $`\implies`$ closes all fixed $`[1, CN]`$ and *all* unrestricted-height small-doubling stability!
 2. **`OPEN_MU_STAR_G2`:** Pin down the exact universal $`g_2 \le 1`$ extremal constant $`\mu_* \in [3/2, 2]`$ (any $`\mu_* > 3/2`$ pushes all low-$`B_T`$ & pairwise-coprime sets past $`3/4`$ without $`B_3`$).
 3. **`OPEN_STRUCT_VS_RAND_ALL_V`:** Global Structure-vs-Randomness dichotomy gluing low-$`B_T`$ ($`\ge 0.75/k`$) to high-energy grid/fiber conditioning for all $`V`$ (escaping `gain71`).
-4. **`OPEN_COPRIME_EXACT_LRC`:** Full exact $`1/(n+1)`$ LRC for all pairwise-coprime sets ($`\{1,3,4,7\}`$ attains $`1/5`$).
+4. **`OPEN_COPRIME_EXACT_LRC`:** Prove $`1/(n+1)`$ for the remaining sizes of pairwise-coprime sets ($`\{1,3,4,7\}`$ attains $`1/5`$).
 5. **`OPEN_DUAL_LATTICE_ODD` & `OPEN_SCALE_FREE_ADELIC`:** New unifying definitions via the dual relation lattice $`\Lambda_v = v^\perp \cap \mathbb{Z}^k`$ / zonotope covering / sign-definite odd-relation Poisson duality and scale-free adelic compactification.
 
 ## Lean 4.37.0 Verification Archive

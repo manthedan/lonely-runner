@@ -1,11 +1,11 @@
 # Uniform lonely runner clearance for sparse reduced pairs
 
-For every fixed $c<3/4$, all sufficiently large sets of pairwise-coprime
+For every fixed $`c<3/4`$, all sufficiently large sets of pairwise-coprime
 positive speeds have a uniformly positive measure of times at which every
-runner is strictly farther than $c/n$ from the start. Here $n$ counts the
-speeds, and time runs through one unit period. At $c=749/1000$ the
-measure is at least $1/4{,}000{,}000{,}000$. The theorem leaves the
-endpoint $c=3/4$ open.
+runner is strictly farther than $`c/n`$ from the start. Here $`n`$ counts the
+speeds, and time runs through one unit period. At $`c=749/1000`$ the
+measure is at least $`1/4{,}000{,}000{,}000`$. The theorem leaves the
+endpoint $`c=3/4`$ open.
 
 The [proof](../README.md) gives the finite condition on ordered pairs and
 derives the constants. [Challenge.lean](Challenge.lean) states the public
@@ -16,35 +16,35 @@ proves it using [the proof library](CoprimeClearance.lean).
 
 | Name | Meaning |
 | --- | --- |
-| `distToInt x` | Metric distance from the real number $x$ to the integers. |
-| `uncovered V c` | Times $t$ in $[0,1]$ such that every $v$ in $V$ satisfies $\lVert vt\rVert>c/n$. |
-| `smallRatioDensity V c T` | With $D=2c/n$, multiply $D^2$ by the number of ordered distinct pairs with $D\max(u,v)\le T\gcd(u,v)$. |
-| `slice p a b d` | Distances back from a primary right endpoint for which a partner covers the outside point and starts at or after the inside point. The lengths are $a,b$, the center displacement is $d\ne0$, and the outside point moves forward at slope $p$. |
-| `gridSum p a b y` | Sum of slice lengths over the potentially active positive grid displacements $m/y$. |
-| `gridKernel w s y` | Sum for both orientations of lengths $1,s$, normalized by $2sy$, with slope $w/2$. |
+| `distToInt x` | Metric distance from the real number $`x`$ to the integers. |
+| `uncovered V c` | Times $`t`$ in $`[0,1]`$ such that every $`v`$ in $`V`$ satisfies $`\lVert vt\rVert>c/n`$. |
+| `smallRatioDensity V c T` | With $`D=2c/n`$, multiply $`D^2`$ by the number of ordered distinct pairs with $`D\max(u,v)\le T\gcd(u,v)`$. |
+| `slice p a b d` | Distances back from a primary right endpoint for which a partner covers the outside point and starts at or after the inside point. The lengths are $`a,b`$, the center displacement is $`d\ne0`$, and the outside point moves forward at slope $`p`$. |
+| `gridSum p a b y` | Sum of slice lengths over the potentially active positive grid displacements $`m/y`$. |
+| `gridKernel w s y` | Sum for both orientations of lengths $`1,s`$, normalized by $`2sy`$, with slope $`w/2`$. |
 | `kernel w s` | Continuum average obtained by integrating the allowable displacement widths in both orientations. |
 
 ## Theorem targets
 
 | Name | Guarantee |
 | --- | --- |
-| `low_ratio_clearance` | For each $c<3/4$ there are positive $T,\varepsilon,\delta$ such that density at most $\varepsilon$ gives uncovered measure at least $\delta$ and a strict witness for $n\ge2$. |
-| `low_ratio_nonempty` | The same guarantee for nonempty sets, allowing a singleton exactly when $c<1/2$. |
-| `singleton_obstruction` | A single speed has zero off-diagonal density at every cutoff and no strict witness for $c\ge1/2$. |
-| `pairwise_coprime_clearance` | For each $c<3/4$ there is a size threshold and a uniform positive measure bound, with a witness, for pairwise-coprime positive speeds. |
+| `low_ratio_clearance` | For each $`c<3/4`$ there are positive $`T,\varepsilon,\delta`$ such that density at most $`\varepsilon`$ gives uncovered measure at least $`\delta`$ and a strict witness for $`n\ge2`$. |
+| `low_ratio_nonempty` | The same guarantee for nonempty sets, allowing a singleton exactly when $`c<1/2`$. |
+| `singleton_obstruction` | A single speed has zero off-diagonal density at every cutoff and no strict witness for $`c\ge1/2`$. |
+| `pairwise_coprime_clearance` | For each $`c<3/4`$ there is a size threshold and a uniform positive measure bound, with a witness, for pairwise-coprime positive speeds. |
 | `prime_speeds_clearance` | The preceding conclusion holds when every speed is prime. |
-| `concrete_070_clearance` | For all sufficiently large pairwise-coprime sets the measure is at least $1/20{,}000{,}000$ and a witness exists for $0.70/n$. |
-| `concrete_070_density` | The same measure bound holds for $n\ge2$ with $T=25000$ and density at most $10^{-5}$. |
-| `concrete_074_clearance` | For all sufficiently large pairwise-coprime sets the measure is at least $1/4{,}000{,}000$ and a witness exists for $0.74/n$. |
-| `concrete_074_density` | The same measure bound holds for $n\ge2$ with $T=100000$ and density at most $10^{-5}$. |
-| `concrete_0749_clearance` | For all sufficiently large pairwise-coprime sets the measure is at least $1/4{,}000{,}000{,}000$ and a witness exists for $0.749/n$. |
-| `concrete_0749_density` | The same measure bound holds for $n\ge2$ with $T=10000000$ and density at most $10^{-7}$. |
+| `concrete_070_clearance` | For all sufficiently large pairwise-coprime sets the measure is at least $`1/20{,}000{,}000`$ and a witness exists for $`0.70/n`$. |
+| `concrete_070_density` | The same measure bound holds for $`n\ge2`$ with $`T=25000`$ and density at most $`10^{-5}`$. |
+| `concrete_074_clearance` | For all sufficiently large pairwise-coprime sets the measure is at least $`1/4{,}000{,}000`$ and a witness exists for $`0.74/n`$. |
+| `concrete_074_density` | The same measure bound holds for $`n\ge2`$ with $`T=100000`$ and density at most $`10^{-5}`$. |
+| `concrete_0749_clearance` | For all sufficiently large pairwise-coprime sets the measure is at least $`1/4{,}000{,}000{,}000`$ and a witness exists for $`0.749/n`$. |
+| `concrete_0749_density` | The same measure bound holds for $`n\ge2`$ with $`T=10000000`$ and density at most $`10^{-7}`$. |
 | `distToInt_eq_round` | Distance to the integer lattice is the absolute difference from the rounded integer. |
-| `kernel_uniform_error` | For positive $w,s,y$ the absolute grid error is at most $(1+2/w)/(2y)$. |
-| `kernel_global_bound` | The grid kernel is at most $3+2/w$ for $0<w\le2$, $0<s\le1$ and every $y>0$. |
-| `master_fubini_limit` | For fixed positive width and ratio the discrete kernel tends to the continuum kernel as $y$ increases without bound. |
-| `kernel_maximum` | For each positive width the maximum on $0<s\le1$ is $(1+w)/(2+w)$. |
-| `kernel_maximum_limit` | The displayed maximum tends to $1/2$ as the width tends to zero from above. |
+| `kernel_uniform_error` | For positive $`w,s,y`$ the absolute grid error is at most $`(1+2/w)/(2y)`$. |
+| `kernel_global_bound` | The grid kernel is at most $`3+2/w`$ for $`0<w\le2`$, $`0<s\le1`$ and every $`y>0`$. |
+| `master_fubini_limit` | For fixed positive width and ratio the discrete kernel tends to the continuum kernel as $`y`$ increases without bound. |
+| `kernel_maximum` | For each positive width the maximum on $`0<s\le1`$ is $`(1+w)/(2+w)`$. |
+| `kernel_maximum_limit` | The displayed maximum tends to $`1/2`$ as the width tends to zero from above. |
 
 ## Proof modules
 
@@ -61,7 +61,7 @@ proves it using [the proof library](CoprimeClearance.lean).
   [Transport](CoprimeClearance/Transport.lean) and [Cover](CoprimeClearance/Cover.lean)
   assign covered times and fold intervals across the period boundary.
 * [Truncation](CoprimeClearance/Truncation.lean) cuts every primary interval
-  at the same distance from its right endpoint. For $1/2\le c<3/4$ this
+  at the same distance from its right endpoint. For $`1/2\le c<3/4`$ this
   retains one unit of total length, counted with multiplicity. Translating
   the displacement preserves the counting error. The two directed areas
   at slope one together fill a rectangle.

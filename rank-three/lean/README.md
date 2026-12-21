@@ -1,30 +1,30 @@
 # A uniform large-cofactor theorem for the rank-three Davenport problem
 
 [Solution.lean](Solution.lean) proves both statements in the Mathlib-only
-[Challenge.lean](Challenge.lean). For every prime $p$, set
-$G = C_p \oplus C_p \oplus C_{pq}$. In the namespace `RankThree`,
+[Challenge.lean](Challenge.lean). For every prime $`p`$, set
+$`G = C_p \oplus C_p \oplus C_{pq}`$. In the namespace `RankThree`,
 
-* `davenport_lower` proves $pq+2p-2 \le D(G)$ for every $q \ge 1$.
-* `davenport_rank_three` proves that there is a single $Q$ such that
-  $D(G)=pq+2p-2$ for all primes $p$ and all $q \ge Q$.
+* `davenport_lower` proves $`pq+2p-2 \le D(G)`$ for every $`q \ge 1`$.
+* `davenport_rank_three` proves that there is a single $`Q`$ such that
+  $`D(G)=pq+2p-2`$ for all primes $`p`$ and all $`q \ge Q`$.
 
-There are no additional hypotheses, including when $p$ divides $q$.
+There are no additional hypotheses, including when $`p`$ divides $`q`$.
 [PaperIndex.lean](RankThree/PaperIndex.lean) maps the sections of the
 [paper](../README.md) and its supporting chapters to Lean declarations.
 
 ## Reading the statements
 
-A tuple of length $r$ is a function on `Fin r`. A nonempty zero sum is a
+A tuple of length $`r`$ is a function on `Fin r`. A nonempty zero sum is a
 nonempty finite set of positions whose values sum to zero. Equal values
 at distinct positions can be chosen separately. The infimum defining
 `davenport` is attained for finite groups by `davenport_forces`.
 [Lower.lean](RankThree/Lower.lean) proves this using partial sums and gives
-the extremal tuple of $p-1,p-1,pq-1$ copies of the coordinate generators.
+the extremal tuple of $`p-1,p-1,pq-1`$ copies of the coordinate generators.
 
 A fresh-context audit read only the challenge and recovered these
 definitions and quantifiers. The threshold precedes the prime. Since
-$p \ge 2$, the subtraction in the proposed value is exact, and at $p=2$
-the value is $2q+2$. For $q=0$ the last factor is infinite and the
+$`p \ge 2`$, the subtraction in the proposed value is exact, and at $`p=2`$
+the value is $`2q+2`$. For $`q=0`$ the last factor is infinite and the
 infimum defaults to zero. The equality would then be false, so any
 witness must be positive.
 
@@ -32,15 +32,15 @@ witness must be positive.
 
 [AlonDubiner.lean](RankThree/AlonDubiner.lean) proves the prime,
 dimension-three case of [Alon and Dubiner, Theorem 1.1](https://www.tau.ac.il/~nogaa/PDFS/centroid.pdf#page=2).
-The bound is $10^{114}p$. The induction translates a large affine fiber
+The bound is $`10^{114}p`$. The induction translates a large affine fiber
 into a lower-dimensional space. In the remaining case, growth of subset
 sums followed by Fourier expansion gives two families of complementary
 sizes whose sums meet after negation.
 
-The packing argument finds a block of weight $p$ in every sufficiently
+The packing argument finds a block of weight $`p`$ in every sufficiently
 large subset. Removing one block at a time keeps every nonempty projected
-zero sum in the weight interval $[1,pq-p]$. The final alternating test is
-$\binom{w-1}{pq-p}$. It vanishes throughout that interval, while the
+zero sum in the weight interval $`[1,pq-p]`$. The final alternating test is
+$`\binom{w-1}{pq-p}`$. It vanishes throughout that interval, while the
 empty set contributes a unit.
 
 [Lifting.lean](RankThree/Lifting.lean) proves the general bounded lifting
@@ -57,14 +57,14 @@ derives the rational version and the maximum lower bound.
 explicit witness `cutoff`. This proof gives a different sufficient
 threshold from [constants.md](../constants.md). Its factors are
 
-$$
+```math
 \begin{aligned}
-A &= 3\cdot 10^{114}, & S &= 3(A+(2A+200)),\\
-K &= 10^{30}, & L &= 10^8K^8,\\
-C &= ((4L+1)^2)^{(2L)^2}, & D &= 8L\cdot 100000^C,\\
-Q &= \max(1400,100D)\cdot 15S+1.
+  A &= 3\cdot 10^{114}, & S &= 3(A+(2A+200)),\\
+  K &= 10^{30}, & L &= 10^8K^8,\\
+  C &= ((4L+1)^2)^{(2L)^2}, & D &= 8L\cdot 100000^C,\\
+  Q &= \max(1400,100D)\cdot 15S+1.
 \end{aligned}
-$$
+```
 
 The proof treats these powers symbolically. Expanding the numeral is
 impractical. The separate small-cofactor criterion is independent of the

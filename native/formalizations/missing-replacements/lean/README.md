@@ -2,42 +2,42 @@
 
 The [challenge](Challenge.lean) and [solution](Solution.lean) use the namespace
 `MissingReplacements`. The [proof](../README.md) explains the finite count.
-For a finite set $V$ of positive integers, write $m$ for the number of speeds
-above $N$. Each row guarantees a time $0<t<1$ when every $vt$ is strictly
-farther than $1/(N+1)$ from the integers.
+For a finite set $`V`$ of positive integers, write $`m`$ for the number of speeds
+above $`N`$. Each row guarantees a time $`0<t<1`$ when every $`vt`$ is strictly
+farther than $`1/(N+1)`$ from the integers.
 
 | Missing speed | Budget |
 | --- | --- |
-| $1$ | $4m\le N$ |
-| $1\le d\le 2N/5$ | $20dm\le N\varphi(d)$ |
+| $`1`$ | $`4m\le N`$ |
+| $`1\le d\le 2N/5`$ | $`20dm\le N\varphi(d)`$ |
 
 There is no upper bound on the speeds and no additional size threshold.
-The scale $N$ is a parameter. Taking $N$ equal to the number of speeds
+The scale $`N`$ is a parameter. Taking $`N`$ equal to the number of speeds
 gives the usual lonely runner threshold.
 
 ## Definitions and results
 
-* `distToInt x` takes the absolute difference between $x$ and Mathlib's
+* `distToInt x` takes the absolute difference between $`x`$ and Mathlib's
   rounded integer.
-* `extras N V` selects the members of $V$ larger than $N$.
-* `Clear N V t` says that every speed in $V$ meets the strict bound at $t$.
-* `meshTime N d D p i` is the rational number $(p+i/(D(N+1)))/d$.
+* `extras N V` selects the members of $`V`$ larger than $`N`$.
+* `Clear N V t` says that every speed in $`V`$ meets the strict bound at $`t`$.
+* `meshTime N d D p i` is the rational number $`(p+i/(D(N+1)))/d`$.
 
-In the following table, $S$ is the sum of the speeds above $N$ and $n=N+1$.
+In the following table, $`S`$ is the sum of the speeds above $`N`$ and $`n=N+1`$.
 Measure means Lebesgue measure on the open unit interval.
 
 | Theorem | Meaning |
 | --- | --- |
 | `missing_one_strict` | Under the first budget with 1 absent, a strictly clear time exists. |
-| `missing_d_strict` | Under the second budget with the specified $d$ absent, a strictly clear time exists. |
-| `missing_one_rational` | For every integer $k>S+n$, some $k<i<2k$ works with $d=1$, $p=0$, $D=2k$. |
-| `missing_d_rational` | For every integer $k>S+n\varphi(d)$, some $0\le p<d$ coprime to $d$ and $5k<i<6k$ work with $D=10k$. |
+| `missing_d_strict` | Under the second budget with the specified $`d`$ absent, a strictly clear time exists. |
+| `missing_one_rational` | For every integer $`k>S+n`$, some $`k<i<2k`$ works with $`d=1`$, $`p=0`$, $`D=2k`$. |
+| `missing_d_rational` | For every integer $`k>S+n\varphi(d)`$, some $`0\le p<d`$ coprime to $`d`$ and $`5k<i<6k`$ work with $`D=10k`$. |
 | `missing_one_measure` | Under the first set of hypotheses, the strictly clear times have positive measure. |
 | `missing_d_measure` | The second set of hypotheses also gives positive measure. |
 | `clear_exact` | Strict clearance implies the weak inequality at the same time. |
-| `clear_dilate` | For a positive integer $g$, clearance for $V$ at $t$ is equivalent to clearance for $gV$ at $t/g$. |
+| `clear_dilate` | For a positive integer $`g`$, clearance for $`V`$ at $`t`$ is equivalent to clearance for $`gV`$ at $`t/g`$. |
 | `clear_measure` | Any strictly clear time inside the unit interval implies positive uncovered measure. |
-| `mesh_measure` | A clear mesh time with $p<d$ and $0<i<D$ gives measure at least $2/(dDnH)$ for every positive integer $H$ bounding all speeds. |
+| `mesh_measure` | A clear mesh time with $`p<d`$ and $`0<i<D`$ gives measure at least $`2/(dDnH)`$ for every positive integer $`H`$ bounding all speeds. |
 | `distToInt_eq_infDist` | The rounded distance equals the metric distance to the set of integer points on the real line. |
 | `distToInt_eq_min` | The same distance is the smaller of the fractional part and its complement to one. |
 

@@ -20,6 +20,11 @@ from lint_math import ROOT
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
+    "poisson-gaps/lean/certificate.py": ([], [
+        "cutoff 30403247/20000000, exact margin",
+        "cutoff 151/100, exact margin",
+        "exact cyclic slack at k = 100000",
+    ]),
     "assigned-bins/check_bins.py": ([], [
         "paths 1920 3840 5376 3252",
         "lists 4688 1003 1071 31",
@@ -6606,6 +6611,14 @@ def run(name):
 
 # Keep exclusions explicit so new nested checkers also need registration.
 EXCLUDED = {
+    # Lean package audits require Lake builds and pinned Mathlib dependencies.
+    "bounded-height/lean/verify.py",
+    "coprime-odd/lean/verify.py",
+    "coprime-thirds/lean/verify.py",
+    "group-cubes/lean/verify.py",
+    "odd-normal-coverings/lean/verify.py",
+    "poisson-gaps/lean/verify.py",
+    "two-groups/lean/verify.py",
     "rough-grid/cover.cpp",  # Built and run by rough-grid/check_prices.py.
     "scalar-three/cover.cpp",  # Built and run by scalar-three/check_prices.py.
     "four-omissions/placements.cpp",  # Built and run by four-omissions/check_placements.py.

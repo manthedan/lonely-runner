@@ -1,15 +1,15 @@
 # Exact loneliness for two complete integer grids
 
-For any four positive integers $g_1,g_2,m_1,m_2$, form the set
+For any four positive integers $`g_1,g_2,m_1,m_2`$, form the set
 
-$$
+```math
 V=\{g_1,2g_1,\ldots,m_1g_1\}\cup\{g_2,2g_2,\ldots,m_2g_2\}.
-$$
+```
 
-There is a real time $t$ when every $vt$ with $v\in V$ has distance at
-least $1/(|V|+1)$ from the integers. The bound includes equality. Speeds
+There is a real time $`t`$ when every $`vt`$ with $`v\in V`$ has distance at
+least $`1/(|V|+1)`$ from the integers. The bound includes equality. Speeds
 appearing in both grids count once. For example, steps 4 and 6 with
-lengths 3 and 2 give four speeds $4,6,8,12$ and the bound $1/5$.
+lengths 3 and 2 give four speeds $`4,6,8,12`$ and the bound $`1/5`$.
 
 [Challenge.lean](Challenge.lean) states the results using only Mathlib.
 [Solution.lean](Solution.lean) supplies the proofs through
@@ -19,31 +19,31 @@ includes the small cases, the sieve constants and the uniform measure argument.
 ## Public statements
 
 The namespace is `TwoGrids`. The two shared definitions are
-`grid g m`, the finite set of products $gj$ for $1\le j\le m$, and
-`distToInt x`, the absolute difference between $x$ and its nearest integer
+`grid g m`, the finite set of products $`gj`$ for $`1\le j\le m`$, and
+`distToInt x`, the absolute difference between $`x`$ and its nearest integer
 as computed by Mathlib's `round`.
 
 | Theorem | Meaning |
 | --- | --- |
 | `two_grids_lonely_runner` | The exact bound above holds for all positive steps and lengths, including equal steps and containment. |
 | `distToInt_eq_min` | The distance is the smaller of the fractional part of a number and one minus that fractional part. |
-| `coprime_grid_intersection` | For coprime steps $a,b$ and lengths $m,n$, the shared speeds are the first $s=\min(\lfloor m/b\rfloor,\lfloor n/a\rfloor)$ multiples of $ab$. |
-| `coprime_grid_card` | The number of distinct speeds plus $s$ equals $m+n$. |
+| `coprime_grid_intersection` | For coprime steps $`a,b`$ and lengths $`m,n`$, the shared speeds are the first $`s=\min(\lfloor m/b\rfloor,\lfloor n/a\rfloor)`$ multiples of $`ab`$. |
+| `coprime_grid_card` | The number of distinct speeds plus $`s`$ equals $`m+n`$. |
 | `reduce_steps` | Dividing the steps by their greatest common divisor gives positive coprime steps and preserves the union size. |
-| `two_grids_rational` | For $D=\lvert V\rvert+1$, one of the finitely many times $(kD+1)/(vD)$ works, with $v\in V$ and $0\le k<v$. |
-| `two_grids_measure` | With the slack and size conditions below, the set of successful times has a uniform positive Lebesgue measure even at a radius above $1/N$. |
+| `two_grids_rational` | For $`D=\lvert V\rvert+1`$, one of the finitely many times $`(kD+1)/(vD)`$ works, with $`v\in V`$ and $`0\le k<v`$. |
+| `two_grids_measure` | With the slack and size conditions below, the set of successful times has a uniform positive Lebesgue measure even at a radius above $`1/N`$. |
 
-For the measure theorem take $0<e\le1/2$, $B=2^{124}/e^{10}$ and a natural
-scale $N\ge(384B^2/e)^2$. If both lengths are at most $(1-e)N$, then
+For the measure theorem take $`0<e\le1/2`$, $`B=2^{124}/e^{10}`$ and a natural
+scale $`N\ge(384B^2/e)^2`$. If both lengths are at most $`(1-e)N`$, then
 
-$$
+```math
 \operatorname{vol}\{t\in[0,1] : \forall v\in V,\ \|vt\|\ge (1+e/4)/N\}
 \ \ge\ \frac{e^4}{2^{19}B^3}.
-$$
+```
 
-Here $\|x\|$ denotes distance to the nearest integer. The real lower bound
+Here $`\|x\|`$ denotes distance to the nearest integer. The real lower bound
 is embedded into the extended nonnegative reals by `ENNReal.ofReal`.
-The scale $N$ can be chosen independently of the union size. Only this
+The scale $`N`$ can be chosen independently of the union size. Only this
 measure result needs slack and a size threshold.
 
 ## Reading the proof

@@ -7,18 +7,18 @@ formulas in `counts.md` are outside the scope of this package.
 
 ## The problem
 
-Let $G$ be a finite abelian group written additively. Put $N=|G|$ and
-$a=|A|$ for a subset $A$ of $G$. A **projective three-cube** consists of
-three generators $x,y,z$ for which all seven nonempty subset sums
+Let $`G`$ be a finite abelian group written additively. Put $`N=|G|`$ and
+$`a=|A|`$ for a subset $`A`$ of $`G`$. A **projective three-cube** consists of
+three generators $`x,y,z`$ for which all seven nonempty subset sums
 
-$$
+```math
 x,\ y,\ z,\ x+y,\ x+z,\ y+z,\ x+y+z
-$$
+```
 
-belong to $A$. The additions take place in the group, so wraparound is
+belong to $`A`$. The additions take place in the group, so wraparound is
 allowed. Generators may repeat, sums may coincide, and there is no
 primitivity or gcd condition. For example, taking all three generators to
-be 3 in the group of integers modulo 8 gives a cube in $\{1,3,6\}$.
+be 3 in the group of integers modulo 8 gives a cube in $`\{1,3,6\}`$.
 `CubeFree A` excludes every such triple.
 
 The **Sylow 2-subgroup** consists of the elements of 2-power order. It is
@@ -26,61 +26,61 @@ cyclic if a single element generates it, including the trivial case in
 odd order. `CyclicSylowTwo G` requires every subgroup of 2-power order
 and odd index to be cyclic. [CheckStatements.lean](CheckStatements.lean)
 proves that this is equivalent to cyclicity of every Mathlib Sylow
-2-subgroup in the multiplicative notation for $G$.
+2-subgroup in the multiplicative notation for $`G`$.
 
-`multiples G n` is the image $nG=\{nx:x\in G\}$ of repeated addition.
-In particular, $2G$, $4G$ and $8G$ are the subgroups of doubles, quadruples
+`multiples G n` is the image $`nG=\{nx:x\in G\}`$ of repeated addition.
+In particular, $`2G`$, $`4G`$ and $`8G`$ are the subgroups of doubles, quadruples
 and octuples. The candidate `extremal G` is
 
-$$
+```math
 E=(G\setminus 2G)\cup(4G\setminus 8G).
-$$
+```
 
-For a surjective additive homomorphism $f:G\to Q$, every element of $Q$
+For a surjective additive homomorphism $`f:G\to Q`$, every element of $`Q`$
 has a preimage. The kernel consists of the elements mapped to zero.
-`nonzero f` denotes $G\setminus\ker f$, the full preimage of the nonzero
-elements. Write $C_3$ for the integers modulo 3 and $V$ for the pairs of
+`nonzero f` denotes $`G\setminus\ker f`$, the full preimage of the nonzero
+elements. Write $`C_3`$ for the integers modulo 3 and $`V`$ for the pairs of
 integers modulo 2 with coordinatewise addition.
 
 ## Results
 
 The public statements are in [Challenge.lean](Challenge.lean). The proofs
 are in [Solution.lean](Solution.lean), in the namespace `GroupCubes`.
-Each bound or containment assumes that $A$ is cube-free. All inequalities
+Each bound or containment assumes that $`A`$ is cube-free. All inequalities
 use integers, with no rounding of the density thresholds.
 
 ### Five eighths
 
-Assume the Sylow 2-subgroup is cyclic and $3\nmid N$. If the density is
-at least $5/8-1/1000$, every member of $A$ belongs to $E$. Thus even one
-point outside $E$ forces the density strictly below $624/1000$.
+Assume the Sylow 2-subgroup is cyclic and $`3\nmid N`$. If the density is
+at least $`5/8-1/1000`$, every member of $`A`$ belongs to $`E`$. Thus even one
+point outside $`E`$ forces the density strictly below $`624/1000`$.
 
 | Theorem | Conclusion |
 | --- | --- |
-| `five_eighths_containment` | $1000a\ge624N$ implies $8\mid N$ and $A\subseteq E$. |
-| `density_gap` | If $8\nmid N$, then $1000a<624N$. |
-| `five_eighths_sharp` | If $8\mid N$, then $E$ is cube-free and $8\lvert E\rvert=5N$. This construction also works when $3\mid N$. |
-| `five_eighths_bound` | $8a\le5N$. |
-| `five_eighths_maximum` | If $8\mid N$, the greatest attainable cardinality is $5N/8$. |
-| `five_eighths_unique` | If $8\mid N$, being cube-free with $8a=5N$ is equivalent to $A=E$. |
+| `five_eighths_containment` | $`1000a\ge624N`$ implies $`8\mid N`$ and $`A\subseteq E`$. |
+| `density_gap` | If $`8\nmid N`$, then $`1000a<624N`$. |
+| `five_eighths_sharp` | If $`8\mid N`$, then $`E`$ is cube-free and $`8\lvert E\rvert=5N`$. This construction also works when $`3\mid N`$. |
+| `five_eighths_bound` | $`8a\le5N`$. |
+| `five_eighths_maximum` | If $`8\mid N`$, the greatest attainable cardinality is $`5N/8`$. |
+| `five_eighths_unique` | If $`8\mid N`$, being cube-free with $`8a=5N`$ is equivalent to $`A=E`$. |
 
 ### The other two maxima
 
-For cyclic Sylow 2-subgroup and $3\mid N$ the maximum is $2/3$.
-For noncyclic Sylow 2-subgroup it is $3/4$, regardless of divisibility by
-three. Each containment holds within $1/1000$ of the indicated maximum.
+For cyclic Sylow 2-subgroup and $`3\mid N`$ the maximum is $`2/3`$.
+For noncyclic Sylow 2-subgroup it is $`3/4`$, regardless of divisibility by
+three. Each containment holds within $`1/1000`$ of the indicated maximum.
 Every map in the table is surjective.
 
 | Theorem | Hypotheses and conclusion |
 | --- | --- |
-| `two_thirds_bound` | Cyclic Sylow 2-subgroup implies $3a\le2N$. |
-| `two_thirds_sharp` | If $3\mid N$, some map to $C_3$ gives a cube-free kernel complement with $3a=2N$. |
-| `two_thirds_containment` | With cyclic Sylow 2-subgroup and $3000a\ge1997N$, $A$ lies in a kernel complement for a map to $C_3$. |
-| `two_thirds_equality` | With cyclic Sylow 2-subgroup, the cube-free sets with $3a=2N$ are exactly these kernel complements. |
-| `three_quarters_bound` | In every finite abelian group, $4a\le3N$. |
-| `three_quarters_sharp` | With noncyclic Sylow 2-subgroup, some map to $V$ gives a cube-free kernel complement with $4a=3N$. |
-| `three_quarters_containment` | If $1000a\ge749N$, $A$ lies in a kernel complement for a map to $V$. |
-| `three_quarters_equality` | The cube-free sets with $4a=3N$ are exactly these kernel complements. |
+| `two_thirds_bound` | Cyclic Sylow 2-subgroup implies $`3a\le2N`$. |
+| `two_thirds_sharp` | If $`3\mid N`$, some map to $`C_3`$ gives a cube-free kernel complement with $`3a=2N`$. |
+| `two_thirds_containment` | With cyclic Sylow 2-subgroup and $`3000a\ge1997N`$, $`A`$ lies in a kernel complement for a map to $`C_3`$. |
+| `two_thirds_equality` | With cyclic Sylow 2-subgroup, the cube-free sets with $`3a=2N`$ are exactly these kernel complements. |
+| `three_quarters_bound` | In every finite abelian group, $`4a\le3N`$. |
+| `three_quarters_sharp` | With noncyclic Sylow 2-subgroup, some map to $`V`$ gives a cube-free kernel complement with $`4a=3N`$. |
+| `three_quarters_containment` | If $`1000a\ge749N`$, $`A`$ lies in a kernel complement for a map to $`V`$. |
+| `three_quarters_equality` | The cube-free sets with $`4a=3N`$ are exactly these kernel complements. |
 
 ## Proof guide
 
@@ -96,11 +96,11 @@ Every map in the table is surjective.
   by kernel reduction. [LargeLinks](GroupCubes/LargeLinks.lean) bounds
   the missing points across the entire support in each quotient.
 * [Approximate](GroupCubes/Approximate.lean) adjoins zero to the set
-  of elements whose doubles also belong to $A$. Tripled differences
-  avoid $A$, forcing the density inside $2G$ below $581/1000$.
+  of elements whose doubles also belong to $`A`$. Tripled differences
+  avoid $`A`$, forcing the density inside $`2G`$ below $`581/1000`$.
   [Parity](GroupCubes/Parity.lean) and [Correlation](GroupCubes/Correlation.lean)
   exclude the narrow range up to three quarters on the odd coset.
-  [HighOdd](GroupCubes/HighOdd.lean) excludes octuples and proves $8\mid N$.
+  [HighOdd](GroupCubes/HighOdd.lean) excludes octuples and proves $`8\mid N`$.
   [Containment](GroupCubes/Containment.lean) extends a forbidden residue
   to a cube by choosing points outside the missing set.
 * [OtherModels](GroupCubes/OtherModels.lean) constructs both companion

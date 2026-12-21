@@ -834,3 +834,26 @@ The script fetches the needed Mathlib cache, builds the project, checks the four
 AI systems generated the argument, formalization and exposition under human direction. The two-percent proof builds on [Hu and Jing](https://arxiv.org/abs/2610.23790) and uses [Ali Uyar's Lean modules](LonelyRunner/) under their [original MIT license](LonelyRunner/LICENSE). We welcome independent review of the paper and its correspondence with the formal statements.
 
 The [MIT license](LICENSE) covers the project’s code only. The manuscripts, PDFs, READMEs and prose documentation are outside that grant. The 5.5% preprint includes its own [code license](gain55-preprint/LICENSE) and [credits](gain55-preprint/docs/provenance.md).
+
+## Merged Lean 4 packages
+
+| Preprint | Package |
+|---|---|
+| [bounded-height](bounded-height/) | [Lean](bounded-height/lean/) |
+| [coprime-odd](coprime-odd/) | [Lean](coprime-odd/lean/) |
+| [coprime-thirds](coprime-thirds/) | [Lean](coprime-thirds/lean/) |
+| [even-cubes](even-cubes/) | [Lean](even-cubes/lean/) |
+| [group-cubes](group-cubes/) | [Lean](group-cubes/lean/) |
+| [interval-cubes](interval-cubes/) | [Lean](interval-cubes/lean/) |
+| [band-laws](native/formalizations/band-laws/) | [Lean](native/formalizations/band-laws/lean/) |
+| [coprime-clearance](native/formalizations/coprime-clearance/) | [Lean](native/formalizations/coprime-clearance/lean/) |
+| [mediant-hybrid](native/formalizations/mediant-hybrid/) | [Lean](native/formalizations/mediant-hybrid/lean/) |
+| [missing-replacements](native/formalizations/missing-replacements/) | [Lean](native/formalizations/missing-replacements/lean/) |
+| [replacement-rigidity](native/formalizations/replacement-rigidity/) | [Lean](native/formalizations/replacement-rigidity/lean/) |
+| [two-grids](native/formalizations/two-grids/) | [Lean](native/formalizations/two-grids/lean/) |
+| [window-forcing](native/formalizations/window-forcing/) | [Lean](native/formalizations/window-forcing/lean/) |
+| [odd-normal-coverings](odd-normal-coverings/) | [Lean](odd-normal-coverings/lean/) |
+| [poisson-gaps](poisson-gaps/) | [Lean](poisson-gaps/lean/) |
+| [rank-three](rank-three/) | [Lean](rank-three/lean/) |
+| [two-groups](two-groups/) | [Lean](two-groups/lean/) |
+| [uniform-count](uniform-count/) | [Lean](uniform-count/lean/) |

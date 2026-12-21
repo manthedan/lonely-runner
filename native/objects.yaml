@@ -2608,6 +2608,62 @@ objects:
     status: "double_audited"
     source: "native/blueprints/THM_CLOCK_REMOVAL.md Steps 1–3 and 6–9"
 
+  - id: OBJ_WINNING_BAND
+    kind: "proto_definition"
+    symbol: "μ, π, D"
+    definition: "Three sets of ≤N polynomial-height positive integers, at least one with additive energy o(N³). At N(vt−n) in a bounded deterministic interval use marks in [0,1] nonincreasing in divisibility of (v,n), allowing role and label dependence. μ gives expected nonnegative periodic scores bounded by the product of the three marked hit tests, with distinct centers, pair heights max(v,w)/(v,w)>N^{1+ε} at positive scores, a fixed pointwise completion cap at each label pair, and uniformly integrable total. π uses single masses (interval length/N) times mean mark over n mod v. D=max label/triple gcd."
+    invariants: ["Disjoint restrictions preserve the pair cap","Single masses use the original marks"]
+    status: "audited"
+    source: "native/blueprints/THM_WINNING_BAND.md"
+
+  - id: OBJ_LAYER_NORMALIZATION
+    kind: "proto_definition"
+    symbol: "M′=R⁻¹MR, R=diag(I,Q)"
+    definition: "In a one-offset progression frame with horizontal dimension d, a finite list of fixed nonzero layer indices k_i, and Q their absolute lcm, multiply the offset by Q. Send (j,n,k_i) to (Qj/k_i,Qn/k_i,1). Read the old horizontal bit on the image sublattice by integral division."
+    invariants: ["Distinct rational lines give distinct layer-one points","Original ordinary data at level l are recovered using level Ql"]
+    status: "audited"
+    source: "native/blueprints/THM_ALL_COLORS.md"
+
+  - id: OBJ_SPARSE_CLOCK
+    kind: "proto_definition"
+    symbol: "X, S, e, n(i)"
+    definition: "An almost cover by ≤N positive integer speeds with o_C(N) in each g[CN] uniformly, using original least-speed election. At the median clock 1/(NB) retain a sparse union X∪S split into speeds of order B (tight by proportion) and o(B). Record raw hit bits e for all retained structural parts at every fixed clock under test. On a mesh set n(i) to the first zero bit at or after i when the initial bit vanishes."
+    invariants: ["Slow winners persist at every fixed clock","For stationary bits E[1_{e0=0}(n(i)−i)]≤i Pr(e0=1)"]
+    status: "audited"
+    source: "native/blueprints/THM_SPARSE_MEDIAN.md"
+
+  - id: OBJ_COMPLETE_FIBER
+    kind: "proto_definition"
+    symbol: "f_v(a), P_v(a), f*_{v,p}"
+    definition: "At a retained center a/v and fixed modulus M, P_v(a) records all members w of an arbitrary prescribed auxiliary list for which v divides wa, together with wa/v mod M, retaining multiplicities. Read a uniformly bounded score of this whole record and the anchor gcd and residue. Auxiliary speeds are unrestricted in number and height."
+    invariants: ["Off a common small exceptional set all residues are readable with a fixed number of anchor digits","Under a prime push only a strictly higher valuation endpoint can require a changed score outside the exceptional shifts"]
+    status: "double_audited"
+    source: "native/blueprints/THM_COMPLETE_FIBERS.md Steps 1,5,12"
+
+  - id: OBJ_CUSP_WINDOWS
+    kind: "proto_definition"
+    symbol: "m_0(r), I_j, D_N, p_N(T)"
+    definition: "For a fixed finite height C and modulus Q, accept v when v/N belongs to the interval union I_{v mod Q} in (0,C]. Let m_0(r) be the first positive multiplier m with I_{mr} containing an initial interval, or infinity. Test every primitive r,s mod Q and almost every 1/m_0(r)<y<1 for k/y in I_{jr−ks} for some residue j and 1≤k≤C."
+    invariants: ["At denominator q the central hit extends to y=1/m_0(q mod Q) for small q/N","The noncentral congruence w=mq−kb fixes the window from the denominator and inverse numerator classes"]
+    status: "double_audited"
+    source: "native/blueprints/THM_CUSP_WINDOWS.md Steps 1–4"
+
+  - id: OBJ_THREE_ROWS
+    kind: "proto_definition"
+    symbol: "F,G,f,y"
+    definition: "F is the set of reductions modulo prime p≥5 of signed speeds congruent to one modulo three. Write G for the complementary residues. After normalizing the column coordinate by a unit, f assigns a row modulo three to each double placement of a color, and y permutes columns for the single placements."
+    invariants: ["Three cyclic differences in G summing to zero yield proper row translations if no speed is divisible by 3p","A common permutation of the colors preserves propriety"]
+    status: "double_audited"
+    source: "native/blueprints/THM_THIRD_DIVISOR.md Steps 1–2,5–6"
+
+  - id: OBJ_ARC_WINDING
+    kind: "proto_definition"
+    symbol: "g,e,d"
+    definition: "Represent B in the circle by finite closed intervals I_i in [0,1] with 0 in I_0. For k≥2 impose g_0=0 and sum_A g_i − sum_C g_i=h e whenever the interval sum for the k-multiset A meets h plus the sum for the k-multiset C, h integral. d is the rational solution dimension. The pure slope row is the coefficient vector of e alone."
+    invariants: ["Every solution gives a continuous function of common slope e on kB","Zero-slope labels have the same sum at equal k-sums of points modulo one"]
+    status: "double_audited"
+    source: "native/blueprints/THM_ARC_WINDING.md Steps 1–4"
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set

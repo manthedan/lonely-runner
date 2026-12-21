@@ -16733,8 +16733,502 @@ def verify_clock_records():
     return transported, filtered, bonferroni, shears
 
 
+def verify_structure_colors():
+    """Exact checks for the intermediate-height triangle and multiplier blueprints."""
+
+    def check_thm_winning_band():
+        from itertools import combinations, product
+        from math import gcd
+
+        amb = tests = eqs = hits = 0
+        for V, N in CANONICAL_SETS.values():
+            Z = V[:6]
+            for v in Z:
+                for D in range(1, 16):
+                    d = gcd(D, v)
+                    for j in range(2 * d + 1):
+                        n = (j * v + 2 * d) // (4 * d)
+                        f = int(
+                            not any(
+                                (w < v and gcd(v, n) % (v // gcd(v, w)) == 0 for w in V)
+                            )
+                        )
+                        m = int(
+                            not any(
+                                (w < v and gcd(d, n) % (v // gcd(v, w)) == 0 for w in V)
+                            )
+                        )
+                        _check(f <= m, "THM_WINNING_BAND #1: f <= m")
+                        tests += 1
+            for a in combinations(Z, 3):
+                for D in range(1, 15):
+                    m = tuple((gcd(D, v) for v in a))
+                    for k in product(range(-2, 3), repeat=3):
+                        if not any(k):
+                            continue
+                        h = tuple((e * D // d for e, d in zip(k, m)))
+                        _check(
+                            max(map(abs, h)) <= 2 * D,
+                            "THM_WINNING_BAND #2: max(map(abs, h)) <= 2 * D",
+                        )
+                        _check(
+                            sum((e * (v // d) for v, e, d in zip(a, k, m))) * D
+                            == sum((e * v for v, e in zip(a, h))),
+                            "THM_WINNING_BAND #3: sum((e * (v // d) for v, e, d in zip(a, k, m))) * D == sum((e * v for v...",
+                        )
+                        eqs += 1
+                        if sum((e * v for v, e in zip(a, h))) == 0:
+                            hits += 1
+                    amb += 1
+        return True
+
+    _check(check_thm_winning_band(), "THM_WINNING_BAND")
+
+    def check_thm_all_colors():
+        from math import lcm, gcd
+        from fractions import Fraction as F
+        from itertools import product
+
+        pts = changed = bits = levels = 0
+        for V, N in CANONICAL_SETS.values():
+            ks = [
+                (1 if i % 2 else -1) * v
+                for i, v in enumerate(sorted(set(V)))
+                if v <= 10
+            ][:4]
+            if not ks:
+                ks = [-2, 3]
+            Q = lcm(*ks)
+            lines = set()
+            for j, n, k in product(range(-4, 5), range(-3, 4), ks):
+                if gcd(j, n, k) != 1:
+                    continue
+                m = Q // k
+                a, b = (m * j, m * n)
+                _check(
+                    (F(a, Q), F(b, Q)) == (F(j, k), F(n, k)),
+                    "THM_ALL_COLORS #1: (F(a, Q), F(b, Q)) == (F(j, k), F(n, k))",
+                )
+                _check((a, b) not in lines, "THM_ALL_COLORS #2: (a, b) not in lines")
+                lines.add((a, b))
+                pts += 1
+                _check(
+                    a % m == 0 and a // m == j,
+                    "THM_ALL_COLORS #3: a % m == 0 and a // m == j",
+                )
+                for h in V:
+                    _check(
+                        k * (3 * a + Q * h + b) == Q * (3 * j + k * h + n),
+                        "THM_ALL_COLORS #4: k * (3 * a + Q * h + b) == Q * (3 * j + k * h + n)",
+                    )
+                    bits += 1
+            for l, r, t, x, y in product(
+                range(1, 4), range(-2, 3), range(-2, 3), range(-2, 3), range(-2, 3)
+            ):
+                i = (-x + r * y) % Q
+                j = (t * x - (1 + r * t) * y) % Q
+                X = x + (1 + r * t) * i + r * j
+                Y = y + t * i + j
+                _check(X % Q == Y % Q == 0, "THM_ALL_COLORS #5: X % Q == Y % Q == 0")
+                changed += 1
+                for n in (X, Y):
+                    _check(
+                        n % (l * Q) // Q == n // Q % l,
+                        "THM_ALL_COLORS #6: n % (l * Q) // Q == n // Q % l",
+                    )
+                    levels += 1
+        return True
+
+    _check(check_thm_all_colors(), "THM_ALL_COLORS")
+
+    def check_thm_sparse_median():
+        from fractions import Fraction as F
+        from itertools import product
+
+        masks = terms = longs = 0
+        for L in range(1, 10):
+            for e in product((0, 1), repeat=L):
+                if all(e):
+                    continue
+                masks += 1
+                for i in range(1, 13):
+                    rem = [
+                        next((k for k in range(L) if not e[(s + i + k) % L]))
+                        for s in range(L)
+                        if e[s] == 0
+                    ]
+                    _check(
+                        sum(rem) <= i * sum(e),
+                        "THM_SPARSE_MEDIAN #1: sum(rem) <= i * sum(e)",
+                    )
+                    terms += 1
+                    longs += int(any((x > i for x in rem)))
+        for V, N in CANONICAL_SETS.values():
+            for J in (3, 6, 12):
+                d = sorted((F(1, a) for a in V), reverse=True)
+                d = (d + [F(0)] * J)[:J]
+                u = sum(d)
+                _check(
+                    2 * sum((d[i] * sum(d[: i + 1]) for i in range(J)))
+                    == u * u + sum((x * x for x in d)),
+                    "THM_SPARSE_MEDIAN #2: 2 * sum((d[i] * sum(d[:i + 1]) for i in range(J))) == u * u + sum((x * ...",
+                )
+        return True
+
+    _check(check_thm_sparse_median(), "THM_SPARSE_MEDIAN")
+    return True
+
+
+def verify_cluster_lift():
+    """Finite mixed-valuation push, common shifts and inverse-pair multiplicities."""
+    from math import gcd
+    from itertools import product
+
+    ncl = nsh = ninv = ncross = 0
+    for p, level in [(3,2),(5,4),(7,3)]:
+        def mark(v,n,aux,level=level):
+            return gcd(v,n), tuple((w,w*n//v % level) for w in aux if w*n % v == 0)
+        aux = [j*p**k for j in (1,2,4,6) if j%p for k in range(4)] + [1,1,p]
+        for a in range(4):
+            v = 2*p**a
+            for base in range(a+1):
+                d = p**base
+                for n in range(-5,11):
+                    bad = 0
+                    for u in range(d):
+                        shift = level*u*(v//d)
+                        m = p*n-shift
+                        if a and n%p==0:
+                            continue
+                        desired = p*n if a>base else n
+                        if mark(v,m,aux) != mark(v,desired,aux):
+                            bad += 1
+                        ncl += 1
+                        if (n-shift)%p:
+                            _check(mark(v,n-shift,aux) == mark(v,n,aux), "shared shift")
+                            nsh += 1
+                    _check(p*bad <= d, "exceptional push fraction")
+
+        for a,b in product(range(3),repeat=2):
+            v,w = 2*p**a,4*p**b
+            d = p**min(a,b)
+            g = gcd(v,w)
+            for n,m in product(range(p),repeat=2):
+                valid = 0
+                for u,j in product(range(d),range(p)):
+                    h = level*(u+j*d)
+                    valid += ((n+h*(v//d))%p == 0 and (m+h*(w//d))%p == 0)
+                _check(valid == d*((n*w-m*v)%(g*p)==0), "inverse multiplicity")
+                ninv += 1
+            # Different loss histories: one co-label enters at the higher endpoint.
+            if a>b:
+                _check(mark(v,1,[v//p]) != mark(v,p,[v//p]), "strict cluster growth")
+                ncross += 1
+    return ncl, nsh, ninv, ncross
+
+
+def verify_cusp_windows():
+    """Exact center lifts and exclusions at both tests for finite residue windows."""
+    from math import gcd
+
+    lifts = edge = arcs = pairs = 0
+    for d in range(2, 7):
+        for n in (59, 74, 123, 170):
+            for q in range(1, n//(4*d)+1):
+                k = gcd(q, d)
+                for b in range(q):
+                    if gcd(b, q) != 1:
+                        continue
+                    j = next(h for h in range(d) if (h*q-k*b) % d == 0)
+                    z = pow(b, -1, q)
+                    for a in range(1, 35):
+                        # y=a/34. The low multiplier d/k covers y<=k/d.
+                        if a*d <= k*34:
+                            w = q*d//k
+                            _check(w%d == 0 and w*a <= q*34, "central case")
+                            edge += 1
+                            continue
+                        ell = (k*n*34+a*(k*b-j*q))//(a*d*q)
+                        w = (j+ell*d)*q-k*b
+                        _check(n <= 2*w <= 2*d*n and w%d == 0 and
+                               (w*z+k)%q == 0, "noncentral center")
+                        _check(n*abs(a*w-34*k*n) <= 68*d*q*w, "center distance")
+                        lifts += 1
+
+    # C=Q=3 in Step 7 with J=[11/20,12/20], eta=1/220 and T=1.
+    for n in (660, 1320, 1760):
+        accepted = {w for w in range(1, 3*n+1)
+                    if (w%3 == 0 and (2*w <= 3*n or 2*n < w)) or
+                       (w%3 and n < 2*w and 3*w <= 2*n)}
+        for v in range(1, n+1):
+            if v%3:
+                _check(v in accepted or 3*v in accepted,
+                       "unit cover")
+        for q in range(n//220, n//110+1):
+            if q%3 != 1:
+                continue
+            for b in range(1, n//440+1):
+                if gcd(b, q) != 1:
+                    continue
+                z = pow(b, -1, q)
+                _check(n >= 80*q, "arc length after trimming")
+                for w in sorted(accepted):
+                    lo = (w*z % q)*n*20 + 11*w
+                    hi = lo+w
+                    period = q*n*20
+                    _check((lo-20*q-1)//period == (hi+20*q)//period,
+                           "open period gap")
+                    pairs += 1
+                arcs += 1
+    _check(min(lifts, edge, arcs, pairs) > 0, "finite cusp examples")
+    return lifts, edge, arcs, pairs
+
+
+def verify_third_divisor():
+    from itertools import combinations,permutations,product
+
+    def need(test):
+        _check(test, "third divisor")
+
+    def assignment(p,n,d):
+        # Colors t use their tied row f(t) twice and the free row at y(t).
+        h=3*d if 2*d>n else (p+1)//2
+        m=h*pow(d,-1,p)%p
+        need(1<m<p-1)
+        f={i*d%p:2 if i in (0,m) else (i-1 if i<m else i-m-1)%2 for i in range(p)}
+        g={x:3-f[x]-f[(x-d)%p] for x in range(p)}
+        Y=({0:h,h:0,d:h+d,h+d:d} if 2*d<n else {0:h,h:d,d:h+d,2*d+1:0})
+        allowed=list(range(n+1+d,2*n+2))
+        shifts={(z-t)%p for t,z in Y.items()}
+        for j in allowed:
+            if len(shifts)==5:
+                break
+            shifts.add(j)
+        need(len(shifts)==min(5,len(allowed)) and shifts<=set(allowed))
+        pre={}
+        def augment(t,seen):
+            for a in sorted(shifts):
+                z=(t+a)%p
+                if z in Y.values() or z in seen:
+                    continue
+                seen.add(z)
+                if z not in pre or augment(pre[z],seen):
+                    pre[z]=t
+                    return True
+            return False
+        for t in range(p):
+            if t not in Y:
+                need(augment(t,set()))
+        Y.update({t:z for z,t in pre.items()})
+        colors={}
+        for t in range(p):
+            need(f[t]!=g[Y[t]] and (Y[t]-t)%p in shifts)
+            colors[t,f[t]]=colors[(t+d)%p,f[t]]=colors[Y[t],g[Y[t]]]=t
+        need(len(colors)==3*p)
+        return tuple(colors[x,i] for x in range(p) for i in range(3))
+
+    def small(p,b,colors):
+        edges={(colors[3*x+j],colors[3*((x+b)%p)+(j+1)%3])
+               for x in range(p) for j in range(3)}
+        for tail in permutations(range(4,p)):
+            perm=(0,1,2,3)+tail
+            if len({(perm[y]-perm[x])%p for x,y in edges})<p:
+                return True
+            if p>11:
+                break
+        return False
+
+    words=((0,8,1,0,9,1,2,10,3,2,5,3,4,6,7,4,0,7,9,1,8,9,2,10,6,3,10,6,4,5,7,8,5),
+           (0,6,7,3,10,8,0,1,2,5,4,9,7,1,2,10,4,6,8,0,3,10,5,6,1,9,3,2,5,7,4,9,8))
+    systems=edges=shifts=0
+    for p in range(11,150,6):
+        if any(p%j==0 for j in range(2,p)):
+            continue
+        n=(p-2)//3
+        for d in range(1,(n+3)//2):
+            colors=words[d-1] if p==11 else assignment(p,n,d)
+            need(len(colors)==3*p and set(colors)==set(range(p)))
+            for i,j in combinations(range(3*p),2):
+                if colors[i]==colors[j]:
+                    x=j//3-i//3
+                    need((i%3==j%3 and x in (d,p-d)) or
+                         (i%3!=j%3 and n+1<=x<=2*n+1))
+                    edges+=1
+            if p<44:
+                for b in range(1,p):
+                    need(small(p,b,colors))
+                    shifts+=1
+            systems+=1
+    five=0
+    for z in (0,2,3):
+        for a in (0,3):
+            def good(w):
+                for i,j in combinations(range(6),2):
+                    d=(w[j]-w[i])%5
+                    r=j-i
+                    if d>2:
+                        d,r=5-d,6-r
+                    if d==0 and r in (2,4):
+                        return False
+                    if d==2 and r==a:
+                        return False
+                    if d==1 and r%3 and r//3==(z>>(r%3-1)&1):
+                        return False
+                return len({(w[i]-w[i-1])%5 for i in range(6)})<5
+            need(any(good((0,)+w) for w in product(range(5),repeat=5)))
+            five+=1
+
+    sums=exceptions=0
+    for p in (5,7,11,13,17):
+        n=p//3
+        for G in combinations(range(p),n+1):
+            sums+=1
+            if not any((-x-y)%p in G for x in G for y in G):
+                need(p==3*n+2 and any(set(G)=={j*u%p for j in range(n+1,2*n+2)}
+                                          for u in range(1,p)))
+                exceptions+=1
+    return systems,edges,shifts,five,sums,exceptions
+
+
+def verify_arc_winding():
+    from fractions import Fraction as F
+    from itertools import combinations, combinations_with_replacement
+    from math import comb, gcd, lcm
+
+    def need(c):
+        _check(c,'arc winding')
+
+    def bohr(U,N):
+        D=2*N*lcm(*U)
+        forbidden=[]
+        for v in U:
+            s=D//(2*N*v)
+            for j in range(v):
+                z=(2*j+1)*N*s
+                forbidden.append((z-2*s,z+2*s))
+        out=[]
+        right=0
+        for l,r in sorted(forbidden):
+            if right<=l:
+                out.append((right,l))
+            right=max(right,r)
+        out.append((right,D))
+        return out,D
+
+    def total(A,D,k):
+        out=[]
+        for I in combinations_with_replacement(range(len(A)),k):
+            a=sum(A[i][0] for i in I)
+            b=sum(A[i][1] for i in I)
+            for j in range((a-1)//D,b//D+1):
+                out.append((max(0,a-j*D),min(D,b-j*D),I,j))
+        return sorted(out)
+
+    def matrix(A,D,k):
+        n=len(A)
+        pivots={}
+        def relation(I,h,J,g):
+            r={n:g-h}
+            for i in I:r[i]=r.get(i,0)+1
+            for i in J:r[i]=r.get(i,0)-1
+            while True:
+                r={i:z for i,z in r.items() if z}
+                if not r:break
+                i=min(r)
+                if i not in pivots:
+                    pivots[i]={j:F(z,r[i]) for j,z in r.items()}
+                    break
+                a=r[i]
+                for j,z in pivots[i].items():
+                    r[j]=r.get(j,0)-a*z
+        relation((0,),0,(),0)
+        out=[]
+        for l,r,I,h in total(A,D,k):
+            if out and l<=out[-1][1]:
+                relation(I,h,J,g)
+                if r>out[-1][1]:
+                    out[-1]=(out[-1][0],r)
+                    J,g=I,h
+            else:
+                out.append((l,r))
+                J,g=I,h
+        dim=n+1-len(pivots)
+        slope=0
+        error=None
+        if n not in pivots:
+            need(out!=[(0,D)])
+            mu=sum(b-a for a,b in A)
+            mk=sum(b-a for a,b in out)
+            need(mk>=comb(k+dim-1,dim)*mu)
+            slope=-1
+            if dim==1:
+                vals={n:F(1)}
+                for i in range(n-1,-1,-1):
+                    vals[i]=-sum((z*vals[j] for j,z in pivots[i].items() if j>i),F(0))
+                slope=lcm(*(x.denominator for x in vals.values()))
+                error=max(abs(slope*(F(a,D)-vals[i])) for i,I in enumerate(A) for a in I)
+        return dim,slope,error,out
+
+    sharp=roots=low=proper=attempts=0
+    for d in range(1,6):
+        for k in range(2,5):
+            D=10*(k+1)**d
+            A=[(0,1)]+[(x,x+1) for x in (2*(k+1)**j for j in range(1,d))]
+            dim,slope,_,out=matrix(A,D,k)
+            need(dim==d and slope!=0 and sum(b-a for a,b in out)==comb(k+d-1,d)*d)
+            sharp+=1
+
+    for N in range(5,9):
+        for U in combinations(range(1,14,2),N-2):
+            if any(gcd(*pair)>1 for pair in combinations(U,2)):
+                continue
+            A,D=bohr(U,N)
+            dim,slope,error,out=matrix(A,D,2)
+            if slope==0:
+                roots+=1
+                proper+=int(out!=[(0,D)])
+            else:
+                need(dim==1 and slope%4==0)
+                low+=1
+            for E in range(2,2+(2*max(U))//(N-2),2):
+                if not all(gcd(E,v)==1 for v in U):
+                    continue
+                fails=(exact_L(U+(E,))[0]<F(1,N))
+                need(fails==(slope!=0 and E%slope==0 and N*error*(E//slope)<1))
+                attempts+=1
+    for U,N,expect in (((1,3,5),5,4),((1,5,11),5,4),((1,5,7,11,13),7,12)):
+        A,D=bohr(U,N)
+        dim,slope,error,out=matrix(A,D,2)
+        need(dim==1 and slope==expect and error>=F(1,N))
+    U=(1,7,13,17,19,23,31,41,53,59)
+    need(all(gcd(*pair)==1 for pair in combinations(U,2)))
+    A,D=bohr(U,13)
+    def unions(A,D):
+        out=[]
+        for a,b,_,_ in total(A,D,2):
+            if out and a<=out[-1][1]:
+                out[-1]=(out[-1][0],max(out[-1][1],b))
+            else:
+                out.append((a,b))
+        return [(F(a,D),F(b,D)) for a,b in out]
+    W=unions(A,D)
+    need(len(W)==5 and W[1][1]==F(4526,15847)<F(197,689)==W[2][0])
+    trimmed=[(13000*a+D,13000*b-D) for a,b in A if 13000*(b-a)>=2*D]
+    S=unions(trimmed,13000*D)
+    need((F(7581,26500),F(18919,26500)) in S)
+    need(F(7581,26500)<F(1,3)<F(2,3)<F(18919,26500))
+    ans=sharp,roots,proper,low,attempts,len(A),len(trimmed)
+    need(ans==(15,65,54,3,174,52,48))
+    return ans
+
+
 def run_extended_checks():
     """Long exact replays run by native/test_regressions.py and CI."""
+    _check(verify_arc_winding()==(15,65,54,3,174,52,48), "arc winding")
+    _check(verify_third_divisor()==(213,62811,576,6,14038,15), "third divisor")
+    _check(verify_cusp_windows()==(7820, 9384, 14, 20155), "cuspwindows replay")
+    _check(verify_cluster_lift()==(9501, 8177, 747, 9), "fiber replay")
+    _check(verify_structure_colors(), "sparse median, winning bands and layers")
     _check(verify_cluster_lifts()==(1912,1481,860,260,7112), "cluster lift arithmetic")
     _check(verify_clock_records()==(3240,784,1365,2176), "clock record windows, shears and thinning")
     _check(verify_eight_strands()==((10,4,4,0),56,1344,12), "eight-strand replay")

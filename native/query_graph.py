@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Query and validate the LLM-native LRC claim/obstruction DAG (requires PyYAML)."""
+"""Query and validate the LLM-native LRC claim/obstruction DAG."""
 import argparse
 import json
 import pathlib
 import re
 from collections import Counter, deque
 
-import yaml
+from graphlib import CycleError, TopologicalSorter
 
 DIR = pathlib.Path(__file__).resolve().parent
 
@@ -36,9 +36,23 @@ def unique_mapping(pairs):
     return result
 
 
-class CardLoader(yaml.SafeLoader):
-    def construct_mapping(self, node, deep=False):
-        return unique_mapping(self.construct_pairs(node, deep=deep))
+def parse_objects(raw):
+    try:
+        return json.loads(raw, object_pairs_hook=unique_mapping)
+    except json.JSONDecodeError:
+        try:
+            import yaml
+        except ImportError as exc:
+            raise ValueError("Non-JSON object cards require PyYAML") from exc
+
+    class CardLoader(yaml.SafeLoader):
+        def construct_mapping(self, node, deep=False):
+            return unique_mapping(self.construct_pairs(node, deep=deep))
+
+    try:
+        return yaml.load(raw, Loader=CardLoader)
+    except yaml.YAMLError as exc:
+        raise ValueError(str(exc)) from exc
 
 
 def check_fields(card, strings, arrays):
@@ -58,8 +72,24 @@ def check_fields(card, strings, arrays):
 
 
 def check_claim(card):
-    check_fields(card, {"id", "kind", "status", "hypotheses", "conclusion", "source"},
-                 {"depends_on", "killed_by"})
+    choices = {
+        "lifecycle": {"active", "superseded"},
+        "open_tier": {"flagship", "bridge", "wave_local"},
+        "novelty": {"new", "replay", "literature", "unknown"},
+    }
+    keys = set(card) if isinstance(card, dict) else set()
+    optional = keys & (set(choices) | {"citation", "parent_wall", "superseded_by"})
+    check_fields(card, {"id", "kind", "status", "hypotheses", "conclusion", "source"} | optional,
+                 {"depends_on", "killed_by"} | (keys & {"evidence_paths"}))
+    for field, allowed in choices.items():
+        if field in card and card[field] not in allowed:
+            raise ValueError(f"Invalid {field}")
+    if "open_tier" in card and card["status"] != "OPEN":
+        raise ValueError("Only OPEN cards have open_tier")
+    for path in card.get("evidence_paths", []):
+        if (pathlib.PureWindowsPath(path).anchor or ".." in pathlib.Path(path).parts
+                or chr(92) in path or chr(0) in path):
+            raise ValueError(f"Invalid evidence path {path!r}")
     if card["status"] not in CLAIM_STATUSES.get(card["kind"], set()):
         raise ValueError(f"{card['id']}: invalid kind/status")
 
@@ -86,7 +116,7 @@ def load_claims():
 
 def load_object_ids():
     with open(DIR / "objects.yaml", encoding="utf-8") as f:
-        groups = yaml.load(f, Loader=CardLoader)
+        groups = parse_objects(f.read())
     if not isinstance(groups, dict) or groups.keys() != {"objects", "counterexamples"}:
         raise ValueError("Expected objects and counterexamples sections")
     ids = set()
@@ -121,32 +151,52 @@ def validate(claims, obj_ids):
     if errors:
         return errors
     for cid, c in claims.items():
+        for field in ("parent_wall", "superseded_by"):
+            if field in c and c[field] not in claims:
+                errors.append(f"{cid}: dangling {field} {c[field]}")
         for dep in c.get("depends_on", []):
             if dep not in claims:
                 errors.append(f"{cid}: dangling depends_on '{dep}'")
         for killer in c.get("killed_by", []):
             if killer not in obj_ids and killer not in claims:
                 errors.append(f"{cid}: dangling killed_by '{killer}'")
-    # Acyclicity check (Kahn)
-    indeg = {cid: 0 for cid in claims}
-    adj = {cid: [] for cid in claims}
-    for cid, c in claims.items():
-        for dep in c.get("depends_on", []):
-            if dep in claims:
-                adj[dep].append(cid)
-                indeg[cid] += 1
-    q = deque([cid for cid, d in indeg.items() if d == 0])
-    seen = 0
-    while q:
-        u = q.popleft()
-        seen += 1
-        for v in adj[u]:
-            indeg[v] -= 1
-            if indeg[v] == 0:
-                q.append(v)
-    if seen != len(claims):
-        errors.append(f"Cycle detected in claims DAG (visited {seen}/{len(claims)})")
+    if not errors:
+        try:
+            results = compute_transitive_assurance(claims)
+        except CycleError as exc:
+            return [f"Cycle detected in claims DAG: {exc}"]
+        for cid, (tier, path) in results.items():
+            if tier == "invalid":
+                errors.append(f"{cid}: invalid via {' -> '.join(path)} [FALSIFIED]")
     return errors
+
+
+VERIFIED = {"LEAN_VERIFIED", "DOUBLE_AUDITED", "AUDITED"}
+
+
+def compute_transitive_assurance(claims):
+    """Map proof IDs to (effective tier, shortest blocking path including self)."""
+    graph = {cid: c["depends_on"] for cid, c in claims.items()}
+    states = {}
+    for cid in TopologicalSorter(graph).static_order():
+        status = claims[cid]["status"]
+        blockers = [(tier, [cid] + path) for tier, path in
+                    (states[d] for d in graph[cid]) if path]
+        if status not in VERIFIED:
+            blockers.append(("invalid" if status == "FALSIFIED" else "conditional", [cid]))
+        # A refutation dominates even a closer unaudited premise.
+        states[cid] = min(blockers, default=("unconditional", []),
+                          key=lambda item: (item[0] != "invalid", len(item[1])))
+    return {cid: state for cid, state in states.items()
+            if claims[cid]["kind"] in ("theorem", "barrier")}
+
+
+def assurance_summary(claims, results):
+    counts = Counter(tier for tier, _ in results.values())
+    audited = sum(tier == "conditional" and claims[cid]["status"] in VERIFIED
+                  for cid, (tier, _) in results.items())
+    return (f"unconditional={counts['unconditional']}, conditional={counts['conditional']}, "
+            f"conditional_audited={audited}, invalid={counts['invalid']}")
 
 
 def transitive_deps(claims, target):
@@ -169,21 +219,30 @@ def main():
     p.add_argument("--killed", action="store_true")
     p.add_argument("--barriers", action="store_true")
     p.add_argument("--deps", metavar="CLAIM_ID")
+    p.add_argument("--assurance", action="store_true")
     args = p.parse_args()
 
     try:
         claims = load_claims()
         obj_ids = load_object_ids()
-    except (OSError, ValueError, yaml.YAMLError) as exc:
+    except (OSError, ValueError) as exc:
         p.error(str(exc))
     errors = validate(claims, obj_ids)
     if errors:
         p.error("\n".join(errors))
     if args.deps and args.deps not in claims:
         p.error(f"Unknown claim id: {args.deps}")
+    results = compute_transitive_assurance(claims)
     if args.validate or args.summary or not any([args.open, args.killed, args.barriers, args.deps]):
         counts = Counter(c["status"] for c in claims.values())
         print(f"DAG VALID: {len(claims)} claims, {len(obj_ids)} objects/counterexamples, 0 dangling references, 0 cycles | {dict(counts)}")
+
+        print(assurance_summary(claims, results))
+
+    if args.assurance:
+        for cid, (tier, path) in results.items():
+            detail = f"{' -> '.join(path)} [{claims[path[-1]]['status']}]" if path else cid
+            print(f"{tier}: {detail}")
 
     if args.open:
         print("\n=== OPEN BRIDGES ===")

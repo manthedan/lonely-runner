@@ -1,15 +1,50 @@
-# LLM-Native Mathematical Research Protocol (v2.0 — Zero-Grind, 3x Speed)
+# LLM-Native Mathematical Research Protocol (v3.0)
 
 **Mandate:** Break the Lonely Runner Conjecture and its major walls via **new unifying definitions, qualitative regime collapses, and cross-paradigm dualities**. Zero decimal-grinding. Zero prose bloat.
 
 ## Fetch in 1 command (Mac or Yukon)
 ```bash
-python3 -m pip install PyYAML  # in a virtual environment, for DAG validation
 BASE=https://raw.githubusercontent.com/manthedan/lonely-runner/main/native
-for f in PROTOCOL.md objects.yaml claims.jsonl query_graph.py oracle.py lint_repo.py; do curl -fsSL "$BASE/$f" -o "$f"; done
+for f in PROTOCOL.md objects.yaml claims.jsonl query_graph.py oracle.py lint_repo.py generate_indexes.py check_verifier_ast.py; do curl -fsSL "$BASE/$f" -o "$f"; done
 python3 query_graph.py --validate --open
 python3 oracle.py
 ```
+
+## v3.0 publication gates
+
+1. **Durability.** Commit `blueprint.md`, `verify.py` and `manifest.json` together under
+   `native/replays/<wave>/` in the same PR as the cards. No card-only pushes.
+   List supporting repository-relative files in `evidence_paths`. Lint checks each path.
+2. **Transitive assurance.** Run `python3 -OB native/query_graph.py --validate --assurance`.
+   Only a Lean-verified or audited result with verified support throughout is unconditional.
+   Report a conditional result with its shortest blocking path. An unverified card
+   can itself be the blocker. A falsified dependency at any depth invalidates the
+   result and blocks publication. Historical conditional results remain queryable.
+   Lifecycle and novelty never upgrade audit status or remove proof dependencies.
+3. **Verbatim cards.** Copy exact card IDs and lemma statements into briefs,
+   including hypotheses. Never paraphrase a lemma. Use `parent_wall` for triage
+   and `depends_on` only for proof dependencies. Cite literature and replays.
+4. **Audit first.** Allow at most two active unaudited results per wall. At the limit,
+   stop adding results and obtain independent review. Review the queue within 24 hours
+   of submission. At expiry pause new work on that wall until the overdue item is
+   reviewed or withdrawn. Never self-audit or promote a card on timeout.
+5. **Exact replay.** Keep `objects.yaml` as two-space JSON compatible with YAML 1.2.
+   Graph validation needs only Python 3.9+ standard libraries. The legacy flow-YAML
+   fallback and regression comparison use PyYAML. Run the following from the repository
+   root, substituting the actual wave directory. Use explicit exceptions for failed
+   checks because optimized Python drops assertions. Avoid binary floats and dynamic code.
+
+```bash
+python3 -OB native/check_verifier_ast.py native/replays/<wave>/verify.py
+python3 -OB native/replays/<wave>/verify.py
+python3 -OB native/test_regressions.py --fast
+python3 -OB native/generate_indexes.py --write
+python3 -OB native/lint_repo.py
+python3 -OB native/test_regressions.py
+```
+
+Fast mode skips only the extended oracle replay. Commit the refreshed frontier with
+card changes. Lint runs the generator in `--check` mode.
 
 ## Nine Hard Operating Rules
 
@@ -27,11 +62,11 @@ python3 oracle.py
    Emit ONLY:
    - `blueprint.md` (<= 150 lines of numbered explicitly-quantified steps `Step k [uses ID1, ID2]: ...`, zero LaTeX essay padding!),
    - `delta_claims.jsonl` & `delta_objects.yaml` (typed DAG cards ready to merge into `main/native/`),
-   - Exact `Fraction`/`int` verification script (`reproduce.sh`, 0 binary floats in proof assertions, 0 partial-bin approximations!).
+   - Exact `Fraction`/`int` verifier `verify.py` and `manifest.json` (0 binary floats in proof assertions, 0 partial-bin approximations!).
 7. **Falsify-First Fast Screening:**
    For speculative sweeps across many candidate invariants, run a cheap 3–5 min oracle screen first; escalate ONLY live survivors to `ultra`/`xhigh` provers.
 8. **Warm Continuation + Live Main DAG Sync:**
-   Escalate winning breakthrough threads in place (preserving warm context) while fresh cross-model threads audit only the compact `blueprint.md`. Merge audited deltas straight into `main/native/` and verify with `python3 native/lint_repo.py`.
+   Escalate winning breakthrough threads in place (preserving warm context) while fresh cross-model threads audit the blueprint, verifier and dependency cards. Merge audited deltas straight into `main/native/` and verify with `python3 native/lint_repo.py`.
 9. **Explicit Stop-and-Pivot Trigger:**
    If your best achievable result is an incremental constant tweak inside a known framework, **STOP**, prove the sharp obstruction/ceiling (`BARRIER` / `FALSIFIED` card), and name the new object required to bypass it.
 

@@ -83,11 +83,18 @@ def check_research_layout(errors):
         if path.name != "README.md" and len(path.read_text(encoding="utf-8").splitlines()) > 150:
             errors.append(f"Blueprint exceeds 150 lines: {path.name}")
 
+    with open(NATIVE_DIR / "claims.jsonl", encoding="utf-8") as stream:
+        cards = [json.loads(line) for line in stream if line.strip()]
+    for card in cards:
+        for name in card.get("evidence_paths", []):
+            try:
+                (REPO_ROOT / name).resolve(strict=True).relative_to(REPO_ROOT)
+            except (OSError, RuntimeError, ValueError):
+                errors.append(f"{card['id']}: missing or external evidence {name!r}")
+
     # A matching theorem is necessary. Reviewers still check the proof of closure.
     root = REPO_ROOT / "breakthroughs"
     if root.is_dir():
-        with open(NATIVE_DIR / "claims.jsonl", encoding="utf-8") as stream:
-            cards = [json.loads(line) for line in stream if line.strip()]
         theorems = {c["id"] for c in cards if c["kind"] == "theorem"}
         for path in root.iterdir():
             if path.is_dir() and path.name not in theorems:
@@ -108,6 +115,7 @@ def main():
     check_subcommand("query_graph.py", ["--validate"], errors)
     if not errors:
         check_research_layout(errors)
+        check_subcommand("generate_indexes.py", ["--check"], errors)
     check_subcommand("oracle.py", [], errors)
 
     if errors:

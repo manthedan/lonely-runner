@@ -20,7 +20,7 @@ open Equiv Equiv.Perm Multiset
 variable {n p : ℕ}
 
 private theorem cycle_length_of_powers {τ : Perm (Fin n)} (hp : 0 < p) (ht : τ ^ p = 1)
-    (hs : ∀ i : ℕ, 0 < i → i < p → (τ ^ i).support = τ.support) :
+    (hs : ∀ i : ℕ, 0 < i → i < p → (τ ^ i).supportFinset = τ.supportFinset) :
     ∀ i ∈ τ.cycleType, i = p := by
   intro i hi
   have hle := Nat.le_of_dvd hp ((dvd_of_mem_cycleType hi).trans (orderOf_dvd_of_pow_eq_one ht))
@@ -30,27 +30,27 @@ private theorem cycle_length_of_powers {τ : Perm (Fin n)} (hp : 0 < p) (ht : τ
   obtain ⟨c, t, rfl, hd, hc, hci⟩ := mem_cycleType_iff.mp hi
   have hcp : c ^ i = 1 := by rw [← hci, ← hc.orderOf, pow_orderOf_eq_one]
   rw [hd.commute.mul_pow, hcp, one_mul] at he
-  have h := Finset.card_le_card (support_pow_le t i)
-  rw [he, hd.card_support_mul, hci] at h
+  have h := Finset.card_le_card (supportFinset_pow_subset t i)
+  rw [he, hd.card_supportFinset_mul, hci] at h
   omega
 
 /-- The power on a cycle of length `k * p` has full support and splits it
 into cycles of length `p`. No primality hypothesis is needed. -/
 private theorem split_cycle {σ : Perm (Fin n)} (hσ : σ.IsCycle) (hp : 2 ≤ p)
-    (hd : p ∣ σ.support.card) :
-    ∃ τ : Perm (Fin n), Commute σ τ ∧ τ.support = σ.support ∧ ∀ i ∈ τ.cycleType, i = p := by
+    (hd : p ∣ σ.supportFinset.card) :
+    ∃ τ : Perm (Fin n), Commute σ τ ∧ τ.supportFinset = σ.supportFinset ∧ ∀ i ∈ τ.cycleType, i = p := by
   obtain ⟨k, hk⟩ := hd
   have hk0 : 0 < k := by
-    have h := Finset.card_pos.mpr hσ.nonempty_support
+    have h := Finset.card_pos.mpr hσ.nonempty_supportFinset
     by_contra! hle
     rw [hk, show k = 0 by omega, mul_zero] at h
     omega
   have ho : orderOf σ = k * p := by rw [hσ.orderOf, hk, mul_comm]
-  have hs (i : ℕ) (hi : 0 < i) (hlt : i < p) : ((σ ^ k) ^ i).support = σ.support := by
+  have hs (i : ℕ) (hi : 0 < i) (hlt : i < p) : ((σ ^ k) ^ i).supportFinset = σ.supportFinset := by
     rw [← pow_mul]
-    exact hσ.support_pow_of_pos_of_lt_orderOf (Nat.mul_pos hk0 hi)
+    exact hσ.supportFinset_pow_of_pos_of_lt_orderOf (Nat.mul_pos hk0 hi)
       (ho.symm ▸ Nat.mul_lt_mul_of_pos_left hlt hk0)
-  have hsup : (σ ^ k).support = σ.support := by simpa using hs 1 (by decide) hp
+  have hsup : (σ ^ k).supportFinset = σ.supportFinset := by simpa using hs 1 (by decide) hp
   refine ⟨σ ^ k, (Commute.refl σ).pow_right k, hsup,
     cycle_length_of_powers (by omega) ?_ (fun i hi hlt ↦ (hs i hi hlt).trans hsup.symm)⟩
   rw [← pow_mul, ← ho, pow_orderOf_eq_one]
@@ -58,7 +58,7 @@ private theorem split_cycle {σ : Perm (Fin n)} (hσ : σ.IsCycle) (hp : 2 ≤ p
 /-- Simultaneously split all nontrivial cycles, preserving their union. -/
 theorem common_divisor_cycles (hp : 2 ≤ p) (σ : Perm (Fin n))
     (hd : ∀ i ∈ σ.cycleType, p ∣ i) :
-    ∃ τ : Perm (Fin n), Commute σ τ ∧ τ.support = σ.support ∧ ∀ i ∈ τ.cycleType, i = p := by
+    ∃ τ : Perm (Fin n), Commute σ τ ∧ τ.supportFinset = σ.supportFinset ∧ ∀ i ∈ τ.cycleType, i = p := by
   induction σ using cycle_induction_on with
   | base_one => exact ⟨1, Commute.refl _, rfl, by simp⟩
   | base_cycles σ hσ =>
@@ -68,16 +68,16 @@ theorem common_divisor_cycles (hp : 2 ≤ p) (σ : Perm (Fin n))
     obtain ⟨a, ha, hsa, hca⟩ := ihσ fun i hi ↦ hd i (mem_add.mpr (.inl hi))
     obtain ⟨b, hb, hsb, hcb⟩ := ihπ fun i hi ↦ hd i (mem_add.mpr (.inr hi))
     have hab : a.Disjoint b := by
-      rw [disjoint_iff_disjoint_support, hsa, hsb]
-      exact hdj.disjoint_support
+      rw [disjoint_iff_disjoint_supportFinset, hsa, hsb]
+      exact hdj.disjoint_supportFinset
     have hσb : σ.Disjoint b := by
-      rw [disjoint_iff_disjoint_support, hsb]
-      exact hdj.disjoint_support
+      rw [disjoint_iff_disjoint_supportFinset, hsb]
+      exact hdj.disjoint_supportFinset
     have hπa : π.Disjoint a := by
-      rw [disjoint_iff_disjoint_support, hsa]
-      exact hdj.symm.disjoint_support
+      rw [disjoint_iff_disjoint_supportFinset, hsa]
+      exact hdj.symm.disjoint_supportFinset
     refine ⟨a * b, (ha.mul_right hσb.commute).mul_left (hπa.commute.mul_right hb), ?_, ?_⟩
-    · rw [hab.support_mul, hdj.support_mul, hsa, hsb]
+    · rw [hab.supportFinset_mul, hdj.supportFinset_mul, hsa, hsb]
     · rw [hab.cycleType_mul]
       intro i hi
       exact (mem_add.mp hi).elim (hca i) (hcb i)
@@ -102,8 +102,8 @@ theorem common_divisor_cycleType (hp : 2 ≤ p) (hd : p ∣ n) (σ : Perm (Fin n
 that the centralizer of a nonidentity permutation is proper. -/
 private theorem centralizer_ne_top (hn : 3 ≤ n) {ρ : Perm (Fin n)} (hρ : ρ ≠ 1) :
     Subgroup.centralizer ({ρ} : Set (Perm (Fin n))) ≠ ⊤ := by
-  obtain ⟨a, ha⟩ := Finset.nonempty_iff_ne_empty.mpr (mt support_eq_empty_iff.mp hρ)
-  have ha' := mem_support.mp ha
+  obtain ⟨a, ha⟩ := Finset.ne_empty_iff_nonempty.mp (mt supportFinset_eq_empty_iff.mp hρ)
+  have ha' := mem_supportFinset_iff.mp ha
   have hpos : 0 < ({a, ρ a}ᶜ : Finset (Fin n)).card := by
     rw [Finset.card_compl, Finset.card_pair ha'.symm, Fintype.card_fin]
     omega

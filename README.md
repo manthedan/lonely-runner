@@ -11,7 +11,7 @@ python3 native/lint_repo.py                                # verify repo hygiene
 python3 native/query_graph.py --validate --assurance       # DAG check + transitive assurance summary
 python3 native/query_graph.py --open --barriers --killed   # active open bridges & dead ends
 python3 native/oracle.py                                   # exact Fraction adversarial battery
-python3 native/test_regressions.py --fast                  # fast smoke regressions (<3s)
+python3 native/test_regressions.py --fast                  # fast smoke regressions
 ```
 
 - [`STATE.md`](STATE.md) — Honest <=5-page state of the project (Lean checks, transitive dependency caveats, and literature baselines).
@@ -56,7 +56,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 ## Lean 4 verification
 
-The 18 additional Lean packages now live directly on `main` under each preprint’s `lean/` directory (including seven papers in [native/formalizations](native/formalizations/)). For the ten claims in [STATE §8](STATE.md), Fable confirmed a GitHub CI build for Gain55 in [lonely-runner-formal](https://github.com/manthedan/lonely-runner-formal) ([Zenodo](https://doi.org/10.5281/zenodo.25406094)). The other nine had static scans only. The local Gain55 package remains on Lean 4.34. Routine formalization remains paused.
+Of 21 Lean packages, 18 have no dedicated Lean build workflow (including seven papers in [native/formalizations](native/formalizations/)). For the ten claims in [STATE §8](STATE.md), Fable confirmed a GitHub CI build for Gain55 in [lonely-runner-formal](https://github.com/manthedan/lonely-runner-formal) ([Zenodo](https://doi.org/10.5281/zenodo.25406094)). The other nine had static scans only. CI covers the root package, local Gain55 (both Lean 4.34) and OddCubes (Lean 4.37). Routine formalization remains paused.
 
 ### A two-percent gain in the Lonely Runner problem
 

@@ -4,7 +4,9 @@ import hashlib
 import itertools
 import json
 import math
+import os
 import shutil
+import time
 from pathlib import Path
 import subprocess
 import sys
@@ -140,24 +142,50 @@ class Regressions(unittest.TestCase):
             shutil.copy2(real_root / "STATE.md", tmp_path / "STATE.md")
             shutil.copy2(real_root / "README.md", tmp_path / "README.md")
             shutil.copy2(real_root / "native" / "Lean-claims.md", tmp_path / "native" / "Lean-claims.md")
-            # Stub referenced directories/paths so negative tests isolate the intended failure.
-            for rel in ("gain55-preprint/lean", "archive/legacy/poisson-gaps/lean",
-                        "native/formalizations", "native/claims.jsonl", "native/check_state_sync.py",
-                        "odd-cubes/lean", "DoubleGap.lean"):
-                target = tmp_path / rel
-                if rel.endswith((".lean", ".jsonl", ".py")):
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    target.touch()
-                else:
-                    target.mkdir(parents=True, exist_ok=True)
-            for sub in ("coprime-clearance/lean", "two-grids/lean", "missing-replacements/lean",
-                        "replacement-rigidity/lean", "mediant-hybrid/lean", "band-laws/lean",
-                        "window-forcing/lean"):
-                (tmp_path / "native" / "formalizations" / sub).mkdir(parents=True, exist_ok=True)
-            for sub in ("bounded-height", "coprime-odd", "coprime-thirds", "even-cubes",
-                        "group-cubes", "interval-cubes", "odd-normal-coverings", "rank-three",
-                        "two-groups", "uniform-count"):
-                (tmp_path / "archive" / "legacy" / sub / "lean").mkdir(parents=True, exist_ok=True)
+            # Include sparse-omitted toolchain pins in fixtures without copying Lean sources.
+            for doc in ("README.md", "STATE.md", "native/Lean-claims.md"):
+                for link in check_state_sync.MD_LINK_RE.findall((tmp_path / doc).read_text()):
+                    rel = check_state_sync._normalize_repo_path(link, doc)
+                    if not rel:
+                        continue
+                    target = tmp_path / rel
+                    if target.suffix:
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.touch()
+                    else:
+                        target.mkdir(parents=True, exist_ok=True)
+                    if target.name == "lean" or target.name == "DoubleGap.lean":
+                        pin = (tmp_path if target.is_file() else target) / "lean-toolchain"
+                        pin.write_text(check_state_sync._read_repo_text(
+                            real_root, pin.relative_to(tmp_path).as_posix(), []))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make_fixture(root)
+            self.assertEqual(check_state_sync.run_checks(root)["errors"], [])
+            for name, token, replacement in [
+                ("STATE.md", "832 claim cards", "claim cards"),
+                ("STATE.md", "121 of 244", "120 of 244"),
+                ("STATE.md", "56 of 375", "56 of 376"),
+                ("STATE.md", "## 4.", "### 4."),
+                ("STATE.md", "## 8.", "## 8. LEM_UNKNOWN"),
+                ("STATE.md", "| `THM_GAIN55` |", "| `THM_GAIN55` | extra |"),
+                ("STATE.md", "| 244 |", "| 245 |"),
+                ("README.md", "| Poisson pair", "Poisson pair"),
+                ("README.md", "| Problem |", "| Topic |"),
+                ("native/Lean-claims.md", "## 2.", "### 2."),
+                ("native/Lean-claims.md", "| `OddCubes`", "`OddCubes`"),
+                ("native/Lean-claims.md", "v4.37.0", "v4.39.0"),
+                ("native/Lean-claims.md", "../DoubleGap.lean", "../Missing.lean"),
+                ("native/Lean-claims.md", "All 10", "All 11"),
+            ]:
+                path = root / name
+                original = path.read_text()
+                with self.subTest(token=token):
+                    self.assertIn(token, original)
+                    path.write_text(original.replace(token, replacement, 1))
+                    self.assertFalse(check_state_sync.run_checks(root)["ok"])
+                path.write_text(original)
 
         # (a) Wrong claim count in STATE.md
         with tempfile.TemporaryDirectory() as tmp:
@@ -205,6 +233,85 @@ class Regressions(unittest.TestCase):
             self.assertFalse(res["ok"])
             self.assertTrue(any("missing LEAN_VERIFIED claim `THM_TWO_GRIDS`" in e for e in res["errors"]),
                             res["errors"])
+
+    def test_overclaim_labels(self):
+        claims = {"LEM_NEW": {"status": "AUDITED"}, "THM_NEW": {"status": "DRAFT_OTHER"}}
+        assurance = {"LEM_NEW": ("conditional", [])}
+        for label in ("DRAFT_NEW", "PROVED_UNAUDITED", "conditional", "LEM_NEW", "THM_NEW"):
+            for verdict, valid in (("Audited", False), ("Not conditional", False),
+                                   ("[Audited](draft)", False), ("Conditional", True),
+                                   ("Unaudited draft", True)):
+                errors = []
+                check_state_sync._check_readme_overclaim(
+                    f"## Best Current Verified\n| Bound | {label} | {verdict} |",
+                    claims, assurance, errors)
+                self.assertEqual(not errors, valid, (label, verdict, errors))
+
+    def test_manifest_shape_and_links(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertFalse(reproduce_all.verify_manifests(root)["ok"])
+            wave = root / "w"
+            wave.mkdir()
+            path = wave / "manifest.json"
+            self.assertFalse(reproduce_all.verify_manifests(root)["ok"])
+            payload = wave / "x"
+            payload.write_bytes(b"")
+            digest = hashlib.sha256(b"").hexdigest()
+            def manifest(files):
+                return json.dumps({"wave_id": "w", "files": files}).encode()
+            good = manifest({"x": digest})
+            for raw in (b"", b"\xff", b"{", b"[]", manifest({}), manifest({"x": digest+"\n"}),
+                        manifest({"./x": digest}), manifest({"../x": digest}), manifest({"x"*512: digest}),
+                        good.replace(b'"x":', b'"x":"bad","x":'), good.replace(b'"w"', b'"z"')):
+                path.write_bytes(raw)
+                self.assertFalse(reproduce_all.verify_manifests(root)["ok"], raw)
+            path.write_bytes(good)
+            extra = wave / "extra"
+            extra.touch()
+            self.assertFalse(reproduce_all.verify_manifests(root)["ok"])
+            extra.unlink()
+            outside = root / "outside"
+            payload.rename(outside)
+            payload.symlink_to(outside)
+            self.assertFalse(reproduce_all.verify_manifests(root)["ok"])
+            payload.unlink()
+            outside.rename(payload)
+            path.rename(outside)
+            path.symlink_to(outside)
+            self.assertFalse(reproduce_all.verify_manifests(root)["ok"])
+
+    @unittest.skipUnless(os.name == "posix", "POSIX process groups")
+    def test_wave_isolation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            wave = root / "w"
+            wave.mkdir()
+            script = wave / "reproduce.sh"
+            log = root / "log"
+            script.write_text('set -eu\ntest "$PYTHONDONTWRITEBYTECODE" = 1\n'
+                              f'pwd > "{log}"\ntest ! -L ../native\ntest -f ../native/oracle.py\n')
+            for invalid in ("../w", "w\n", "", "/w"):
+                self.assertFalse(reproduce_all.run_wave(invalid, root)["ok"])
+            self.assertTrue(reproduce_all.run_from_scratch(root)["ok"])
+            self.assertFalse(Path(log.read_text().strip()).exists())
+            (root / "alias").symlink_to(wave)
+            self.assertFalse(reproduce_all.run_wave("alias", root)["ok"])
+            (wave / "link").symlink_to(log)
+            self.assertFalse(reproduce_all.run_wave("w", root)["ok"])
+
+    @unittest.skipIf(FAST or os.name != "posix", "extended process group cleanup")
+    def test_wave_timeout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            wave = root / "w"
+            wave.mkdir()
+            script = wave / "reproduce.sh"
+            log = root / "log"
+            script.write_text(f'(sleep 2; echo leaked > "{log}") & wait\n')
+            self.assertIn("timeout", reproduce_all.run_wave("w", root, timeout=1)["error"])
+            time.sleep(2)
+            self.assertFalse(log.exists())
 
     def test_reproduce_manifests(self):
         real_res = reproduce_all.verify_manifests()

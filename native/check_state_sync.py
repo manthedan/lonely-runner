@@ -18,8 +18,8 @@ if str(NATIVE_DIR) not in sys.path:
 
 import query_graph  # noqa: E402
 
-CLAIM_ID_BACKTICK_RE = re.compile(r"`((?:THM|OPEN|BARRIER|FALSE|AUDIT|COR|INPUT)_[A-Z0-9_]+)`")
-CLAIM_ID_WORD_RE = re.compile(r"\b((?:THM|OPEN|BARRIER|FALSE|AUDIT|COR|INPUT)_[A-Z0-9_]+)\b")
+CLAIM_ID_BACKTICK_RE = re.compile(r"`((?:THM|LEM|OPEN|BARRIER|FALSE|AUDIT|COR|INPUT)_[A-Z0-9_]+)`")
+CLAIM_ID_WORD_RE = re.compile(r"\b((?:THM|LEM|OPEN|BARRIER|FALSE|AUDIT|COR|INPUT)_[A-Z0-9_]+)\b")
 TOTAL_CLAIMS_RE = re.compile(r"\b(\d+)\s+claim cards\s+in\s+`native/claims\.jsonl`")
 TOTAL_CARDS_ALL_RE = re.compile(r"\bover all\s+(\d+)\s+cards\b")
 TIER_ROW_RE = re.compile(r"^\|\s*`([A-Z_]+)`\s*\|.*\|\s*(\d+)\s*\|\s*$")
@@ -52,7 +52,7 @@ def _is_sparse_omitted(repo_root, rel_path):
         return False
     norm = rel_path.rstrip("/")
     try:
-        out = _git_stdout(repo_root, "ls-files", "-t", "--", norm)
+        out = _git_stdout(repo_root, "--literal-pathspecs", "ls-files", "-t", "--", norm)
     except subprocess.CalledProcessError:
         return False
     lines = [line for line in out.splitlines() if line]
@@ -105,17 +105,17 @@ def _check_state_counts(state_text, claims, assurance, errors):
     status_counts = Counter(c["status"] for c in claims.values())
     total = len(claims)
 
-    total_hits = []
+    total_hits = set()
     for lineno, line in enumerate(lines, 1):
         for pat in (TOTAL_CLAIMS_RE, TOTAL_CARDS_ALL_RE):
             for match in pat.finditer(line):
                 found = int(match.group(1))
-                total_hits.append((lineno, found))
+                total_hits.add(pat)
                 if found != total:
                     errors.append(
                         f"STATE.md:{lineno}: total claims count {found} != live DAG {total}"
                     )
-    if not total_hits:
+    if len(total_hits) != 2:
         errors.append(
             f"STATE.md:1: missing total claims count (expected '{total} claim cards')"
         )
@@ -131,6 +131,8 @@ def _check_state_counts(state_text, claims, assurance, errors):
             if match:
                 tier, count_str = match.group(1), match.group(2)
                 count = int(count_str)
+                if tier in seen_tiers or tier not in REQUIRED_TIERS:
+                    errors.append(f"STATE.md:{lineno}: duplicate or unexpected tier {tier}")
                 seen_tiers[tier] = (lineno, count)
                 expected = status_counts.get(tier, 0)
                 if count != expected:
@@ -152,11 +154,13 @@ def _check_state_counts(state_text, claims, assurance, errors):
             status_counts.get(tier, 0),
         )
     seen_cond = set()
-    for lineno, line in enumerate(lines, 1):
+    for lineno, line in sec2:
         for match in COND_FRAC_RE.finditer(line):
             cond_n = int(match.group(1))
             tot_n = int(match.group(2))
             tier = match.group(3)
+            if tier in seen_cond:
+                errors.append(f"STATE.md:{lineno}: repeated conditional count for {tier}")
             seen_cond.add(tier)
             exp_cond, exp_tot = live_cond[tier]
             if cond_n != exp_cond or tot_n != exp_tot:
@@ -178,7 +182,7 @@ def _check_claim_ids(doc_texts, claims, errors):
         if text is None:
             continue
         for lineno, line in enumerate(text.splitlines(), 1):
-            for match in CLAIM_ID_BACKTICK_RE.finditer(line):
+            for match in CLAIM_ID_WORD_RE.finditer(line):
                 cid = match.group(1)
                 if cid not in claims:
                     errors.append(
@@ -205,20 +209,26 @@ def _check_readme_overclaim(readme_text, claims, assurance, errors):
             continue
         rows_checked += 1
         verif = cols[-1]
-        reasons = []
+        reasons = re.findall(r"\b(?:DRAFT_[A-Z0-9_]+|PROVED_UNAUDITED)\b", stripped, re.I)
+        if re.search(r"\bconditional\b", " ".join(cols[:2]), re.I):
+            reasons.append("conditional")
         for cid in sorted(set(CLAIM_ID_WORD_RE.findall(stripped))):
             if cid not in claims:
                 continue
             status = claims[cid]["status"]
             eff = assurance.get(cid, (None, []))[0]
-            if status in DRAFT_STATUSES:
+            if eff == "invalid" or status in {"OPEN", "FALSIFIED"}:
+                errors.append(f"README.md:{lineno}: invalid support {cid}")
+            if status in DRAFT_STATUSES or status.startswith("DRAFT_"):
                 reasons.append(f"{cid} [{status}]")
             elif eff == "conditional":
                 reasons.append(f"{cid} [conditional {status}]")
         for kw in DRAFT_KEYWORDS:
-            if kw in stripped:
+            if kw in stripped.lower():
                 reasons.append(f"keyword '{kw}'")
-        if reasons and not QUALIFIER_RE.search(verif):
+        label = re.sub(r"\[([^]]*)\]\([^)]+\)", r"\1", verif)
+        label = re.sub(r"\b(?:not|no)\s+(?:a\s+)?(?:conditional|drafts?|unaudited)\b", "", label, flags=re.I)
+        if reasons and not QUALIFIER_RE.search(label):
             errors.append(
                 f"README.md:{lineno}: overclaim risk — row mentions {', '.join(reasons)} "
                 f"but Verification column {verif!r} lacks Conditional/Unaudited/draft qualifier"
@@ -237,7 +247,7 @@ def _extract_table_first_col_ids(section_rows):
         cols = _split_md_row(stripped)
         if not cols or all(set(c) <= {"-", ":", " "} for c in cols):
             continue
-        match = CLAIM_ID_BACKTICK_RE.match(cols[0])
+        match = CLAIM_ID_BACKTICK_RE.fullmatch(cols[0])
         if match:
             found.append((lineno, match.group(1)))
     return found
@@ -294,6 +304,8 @@ def _normalize_repo_path(raw_target, doc_rel_path):
         return None
     if any(ch in target for ch in ("*", "<", ">", "{", "}", "$")):
         return None
+    if target == "../DoubleGap.lean":
+        return "DoubleGap.lean"
     if target.startswith(CHECKED_PREFIXES):
         return target
     # Handle links relative to native/Lean-claims.md (e.g. ../gain55-preprint/lean/)
@@ -346,6 +358,72 @@ def _check_paths(repo_root, doc_rel_path, section_rows, errors):
                 errors.append(f"{doc_rel_path}:{lineno}: missing path `{rel}`")
 
 
+def _check_structure(repo_root, docs, lean_count, errors):
+    packages = set()
+    locations = {}
+    # Minimum coverage for the published tables, independent of wording edits.
+    sections = {
+        "STATE.md": [f"## {i}. " for i in range(1, 11)] + ["## References"],
+        "README.md": ["## LLM-Native", "## Best Current Verified", "## Active Open Walls",
+                      "## Lean 4 verification", "## Credit and License"],
+        "native/Lean-claims.md": ["## 1. ", "## 2. ", "## 3. "],
+    }
+    tables = {
+        "STATE.md": [(2, "Tier", 3, len(REQUIRED_TIERS)), (3, "#", 6, 8),
+                     (4, "Source", 3, 8), (6, "Statement", 3, 4), (8, "Card", 4, lean_count)],
+        "README.md": [(2, "Problem", 3, 17)],
+        "native/Lean-claims.md": [(1, "Claim ID", 7, lean_count), (2, "Package", 6, 12)],
+    }
+    for doc, headings in sections.items():
+        lines = (docs[doc] or "").splitlines()
+        for heading in headings:
+            if sum(line.startswith(heading) for line in lines) != 1 or not any(
+                    line.strip() for _, line in _section_lines(lines, heading)):
+                errors.append(f"{doc}:1: missing, empty or duplicate section {heading}")
+        for index, header, width, minimum in tables[doc]:
+            section = _section_lines(lines, headings[index - 1])
+            rows = [(n, _split_md_row(line)) for n, line in section if line.strip().startswith("|")]
+            if (len(rows) < minimum + 2 or rows[0][1][0] != header
+                    or not all(re.fullmatch(r":?-{3,}:?", c) for c in rows[1][1])
+                    or rows[-1][0] - rows[0][0] != len(rows) - 1):
+                errors.append(f"{doc}:1: missing or incomplete {header} table")
+            seen = set()
+            for i, (n, cells) in enumerate(rows):
+                if len(cells) != width or not all(cells) or cells[0] in seen:
+                    errors.append(f"{doc}:{n}: malformed or duplicate {header} row")
+                    continue
+                seen.add(cells[0])
+                if header in ("Card", "Claim ID", "Package") and i >= 2:
+                    location = cells[1 if header == "Package" else 2]
+                    link = MD_LINK_RE.search(location)
+                    package = _normalize_repo_path(link[1], doc) if link else None
+                    if (not package or ".." in pathlib.PurePosixPath(package).parts
+                            or not (package == "DoubleGap.lean" or package.rstrip("/").endswith("/lean"))):
+                        errors.append(f"{doc}:{n}: missing or invalid package link")
+                        continue
+                    package = package.rstrip("/")
+                    if header == "Card":
+                        locations[cells[0]] = package
+                        continue
+                    if header == "Claim ID" and locations.get(cells[0]) != package:
+                        errors.append(f"{doc}:{n}: package disagrees with STATE.md")
+                    packages.add(package)
+                    pin = "lean-toolchain" if package == "DoubleGap.lean" else package + "/lean-toolchain"
+                    toolchain = _read_repo_text(repo_root, pin, errors)
+                    version = cells[2 if header == "Package" else 3].strip("`")
+                    if toolchain is not None and toolchain.strip() != "leanprover/lean4:" + version:
+                        errors.append(f"{doc}:{n}: wrong toolchain for {package}")
+    lean = docs["native/Lean-claims.md"] or ""
+    if len(packages) != 21 or "21 Lean 4 packages total" not in lean or "21-package" not in (docs["README.md"] or ""):
+        errors.append("native/Lean-claims.md:1: expected 21 distinct Lean packages")
+    counts = re.findall(r"\b(\d+) `LEAN_VERIFIED`", lean)
+    if (not counts or any(value != str(lean_count) for value in counts)
+            or f"## 1. All {lean_count} `LEAN_VERIFIED`" not in lean):
+        errors.append("native/Lean-claims.md:1: incorrect Lean claim count")
+    if lean_count == 10 and "## 8. All ten Lean-verified claims" not in (docs["STATE.md"] or ""):
+        errors.append("STATE.md:1: incorrect Lean claim count")
+
+
 def run_checks(repo_root=REPO_ROOT):
     """Run all state-sync checks against repo_root and return a structured dict."""
     repo_root = pathlib.Path(repo_root)
@@ -356,7 +434,7 @@ def run_checks(repo_root=REPO_ROOT):
         query_graph.DIR = repo_root / "native"
         claims = query_graph.load_claims()
         assurance = query_graph.compute_transitive_assurance(claims)
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, KeyError) as exc:
         return {
             "ok": False,
             "root": str(repo_root),
@@ -374,11 +452,18 @@ def run_checks(repo_root=REPO_ROOT):
 
     if state_text is not None:
         _check_state_counts(state_text, claims, assurance, errors)
+    lean_ids = [cid for cid, c in claims.items() if c["status"] == "LEAN_VERIFIED"]
+    for cid in lean_ids:
+        if claims[cid]["depends_on"]:
+            errors.append(f"native/Lean-claims.md:1: {cid} now has dependencies")
+    _check_structure(repo_root, doc_texts, len(lean_ids), errors)
     _check_claim_ids(doc_texts, claims, errors)
     if readme_text is not None:
         _check_readme_overclaim(readme_text, claims, assurance, errors)
     _check_lean_completeness(state_text, lean_doc_text, claims, errors)
 
+    if readme_text is not None:
+        _check_paths(repo_root, "README.md", _section_lines(readme_text.splitlines(), "## Best Current Verified"), errors)
     if state_text is not None:
         sec8 = _section_lines(state_text.splitlines(), "## 8. ")
         _check_paths(repo_root, "STATE.md", sec8, errors)

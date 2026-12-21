@@ -11,6 +11,7 @@ import os
 import pathlib
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -50,9 +51,39 @@ def _is_safe_relpath(rel_path):
     pure = pathlib.PurePosixPath(rel_path)
     if pure.is_absolute() or pathlib.PureWindowsPath(rel_path).anchor:
         return False
-    if any(part in ("..", "") for part in pure.parts):
+    if not pure.parts or ".." in pure.parts or str(pure) != rel_path:
         return False
     return True
+
+
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        result[key] = value
+    return result
+
+
+def _invalid_number(token):
+    raise ValueError(f"invalid JSON number {token}")
+
+
+def _wave_files(wave):
+    """Inventory regular files without following links, including directory links."""
+    files = set()
+    for base, dirs, names in os.walk(wave, onerror=_raise_walk_error):
+        for name in dirs + names:
+            path = pathlib.Path(base) / name
+            if path.is_symlink() or not (path.is_dir() or path.is_file()):
+                raise ValueError(f"unsupported link or special file: {path}")
+            if name in names:
+                files.add(path.relative_to(wave).as_posix())
+    return files
+
+
+def _raise_walk_error(error):
+    raise error
 
 
 def verify_manifests(replays_dir=REPLAYS_DIR):
@@ -73,34 +104,50 @@ def verify_manifests(replays_dir=REPLAYS_DIR):
             "errors": [f"{replays_dir}: missing replays directory"],
         }
 
-    subdirs = sorted(p for p in replays_dir.iterdir() if p.is_dir())
+    subdirs = sorted(p for p in replays_dir.iterdir() if p.is_symlink() or p.is_dir())
+    if not subdirs:
+        errors.append("no replay directories")
     for wave_dir in subdirs:
         dir_count += 1
+        if wave_dir.is_symlink():
+            errors.append(f"{wave_dir.name}: symlinked wave")
+            continue
+        try:
+            inventory = _wave_files(wave_dir)
+        except (OSError, ValueError) as exc:
+            errors.append(str(exc))
+            continue
         manifest_path = wave_dir / "manifest.json"
         if not manifest_path.is_file():
             errors.append(f"{wave_dir.name}: missing manifest.json")
             continue
         try:
-            data = json.loads(manifest_path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
+            data = json.loads(manifest_path.read_text(encoding="utf-8"),
+                              object_pairs_hook=_unique_object, parse_constant=_invalid_number,
+                              parse_float=str)
+        except (OSError, ValueError, RecursionError) as exc:
             errors.append(f"{wave_dir.name}/manifest.json: invalid JSON ({exc})")
             continue
         if not isinstance(data, dict) or not isinstance(data.get("files"), dict):
             errors.append(f"{wave_dir.name}/manifest.json: expected object with 'files' mapping")
             continue
+        if data.get("wave_id") != wave_dir.name or not data["files"]:
+            errors.append(f"{wave_dir.name}: missing/wrong wave_id or empty files")
+        for extra in sorted(inventory - {"manifest.json"} - data["files"].keys()):
+            errors.append(f"{wave_dir.name}: unlisted file {extra}")
         wave_root = wave_dir.resolve()
         for rel_path, expected in data["files"].items():
             file_count += 1
-            if not _is_safe_relpath(rel_path):
+            if not _is_safe_relpath(rel_path) or rel_path == "manifest.json":
                 errors.append(f"{wave_dir.name}/manifest.json: unsafe path {rel_path!r}")
                 continue
-            if not isinstance(expected, str) or not SHA256_RE.match(expected):
+            if not isinstance(expected, str) or not SHA256_RE.fullmatch(expected):
                 errors.append(
                     f"{wave_dir.name}/manifest.json: invalid sha256 for {rel_path!r}: {expected!r}"
                 )
                 continue
             target = wave_dir / rel_path
-            if not target.is_file():
+            if rel_path not in inventory:
                 errors.append(f"{wave_dir.name}/{rel_path}: missing file listed in manifest.json")
                 continue
             try:
@@ -108,7 +155,11 @@ def verify_manifests(replays_dir=REPLAYS_DIR):
             except (OSError, RuntimeError, ValueError):
                 errors.append(f"{wave_dir.name}/{rel_path}: file escapes replay directory")
                 continue
-            actual = _sha256_file(target)
+            try:
+                actual = _sha256_file(target)
+            except OSError as exc:
+                errors.append(f"{wave_dir.name}/{rel_path}: {exc}")
+                continue
             if actual != expected:
                 errors.append(
                     f"{wave_dir.name}/{rel_path}: sha256 mismatch "
@@ -136,25 +187,33 @@ def _run_stage(name, cmd, cwd=REPO_ROOT, timeout=120, first_line=False):
     env = dict(os.environ)
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     try:
-        proc = subprocess.run(
-            cmd,
-            cwd=cwd,
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-        )
+        with subprocess.Popen(
+            cmd, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            text=True, errors="replace", start_new_session=os.name == "posix",
+        ) as proc:
+            try:
+                stdout, stderr = proc.communicate(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                if os.name == "posix":
+                    try:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                else:
+                    proc.kill()
+                proc.wait()
+                raise
         ok = proc.returncode == 0
         if ok:
             if first_line:
-                lines = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
+                lines = [ln.strip() for ln in stdout.splitlines() if ln.strip()]
                 detail = lines[0] if lines else ""
             else:
-                detail = _last_nonempty_lines(proc.stdout, limit=1)
+                detail = _last_nonempty_lines(stdout, limit=1)
             error = ""
         else:
             detail = ""
-            error = _last_nonempty_lines(proc.stderr or proc.stdout, limit=3)
+            error = _last_nonempty_lines(stderr or stdout) or f"exit code {proc.returncode}"
     except subprocess.TimeoutExpired:
         ok = False
         detail = ""
@@ -227,9 +286,9 @@ def _choose_shell(reproduce_sh):
 
 
 def run_wave(wave_id, replays_dir=REPLAYS_DIR, timeout=120):
-    """Run one wave's reproduce.sh in an isolated temp dir with read-only symlink to native/."""
+    """Run one wave's reproduce.sh in an isolated temp dir with a private copy of native/."""
     start_ns = time.monotonic_ns()
-    if not SAFE_WAVE_RE.match(wave_id):
+    if not SAFE_WAVE_RE.fullmatch(wave_id) or wave_id == "native":
         return {
             "wave": wave_id,
             "ok": False,
@@ -238,7 +297,7 @@ def run_wave(wave_id, replays_dir=REPLAYS_DIR, timeout=120):
             "error": f"invalid wave id: {wave_id!r}",
         }
     wave_src = pathlib.Path(replays_dir) / wave_id
-    if not wave_src.is_dir():
+    if wave_src.is_symlink() or not wave_src.is_dir():
         return {
             "wave": wave_id,
             "ok": False,
@@ -256,37 +315,18 @@ def run_wave(wave_id, replays_dir=REPLAYS_DIR, timeout=120):
             "error": f"missing reproduce.sh in {wave_id}",
         }
 
-    shell = _choose_shell(reproduce_sh)
-    env = dict(os.environ)
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
-    error = ""
-    ok = False
-    with tempfile.TemporaryDirectory(prefix=f"lr_repro_{wave_id}_") as tmp:
-        tmp_path = pathlib.Path(tmp)
-        work_wave = tmp_path / wave_id
-        shutil.copytree(wave_src, work_wave)
-        native_link = tmp_path / "native"
-        native_link.symlink_to(NATIVE_DIR)
-        try:
-            proc = subprocess.run(
-                [shell, str(work_wave / "reproduce.sh")],
-                cwd=work_wave,
-                env=env,
-                capture_output=True,
-                text=True,
-                timeout=timeout,
-            )
-            ok = proc.returncode == 0
-            if not ok:
-                error = _last_nonempty_lines(proc.stderr or proc.stdout, limit=3)
-                if not error:
-                    error = f"exit code {proc.returncode}"
-        except subprocess.TimeoutExpired:
-            ok = False
-            error = f"timeout after {timeout}s"
-        except OSError as exc:
-            ok = False
-            error = str(exc)
+    try:
+        _wave_files(wave_src)
+        with tempfile.TemporaryDirectory(prefix="lr_repro_") as tmp:
+            work_wave = pathlib.Path(tmp) / wave_id
+            shutil.copytree(wave_src, work_wave)
+            shutil.copytree(NATIVE_DIR, pathlib.Path(tmp) / "native",
+                            ignore=shutil.ignore_patterns("replays", "__pycache__"))
+            script = work_wave / "reproduce.sh"
+            stage = _run_stage(wave_id, [_choose_shell(script), str(script)], work_wave, timeout)
+            ok, error = stage["ok"], stage["error"]
+    except (OSError, ValueError) as exc:
+        ok, error = False, str(exc)
 
     elapsed_ns = time.monotonic_ns() - start_ns
     return {
@@ -307,6 +347,8 @@ def run_from_scratch(replays_dir=REPLAYS_DIR, jobs=2, timeout=180):
     waves = sorted(
         d.name for d in replays_dir.iterdir() if d.is_dir() and (d / "reproduce.sh").is_file()
     )
+    if not waves:
+        raise ValueError("no waves with reproduce.sh")
     results_map = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
         futures = {
@@ -368,6 +410,10 @@ def main(argv=None):
     parser.add_argument("--json", action="store_true", help="Emit JSON report")
     args = parser.parse_args(argv)
 
+    if args.jobs < 1 or (args.timeout is not None and args.timeout < 1):
+        parser.error("jobs and timeout must be positive")
+    if not args.replays_dir.is_dir():
+        parser.error("missing replays directory")
     if args.manifests_only:
         res = verify_manifests(args.replays_dir)
         if args.json:
@@ -383,7 +429,7 @@ def main(argv=None):
                 print(f"  - {err}")
         return 0 if res["ok"] else 1
 
-    if args.wave:
+    if args.wave is not None:
         timeout = args.timeout if args.timeout is not None else 120
         res = run_wave(args.wave, args.replays_dir, timeout=timeout)
         if args.json:
@@ -397,7 +443,10 @@ def main(argv=None):
 
     if args.from_scratch:
         timeout = args.timeout if args.timeout is not None else 180
-        res = run_from_scratch(args.replays_dir, jobs=args.jobs, timeout=timeout)
+        try:
+            res = run_from_scratch(args.replays_dir, jobs=args.jobs, timeout=timeout)
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
         if args.json:
             print(json.dumps(res, indent=2, sort_keys=True))
         else:

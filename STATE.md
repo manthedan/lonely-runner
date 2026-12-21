@@ -1,6 +1,6 @@
 # State of the Lonely Runner project
 
-*Draft, 21 December 2026. Audited against `manthedan/lonely-runner` @ `40c60fd2` (832 claim cards in `native/claims.jsonl`) and `manthedan/lonely-runner-formal` @ `d4190ee`; updated on `main` after `6aed7951` with this retro polish commit. Section 9 says what was and was not checked.*
+*Draft, 21 December 2026. Audited against `manthedan/lonely-runner` @ `40c60fd2` (832 claim cards in `native/claims.jsonl`) and `manthedan/lonely-runner-formal` @ `d4190ee`; updated on `main` after `6aed7951` with the Lean package inventory. Section 9 says what was and was not checked.*
 
 **Bottom line.** The Lonely Runner Conjecture is open and nothing here proves it. The project has one machine-checked theorem valid for every speed set (clearance $`>0.5275/k`$), one asymptotic theorem for pairwise coprime speeds that rests on two unaudited lemmas, partial stability results near the extremal examples, and a set of proved limitations on proof methods. No result has been reviewed by a human mathematician. AI systems produced the arguments, the audits and this summary.
 
@@ -59,7 +59,7 @@ A card with an empty `depends_on` list counts as unconditional in the graph only
 
 In particular $`L(V)>0.5275/k`$, which is $`1.055`$ times the trivial bound.
 
-The Lean statement, from `gain55/Challenge.lean`, is exactly this:
+The external Lean statement, from `lonely-runner-formal/gain55/Challenge.lean`, is exactly this:
 
 ```lean
 theorem LonelyRunner.gain55 {V : Finset ℕ} (h2 : 2 ≤ V.card) (hp : ∀ v ∈ V, 0 < v) :
@@ -70,7 +70,7 @@ theorem LonelyRunner.gain55 {V : Finset ℕ} (h2 : 2 ≤ V.card) (hp : ∀ v ∈
 
 Reading of the hypotheses: `Finset ℕ` gives distinctness, `hp` gives positivity, `V.card` is $`k`$ (moving runners only), and there is no upper bound on $`k`$ or on the speeds. $`|x-\operatorname{round}(x)|=\|x\|`$. Both inequalities are strict.
 
-**What was checked.**
+**What was checked in the external package.**
 - No `sorry`, `admit`, `axiom` declaration, `native_decide` or `unsafe` appears in the 174 Lean files (43,452 lines) of `gain55/`, apart from the intended placeholder in `Challenge.lean`.
 - `Solution.lean` proves the identical statement. `CheckSignatures.lean` compares the elaborated types and `CheckAxioms.lean` pins the axioms to `propext`, `Classical.choice`, `Quot.sound`.
 - An externally pinned CI pipeline (Palomar preflight: build, comparator, axiom audit, about 31 minutes) passed on commits `58e5171d` and `a4c2a96d`. The Lean sources have not changed since `58e5171d`. An earlier Lean 4.34 version passed the main repository's own workflow on `4de72981`.
@@ -194,15 +194,15 @@ If $`\min F/\max S>C_1(k,r)\,\Gamma_1(F)`$ then $`L(V)>1/(k+1)`$. Moreover $`\Ga
 
 ## 8. All ten Lean-verified claims
 
-"Static scan" means: no `sorry`, `admit`, `axiom`, `native_decide` or `unsafe` outside the statement file, and a `CheckAxioms.lean` is present. Only the first row has a build confirmed from CI. The other nine live in eight Lean packages merged into `main` (see [`native/Lean-claims.md`](native/Lean-claims.md) for the full 21-package Lean map, exact theorem names, and explicit inputs). Fable found **no GitHub CI run** for those eight packages at audit time. They were not rebuilt for this audit, and except for `THM_COPRIME_3Q` their card text was not compared line by line with the Lean statements.
+For the external Gain55 package and the eight comparator packages, "static scan" means: no `sorry`, `admit`, `axiom`, `native_decide` or `unsafe` outside the statement file, and a `CheckAxioms.lean` is present. Only the first row has a build confirmed from CI. The other nine live in eight Lean packages merged into `main` (see [`native/Lean-claims.md`](native/Lean-claims.md) for the full 21-package Lean map, exact theorem names, and explicit inputs). Fable found **no GitHub CI run** for those eight packages at audit time. They were not rebuilt for this audit, and except for `THM_COPRIME_3Q` their card text was not compared line by line with the Lean statements.
 
 | Card | Statement ($`k=\vert V\vert`$ unless noted) | Location | Evidence |
 |---|---|---|---|
-| `THM_GAIN55` | Theorem A | [`gain55-preprint/lean/`](gain55-preprint/lean/) (mirror: `lonely-runner-formal/gain55`) | Static scan, CI pass, statement read |
+| `THM_GAIN55` | Theorem A | [`gain55-preprint/lean/`](gain55-preprint/lean/) (local `Verify.lean` checks `LonelyRunner.Gain55.general`) | External `lonely-runner-formal/gain55` static scan, CI pass, statement read |
 | `THM_COPRIME_3Q` | Result B′. Also a general version for sets with few pairs $`(u,v)`$ of small $`\max(u,v)/\gcd(u,v)`$ | [`coprime-clearance/lean`](native/formalizations/coprime-clearance/lean/) (5409b1ce) | Static scan, statement read |
 | `THM_TWO_GRIDS` | $`V=g_1\{1..m_1\}\cup g_2\{1..m_2\}`$ implies $`L(V)\ge1/(k+1)`$: exact LRC for unions of two dilated intervals | [`two-grids/lean`](native/formalizations/two-grids/lean/) (2bf20272) | Static scan |
 | `THM_MISSING_1_D` | $`V`$ with $`m`$ speeds above $`N`$: if $`1\notin V`$ and $`4m\le N`$, or some $`d\notin V`$ has $`5d\le2N`$ and $`20dm\le N\varphi(d)`$, then $`L(V)>1/(N+1)`$ | [`missing-replacements/lean`](native/formalizations/missing-replacements/lean/) (6731bc26) | Static scan |
-| `THM_REPLACEMENT_RIGIDITY` | Replace $`r`$ elements of $`g\{1..n-1\}`$ by arbitrary speeds: $`L\ge1/n`$ if $`r=1`$, or if $`n\ge10^8`$ and $`101(1+\log_2n)\,r\le n`$ | [`replacement-rigidity/lean`](native/formalizations/replacement-rigidity/lean/) (3fc1c5be) | Static scan |
+| `THM_REPLACEMENT_RIGIDITY` | Replace $`r`$ elements of $`g\{1..n-1\}`$ by distinct positive speeds outside the grid: $`L\ge1/n`$ if $`r=1`$ and $`n\ge4`$, or if $`n\ge10^8`$ and $`101(1+\log_2n)\,r\le n`$ | [`replacement-rigidity/lean`](native/formalizations/replacement-rigidity/lean/) (3fc1c5be) | Static scan |
 | `THM_MEDIANT_HYBRID` | Explicit lower bound for $`p_N(G\cup R)`$, $`G\subseteq g\{1..m\}`$, $`R`$ arbitrary. Exact miss length on a Farey interval | [`mediant-hybrid/lean`](native/formalizations/mediant-hybrid/lean/) (7232667e) | Static scan |
 | `THM_WITNESS_DENSITY_EQ` | For $`V\subseteq[1,H]`$: $`s^2/24\le p_N(V)\le4\sqrt s`$, with $`s`$ the density of rational times of denominator $`\le2H`$ that clear $`1/N`$ | [`band-laws/lean`](native/formalizations/band-laws/lean/) (2c5fbd61) | Static scan |
 | `THM_BAND_FOURSET_ONETHIRD` | Exact criterion for a specific rational time to clear. If $`H<3N`$, $`1\notin V`$, $`p_N(V)=0`$ then $`3\,\vert V\cap(N,H]\vert \ge N-2`$ | [`band-laws/lean`](native/formalizations/band-laws/lean/) (same package) | Static scan |
@@ -217,7 +217,7 @@ None of the ten depends on another card. Only `THM_GAIN55` and `THM_COPRIME_3Q` 
 
 **Did not.** Rebuild any Lean project. Check any non-Lean proof for correctness. Read `THM_VOLUME_ANCHOR` or `THM_DISPLACEMENT`. Verify the value of Uyar's constant from the primary source. Conduct a full literature search. Paraphrases in Sections 6 and 7 compress technical hypotheses, and the cards are authoritative where they differ.
 
-**Post-audit updates applied on `main`:** `PROTOCOL v3.0` (`6aed7951` + this polish commit) added computed transitive assurance in `native/query_graph.py`, stdlib-only JSON-compatible `native/objects.yaml`, `native/check_verifier_ast.py`, fast `<3s` smoke regressions, rescued Lever 1 proofs in `native/replays/` (including `wave9b/`, `wave8a/`, and `wave9d/`), wired `evidence_paths` on 403 claim cards (386/386 Lever 1 + 17 from `wave9b`/`wave8a`/`wave9d`), fixed the 16 mislabeled `novelty: "literature"` tags on internal repo-draft `INPUT_*` claims (keeping the 5 genuine external citations), and updated `README.md`'s `0.53565/k` wording.
+**Post-audit updates applied on `main`:** `PROTOCOL v3.0` (`6aed7951` and subsequent updates) added computed transitive assurance in `native/query_graph.py`, stdlib-only JSON-compatible `native/objects.yaml`, `native/check_verifier_ast.py`, fast smoke regressions, rescued Lever 1 proofs in `native/replays/` (including `wave9b/`, `wave8a/`, and `wave9d/`), wired `evidence_paths` on 403 claim cards (386/386 Lever 1 + 17 from `wave9b`/`wave8a`/`wave9d`), fixed the 16 mislabeled `novelty: "literature"` tags on internal repo-draft `INPUT_*` claims (keeping the 5 genuine external citations), and updated `README.md`'s `0.53565/k` wording.
 
 ## 10. Recommended wording and next actions
 

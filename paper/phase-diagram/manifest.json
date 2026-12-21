@@ -1,0 +1,11 @@
+{
+  "algorithm": "SHA256",
+  "files": {
+    "paper.md": "b80d09da684422abbf2472be4a7a29e03eec97e7e215f74ef8c636358da24d32",
+    "paper.pdf": "d4ef2f8341404bac8e6d572416fc0e8760d68eb36ad7d659af4f0eb19c951bee",
+    "paper.tex": "822eb11e4aa30db5d387831438c447139fc58ce45bc0e31275838a5faf483bec",
+    "reproduce.sh": "98e3dbf93df8f46f842cfd576d3e5118e60d0d99ef1fac31e58d153f345456db",
+    "response_to_referee.md": "99a8f3bbd941e724eec910f9673de638ef7d77295763ffa5654ebd9626d95260",
+    "verify_paper.py": "28d42f59f6621a06f45590feaa49243184f5be1e826d6f8bfb3e86e826e5e73f"
+  }
+}

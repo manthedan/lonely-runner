@@ -1,0 +1,47 @@
+{
+  "title": "Half-Integer Shifts and Collision Defects in the Shifted Lonely Runner Conjecture",
+  "version": 2,
+  "previous_title": "Half-Integer Shifts, Collision Defects, and Signed Relations in the Shifted Lonely Runner Conjecture",
+  "author": "Daniel Dubats",
+  "date": "2026-12-21",
+  "source_repository": "manthedan/lonely-runner",
+  "source_commit": "72ef57a65352ff03ba0a305393aad002138e5320",
+  "revision": "answers the referee report (3 major, 7 minor issues); see response_to_referee.md",
+  "files": {
+    "paper.tex": {
+      "sha256": "eb63081af5a2d16d3b7437529495c8ee2e4b971a867011b2651d08d2e58c8f37",
+      "bytes": 110861
+    },
+    "paper.md": {
+      "sha256": "3ace1ef1957f96cb880d7fdb9a416f143642cb82012d867c021149422ed45213",
+      "bytes": 106419
+    },
+    "paper.pdf": {
+      "sha256": "650d4187bc0d635ce136e5aade31e6a128f6c6fa8f4c2d35081307a650736155",
+      "bytes": 311627
+    },
+    "verify_paper.py": {
+      "sha256": "65dd2d3035bc4fadd54fd2ea35b64f823aee0c66c7a666746f5d1455661819a7",
+      "bytes": 59920
+    },
+    "reproduce.sh": {
+      "sha256": "44e26b426ebfd616196e6e5e7e1f9f803ea36b064e08462f0a6a89ce3842dee4",
+      "bytes": 363
+    },
+    "response_to_referee.md": {
+      "sha256": "849c8494d2f6b64735760c834251522a95e3230c4dfab3ab614303da4ca06d84",
+      "bytes": 12013
+    }
+  },
+  "build": {
+    "paper.pdf": "tectonic 0.15.0, built from scratch (pdflatex and latexmk are not installed on this host); 24 pages, no undefined references, no overfull or underfull boxes, no warnings",
+    "paper.md": "generated from paper.tex, then formatted with scripts/lint_math.py --fix; 54 displays and 2410 inline formulas identical to the TeX in order"
+  },
+  "gates": {
+    "lint_math --check paper.md": "pass (2464 math expressions, 0 issues)",
+    "lint_math --check --mathjax paper.md": "pass (2464 math expressions, MathJax base+ams)",
+    "check_verifier_ast.py verify_paper.py": "pass (exit 0)",
+    "bash reproduce.sh": "pass (exit 0), C01-C20, 23 s",
+    "bash reproduce.sh --full": "pass (exit 0), C01-C20, 70 s"
+  }
+}

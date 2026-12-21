@@ -66,6 +66,19 @@ Of 21 Lean packages, 18 have no dedicated Lean build workflow (including seven p
 
 The baseline 2% Lean 4.34.0 verification guide remains in [`CATALOG.md`](CATALOG.md#a-two-percent-gain-in-the-lonely-runner-problem) and [`docs/verification.md`](docs/verification.md).
 
+## Standalone Preprints (`paper/`)
+
+| Preprint | Verification |
+| --- | --- |
+| [The Sharp Phase Diagram of Random Lonely Runners](paper/phase-diagram/paper.pdf) | Exact finite checks and rational bounds for the survival product |
+| [Quasirandomness, Sidon and $`B_h`$ Sets, and Short Relations in the Lonely Runner Conjecture](paper/sidon-triples/paper.pdf) | Exact checks of Singer, Bose and Ruzsa examples |
+| [Half-Integer Shifts and Collision Defects in the Shifted Lonely Runner Conjecture](paper/defect-shifts/paper.pdf) | C01–C20, including exhaustive finite searches and reflection tests |
+| [A 5.5 percent gain in the Lonely Runner problem](gain55-preprint/gain55.pdf) | Lean 4 verification of the universal bound |
+
+These AI-assisted papers await independent human review. `AUDITED` denotes an AI cross-audit. The finite checks leave the asymptotic proofs for human refereeing.
+
+Palomar has registered gain55 as [PALOMAR-2026-12-21-000093](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000093&version=1) alongside rank-three (`PALOMAR-2026-12-19-000264`). Uniform-count is in automated review.
+
 ## Credit and License
 
 AI systems generated the arguments, formalizations, and exposition under Daniel Dubats' direction. The two-percent baseline builds on [Hu and Jing](https://arxiv.org/abs/2610.23790) and uses [Ali Uyar's Lean modules](LonelyRunner/) under their [original MIT license](LonelyRunner/LICENSE). The [MIT license](LICENSE) covers the repository's code; manuscripts, PDFs, READMEs, and prose documentation are outside that grant. See [`CATALOG.md`](CATALOG.md) for per-preprint provenance.

@@ -27,7 +27,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 | Problem | Best Result | Verification |
 | --- | --- | --- |
-| All $`k \ge 2`$ moving speeds | Clearance $`> 0.5275/k`$ (measure $`> 10^{-14}`$) | **Lean 4.37** ([`gain55-preprint/`](gain55-preprint/)) |
+| All $`k \ge 2`$ moving speeds | Clearance $`> 0.5275/k`$ (measure $`> 10^{-14}`$) | **Lean 4.34** ([`gain55-preprint/`](gain55-preprint/)) |
 | All sufficiently large $`k`$ | Clearance $`> 0.53565/k`$ ($`\eta = 0.0713`$) | **Conditional / Unaudited draft** (depends on DRAFT_REPLAYED gain71; see [STATE.md](STATE.md)) |
 | Pairwise-coprime speeds, all sufficiently large $`n`$ | Clearance $`>(1+\eta)/n`$ on a set of measure at least $`n^{-B}`$ for absolute $`\eta,B>0`$ | **Audited proof drafts** ([dyadic intervals](native/blueprints/THM_COPRIME_SHELLS.md), [divisibility test](native/blueprints/THM_PRIME_FIBERS.md)) |
 | Pairwise-coprime speeds, all sizes | Strict clearance $`>1/n`$ beyond an explicit cutoff. The remaining exact conjecture reduces to a finite computation of impractical size. | [Cutoff](native/blueprints/THM_EFFECTIVE_COPRIME.md), [finite tests](native/blueprints/THM_COPRIME_PROFILE.md), audited proof drafts |
@@ -55,7 +55,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 ## Lean 4 verification
 
-The 18 additional Lean packages now live directly on `main` under each preprint’s `lean/` directory (including seven papers in [native/formalizations](native/formalizations/)). For the ten claims in [STATE §8](STATE.md), Fable confirmed a GitHub CI build for Gain55 in [lonely-runner-formal](https://github.com/manthedan/lonely-runner-formal) ([Zenodo](https://doi.org/10.5281/zenodo.25406094)). The other nine had static scans only. Routine formalization remains paused.
+The 18 additional Lean packages now live directly on `main` under each preprint’s `lean/` directory (including seven papers in [native/formalizations](native/formalizations/)). For the ten claims in [STATE §8](STATE.md), Fable confirmed a GitHub CI build for Gain55 in [lonely-runner-formal](https://github.com/manthedan/lonely-runner-formal) ([Zenodo](https://doi.org/10.5281/zenodo.25406094)). The other nine had static scans only. The local Gain55 package remains on Lean 4.34. Routine formalization remains paused.
 
 ### A two-percent gain in the Lonely Runner problem
 

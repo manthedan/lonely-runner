@@ -16085,8 +16085,587 @@ def verify_punctured_period():
     return visits,cases,len(seen),same
 
 
+def _verify_atomic_tables():
+    from itertools import product
+    from math import comb
+
+    checks = 0
+    for n in range(1, 5):
+        for mask in (
+            (1 << min(n * n, 11)) - 1,
+            sum(1 << i for i in range(0, n * n, 2)),
+            (1 << n) - 1,
+        ):
+            cells = [divmod(i, n) for i in range(n * n) if mask >> i & 1]
+            m = len(cells)
+            for r in (1, 2):
+                tables = (0, 1) if r == 1 else (0, 1, 6, 7, 8)
+                values = list(product(range(r), repeat=n))
+                for table in tables:
+                    fits = {
+                        sum(
+                            (table >> (u[i] * r + v[j]) & 1) << k
+                            for k, (i, j) in enumerate(cells)
+                        )
+                        for u in values
+                        for v in values
+                    }
+                    errors = [0] * (m + 1)
+                    for y in range(1 << m):
+                        h = min((y ^ x).bit_count() for x in fits)
+                        errors[h] += 1
+                    for h in range(m + 1):
+                        _check(
+                            sum(errors[: h + 1])
+                            <= r ** (2 * n) * sum(comb(m, j) for j in range(h + 1)),
+                            "masked table bound",
+                        )
+                        checks += 1
+    return checks
+
+
+def _verify_posterior_coloring():
+    from collections import Counter
+    from itertools import product
+    from math import lcm
+
+    trials = patterns = collisions = variance = 0
+    for n in (3, 4, 5, 6):
+        T = 6 * n * lcm(*range(1, n + 1))
+        for k in range(1, 4):
+            probes = [0, T // 6, T // 2][:k]
+            masks = Counter()
+            for t in range(T):
+                hits = tuple(
+                    sum(
+                        1 << a
+                        for a, j in enumerate(probes)
+                        if (v * (2 * (t + j) + 1) + 2 * T // n) % (2 * T) < 4 * T // n
+                    )
+                    for v in range(1, n + 1)
+                )
+                masks[hits] += 1
+            d = 3**n
+            distribution = Counter()
+            for hits, length in masks.items():
+                R = sum(bool(h) for h in hits)
+                if any(h.bit_count() > 1 for h in hits):
+                    collisions += 1
+                marked = 0
+                for colors in product(range(3), repeat=n):
+                    first = second = 0
+                    for h, c in zip(hits, colors):
+                        if c == 1:
+                            first |= h
+                        if c == 2:
+                            second |= h
+                    marked += first == 0
+                    distribution[colors, first, second] += length
+                    trials += 1
+                _check(marked == 2**R * 3 ** (n - R), "conditional empty law")
+                patterns += 1
+            for first, second in product(range(1 << k), repeat=2):
+                x = [
+                    distribution[c, first, second] for c in product(range(3), repeat=n)
+                ]
+                _check(
+                    n * (d * sum(z * z for z in x) - sum(x) ** 2)
+                    <= 2 * k * k * (d * T) ** 2,
+                    "coloring variance",
+                )
+                variance += 1
+    return trials, patterns, collisions, variance
+
+
+def _verify_posterior_analytic():
+    from itertools import product
+
+    trials = exceptional = 0
+    for m in range(1, 7):
+        for coefficients in product(range(-2, 3), repeat=m + 1):
+            if coefficients[0] == 0 or sum(coefficients) != 0:
+                continue
+            observed = []
+            for j in range(1, 24):
+                val = sum(
+                    a * (24 - j) ** k * 24 ** (m - k)
+                    for k, a in enumerate(coefficients)
+                )
+                observed.append(val)
+                trials += 1
+            _check(observed.count(0) <= m - 1, "all-miss covariance roots")
+            exceptional += observed.count(0)
+    return trials, exceptional
+
+
+def verify_posterior_copies():
+    return (
+        _verify_atomic_tables(),
+        _verify_posterior_coloring(),
+        _verify_posterior_analytic(),
+    )
+
+
+def _verify_affine_patch():
+    from fractions import Fraction as F
+    from itertools import product
+
+    patches = tests = 0
+    for d in (5, 7, 9, 11, 13):
+        # The rectangular lattice has basis (1/d,0),(0,d).
+        M = 4 * d
+        for K in range(1, (d + 1) // 2):
+            hits = 0
+            for r, s in product(range(M), repeat=2):
+                x = F(2 * r + 1, 2 * M * d)
+                y = F(d * (2 * s + 1), 2 * M)
+                hits += any(
+                    abs(x + F(i, d)) <= 1 and abs(y + d * j) <= K
+                    for i in (0, -1)
+                    for j in (0, -1)
+                )
+                tests += 1
+            _check(F(hits, M * M) == F(2 * K, d), "translated patch")
+            patches += 1
+    return patches, tests
+
+
+def _verify_affine_clocks():
+    from fractions import Fraction as F
+    from itertools import product
+
+    shears = compared = 0
+    for a, b, x, y, s, j in product(
+        range(1, 5), range(1, 5), range(1, 6), range(-2, 3), range(-2, 3), range(1, 4)
+    ):
+        d = F(a, b)
+        q = F(j, 2)
+        transformed = (q * y + s * d * d * x) / d
+        _check(transformed == q * (F(y) / d) + s * (d * x), "block conjugacy")
+        shears += 1
+
+    rates = [F(1, 2), F(2, 3), F(1), F(3, 2), F(5, 3)]
+    for N, g, h, q1, q2, i, j in product(
+        (5, 13, 29), (3, 7), (5, 11), rates, rates, range(-2, 3), range(-2, 3)
+    ):
+        u = q2 / q1
+        l1, l2 = u.numerator, u.denominator
+        tau = F(4, 3)
+        t = F(2, 9)
+        r1, r2 = F(1, 5), F(-1, 3)
+        L = 9
+        C1 = F(2, h) + F(7, h * N * N)
+        C2 = F(-3, g) + F(1, h * N * N)
+        u1 = q1 * (t + F(i * L, g * N * N) * tau) + C1 + r1 * tau / (g * N * N)
+        u2 = q2 * (t + F(j * L, g * N * N) * tau) + C2 + r2 * tau / (g * N * N)
+        D = l1 * r1 - l2 * r2 + l1 * q1 * (i - j) * L
+        _check(
+            l1 * u1 - l2 * u2 == l1 * C1 - l2 * C2 + D * tau / (g * N * N),
+            "two shifted clocks",
+        )
+        _check(i == j or D != 0, "separated coefficient")
+        compared += 1
+    return shears, compared
+
+
+def _verify_affine_escape():
+    from fractions import Fraction as F
+    from itertools import product
+
+    trials = partial = 0
+    for N, g, v, D, C in product(
+        (7, 13, 29),
+        (2, 5),
+        range(1, 300, 7),
+        (F(-1), F(2, 3), F(7, 3)),
+        (F(0), F(-2, 7), F(9, 8)),
+    ):
+        speed = F(v, g * N * N) * D
+        a, b = sorted((v * C + speed, v * C + 2 * speed))
+        radius = F(2, N)
+        length = sum(
+            max(F(0), min(b, z + radius) - max(a, z - radius))
+            for z in range(a // 1 - 1, b // 1 + 2)
+        )
+        mass = length / (b - a)
+        _check(mass <= 2 * radius * (1 + 2 / (b - a)), "parameter crossing")
+        trials += 1
+        partial += int(0 < mass < 1)
+    return trials, partial
+
+
+def verify_affine_recovery():
+    return _verify_affine_patch(), _verify_affine_clocks(), _verify_affine_escape()
+
+
+def verify_structure_median():
+    """Exact checks for the intermediate-height triangle and multiplier blueprints."""
+
+    def check_thm_additive_cylinder():
+        from collections import Counter
+
+        mass = inputs = walks = windows = 0
+        for V, N in CANONICAL_SETS.values():
+            for B in (V[:6], V[::2][:6]):
+                n = len(B)
+                s = Counter({0: 1})
+                for k in range(1, 5):
+                    s = Counter(
+                        (x + v for x, c in s.items() for _ in range(c) for v in B)
+                    )
+                    total = {x + v for x in s for v in B}
+                    _check(
+                        sum(s.values()) == n**k,
+                        "THM_ADDITIVE_CYLINDER #1: sum(s.values()) == n ** k",
+                    )
+                    for v in B:
+                        _check(
+                            sum((c for x, c in s.items() if x + v in total)) == n**k,
+                            "THM_ADDITIVE_CYLINDER #2: sum((c for x, c in s.items() if x + v in total)) == n ** k",
+                        )
+                        inputs += 1
+                    _check(
+                        len(total) * n**k
+                        <= len({x + y for x in B for y in B}) ** (k + 1),
+                        "THM_ADDITIVE_CYLINDER #3: len(total) * n ** k <= len({x + y for x in B for y in B}) ** (k + 1)",
+                    )
+                    for p in (3, 7, 13):
+                        b = Counter((x % p for x in total))
+                        z = Counter()
+                        for x, c in s.items():
+                            for v, r in b.items():
+                                z[(v - x) % p] += c * r
+                        _check(
+                            sum(z.values()) == len(total) * n**k,
+                            "THM_ADDITIVE_CYLINDER #4: sum(z.values()) == len(total) * n ** k",
+                        )
+                        _check(
+                            all((z[v % p] >= n**k for v in B)),
+                            "THM_ADDITIVE_CYLINDER #5: all((z[v % p] >= n ** k for v in B))",
+                        )
+                        mass += 1
+                        for v in range(p):
+                            _check(
+                                z[v] == sum((c * b[(v + x) % p] for x, c in s.items())),
+                                "THM_ADDITIVE_CYLINDER #6: z[v] == sum((c * b[(v + x) % p] for x, c in s.items()))",
+                            )
+                            windows += 1
+                D = {x - y for x in B for y in B}
+                for a in B:
+                    for b in B:
+                        got = {
+                            (a - x, y - x, y - z, b - z)
+                            for x in B
+                            for y in B
+                            for z in B
+                        }
+                        _check(
+                            len(got) == n**3
+                            and all(
+                                (
+                                    {w, x, y, z} <= D and w - x + y - z == a - b
+                                    for w, x, y, z in got
+                                )
+                            ),
+                            "THM_ADDITIVE_CYLINDER #7: len(got) == n ** 3 and all(({w, x, y, z} <= D and w - x + y - z == a - ...",
+                        )
+                        walks += len(got)
+        return True
+
+    _check(check_thm_additive_cylinder(), "THM_ADDITIVE_CYLINDER")
+
+    def check_thm_median_excess():
+        from fractions import Fraction as Q
+        from math import comb
+
+        def gap(d, b):
+            u = Q(1, 8)
+            d = (1 - u) * d
+            h = 1 + d
+            w = d + u
+            a = w + (1 - w) * b
+            z = h * h * w + 2 * d * (a - w)
+            p = a * d + 3 * u * u / 4
+            return z * z - (h**3 - 2 * h * h + 4 * z + 2 * h * (1 - a)) * p
+
+        def bern(f, k):
+            A = [
+                [Q(comb(k, j) * i**j * (k - i) ** (k - j), k**k) for j in range(k + 1)]
+                + [f(Q(i, k))]
+                for i in range(k + 1)
+            ]
+            for i in range(k + 1):
+                pivot = A[i][i]
+                A[i] = [x / pivot for x in A[i]]
+                for j in range(k + 1):
+                    if i != j:
+                        A[j] = [x - A[j][i] * y for x, y in zip(A[j], A[i])]
+            return [r[-1] for r in A]
+
+        counts = []
+        for b in (0, 1):
+            k = 6
+            B = [bern(lambda x: gap((x + b) / 2, Q(i, 2)), k) for i in range(3)]
+            c = [(r[0], 2 * r[1] - (r[0] + r[2]) / 2, r[2]) for r in zip(*B)]
+            counts.append(min(sum(c, ())))
+        _check(
+            counts == [Q(73, 196608), Q(107767, 15728640)],
+            "THM_MEDIAN_EXCESS #1: counts == [Q(73, 196608), Q(107767, 15728640)]",
+        )
+        trials = 0
+        for V, N in CANONICAL_SETS.values():
+            for x in V + [0]:
+                for y in range(4):
+                    _check(
+                        (x - 2) * x * (x - 1) >= 2 * x * (x - 1) - 2 * x,
+                        "THM_MEDIAN_EXCESS #2: (x - 2) * x * (x - 1) >= 2 * x * (x - 1) - 2 * x",
+                    )
+                    trials += 1
+                    _check(
+                        y == 0 or x * (x - 1) >= 2 * (x - 1),
+                        "THM_MEDIAN_EXCESS #3: y == 0 or x * (x - 1) >= 2 * (x - 1)",
+                    )
+        return True
+
+    _check(check_thm_median_excess(), "THM_MEDIAN_EXCESS")
+    return True
+
+
+def verify_unit_windows():
+    """Check the gap intervals, inverse centers and bounded-exception Farey lift."""
+    from math import gcd
+
+    low = arcs = trials = moves = recovered = 0
+    for n in range(20, 60):
+        for height in (6, 7):
+            for q in range(2, n):
+                if height*n >= 8*(n-q):
+                    continue
+                for a in range(q):
+                    if gcd(a, q) != 1:
+                        continue
+                    for v in range(1, height*n//4+1):
+                        if v == q:
+                            continue
+                        f = a*v % q
+                        _check(2*n*f+v >= 2*q and
+                               height*n*(n*(q-f)-q) >= 4*v*(n-q), "low window gap")
+                    low += 1
+    # C=1, T=1. The odd window omits (1/2,7/10) and the even window is full.
+    for n in (181, 251, 401, 557):
+        for r in range(1, n+1, 2):
+            if not 11*n <= 20*r <= 12*n:
+                continue
+            for b in range(2, n//80+1, 2):
+                if gcd(b, r) != 1:
+                    continue
+                z = pow(b, -1, r)
+                for w in range(1, n+1):
+                    if w % 2 and 5*n < 10*w < 7*n:
+                        continue
+                    _check(n*n*min(w*z % r, -w*z % r) > r*(n+2*w),
+                           "uncovered inverse interval")
+                arcs += 1
+
+    # Q=3, K=1. Missing units in (1/4,1/3) are recovered by doubling.
+    for n in (78, 114, 132, 156):
+        accepted = {v for v in range(1, n+1) if 5*v <= n or
+                    (v % 3 and not (3*v < n < 4*v or 6*v == 5*n))}
+        for q in range(1, n+1):
+            for r in range(n-q+1, n+1):
+                if min(q, r)*5 <= n or gcd(q, r) != 1:
+                    continue
+                z, w = max(q, r), min(q, r)
+                while 24*w > n:
+                    z, w = w, z % w
+                sign = 1 if 2*z <= n else -1
+                units = [z+sign*j*w for j in range(6) if (z+sign*j*w) % 3]
+                _check(len(set(units)) >= 2 and
+                       all(n <= 24*v <= 24*n for v in units), "unit choice")
+                for i, v in enumerate(units):
+                    if v in accepted or 2*v in accepted:
+                        trials += 1
+                        moves += i
+                        recovered += v not in accepted
+                        break
+                else:
+                    _check(False, "no accepted multiple")
+    _check(min(low, arcs, trials, moves, recovered) > 0, "nonvacuous window checks")
+    return low, arcs, trials, moves, recovered
+
+
+def verify_phase_projections():
+    """Audit complete phase blocks, longer denominators and exact cyclic grids."""
+    from fractions import Fraction as F
+    from itertools import combinations
+    from math import comb, gcd, lcm
+
+    E = 2*lcm(*range(1, 27))
+    speeds = [E, *(1+i*E for i in range(24))]
+    _check(E > 24 and all(gcd(x, y) == 1 for x, y in combinations(speeds, 2)),
+           "product speed gcds")
+    cutoff = F(96, 5)
+    t = F(3, 26)
+    _check(4*(t-t**3/6)**2*cutoff > 1, "sine lower bound")
+    half = F(288, 23)
+    _check(4*F(7, 52)**2*half < 1, "sine upper bound")
+
+    def residue_check(q):
+        # Coefficients in z and powers of a qth root before specialization.
+        a = [[0]*q for _ in range(q+1)]
+        a[0][0] = 1
+        for j in range(q):
+            for k in range(j+1, 0, -1):
+                for r in range(q):
+                    a[k][r] += a[k-1][(r-j) % q]
+        for k in range(1, q):
+            _check(sum(a[k]) == comb(q, k), "block degree")
+            _check(all(a[k][r] == a[k][(r-k) % q] for r in range(q)),
+                   "interior root sum")
+        _check(a[q][0 if q % 2 else q//2] == 1, "leading coefficient")
+
+        for h in range(1, q):
+            hist = [0]*q
+            for j in range(q):
+                hist[j*h % q] += q-h
+            _check(sum(hist) == q*(q-h) and all(hist[r] == hist[(r-h) % q]
+                                               for r in range(q)), "deletion cross term")
+        b = 24//q
+        norm = sum(comb(b, k)**2 for k in range(b+1))
+        deleted = b*q*q*sum(comb(b-1, k)**2 for k in range(b))
+        _check(F(deleted, norm) == F(b*b*q*q, 4*b-2), "block ratio")
+        return F(deleted, norm)
+
+    _check(residue_check(2) == half, "half-period")
+    _check(min(residue_check(q) for q in range(3, 25)) == cutoff, "complete blocks")
+    for q in (25, 26):
+        j = F(sum(range(q)), q)
+        k = F(sum(i*(i-1) for i in range(q)), q)
+        _check(j + k - j*j == F(q*q-1, 12), "reciprocal chord sum")
+        _check(j + k - j*j - (q-25)*cutoff > cutoff, "missing roots")
+
+    def check_grid(Q, N, labels):
+        _check(len(labels) == N-2 and Q >= N*N, "grid size")
+        _check(len({min(v % Q, -v % Q) for v in labels}) == N-2, "unsigned classes")
+        _check(all(gcd(x, y, Q) == 1 for x, y in combinations(labels, 2)), "shared divisors")
+        rho = max(min(min(j*v % Q, -j*v % Q) for v in labels) for j in range(Q))
+        _check(N*rho < Q, "cyclic miss")
+        return rho
+
+    primes = [5, 7, 11, 13, 17]
+    for p in primes:
+        Q, n = p**3, 2*p-1
+        labels = [Q//p, *(1+j*(Q//p) for j in range(p)), *range(2, p-2)]
+        rho = check_grid(Q, n, labels)
+    for Q, n, even, labels in ((37, 6, 36, [1, 77, 41, 5]),
+                               (625, 9, 624, [1, 751, 251, 2251, 1751, 125, 1877])):
+        _check(even == Q-1 and even % (2*lcm(*range(1, n//2+1))) == 0, "even lift")
+        _check(all(gcd(x, y) == 1 for x, y in combinations([even, *labels], 2)), "integer gcd")
+        rho = check_grid(Q, n, labels)
+        if Q == 37:
+            _check(rho == 6, "prime grid exact radius")
+    return 25, len(primes)+2, cutoff, half
+
+
+def verify_eight_strands():
+    from itertools import permutations
+
+    def need(test):
+        _check(test, "eight strands")
+
+    def permitted(d,r,p,M):
+        if not d:
+            return r not in (1,2,6,7)
+        if d>p//2:
+            d,r=p-d,(-r)%8
+        if d>(p-3)//4:
+            return True
+        return d in M and (M[d]>>(r%4)&1)!=r//4
+
+    def find(p,Y,M,h=0):
+        # Fix row zero at position zero and successively prune the other rows.
+        allow=[[sum(1<<j for j,y in enumerate(Y)
+                    if permitted((y-x)%p,r,p,M)) for x in Y] for r in range(8)]
+        def search(t,E):
+            if len(t)==8:
+                if h and len({(t[r]-t[(r-h)%8])%p for r in t})==p:
+                    return None
+                return t
+            r=min(E,key=lambda i:E[i].bit_count())
+            m=E[r]
+            while m:
+                b=m&-m
+                m-=b
+                x=b.bit_length()-1
+                F={i:s&allow[(i-r)%8][x] for i,s in E.items() if i!=r}
+                if all(F.values()):
+                    answer=search(t|{r:Y[x]},F)
+                    if answer:
+                        return answer
+        t=search({0:0},{r:allow[r][0] for r in range(1,8)})
+        if t:
+            need(set(t)==set(range(8)) and set(t.values())<=set(Y))
+            for i in range(8):
+                for j in range(8):
+                    if i!=j:
+                        need(permitted((t[j]-t[i])%p,(j-i)%8,p,M))
+        return bool(t)
+
+    Y=[6*t+j for t in range(4) for j in range(3)]
+    active=[{}]
+    trace=[]
+    for d in (5,1,4,2):
+        active=[M for A in active for m in range(16)
+                if not find(23,Y,M:=A|{d:m})]
+        trace.append(len(active))
+    need(trace==[10,4,4,0])
+
+    shifts=0
+    for z in range(16):
+        if z in (1,15):
+            continue
+        for h in (1,3,5,7):
+            need(find(7,range(7),{1:z},h))
+            shifts+=1
+    words=(
+        "02165423061543210653406134532162051021643213246532065465",
+        "03416032145160251406204315623153046230562312305623456456",
+        "06546543265432136504321065432610543206105462164321021543",
+        "06546543265432136541321065432654321326543210650432106541",
+    )
+    def edges(w,b,h):
+        return {(int(w[8*x+r]),int(w[8*((x+b)%7)+(r+h)%8]))
+                for x in range(7) for r in range(8)}
+    E=0
+    for w in words:
+        need(len(w)==56 and set(w)==set("0123456"))
+        for b,h in ((0,1),(0,2),(1,1),(1,2),(1,3),(1,4)):
+            need(all(i!=j for i,j in edges(w,b,h)))
+            E+=56
+
+    def omits(w,b,h):
+        pairs=edges(w,b,h)
+        for tail in permutations(range(1,7)):
+            a=(0,)+tail
+            if len({(a[j]-a[i])%7 for i,j in pairs})<7:
+                return True
+        return False
+    total=0
+    for b in (1,2,3):
+        for h in (1,3,5,7):
+            need(any(omits(w,b,h) for w in words))
+            total+=1
+    return tuple(trace),shifts,E,total
+
+
 def run_extended_checks():
     """Long exact replays run by native/test_regressions.py and CI."""
+    _check(verify_eight_strands()==((10,4,4,0),56,1344,12), "eight-strand replay")
+    _check(verify_phase_projections()==(25,7,Fraction(96,5),Fraction(288,23)), "projected phase barriers")
+    _check(verify_unit_windows()==(1510,67,17084,30,954), "residue window classification")
+    _check(verify_structure_median(), "median excess and cylinder")
+    _check(verify_affine_recovery()==((20, 34240), (6000, 7500), (2322, 1217)), "verify directions")
+    _check(verify_posterior_copies()==(441, (141669, 377, 240, 336), (187082, 32)), "verify copies")
     _check(verify_punctured_period()==(3910, 1159, 96, 126), "punctured coloring replay")
     _check(verify_four_strands()==(662, 329, 311, 293, 18, 23535, 8), "four coloring replay")
     _check(verify_posterior_spectrum(), "signature replay")

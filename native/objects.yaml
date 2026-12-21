@@ -2378,6 +2378,62 @@ objects:
     status: "double_audited"
     source: "native/blueprints/THM_PUNCTURED_PERIOD.md Steps 1,11"
 
+  - id: OBJ_CHART_INPUTS
+    kind: "proto_definition"
+    symbol: "Pᵢ = Law(Ā | B,Yᵢ)"
+    definition: "Observe a marked chart jointly with equivariant variables B and Yᵢ under all common clocks. Compare joint observations with the law sampling inputs separately conditional on B. For colored speed lists use ordinary binary misses of each individual list as the inputs and a trivial B."
+    invariants: ["Clock-invariant reference measure","Countable separate atom lists","No requirement of independence between an input and the hidden chart"]
+    status: "double_audited"
+    source: "native/blueprints/THM_ATOMIC_INPUTS.md Step 1 and native/blueprints/THM_POSTERIOR_COPIES.md Step 1"
+
+  - id: OBJ_AFFINE_PROBES
+    kind: "proto_definition"
+    symbol: "gᵢ, Bᵢ = gᵢN"
+    definition: "For each finite tolerance approximation in THM_AFFINE_MEDIAN take the gcd steps gᵢ of the classes of progressions with fixed rational step ratios. Observe ordinary frames at all clocks composed of rational dilations and finitely many rational and real shears at these directions."
+    invariants: ["Right action of formal clocks on the translated arrays","Comparable step blocks admit a common normalized shear","Slower directions fixed in the limit under real shears of faster blocks"]
+    status: "double_audited"
+    source: "native/blueprints/THM_AFFINE_RECOVERY.md Steps 1–5"
+
+  - id: OBJ_ADDITIVE_CYLINDER
+    kind: "proto_definition"
+    symbol: "ν_U,k"
+    definition: "For a nonempty finite list U of integers and k positive integer, the normalized convolution of the indicator of the (k+1)-fold sumset of U with k copies of the indicator of −U, divided by |U|^k."
+    invariants: ["Exactly one on U","Mass equals the size of the sumset","Fourier transform contains a kth power of the normalized label transform"]
+    status: "audited"
+    source: "native/blueprints/THM_ADDITIVE_CYLINDER.md"
+
+  - id: OBJ_MEDIAN_EXCESS
+    kind: "proto_definition"
+    symbol: "x,Y,e"
+    definition: "At the Affine Median upper restriction, x counts winning intervals of positive finite-scale speeds covering both sampled endpoints, Y counts slow winning intervals at the start, e is the translated-part hit bit there. Choose the loss of fast mass min(t−1,1/8), where t is the fast winning mass."
+    invariants: ["x uses one deterministic subinterval per label","Y is invariant under each fixed local displacement in the limiting law","All retained speeds use the original election"]
+    status: "audited"
+    source: "native/blueprints/THM_MEDIAN_EXCESS.md"
+
+  - id: OBJ_UNIT_WINDOWS
+    kind: "proto_definition"
+    symbol: "G_N, I_j, D_N, p_N(T)"
+    definition: "Fix Q and 1≤C<2. Select speeds v by membership of v/N in a finite union of intervals I_j in (0,C] for j=v mod Q. D_N is N² times the largest time-distance to the set of hits at phase radius 1/N. The uniform probability that this scaled distance exceeds T is p_N(T)."
+    invariants: ["A multiple mv supplies every center with denominator v","With a common initial interval the unit coverage test needs only finitely many multipliers"]
+    status: "double_audited"
+    source: "native/blueprints/THM_UNIT_WINDOWS.md Steps 1–2"
+
+  - id: OBJ_PHASE_PROJECTION
+    kind: "proto_definition"
+    symbol: "A_S(y), R(y)"
+    definition: "At a phase y mod 1 of the even speed E, average the product ∏_{u∈S}|1+exp(2πiux)|² over all x with Ex=y mod 1. R is the sum of single-deletion averages divided by the undeleted average when positive."
+    invariants: ["At safe y a ratio below 1/(4 sin²(π/N)) certifies clearance 1/N","At E-progressions the average becomes a squared coefficient norm when the index range starts at speed one and the number of factors is below E"]
+    status: "double_audited"
+    source: "native/blueprints/FALSE_PRIME_PHASE.md Steps 1–2"
+
+  - id: OBJ_EIGHT_STRANDS
+    kind: "proto_definition"
+    symbol: "q,u,x,i,M_d"
+    definition: "For q=4n+3≥7 and a unit u, use the two coordinates x=s/u modulo q and i=v s modulo eight at site s, v an odd unit. A mask M_d∈[0,15] forbids row differences j+4 bit_j(M_d), 0≤j<4, at oriented column difference d. Colors and their increments are residues modulo q."
+    invariants: ["Opposite differences have opposite forbidden rows","Common translations preserve edge constraints"]
+    status: "double_audited"
+    source: "native/blueprints/THM_EIGHT_STRANDS.md Steps 1–2"
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set
@@ -3483,3 +3539,13 @@ counterexamples:
     - Dyadic shell occupancy <= n/k_n = O(n/log n) = o(n) (defeats dense-shell pigeonhole).
     - Total span v_n / v_1 > n > n/2 (defeats the small-t window 1/(n*v_1) < 1/(2*v_n)).
     - This obstructs those specific sufficient tests. No assertion that L(V)<=1/n.
+
+  - id: EX_PHASE_BLOCKS
+    kind: "finite_tuple"
+    definition: "N=26, E=2 lcm(1,...,26), U={1+iE: 0≤i<24}."
+    properties: ["Pairwise coprime","Minimum R over reduced denominators 3 through 26 equals 96/5","At denominator 2 the ratio is 288/23"]
+
+  - id: EX_MERGED_GRID
+    kind: "family"
+    definition: "For prime p≥5 let N=2p−1, Q=p^h with h≥3 and Q−1 divisible by 2 lcm(1,...,p−1), E=Q−1. Take pairwise coprime odd lifts of Q/p, all 1+aQ/p for 0≤a<p, and 2 through p−3, retaining 1 and avoiding all primes of E."
+    properties: ["Exactly one nonunit mod Q","Every j/Q has clearance at most 1/(2p)","Every prime divisor of Q exceeds N/2"]

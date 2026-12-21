@@ -4,17 +4,20 @@ An active multi-agent mathematical research repository targeting the **Lonely Ru
 
 ## LLM-Native Research Engine (`native/` — Start Here)
 
-Query the current claims and run the exact counterexamples with the following commands.
+Query the current claims and run the exact counterexamples with the following commands (stdlib Python only — no PyYAML required for `objects.yaml`).
 
 ```bash
-python3 -m pip install PyYAML  # in a virtual environment, for DAG validation
 python3 native/lint_repo.py                                # verify repo hygiene, DAG & oracle
+python3 native/query_graph.py --validate --assurance       # DAG check + transitive assurance summary
 python3 native/query_graph.py --open --barriers --killed   # active open bridges & dead ends
 python3 native/oracle.py                                   # exact Fraction adversarial battery
+python3 native/test_regressions.py --fast                  # fast smoke regressions (<3s)
 ```
 
+- [`STATE.md`](STATE.md) — Honest <=5-page state of the project (Lean checks, transitive dependency caveats, and literature baselines).
+- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory of all rescued Lever 1 proofs, SHA256 manifests, and exact verifiers (including `wave9b/`, `wave8a/`, `wave9d/`).
 - [`native/PROTOCOL.md`](native/PROTOCOL.md) — Research workflow, review criteria and extended test instructions.
-- [`native/objects.yaml`](native/objects.yaml) — Canonical mathematical objects, new proto-definitions, and killer counterexamples.
+- [`native/objects.yaml`](native/objects.yaml) — Canonical mathematical objects, new proto-definitions, and killer counterexamples (JSON-compatible YAML).
 - [`native/claims.jsonl`](native/claims.jsonl) — Machine-readable Implication & Obstruction DAG.
 - [`native/blueprints/`](native/blueprints/) — Compact numbered proof blueprints for new claims.
 - [`FRONTIER_INDEX.md`](FRONTIER_INDEX.md) — Concise human-readable narrative overview.
@@ -25,7 +28,7 @@ python3 native/oracle.py                                   # exact Fraction adve
 | Problem | Best Result | Verification |
 | --- | --- | --- |
 | All $`k \ge 2`$ moving speeds | Clearance $`> 0.5275/k`$ (measure $`> 10^{-14}`$) | **Lean 4.37** ([`gain55-preprint/`](gain55-preprint/)) |
-| All sufficiently large $`k`$ | Clearance $`> 0.53565/k`$ ($`\eta = 0.0713`$) | **Audited** ([`gain71/`](gain71/) + Wave 7B/8D) |
+| All sufficiently large $`k`$ | Clearance $`> 0.53565/k`$ ($`\eta = 0.0713`$) | **Conditional / Unaudited draft** (depends on DRAFT_REPLAYED gain71; see [STATE.md](STATE.md)) |
 | Pairwise-coprime speeds, all sufficiently large $`n`$ | Clearance $`>(1+\eta)/n`$ on a set of measure at least $`n^{-B}`$ for absolute $`\eta,B>0`$ | **Audited proof drafts** ([dyadic intervals](native/blueprints/THM_COPRIME_SHELLS.md), [divisibility test](native/blueprints/THM_PRIME_FIBERS.md)) |
 | Pairwise-coprime speeds, all sizes | Strict clearance $`>1/n`$ beyond an explicit cutoff. The remaining exact conjecture reduces to a finite computation of impractical size. | [Cutoff](native/blueprints/THM_EFFECTIVE_COPRIME.md), [finite tests](native/blueprints/THM_COPRIME_PROFILE.md), audited proof drafts |
 | Sufficiently small $`B_T`$ ($`n\ge2`$), including sufficiently large coprime lists | Clearance $`c/n`$ for every fixed $`c < 3/4`$ ($`0.70/n, 0.74/n, 0.749/n`$ explicit) | **Lean 4.37** (`formalize-coprime-clearance`) |

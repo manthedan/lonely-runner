@@ -1,0 +1,21 @@
+{
+  "wave_id": "wave9b",
+  "source_origin": "2026-12-20-act-as-the-research-sub-805a1382",
+  "claim_ids": [
+    "THM_CASE2_ALL_HEIGHT",
+    "THM_TWO_SIDED_NEAR_UNIT_SAT",
+    "THM_COPRIME_PRIME_POWER_TAIL",
+    "THM_COPRIME_VANISHING_SQRT",
+    "OPEN_CASE1_3N",
+    "OPEN_CASE1_ALL_CN",
+    "FALSE_COPRIME_1_OVER_N",
+    "FALSE_WAVE9B_POS_CHARGE_INJ"
+  ],
+  "files": {
+    "frontier.md": "7642e8f25245e9623406f0323556e3f0da8226cf28aeb750c8771d8e8ddb44ee",
+    "geometry.py": "36529610acf49f01d6f45aaaf09847a81edbb75f0c1d36f1ab7b686a8976f4ce",
+    "pairwise.py": "3b747476dfa1c854c2b7b6874452e2c03ca8d375519b9f53169a376f8ecae8f6",
+    "report.md": "9468b96e2405fc834158cbe25004acf2bf55a4da139184961ddb4f19739aac83",
+    "reproduce.sh": "25d7659a6a01e265131ff9f26cb9d49a6c345ff3ea581ff88aaf504038bb61e0"
+  }
+}

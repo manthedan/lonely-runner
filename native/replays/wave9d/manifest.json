@@ -1,0 +1,19 @@
+{
+  "wave_id": "wave9d",
+  "source_origin": "2026-12-20-act-as-the-research-sub-e9570922",
+  "claim_ids": [
+    "OPEN_DUAL_LATTICE_ODD",
+    "AUDIT_9D_THM1_GIRTH",
+    "AUDIT_9D_THM2_RANK",
+    "AUDIT_9D_THM3_DET",
+    "AUDIT_9D_THM5_CUTOFF",
+    "AUDIT_9D_THM6_BLOCK",
+    "FALSE_9D_LACUNARY_PROOF_LT3"
+  ],
+  "files": {
+    "report.md": "857ae56f9e0734c3261c878e5ff3d5e5fb081b015d63c96a707b865fcdfd5cdc",
+    "reproduce.sh": "d1ac5cbf1d8e38b3c051e4fc0eee5b1513e5fa57606b866beecb09a2592218c3",
+    "structural.py": "0d4d62d3c7afd22adb27e13fe0ff57d205405b087a0f83a798a423552f094e7c",
+    "verify.py": "fccc2f6ee316f61ea4b23ad321ff0911a91a6309f191af3a3e3b5971d8510f6b"
+  }
+}

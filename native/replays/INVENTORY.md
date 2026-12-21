@@ -1,16 +1,19 @@
 # `native/replays/` — Rescued Lever 1 Wave Evidence Inventory
 
-Rescued against `origin/main` @ `40c60fd2` and `origin/research-index` @ `c9a78439`.
+Rescued against `origin/main` @ `6aed7951` (plus `40c60fd2` baseline) and `origin/research-index` @ `c9a78439`.
 
-- **Wave replay folders:** 51 (9 Fable clean-room folders from `origin/research-index` + 42 scratch wave/audit folders)
+- **Wave replay folders:** 54 (9 Fable clean-room folders from `origin/research-index` + 45 scratch wave/audit folders, including `wave8a/`, `wave9b/`, `wave9d/`)
 - **Supplemental notes:** `research_index_notes/` (7 lightweight Fable/Helium strike and idea markdown files from `origin/research-index`)
-- **Archive size (before this index):** 373 files, 4.43 MB (target < 10 MB; 0 files > 500 KB; largest file: `wave21b/reproduce.sh` at 487,554 bytes)
-- **Scope:** Source evidence only (`blueprint*.md`, `verify*.py`, `phase*.py`, `audit*.md`/`AUDIT.md`, `audit*.py`, `reproduce.sh`/`replay34a.sh`, `delta*.jsonl`, `delta*.yaml`, plus helper/certificate `.py` modules directly imported or executed by `verify*.py`/`reproduce.sh`). Excluded: cloned repos, `base_native/`, `oracle.py`, `query_graph.py`, `__pycache__`, `.git`, `.zip`, logs, binary/data dumps.
+- **Archive size (before this index):** 389 files, 4.82 MB (target < 10 MB; 0 files > 500 KB; largest file: `wave21b/reproduce.sh` at 487,554 bytes)
+- **Scope:** Source evidence only (`blueprint*.md`/`report.md`, `verify*.py`, `phase*.py`, `audit*.md`/`AUDIT.md`, `audit*.py`, `reproduce.sh`/`replay34a.sh`, `delta*.jsonl`, `delta*.yaml`, plus helper/certificate `.py` modules directly imported or executed by `verify*.py`/`reproduce.sh`). Excluded: cloned repos, `base_native/`, `oracle.py`, `query_graph.py`, `__pycache__`, `.git`, `.zip`, logs, binary/data dumps.
 
 ## Rescued Wave Folders
 
 | Folder | Source Origin | Claims in `delta*.jsonl` | Blueprint/Audit | Verifier/Repro | Files | Size (KB) | Notes |
 |---|---|---:|:---:|:---:|---:|---:|---|
+| `wave8a/` | `2026-12-20-act-as-the-research-sub-f73908f2` | 0 (2 in manifest) | Yes (`report.md`) | Yes (`check.py`, `descent.py`, `reproduce.sh`) | 5 | 55.7 | Pre-Lever-1 foundation (`THM_CASE2_CLOSED_LT4`, `THM_CASE1_NON_SAT_CLOSED`) |
+| `wave9b/` | `2026-12-20-act-as-the-research-sub-805a1382` | 0 (8 in manifest) | Yes (`report.md`, `frontier.md`) | Yes (`geometry.py`, `pairwise.py`, `reproduce.sh`) | 6 | 56.3 | Foundation of Wall 2 (`THM_CASE2_ALL_HEIGHT`, `THM_TWO_SIDED_NEAR_UNIT_SAT`) |
+| `wave9d/` | `2026-12-20-act-as-the-research-sub-e9570922` | 0 (7 in manifest) | Yes (`report.md`) | Yes (`verify.py`, `structural.py`, `reproduce.sh`) | 5 | 62.5 | Dual-lattice foundation cited by Wave 10B (`AUDIT_9D_THM*`, `OPEN_DUAL_LATTICE_ODD`) |
 | `wave10a/` | `2026-12-20-act-as-the-research-sub-ca28f981` | 7 | Yes | Yes | 9 | 114.7 |  |
 | `wave10b/` | `2026-12-20-act-as-the-research-sub-76b9272f` | 18 | Yes | Yes | 5 | 61.1 |  |
 | `wave11a/` | `2026-12-20-act-as-the-research-sub-375b0ca0` | 34 | Yes | Yes | 16 | 80.8 | Includes helper scripts invoked directly by reproduce.sh |

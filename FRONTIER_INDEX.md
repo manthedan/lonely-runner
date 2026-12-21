@@ -36,7 +36,7 @@ For blocking paths run `python3 native/query_graph.py --assurance`.
 
 ## PROVED_UNAUDITED
 
-29 pending · 11 literature inputs · 1 superseded
+38 pending · 2 literature inputs · 1 superseded
 
 - `BARRIER_W33A_FIRST_ORDER_BLIND`
 - `THM_W33A_LADDER_GRAM`
@@ -55,6 +55,15 @@ For blocking paths run `python3 native/query_graph.py --assurance`.
 - `THM_W34B_MOD6_PRESSURE`
 - `THM_W34B_BINARY_LIFTS`
 - `BARRIER_W34B_PARITY`
+- `INPUT_FIBER_TILT`
+- `INPUT_NIL_COEFFICIENTS`
+- `INPUT_RAY_CHANGE`
+- `INPUT_RAY_MARKS`
+- `INPUT_GRID_BESSEL`
+- `INPUT_GRID_MEAN`
+- `INPUT_SEPARATED_GRIDS`
+- `INPUT_MARKED_PAIRS`
+- `INPUT_DISTINCT_UI`
 - `THM_STRUCT_DUAL_FREIMAN`
 - `BARRIER_LOW_DET_NOT_ADDITIVE`
 - `THM_UNIT_ANCHOR_COPRIME`

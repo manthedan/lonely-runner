@@ -2559,8 +2559,8 @@ objects:
     invariants:
     - The paired coloring at slope h/b works for every intercept iff this condition holds.
     - Over all real slopes it suffices to test b in V.
-    status: proved_unaudited
-    source: Wave 31B blueprint.md §§33–44.
+    status: audited
+    source: Wave 31B blueprint.md §§33–44. | W33B audit -> audited.
   - id: OBJ_W31B_LAYERS
     kind: proto_definition
     symbol: A_r(b), c(n+b)=c(n)+1
@@ -2568,8 +2568,8 @@ objects:
     invariants:
     - With no bq multiple, a repeated increment block of length b summing to one is proper iff each cyclic r-sum belongs to A_r for 1<=r<b.
     - Complementary cyclic sums correspond to A_{b-r}=1-A_r.
-    status: proved_unaudited
-    source: Wave 31B blueprint.md §§33–44.
+    status: audited
+    source: Wave 31B blueprint.md §§33–44. | W33B audit -> audited.
 
   - id: OBJ_W32A_BAND
     kind: proto_definition
@@ -2671,6 +2671,107 @@ objects:
     invariants: ["A selected cut removes a frame or a positive fraction of the diffuse labels","On every terminal cell the retained miss after the lift is common to the eligible pairs"]
     status: "double_audited"
     source: "native/blueprints/THM_VOID_PAIRS.md Steps 4–10"
+
+  - id: OBJ_W31A_TOUCHING_TREE
+    kind: proto_definition
+    symbol: B_i(alpha), touching-tree cover
+    definition: 'For distinct positive integer speeds v_1<...<v_k and 0<d<1/2, the bad comb B_i(alpha)={t in R/Z : ||v_i t+alpha_i||<=d} is
+      v_i closed arcs of length 2d/v_i centred at time offset s_i=-alpha_i/v_i mod 1/v_i. A cover is an alpha with union B_i=R/Z. Its touching
+      graph joins i and j when an arc of B_i ends exactly where an arc of B_j starts. A touching-tree cover is one whose touching graph contains
+      a spanning tree.'
+    invariants:
+    - L_shift(V)<=d iff a cover exists at radius d iff a touching-tree cover exists at radius d.
+    - 'A tree edge {i,j} forces s_i-s_j = +-d(1/v_i+1/v_j) mod 1/lcm(v_i,v_j), so there are finitely many candidates: k^(k-2) trees, 2^(k-1)
+      signs, v_parent/gcd residues per edge.'
+    - L_shift(V)>=d iff no touching-tree cover exists at radius d-eps, eps a positive infinitesimal handled as lexicographic integer pairs.
+    status: audited
+    source: Wave 31A wave31a_fable/blueprint.md Steps 03-06; verify.py find_cover, certify | W33B audit -> audited.
+  - id: OBJ_W31A_PEAK_CONE
+    kind: proto_definition
+    symbol: Phi_V(alpha)
+    definition: 'For L(V)<1/2 let t_r run over the global maxima of min_i ||v_i t||, with R_r={i : v_i t_r = L mod 1} and F_r={i : v_i t_r
+      = 1-L mod 1}. Phi_V(alpha)=max_r min_{i in R_r, j in F_r} (v_j alpha_i - v_i alpha_j)/(v_i+v_j), a positively homogeneous piecewise-linear
+      function on R^k/Rv.'
+    invariants:
+    - L(V;alpha)=L(V)+Phi_V(alpha) for all alpha near 0.
+    - alpha=0 is a local deep hole iff Phi_V>=0 everywhere. This holds when every top peak is simple, |R_r|=|F_r|=1, because t->-t swaps R
+      and F.
+    - 'Simple top peaks do not make alpha=0 a global deep hole: [5] has the single pair (1,5).'
+    status: audited
+    source: Wave 31A wave31a_fable/blueprint.md Steps 15-17; verify.py top_peaks, s6_origin_local | W33B audit -> audited.
+  - id: OBJ_W31A_SHIFT_MOMENTS
+    kind: proto_definition
+    symbol: M_2(V,d), PZ(V,d)
+    definition: 'For 0<d<1/2, take Haar alpha in T^k and G_d(V;alpha)={t : min_i ||v_i t+alpha_i||>=d}: M_2(V,d)=E lambda(G_d)^2=int_0^1 prod_{v
+      in V} c_d(v s) ds with c_d(s)=max(0,1-2d-min(2d,||s||)), and PZ(V,d)=(1-2d)^(2k)/M_2(V,d).'
+    invariants:
+    - E lambda(G_d)=(1-2d)^k for every V, and (1-2d)^(2k)<=M_2<=(1-2d)^k.
+    - P_alpha(L(V;alpha)>d)>=PZ(V,d)>=(1-2d)^k.
+    - PZ([k],1/(k+1)) = 4/5, 162/191, 15116544/17101925, 4096000000/4554143933 for k=2,3,4,5.
+    status: audited
+    source: Wave 31A wave31a_fable/blueprint.md Steps 18-21; verify.py c_d, second_moment, s7_moments | W33B audit -> audited.
+  - id: OBJ_W31A_SHIFT_CONSTANT
+    kind: proto_definition
+    symbol: c_k
+    definition: 'c_k = k * inf{L_shift(V) : V a set of k distinct positive integers}. Shifted LRC for k speeds is the statement c_k>=k/(k+1).'
+    invariants:
+    - c_2=2/3. c_k>k/(2k-4/pi)>1/2 for k>=3 by strict sine concavity at the proposed bound below 1/4 and continuity. c_5<=75/94<5/6 and c_6<=4/5<6/7.
+    - Whether liminf c_k equals 1/2 is open. Equal speeds give exactly 1/2.
+    status: open_investigation
+    source: Wave 31A wave31a_fable/blueprint.md Steps 11-14, O1
+  - id: OBJ_W31A_LHALF
+    kind: proto_definition
+    symbol: L_half(V), L^(m)(V), A, B
+    definition: For distinct positive integer speeds, L^(m)(V)=min over alpha in ((1/m)Z/Z)^k of L(V;alpha) and L_half=L^(2). A half-integer
+      shift is a split of the runners into A (start at 0) and B (start at 1/2); sigma=1-2alpha is the indicator of A. Every half-integer shift
+      has f(-t)=f(t) for f(t)=min_i ||v_i t+alpha_i||.
+    invariants:
+    - L_shift(V)<=L^(m)(V)<=L(V), L^(mn)<=L^(m), and L^(m)(V)>=L(V)/m.
+    - t->t+1/2 replaces sigma by sigma+v mod 2, so for primitive v there are 2^(k-1) classes; L=1/2 exactly on the class of 0.
+    - 1-2L(V;alpha)=dist_{K_v}(pi(sigma/2),L_0), the minimum of the coset pi(sigma/2)+L_0 of L_0=pi(Z^k). Unshifted LRC is the single class
+      sigma=1.
+    status: audited
+    source: Wave 31A wave31a_fable/blueprint_phase2.md Steps 01-06; verify_phase2.py s1_coset_dictionary, s3_floors | W33B audit -> audited.
+  - id: OBJ_W33B_UNCLAMPED_R
+    kind: proto_definition
+    symbol: (R*), b, L, P, theta, theta_3
+    definition: At the first right departure of odd U fullness take q=q_R=2n+D as in THM_W33B_UNCLAMPED_R_CONTACT, D/n->b from above, L=1/3+b.
+      Use z(v)=# signed labels congruent to v mod q, B=(z-1)_+, R(v)=B(v)-1_{z(v/2)=0} with modular halving, [v]=1_{v selected}, P(v)=1_U(q-v)
+      for even v. (R*) sums [v] on even (0,D], B(v) on even (D,2D], and R(v) on multiples of four in (2D,Ln]. The total is <=sum_{even v<=D}(1-[q-v])+o(n).
+      Scale interval endpoints by n below.
+    invariants:
+    - For 2D<2h<=Ln, 2|h, negative R(2h) needs z(h)=0,z(2h)<=1. Trim h<(1+delta)D at O(delta n) cost. For 0<delta<=1/10, d=D/n<=51/200 and
+      h a unit, use h^{-1}/q+s_0/(nq). Zero shift clears z(2h)=0. For the unique signed lift w of 2h choose s_0 of the sign of w with |s_0|-D/|w|
+      in [delta/20,delta/10], using mesh <=delta/20 on [-1/2,1/2].
+    - For w=2h the mesh fits since 1/2-1/(2+2delta)>delta/10. At index 3 only 3h-q threatens as 2q-3h>9n/4. Clearance above 2+d in scaled units
+      is >=delta((1-d)/(1+delta)-1/5)>2delta/5. Higher indices give >=4-9/8. Other lifts have |w|>=5n/3 and 3-(3d/5+delta/10)9/4>2+d. Such
+      strict misses count in J_q. Send delta to zero. Thus R>=0 off o(n).
+    - On (b,2b] B(v)>=[v]P(v). On retained v=2h above 2b, R(v)>=[v]P(v) if [h]=1, and R(v)>=P(h)P(v) otherwise, by low doubling and fullness
+      of the reflected odd U labels. All bounds allow o(n) exceptions. Use these prices as equalities only in the binary relaxation.
+    - For odd core m in I_j=(b/2^j,b/2^(j-1)], v=2^j m. Adjacent bits sum to >=1 up to L. For j=2k>=2 the prefix contributes >=k-1+(1-[v]),
+      so including B gives >=k-1+P(v). For j=2k+1 the prefix gives >=k and B(v)+R(2v)>=P(v)P(2v) when 2v<=L. Sum using core measure b/2^(j+1),
+      truncating the geometric tail. Thus b/6+rb/6+theta min(b,(1/3-b)/2)/3 <= (1-r)b/2.
+    - For even j>=2 extend only v<=L/4. The slots 2v,4v have odd valuation in (2b,4b] and even valuation >=4 in (4b,8b] respectively. Odd j
+      uses only even valuation in (2b,4b]. For b<1/21 add pairs u,2u for U_2 with nu_2(u)=2 in (4b,L/2]. For b<1/45 also use U_4 with even
+      nu_2(u)>=4 in (8b,L/2]. These pairs have even then odd valuation. All paid slots and hence their reflections are distinct. Reusing a
+      fullness indicator as a condition spends no extra slot.
+    - U_2 has measure (L/2-4b)/8=(1-21b)/48. U_4 adds (L/2-8b)/24=(1-45b)/144, for total (1-27b)/36 when both apply. Each R(u)+R(2u)>=P(u/2)P(u)P(2u).
+      When all tests pass, R(u) pays if [u]=1 and R(2u) pays otherwise. For x=u/2 even the odd numbers q-x,q-2x,q-4x exclude two roots at 3
+      and three at every p>=5 since q is eventually a unit at each fixed prime. CRT gives theta_3=(1/3)^{1_{3 in S}} prod_{p in S,p>=5}(1-3/p).
+      Adjacent pairs similarly give theta. Truncate dyadic valuations and primes first. The reflected-label tail costs O(n sum_{p in S,p>P}1/p)
+      by injectivity and positivity, vanishing in relative density as P grows.
+    status: audited
+    source: Wave 33B blueprint.md Steps 13–19 and blueprint_phase2.md Steps 4–10, Wave 35B cross-audit (712dde6b), audit.py.
+
+  - id: OBJ_W34B_PACK
+    kind: proto_definition
+    status: proved_unaudited
+    symbol: "R_e(x)"
+    definition: "Parity loads of triples in the exact 57-row mixed, ordinary and pure packing at height 9/4."
+    invariants:
+      - "Total load including pure equals 1/2 on each parity and each of 32 bins."
+      - "The integrated minimum of the three doubling costs on I is 27/640."
+    source: "Wave 34B blueprint.md Steps 12–15 and verify.py ROWS"
 
 counterexamples:
   - id: EX_CONSEC
@@ -3880,3 +3981,100 @@ counterexamples:
     kind: point_process
     definition: "On each dyadic numerator shell use random-phase cells whose counts have matching Poisson means and second factorial moments, switching the third moment using a sheared and rescaled chart miss."
     properties: ["Joint doubling symmetry", "Exact conditional products", "Conditional third moments vary after chart miss", "No coverage claim"]
+
+  - id: EX_W31A_SLRC_RANGE5
+    kind: finite_set
+    definition: V={1,2,3,4,5} with shift alpha=(0,46,38,47,72)/94. Wave 31A blueprint.md Step 09; shift taken from Blanco-Criado-Santos arXiv:2603.24784
+      Prop 5.11 and replayed exactly.
+    properties:
+    - L(V;alpha)=15/94=1/6-1/141, and L_shift(V)=15/94 exactly (no touching-tree cover at 15/94-eps).
+    - 'L(V)=1/6 at alpha=0, with top peaks t=1/6,5/6 simple on the pair (1,5): a local but not global deep hole.'
+    - No half-integer shift goes below 1/6.
+  - id: EX_W31A_SLRC_K6
+    kind: finite_family
+    definition: '{1,2,3,4,5,6} with alpha=(0,39,37,51,62,54)/67 and {2,3,4,5,6,8} with alpha=(0,29,17,0,16,22)/30. Wave 31A blueprint.md Step
+      10; shifts from arXiv:2603.24784 Prop 5.12.'
+    properties:
+    - L(V;alpha)=9/67=1/7-4/469 and 2/15=1/7-1/105 respectively.
+    - Both are the exact L_shift by the deep replay (python3 -OB verify.py --deep).
+  - id: EX_W31A_TIGHT_1346
+    kind: finite_set
+    definition: V={1,3,4,6} with shift alpha=(0,19/20,0,1/2). Wave 31A blueprint.md Step 08.
+    properties:
+    - 'L_shift(V)=1/5=1/(k+1) while L(V)=2/7: tight for the shifted bound only.'
+    - With [4] and {1,3,4,7} these are the only gcd-1 4-subsets of [1,9] with L_shift=1/5.
+  - id: EX_W31A_HOLE_124
+    kind: finite_set
+    definition: V={1,2,4} with deep hole alpha=(0,1/7,3/7). Wave 31A blueprint.md Step 16.
+    properties:
+    - L_shift(V)=2/7 exactly, L(V)=1/3, and the minimum over half-integer shifts is 3/10.
+    - The top peak t=1/3 has R={1,4}, F={2}, so Phi_V takes negative values and alpha=0 is not even a local deep hole.
+  - id: EX_W31A_HALF_K6
+    kind: finite_family
+    definition: 'Five 6-sets with a half-integer shift, B = runners started at 1/2: {1,2,3,4,6,9} B={2,3,4,6}; {1,2,3,4,7,9} B={2,3,4}; {1,2,3,4,8,12}
+      B={2,3,4,8}; {1,3,4,5,6,9} B={3,4,5,6}; {2,3,4,5,6,9} B={4,6,9}. Wave 31A blueprint_phase2.md Step 09.'
+    properties:
+    - L(V;alpha)=3/22=1/7-1/154 for each, while L(V)>=2/13>1/7.
+    - These are the only gcd-1 6-subsets of [1,14] with a half-integer shift below 1/7 ([1,26] under --deep), and each has exactly one failing
+      class.
+    - In the twin gauge {1,2,3,4,6,9} has runner 3 alone at 0 and the other five at 1/2.
+  - id: EX_W31A_HALF_K8
+    kind: finite_family
+    definition: 'Three 8-sets with a half-integer shift: {1,3,4,5,6,7,9,11} B={3,4,5,6,7}; {1,2,3,4,6,8,10,15} B={2,3,4,6,8,10}; {1,2,3,4,8,11,12,16}
+      B={2,3,4,8,16}. Wave 31A blueprint_phase2.md Step 10.'
+    properties:
+    - L(V;alpha)=3/28, 5/46, 1/10 respectively, all below 1/9, while L(V)=2/15, 1/6, 1/5.
+    - The first is the only gcd-1 8-subset of [1,13] that fails; the three are the only ones in [1,16] under --deep.
+  - id: EX_W31A_TORSION_WITNESSES
+    kind: finite_family
+    definition: '[5] with alpha=(0,8,9,7,2)/17, [6] with alpha=(0,6,5,6,7,4)/15, {2,3,4,5,6,8} with alpha=(0,9,7,8,8,4)/17. Wave 31A blueprint_phase2.md
+      Step 12.'
+    properties:
+    - L(V;alpha)=11/68<1/6, 23/165<1/7, 26/187<1/7 respectively.
+    - 'No shift of smaller denominator goes below 1/(k+1): exhaustive for m<17, m<15, m<17.'
+  - id: EX_W31A_CHARACTER_12
+    kind: finite_set
+    definition: V={1,2}, alpha=0, sigma=(1,1). Lambda_v=Z(2,-1) and its odd coset is the odd multiples of (2,-1). Wave 31A blueprint_phase2.md
+      Step 03.
+    properties:
+    - The K_v-gauge of (2,-1) is 10/3, but 1-2L(V)=1/3.
+    - The correct coset is pi((1,1)/2)+pi(Z^2), with minimum 1/3 at n=(1,1).
+  - id: EX_W33B_SUBHALF_CLOSED
+    kind: finite_family
+    definition: 'Sub-1/2 odd prime sets closed with local S-detection (no SIX hypothesis): at C = 9/4, {3,5,13} (32/65) and {5..23} (331776/676039)
+      (all r >= 39/80); at C = 19/9, {3,5,7} (16/35), {3,5,11} (16/33), {3,7,11,13} (480/1001), {3,7,11,13,17}, and all r >= 11/25 and also
+      {5..41} by 2r+theta>1; at C = 41/20, {3,5,7,11} (32/77); at C = 43/21, all r >= 21/50; at C = 2 + 1/51, {3,5,7,11,13}; at C = 2 + 1/255,
+      {3..41}; and at C(r) = 2 + 125r^4/(2048+2625r^4), all S with prod(1-1/p) >= r. Under THM_SIX_CONTACT''s exact c mod 12 rough-persistence
+      hypothesis (NOT automatic for Z_2 x prod Z_p when p>=5 in S), C = 9/4 closes all r >= 36/125. Wave 33B blueprint.md Steps 18-19, blueprint_phase2.md
+      Steps 1-10.'
+    properties:
+    - 'C = 9/4 (no SIX): {3,5,13} has 12r + theta = 79/13 > 6.'
+    - 'C = 19/9 (no SIX): {3,5,7} has 2r + theta = 37/35 > 1.'
+    - 'C = 41/20 (no SIX): {3,5,7,11} has b* = 3/59 > 1/20 and 4r + 3theta = 155/77 > 2.'
+  - id: EX_W33B_R_STAR_SURVIVORS
+    kind: finite_family
+    definition: Binary relaxation only, b=1/4, a=1/3, L=7/12. For M=165,105 take q_L=1 and q_R=-1 modulo M. In addition to the reduced R prices
+      of OBJ_W33B_UNCLAMPED_R, impose the formal left budget charging [m] for odd m<a and [v]P(v) for even v<=L since 1_U(q_L+v)=P(v). Wave
+      33B Step 20, corrected Wave 35B joint.py.
+    properties:
+    - Minimize the pair (right,left) lexicographically per odd core and residue, with adjacent bits summing to >=1. Split (b/2^14,L] at all
+      dyadic halves of a,b,2b,L. For each next bit keep the least cumulative pair for that bit over compatible predecessors. Multiply each
+      cell sum over residues by width/(2M). On (b/2^(k+1),b/2^k] for k>=14 fill ones, costing <=k+3 per core, total <=9/65536 per component.
+    - Subtract (b(1-r)/2,a/2). Including that tail upper bound gives componentwise gaps <=(-3731/21626880,-1067243/14417920) at M=165 and <=(-1997/393216,-2109193/27525120)
+      at M=105, per n. A negative weighted sum alone would not suffice.
+    - Without SIX the exact right minima per bn are -1/990 and -13/630. With only the indicated SIX bands and S={3..43}, the right minimum
+      per bn is (90r+3theta-26)/270<0. No full-frame or actual-cover realization is claimed.
+  - id: EX_W33B_SIX_MOD12_OBSTRUCTION
+    kind: finite_set
+    definition: Residue class 25 mod 60 (i.e. 1 mod 12 and 0 mod 5) for Z_2 x Z_3 x Z_5. Wave 33B blueprint_phase2.md Step 1.
+    properties:
+    - gcd(25, 12) = 1, so 25 mod 60 lies inside a unit class mod 12.
+    - 5 | 25 forces rho(u) <= 4/5 on every element of 25 + 60Z, so omissions supported on 5Z_5 inside 1 mod 12 do NOT persist at rho > 1 -
+      eps.
+
+  - id: EX_W34B_PARITY
+    kind: profinite_function
+    definition: "On (0,2) take 1/4 at odd marks and 3/4 at even marks, zero elsewhere, with capped individual sums for fused rays."
+    properties:
+      - "Mass one. Passes the two numerical disjunctions, linear Q/D/L and scalar midpoint inequality at every height 2<C<=9/4."
+      - "Fails the four-ray inverse and right saturation. No actual Case 1 realization."

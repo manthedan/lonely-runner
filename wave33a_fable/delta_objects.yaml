@@ -1,0 +1,49 @@
+# Wave 33A delta. Merge the two lists into the matching sections of native/objects.yaml.
+objects:
+  - id: OBJ_W33A_MARKED_WORD_TEST
+    kind: proto_definition
+    symbol: "T_n^l(j_1,j_2)"
+    definition: "Two-length analogue of OBJ_STATIONARY_WORD_LP at even resolution n. Cells of size 1/n; unit intervals cover n cells and long intervals l*n cells (l*n even). A law on words of counts (U_i,D_i) passes if cell means are at most j_1/n^2 and j_2/n^2, ordered factorial pair expectations are at most the products of means, and every grid point g has a unit point in cells [g-n/2,g+n/2-1] or a long point in cells [g-ln/2,g+ln/2-1]. Cost (j_1+l j_2)/n."
+    invariants:
+      - "A stationary marked covering process with lengths {1,l} and intensities at most (j_1/n,j_2/n) passes on every window, so failure excludes the whole lower-left box of intensities."
+      - "Failure is certified by a nonnegative linear plus pair form; three symbols {0,U,D} per cell suffice because a D window contains the U window of the same cell."
+      - "At n=4 the threshold cost is 6 = j_4 for l=2 and l=3, and at least 11/2 for l=3/2, where the equal-length test on the same half-integer grid also has threshold 11/2."
+    status: proved_unaudited
+    source: "Wave 33A wave33a_fable/blueprint.md Steps 05-06; verify.py min_marked, s3_two_length"
+
+  - id: OBJ_W33A_NN_BATHTUB
+    kind: proto_definition
+    symbol: "b_n"
+    definition: "Lattice nearest-neighbour bathtub: the least p such that a law on gaps in {1,...,n} with every point mass at most p has mean at least 1/p. b_n is the least integer j with p=j/n^2 admissible."
+    invariants:
+      - "b_n = floor(3n/2) = j_n for n=2,...,8."
+      - "n times the real threshold tends to 3/2, the continuum bathtub with gap law uniform on [1/3,1]."
+    status: proved_unaudited
+    source: "Wave 33A wave33a_fable/blueprint.md Step 04; verify.py bathtub_ok"
+
+  - id: OBJ_W33A_UNIFORM_LADDER
+    kind: proto_definition
+    symbol: "T_k, D_k"
+    definition: "The configuration forced by saturating the first-moment bathtub: the k-th neighbour distance T_k is uniform on the k-th slot, [(2k-1)/3,(2k+1)/3] for covering at intensity 3/2 and [2k-1,2k+1] for packing with hard core 1 at intensity 1/2. D_k = x_k - k E T_1."
+    invariants:
+      - "Slots tile, so the pair density equals the intensity product beyond the first slot."
+      - "All pairwise differences D_j - D_i share one uniform law, whose characteristic function sin(x)/x is -2/(3 pi) at x = 3 pi/2; six points violate Gram positivity."
+      - "Not realizable. Variable lengths force the same ladder on the cores (l-L)_+."
+    status: proved_unaudited
+    source: "Wave 33A wave33a_fable/blueprint.md Steps 11-12; verify.py s4_ladder"
+
+counterexamples:
+  - id: EX_W33A_SUBDIVISION_ATOM
+    kind: explicit_process
+    definition: "Independent Bernoulli(p) parents at the even cells of Z, each replaced by two children in its two cells, with a uniform phase. The parents have pair expectation exactly p^2."
+    properties:
+      - "Child intensity p per cell and lag-1 pair expectation (p+p^2)/2 > p^2: ratio 3/2 at p=1/2."
+      - "In the continuum, cutting a length-L interval into k pieces puts an atom of the pair measure at displacement L/k, which no product bound allows."
+      - "Jitter wide enough to remove the atom is comparable to the piece spacing and forfeits coverage unless the pieces are lengthened."
+
+  - id: EX_W33A_SCALE_MIXTURE
+    kind: explicit_process
+    definition: "With probability w use a product-saturated process carrying mark a, otherwise an independent process carrying other marks (for instance a rescaled copy)."
+    properties:
+      - "Mark a has intensity w lambda and pair density w lambda^2, so g_2 = 1/w > 1: ratio 2 at w=1/2."
+      - "The pair bound is convex only at fixed marked intensity, so scale or mark mixtures are never admissible at saturated displacements."

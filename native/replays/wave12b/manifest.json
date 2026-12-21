@@ -13,7 +13,7 @@
     "OPEN_W12B_HIGHER_DEGREE"
   ],
   "files": {
-    "blueprint.md": "c94e467424019a06dbf27cbff8c2c86879c1486d8d69d697a5d55ca088b05499",
+    "blueprint.md": "80bfed9ed00988eedc1c5871684edc5c788bb5a05a1ac39f7862690a5e652ec1",
     "delta_claims.jsonl": "7fccdfa859f7ce93fbf6d8d33f443c6a4d375d5621c4c0c957eb3661026bef23",
     "delta_objects.yaml": "efaeccda954ca397ec7b5e0021e3a166a57384a4c597504e5e82844bea0cfc8f",
     "reproduce.sh": "5c0627bbebd057997f876e7124e53675987425b932555b46a0bd50c2a680c4ff",

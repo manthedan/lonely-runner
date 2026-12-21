@@ -72,7 +72,7 @@ The prime pointwise case (Step 07) is the classical pre-jump lemma (Bohman-Holzm
 - Step 31 [uses 06]: tight sets (L=1/(k+1)): if L(V_div(p))>1/(k+1) and p<(k+1)/2 and r>=1 then r>=p.
   Use d'=min(L(V_div(p)),1/(2p))>1/(k+1). Equality r=p at [4], p=2.
 - Step 32: against THM_PRIME_FIBERS (near-extremal V: each fixed h divides >>_h n/log n speeds) the window is
-  c_h k/log k <= d_V(h) <= k-h. It contains d_[k](h)=floor(k/h), so the squeeze cannot close on its own.
+  c_h k/log k <= d_V(h) <= k-h. It contains `d_[k](h)=floor(k/h)`, so the squeeze cannot close on its own.
 
 ## Profile table at d=1/(k+1) (verify.py check_named)
 | set | lift moduli with Delta_m>0 | verdict |

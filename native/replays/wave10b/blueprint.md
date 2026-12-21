@@ -2,7 +2,7 @@
 
 Target: `/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-e9570922/` (`report.md`, `verify.py`, `structural.py`, `reproduce.sh`, `results.txt`).
 Protocol: `PROTOCOL.md` (zero decimal-grinding, barrier-first, oracle-first, compressed proof DAGs, exact `Fraction`/`int` checks).
-External reference checked: Regev–Stephens-Davidowitz, *A reverse Minkowski theorem*, *Annals of Mathematics* 199 (2024), 1–49 (arXiv:1611.05979), Theorem 1.2: $\det(\mathcal L')\ge 1\ \forall \mathcal L'\subseteq\mathcal L\implies \sum_{y\in\mathcal L}e^{-\pi t_d^2\|y\|_2^2}\le 3/2$ with $t_d=10(\log d+2)$ ($\log = \ln$).
+External reference checked: Regev–Stephens-Davidowitz, *A reverse Minkowski theorem*, *Annals of Mathematics* 199 (2024), 1–49 (arXiv:1611.05979), Theorem 1.2: $`\det(\mathcal L')\ge 1\ \forall \mathcal L'\subseteq\mathcal L\implies \sum_{y\in\mathcal L}e^{-\pi t_d^2\|y\|_2^2}\le 3/2`$ with $`t_d=10(\log d+2)`$ ($`\log = \ln`$).
 
 ---
 
@@ -78,7 +78,7 @@ External reference checked: Regev–Stephens-Davidowitz, *A reverse Minkowski th
 ---
 
 ## 3. Files & Verification
-- [blueprint.md](file:///home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-76b9272f/blueprint.md)
-- [delta_claims.jsonl](file:///home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-76b9272f/delta_claims.jsonl)
-- [delta_objects.yaml](file:///home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-76b9272f/delta_objects.yaml)
-- [reproduce.sh](file:///home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-76b9272f/reproduce.sh)
+- `file:///home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-76b9272f/blueprint.md`
+- [delta_claims.jsonl](delta_claims.jsonl)
+- [delta_objects.yaml](delta_objects.yaml)
+- [reproduce.sh](reproduce.sh)

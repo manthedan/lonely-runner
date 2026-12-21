@@ -3,13 +3,13 @@
   "source_origin": "research-index@c9a78439",
   "claim_ids": [],
   "files": {
-    "FRONTIER_INDEX.md": "ed45223ea94469d9e13f04d137fd7a0e40dcfa15b05945844952a78595796a54",
+    "FRONTIER_INDEX.md": "946790fa77278bd43e176d5958ef0baf7c5b8f2a08fc5cd7d85ebf90523be499",
     "fable_ideas_2026_12_20.md": "dacc0edce29c07b08ad7d37253b61eb2f6ea85f460b9570733f187f38db78c63",
     "fable_wave4_strike.md": "a7d588045a3efcd46addb482097de33abdd4aa4e3e4349441d110a47f36e9814",
     "fable_wave5_strike.md": "64b6fe2b536d881244dcd62b9d3cb0200445cf720a5e3e611190a0a881ce0f36",
     "fable_wave6_strike.md": "74dbc7793e31bd6888553ee6af9a89d2fd96ac41fe5db948aebf974cf70da69a",
-    "fable_wave8_strike.md": "f6e4efbdf24987bc827688b8bc3813ddd8312bf3006a1c91b752c2b28cd455f1",
-    "helium_ideas_2026_12_20.md": "e7c6e8fb3c5ac75897fcaf2f5501bad704d29c83e1e1c77cf36ef48ccac19dc2"
+    "fable_wave8_strike.md": "d56533b7c9f90f43a9ce5777c99598b28787757a3ffbcdc2fd6e356dbf27de4f",
+    "helium_ideas_2026_12_20.md": "1207adedf2d880207c543e4210888d53d3e93019431d0c617d4bef3c276122e6"
   },
   "notes": "Lightweight Fable/Helium strike and idea notes from origin/research-index"
 }

@@ -1,7 +1,7 @@
 # Wave 10A Phase 2 Blueprint — Case 1 Strike Below `12/5` (`C = 7/3`)
 
 Target: close Case 1 (`T = empty`) up to `C = 7/3` (or `sqrt(6)`, `5/2`) using `THM_THREE_SET_BELOW_5_2`, `THM_TWO_SIDED_DGRID_STRICT`, Band 1 low, Band 2 blocked — OR emit `EX_CASE1_3SET_SURVIVOR` + `BARRIER`.
-Verification: [verify_phase2.py](/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-ca28f981/verify_phase2.py), [reproduce.sh](/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-ca28f981/reproduce.sh). Zero binary floats, zero partial-bin substitutions (`EX_239_240` rule).
+Verification: [verify_phase2.py](verify_phase2.py), [reproduce.sh](reproduce.sh). Zero binary floats, zero partial-bin substitutions (`EX_239_240` rule).
 
 ## 0. Honest Outcome (Barrier-First Gate)
 - **Full Case-1 closure at `C = 7/3`:** **NOT YET CLOSED.** Exact remaining regime: `mu(S_1) > 0`, `mu(B) > 0`, `0 < b_* < 2 - eps_0`, where `S_1 = {f = 1} \ P_sat`, `B = {f < 1/2}`, `b_* = ess sup {x in (0, 2-eps_0) : mu_G({r : f(x,r) < 1/2}) > 0}`.

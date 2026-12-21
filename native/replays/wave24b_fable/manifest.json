@@ -14,7 +14,7 @@
     "OPEN_W24B_NEGATIVE_CORRELATION"
   ],
   "files": {
-    "blueprint.md": "c398d04343b8e3f5a1d2f624a9e1ccad2959083fad2edece6392c574ff3f74df",
+    "blueprint.md": "35805de89f15eef0152667ddcb284148e0ca23e16cd7c5546888ed948801d018",
     "delta_claims.jsonl": "ed7cd7efdd26471097b33656c1f130acd6f246296d5da1bf8c3560c425340b94",
     "delta_objects.yaml": "0fa375c7982fd6141867903c731c184a8664d4c38b8c755ba084cef94c0f8164",
     "reproduce.sh": "071148fc3efefb7e12ee69f8eef1bacef6529749ffda830fedd3bd7cbb6aa373",

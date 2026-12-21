@@ -1,0 +1,17 @@
+{
+  "wave_id": "research_index_originals",
+  "source_origin": "research-index@c9a78439",
+  "claim_ids": [],
+  "files": {
+    "FRONTIER_INDEX.md.txt": "ed45223ea94469d9e13f04d137fd7a0e40dcfa15b05945844952a78595796a54",
+    "fable_wave8_strike.md.txt": "f6e4efbdf24987bc827688b8bc3813ddd8312bf3006a1c91b752c2b28cd455f1",
+    "helium_ideas_2026_12_20.md.txt": "e7c6e8fb3c5ac75897fcaf2f5501bad704d29c83e1e1c77cf36ef48ccac19dc2",
+    "native/PROTOCOL.md.txt": "6d05e3cbe29ba77471fecdf2d7d8749b3003d0fe09fd38869dc3f4236d6d72cb",
+    "native/claims.jsonl.txt": "c371f442d1e646a41f114e07eb04bd0f274c8bba066e78461ba2de0edbde21fe",
+    "native/objects.yaml.txt": "817aa46c1b581a5658cfbe0ab228aa6fa740756d25a61cac22c527e050bc134f",
+    "native/oracle.py.txt": "741b45169f61346d3a775f0bef75bff79af0796b38b062d677b2021f43a8c79f",
+    "native/query_graph.py.txt": "a9d5cd876e1786d83f52fe5006bb3e0f695d1b82e553cfab439a12807ceec3ff",
+    "wave24b_fable/blueprint.md.txt": "c398d04343b8e3f5a1d2f624a9e1ccad2959083fad2edece6392c574ff3f74df"
+  },
+  "notes": "Byte-exact originals for files superseded or reformatted in main. Strip .txt for the original path. Other files are unchanged in research_index_notes or the corresponding wave directory."
+}

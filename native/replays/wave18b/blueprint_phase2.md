@@ -1,6 +1,6 @@
 # Wave 18B Phase 2 · Full `Q=2` (`e_0≥e_1`) & All-`2^k` Wide-Strip Closure (`2<C≤5/2`)
 Base pin: `bc1375f08f687eba5dcb7d2b2ef4d565bf953ad7` (`base_native_bc1375f0/`: 221 claims, 136 objects/counterexamples; Wave 17A present as `PROVED_UNAUDITED`).
-Phase 1 (`blueprint.md`) kept intact. All Phase 2 assertions run in [verify_phase2.py](/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-2c161c73/verify_phase2.py) via [reproduce.sh](/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-2c161c73/reproduce.sh) under `python3 -OB` with zero binary floats.
+Phase 1 (`blueprint.md`) kept intact. All Phase 2 assertions run in [verify_phase2.py](verify_phase2.py) via [reproduce.sh](reproduce.sh) under `python3 -OB` with zero binary floats.
 
 ## 1. Theorem W18B-4 — Closing the Last `e_0≥e_1` Gap `e∈(3/8,1/2)` for `Q=2` (`THM_W18B_Q2_ALL_E0_GE_E1_5_2`)
 Step 1 [uses `THM_W18B_Q2_EQUAL_STRIP_5_2`, `THM_W18B_FINITE_COND_CRT_LIFT`]: Fix `2<C≤5/2`, `Q=2` profile `f=(f_0,f_1):[0,C]→[0,1]^2` extended by zero to `5/2`, `M=(M_0+M_1)/2≤1` (`M_0+M_1≤2`), obeying Band 0, primitive Band 1, `THM_W17_DIFFERENCE_STAR`, and HW at `b=1`. Assume `f_1=1` a.e. on `(2−ε,2+ε)` (`0<ε<1/2`), `e_i=sup{s∈[0,2]:f_i=1 a.e. on (2−s,2)}`, `e_0≥e_1≥ε>0`. By `THM_W18B_Q2_EQUAL_STRIP_5_2`, only `e:=e_1∈(3/8,1/2)` remains; set `t=2−e∈(3/2,13/8)`.

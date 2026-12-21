@@ -1,4 +1,4 @@
-# Wave 8C strike report: `gain71` ceiling analysis and the finite-$N$ Case 1 attack
+# Wave 8C strike report: `gain71` ceiling analysis and the finite-$`N`$ Case 1 attack
 
 Claude Fable 5.2 (`xhigh`), 2026-12-21. Single new file; no existing workspace file was modified. All scripts were run from a session scratch directory and are reproduced verbatim in Appendix S; their raw outputs are in Appendix R.
 
@@ -14,271 +14,301 @@ Claude Fable 5.2 (`xhigh`), 2026-12-21. Single new file; no existing workspace f
 
 ## 0. Executive summary
 
-**Neither target was closed.** `gain71`'s $0.5355/k$ for all $V$ is not improved, and there is no general proof of the Case-1 contradiction below $3N$. What this wave delivers is a set of exact structural results that explain *why* the two requested mechanisms stall, exact finite-$N$ Case-1 contradictions for $N \le 60$, and the explicit witnesses asked for.
+**Neither target was closed.** `gain71`'s $`0.5355/k`$ for all $`V`$ is not improved, and there is no general proof of the Case-1 contradiction below $`3N`$. What this wave delivers is a set of exact structural results that explain *why* the two requested mechanisms stall, exact finite-$`N`$ Case-1 contradictions for $`N \le 60`$, and the explicit witnesses asked for.
 
-### Target B (Case 1 below $3N$)
+### Target B (Case 1 below $`3N`$)
 
 | # | Result | Status |
 |---|---|---|
-| B1 | Hitting-set reformulation: "no strict witness of denominator $\le D$" $\iff$ $V$ meets every band set $B(M,s)$ | PROVED |
-| B2.1 | Explicit witnesses killing the `f_KILL` lift $V_{\rm KILL}(N,C)$: a Band-1-low family and a Band-2-blocked family, each of size $\asymp N^2$ | PROVED for the explicit set defined here (171,907 instances checked); identification with 7C's `f_KILL` is RECONSTRUCTED |
-| B2.2 | $V_6''(N)$ is killed by the single explicit Band-2-blocked witness $s=3$, $M=2N+4$, for every $N\equiv0 \pmod 3$, $N\ge6$; it has **no** witness in Bands 0 and 1 for $N=24,48,96$ | PROVED (witness; 999 values re-checked) / EXACT (census) |
-| B2.3 | Census for odds $<2N$, $W_{32}$, $E_{12a}$ | EXACT |
-| B3 | Single-modulus identities: Band 1 $K(M)=\varphi(M)-2h_M$; Band 2, odd $M$: $K(M)=\varphi(M)-4h_M+2e_M$ (the doubling identity) | PROVED (4,788 exact checks, 0 mismatches) |
-| B4 | **LP-ghost obstruction**: the fractional relaxation of the Case-1 hitting problem has value $\le N-\tfrac12$; exact values $47/5,\ 51/4,\ 16$ at $N=12,16,20$ (integer optimum $N-1$). No weighted witness count can prove $\lvert V\rvert\ge N$ | PROVED (bound) + EXACT (values) |
-| B5 | **Finite Case-1 contradiction**: for $N\in\{16,20,\dots,48\}$ and $H\in\{2N-1,\lfloor 5N/2\rfloor\}$, every $V\subset[1,H]$ with $\lvert V\rvert\le N$ containing all primes of $(3N/2,2N)$ has a strict witness of denominator $<3N$. Same with all (or all odd) integers of $(3N/2,2N)$ and a *linear* excess: $\lvert V\rvert\ge N+g$ with $g$ up to $8$ at $N=60$ | EXACT (exhaustive branch and bound; 120 minimizers re-verified; lower bounds cross-checked by an independent solver for $N\le 22$ only) |
-| B6 | A general (all $N$) Case-1 lower bound on $K(V;3N)$ | **NOT ACHIEVED** |
+| B1 | Hitting-set reformulation: "no strict witness of denominator $`\le D`$" $`\iff`$ $`V`$ meets every band set $`B(M,s)`$ | PROVED |
+| B2.1 | Explicit witnesses killing the `f_KILL` lift $`V_{\mathrm{KILL}}(N,C)`$: a Band-1-low family and a Band-2-blocked family, each of size $`\asymp N^2`$ | PROVED for the explicit set defined here (171,907 instances checked); identification with 7C's `f_KILL` is RECONSTRUCTED |
+| B2.2 | $`V_6''(N)`$ is killed by the single explicit Band-2-blocked witness $`s=3`$, $`M=2N+4`$, for every $`N\equiv0 \pmod 3`$, $`N\ge6`$; it has **no** witness in Bands 0 and 1 for $`N=24,48,96`$ | PROVED (witness; 999 values re-checked) / EXACT (census) |
+| B2.3 | Census for odds $`<2N`$, $`W_{32}`$, $`E_{12a}`$ | EXACT |
+| B3 | Single-modulus identities: Band 1 $`K(M)=\varphi(M)-2h_M`$; Band 2, odd $`M`$: $`K(M)=\varphi(M)-4h_M+2e_M`$ (the doubling identity) | PROVED (4,788 exact checks, 0 mismatches) |
+| B4 | **LP-ghost obstruction**: the fractional relaxation of the Case-1 hitting problem has value $`\le N-\tfrac12`$; exact values $`47/5,\ 51/4,\ 16`$ at $`N=12,16,20`$ (integer optimum $`N-1`$). No weighted witness count can prove $`\lvert V\rvert\ge N`$ | PROVED (bound) + EXACT (values) |
+| B5 | **Finite Case-1 contradiction**: for $`N\in\{16,20,\dots,48\}`$ and $`H\in\{2N-1,\lfloor 5N/2\rfloor\}`$, every $`V\subset[1,H]`$ with $`\lvert V\rvert\le N`$ containing all primes of $`(3N/2,2N)`$ has a strict witness of denominator $`<3N`$. Same with all (or all odd) integers of $`(3N/2,2N)`$ and a *linear* excess: $`\lvert V\rvert\ge N+g`$ with $`g`$ up to $`8`$ at $`N=60`$ | EXACT (exhaustive branch and bound; 120 minimizers re-verified; lower bounds cross-checked by an independent solver for $`N\le 22`$ only) |
+| B6 | A general (all $`N`$) Case-1 lower bound on $`K(V;3N)`$ | **NOT ACHIEVED** |
 
 ### Target A (`gain71`)
 
 | # | Result | Status |
 |---|---|---|
-| A1 | Primitive-nesting lemma $\lvert\bigcup_v A_v\rvert\le 2\delta\,k_{\rm eff}(V)$ and its **ceiling**: $k-k_{\rm eff}(V)\le G(V):=\sum_{u<v}\gcd(u,v)/v$. Nesting alone gives nothing when $G(V)=o(k)$ | PROVED |
-| A2 | **Cutoff-level family and exact per-set certificate** of the one-sided ownership scheme: for any cutoff level $m\in(0,\mu]$, $T_p(V;\mu,m)=(\mu-m)+\Phi^{(m)}_p(V;\mu)<1\Rightarrow$ clearance $\mu/(2n)$, with explicit measure bound. The README's scheme is $m=1$ | PROVED by the argument of the `coprime-clearance` README §1 (which states only $m=1$; the generalisation is mine and should be audited) |
-| A3 | Grid-kernel values $K_w(1,1)=1$ and $K_w(p,\tfrac{2}{1+p})=\tfrac{(1+p)^2}{4p}$ exactly. No sup-norm bound on the one-sided kernel can prove any fixed $c>\tfrac12$ for large $n$ | PROVED |
-| A4 | **Explicit ceiling of the exact certificate.** (a) README normalisation $m=1$: fails at $c=0.70$ on $X_{32}$ for all 12 tested $p$ (min $1.0081$). (b) Free cutoff level: $X_{32}$ is rescued ($0.897$), but $Q_{16}$ and $R_{12}$ fail at $c=0.725$ on the whole $6\times8$ grid of $(p,m)$ (min $1.0469$, $1.0370$). Every tested set passes at $c=0.70$ (worst exact value $0.984$) and at $c=0.65$ (worst $0.885$) | EXACT (finite grids in $(p,m)$; not proved for all real $(p,m)$) |
-| A5 | Harmonic (GCD-sum) form of the coprime theorem: the near-pair term is bounded by $(1+1/p)\,D\sum_{v<u,\ (1+p)Du\ge\gcd}\gcd(v,u)/u$ | PROVED from the README's §4 truncated estimate (normalisation $m=1$) |
-| A6 | Any all-$V$ theorem beating $0.5355/k$ | **NOT ACHIEVED** |
+| A1 | Primitive-nesting lemma $`\lvert\bigcup_v A_v\rvert\le 2\delta\,k_{\mathrm{eff}}(V)`$ and its **ceiling**: $`k-k_{\mathrm{eff}}(V)\le G(V):=\sum_{u<v}\gcd(u,v)/v`$. Nesting alone gives nothing when $`G(V)=o(k)`$ | PROVED |
+| A2 | **Cutoff-level family and exact per-set certificate** of the one-sided ownership scheme: for any cutoff level $`m\in(0,\mu]`$, $`T_p(V;\mu,m)=(\mu-m)+\Phi^{(m)}_p(V;\mu)<1\Rightarrow`$ clearance $`\mu/(2n)`$, with explicit measure bound. The README's scheme is $`m=1`$ | PROVED by the argument of the `coprime-clearance` README §1 (which states only $`m=1`$; the generalisation is mine and should be audited) |
+| A3 | Grid-kernel values $`K_w(1,1)=1`$ and $`K_w(p,\tfrac{2}{1+p})=\tfrac{(1+p)^2}{4p}`$ exactly. No sup-norm bound on the one-sided kernel can prove any fixed $`c>\tfrac12`$ for large $`n`$ | PROVED |
+| A4 | **Explicit ceiling of the exact certificate.** (a) README normalisation $`m=1`$: fails at $`c=0.70`$ on $`X_{32}`$ for all 12 tested $`p`$ (min $`1.0081`$). (b) Free cutoff level: $`X_{32}`$ is rescued ($`0.897`$), but $`Q_{16}`$ and $`R_{12}`$ fail at $`c=0.725`$ on the whole $`6\times8`$ grid of $`(p,m)`$ (min $`1.0469`$, $`1.0370`$). Every tested set passes at $`c=0.70`$ (worst exact value $`0.984`$) and at $`c=0.65`$ (worst $`0.885`$) | EXACT (finite grids in $`(p,m)`$; not proved for all real $`(p,m)`$) |
+| A5 | Harmonic (GCD-sum) form of the coprime theorem: the near-pair term is bounded by $`(1+1/p)\,D\sum_{v<u,\ (1+p)Du\ge\gcd}\gcd(v,u)/u`$ | PROVED from the README's §4 truncated estimate (normalisation $`m=1`$) |
+| A6 | Any all-$`V`$ theorem beating $`0.5355/k`$ | **NOT ACHIEVED** |
 
 ### Falsified or obstructed paths
 
-1. **Weighted / first-moment / LP-dual arguments for Case 1** are dead: Theorem B4. The LP optimum is about $0.8N$, and even with the odd numbers of $(3N/2,2N)$ forced at $N=16$ it is $109/7<16$.
-2. **Single-modulus counting** (collision identity, doubling identity) has ghost baselines $N/2$ and $3N/4$; only free primes just below $2N$ give $N-1$, and Case 1 blocks exactly those.
-3. **"$K\equiv0$ below $3N$ characterises covers"** is false at height $3N-1$: e.g. $\{5,11,13,14,16,18,23\}$ at $N=8$ has no witness below $3N$ but $p_N\approx 7.5\cdot10^{-2}$.
-4. **$k_{\rm eff}$ nesting as a universal gain** is dead on GCD-sparse sets (Theorem A1), and **the exact one-sided certificate as a route to $3/4$ for all $V$** is dead at $c=0.725$ on explicit small sets even with the cutoff level optimised (A4). I found no way to glue the two arguments. *Correction recorded for the audit trail:* my first reading during this wave was that the scheme already fails at $c=0.70$ on three-cluster sets. That holds only for the README's normalisation $m=1$; freeing the cutoff level rescues those sets (A4.3).
+1. **Weighted / first-moment / LP-dual arguments for Case 1** are dead: Theorem B4. The LP optimum is about $`0.8N`$, and even with the odd numbers of $`(3N/2,2N)`$ forced at $`N=16`$ it is $`109/7<16`$.
+2. **Single-modulus counting** (collision identity, doubling identity) has ghost baselines $`N/2`$ and $`3N/4`$; only free primes just below $`2N`$ give $`N-1`$, and Case 1 blocks exactly those.
+3. **"$`K\equiv0`$ below $`3N`$ characterises covers"** is false at height $`3N-1`$: e.g. $`\{5,11,13,14,16,18,23\}`$ at $`N=8`$ has no witness below $`3N`$ but $`p_N\approx 7.5\cdot10^{-2}`$.
+4. **$`k_{\mathrm{eff}}`$ nesting as a universal gain** is dead on GCD-sparse sets (Theorem A1), and **the exact one-sided certificate as a route to $`3/4`$ for all $`V`$** is dead at $`c=0.725`$ on explicit small sets even with the cutoff level optimised (A4). I found no way to glue the two arguments. *Correction recorded for the audit trail:* my first reading during this wave was that the scheme already fails at $`c=0.70`$ on three-cluster sets. That holds only for the README's normalisation $`m=1`$; freeing the cutoff level rescues those sets (A4.3).
 5. **Sup-norm kernel bounds for the one-sided scheme** cannot work at all (A3); a distributional bound over pairs is required, which is what `gain71`'s profile/entropy machinery does.
 
 ### Verification counts
 
 - Band law vs definition: 10,584 + 4,788 = **15,372** checks, 0 mismatches.
-- Doubling identity: **4,788** random $(V,N,M)$ instances, 0 mismatches.
-- Explicit `f_KILL`-lift witness families: **171,907** $(M,s)$ instances, 0 failures. $V_6''$ witness: **999** values of $N$.
-- Exact minimum hitting sets: **120** solver rows (all with $H\le127$), every reported minimizer independently re-verified ($K(M)=0$ for all $M<3N$, forced set contained, size as claimed), 0 bad.
-- Solver cross-validation: brute force over all subsets for $N=5,6,7,8$ (4/4 agree) and an independent Python iterative-deepening solver (30/30 rows agree, even $N$ from 8 to 22).
-- LP: exact primal = dual rational certificates at $N=12,16,20$ and for the forced instance at $N=16$; rational brackets of width $<0.005$ at $N=24,28$.
-- Pair functional $\Phi$: **984** exact `Fraction` evaluations (in the 394 of them where both were computed, the README-faithful count and the periodic upper bound agree to all printed digits).
+- Doubling identity: **4,788** random $`(V,N,M)`$ instances, 0 mismatches.
+- Explicit `f_KILL`-lift witness families: **171,907** $`(M,s)`$ instances, 0 failures. $`V_6''`$ witness: **999** values of $`N`$.
+- Exact minimum hitting sets: **120** solver rows (all with $`H\le127`$), every reported minimizer independently re-verified ($`K(M)=0`$ for all $`M<3N`$, forced set contained, size as claimed), 0 bad.
+- Solver cross-validation: brute force over all subsets for $`N=5,6,7,8`$ (4/4 agree) and an independent Python iterative-deepening solver (30/30 rows agree, even $`N`$ from 8 to 22).
+- LP: exact primal = dual rational certificates at $`N=12,16,20`$ and for the forced instance at $`N=16`$; rational brackets of width $`<0.005`$ at $`N=24,28`$.
+- Pair functional $`\Phi`$: **984** exact `Fraction` evaluations (in the 394 of them where both were computed, the README-faithful count and the periodic upper bound agree to all printed digits).
 
 ---
 
-# Part B. The finite-$N$ attack on Case 1
+# Part B. The finite-$`N`$ attack on Case 1
 
 ## B0. Conventions and the band law
 
-$N\ge3$ is an integer, $V$ a finite set of positive integers, $H\ge\max V$. A reduced fraction $b/M$ is a **strict witness** for $(V,N)$ if $N\cdot\operatorname{dist}(bv,M\mathbb Z)>M$ for every $v\in V$, that is $\lVert vb/M\rVert>1/N$. $K(M)=K_N(V;M)$ is the number of strict witnesses with denominator $M$ ($b$ running over $(\mathbb Z/M)^\times$). $p_N(V)$ is the measure of $\{t\in[0,1):\lVert vt\rVert\ge 1/N\ \forall v\}$.
+$`N\ge3`$ is an integer, $`V`$ a finite set of positive integers, $`H\ge\max V`$. A reduced fraction $`b/M`$ is a **strict witness** for $`(V,N)`$ if $`N\cdot\operatorname{dist}(bv,M\mathbb Z)>M`$ for every $`v\in V`$, that is $`\lVert vb/M\rVert>1/N`$. $`K(M)=K_N(V;M)`$ is the number of strict witnesses with denominator $`M`$ ($`b`$ running over $`(\mathbb Z/M)^\times`$). $`p_N(V)`$ is the measure of $`\{t\in[0,1):\lVert vt\rVert\ge 1/N\ \forall v\}`$.
 
-**Band law (Wave 5B, Theorem 1; restated with proof).** Let $\kappa=\lfloor M/N\rfloor$ and $s\equiv b^{-1}\pmod M$. Then $b/M$ is a strict witness iff $V\cap(js+M\mathbb Z)=\emptyset$ for every integer $\lvert j\rvert\le\kappa$.
+**Band law (Wave 5B, Theorem 1; restated with proof).** Let $`\kappa=\lfloor M/N\rfloor`$ and $`s\equiv b^{-1}\pmod M`$. Then $`b/M`$ is a strict witness iff $`V\cap(js+M\mathbb Z)=\emptyset`$ for every integer $`\lvert j\rvert\le\kappa`$.
 
-*Proof.* For an integer $x$, $\operatorname{dist}(x,M\mathbb Z)\le M/N$ iff $x\equiv j\pmod M$ for some integer $\lvert j\rvert\le M/N$, i.e. $\lvert j\rvert\le\kappa$. Apply this to $x=bv$ and multiply the congruence $bv\equiv j$ by $s$. $\square$
+*Proof.* For an integer $`x`$, $`\operatorname{dist}(x,M\mathbb Z)\le M/N`$ iff $`x\equiv j\pmod M`$ for some integer $`\lvert j\rvert\le M/N`$, i.e. $`\lvert j\rvert\le\kappa`$. Apply this to $`x=bv`$ and multiply the congruence $`bv\equiv j`$ by $`s`$. $`\square`$
 
-Call such an $s$ a **witness unit**. The number of witness units equals $K(M)$. Bands: Band $\kappa$ is $\kappa N\le M<(\kappa+1)N$. A modulus is **free** if $M>H$ and **blocked** if $M\le H$. Following Waves 6C/7C, with $C=H/N$: Band 1 low is $N\le M\le H/2$, Band 1 high is $H/2<M<2N$, Band 2 blocked is $2N\le M\le H$, Band 2 free is $H<M<3N$.
+Call such an $`s`$ a **witness unit**. The number of witness units equals $`K(M)`$. Bands: Band $`\kappa`$ is $`\kappa N\le M<(\kappa+1)N`$. A modulus is **free** if $`M>H`$ and **blocked** if $`M\le H`$. Following Waves 6C/7C, with $`C=H/N`$: Band 1 low is $`N\le M\le H/2`$, Band 1 high is $`H/2<M<2N`$, Band 2 blocked is $`2N\le M\le H`$, Band 2 free is $`H<M<3N`$.
 
 ## B1. Hitting-set reformulation
 
-For $1\le M$, $s\in(\mathbb Z/M)^\times$ put
-$$B(M,s)=\{v\in[1,H]:\ v\equiv js \pmod M\ \text{for some integer } \lvert j\rvert\le\lfloor M/N\rfloor\}.$$
+For $`1\le M`$, $`s\in(\mathbb Z/M)^\times`$ put
 
-**Theorem B1 [PROVED].** $K_N(V;M)=0$ iff $V\cap B(M,s)\neq\emptyset$ for every unit $s$ mod $M$. Hence $V\subset[1,H]$ has no strict witness with denominator $\le D$ iff $V$ is a hitting set of the family $\mathcal B_N(H,D)=\{B(M,s):M\le D\}$.
+```math
+B(M,s)=\{v\in[1,H]:\ v\equiv js \pmod M\ \text{for some integer } \lvert j\rvert\le\lfloor M/N\rfloor\}.
+```
 
-*Proof.* Immediate from the band law. $\square$
+**Theorem B1 [PROVED].** $`K_N(V;M)=0`$ iff $`V\cap B(M,s)\neq\emptyset`$ for every unit $`s`$ mod $`M`$. Hence $`V\subset[1,H]`$ has no strict witness with denominator $`\le D`$ iff $`V`$ is a hitting set of the family $`\mathcal B_N(H,D)=\{B(M,s):M\le D\}`$.
 
-Define $\tau_N(H,D;R)=\min\{\lvert V\rvert: R\subset V\subset[1,H],\ V \text{ hits } \mathcal B_N(H,D)\}$ and its LP relaxation $\tau^*_N(H,D;R)$ (minimise $\sum_v x_v$ over $x\in[0,1]^{H}$ with $x_v=1$ on $R$ and $\sum_{v\in B}x_v\ge1$ for all $B$). Since $[N-1]=\{1,\dots,N-1\}$ has no strict witness at all (it is the tight instance), $\tau_N(H,D;R)\le N-1+\lvert R\rvert$ always.
+*Proof.* Immediate from the band law. $`\square`$
 
-Case 1 in this language: $R$ is the set of primes (or of units mod $Q$) in $((2-\varepsilon_0)N,2N)$, $D=3N-1$, and the goal is a lower bound $\tau_N(H,3N-1;R)\ge N+1$ (or $\ge(1+c)N$) for $H<3N$.
+Define $`\tau_N(H,D;R)=\min\{\lvert V\rvert: R\subset V\subset[1,H],\ V \text{ hits } \mathcal B_N(H,D)\}`$ and its LP relaxation $`\tau^*_N(H,D;R)`$ (minimise $`\sum_v x_v`$ over $`x\in[0,1]^{H}`$ with $`x_v=1`$ on $`R`$ and $`\sum_{v\in B}x_v\ge1`$ for all $`B`$). Since $`[N-1]=\{1,\dots,N-1\}`$ has no strict witness at all (it is the tight instance), $`\tau_N(H,D;R)\le N-1+\lvert R\rvert`$ always.
+
+Case 1 in this language: $`R`$ is the set of primes (or of units mod $`Q`$) in $`((2-\varepsilon_0)N,2N)`$, $`D=3N-1`$, and the goal is a lower bound $`\tau_N(H,3N-1;R)\ge N+1`$ (or $`\ge(1+c)N`$) for $`H<3N`$.
 
 ## B2. Which exact witnesses kill the benchmark sets
 
 ### B2.0 Census [EXACT]
 
-$K(M)$ was computed by the band law for every $M<3N$. "mod." is the number of moduli in the sub-band with $K>0$, "$\Sigma K$" their total, "first" the smallest such $(M,K)$.
+$`K(M)`$ was computed by the band law for every $`M<3N`$. "mod." is the number of moduli in the sub-band with $`K>0`$, "$`\Sigma K`$" their total, "first" the smallest such $`(M,K)`$.
 
-| Set | $N$ | $\lvert V\rvert$ | $H$ | Band 0 | Band 1 low | Band 1 high | Band 2 blocked | Band 2 free |
+| Set | $`N`$ | $`\lvert V\rvert`$ | $`H`$ | Band 0 | Band 1 low | Band 1 high | Band 2 blocked | Band 2 free |
 |---|---|---|---|---|---|---|---|---|
-| $V_{\rm KILL}$, $C=14/5$ | 240 | 228 | 479 | 2 mod., $\Sigma K=112$, first $(160,64)$ | **96 mod., $\Sigma K=2168$, first $(241,2)$** | none | **188 mod., $\Sigma K=3522$, first $(480,4)$** | 26 mod., $\Sigma K=104$, first $(673,6)$ |
-| $V_{\rm KILL}$, $C=14/5$ | 480 | 459 | 959 | 2, 224 | **192, 9114** | none | **381, 14126** | 51, 252 |
-| $V_{\rm KILL}$, $C=17/6$ | 240 | 226 | 479 | 2, 128 | **100, 2450** | none | **198, 3930** | 21, 82 |
-| $V_6''$ | 24 | 24 | 72 | none | none | none | **17 mod., $\Sigma K=110$, first $(52,2)$** | (empty band) |
-| $V_6''$ | 48 | 48 | 144 | none | none | none | **37, 450, first $(100,2)$** | (empty) |
-| $V_6''$ | 96 | 96 | 288 | none | none | none | **77, 1756, first $(196,2)$** | (empty) |
-| $V_6''\cap[1,3N)$ | 48 | 47 | 138 | none | none | none | 32, 352, first $(100,2)$ | 5, 98, first $(139,34)$ |
-| odds $<2N$ | 48 | 48 | 95 | 23, 227, first $(2,1)$ | (empty) | none | (empty) | 22, 232, first $(101,2)$ |
-| odds $<2N$ without $1$ | 48 | 47 | 95 | 23, 227 | (empty) | none | (empty) | 46, 324, first $(98,2)$ |
-| $W_{32}$ | 32 | 32 | 61 | none | (empty) | 1 mod.: $(63,2)$ | (empty) | 1 mod.: $(91,2)$ |
-| $E_{12a}$ | 12 | 12 | 23 | none | (empty) | none | (empty) | none |
+| $`V_{\mathrm{KILL}}`$, $`C=14/5`$ | 240 | 228 | 479 | 2 mod., $`\Sigma K=112`$, first $`(160,64)`$ | **96 mod., $`\Sigma K=2168`$, first $`(241,2)`$** | none | **188 mod., $`\Sigma K=3522`$, first $`(480,4)`$** | 26 mod., $`\Sigma K=104`$, first $`(673,6)`$ |
+| $`V_{\mathrm{KILL}}`$, $`C=14/5`$ | 480 | 459 | 959 | 2, 224 | **192, 9114** | none | **381, 14126** | 51, 252 |
+| $`V_{\mathrm{KILL}}`$, $`C=17/6`$ | 240 | 226 | 479 | 2, 128 | **100, 2450** | none | **198, 3930** | 21, 82 |
+| $`V_6''`$ | 24 | 24 | 72 | none | none | none | **17 mod., $`\Sigma K=110`$, first $`(52,2)`$** | (empty band) |
+| $`V_6''`$ | 48 | 48 | 144 | none | none | none | **37, 450, first $`(100,2)`$** | (empty) |
+| $`V_6''`$ | 96 | 96 | 288 | none | none | none | **77, 1756, first $`(196,2)`$** | (empty) |
+| $`V_6''\cap[1,3N)`$ | 48 | 47 | 138 | none | none | none | 32, 352, first $`(100,2)`$ | 5, 98, first $`(139,34)`$ |
+| odds $`<2N`$ | 48 | 48 | 95 | 23, 227, first $`(2,1)`$ | (empty) | none | (empty) | 22, 232, first $`(101,2)`$ |
+| odds $`<2N`$ without $`1`$ | 48 | 47 | 95 | 23, 227 | (empty) | none | (empty) | 46, 324, first $`(98,2)`$ |
+| $`W_{32}`$ | 32 | 32 | 61 | none | (empty) | 1 mod.: $`(63,2)`$ | (empty) | 1 mod.: $`(91,2)`$ |
+| $`E_{12a}`$ | 12 | 12 | 23 | none | (empty) | none | (empty) | none |
 
-Here the sub-bands for $V_{\rm KILL}$ are the *model* ones of Wave 7C (Band 1 low $=(1,C/2]$, Band 2 blocked $=[2,C]$, with the model parameter $C$, although the finite lift has $H<2N$), and for the other sets they are defined from the actual $H$. Exact $p_N$: $V_6''(24)$: $\approx7.68\cdot10^{-2}$; $V_6''(48)$: $\approx7.59\cdot10^{-2}$; odds $<96$: $\approx1.115\cdot10^{-1}$; $W_{32}$: $2879/12019968\approx2.40\cdot10^{-4}$; $E_{12a}$: $0$ (exact cover). Full rationals are in Appendix R.
+Here the sub-bands for $`V_{\mathrm{KILL}}`$ are the *model* ones of Wave 7C (Band 1 low $`=(1,C/2]`$, Band 2 blocked $`=[2,C]`$, with the model parameter $`C`$, although the finite lift has $`H<2N`$), and for the other sets they are defined from the actual $`H`$. Exact $`p_N`$: $`V_6''(24)`$: $`\approx7.68\cdot10^{-2}`$; $`V_6''(48)`$: $`\approx7.59\cdot10^{-2}`$; odds $`<96`$: $`\approx1.115\cdot10^{-1}`$; $`W_{32}`$: $`2879/12019968\approx2.40\cdot10^{-4}`$; $`E_{12a}`$: $`0`$ (exact cover). Full rationals are in Appendix R.
 
 Answers to the brief's question, in words:
 
-- **`f_KILL`** is killed by *both* Band 1 low and Band 2 blocked, each with $\asymp N^2$ witnesses ($\Sigma K/N^2\approx0.040$ and $0.061$ at $N=480$). The Band 0 and Band 2 free witnesses in the table are boundary effects of the lift (they grow linearly, not quadratically) and Band 1 high has none, in agreement with Theorem C2(a).
-- **$V_6''$** is killed by Band 2 blocked *only*. Bands 0 and 1 are completely clean.
-- **Odds $<2N$** are killed by Band 0 (the witness $1/2$) and by Band 2 free; Band 1 is clean.
-- **$W_{32}$** has exactly two witness moduli below $3N$: $M=63$ (free, Band 1; witness units $s=8,55$) and $M=91$ (Band 2 free; $s=18,73$).
-- **$E_{12a}$** is an exact cover and has no witness.
+- **`f_KILL`** is killed by *both* Band 1 low and Band 2 blocked, each with $`\asymp N^2`$ witnesses ($`\Sigma K/N^2\approx0.040`$ and $`0.061`$ at $`N=480`$). The Band 0 and Band 2 free witnesses in the table are boundary effects of the lift (they grow linearly, not quadratically) and Band 1 high has none, in agreement with Theorem C2(a).
+- **$`V_6''`$** is killed by Band 2 blocked *only*. Bands 0 and 1 are completely clean.
+- **Odds $`<2N`$** are killed by Band 0 (the witness $`1/2`$) and by Band 2 free; Band 1 is clean.
+- **$`W_{32}`$** has exactly two witness moduli below $`3N`$: $`M=63`$ (free, Band 1; witness units $`s=8,55`$) and $`M=91`$ (Band 2 free; $`s=18,73`$).
+- **$`E_{12a}`$** is an exact cover and has no witness.
 
 ### B2.1 The `f_KILL` lift: explicit witness families
 
-**Definition [RECONSTRUCTED from the Wave 7C thread notes; the 7C report itself was not readable from this machine].** For $8/3<C<3$ let
-$$S_C=\bigcup_{j\ge1}\bigl(4^{-j},2\cdot4^{-j}\bigr)\ \cup\ \bigl(\tfrac23,\tfrac C4\bigr)\ \cup\ \bigl(\tfrac C2,2\bigr),\qquad \lvert S_C\rvert=\tfrac13+\tfrac C4-\tfrac23+2-\tfrac C2=\tfrac{11}{12}+\tfrac{3-C}{4},$$
-which matches the mass in Theorem C2(a). Write $\mathcal D=\bigcup_{j\ge1}(4^{-j},2\cdot4^{-j})\subset(0,\tfrac12)$ and $V_{\rm KILL}(N,C)=\{v\in\mathbb Z_{\ge1}: v/N\in S_C\}$. The two propositions below are statements about this explicit finite set and do not depend on the identification.
+**Definition [RECONSTRUCTED from the Wave 7C thread notes; the 7C report itself was not readable from this machine].** For $`8/3<C<3`$ let
 
-**Proposition B2.1(a) (Band 1 low) [PROVED].** Let $N\ge1$, $8/3<C<3$, $V=V_{\rm KILL}(N,C)$. Let $M$ be an integer with $N<M\le CN/2$ and $s$ an integer with $\gcd(s,M)=1$,
-$$1\le s\le\min\Bigl(\tfrac{CN}2-M,\ 2M-2N,\ M-\tfrac{CN}4\Bigr),\qquad s/N\notin\mathcal D .$$
-Then $s$ is a witness unit modulo $M$, so $\pm s^{-1}/M$ are strict witnesses.
+```math
+S_C=\bigcup_{j\ge1}\bigl(4^{-j},2\cdot4^{-j}\bigr)\ \cup\ \bigl(\tfrac23,\tfrac C4\bigr)\ \cup\ \bigl(\tfrac C2,2\bigr),\qquad \lvert S_C\rvert=\tfrac13+\tfrac C4-\tfrac23+2-\tfrac C2=\tfrac{11}{12}+\tfrac{3-C}{4},
+```
 
-*Proof.* $M<\tfrac32N$, so $\kappa=1$ and we must show $0,s,M-s\notin V \bmod M$. Every $v\in V$ is $<2N<2M$. Elements $v<M$ are their own residues. Elements $v\ge M$ have $v/N\ge M/N>1$, hence $v/N\in(C/2,2)$ because $S_C\cap(1,C/2]=\emptyset$; in particular $v\ne M$ (as $M/N\le C/2$) and the residue is $v-M\in(\tfrac{CN}2-M,\,2N-M)$. So residue $0$ is not hit, and
-$$V\bmod M\ \subset\ \{x<M:\ x/N\in S_C\}\ \cup\ \{x\in\mathbb Z:\ \tfrac{CN}2-M<x<2N-M\}.$$
-*The residue $s$.* $s/N\le C/2-M/N<C/2-1<\tfrac12$ and $S_C\cap(0,\tfrac12)=\mathcal D$, so $s/N\notin S_C$ by hypothesis; and $s\le\tfrac{CN}2-M$ puts $s$ outside the second set.
-*The residue $M-s$.* From $s\le2M-2N$ we get $M-s\ge2N-M$, so $M-s$ is outside the second set and $(M-s)/N\ge2-M/N\ge2-C/2>\tfrac12$, hence $\notin\mathcal D$. From $s\le M-CN/4$ we get $(M-s)/N\ge C/4$, hence $\notin(\tfrac23,\tfrac C4)$. Finally $(M-s)/N<M/N\le C/2$, hence $\notin(\tfrac C2,2)$. $\square$
+which matches the mass in Theorem C2(a). Write $`\mathcal D=\bigcup_{j\ge1}(4^{-j},2\cdot4^{-j})\subset(0,\tfrac12)`$ and $`V_{\mathrm{KILL}}(N,C)=\{v\in\mathbb Z_{\ge1}: v/N\in S_C\}`$. The two propositions below are statements about this explicit finite set and do not depend on the identification.
 
-**Proposition B2.1(b) (Band 2 blocked) [PROVED].** Same $N,C,V$. Let $M$ be an integer with $2N\le M\le\min(\tfrac{3C}4,\ \tfrac C2+\tfrac23)N$ and $s$ an integer with $\gcd(s,M)=1$ and
-$$M-\tfrac{CN}2\ \le\ s\ \le\ \min\Bigl(\tfrac{2N}3,\ \tfrac12\bigl(M-\tfrac{CN}4\bigr)\Bigr).$$
-Then $s$ is a witness unit modulo $M$.
+**Proposition B2.1(a) (Band 1 low) [PROVED].** Let $`N\ge1`$, $`8/3<C<3`$, $`V=V_{\mathrm{KILL}}(N,C)`$. Let $`M`$ be an integer with $`N<M\le CN/2`$ and $`s`$ an integer with $`\gcd(s,M)=1`$,
 
-*Proof.* $M<\tfrac94N<3N$, so $\kappa=2$; and $\max V<2N\le M$, so $V\bmod M=V$ and residue $0$ is not hit. It remains to show that the four integers $s,\ 2s,\ M-s,\ M-2s\in[1,M-1]$ are not in $V$.
-(i) $s/N\in[M/N-C/2,\ \tfrac23]\subset[\tfrac12,\tfrac23]$, and $S_C\cap[\tfrac12,\tfrac23]=\emptyset$.
-(ii) $2s/N\in[1,\tfrac43]$, and $S_C\cap[1,\tfrac43]=\emptyset$ because $C/4<1$ and $C/2>\tfrac43$. *This is exactly where $C>8/3$ enters.*
-(iii) $(M-s)/N\in[M/N-\tfrac23,\ C/2]\subset[\tfrac43,\tfrac C2]$, disjoint from $S_C$.
-(iv) $M-2s\ge CN/4$ by the upper bound on $s$, and $M-2s\le CN-M\le(C-2)N<N$ by the lower bound, so $(M-2s)/N\in[\tfrac C4,1)$, disjoint from $S_C$. $\square$
+```math
+1\le s\le\min\Bigl(\tfrac{CN}2-M,\ 2M-2N,\ M-\tfrac{CN}4\Bigr),\qquad s/N\notin\mathcal D.
+```
 
-*Sanity checks against the census.* At $N=240$, $C=14/5$, $M=480$: the admissible range is $144\le s\le156$ and the units among these are $149,151$, giving exactly the census entry $K(480)=4$. At $M=289$: the range is $s\le47$, $s/240\notin\mathcal D$ leaves $\{2,3\}\cup[8,15]\cup[30,47]$, minus $34$ ($\gcd(34,289)=17$): 27 units, $K=54$, again exactly the census value. At $M=241$: $s\le 2$, $1/240\in\mathcal D$, so $s=2$ and $K=2$. The script `fin.py` verifies the two propositions on 171,907 instances $(N,C,M,s)$ with $N\in\{60,96,240,480,1000\}$, $C\in\{27/10,14/5,17/6,29/10\}$.
+Then $`s`$ is a witness unit modulo $`M`$, so $`\pm s^{-1}/M`$ are strict witnesses.
 
-*Quadratic count.* For fixed $C$ the admissible region in (a) has area $N^2\int_1^{C/2}\min(\tfrac C2-m,\,2m-2,\,m-\tfrac C4)\,dm$ before the $\mathcal D$ and coprimality restrictions; for $C=14/5$ this is $\tfrac{4}{75}N^2$, and the restrictions remove a bounded proportion. This is the source of the $\asymp N^2$ entries in the table. So the `f_KILL` profile is not a near-miss: it is at witness-density distance $\Theta(1)$ from a cover in both of the bands that Theorem C2(a) omits.
+*Proof.* $`M<\tfrac32N`$, so $`\kappa=1`$ and we must show $`0,s,M-s\notin V \bmod M`$. Every $`v\in V`$ is $`<2N<2M`$. Elements $`v<M`$ are their own residues. Elements $`v\ge M`$ have $`v/N\ge M/N>1`$, hence $`v/N\in(C/2,2)`$ because $`S_C\cap(1,C/2]=\emptyset`$; in particular $`v\ne M`$ (as $`M/N\le C/2`$) and the residue is $`v-M\in(\tfrac{CN}2-M,\,2N-M)`$. So residue $`0`$ is not hit, and
 
-### B2.2 $V_6''$: one explicit Band-2-blocked witness
+```math
+V\bmod M\ \subset\ \{x<M:\ x/N\in S_C\}\ \cup\ \{x\in\mathbb Z:\ \tfrac{CN}2-M<x<2N-M\}.
+```
 
-$V_6''(N)=\{v\le2N:\gcd(v,6)=1\}\cup\{v\in(N,3N]:6\mid v\}$, which has $N$ elements when $6\mid N$.
+*The residue $`s`$.* $`s/N\le C/2-M/N<C/2-1<\tfrac12`$ and $`S_C\cap(0,\tfrac12)=\mathcal D`$, so $`s/N\notin S_C`$ by hypothesis; and $`s\le\tfrac{CN}2-M`$ puts $`s`$ outside the second set.
+*The residue $`M-s`$.* From $`s\le2M-2N`$ we get $`M-s\ge2N-M`$, so $`M-s`$ is outside the second set and $`(M-s)/N\ge2-M/N\ge2-C/2>\tfrac12`$, hence $`\notin\mathcal D`$. From $`s\le M-CN/4`$ we get $`(M-s)/N\ge C/4`$, hence $`\notin(\tfrac23,\tfrac C4)`$. Finally $`(M-s)/N<M/N\le C/2`$, hence $`\notin(\tfrac C2,2)`$. $`\square`$
 
-**Proposition B2.2 [PROVED].** Let $N\equiv0\pmod3$, $N\ge6$, $M=2N+4$. Then $s=3$ is a witness unit modulo $M$ for $V_6''(N)$; equivalently $b/M$ with $b=(4N+9)/3$ is a strict witness. $M$ is a Band 2 blocked modulus ($2N\le M\le 3N=H$).
+**Proposition B2.1(b) (Band 2 blocked) [PROVED].** Same $`N,C,V`$. Let $`M`$ be an integer with $`2N\le M\le\min(\tfrac{3C}4,\ \tfrac C2+\tfrac23)N`$ and $`s`$ an integer with $`\gcd(s,M)=1`$ and
 
-*Proof.* $\gcd(3,2N+4)=1$ since $2N+4\equiv1\pmod 3$, and $3b=4N+9=2M+1$. As $N\ge 5$, $\kappa=2$, and we must show no $v\in V_6''$ is $\equiv0,3,6,2N-2,2N+1\pmod{2N+4}$. Note $2N-2\equiv4$ and $2N+4\equiv4\pmod 6$.
-(i) $v\le2N$ with $\gcd(v,6)=1$: $v$ is its own residue; $3,6$ and $2N-2$ are not coprime to $6$, and $2N+1>2N$.
-(ii) $v=6k\in(N,2N+3]$: own residue; $6k\ne3$; $6k>N\ge6$ so $6k\ne6$; $2N-2\equiv4\pmod6$; $2N+1$ is odd.
-(iii) $v=6k\in[2N+4,3N]$: residue $6k-2N-4\equiv2\pmod6$, in $[0,N-4]$; it is not $0$ (as $2N+4\equiv4\pmod 6$), not $3$ or $6$ (residue class mod 6), and $\le N-4<2N-2$. $\square$
+```math
+M-\tfrac{CN}2\ \le\ s\ \le\ \min\Bigl(\tfrac{2N}3,\ \tfrac12\bigl(M-\tfrac{CN}4\bigr)\Bigr).
+```
 
-This is the witness $(52,2),(100,2),(196,2)$ of the census; `fin.py` re-checks the residue condition for all 999 values $N\equiv0\ (3)$, $6\le N\le3000$.
+Then $`s`$ is a witness unit modulo $`M`$.
+
+*Proof.* $`M<\tfrac94N<3N`$, so $`\kappa=2`$; and $`\max V<2N\le M`$, so $`V\bmod M=V`$ and residue $`0`$ is not hit. It remains to show that the four integers $`s,\ 2s,\ M-s,\ M-2s\in[1,M-1]`$ are not in $`V`$.
+(i) $`s/N\in[M/N-C/2,\ \tfrac23]\subset[\tfrac12,\tfrac23]`$, and $`S_C\cap[\tfrac12,\tfrac23]=\emptyset`$.
+(ii) $`2s/N\in[1,\tfrac43]`$, and $`S_C\cap[1,\tfrac43]=\emptyset`$ because $`C/4<1`$ and $`C/2>\tfrac43`$. *This is exactly where $`C>8/3`$ enters.*
+(iii) $`(M-s)/N\in[M/N-\tfrac23,\ C/2]\subset[\tfrac43,\tfrac C2]`$, disjoint from $`S_C`$.
+(iv) $`M-2s\ge CN/4`$ by the upper bound on $`s`$, and $`M-2s\le CN-M\le(C-2)N<N`$ by the lower bound, so $`(M-2s)/N\in[\tfrac C4,1)`$, disjoint from $`S_C`$. $`\square`$
+
+*Sanity checks against the census.* At $`N=240`$, $`C=14/5`$, $`M=480`$: the admissible range is $`144\le s\le156`$ and the units among these are $`149,151`$, giving exactly the census entry $`K(480)=4`$. At $`M=289`$: the range is $`s\le47`$, $`s/240\notin\mathcal D`$ leaves $`\{2,3\}\cup[8,15]\cup[30,47]`$, minus $`34`$ ($`\gcd(34,289)=17`$): 27 units, $`K=54`$, again exactly the census value. At $`M=241`$: $`s\le 2`$, $`1/240\in\mathcal D`$, so $`s=2`$ and $`K=2`$. The script `fin.py` verifies the two propositions on 171,907 instances $`(N,C,M,s)`$ with $`N\in\{60,96,240,480,1000\}`$, $`C\in\{27/10,14/5,17/6,29/10\}`$.
+
+*Quadratic count.* For fixed $`C`$ the admissible region in (a) has area $`N^2\int_1^{C/2}\min(\tfrac C2-m,\,2m-2,\,m-\tfrac C4)\,dm`$ before the $`\mathcal D`$ and coprimality restrictions; for $`C=14/5`$ this is $`\tfrac{4}{75}N^2`$, and the restrictions remove a bounded proportion. This is the source of the $`\asymp N^2`$ entries in the table. So the `f_KILL` profile is not a near-miss: it is at witness-density distance $`\Theta(1)`$ from a cover in both of the bands that Theorem C2(a) omits.
+
+### B2.2 $`V_6''`$: one explicit Band-2-blocked witness
+
+$`V_6''(N)=\{v\le2N:\gcd(v,6)=1\}\cup\{v\in(N,3N]:6\mid v\}`$, which has $`N`$ elements when $`6\mid N`$.
+
+**Proposition B2.2 [PROVED].** Let $`N\equiv0\pmod3`$, $`N\ge6`$, $`M=2N+4`$. Then $`s=3`$ is a witness unit modulo $`M`$ for $`V_6''(N)`$; equivalently $`b/M`$ with $`b=(4N+9)/3`$ is a strict witness. $`M`$ is a Band 2 blocked modulus ($`2N\le M\le 3N=H`$).
+
+*Proof.* $`\gcd(3,2N+4)=1`$ since $`2N+4\equiv1\pmod 3`$, and $`3b=4N+9=2M+1`$. As $`N\ge 5`$, $`\kappa=2`$, and we must show no $`v\in V_6''`$ is $`\equiv0,3,6,2N-2,2N+1\pmod{2N+4}`$. Note $`2N-2\equiv4`$ and $`2N+4\equiv4\pmod 6`$.
+(i) $`v\le2N`$ with $`\gcd(v,6)=1`$: $`v`$ is its own residue; $`3,6`$ and $`2N-2`$ are not coprime to $`6`$, and $`2N+1>2N`$.
+(ii) $`v=6k\in(N,2N+3]`$: own residue; $`6k\ne3`$; $`6k>N\ge6`$ so $`6k\ne6`$; $`2N-2\equiv4\pmod6`$; $`2N+1`$ is odd.
+(iii) $`v=6k\in[2N+4,3N]`$: residue $`6k-2N-4\equiv2\pmod6`$, in $`[0,N-4]`$; it is not $`0`$ (as $`2N+4\equiv4\pmod 6`$), not $`3`$ or $`6`$ (residue class mod 6), and $`\le N-4<2N-2`$. $`\square`$
+
+This is the witness $`(52,2),(100,2),(196,2)`$ of the census; `fin.py` re-checks the residue condition for all 999 values $`N\equiv0\ (3)`$, $`6\le N\le3000`$.
 
 ### B2.3 Odd numbers
 
-$1/2$ is a strict witness for any set of odd numbers ($\lVert v/2\rVert=\tfrac12>\tfrac1N$). Removing it needs an even element; the census shows the remaining obstruction is Band 2 free.
+$`1/2`$ is a strict witness for any set of odd numbers ($`\lVert v/2\rVert=\tfrac12>\tfrac1N`$). Removing it needs an even element; the census shows the remaining obstruction is Band 2 free.
 
 ## B3. Single-modulus counting identities
 
-A **fold class** modulo $M$ is a pair $\{x,-x\}$; a **unit fold class** is one with $\gcd(x,M)=1$. For $M\ge3$ there are $\varphi(M)/2$ unit fold classes. Say $V$ *meets* a class if some $v\in V$ reduces into it.
+A **fold class** modulo $`M`$ is a pair $`\{x,-x\}`$; a **unit fold class** is one with $`\gcd(x,M)=1`$. For $`M\ge3`$ there are $`\varphi(M)/2`$ unit fold classes. Say $`V`$ *meets* a class if some $`v\in V`$ reduces into it.
 
-**Theorem B3 [PROVED].** Let $h_M$ be the number of unit fold classes met by $V$.
+**Theorem B3 [PROVED].** Let $`h_M`$ be the number of unit fold classes met by $`V`$.
 
-(a) (Band 1) If $N\le M<2N$ then $K(M)=0$ when $V\cap M\mathbb Z\ne\emptyset$, and otherwise
-$$K(M)=\varphi(M)-2h_M .$$
-(b) (Band 2, odd modulus) If $2N\le M<3N$ and $M$ is odd then $K(M)=0$ when $V\cap M\mathbb Z\neq\emptyset$, and otherwise
-$$K(M)=\varphi(M)-4h_M+2e_M,$$
-where $e_M$ is the number of unit fold classes $\{\pm x\}$ such that both $\{\pm x\}$ and $\{\pm2x\}$ are met by $V$.
+(a) (Band 1) If $`N\le M<2N`$ then $`K(M)=0`$ when $`V\cap M\mathbb Z\ne\emptyset`$, and otherwise
 
-*Proof.* (a) By the band law with $\kappa=1$, a unit $s$ is a witness unit iff $0,s,-s\notin V\bmod M$. If $0$ is not hit, this says the class $\{\pm s\}$ is not met, and each unmet unit class contributes its two elements.
-(b) With $\kappa=2$, $s$ is a witness unit iff $0,\pm s,\pm2s\notin V\bmod M$. As $M$ is odd, $x\mapsto2x$ is a bijection of $(\mathbb Z/M)^\times$ commuting with $x\mapsto-x$, so it induces a bijection $\delta$ of the set of unit fold classes. Let $A$ be the set of met unit classes, $\lvert A\rvert=h_M$. The class of $s$ is bad iff it lies in $A\cup\delta^{-1}(A)$, and $\lvert A\cup\delta^{-1}A\rvert=2h_M-\lvert A\cap\delta^{-1}A\rvert=2h_M-e_M$. Hence $K(M)=2(\varphi(M)/2-2h_M+e_M)$. $\square$
+```math
+K(M)=\varphi(M)-2h_M.
+```
 
-**Corollary B3.1 [PROVED].** If $K(M)=0$ and $V\cap M\mathbb Z=\emptyset$ then $\lvert V\rvert\ge h_M\ge\varphi(M)/2$ in Band 1, and $\lvert V\rvert\ge h_M=\varphi(M)/4+e_M/2$ in Band 2 with $M$ odd.
+(b) (Band 2, odd modulus) If $`2N\le M<3N`$ and $`M`$ is odd then $`K(M)=0`$ when $`V\cap M\mathbb Z\neq\emptyset`$, and otherwise
 
-*What this gives and does not give.* For a *free* prime $M=q\in(H,2N)$ the corollary reads $\lvert V\rvert\ge(q-1)/2$, which is $N-O(1)$ only when $H<q$ with $q$ close to $2N$. In Case 1 the set $V$ itself contains the primes just below $2N$, so those moduli are blocked ($q\in V\cap q\mathbb Z$ gives $K(q)=0$ for free). In Band 2 the best baseline is $\varphi(M)/4<3N/4$. So every single-modulus count has a ghost baseline strictly below $N$: $N/2$ from Band 1 away from $2N$ and $3N/4$ from Band 2. The only genuinely nonlinear term is $e_M$ (pairs $v,v'\in V$ with $v'\equiv\pm2v\pmod M$), and it enters with the helpful sign only as $e_M/2$.
+```math
+K(M)=\varphi(M)-4h_M+2e_M,
+```
 
-Verification: `t2.py` checks (b) on 4,788 random instances ($3\le N\le40$, all odd $M\in[2N,3N)$, 12 random $V\subset[1,M-1]$ each) against both the band law and the definition: 0 mismatches.
+where $`e_M`$ is the number of unit fold classes $`\{\pm x\}`$ such that both $`\{\pm x\}`$ and $`\{\pm2x\}`$ are met by $`V`$.
+
+*Proof.* (a) By the band law with $`\kappa=1`$, a unit $`s`$ is a witness unit iff $`0,s,-s\notin V\bmod M`$. If $`0`$ is not hit, this says the class $`\{\pm s\}`$ is not met, and each unmet unit class contributes its two elements.
+(b) With $`\kappa=2`$, $`s`$ is a witness unit iff $`0,\pm s,\pm2s\notin V\bmod M`$. As $`M`$ is odd, $`x\mapsto2x`$ is a bijection of $`(\mathbb Z/M)^\times`$ commuting with $`x\mapsto-x`$, so it induces a bijection $`\delta`$ of the set of unit fold classes. Let $`A`$ be the set of met unit classes, $`\lvert A\rvert=h_M`$. The class of $`s`$ is bad iff it lies in $`A\cup\delta^{-1}(A)`$, and $`\lvert A\cup\delta^{-1}A\rvert=2h_M-\lvert A\cap\delta^{-1}A\rvert=2h_M-e_M`$. Hence $`K(M)=2(\varphi(M)/2-2h_M+e_M)`$. $`\square`$
+
+**Corollary B3.1 [PROVED].** If $`K(M)=0`$ and $`V\cap M\mathbb Z=\emptyset`$ then $`\lvert V\rvert\ge h_M\ge\varphi(M)/2`$ in Band 1, and $`\lvert V\rvert\ge h_M=\varphi(M)/4+e_M/2`$ in Band 2 with $`M`$ odd.
+
+*What this gives and does not give.* For a *free* prime $`M=q\in(H,2N)`$ the corollary reads $`\lvert V\rvert\ge(q-1)/2`$, which is $`N-O(1)`$ only when $`H<q`$ with $`q`$ close to $`2N`$. In Case 1 the set $`V`$ itself contains the primes just below $`2N`$, so those moduli are blocked ($`q\in V\cap q\mathbb Z`$ gives $`K(q)=0`$ for free). In Band 2 the best baseline is $`\varphi(M)/4<3N/4`$. So every single-modulus count has a ghost baseline strictly below $`N`$: $`N/2`$ from Band 1 away from $`2N`$ and $`3N/4`$ from Band 2. The only genuinely nonlinear term is $`e_M`$ (pairs $`v,v'\in V`$ with $`v'\equiv\pm2v\pmod M`$), and it enters with the helpful sign only as $`e_M/2`$.
+
+Verification: `t2.py` checks (b) on 4,788 random instances ($`3\le N\le40`$, all odd $`M\in[2N,3N)`$, 12 random $`V\subset[1,M-1]`$ each) against both the band law and the definition: 0 mismatches.
 
 ## B4. The LP-ghost obstruction
 
-**Theorem B4 [PROVED].** Let $N\ge3$, $H\ge2N-1$, $D\le3N-1$. Then $x_v=\tfrac12$ for $1\le v\le2N-1$, $x_v=0$ otherwise, is feasible for the fractional hitting problem of $\mathcal B_N(H,D)$. Consequently
-$$\tau^*_N(H,D;\emptyset)\ \le\ N-\tfrac12\ <\ N .$$
+**Theorem B4 [PROVED].** Let $`N\ge3`$, $`H\ge2N-1`$, $`D\le3N-1`$. Then $`x_v=\tfrac12`$ for $`1\le v\le2N-1`$, $`x_v=0`$ otherwise, is feasible for the fractional hitting problem of $`\mathcal B_N(H,D)`$. Consequently
 
-*Proof.* We must show $\lvert B(M,s)\cap[1,2N-1]\rvert\ge2$ for all $1\le M\le3N-1$ and all units $s$.
-*$M\le N-1$ ($\kappa=0$).* $B(M,s)\supset\{M,2M\}$ and $2M\le2N-2$.
-*$N\le M\le2N-1$ ($\kappa=1$).* The residues of $s$ and $-s$ are nonzero and distinct (else $M\mid2s$, so $M\mid 2$), and both representatives lie in $[1,M-1]\subset[1,2N-2]$.
-*$2N\le M\le3N-1$ ($\kappa=2$).* Let $r_1=\min(s\bmod M,\,M-s\bmod M)$ and $r_2$ the same for $2s$. Both are in $[1,M/2]\subset[1,2N-1]$ (as $M/2\le(3N-1)/2\le 2N-1$) and both lie in $B(M,s)$. They are distinct: $r_1=r_2$ would give $2s\equiv\pm s$, i.e. $M\mid s$ or $M\mid3s$, impossible for a unit $s$ and $M\ge6$. $\square$
+```math
+\tau^*_N(H,D;\emptyset)\ \le\ N-\tfrac12\ <\ N.
+```
 
-**Corollary B4.1 (no weighted witness count proves Case 1) [PROVED].** Let $w(M,s)\ge0$ be any weights on band sets with $M\le3N-1$ such that every $v\in[1,H]$ carries total weight $\sum_{(M,s):\,v\in B(M,s)}w(M,s)\le1$. Then $\sum w\le\tau^*_N\le N-\tfrac12$. In other words, an argument of the form "if $\lvert V\rvert<L$ then some nonnegative combination of the indicator functions $\mathbf 1[V\cap B(M,s)=\emptyset]$ is positive" can only work for $L\le\tau^*$. This covers first-moment witness counts, the robust transfer $p_N\ge2\sum w_MK(M)$ used as a counting device, and any LP dual certificate in the band variables.
+*Proof.* We must show $`\lvert B(M,s)\cap[1,2N-1]\rvert\ge2`$ for all $`1\le M\le3N-1`$ and all units $`s`$.
+*$`M\le N-1`$ ($`\kappa=0`$).* $`B(M,s)\supset\{M,2M\}`$ and $`2M\le2N-2`$.
+*$`N\le M\le2N-1`$ ($`\kappa=1`$).* The residues of $`s`$ and $`-s`$ are nonzero and distinct (else $`M\mid2s`$, so $`M\mid 2`$), and both representatives lie in $`[1,M-1]\subset[1,2N-2]`$.
+*$`2N\le M\le3N-1`$ ($`\kappa=2`$).* Let $`r_1=\min(s\bmod M,\,M-s\bmod M)`$ and $`r_2`$ the same for $`2s`$. Both are in $`[1,M/2]\subset[1,2N-1]`$ (as $`M/2\le(3N-1)/2\le 2N-1`$) and both lie in $`B(M,s)`$. They are distinct: $`r_1=r_2`$ would give $`2s\equiv\pm s`$, i.e. $`M\mid s`$ or $`M\mid3s`$, impossible for a unit $`s`$ and $`M\ge6`$. $`\square`$
 
-*Proof.* Weak LP duality: $\sum_{(M,s)}w(M,s)\le\sum_{(M,s)}w(M,s)\sum_{v\in B(M,s)}x_v=\sum_vx_v\sum_{(M,s)\ni v}w(M,s)\le\sum_vx_v$ for the feasible $x$ of Theorem B4. $\square$
+**Corollary B4.1 (no weighted witness count proves Case 1) [PROVED].** Let $`w(M,s)\ge0`$ be any weights on band sets with $`M\le3N-1`$ such that every $`v\in[1,H]`$ carries total weight $`\sum_{(M,s):\,v\in B(M,s)}w(M,s)\le1`$. Then $`\sum w\le\tau^*_N\le N-\tfrac12`$. In other words, an argument of the form "if $`\lvert V\rvert<L`$ then some nonnegative combination of the indicator functions $`\mathbf 1[V\cap B(M,s)=\emptyset]`$ is positive" can only work for $`L\le\tau^*`$. This covers first-moment witness counts, the robust transfer $`p_N\ge2\sum w_MK(M)`$ used as a counting device, and any LP dual certificate in the band variables.
 
-**Exact LP values [EXACT].** ($H=2N-1$, $D=3N-1$, no forcing; rounded primal and dual solutions were re-verified in exact rational arithmetic, `lpdrive.py`.)
+*Proof.* Weak LP duality: $`\sum_{(M,s)}w(M,s)\le\sum_{(M,s)}w(M,s)\sum_{v\in B(M,s)}x_v=\sum_vx_v\sum_{(M,s)\ni v}w(M,s)\le\sum_vx_v`$ for the feasible $`x`$ of Theorem B4. $`\square`$
 
-| $N$ | 12 | 16 | 20 | 24 | 28 |
+**Exact LP values [EXACT].** ($`H=2N-1`$, $`D=3N-1`$, no forcing; rounded primal and dual solutions were re-verified in exact rational arithmetic, `lpdrive.py`.)
+
+| $`N`$ | 12 | 16 | 20 | 24 | 28 |
 |---|---|---|---|---|---|
-| $\tau^*$ | $47/5$ | $51/4$ | $16$ | $\in[97777/5041,\ 97/5]$ | $\in[114661/5041,\ 91/4]$ |
-| $\tau^*/N$ | 0.783 | 0.797 | 0.800 | 0.808 | 0.8125 |
-| $\tau$ (integer) | 11 | 15 | 19 | 23 | 27 |
+| $`\tau^*`$ | $`47/5`$ | $`51/4`$ | $`16`$ | $`\in[97777/5041,\ 97/5]`$ | $`\in[114661/5041,\ 91/4]`$ |
+| $`\tau^*/N`$ | 0.783 | 0.797 | 0.800 | 0.808 | 0.8125 |
+| $`\tau`$ (integer) | 11 | 15 | 19 | 23 | 27 |
 
-With the odd numbers $\{25,27,29,31\}$ of $(3N/2,2N)$ forced at $N=16$: $\tau^*=4+81/7=109/7\approx15.57<16$, while the integer optimum is $17$. So the true LP optimum is near $0.8N$, far below the bound $N-\tfrac12$ of Theorem B4, the integrality gap is about $0.2N$, and *prime saturation does not repair it*. The optimal fractional solutions are close to $x\approx\tfrac12$ on $[1,N)$ and $\tfrac14$ on $(N,2N)$ with a sparse set of corrections (Appendix R); they are the finite shadows of the fractional ghosts met in Waves 6B to 7C.
+With the odd numbers $`\{25,27,29,31\}`$ of $`(3N/2,2N)`$ forced at $`N=16`$: $`\tau^*=4+81/7=109/7\approx15.57<16`$, while the integer optimum is $`17`$. So the true LP optimum is near $`0.8N`$, far below the bound $`N-\tfrac12`$ of Theorem B4, the integrality gap is about $`0.2N`$, and *prime saturation does not repair it*. The optimal fractional solutions are close to $`x\approx\tfrac12`$ on $`[1,N)`$ and $`\tfrac14`$ on $`(N,2N)`$ with a sparse set of corrections (Appendix R); they are the finite shadows of the fractional ghosts met in Waves 6B to 7C.
 
-**Consequence for strategy.** A proof of Case 1 must use integrality: either the $\{0,1\}$ constraint itself (as Conjecture 7D's MAXSAT formulation does) or a nonlinear inequality such as the $e_M$ term of Theorem B3(b) or the Hunter–Worsley four-set law. Anything expressible as a nonnegative linear functional of witness indicators is ruled out by Corollary B4.1.
+**Consequence for strategy.** A proof of Case 1 must use integrality: either the $`\{0,1\}`$ constraint itself (as Conjecture 7D's MAXSAT formulation does) or a nonlinear inequality such as the $`e_M`$ term of Theorem B3(b) or the Hunter–Worsley four-set law. Anything expressible as a nonnegative linear functional of witness indicators is ruled out by Corollary B4.1.
 
 ## B5. Exact integer minima under saturation
 
 ### B5.1 Method
 
-`hs.cpp` computes $\tau_N(H,3N-1;R)$ exactly by exhaustive branch and bound on 128-bit masks (superset band sets removed; lower bound by greedy disjoint packing of unhit sets; branching on a smallest unhit set). **The solver is valid only for $H\le127$; rows with $H>127$ from earlier runs overflowed and are discarded, none appear below.**
+`hs.cpp` computes $`\tau_N(H,3N-1;R)`$ exactly by exhaustive branch and bound on 128-bit masks (superset band sets removed; lower bound by greedy disjoint packing of unhit sets; branching on a smallest unhit set). **The solver is valid only for $`H\le127`$; rows with $`H>127`$ from earlier runs overflowed and are discarded, none appear below.**
 
-Checks: (i) every reported minimizer was re-verified by `vt.py` with the band-law counter, for all $M<3N$: 120 rows, 0 bad (this certifies all upper bounds); (ii) lower bounds agree with brute-force enumeration of all subsets for $N=5,6,7,8$ and with an independent Python iterative-deepening solver that uses no packing bound, for the 30 rows listed in Appendix R (even $N$ from 8 to 22, heights $2N-1$ and $\lfloor5N/2\rfloor\le64$, forced and unforced; all agree). **For larger $N$ the lower bounds rest on `hs.cpp` alone.**
+Checks: (i) every reported minimizer was re-verified by `vt.py` with the band-law counter, for all $`M<3N`$: 120 rows, 0 bad (this certifies all upper bounds); (ii) lower bounds agree with brute-force enumeration of all subsets for $`N=5,6,7,8`$ and with an independent Python iterative-deepening solver that uses no packing bound, for the 30 rows listed in Appendix R (even $`N`$ from 8 to 22, heights $`2N-1`$ and $`\lfloor5N/2\rfloor\le64`$, forced and unforced; all agree). **For larger $`N`$ the lower bounds rest on `hs.cpp` alone.**
 
 ### B5.2 Results [EXACT]
 
-Entries are $\tau_N(H,3N-1;R)-N$. $N$ runs over multiples of 4.
+Entries are $`\tau_N(H,3N-1;R)-N`$. $`N`$ runs over multiples of 4.
 
-**Height $H=\lfloor5N/2\rfloor$, $N=12,16,\dots,48$:**
+**Height $`H=\lfloor5N/2\rfloor`$, $`N=12,16,\dots,48`$:**
 
-| Forced set $R$ | 12 | 16 | 20 | 24 | 28 | 32 | 36 | 40 | 44 | 48 |
+| Forced set $`R`$ | 12 | 16 | 20 | 24 | 28 | 32 | 36 | 40 | 44 | 48 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| none | $-1$ | $-1$ | $-1$ | $-1$ | | | | | | |
-| all integers in $(3N/2,2N)$ | 0 | 1 | 1 | 1 | 2 | 2 | 3 | 3 | 4 | 4 |
-| odd integers in $(3N/2,2N)$ | 0 | 1 | 1 | 1 | 2 | 2 | 3 | 3 | 4 | 4 |
-| all integers in $(7N/4,2N)$ | 0 | 1 | 1 | 1 | 2 | 2 | 3 | 3 | 4 | 4 |
-| odd integers in $(N,2N)$ | 1 | 2 | 2 | 2 | 4 | 4 | 5 | 6 | 6 | 7 |
-| units mod 6 in $(N,2N)$ | 0 | 1 | 1 | 2 | 3 | 1 | 3 | 5 | 4 | 5 |
-| **primes in $(3N/2,2N)$** ($\lvert R\rvert=2,2,2,4,3,3,4,5,5,4$) | $-1$ | 1 | 1 | 1 | 2 | 1 | 3 | 3 | 4 | 3 |
-| primes in $(7N/4,2N)$ ($\lvert R\rvert=1,2,1,2,1,2,2,3,2,1$) | $-1$ | 1 | 0 | 1 | 0 | 1 | 1 | 2 | 1 | 0 |
+| none | $`-1`$ | $`-1`$ | $`-1`$ | $`-1`$ | | | | | | |
+| all integers in $`(3N/2,2N)`$ | 0 | 1 | 1 | 1 | 2 | 2 | 3 | 3 | 4 | 4 |
+| odd integers in $`(3N/2,2N)`$ | 0 | 1 | 1 | 1 | 2 | 2 | 3 | 3 | 4 | 4 |
+| all integers in $`(7N/4,2N)`$ | 0 | 1 | 1 | 1 | 2 | 2 | 3 | 3 | 4 | 4 |
+| odd integers in $`(N,2N)`$ | 1 | 2 | 2 | 2 | 4 | 4 | 5 | 6 | 6 | 7 |
+| units mod 6 in $`(N,2N)`$ | 0 | 1 | 1 | 2 | 3 | 1 | 3 | 5 | 4 | 5 |
+| **primes in $`(3N/2,2N)`$** ($`\lvert R\rvert=2,2,2,4,3,3,4,5,5,4`$) | $`-1`$ | 1 | 1 | 1 | 2 | 1 | 3 | 3 | 4 | 3 |
+| primes in $`(7N/4,2N)`$ ($`\lvert R\rvert=1,2,1,2,1,2,2,3,2,1`$) | $`-1`$ | 1 | 0 | 1 | 0 | 1 | 1 | 2 | 1 | 0 |
 
-**Height $H=2N-1$, $N=12,16,\dots,60$:**
+**Height $`H=2N-1`$, $`N=12,16,\dots,60`$:**
 
-| Forced set $R$ | 12 | 16 | 20 | 24 | 28 | 32 | 36 | 40 | 44 | 48 | 52 | 56 | 60 |
+| Forced set $`R`$ | 12 | 16 | 20 | 24 | 28 | 32 | 36 | 40 | 44 | 48 | 52 | 56 | 60 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| all integers in $(3N/2,2N)$ | 0 | 1 | 2 | 2 | 3 | 4 | 4 | 5 | 5 | 6 | 6 | 8 | 8 |
-| odd integers in $(3N/2,2N)$ | 0 | 1 | 2 | 2 | 3 | 4 | 4 | 5 | 5 | 6 | 6 | 8 | 8 |
-| odd integers in $(N,2N)$ | 1 | 2 | 2 | 3 | 4 | 4 | 5 | 6 | 6 | 7 | 8 | 8 | 9 |
-| **primes in $(3N/2,2N)$** | 0 | 1 | 1 | 2 | 2 | 1 | 3 | 4 | 4 | 3 | 5 | | |
+| all integers in $`(3N/2,2N)`$ | 0 | 1 | 2 | 2 | 3 | 4 | 4 | 5 | 5 | 6 | 6 | 8 | 8 |
+| odd integers in $`(3N/2,2N)`$ | 0 | 1 | 2 | 2 | 3 | 4 | 4 | 5 | 5 | 6 | 6 | 8 | 8 |
+| odd integers in $`(N,2N)`$ | 1 | 2 | 2 | 3 | 4 | 4 | 5 | 6 | 6 | 7 | 8 | 8 | 9 |
+| **primes in $`(3N/2,2N)`$** | 0 | 1 | 1 | 2 | 2 | 1 | 3 | 4 | 4 | 3 | 5 | | |
 
-Unforced: $\tau_N(H,3N-1;\emptyset)=N-1$ in every case computed ($N=5,\dots,8$ by brute force; even $N\le24$ by the solver, at $H=2N-1$ and $\lfloor 5N/2\rfloor$, and $N=8,10,12$ at $H=3N-1$).
+Unforced: $`\tau_N(H,3N-1;\emptyset)=N-1`$ in every case computed ($`N=5,\dots,8`$ by brute force; even $`N\le24`$ by the solver, at $`H=2N-1`$ and $`\lfloor 5N/2\rfloor`$, and $`N=8,10,12`$ at $`H=3N-1`$).
 
-**Theorem B5 (finite Case-1 contradiction) [EXACT].** Let $N\in\{16,20,24,\dots,48\}$ and $H\in\{2N-1,\lfloor5N/2\rfloor\}$, or $N=52$ and $H=2N-1$. Every $V\subset[1,H]$ with $\lvert V\rvert\le N$ that contains all primes of the interval $(3N/2,2N)$ has a strict witness $b/M$ with $M\le3N-1$. More generally, with $g$ the table entry, every $V\subset[1,H]$ containing the indicated forced set and with $\lvert V\rvert<N+g$ has such a witness; for $R=$ all (or all odd) integers of $(3N/2,2N)$ and $H=2N-1$ this holds with $g=8$ at $N=56,60$.
+**Theorem B5 (finite Case-1 contradiction) [EXACT].** Let $`N\in\{16,20,24,\dots,48\}`$ and $`H\in\{2N-1,\lfloor5N/2\rfloor\}`$, or $`N=52`$ and $`H=2N-1`$. Every $`V\subset[1,H]`$ with $`\lvert V\rvert\le N`$ that contains all primes of the interval $`(3N/2,2N)`$ has a strict witness $`b/M`$ with $`M\le3N-1`$. More generally, with $`g`$ the table entry, every $`V\subset[1,H]`$ containing the indicated forced set and with $`\lvert V\rvert<N+g`$ has such a witness; for $`R=`$ all (or all odd) integers of $`(3N/2,2N)`$ and $`H=2N-1`$ this holds with $`g=8`$ at $`N=56,60`$.
 
-So at these $N$, Case-1 configurations of the extremal sizes $N-1$ and $N$ do not exist, and the witness can always be taken in Bands 0 to 2. This is the requested "exact Case-1 contradiction" at finite $N$, with the caveat on the lower-bound cross-check stated in B5.1.
+So at these $`N`$, Case-1 configurations of the extremal sizes $`N-1`$ and $`N`$ do not exist, and the witness can always be taken in Bands 0 to 2. This is the requested "exact Case-1 contradiction" at finite $`N`$, with the caveat on the lower-bound cross-check stated in B5.1.
 
 ### B5.3 Structure of the minimizers, and two empirical laws
 
-1. **Wasted-prime regime.** When $\lvert R\rvert$ is small, $\tau=N-1+\lvert R\rvert$: the forced elements are useless and the best one can do is $[N-1]\cup R$. All rows with $\lvert R\rvert\le2$ and $N\ge16$ show this ($\lvert R\rvert=1\Rightarrow\tau=N$; $\lvert R\rvert=2\Rightarrow\tau=N+1$).
+1. **Wasted-prime regime.** When $`\lvert R\rvert`$ is small, $`\tau=N-1+\lvert R\rvert`$: the forced elements are useless and the best one can do is $`[N-1]\cup R`$. All rows with $`\lvert R\rvert\le2`$ and $`N\ge16`$ show this ($`\lvert R\rvert=1\Rightarrow\tau=N`$; $`\lvert R\rvert=2\Rightarrow\tau=N+1`$).
 
-2. **Plateau regime.** Once $\lvert R\rvert$ exceeds a threshold, $\tau$ stops growing and is independent of $\varepsilon_0$ and of $Q$ (rows 2, 3, 4 of the first table are identical). The minimizers are three-block sets. Examples at $H=2N-1$, $R=$ all integers of $(3N/2,2N)$:
-   - $N=48$: $[1,15]\cup\{17\}\cup[19,23]\cup\{32,36\}\cup[65,95]$ (54 elements);
-   - $N=56$: $[1,17]\cup\{19\}\cup[21,27]\cup\{36,37,38,40\}\cup[77,111]$ (64 elements);
+2. **Plateau regime.** Once $`\lvert R\rvert`$ exceeds a threshold, $`\tau`$ stops growing and is independent of $`\varepsilon_0`$ and of $`Q`$ (rows 2, 3, 4 of the first table are identical). The minimizers are three-block sets. Examples at $`H=2N-1`$, $`R=`$ all integers of $`(3N/2,2N)`$:
+   - $`N=48`$: $`[1,15]\cup\{17\}\cup[19,23]\cup\{32,36\}\cup[65,95]`$ (54 elements);
+   - $`N=56`$: $`[1,17]\cup\{19\}\cup[21,27]\cup\{36,37,38,40\}\cup[77,111]`$ (64 elements);
 
-   that is, a low block $\approx[1,N/2)$ with a few doubling holes, a short patch, and a top block $[bN,2N)$ with $b\approx1.36$ to $1.38$. At $H=\lfloor5N/2\rfloor$: $N=48$: $[1,17]\cup\{19,34,35,36,71\}\cup[73,101]\cup\{103\}$ (52 elements).
+   that is, a low block $`\approx[1,N/2)`$ with a few doubling holes, a short patch, and a top block $`[bN,2N)`$ with $`b\approx1.36`$ to $`1.38`$. At $`H=\lfloor5N/2\rfloor`$: $`N=48`$: $`[1,17]\cup\{19,34,35,36,71\}\cup[73,101]\cup\{103\}`$ (52 elements).
 
-   **[CONJECTURE B (linear stability gap)].** For fixed $\varepsilon_0>0$ there is $c(\varepsilon_0,C)>0$ with $\tau_N(CN,3N-1;R)\ge(1+c)N$ for all large $N$ when $R\supset$ all integers (or all units mod $Q$) of $((2-\varepsilon_0)N,2N)$. The data give excess $\approx0.133N$ at $H=2N-1$ ($8/60$) and $\approx0.083N$ at $H=5N/2$ ($4/48$), still drifting upward.
+   **[CONJECTURE B (linear stability gap)].** For fixed $`\varepsilon_0>0`$ there is $`c(\varepsilon_0,C)>0`$ with $`\tau_N(CN,3N-1;R)\ge(1+c)N`$ for all large $`N`$ when $`R\supset`$ all integers (or all units mod $`Q`$) of $`((2-\varepsilon_0)N,2N)`$. The data give excess $`\approx0.133N`$ at $`H=2N-1`$ ($`8/60`$) and $`\approx0.083N`$ at $`H=5N/2`$ ($`4/48`$), still drifting upward.
 
-   **[CONJECTURE B′ (prime saturation)].** If $R$ is the set of primes of $((2-\varepsilon_0)N,2N)$ then $\tau_N(CN,3N-1;R)\ge N-1+\min(\lvert R\rvert,\,cN)-O(1)$. The table shows that the $O(1)$ cannot be dropped ($N=24,32,40$ at $\varepsilon_0=\tfrac12$ fall 1 to 3 short of $N-1+\lvert R\rvert$).
+   **[CONJECTURE B′ (prime saturation)].** If $`R`$ is the set of primes of $`((2-\varepsilon_0)N,2N)`$ then $`\tau_N(CN,3N-1;R)\ge N-1+\min(\lvert R\rvert,\,cN)-O(1)`$. The table shows that the $`O(1)`$ cannot be dropped ($`N=24,32,40`$ at $`\varepsilon_0=\tfrac12`$ fall 1 to 3 short of $`N-1+\lvert R\rvert`$).
 
-3. **Relation to Conjecture 7D and Theorem C2(c).** With *all* of $(N,2N)$ forced ($Q=1$, $\varepsilon_0=1$) the exact minima at $H=\lfloor5N/2\rfloor$ are $15,17,20,22,25,27,30$ for $N=12,14,\dots,24$, attained by exact covers of the form $N\cdot\mathcal D$-type low set $\cup\,(N,2N)$ (e.g. $N=24$: $\{2,6,7,8,9,10,11\}\cup[25,47]$, $p_N=0$). This is consistent with the sharp $4/3$ of Theorem C2(c) in the limit. For partial saturation the integer minima above are *below* the value $1+(\varepsilon_0/2)\mu(\Omega)$ quoted for Conjecture 7D in the frontier index when $\varepsilon_0$ is large and *above* it when $\varepsilon_0$ is small. I could not read the exact statement of 7D (which constraints and which $\Omega$), so I record the data without asserting agreement or conflict. One point is firm: the finite problem does not have a single $\varepsilon_0$-proportional law; it has the two regimes above.
+3. **Relation to Conjecture 7D and Theorem C2(c).** With *all* of $`(N,2N)`$ forced ($`Q=1`$, $`\varepsilon_0=1`$) the exact minima at $`H=\lfloor5N/2\rfloor`$ are $`15,17,20,22,25,27,30`$ for $`N=12,14,\dots,24`$, attained by exact covers of the form $`N\cdot\mathcal D`$-type low set $`\cup\,(N,2N)`$ (e.g. $`N=24`$: $`\{2,6,7,8,9,10,11\}\cup[25,47]`$, $`p_N=0`$). This is consistent with the sharp $`4/3`$ of Theorem C2(c) in the limit. For partial saturation the integer minima above are *below* the value $`1+(\varepsilon_0/2)\mu(\Omega)`$ quoted for Conjecture 7D in the frontier index when $`\varepsilon_0`$ is large and *above* it when $`\varepsilon_0`$ is small. I could not read the exact statement of 7D (which constraints and which $`\Omega`$), so I record the data without asserting agreement or conflict. One point is firm: the finite problem does not have a single $`\varepsilon_0`$-proportional law; it has the two regimes above.
 
 ### B5.4 Caveats
 
-- $\tau_N(H,3N-1;R)$ bounds the size of sets with **no witness below $3N$**. That is weaker than being a cover. Small-excess minimizers are *not* covers: e.g. the size-19 minimizer $[1,7]\cup[26,37]$ at $N=18$ has $p_N\approx6.9\cdot10^{-3}$, and the unforced minimizer $\{1,3,4,5,7,8,9,11,19,23,30\}$ at $N=12$, $H=30$ has $p_N\approx8.4\cdot10^{-3}$. Witnesses in bands $\ge3$ kill them. At $H=3N-1$ this is drastic (item 3 of the falsified list in §0).
-- Therefore $\tau$ is a *lower* bound for the stability threshold of true covers, which is the right direction for a contradiction, but the plateau values should not be read as the true stability constant.
+- $`\tau_N(H,3N-1;R)`$ bounds the size of sets with **no witness below $`3N`$**. That is weaker than being a cover. Small-excess minimizers are *not* covers: e.g. the size-19 minimizer $`[1,7]\cup[26,37]`$ at $`N=18`$ has $`p_N\approx6.9\cdot10^{-3}`$, and the unforced minimizer $`\{1,3,4,5,7,8,9,11,19,23,30\}`$ at $`N=12`$, $`H=30`$ has $`p_N\approx8.4\cdot10^{-3}`$. Witnesses in bands $`\ge3`$ kill them. At $`H=3N-1`$ this is drastic (item 3 of the falsified list in §0).
+- Therefore $`\tau`$ is a *lower* bound for the stability threshold of true covers, which is the right direction for a contradiction, but the plateau values should not be read as the true stability constant.
 
 ## B6. Where the proof attempt stops
 
-I tried to turn the finite data into a proof for general $N$ and failed. The obstacles are precise:
+I tried to turn the finite data into a proof for general $`N`$ and failed. The obstacles are precise:
 
 1. *Linear methods are excluded* (Theorem B4, Corollary B4.1), including with saturation.
-2. *Single-modulus identities* (Theorem B3) stop at ghost baselines $N/2$ and $3N/4$.
-3. Even the unforced baseline "$K\equiv0$ below $3N$ and $H<3N$ imply $\lvert V\rvert\ge N-1$" is unproven in general; it is LRC at linear height in disguise, and it is what the wasted-prime law of B5.3 needs as input.
-4. The minimizers in the plateau regime are three-block sets whose top block lies inside $(N,2N)$ and whose low block lies below $N/2$; a proof must therefore handle interactions between Band 0 (multiples), Band 1 low (pairs $\{s,M-s\}$ straddling the two blocks) and Band 2 blocked (the doubling map) simultaneously. No two of the three suffice on the data: `f_KILL` survives Band 0 + Band 1 high + Band 2 free, $V_6''$ survives Bands 0 and 1 entirely, and odd numbers survive Band 1 entirely.
+2. *Single-modulus identities* (Theorem B3) stop at ghost baselines $`N/2`$ and $`3N/4`$.
+3. Even the unforced baseline "$`K\equiv0`$ below $`3N`$ and $`H<3N`$ imply $`\lvert V\rvert\ge N-1`$" is unproven in general; it is LRC at linear height in disguise, and it is what the wasted-prime law of B5.3 needs as input.
+4. The minimizers in the plateau regime are three-block sets whose top block lies inside $`(N,2N)`$ and whose low block lies below $`N/2`$; a proof must therefore handle interactions between Band 0 (multiples), Band 1 low (pairs $`\{s,M-s\}`$ straddling the two blocks) and Band 2 blocked (the doubling map) simultaneously. No two of the three suffice on the data: `f_KILL` survives Band 0 + Band 1 high + Band 2 free, $`V_6''`$ survives Bands 0 and 1 entirely, and odd numbers survive Band 1 entirely.
 
-**Suggested next step (concrete).** Prove the wasted-prime law for one prime: *if $q\in V$ is a prime in $(3N/2,2N)$, $V\subset[1,H]$, $H<2N$, and $K(M)=0$ for all $M<3N$, then $\lvert V\setminus\{q\}\rvert\ge N-1$.* The data support it for every $N\ge16$ tested, it is a statement about a single blocked modulus, and it isolates the mechanism: $q$ kills its own modulus for free and contributes nothing else. The natural tool is Theorem B3(b) at the odd moduli $M=q+2j$, where $q$ occupies the fold class $\{\pm2j\}$ only.
+**Suggested next step (concrete).** Prove the wasted-prime law for one prime: *if $`q\in V`$ is a prime in $`(3N/2,2N)`$, $`V\subset[1,H]`$, $`H<2N`$, and $`K(M)=0`$ for all $`M<3N`$, then $`\lvert V\setminus\{q\}\rvert\ge N-1`$.* The data support it for every $`N\ge16`$ tested, it is a statement about a single blocked modulus, and it isolates the mechanism: $`q`$ kills its own modulus for free and contributes nothing else. The natural tool is Theorem B3(b) at the odd moduli $`M=q+2j`$, where $`q`$ occupies the fold class $`\{\pm2j\}`$ only.
 
 
 ---
@@ -287,149 +317,173 @@ I tried to turn the finite data into a proof for general $N$ and failed. The obs
 
 ## A0. Setting
 
-$V$ is a set of $n=k$ positive integers. "Clearance $c/n$" means there is a time $t$ with $\lVert vt\rVert\ge c/n$ for all $v\in V$. `gain71` proves $c=\mu/2=0.5355$ ($\mu=1.071$) for all $V$; the Lean-verified `coprime-clearance` package proves every $c<3/4$ for sets with small near-pair density $B_T(V)$. Both rest on an inequality of the shape
-$$1\ \le\ (\text{terms that vanish with }\lvert U\rvert)\ +\ (\text{truncation cost})\ +\ \sum_{\text{pairs}}(\text{pair cost}),$$
-and `gain71` controls the pair sum for *all* $V$ by two-sided profiles, auxiliary fractions and an entropy term, ending at $0.998936<1$. The brief asks whether concave truncation, primitive nesting ($k_{\rm eff}$) or a multi-regime split can push $\mu$ beyond $1.071$ for all $V$.
+$`V`$ is a set of $`n=k`$ positive integers. "Clearance $`c/n`$" means there is a time $`t`$ with $`\lVert vt\rVert\ge c/n`$ for all $`v\in V`$. `gain71` proves $`c=\mu/2=0.5355`$ ($`\mu=1.071`$) for all $`V`$; the Lean-verified `coprime-clearance` package proves every $`c<3/4`$ for sets with small near-pair density $`B_T(V)`$. Both rest on an inequality of the shape
 
-**Short answer.** I could not prove it. What I can prove is a sharp description of what each mechanism can and cannot do (A1, A2, A3, A5). What I can compute exactly is that the *simplest* one-sided scheme, with the cutoff level treated as a free parameter and evaluated without any kernel loss, has slack on every set I tested up to $c=0.70$, and fails on explicit 12- and 16-element sets at $c=0.725$ (A4). The missing ingredient for a theorem is a distributional bound on the pair sum, not a new mechanism.
+```math
+1\ \le\ (\text{terms that vanish with }\lvert U\rvert)\ +\ (\text{truncation cost})\ +\ \sum_{\text{pairs}}(\text{pair cost}),
+```
+
+and `gain71` controls the pair sum for *all* $`V`$ by two-sided profiles, auxiliary fractions and an entropy term, ending at $`0.998936<1`$. The brief asks whether concave truncation, primitive nesting ($`k_{\mathrm{eff}}`$) or a multi-regime split can push $`\mu`$ beyond $`1.071`$ for all $`V`$.
+
+**Short answer.** I could not prove it. What I can prove is a sharp description of what each mechanism can and cannot do (A1, A2, A3, A5). What I can compute exactly is that the *simplest* one-sided scheme, with the cutoff level treated as a free parameter and evaluated without any kernel loss, has slack on every set I tested up to $`c=0.70`$, and fails on explicit 12- and 16-element sets at $`c=0.725`$ (A4). The missing ingredient for a theorem is a distributional bound on the pair sum, not a new mechanism.
 
 ## A1. Primitive nesting and its ceiling
 
-Let $\mathcal D(V)$ be the set of positive integers dividing at least one element of $V$, and for $q\in\mathcal D(V)$ let $v_q=\min\{v\in V:q\mid v\}$. Define
-$$k_{\rm eff}(V)=\sum_{q\in\mathcal D(V)}\frac{\varphi(q)}{v_q},\qquad G(V)=\sum_{\substack{u,v\in V\\u<v}}\frac{\gcd(u,v)}{v}.$$
+Let $`\mathcal D(V)`$ be the set of positive integers dividing at least one element of $`V`$, and for $`q\in\mathcal D(V)`$ let $`v_q=\min\{v\in V:q\mid v\}`$. Define
 
-**Lemma A1.0 (nesting) [PROVED].** For every $\delta>0$, $\bigl\lvert\bigcup_{v\in V}\{t\in[0,1):\lVert vt\rVert<\delta\}\bigr\rvert\le2\delta\,k_{\rm eff}(V)$. Hence $V$ has clearance $1/(2k_{\rm eff}(V))$, and $k_{\rm eff}(V)\le k$.
+```math
+k_{\mathrm{eff}}(V)=\sum_{q\in\mathcal D(V)}\frac{\varphi(q)}{v_q},\qquad G(V)=\sum_{\substack{u,v\in V\\u<v}}\frac{\gcd(u,v)}{v}.
+```
 
-*Proof.* On the circle, $\{t:\lVert vt\rVert<\delta\}$ is the union of the arcs of radius $\delta/v$ centred at $a/v$, $a\in\mathbb Z/v$. Write $a/v=a'/q$ in lowest terms, so $q\mid v$ and $q\in\mathcal D(V)$. Since $v\ge v_q$, the arc is contained in the arc of radius $\delta/v_q$ about $a'/q$. So the union is contained in $\bigcup_{q\in\mathcal D(V)}\bigcup_{a'\in(\mathbb Z/q)^\times}I(a'/q,\delta/v_q)$, of measure at most $\sum_q\varphi(q)\cdot2\delta/v_q$. If $2\delta k_{\rm eff}<1$ some $t$ is uncovered, i.e. $\lVert vt\rVert\ge\delta$ for all $v$; let $\delta\uparrow1/(2k_{\rm eff})$ and use compactness. Finally $\sum_{q\mid v}\varphi(q)=v$ gives $k=\sum_v\frac1v\sum_{q\mid v}\varphi(q)=\sum_q\varphi(q)\sum_{v\in V,\,q\mid v}\frac1v\ge k_{\rm eff}$. $\square$
+**Lemma A1.0 (nesting) [PROVED].** For every $`\delta>0`$, $`\bigl\lvert\bigcup_{v\in V}\{t\in[0,1):\lVert vt\rVert<\delta\}\bigr\rvert\le2\delta\,k_{\mathrm{eff}}(V)`$. Hence $`V`$ has clearance $`1/(2k_{\mathrm{eff}}(V))`$, and $`k_{\mathrm{eff}}(V)\le k`$.
 
-**Theorem A1 (nesting ceiling) [PROVED].** $0\le k-k_{\rm eff}(V)\le G(V)$.
+*Proof.* On the circle, $`\{t:\lVert vt\rVert<\delta\}`$ is the union of the arcs of radius $`\delta/v`$ centred at $`a/v`$, $`a\in\mathbb Z/v`$. Write $`a/v=a'/q`$ in lowest terms, so $`q\mid v`$ and $`q\in\mathcal D(V)`$. Since $`v\ge v_q`$, the arc is contained in the arc of radius $`\delta/v_q`$ about $`a'/q`$. So the union is contained in $`\bigcup_{q\in\mathcal D(V)}\bigcup_{a'\in(\mathbb Z/q)^\times}I(a'/q,\delta/v_q)`$, of measure at most $`\sum_q\varphi(q)\cdot2\delta/v_q`$. If $`2\delta k_{\mathrm{eff}}<1`$ some $`t`$ is uncovered, i.e. $`\lVert vt\rVert\ge\delta`$ for all $`v`$; let $`\delta\uparrow1/(2k_{\mathrm{eff}})`$ and use compactness. Finally $`\sum_{q\mid v}\varphi(q)=v`$ gives $`k=\sum_v\frac1v\sum_{q\mid v}\varphi(q)=\sum_q\varphi(q)\sum_{v\in V,\,q\mid v}\frac1v\ge k_{\mathrm{eff}}`$. $`\square`$
 
-*Proof.* From the last display, $k-k_{\rm eff}=\sum_{v\in V}\frac1v\sum_{q\mid v,\ v_q<v}\varphi(q)$. If $q\mid v$ and $v_q<v$ then $u=v_q$ is an element of $V$ below $v$ with $q\mid\gcd(u,v)$. Hence $\sum_{q\mid v,\ v_q<v}\varphi(q)\le\sum_{u\in V,\,u<v}\ \sum_{q\mid\gcd(u,v)}\varphi(q)=\sum_{u<v}\gcd(u,v)$. $\square$
+**Theorem A1 (nesting ceiling) [PROVED].** $`0\le k-k_{\mathrm{eff}}(V)\le G(V)`$.
 
-**Corollary A1.1 [PROVED].** The nesting lemma yields clearance $c/k$ with $c=k/(2k_{\rm eff})\le\frac12\bigl(1-G(V)/k\bigr)^{-1}$ when $G(V)<k$. To reach $c\ge0.5355$ by nesting one needs $G(V)\ge(1-\tfrac1{1.071})k>0.0662\,k$. For pairwise coprime $V$ with $\min V\ge m$ one has $G(V)=\sum_{u<v}1/v\le\binom k2/m$, so nesting gives nothing once $\min V\gg k$.
+*Proof.* From the last display, $`k-k_{\mathrm{eff}}=\sum_{v\in V}\frac1v\sum_{q\mid v,\ v_q<v}\varphi(q)`$. If $`q\mid v`$ and $`v_q<v`$ then $`u=v_q`$ is an element of $`V`$ below $`v`$ with $`q\mid\gcd(u,v)`$. Hence $`\sum_{q\mid v,\ v_q<v}\varphi(q)\le\sum_{u\in V,\,u<v}\ \sum_{q\mid\gcd(u,v)}\varphi(q)=\sum_{u<v}\gcd(u,v)`$. $`\square`$
 
-Exact values (script `fin.py`): for the first 20 primes $k/(2k_{\rm eff})=0.533$; for $[20]$ it is $0.802$; $k_{\rm eff}/k=0.608$ for $[1000]$ (the limit is $6/\pi^2$) and $0.824$ for $(1000,2000]$. So nesting is a large gain on divisor-rich sets and no gain on GCD-sparse ones. Pairing schemes are the opposite: their near-pair errors are *bounded* by GCD sums (Theorem A5). Both are governed by the same statistic $G(V)/k$, but the provable bounds leave a wide range uncovered: nesting needs $G/k>0.066$ merely to be allowed to help (and is not guaranteed to), while Theorem A5 needs $G/k\lesssim0.02$.
+**Corollary A1.1 [PROVED].** The nesting lemma yields clearance $`c/k`$ with $`c=k/(2k_{\mathrm{eff}})\le\frac12\bigl(1-G(V)/k\bigr)^{-1}`$ when $`G(V)<k`$. To reach $`c\ge0.5355`$ by nesting one needs $`G(V)\ge(1-\tfrac1{1.071})k>0.0662\,k`$. For pairwise coprime $`V`$ with $`\min V\ge m`$ one has $`G(V)=\sum_{u<v}1/v\le\binom k2/m`$, so nesting gives nothing once $`\min V\gg k`$.
+
+Exact values (script `fin.py`): for the first 20 primes $`k/(2k_{\mathrm{eff}})=0.533`$; for $`[20]`$ it is $`0.802`$; $`k_{\mathrm{eff}}/k=0.608`$ for $`[1000]`$ (the limit is $`6/\pi^2`$) and $`0.824`$ for $`(1000,2000]`$. So nesting is a large gain on divisor-rich sets and no gain on GCD-sparse ones. Pairing schemes are the opposite: their near-pair errors are *bounded* by GCD sums (Theorem A5). Both are governed by the same statistic $`G(V)/k`$, but the provable bounds leave a wide range uncovered: nesting needs $`G/k>0.066`$ merely to be allowed to help (and is not guaranteed to), while Theorem A5 needs $`G/k\lesssim0.02`$.
 
 ## A2. The cutoff-level family and its exact certificate
 
-Setting (as in the `coprime-clearance` README, branch `formalize-coprime-clearance`): $n\ge2$, $\tfrac12\le c<\tfrac34$, $\mu=2c$, $D=\mu/n$, $0<p\le\tfrac12$ with $c(1+p)<1$, $U=U_c(V)=\{t\in[0,1]:\lVert vt\rVert>c/n\ \forall v\}$, $a_v=D/v$. For $v\ne u$, $g=\gcd(v,u)$, and a truncation length $A_v\in[0,a_v]$:
-$$S_{a,b}(d)=\{z\in[0,a]:\ -z\le r,\ pz-b\le r\le pz\},\quad r=d-\tfrac{a+b}2,\qquad C_A(v,u)=\sum_{0\le i<v}\ \sum_{0\le j\le u}\bigl\lvert S_{a_v,a_u}(\tfrac ju-\tfrac iv)\cap[0,A_v]\bigr\rvert .$$
+Setting (as in the `coprime-clearance` README, branch `formalize-coprime-clearance`): $`n\ge2`$, $`\tfrac12\le c<\tfrac34`$, $`\mu=2c`$, $`D=\mu/n`$, $`0<p\le\tfrac12`$ with $`c(1+p)<1`$, $`U=U_c(V)=\{t\in[0,1]:\lVert vt\rVert>c/n\ \forall v\}`$, $`a_v=D/v`$. For $`v\ne u`$, $`g=\gcd(v,u)`$, and a truncation length $`A_v\in[0,a_v]`$:
 
-**Lemma A2.0 (cutoff-level family) [PROVED by the argument of README §1; the README states it only for the normalisation $\sum_vvA_v=1$. This generalisation is my reading of that proof and has not been machine-checked.]** Let $\lambda\ge0$, $A_v=\min(a_v,\lambda)$ and $m=\sum_{v}vA_v\in[0,\mu]$. Then
-$$1\ \le\ \lvert U\rvert+(\mu-m)+p^{-1}\!\int_UY+\sum_{v\ne u}C_A(v,u),\qquad p^{-1}\!\int_UY\le\frac L{2p}\lvert U\rvert+\frac{\mu+2\mu^2}{2L}\quad(L>0).$$
+```math
+S_{a,b}(d)=\{z\in[0,a]:\ -z\le r,\ pz-b\le r\le pz\},\quad r=d-\tfrac{a+b}2,\qquad C_A(v,u)=\sum_{0\le i<v}\ \sum_{0\le j\le u}\bigl\lvert S_{a_v,a_u}(\tfrac ju-\tfrac iv)\cap[0,A_v]\bigr\rvert.
+```
 
-*Proof.* The README assigns to each covered time $t$ a triple (speed $v$, right endpoint $R$ of a hitting interval with maximal right endpoint, distance $z=R-t\in[0,a_v]$). (1) The times with $z>A_v$ have total measure at most $\sum_vv(a_v-A_v)=\mu-m$, since speed $v$ has $v$ intervals per period and each contributes a $z$-range of length $a_v-A_v$. (2) For the times with $z\le A_v$ the README's pairing $R-z\leftrightarrow R+pz$ applies verbatim: the outside point is either in $U$ (charge $p^{-1}\int_UY$) or covered by a partner speed $u\ne v$ whose displacement satisfies the constraints defining $S_{a_v,a_u}$, with $z\in[0,A_v]$ (charge $C_A(v,u)$). Neither step uses the value of $m$; the README takes $m=1$ only to make the continuum part of the pair sum at most $(1+p)/2$. The second inequality is the README's (3), which does not involve the truncation. $\square$
+**Lemma A2.0 (cutoff-level family) [PROVED by the argument of README §1; the README states it only for the normalisation $`\sum_vvA_v=1`$. This generalisation is my reading of that proof and has not been machine-checked.]** Let $`\lambda\ge0`$, $`A_v=\min(a_v,\lambda)`$ and $`m=\sum_{v}vA_v\in[0,\mu]`$. Then
 
-The cutoff $A_v=\min(a_v,\lambda)$ is the *concave truncation* of the brief (concave in $a_v$): slow speeds are truncated at exact cost $\mu-m$. The level $m$ is a genuine free parameter: $m=\mu$ is "no truncation", $m=1$ is the README.
+```math
+1\ \le\ \lvert U\rvert+(\mu-m)+p^{-1}\!\int_UY+\sum_{v\ne u}C_A(v,u),\qquad p^{-1}\!\int_UY\le\frac L{2p}\lvert U\rvert+\frac{\mu+2\mu^2}{2L}\quad(L>0).
+```
 
-Define $\Phi^{(m)}_p(V;\mu)=\sum_{v\ne u}C_A(v,u)$ and the **certificate value**
-$$T_p(V;\mu,m)=(\mu-m)+\Phi^{(m)}_p(V;\mu).$$
+*Proof.* The README assigns to each covered time $`t`$ a triple (speed $`v`$, right endpoint $`R`$ of a hitting interval with maximal right endpoint, distance $`z=R-t\in[0,a_v]`$). (1) The times with $`z>A_v`$ have total measure at most $`\sum_vv(a_v-A_v)=\mu-m`$, since speed $`v`$ has $`v`$ intervals per period and each contributes a $`z`$-range of length $`a_v-A_v`$. (2) For the times with $`z\le A_v`$ the README's pairing $`R-z\leftrightarrow R+pz`$ applies verbatim: the outside point is either in $`U`$ (charge $`p^{-1}\int_UY`$) or covered by a partner speed $`u\ne v`$ whose displacement satisfies the constraints defining $`S_{a_v,a_u}`$, with $`z\in[0,A_v]`$ (charge $`C_A(v,u)`$). Neither step uses the value of $`m`$; the README takes $`m=1`$ only to make the continuum part of the pair sum at most $`(1+p)/2`$. The second inequality is the README's (3), which does not involve the truncation. $`\square`$
+
+The cutoff $`A_v=\min(a_v,\lambda)`$ is the *concave truncation* of the brief (concave in $`a_v`$): slow speeds are truncated at exact cost $`\mu-m`$. The level $`m`$ is a genuine free parameter: $`m=\mu`$ is "no truncation", $`m=1`$ is the README.
+
+Define $`\Phi^{(m)}_p(V;\mu)=\sum_{v\ne u}C_A(v,u)`$ and the **certificate value**
+
+```math
+T_p(V;\mu,m)=(\mu-m)+\Phi^{(m)}_p(V;\mu).
+```
+
 It is a finite sum of lengths of intervals with rational endpoints, hence exactly computable.
 
-**Corollary A2 (per-set certificate) [PROVED from Lemma A2.0].** If $\sigma:=1-T_p(V;\mu,m)>0$ for some admissible $p$ and some $m\in(0,\mu]$, then
-$$\lvert U_c(V)\rvert\ \ge\ \frac{p\,\sigma^2}{2p\sigma+\mu+2\mu^2}\ >0,$$
-so $V$ has strict clearance $c/n=\mu/(2n)$.
+**Corollary A2 (per-set certificate) [PROVED from Lemma A2.0].** If $`\sigma:=1-T_p(V;\mu,m)>0`$ for some admissible $`p`$ and some $`m\in(0,\mu]`$, then
 
-*Proof.* Combine the two inequalities of the lemma: $\sigma-\frac{\mu+2\mu^2}{2L}\le(1+\frac L{2p})\lvert U\rvert$. Take $L=(\mu+2\mu^2)/\sigma$: the left side is $\sigma/2$ and $1+\frac L{2p}=\frac{2p\sigma+\mu+2\mu^2}{2p\sigma}$. $\square$
+```math
+\lvert U_c(V)\rvert\ \ge\ \frac{p\,\sigma^2}{2p\sigma+\mu+2\mu^2}\ >0,
+```
 
-So **"$T_p(V;\mu,m)<1$ for some $(p,m)$" is a rigorous certificate with no kernel, sup-norm or entropy loss.** `coprime-clearance` bounds $T$ from above uniformly at $m=1$ under a sparsity hypothesis. The right question for Target A is: *how large can $\min_{p,m}T_p(V;\mu,m)$ be over all $V$?* If it is below 1 for all $V$ at some $\mu>1.071$, `gain71` is beaten.
+so $`V`$ has strict clearance $`c/n=\mu/(2n)`$.
 
-*Implementation.* `phix.py` evaluates $\Phi^{(1)}$ in `Fraction` arithmetic in two ways: with the README's exact index ranges ($0\le i<v$, $0\le j\le u$, each displacement $mg/(vu)$ counted as often as it occurs), and with the periodic upper bound that counts each displacement $g$ times. They agree to all printed digits in every evaluation. `phim.py` evaluates $T_p(V;\mu,m)$ for general $m$ with the periodic count (an upper bound for $T$ in general). For the failure statements of Theorem A4(b) the README-faithful count was computed as well (`phim5.py`): it equals the periodic count at every one of the 176 grid points checked, so the failures are failures of the README's own functional.
+*Proof.* Combine the two inequalities of the lemma: $`\sigma-\frac{\mu+2\mu^2}{2L}\le(1+\frac L{2p})\lvert U\rvert`$. Take $`L=(\mu+2\mu^2)/\sigma`$: the left side is $`\sigma/2`$ and $`1+\frac L{2p}=\frac{2p\sigma+\mu+2\mu^2}{2p\sigma}`$. $`\square`$
+
+So **"$`T_p(V;\mu,m)<1`$ for some $`(p,m)`$" is a rigorous certificate with no kernel, sup-norm or entropy loss.** `coprime-clearance` bounds $`T`$ from above uniformly at $`m=1`$ under a sparsity hypothesis. The right question for Target A is: *how large can $`\min_{p,m}T_p(V;\mu,m)`$ be over all $`V`$?* If it is below 1 for all $`V`$ at some $`\mu>1.071`$, `gain71` is beaten.
+
+*Implementation.* `phix.py` evaluates $`\Phi^{(1)}`$ in `Fraction` arithmetic in two ways: with the README's exact index ranges ($`0\le i<v`$, $`0\le j\le u`$, each displacement $`mg/(vu)`$ counted as often as it occurs), and with the periodic upper bound that counts each displacement $`g`$ times. They agree to all printed digits in every evaluation. `phim.py` evaluates $`T_p(V;\mu,m)`$ for general $`m`$ with the periodic count (an upper bound for $`T`$ in general). For the failure statements of Theorem A4(b) the README-faithful count was computed as well (`phim5.py`): it equals the periodic count at every one of the 176 grid points checked, so the failures are failures of the README's own functional.
 
 ## A3. The grid kernel is not bounded by 1
 
-The README's symmetric grid kernel is $K_w(s,y)=\dfrac{G(1,s;y)+G(s,1;y)}{2sy}$ with $G(a,b;y)=\sum_{m\ge1}\lvert S_{a,b}(m/y)\rvert$, $w=2p$; for $v\le u$, $s=v/u$, $y=Du/\gcd(v,u)$, the untruncated pair $\{v,u\}$ costs $C(v,u)+C(u,v)\le 2D^2K_w(s,y)$. Its continuum limit has maximum $(1+w)/(2+w)$.
+The README's symmetric grid kernel is $`K_w(s,y)=\dfrac{G(1,s;y)+G(s,1;y)}{2sy}`$ with $`G(a,b;y)=\sum_{m\ge1}\lvert S_{a,b}(m/y)\rvert`$, $`w=2p`$; for $`v\le u`$, $`s=v/u`$, $`y=Du/\gcd(v,u)`$, the untruncated pair $`\{v,u\}`$ costs $`C(v,u)+C(u,v)\le 2D^2K_w(s,y)`$. Its continuum limit has maximum $`(1+w)/(2+w)`$.
 
-**Proposition A3 [PROVED].** For $0<p<1$:
-(i) $K_w(1,1)=1$; (ii) $K_w\bigl(p,\tfrac2{1+p}\bigr)=\dfrac{(1+p)^2}{4p}$.
-Hence $\sup K_w\ge\frac{(1+p)^2}{4p}\ge1$ for every $p$, with $\sup K_w\to\infty$ as $p\to0$ (the README's bound $K_w\le3+1/p$ shows the order $1/p$ is right).
+**Proposition A3 [PROVED].** For $`0<p<1`$:
+(i) $`K_w(1,1)=1`$; (ii) $`K_w\bigl(p,\tfrac2{1+p}\bigr)=\dfrac{(1+p)^2}{4p}`$.
+Hence $`\sup K_w\ge\frac{(1+p)^2}{4p}\ge1`$ for every $`p`$, with $`\sup K_w\to\infty`$ as $`p\to0`$ (the README's bound $`K_w\le3+1/p`$ shows the order $`1/p`$ is right).
 
-*Proof.* (i) $a=b=1$, $y=1$: $d=m$, $r=m-1$. For $m=1$, $r=0$ and every $z\in[0,1]$ satisfies $-z\le0$, $pz-1\le0\le pz$: length $1$. For $m\ge2$, $r\ge1>pz$: empty. So $G(1,1;1)=1$ and $K_w=2/2=1$.
-(ii) $y=2/(1+p)$, so $d=m(1+p)/2$ and, for both orders, $(a+b)/2=(1+p)/2$, $r=(m-1)(1+p)/2$. *Order $(1,p)$:* for $m=1$, $r=0$, all $z\in[0,1]$ satisfy $-z\le0$, $pz-p\le0\le pz$: length $1$; for $m\ge2$, $r\ge\frac{1+p}2>p\ge pz$: empty. So $G(1,p;y)=1$. *Order $(p,1)$:* for $m=1$ all $z\in[0,p]$ qualify: length $p$; for $m\ge2$, $r>p^2\ge pz$: empty. So $G(p,1;y)=p$ and $K_w=\frac{1+p}{2p\cdot2/(1+p)}$. $\square$
+*Proof.* (i) $`a=b=1`$, $`y=1`$: $`d=m`$, $`r=m-1`$. For $`m=1`$, $`r=0`$ and every $`z\in[0,1]`$ satisfies $`-z\le0`$, $`pz-1\le0\le pz`$: length $`1`$. For $`m\ge2`$, $`r\ge1>pz`$: empty. So $`G(1,1;1)=1`$ and $`K_w=2/2=1`$.
+(ii) $`y=2/(1+p)`$, so $`d=m(1+p)/2`$ and, for both orders, $`(a+b)/2=(1+p)/2`$, $`r=(m-1)(1+p)/2`$. *Order $`(1,p)`$:* for $`m=1`$, $`r=0`$, all $`z\in[0,1]`$ satisfy $`-z\le0`$, $`pz-p\le0\le pz`$: length $`1`$; for $`m\ge2`$, $`r\ge\frac{1+p}2>p\ge pz`$: empty. So $`G(1,p;y)=1`$. *Order $`(p,1)`$:* for $`m=1`$ all $`z\in[0,p]`$ qualify: length $`p`$; for $`m\ge2`$, $`r>p^2\ge pz`$: empty. So $`G(p,1;y)=p`$ and $`K_w=\frac{1+p}{2p\cdot2/(1+p)}`$. $`\square`$
 
-*Which pairs these are.* (i) is the limit of pairs of nearly equal speeds with reduced value $\approx N=1/D$; exactly, $[C(m,m+1)+C(m+1,m)]/(2D^2)=m/(m+1)$ at $D=1/m$, $p=\tfrac14$, for $m=10,100,1000$ (`fin.py`). (ii) is a pair with speed ratio $p$ and **reduced sum exactly $2N$** ($D(v+u)/g=(1+p)y=2$): the two arcs are tangent. An exact grid scan (`fin.py`) finds no larger value: e.g. $25/16$ at $(s,y)=(\tfrac14,\tfrac85)$ for $p=\tfrac14$.
+*Which pairs these are.* (i) is the limit of pairs of nearly equal speeds with reduced value $`\approx N=1/D`$; exactly, $`[C(m,m+1)+C(m+1,m)]/(2D^2)=m/(m+1)`$ at $`D=1/m`$, $`p=\tfrac14`$, for $`m=10,100,1000`$ (`fin.py`). (ii) is a pair with speed ratio $`p`$ and **reduced sum exactly $`2N`$** ($`D(v+u)/g=(1+p)y=2`$): the two arcs are tangent. An exact grid scan (`fin.py`) finds no larger value: e.g. $`25/16`$ at $`(s,y)=(\tfrac14,\tfrac85)`$ for $`p=\tfrac14`$.
 
-**Corollary A3.1 (no sup-norm argument) [PROVED].** Any bound of the form $\Phi^{(\mu)}\le D^2\sum_{v\ne u}\kappa$ with a constant $\kappa\ge\sup K_w\ge1$ gives a certificate value $\mu^2\kappa(1-\tfrac1n)$, which is $\ge1$ as soon as $\mu\ge(1-\tfrac1n)^{-1/2}$. So the one-sided kernel admits no sup-norm proof of any fixed $c>\tfrac12$ for large $n$. (`gain71` gets its near-pair sup down to $0.8100$ only by using two-sided tests, and its far value $0.7785$ is what caps $\mu$ at $1.071$.) Any improvement must bound the *distribution* of $(s,y)$ over the pairs of $V$: expensive pairs are near-tangent ones, and a fixed $v$ can have only few partners with $u'+v'$ close to $2N$ at a given gcd.
+**Corollary A3.1 (no sup-norm argument) [PROVED].** Any bound of the form $`\Phi^{(\mu)}\le D^2\sum_{v\ne u}\kappa`$ with a constant $`\kappa\ge\sup K_w\ge1`$ gives a certificate value $`\mu^2\kappa(1-\tfrac1n)`$, which is $`\ge1`$ as soon as $`\mu\ge(1-\tfrac1n)^{-1/2}`$. So the one-sided kernel admits no sup-norm proof of any fixed $`c>\tfrac12`$ for large $`n`$. (`gain71` gets its near-pair sup down to $`0.8100`$ only by using two-sided tests, and its far value $`0.7785`$ is what caps $`\mu`$ at $`1.071`$.) Any improvement must bound the *distribution* of $`(s,y)`$ over the pairs of $`V`$: expensive pairs are near-tangent ones, and a fixed $`v`$ can have only few partners with $`u'+v'`$ close to $`2N`$ at a given gcd.
 
 ## A4. Exact evaluation on adversarial sets
 
 ### A4.1 Test sets
 
-- $[n]$; $P_{20}$ = first 20 primes; intervals and dense composite clusters (A4.4).
+- $`[n]`$; $`P_{20}`$ = first 20 primes; intervals and dense composite clusters (A4.4).
 - Adversaries found by float hill-climbing, then re-evaluated exactly:
-  - against the README normalisation $m=1$: $X_{20}=\{2,\dots,8,10\}\cup\{23,27,29,31\}\cup\{52,\dots,59\}$; $Y_{20}=\{1,\dots,8,10\}\cup\{27,29,31\}\cup\{52,\dots,59\}$; $X_{32}=\{2,\dots,11,13,14,16\}\cup\{37,41,43,47,49,51\}\cup\{82,83,86,\dots,96\}$; $Z_{16}=\{1,\dots,6,8,10,19,21,41,42,43,44,46,48\}$; $W_{20}=\{6,9,12,\dots,17,19,21,22,46,50,81,87,93,106,171,174,196\}$. The persistent shape is a three-cluster set of height $3n$ (about $0.4n$ small speeds, $0.2n$ odd speeds near $1.2n$ to $1.6n$, $0.4n$ speeds near $2.6n$ to $3n$);
-  - against the two-parameter certificate $\min_{p,m}T$: $Q_{16}=\{22,23,24,26,28,66,67,68,70,72,74,75,78,89,114,160\}$, $R_{12}=\{1,7,8,9,10,11,24,26,27,43,75,112\}$, $S_{20}=\{1,2,4,5,7,10,14,19,23,27,33,51,\dots,54,56,\dots,60\}$.
+  - against the README normalisation $`m=1`$: $`X_{20}=\{2,\dots,8,10\}\cup\{23,27,29,31\}\cup\{52,\dots,59\}`$; $`Y_{20}=\{1,\dots,8,10\}\cup\{27,29,31\}\cup\{52,\dots,59\}`$; $`X_{32}=\{2,\dots,11,13,14,16\}\cup\{37,41,43,47,49,51\}\cup\{82,83,86,\dots,96\}`$; $`Z_{16}=\{1,\dots,6,8,10,19,21,41,42,43,44,46,48\}`$; $`W_{20}=\{6,9,12,\dots,17,19,21,22,46,50,81,87,93,106,171,174,196\}`$. The persistent shape is a three-cluster set of height $`3n`$ (about $`0.4n`$ small speeds, $`0.2n`$ odd speeds near $`1.2n`$ to $`1.6n`$, $`0.4n`$ speeds near $`2.6n`$ to $`3n`$);
+  - against the two-parameter certificate $`\min_{p,m}T`$: $`Q_{16}=\{22,23,24,26,28,66,67,68,70,72,74,75,78,89,114,160\}`$, $`R_{12}=\{1,7,8,9,10,11,24,26,27,43,75,112\}`$, $`S_{20}=\{1,2,4,5,7,10,14,19,23,27,33,51,\dots,54,56,\dots,60\}`$.
 
-### A4.2 README normalisation $m=1$ [EXACT]
+### A4.2 README normalisation $`m=1`$ [EXACT]
 
-$\min_p T_p(V;\mu,1)$ over the tested admissible $p$ (5 to 12 values in $[10^{-6},\tfrac12]$; all individual values are in Appendix R):
+$`\min_p T_p(V;\mu,1)`$ over the tested admissible $`p`$ (5 to 12 values in $`[10^{-6},\tfrac12]`$; all individual values are in Appendix R):
 
-| Set | $c=0.625$ | $c=0.65$ | $c=0.675$ | $c=0.70$ | $c=0.725$ |
+| Set | $`c=0.625`$ | $`c=0.65`$ | $`c=0.675`$ | $`c=0.70`$ | $`c=0.725`$ |
 |---|---|---|---|---|---|
-| $[20]$ | 0.347 | 0.434 | 0.524 | 0.614 | |
-| $P_{20}$ | 0.743 | 0.788 | 0.846 | 0.880 | |
-| $X_{20}$ | 0.756 | 0.844 | 0.897 | 0.975 | **1.032** |
-| $Y_{20}$ | 0.789 | 0.903 | 0.964 | 0.982 | |
-| $X_{32}$ | 0.758 | 0.814 | 0.936 | **1.008** | **1.057** |
-| $Z_{16}$ | | 0.768 | | 0.989 | |
-| $W_{20}$ | | 0.897 | 0.976 | | |
+| $`[20]`$ | 0.347 | 0.434 | 0.524 | 0.614 | |
+| $`P_{20}`$ | 0.743 | 0.788 | 0.846 | 0.880 | |
+| $`X_{20}`$ | 0.756 | 0.844 | 0.897 | 0.975 | **1.032** |
+| $`Y_{20}`$ | 0.789 | 0.903 | 0.964 | 0.982 | |
+| $`X_{32}`$ | 0.758 | 0.814 | 0.936 | **1.008** | **1.057** |
+| $`Z_{16}`$ | | 0.768 | | 0.989 | |
+| $`W_{20}`$ | | 0.897 | 0.976 | | |
 
-**Theorem A4(a) [EXACT; for the listed $p$ only].** For $V=X_{32}$, $\mu=\tfrac75$, $m=1$: $T_p\ge1.0081$ for each $p\in\{10^{-6},\tfrac1{1000},\tfrac1{100},\tfrac1{50},\tfrac1{20},\tfrac1{10},\tfrac3{20},\tfrac14,\tfrac3{10},\tfrac7{20},\tfrac38,\tfrac25\}$. For $\mu=\tfrac{29}{20}$, $T_p\ge1.0571$ at 12 values of $p\in[10^{-6},\tfrac38]$ (admissible range $p<0.379$), and $T_p(X_{20})\ge1.0318$ at 11 values. *So the README's scheme, even evaluated exactly, cannot certify $c=0.70$ for $X_{32}$ at any tested $p$.*
+**Theorem A4(a) [EXACT; for the listed $`p`$ only].** For $`V=X_{32}`$, $`\mu=\tfrac75`$, $`m=1`$: $`T_p\ge1.0081`$ for each $`p\in\{10^{-6},\tfrac1{1000},\tfrac1{100},\tfrac1{50},\tfrac1{20},\tfrac1{10},\tfrac3{20},\tfrac14,\tfrac3{10},\tfrac7{20},\tfrac38,\tfrac25\}`$. For $`\mu=\tfrac{29}{20}`$, $`T_p\ge1.0571`$ at 12 values of $`p\in[10^{-6},\tfrac38]`$ (admissible range $`p<0.379`$), and $`T_p(X_{20})\ge1.0318`$ at 11 values. *So the README's scheme, even evaluated exactly, cannot certify $`c=0.70`$ for $`X_{32}`$ at any tested $`p`$.*
 
 ### A4.3 Free cutoff level [EXACT]
 
-The failure in A4.2 is an artefact of fixing $m=1$. Values of $\min T_p(V;\mu,m)$ over the grid $p\in\{\tfrac1{1000},\tfrac1{20},\tfrac1{10},\tfrac14,\tfrac7{20},\tfrac38\}$ (as admissible), $m\in\{\tfrac25,\tfrac35,\tfrac45,1,\tfrac{11}{10},\tfrac65,\tfrac{13}{10},\mu\}$ (subgrids for some sets, see Appendix R), with the minimising $(p,m)$:
+The failure in A4.2 is an artefact of fixing $`m=1`$. Values of $`\min T_p(V;\mu,m)`$ over the grid $`p\in\{\tfrac1{1000},\tfrac1{20},\tfrac1{10},\tfrac14,\tfrac7{20},\tfrac38\}`$ (as admissible), $`m\in\{\tfrac25,\tfrac35,\tfrac45,1,\tfrac{11}{10},\tfrac65,\tfrac{13}{10},\mu\}`$ (subgrids for some sets, see Appendix R), with the minimising $`(p,m)`$:
 
-| Set | $n$ | $c=0.65$ ($\mu=\tfrac{13}{10}$) | $c=0.70$ ($\mu=\tfrac75$) | $c=0.725$ ($\mu=\tfrac{29}{20}$) | $n/(2k_{\rm eff})$ | true $c$ |
+| Set | $`n`$ | $`c=0.65`$ ($`\mu=\tfrac{13}{10}`$) | $`c=0.70`$ ($`\mu=\tfrac75`$) | $`c=0.725`$ ($`\mu=\tfrac{29}{20}`$) | $`n/(2k_{\mathrm{eff}})`$ | true $`c`$ |
 |---|---|---|---|---|---|---|
-| $[20]$ | 20 | 0.125 $(\tfrac1{1000},\mu)$ | 0.204 $(\tfrac1{1000},\mu)$ | | 0.802 | 0.952 |
-| $P_{20}$ | 20 | 0.767 $(\tfrac1{1000},\tfrac65)$ | 0.848 $(\tfrac1{1000},\mu)$ | | 0.533 | 5.00 |
-| $X_{20}$ | 20 | 0.824 $(\tfrac1{1000},\tfrac45)$ | 0.892 $(\tfrac7{20},\mu)$ | 0.871 $(\tfrac7{20},\mu)$ | 0.655 | 3.20 |
-| $X_{32}$ | 32 | 0.804 $(\tfrac1{1000},\tfrac45)$ | 0.897 $(\tfrac7{20},\mu)$ | 0.878 $(\tfrac7{20},\mu)$ | 0.650 | 3.04 |
-| $Z_{16}$ | 16 | | 0.837 $(\tfrac7{20},\mu)$ | 0.828 $(\tfrac7{20},\mu)$ | 0.696 | 1.78 |
-| $W_{20}$ | 20 | 0.885 $(\tfrac1{1000},\tfrac45)$ | | | | |
-| $S_{20}$ | 20 | | 0.905 $(\tfrac1{1000},1)$ | 0.990 $(\tfrac1{1000},\tfrac45)$ | | |
-| $R_{12}$ | 12 | | 0.641 $(\tfrac1{1000},\mu)$ | **1.037** $(\tfrac1{1000},\mu)$ | 0.585 | 2.24 |
-| $Q_{16}$ | 16 | | 0.984 $(\tfrac1{1000},1)$ | **1.047** $(\tfrac1{20},1)$ | 0.572 | 3.41 |
+| $`[20]`$ | 20 | 0.125 $`(\tfrac1{1000},\mu)`$ | 0.204 $`(\tfrac1{1000},\mu)`$ | | 0.802 | 0.952 |
+| $`P_{20}`$ | 20 | 0.767 $`(\tfrac1{1000},\tfrac65)`$ | 0.848 $`(\tfrac1{1000},\mu)`$ | | 0.533 | 5.00 |
+| $`X_{20}`$ | 20 | 0.824 $`(\tfrac1{1000},\tfrac45)`$ | 0.892 $`(\tfrac7{20},\mu)`$ | 0.871 $`(\tfrac7{20},\mu)`$ | 0.655 | 3.20 |
+| $`X_{32}`$ | 32 | 0.804 $`(\tfrac1{1000},\tfrac45)`$ | 0.897 $`(\tfrac7{20},\mu)`$ | 0.878 $`(\tfrac7{20},\mu)`$ | 0.650 | 3.04 |
+| $`Z_{16}`$ | 16 | | 0.837 $`(\tfrac7{20},\mu)`$ | 0.828 $`(\tfrac7{20},\mu)`$ | 0.696 | 1.78 |
+| $`W_{20}`$ | 20 | 0.885 $`(\tfrac1{1000},\tfrac45)`$ | | | | |
+| $`S_{20}`$ | 20 | | 0.905 $`(\tfrac1{1000},1)`$ | 0.990 $`(\tfrac1{1000},\tfrac45)`$ | | |
+| $`R_{12}`$ | 12 | | 0.641 $`(\tfrac1{1000},\mu)`$ | **1.037** $`(\tfrac1{1000},\mu)`$ | 0.585 | 2.24 |
+| $`Q_{16}`$ | 16 | | 0.984 $`(\tfrac1{1000},1)`$ | **1.047** $`(\tfrac1{20},1)`$ | 0.572 | 3.41 |
 
-"true $c$" is $n\cdot\max_t\min_v\lVert vt\rVert$, computed exactly by enumerating crossing points (`fin.py`).
+"true $`c`$" is $`n\cdot\max_t\min_v\lVert vt\rVert`$, computed exactly by enumerating crossing points (`fin.py`).
 
-**Theorem A4(b) [EXACT; for the listed grid only].** For $V=Q_{16}$ and $\mu=\tfrac{29}{20}$ ($c=0.725$): $T_p(V;\mu,m)\ge1.0469$ at all $48$ grid points $(p,m)$, $p\in\{\tfrac1{1000},\tfrac1{20},\tfrac1{10},\tfrac14,\tfrac7{20},\tfrac38\}$, $m\in\{\tfrac25,\tfrac35,\tfrac45,1,\tfrac{11}{10},\tfrac65,\tfrac{13}{10},\tfrac{29}{20}\}$. For $V=R_{12}$ and $\mu=\tfrac{29}{20}$: $T\ge1.0370$ at the 48 grid points with $p\in\{\tfrac1{1000},\tfrac1{20},\tfrac1{10},\tfrac14,\tfrac13,\tfrac7{20}\}$; at $\mu=\tfrac{37}{25}$: $T\ge1.0857$.
+**Theorem A4(b) [EXACT; for the listed grid only].** For $`V=Q_{16}`$ and $`\mu=\tfrac{29}{20}`$ ($`c=0.725`$): $`T_p(V;\mu,m)\ge1.0469`$ at all $`48`$ grid points $`(p,m)`$, $`p\in\{\tfrac1{1000},\tfrac1{20},\tfrac1{10},\tfrac14,\tfrac7{20},\tfrac38\}`$, $`m\in\{\tfrac25,\tfrac35,\tfrac45,1,\tfrac{11}{10},\tfrac65,\tfrac{13}{10},\tfrac{29}{20}\}`$. For $`V=R_{12}`$ and $`\mu=\tfrac{29}{20}`$: $`T\ge1.0370`$ at the 48 grid points with $`p\in\{\tfrac1{1000},\tfrac1{20},\tfrac1{10},\tfrac14,\tfrac13,\tfrac7{20}\}`$; at $`\mu=\tfrac{37}{25}`$: $`T\ge1.0857`$.
 
-**Theorem A4(c) [EXACT].** Every set in the table has $\min_{p,m}T<1$ at $\mu=\tfrac75$ (where computed), the worst being $Q_{16}$ at $0.9841$; and at $\mu=\tfrac{13}{10}$ the worst is $W_{20}$ at $0.8847$.
+**Theorem A4(c) [EXACT].** Every set in the table has $`\min_{p,m}T<1`$ at $`\mu=\tfrac75`$ (where computed), the worst being $`Q_{16}`$ at $`0.9841`$; and at $`\mu=\tfrac{13}{10}`$ the worst is $`W_{20}`$ at $`0.8847`$.
 
-**Reading.** With the cutoff level free, the exact one-sided certificate proves $c=0.70$ on every set I could construct or find, and provably (on the grid) does not prove $c=0.725$ on $Q_{16}$ and $R_{12}$. The scheme's ceiling for general $V$ is therefore in $[0.70,0.725)$ **on present evidence**, strictly below the $3/4$ of the sparse case. I did not prove failure for all real $(p,m)$: $T$ is continuous in both and the margin is $0.047$, but no Lipschitz bound was derived. Float hill-climbs against $\min_{p,m}T$ (A4.4) found nothing above $0.98$ at $\mu=1.4$ for $n\le20$.
+**Reading.** With the cutoff level free, the exact one-sided certificate proves $`c=0.70`$ on every set I could construct or find, and provably (on the grid) does not prove $`c=0.725`$ on $`Q_{16}`$ and $`R_{12}`$. The scheme's ceiling for general $`V`$ is therefore in $`[0.70,0.725)`$ **on present evidence**, strictly below the $`3/4`$ of the sparse case. I did not prove failure for all real $`(p,m)`$: $`T`$ is continuous in both and the margin is $`0.047`$, but no Lipschitz bound was derived. Float hill-climbs against $`\min_{p,m}T`$ (A4.4) found nothing above $`0.98`$ at $`\mu=1.4`$ for $`n\le20`$.
 
-**Honesty note.** All these adversarial sets are *easy* instances of the lonely runner problem (true clearance $2/n$ to $3.4/n$). They defeat the certificate, not the conjecture. The truly hard sets ($[n]$-like) have enormous certificate slack ($T=0.20$ at $c=0.70$).
+**Honesty note.** All these adversarial sets are *easy* instances of the lonely runner problem (true clearance $`2/n`$ to $`3.4/n`$). They defeat the certificate, not the conjecture. The truly hard sets ($`[n]`$-like) have enormous certificate slack ($`T=0.20`$ at $`c=0.70`$).
 
 ### A4.4 Further data
 
-[EXACT, $n=40$, $p=\tfrac14$, `phi.py`] $T$ at $\mu=1.30$ for $m=1$ / $m=\mu$: $[40]$: $0.503$ / $0.233$; first 40 primes: $0.859$ / $0.871$; $\{41,\dots,80\}$: $0.819$ / $0.813$; 40 random elements of $[1,2000]$: $0.858$ / $0.893$. At $\mu=1.07$, $m=1$: $0.122$, $0.594$, $0.464$, $0.602$. So neither normalisation dominates: truncation helps on far (sparse) sets, no truncation helps on dense ones, and the optimum is set-dependent.
+[EXACT, $`n=40`$, $`p=\tfrac14`$, `phi.py`] $`T`$ at $`\mu=1.30`$ for $`m=1`$ / $`m=\mu`$: $`[40]`$: $`0.503`$ / $`0.233`$; first 40 primes: $`0.859`$ / $`0.871`$; $`\{41,\dots,80\}`$: $`0.819`$ / $`0.813`$; 40 random elements of $`[1,2000]`$: $`0.858`$ / $`0.893`$. At $`\mu=1.07`$, $`m=1`$: $`0.122`$, $`0.594`$, $`0.464`$, $`0.602`$. So neither normalisation dominates: truncation helps on far (sparse) sets, no truncation helps on dense ones, and the optimum is set-dependent.
 
-[FLOAT, $n=60$, `phiscan.py`] Composite clusters, tested first as the brief demands, at $\mu=1.3$, $p=\tfrac14$, $m=1$ (threshold for $\Phi$: $0.700$): $\Phi=0.430$ for $2\cdot[A,A+n)$, $0.435$ for two dilates, $0.356$ for multiples of 6 plus odd numbers, $0.144$ for 7-smooth numbers, $0.481$ for random subsets of $[N,3N]$, and at most $0.5995$ over all intervals $[A,A+n)$ with $A/N\in[0,6]$. *Dense composite clusters are not the adversaries of this functional.*
+[FLOAT, $`n=60`$, `phiscan.py`] Composite clusters, tested first as the brief demands, at $`\mu=1.3`$, $`p=\tfrac14`$, $`m=1`$ (threshold for $`\Phi`$: $`0.700`$): $`\Phi=0.430`$ for $`2\cdot[A,A+n)`$, $`0.435`$ for two dilates, $`0.356`$ for multiples of 6 plus odd numbers, $`0.144`$ for 7-smooth numbers, $`0.481`$ for random subsets of $`[N,3N]`$, and at most $`0.5995`$ over all intervals $`[A,A+n)`$ with $`A/N\in[0,6]`$. *Dense composite clusters are not the adversaries of this functional.*
 
-[FLOAT, hill-climbs] Maximising $\min_pT_p(V;\mu,1)$: $n=16$, $H_{\max}=48$: $0.874$ at $\mu=1.3$; $n=20$, $H_{\max}=60$: $0.859$ / $0.907$ / $0.974$ at $\mu=1.3/1.35/1.4$. Maximising $\min_{p,m}T$ (grid $p\in\{0.9p_{\max},0.25,0.1,0.01\}$, $m\in\{\mu,1.2,1,0.8\}$): $\mu=1.3$: $0.859$ ($n=16$); $\mu=1.4$: $0.979$ ($n=16$), $0.941$ ($n=20$); $\mu=1.45$: $0.987$ ($n=16$, $H_{\max}=48$), $1.0002$ ($S_{20}$; exact re-check gives $0.990$ on the finer grid), $1.0495$ ($Q_{16}$, $H_{\max}=160$); $\mu=1.48$: $1.025$ and $1.105$ ($R_{12}$).
+[FLOAT, hill-climbs] Maximising $`\min_pT_p(V;\mu,1)`$: $`n=16`$, $`H_{\max}=48`$: $`0.874`$ at $`\mu=1.3`$; $`n=20`$, $`H_{\max}=60`$: $`0.859`$ / $`0.907`$ / $`0.974`$ at $`\mu=1.3/1.35/1.4`$. Maximising $`\min_{p,m}T`$ (grid $`p\in\{0.9p_{\max},0.25,0.1,0.01\}`$, $`m\in\{\mu,1.2,1,0.8\}`$): $`\mu=1.3`$: $`0.859`$ ($`n=16`$); $`\mu=1.4`$: $`0.979`$ ($`n=16`$), $`0.941`$ ($`n=20`$); $`\mu=1.45`$: $`0.987`$ ($`n=16`$, $`H_{\max}=48`$), $`1.0002`$ ($`S_{20}`$; exact re-check gives $`0.990`$ on the finer grid), $`1.0495`$ ($`Q_{16}`$, $`H_{\max}=160`$); $`\mu=1.48`$: $`1.025`$ and $`1.105`$ ($`R_{12}`$).
 
-**[CONJECTURE A].** For every finite $V$ with $n\ge2$ there are admissible $p$ and $m\in(0,\mu]$ with $T_p(V;\mu,m)<1$ at $\mu=\tfrac{13}{10}$. By Corollary A2 this would give clearance $0.65/n$ for all $V$, against `gain71`'s $0.5355/n$. The largest value found at $\mu=\tfrac{13}{10}$ is $0.885$. The evidence is $n\le40$ only, and the worst case may creep up with $n$; the statement at $\mu=\tfrac54$ is safer (largest value found $0.79$) and would already give $0.625/n$.
+**[CONJECTURE A].** For every finite $`V`$ with $`n\ge2`$ there are admissible $`p`$ and $`m\in(0,\mu]`$ with $`T_p(V;\mu,m)<1`$ at $`\mu=\tfrac{13}{10}`$. By Corollary A2 this would give clearance $`0.65/n`$ for all $`V`$, against `gain71`'s $`0.5355/n`$. The largest value found at $`\mu=\tfrac{13}{10}`$ is $`0.885`$. The evidence is $`n\le40`$ only, and the worst case may creep up with $`n`$; the statement at $`\mu=\tfrac54`$ is safer (largest value found $`0.79`$) and would already give $`0.625/n`$.
 
 ## A5. The harmonic form of the coprime theorem
 
-**Theorem A5 [PROVED from the README's §4 bound $C_\lambda(v,u)\le vu\,A_{1+p}(A_v,a_u)+g\min(A_v,a_u/p)$ and its continuum summation $\le(1+p)/2$, both at $m=1$].** In the setting of A2 with $m=1$,
-$$\Phi^{(1)}_p(V;\mu)\ \le\ \frac{1+p}2+\Bigl(1+\frac1p\Bigr)h_p(V),\qquad h_p(V):=D\sum_{\substack{v<u\\(1+p)Du\ \ge\ \gcd(v,u)}}\frac{\gcd(v,u)}u\ \le\ D\,G(V).$$
+**Theorem A5 [PROVED from the README's §4 bound $`C_\lambda(v,u)\le vu\,A_{1+p}(A_v,a_u)+g\min(A_v,a_u/p)`$ and its continuum summation $`\le(1+p)/2`$, both at $`m=1`$].** In the setting of A2 with $`m=1`$,
 
-*Proof.* Summing the first terms of the cited bound over all ordered pairs gives at most $(1+p)/2$ (README §4: $\min(kz,a_u)\le k\min(z,A_u)$ for $z\le A_v\le\lambda$, then the rectangle identity and $\sum vA_v=1$). For the second terms, note that $C_\lambda(v,u)=0$ unless some nonzero displacement $d=mg/(vu)$, $m\ge1$, admits $z$ with $r\le pz\le pA_v$, which requires $g/(vu)\le\frac{a_v+a_u}2+pa_v$, i.e. $g\le D(\tfrac u2+\tfrac v2+pu)\le(1+p)D\max(v,u)$; the same bound holds with the roles exchanged. So only unordered pairs $\{v<u\}$ with $(1+p)Du\ge g$ contribute, and for those $g\min(A_v,a_u/p)+g\min(A_u,a_v/p)\le g\,a_u/p+g\,a_u=(1+\tfrac1p)Dg/u$. $\square$
+```math
+\Phi^{(1)}_p(V;\mu)\ \le\ \frac{1+p}2+\Bigl(1+\frac1p\Bigr)h_p(V),\qquad h_p(V):=D\sum_{\substack{v<u\\(1+p)Du\ \ge\ \gcd(v,u)}}\frac{\gcd(v,u)}u\ \le\ D\,G(V).
+```
 
-**Corollary A5.1 [PROVED].** If $h_p(V)<\dfrac{p\,(3-2\mu-p)}{2(1+p)}$ then $\lvert U_c(V)\rvert>0$, with the explicit bound of Corollary A2 for $\sigma=\tfrac{3-2\mu-p}2-(1+\tfrac1p)h_p(V)$.
+*Proof.* Summing the first terms of the cited bound over all ordered pairs gives at most $`(1+p)/2`$ (README §4: $`\min(kz,a_u)\le k\min(z,A_u)`$ for $`z\le A_v\le\lambda`$, then the rectangle identity and $`\sum vA_v=1`$). For the second terms, note that $`C_\lambda(v,u)=0`$ unless some nonzero displacement $`d=mg/(vu)`$, $`m\ge1`$, admits $`z`$ with $`r\le pz\le pA_v`$, which requires $`g/(vu)\le\frac{a_v+a_u}2+pa_v`$, i.e. $`g\le D(\tfrac u2+\tfrac v2+pu)\le(1+p)D\max(v,u)`$; the same bound holds with the roles exchanged. So only unordered pairs $`\{v<u\}`$ with $`(1+p)Du\ge g`$ contribute, and for those $`g\min(A_v,a_u/p)+g\min(A_u,a_v/p)\le g\,a_u/p+g\,a_u=(1+\tfrac1p)Dg/u`$. $`\square`$
 
-This replaces the two-parameter hypothesis "$B_T(V)\le\varepsilon$" of the package's Theorem A by a single Gál-type GCD sum (the $B_T$ form follows by splitting the sum at $Du=Tg$; always $h_p\le(1+p)\mu^2/2$). It is a reformulation, not a new range of $c$: it still requires $G(V)=O(n)$ with a small constant, e.g. $G(V)\le0.022\,n$ at $\mu=1.2$, $p=0.3$. For comparison $G(V)/n$ is $0.29$ for $Q_{16}$, $0.31$ for $P_{20}$, $0.63$ for $X_{20}$, $0.71$ for $X_{32}$, $1.34$ for $[20]$: every interesting set is outside the range of the GCD-sum bound, although the exact certificate handles all of them at $c=0.70$.
+**Corollary A5.1 [PROVED].** If $`h_p(V)<\dfrac{p\,(3-2\mu-p)}{2(1+p)}`$ then $`\lvert U_c(V)\rvert>0`$, with the explicit bound of Corollary A2 for $`\sigma=\tfrac{3-2\mu-p}2-(1+\tfrac1p)h_p(V)`$.
+
+This replaces the two-parameter hypothesis "$`B_T(V)\le\varepsilon`$" of the package's Theorem A by a single Gál-type GCD sum (the $`B_T`$ form follows by splitting the sum at $`Du=Tg`$; always $`h_p\le(1+p)\mu^2/2`$). It is a reformulation, not a new range of $`c`$: it still requires $`G(V)=O(n)`$ with a small constant, e.g. $`G(V)\le0.022\,n`$ at $`\mu=1.2`$, $`p=0.3`$. For comparison $`G(V)/n`$ is $`0.29`$ for $`Q_{16}`$, $`0.31`$ for $`P_{20}`$, $`0.63`$ for $`X_{20}`$, $`0.71`$ for $`X_{32}`$, $`1.34`$ for $`[20]`$: every interesting set is outside the range of the GCD-sum bound, although the exact certificate handles all of them at $`c=0.70`$.
 
 ## A6. Verdict on the three requested mechanisms
 
-1. **Concave truncation.** It is the common cutoff $A_v=\min(a_v,\lambda)$, and its level $m$ is a free parameter that the existing write-up fixes at 1 (Lemma A2.0). Freeing it matters: it moves the exact ceiling on three-cluster sets from below $0.70$ to above it. With $(p,m)$ free the exact certificate reaches $c=0.70$ on every tested set and fails at $c=0.725$ on $Q_{16}$, $R_{12}$ (grid). So concave truncation with a *common* cutoff cannot reach $3/4$ for all $V$ through this inequality. Non-uniform truncation profiles $A_v\in[0,a_v]$ (also covered by the proof of Lemma A2.0) were not explored and are the obvious next degree of freedom.
-2. **$k_{\rm eff}$ primitive nesting.** Sharp ceiling: Theorem A1. It is useless on GCD-sparse sets ($0.533$ on $P_{20}$, $0.572$ on $Q_{16}$), and it cannot be combined with the pairing bound through the statistic $G(V)$: the nesting gain is bounded *above* by $G(V)$, and the pairing error is also only bounded above by it. A dichotomy would need a lower bound on the nesting gain in terms of the actual pair cost; $[n]$ versus $X_{32}$ shows the two are not comparable.
-3. **Multi-regime decomposition.** On every test set at least one of {nesting, exact certificate} gives $c\ge0.65$ (last columns of the table), and the certificate alone always does. I have no proof in general: a union of a GCD-sparse part and a dense part defeats the naive split because $k_{\rm eff}$ does not localise and $T$ has cross terms.
+1. **Concave truncation.** It is the common cutoff $`A_v=\min(a_v,\lambda)`$, and its level $`m`$ is a free parameter that the existing write-up fixes at 1 (Lemma A2.0). Freeing it matters: it moves the exact ceiling on three-cluster sets from below $`0.70`$ to above it. With $`(p,m)`$ free the exact certificate reaches $`c=0.70`$ on every tested set and fails at $`c=0.725`$ on $`Q_{16}`$, $`R_{12}`$ (grid). So concave truncation with a *common* cutoff cannot reach $`3/4`$ for all $`V`$ through this inequality. Non-uniform truncation profiles $`A_v\in[0,a_v]`$ (also covered by the proof of Lemma A2.0) were not explored and are the obvious next degree of freedom.
+2. **$`k_{\mathrm{eff}}`$ primitive nesting.** Sharp ceiling: Theorem A1. It is useless on GCD-sparse sets ($`0.533`$ on $`P_{20}`$, $`0.572`$ on $`Q_{16}`$), and it cannot be combined with the pairing bound through the statistic $`G(V)`$: the nesting gain is bounded *above* by $`G(V)`$, and the pairing error is also only bounded above by it. A dichotomy would need a lower bound on the nesting gain in terms of the actual pair cost; $`[n]`$ versus $`X_{32}`$ shows the two are not comparable.
+3. **Multi-regime decomposition.** On every test set at least one of {nesting, exact certificate} gives $`c\ge0.65`$ (last columns of the table), and the certificate alone always does. I have no proof in general: a union of a GCD-sparse part and a dense part defeats the naive split because $`k_{\mathrm{eff}}`$ does not localise and $`T`$ has cross terms.
 
-**Bottom line for Target A.** `gain71`'s $0.5355/k$ stands. The route I would pursue is Conjecture A: a *distributional* bound for the exact functional of the one-sided scheme with free cutoff level. Proposition A3 identifies the only expensive pairs (near-tangent, reduced sum near $2N$), and the data say the total cost stays below 1 up to $\mu\approx1.4$. A proof at $\mu=\tfrac54$ would improve `gain71` to $0.625/k$ by Corollary A2.
+**Bottom line for Target A.** `gain71`'s $`0.5355/k`$ stands. The route I would pursue is Conjecture A: a *distributional* bound for the exact functional of the one-sided scheme with free cutoff level. Proposition A3 identifies the only expensive pairs (near-tangent, reduced sum near $`2N`$), and the data say the total cost stays below 1 up to $`\mu\approx1.4`$. A proof at $`\mu=\tfrac54`$ would improve `gain71` to $`0.625/k`$ by Corollary A2.
 
 ---
 
@@ -438,16 +492,16 @@ This replaces the two-parameter hypothesis "$B_T(V)\le\varepsilon$" of the packa
 | Result | What a formalisation needs | Difficulty |
 |---|---|---|
 | Band law, Thm B1 | Already in the Wave 5B/6C style; `ZMod M`, units, one congruence manipulation | trivial |
-| Thm B3 (a), (b) | Finite counting on `(ZMod M)ˣ` modulo $\pm1$; bijectivity of doubling for odd $M$; $\lvert A\cup\delta^{-1}A\rvert=2\lvert A\rvert-\lvert A\cap\delta^{-1}A\rvert$ | easy |
-| Prop B2.1 (a), (b) | Pure interval arithmetic over $\mathbb Q$ on the explicit set; each step is a linear inequality (`linarith` after clearing denominators). The dyadic part needs only $\mathcal D\subset(0,\frac12)$ and the hypothesis $s/N\notin\mathcal D$ | easy |
-| Prop B2.2 | Residues mod $6$ and mod $2N+4$; `omega` after writing $N=3m$ | easy |
+| Thm B3 (a), (b) | Finite counting on `(ZMod M)ˣ` modulo $`\pm1`$; bijectivity of doubling for odd $`M`$; $`\lvert A\cup\delta^{-1}A\rvert=2\lvert A\rvert-\lvert A\cap\delta^{-1}A\rvert`$ | easy |
+| Prop B2.1 (a), (b) | Pure interval arithmetic over $`\mathbb Q`$ on the explicit set; each step is a linear inequality (`linarith` after clearing denominators). The dyadic part needs only $`\mathcal D\subset(0,\frac12)`$ and the hypothesis $`s/N\notin\mathcal D`$ | easy |
+| Prop B2.2 | Residues mod $`6`$ and mod $`2N+4`$; `omega` after writing $`N=3m`$ | easy |
 | Thm B4, Cor B4.1 | Three-case cardinality bound plus weak duality (a finite double-sum exchange) | easy |
-| Thm B5 | A finite unsatisfiability statement per $(N,H,R)$. Not checkable by `decide`. Recommended: re-derive via a SAT/cardinality encoding with a DRAT/LRAT proof and a verified checker; the instances are small ($H\le127$ variables, a few hundred to a few thousand band clauses). The upper bounds are explicit sets checkable by direct evaluation of the band law | medium (infrastructure) |
-| Lemma A1.0, Thm A1 | Union bound on the circle, $\sum_{q\mid v}\varphi(q)=v$ (`Nat.sum_totient`) | easy |
-| Lemma A2.0 | **Should be formalised first**: it generalises the package's inequality (2) from $\sum vA_v=1$ to an arbitrary cutoff. In the Lean package the truncation enters through `Truncation.lean`; the change is to carry $m$ instead of 1 in the direct-charge term | easy to medium, given the package |
-| Cor A2, Thm A5, Cor A5.1 | Algebraic corollaries of inequalities already in the package; Thm A5 additionally needs the vanishing criterion for $C_\lambda$, a two-line inequality | easy, given the package |
+| Thm B5 | A finite unsatisfiability statement per $`(N,H,R)`$. Not checkable by `decide`. Recommended: re-derive via a SAT/cardinality encoding with a DRAT/LRAT proof and a verified checker; the instances are small ($`H\le127`$ variables, a few hundred to a few thousand band clauses). The upper bounds are explicit sets checkable by direct evaluation of the band law | medium (infrastructure) |
+| Lemma A1.0, Thm A1 | Union bound on the circle, $`\sum_{q\mid v}\varphi(q)=v`$ (`Nat.sum_totient`) | easy |
+| Lemma A2.0 | **Should be formalised first**: it generalises the package's inequality (2) from $`\sum vA_v=1`$ to an arbitrary cutoff. In the Lean package the truncation enters through `Truncation.lean`; the change is to carry $`m`$ instead of 1 in the direct-charge term | easy to medium, given the package |
+| Cor A2, Thm A5, Cor A5.1 | Algebraic corollaries of inequalities already in the package; Thm A5 additionally needs the vanishing criterion for $`C_\lambda`$, a two-line inequality | easy, given the package |
 | Prop A3 | Explicit evaluation of two finite sums of interval lengths | easy |
-| Thm A4 | Exact rational evaluation of $T$ at specific $(V,\mu,p,m)$: `norm_num`-style but with large numerators. More valuable after a proof for all real $(p,m)$ | medium |
+| Thm A4 | Exact rational evaluation of $`T`$ at specific $`(V,\mu,p,m)`$: `norm_num`-style but with large numerators. More valuable after a proof for all real $`(p,m)`$ | medium |
 
 
 ---
@@ -456,7 +510,7 @@ This replaces the two-parameter hypothesis "$B_T(V)\le\varepsilon$" of the packa
 
 All scripts were run with Python 3 / Apple clang from one scratch directory (`g++ -O2 -std=c++17 -o hs hs.cpp`, `g++ -O2 -std=c++17 -o lp lp.cpp`). Scripts marked *exact* use only integers and `fractions.Fraction`; scripts marked *float* are exploratory and nothing is claimed from them except through an exact re-check.
 
-### `core8.py` (exact: band-law counter, definition counter, exact $p_N$, the benchmark sets)
+### `core8.py` (exact: band-law counter, definition counter, exact $`p_N`$, the benchmark sets)
 
 ```python
 # Wave 8C core tools (pure Python 3, exact integers / Fractions)
@@ -604,7 +658,7 @@ if __name__ == "__main__":
     print("doubling identity: checks=%d mismatches=%d" % (checks, bad))
 ```
 
-### `hs.cpp` (exact: minimum hitting set by branch and bound (valid for $H\le127$))
+### `hs.cpp` (exact: minimum hitting set by branch and bound (valid for $`H\le127`$))
 
 ```cpp
 // Exact minimum hitting set for the band-law family (Wave 8C).
@@ -695,7 +749,7 @@ for (mode, Q, en, ed) in cases:
         print("mode=%d Q=%d eps=%d/%d N=%d H=%d |R|=%d min=%d min-N=%d nodes=%d %.1fs V=%s" % (mode, Q, en, ed, N, H, r[0], r[1], r[1] - N, r[2], time.time() - t, r[3]), flush=True)
 ```
 
-### `drive.py` (driver for `hs` (small-$N$ details))
+### `drive.py` (driver for `hs` (small-$`N`$ details))
 
 ```python
 import subprocess, sys, time, re
@@ -722,7 +776,7 @@ for N in Ns:
             print("   mode=%d" % mode + " Q=%d eps=%d/%d |R|=%d  min=%d  excess over N-1: %d  (%.1fs) p_N=%.2e V=%s" % (Q, en, ed, r[0], r[1], r[1] - (N - 1), r[3], float(miss_exact(r[2], N)), r[2]), flush=True)
 ```
 
-### `chk.py` (exact: $p_N$ and first witness modulus of a given set)
+### `chk.py` (exact: $`p_N`$ and first witness modulus of a given set)
 
 ```python
 import sys
@@ -909,7 +963,7 @@ if __name__ == "__main__":
     print(" primal x (nonzero):", " ".join("%d:%s" % (v, xr[v]) for v in rows if xr[v] > 0))
 ```
 
-### `phi.py` (exact: pair functional (periodic count), $m=1$ and untruncated)
+### `phi.py` (exact: pair functional (periodic count), $`m=1`$ and untruncated)
 
 ```python
 # Exact pair functional of the one-sided ownership scheme (coprime-clearance README, inequality (2)), exact Fractions.
@@ -960,7 +1014,7 @@ if __name__ == "__main__":
             print("%-24s mu=%.2f p=%.2f  Phi_trunc=%.4f  (mu-1)+Phi=%.4f  | untruncated Phi=%.4f" % (name, mu, p, ph, mu - 1 + ph, ph0))
 ```
 
-### `phix.py` (exact: README-faithful and periodic pair functional at $m=1$)
+### `phix.py` (exact: README-faithful and periodic pair functional at $`m=1`$)
 
 ```python
 # Wave 8C: exact (Fraction) evaluation of the pair term of inequality (2) of the coprime-clearance README,
@@ -1018,7 +1072,7 @@ if __name__ == "__main__":
             print("%-5s mu=%-6s (mu-1)+Phi_readme/(mu-1)+Phi_per at p=%s:  %s" % (nm, mu, ",".join(str(p) for p in ps), "  ".join(row)), flush=True)
 ```
 
-### `phim.py` (exact: cutoff-level family $T_p(V;\mu,m)$)
+### `phim.py` (exact: cutoff-level family $`T_p(V;\mu,m)`$)
 
 ```python
 # Wave 8C: the cutoff-level family.  For any lam >= 0 put A_v = min(D/v, lam), m = sum_v v A_v in (0, mu]; the README argument gives
@@ -1077,7 +1131,7 @@ for nm, mu, ps in (("Q16", F(29, 20), "1/1000,1/20,1/10,1/4,7/20,3/8"), ("R12", 
     print("%s mu=%s: %d grid points, README-count min T = %.6f at (p,m)=(%s,%s); README count == periodic count at every point: %s" % (nm, mu, cnt, lo[0], lo[1], lo[2], same), flush=True)
 ```
 
-### `fin.py` (exact: $k_{\rm eff}$, $G(V)$, true gaps, grid-kernel values, Prop. B2.1/B2.2 checks)
+### `fin.py` (exact: $`k_{\mathrm{eff}}`$, $`G(V)`$, true gaps, grid-kernel values, Prop. B2.1/B2.2 checks)
 
 ```python
 # Wave 8C: final exact side-checks (k_eff, Gal sum, true gaps, grid-kernel values, W32 / V6'' witnesses).
@@ -1154,7 +1208,7 @@ if __name__ == "__main__":
     print("Prop B2.1 (VKILL explicit witness families): %d (M,s) instances verified, 0 failures" % cnt)
 ```
 
-### `phisearch.py` (float: hill-climb for $\Phi^{(1)}_p$)
+### `phisearch.py` (float: hill-climb for $`\Phi^{(1)}_p`$)
 
 ```python
 # float hill-climb: maximise the truncated one-sided pair functional Phi over n-sets of speeds (exploration only; winners re-checked exactly)
@@ -1202,7 +1256,7 @@ if __name__ == "__main__":
     print("BEST n=%d Hmax=%d mu=%.3f p=%.2f: Phi=%.4f (mu-1+Phi=%.4f) V=%s" % (n, Hmax, mu, p, best[0], mu - 1 + best[0], best[1]))
 ```
 
-### `phimin.py` (float: hill-climb for $\min_pT_p(\cdot,1)$)
+### `phimin.py` (float: hill-climb for $`\min_pT_p(\cdot,1)`$)
 
 ```python
 # Wave 8C: float hill-climb maximising  min_p [(mu-1) + Phi_p(V; mu)]  over n-subsets of [1,Hmax]  (exploration; winners re-checked exactly by phix.py)
@@ -1237,7 +1291,7 @@ if __name__ == "__main__":
     print("BESTMIN n=%d Hmax=%d mu=%.3f: min_p[(mu-1)+Phi_p]=%.4f V=%s" % (n, Hmax, mu, top[0], top[1]))
 ```
 
-### `phimm.py` (float: hill-climb for $\min_{p,m}T$)
+### `phimm.py` (float: hill-climb for $`\min_{p,m}T`$)
 
 ```python
 # Wave 8C: float hill-climb maximising the two-parameter certificate value  min_{p,m} [(mu - m) + Phi^{(m)}_p(V; mu)]  (exploration only).
@@ -1325,7 +1379,7 @@ for name, V in fam.items():
 
 # Appendix R. Raw outputs
 
-Long minimizer lists are reproduced in full so that every row can be re-checked with `vt.py`. Solver rows with $H>127$ were removed (overflow, invalid).
+Long minimizer lists are reproduced in full so that every row can be re-checked with `vt.py`. Solver rows with $`H>127`$ were removed (overflow, invalid).
 
 ### `t1.py` (band law vs definition; `f_KILL`-lift census)
 

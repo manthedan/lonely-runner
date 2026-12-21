@@ -1,7 +1,7 @@
 # Wave 10A Blueprint — Cross-Audit of Wave 9B & Case 1 Strike
 
-Primary source (read-only): [report.md](/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-805a1382/report.md) (`geometry.py`, `pairwise.py`, `reproduce.sh`).
-Verification: [reproduce.sh](/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-ca28f981/reproduce.sh), [verify_wave10a.py](/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-ca28f981/verify_wave10a.py).
+Primary source (read-only): `/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-805a1382/report.md` (`geometry.py`, `pairwise.py`, `reproduce.sh`).
+Verification: [reproduce.sh](reproduce.sh), [verify_wave10a.py](verify_wave10a.py).
 
 ## 1. Mission 1 — Independent Cross-Audit Scorecard of Wave 9B
 

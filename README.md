@@ -31,19 +31,19 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 | All sufficiently large $`k`$ | Clearance $`> 0.53565/k`$ ($`\eta = 0.0713`$) | **Conditional / Unaudited draft** (depends on DRAFT_REPLAYED gain71; see [STATE.md](STATE.md)) |
 | Pairwise-coprime speeds, all sufficiently large $`n`$ | Clearance $`>(1+\eta)/n`$ on a set of measure at least $`n^{-B}`$ for absolute $`\eta,B>0`$ | **Audited proof drafts** ([dyadic intervals](native/blueprints/THM_COPRIME_SHELLS.md), [divisibility test](native/blueprints/THM_PRIME_FIBERS.md)) |
 | Pairwise-coprime speeds, all sizes | Strict clearance $`>1/n`$ beyond an explicit cutoff. The remaining exact conjecture reduces to a finite computation of impractical size. | [Cutoff](native/blueprints/THM_EFFECTIVE_COPRIME.md), [finite tests](native/blueprints/THM_COPRIME_PROFILE.md), audited proof drafts |
-| Sufficiently small $`B_T`$ ($`n\ge2`$), including sufficiently large coprime lists | Clearance $`c/n`$ for every fixed $`c < 3/4`$ ($`0.70/n, 0.74/n, 0.749/n`$ explicit) | **Lean 4.37** (`formalize-coprime-clearance`) |
+| Sufficiently small $`B_T`$ ($`n\ge2`$), including sufficiently large coprime lists | Clearance $`c/n`$ for every fixed $`c < 3/4`$ ($`0.70/n, 0.74/n, 0.749/n`$ explicit) | **Lean 4.37** (`coprime-clearance/lean`) |
 | Sufficiently small $`B_T+B_3`$, including typical uniform $`n`$-subsets of $`[1,H]`$ for $`H\ge n^3(\log n)^3`$ | $`L(V)>1.003/n`$ with probability tending to one in the random model | **Audited** (Wave 7B/8D) |
 | Normalized clearance | $`\inf L/\bar L>2`$ outside $`\{g\},\{g,2g\}`$ | [Uniform gap](native/blueprints/THM_W22B_UNIFORM_GAP.md), audited |
 | Stationary unit-window covers | The least intensity for $`g_2\le1`$ is computable and at most $`\nu\le19/12`$. The infimum for $`g_2=1`$ is exactly $`\nu`$. | [Word test](native/blueprints/THM_STATIONARY_WORDS.md), [complete positivity](native/blueprints/THM_CP_GAPS.md), audited |
 | Almost covers with $`2k_{\mathrm{eff}}/N\le1.504+o(1)`$ | One grid of length $`NT_N`$ suffices for any $`T_N\to\infty`$, at arbitrary list size and height | [Effective cover](native/blueprints/THM_EFFECTIVE_COVER.md), audited |
 | Near $`g[1,n-1]`$ with $`r=o(n)`$ holes and at most $`n`$ speeds | $`p_n\gg ((r-\log^*n)/n)^2`$ when $`r-\log^*n\to\infty`$ | [Sharp isolation](native/blueprints/THM_QUADRATIC_ISOLATION.md), [examples](native/blueprints/THM_GRID_EDGE.md), audited |
-| Two complete grids $`g_1[m_1] \cup g_2[m_2]`$ | **Exact LRC $`1/(\lvert V\rvert+1)`$ for ALL dilations & lengths** | **Lean 4.37** (`formalize-two-grids`) |
-| Arbitrary-height replacements omitting $`1`$ or $`d\le 2N/5`$ | Clearance $`>1/(N+1)`$ for $`m \le N/4`$ ($`1\notin V`$) & $`m \le N\varphi(d)/(20d)`$ | **Lean 4.37** (`formalize-missing-replacements`) |
-| Replace one speed of $`g[n-1]`$ for $`n\ge4`$, or $`101(1+\log_2 n)r\le n`$ replacements for $`n\ge10^8`$ | Uniform elementary exact LRC + sharp $`\log^* n`$ obstruction tower | **Lean 4.37** (`formalize-replacement-rigidity`) |
-| Hybrid $`G \cup R`$ & finite congruence engine | $`s^2/24 \le p_N \le 4\sqrt{s}`$, Band/Four-Set/One-Third/Doubling-Cover laws | **Lean 4.37** (`formalize-mediant-hybrid`, `formalize-band-laws`, `formalize-window-forcing`) |
+| Two complete grids $`g_1[m_1] \cup g_2[m_2]`$ | **Exact LRC $`1/(\lvert V\rvert+1)`$ for ALL dilations & lengths** | **Lean 4.37** (`two-grids/lean`) |
+| Arbitrary-height replacements omitting $`1`$ or $`d\le 2N/5`$ | Clearance $`>1/(N+1)`$ for $`m \le N/4`$ ($`1\notin V`$) & $`m \le N\varphi(d)/(20d)`$ | **Lean 4.37** (`missing-replacements/lean`) |
+| Replace one speed of $`g[n-1]`$ for $`n\ge4`$, or $`101(1+\log_2 n)r\le n`$ replacements for $`n\ge10^8`$ | Uniform elementary exact LRC + sharp $`\log^* n`$ obstruction tower | **Lean 4.37** (`replacement-rigidity/lean`) |
+| Hybrid $`G \cup R`$ & finite congruence engine | $`s^2/24 \le p_N \le 4\sqrt{s}`$, Band/Four-Set/One-Third/Doubling-Cover laws | **Lean 4.37** (`mediant-hybrid/lean`, `band-laws/lean`, `window-forcing/lean`) |
 | Small-doubling stability ($`\lvert V-V\rvert \le KN`$, any height) | **Reduces to linear-height stability $`[CN]`$** for every fixed $`C`$ | **Audited** (Wave 3B/4D) |
 | Linear-height stability $`V \subset [CN]`$ | **Case 2 closed for every fixed $`C \ge 1`$** (conductor-free), **Nonlinear Hunter–Worsley** survives all 8 trees; **only Case 1 open** | **Double-Audited** (`<3N`) + Waves 9B and 10A (all fixed $`C`$) |
-| Poisson pair correlations | $`\nu > 1.52016235`$; cyclic perfect difference step $`> 1.520148k`$ ($`k\ge 10^5`$) | **Lean 4.37** (`formalize-poisson-gaps`) |
+| Poisson pair correlations | $`\nu > 1.52016235`$; cyclic perfect difference step $`> 1.520148k`$ ($`k\ge 10^5`$) | **Lean 4.37** (`poisson-gaps/lean`) |
 
 ## Active Open Walls (`native/claims.jsonl`)
 
@@ -53,9 +53,9 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 4. **`OPEN_COPRIME_EXACT_LRC`:** Prove $`1/(n+1)`$ for the remaining sizes of pairwise-coprime sets ($`\{1,3,4,7\}`$ attains $`1/5`$).
 5. **`OPEN_DUAL_LATTICE_ODD`** concerns odd relations in the dual lattice. **`OPEN_ADELIC_JOINING`** asks whether one chart in the [arbitrary-height compactification](native/blueprints/THM_ADELIC_ATLAS.md) must carry an almost cover. The [single-chart description](native/blueprints/THM_ATLAS_CLOSURE.md) leaves the joint law with the remaining speeds open.
 
-## Lean 4.37.0 Verification Archive
+## Lean 4 verification
 
-19 completed Lean 4.37.0 packages (7 staged at [`manthedan/lonely-runner-formal`](https://github.com/manthedan/lonely-runner-formal) — Zenodo DOI [`10.5281/zenodo.25406094`](https://doi.org/10.5281/zenodo.25406094) — and 12 on `formalize-*` feature branches; routine Lean formalization is paused while focus stays on open mathematical walls).
+The 18 additional Lean packages now live directly on `main` under each preprint’s `lean/` directory. For the ten claims in [STATE §8](STATE.md), Fable confirmed a GitHub CI build for Gain55 in [lonely-runner-formal](https://github.com/manthedan/lonely-runner-formal) ([Zenodo](https://doi.org/10.5281/zenodo.25406094)). The other nine had static scans only. Routine formalization remains paused.
 
 ### A two-percent gain in the Lonely Runner problem
 

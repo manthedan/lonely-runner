@@ -2,7 +2,7 @@
 
 Target: settle **Mixed Saturated Case 1** (`mu(S_1) > 0`, `mu(B) > 0`, `0 < b_* < 2 - eps_0`, `T = empty`) on `[0, C] x Z_hat` at `C <= 12/5` (`C = 7/3` first): Path A (macroscopic closure) vs Path B (explicit finite-conductor survivor of mass `<= 1`).
 Base graph: `base_native_cbe85a81/` (`cbe85a81`, `140` claims, `79` objects).
-Verification: [verify_phase3.py](/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-ca28f981/verify_phase3.py), [reproduce.sh](/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-ca28f981/reproduce.sh) (`python3 -OB`, `0` floats, `-O`-safe `ValueError` checks).
+Verification: [verify_phase3.py](verify_phase3.py), [reproduce.sh](reproduce.sh) (`python3 -OB`, `0` floats, `-O`-safe `ValueError` checks).
 
 ## 0. Honest Outcome (Barrier-First Gate)
 - **Path A (full `Z_hat` Mixed Saturated Case 1 closure at `C = 7/3` or `12/5`):** **NOT YET CLOSED.**

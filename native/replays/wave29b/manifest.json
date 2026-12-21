@@ -10,7 +10,7 @@
     "OPEN_W29B_NONPRODUCT_RESIDUAL"
   ],
   "files": {
-    "blueprint.md": "1ff453ae77a88b3f83533a3ffab6954b3787e04dc57e40c260cb28190f3e1775",
+    "blueprint.md": "a96df2d0db08268d70bae726bcdf09be54188623cfc76dae04d97661db5bbd18",
     "delta_claims.jsonl": "989e4c5735740c3492ed4662bddca00651474ebf9ad5d0c1456f8dc59211aecf",
     "delta_objects.yaml": "b6be42b083ab4dbf129a6e734645022a28c42335730bbb14deb1088a4d33d89d",
     "reproduce.sh": "6c862d774d53c2d866eb3d698516776f2d362f1bf93b0372e56cff1029042079",

@@ -1,0 +1,16 @@
+{
+  "wave_id": "wave46d",
+  "claim_ids": [
+    "THM_W46C_RATIONAL",
+    "THM_W46C_UPPER",
+    "THM_W46C_REGULAR",
+    "THM_W46C_WINDOW"
+  ],
+  "files": {
+    "blueprint.md": "2a40f0c3727ded16527ea412aa15a272f0573b80dec4ea03d9396b2dfaf15d72",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "delta_objects.yaml": "670516c4edfdad1817a3d8a71d5cd51b0aab47a0c2eb03e17bbdbe49147d4ba1",
+    "delta_claims.jsonl": "61c629e9a978f524282178cc5623722dab88d5dee12d424c4fdb056ba9fab50f",
+    "verify.py": "b65b26f8b45d1d2734bef0f088b928d56cc407051751489113cd5a3c16acc1ad"
+  }
+}

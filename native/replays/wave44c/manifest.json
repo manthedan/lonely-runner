@@ -1,0 +1,19 @@
+{
+  "wave_id": "wave44c",
+  "source_origin": "2026-12-21-act-as-the-research-sub-ddc42f8f",
+  "claim_ids": [
+    "THM_W44C_PEAK",
+    "THM_W44C_LAPS",
+    "THM_W44C_BOHR",
+    "THM_W44C_ONE",
+    "THM_W44C_SAMPLE",
+    "THM_W44C_TRIPLE"
+  ],
+  "files": {
+    "blueprint.md": "fb474d6230358384c11c54020bc27ede32b5931a56829a39467be7599d4558f1",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "dae7a9eec59d432cd2098bec1606067f5766e8426530e38d01b429e407b4452d",
+    "delta_claims.jsonl": "4e58f49d8714e0acc03fab21d2d654694a30f0c3b2757fe37d6bead22d6bc5e0",
+    "delta_objects.yaml": "25f398c885f6728c5342b862d114d5c05fcf2cb735a870f365fbe80981010643"
+  }
+}

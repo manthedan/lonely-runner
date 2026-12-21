@@ -4206,6 +4206,52 @@
         "Zero row integrals"
       ],
       "source": "Wave 42D blueprint.md THM_W42D_PAIR (audited Wave 43B: native/replays/wave43b/blueprint.md Step 5)"
+    },
+    {
+      "id": "OBJ_W43C_DELAY",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "P_i",
+      "definition": "Unit history through zero and P_i=P_(i-1)-(2/k)P_(i-h) for positive indices.",
+      "invariants": [
+        "Weighted count of index subsets with consecutive gaps at least h"
+      ],
+      "source": "Wave 43C blueprint.md THM_W43C_DELAY; audited Wave 44A blueprint.md Step 1."
+    },
+    {
+      "id": "OBJ_W44C_COUNT",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "R",
+      "definition": "Mean over unordered triples of the number of nonzero integer coefficient vectors of sup norm at most k^18 with absolute dot product below one after global minimum normalization.",
+      "invariants": [
+        "Both signs count",
+        "Zero coordinates allowed"
+      ],
+      "source": "Wave 44C blueprint.md TRIPLE; Wave 45A audit blueprint.md section 6"
+    },
+    {
+      "id": "OBJ_W44D_PHASE",
+      "kind": "proto_definition",
+      "symbol": "P,J",
+      "definition": "Sum over ternary relations e.v=0 with support size s of (-1/2)^s cos(2 pi e.alpha) for P, weighted additionally by s for J.",
+      "invariants": [
+        "Time gauge invariant",
+        "P>0"
+      ],
+      "status": "audited",
+      "source": "Wave 44D blueprint section 4. | Wave 45B independent cross-audit -> audited (verified independently via exact Fourier polynomial convolution)."
+    },
+    {
+      "id": "OBJ_W46C_CENTER",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "max(S,kT/F)",
+      "definition": "Maximum of the three-class and corrected typical centers defined in Wave 46C.",
+      "invariants": [
+        "Uses the actual sampling fraction."
+      ],
+      "source": "Wave 46C blueprint.md THM_W46C_WINDOW (audited Wave 46D: native/replays/wave46d/blueprint.md Section 4)"
     }
   ],
   "counterexamples": [
@@ -6196,6 +6242,44 @@
       "definition": "First six positive greedy Sidon speeds {1,2,4,8,13,21}.",
       "properties": [
         "L = 7/29 < 1/4, attained at 10/29."
+      ]
+    },
+    {
+      "id": "EX_W43D_PRIME",
+      "kind": "finite_set",
+      "definition": "Singer translate {6,8,9,14,26,30} modulo 31 (family(5,1,3)+7 mod 31, fixed by multiplier 5 mod 31).",
+      "properties": [
+        "No zero residue, all 30 nonzero residues covered once as directed differences mod 31.",
+        "No empty radius 1/7 grid window (strict or weak): r=0 hits all 6; unit dilation histogram is {1:12, 2:18}.",
+        "Exact oracle.exact_L = 3/10 at t = 1/20 and exact oracle.exact_p_N(V, 7) = 425/3822.",
+        "Shift by -7 mod 31 gives {1,2,7,19,23,30} (also zero-free) with 6 empty unit windows ({0:6,1:8,2:10,3:4,4:2}), L = 1/4, p_7 = 13886/107065; identical |hat(1_S)(r)|^2 = 5 for 1 <= r <= 30."
+      ]
+    },
+    {
+      "id": "EX_W45C_BITS",
+      "kind": "profinite_function",
+      "definition": "For parity e at position x use bit floor(112x) of NEW[e] in Wave 45C verify.py (cross-checked identically in Wave 46A verify.py), zero outside [0,9/4).",
+      "properties": [
+        "Mass 223/224 (105 even + 118 odd cells, support inside [0,225/112)).",
+        "Odd bins 186..224 all full, covering [186/112,225/112) containing [5/3,2].",
+        "Passes BARRIER_W45C_PURE at all six heights 9/4, 11/5, 17/8, 19/9, 21/10, 41/20.",
+        "Fails all 17 pairwise-disjoint O rows in THM_W45C_REPAIR (68 distinct empty cells; 386 full-line O violations total)."
+      ]
+    },
+    {
+      "id": "EX_W45D_MONO",
+      "kind": "finite_set",
+      "definition": "V={1,3,20}, a=1, W={2,4,21}.",
+      "properties": [
+        "gcd(V)=gcd(W)=1; exact L(V)=10/23 (at t=11/23) > 17/40 > 1/3=L(W) (at t=1/6), ratio 23/30."
+      ]
+    },
+    {
+      "id": "EX_W45D_ASYM",
+      "kind": "family",
+      "definition": "V={1,3}, positive even a.",
+      "properties": [
+        "All translated speeds odd so L(a+V)=1/2 identically; odd shifts a>=3 drop to L(a+V)=1/2-1/(2a+4)."
       ]
     }
   ]

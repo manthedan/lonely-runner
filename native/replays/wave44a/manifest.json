@@ -1,0 +1,18 @@
+{
+  "wave_id": "wave44a",
+  "source_origin": "2026-12-21-act-as-the-review-sub-ba8b263c",
+  "audited_wave": "wave43c",
+  "claim_ids": [
+    "THM_W43C_DELAY",
+    "THM_W43C_WINDOWS",
+    "THM_W43C_MIXED",
+    "BARRIER_W43C_PACK"
+  ],
+  "files": {
+    "blueprint.md": "ebc1271577e3544d0933ba7fa263f7c41c65b770b1cd9e10fc53754acbde7e82",
+    "delta_claims.jsonl": "4a1244264dcfe91b15162cc1504852b9d212187a7f16956fedc09ba9dfb4bf8f",
+    "delta_objects.yaml": "c4c9bdfda4b600f2b3d4d9b34f9ab87cd911013615283fa582510471023e60ce",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "f30ea4c675840b711c5f64a0fa448d197086f7e0a990791e2ed180231bc332ac"
+  }
+}

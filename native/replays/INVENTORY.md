@@ -2,9 +2,9 @@
 
 Rescued against `origin/main` @ `6aed7951` (plus `40c60fd2` baseline) and `origin/research-index` @ `c9a78439`.
 
-- **Wave replay folders:** 83 (9 Fable clean-room folders from `origin/research-index` + 74 scratch wave/audit folders, including `wave8a/`, `wave9b/`, `wave9d/`, `wave36a/`..`wave43b/`)
-- **Supplemental notes:** `research_index_notes/` (7 lightweight Fable/Helium strike and idea markdown files from `origin/research-index`)
-- **Archive size (excl. `INVENTORY.md`):** 584 files, 5.82 MB (target < 10 MB; 0 files > 500 KB; largest file: `wave21b/reproduce.sh` at 487,554 bytes)
+- **Wave replay folders:** 97 (9 Fable clean-room folders from `origin/research-index` + 88 scratch wave/audit folders, including `wave8a/`, `wave9b/`, `wave9d/`, `wave36a/`..`wave46d/`) — 99 subdirectories total including `research_index_notes/` and `research_index_originals/`
+- **Supplemental notes:** `research_index_notes/` (7 lightweight Fable/Helium strike and idea markdown files from `origin/research-index`) and `research_index_originals/`
+- **Archive size (excl. `INVENTORY.md`):** 668 files, 6.13 MB (target < 10 MB; 0 files > 500 KB; largest file: `wave21b/reproduce.sh` at 487,554 bytes)
 - **Scope:** Source evidence only (`blueprint*.md`/`report.md`, `verify*.py`, `phase*.py`, `audit*.md`/`AUDIT.md`, `audit*.py`, `reproduce.sh`/`replay34a.sh`, `delta*.jsonl`, `delta*.yaml`, plus helper/certificate `.py` modules directly imported or executed by `verify*.py`/`reproduce.sh`). Excluded: cloned repos, `base_native/`, `oracle.py`, `query_graph.py`, `__pycache__`, `.git`, `.zip`, logs, binary/data dumps.
 
 ## Rescued Wave Folders
@@ -94,6 +94,20 @@ Rescued against `origin/main` @ `6aed7951` (plus `40c60fd2` baseline) and `origi
 | `wave42d/` | `2026-12-21-act-as-the-research-sub-b9b45dcb/wave42d` | 7 | Yes | Yes | 6 | 18.4 | Wave 42D: full $`(k, M)`$ random Lonely Runner phase diagram, real speeds & fixed shifts |
 | `wave43a/` | `2026-12-21-act-as-the-review-sub-31c3f7ba/wave43a` | 6 | Yes | Yes | 6 | 33.0 | Wave 43A cross-audit of Wave 42B (`5/5 AUDITED` + `1 OPEN`, `unconditional`) |
 | `wave43b/` | `2026-12-21-act-as-the-review-sub-a43af531/wave43b` | 7 | Yes | Yes | 6 | 39.0 | Wave 43B cross-audit of Wave 42D (`7/7 AUDITED`, `unconditional`) |
+| `wave43c/` | `2026-12-21-act-as-the-research-sub-16ba1dde/wave43c` | 4 | Yes | Yes | 6 | 11.0 | Wave 43C: Perarnau–Serra Open Problem 7 lacunary window/mixed-growth LRC & packing barrier |
+| `wave44a/` | `2026-12-21-act-as-the-review-sub-ba8b263c/wave44a` | 4 | Yes | Yes | 6 | 25.6 | Wave 44A cross-audit of Wave 43C (`4/4 AUDITED`, `unconditional`) |
+| `wave43d/` | `2026-12-21-act-as-the-research-sub-fbfb4853/wave43d` | 6 | Yes | Yes | 6 | 16.0 | Wave 43D: Perarnau–Serra Open Problem 10 sublinear $`B_h`$, cyclic Sidon translates, Singer/4th-moment barriers |
+| `wave44b/` | `2026-12-21-act-as-the-review-sub-1d1a2adc/wave44b` | 6 | Yes | Yes | 6 | 27.2 | Wave 44B cross-audit of Wave 43D (`5/5 AUDITED` + `1 OPEN`, `unconditional`) |
+| `wave44c/` | `2026-12-21-act-as-the-research-sub-ddc42f8f/wave44c` | 6 | Yes | Yes | 6 | 14.3 | Wave 44C: Perarnau–Serra Open Problem 8 / Rifford's Conjecture, Bohr local density eq. (23), first-arrival & lap bounds |
+| `wave45a/` | `2026-12-21-act-as-the-review-sub-81a18eb8/wave45a` | 6 | Yes | Yes | 6 | 38.4 | Wave 45A cross-audit of Wave 44C (`6/6 AUDITED`, `unconditional`) |
+| `wave44d/` | `2026-12-21-act-as-the-research-sub-d3ccd0d6/wave44d` | 5 | Yes | Yes | 6 | 19.3 | Wave 44D: Wall 4 defect-1/2 residue survival, exact continuous/half box searches, ledger, signed ternary Fourier theorem |
+| `wave45b/` | `2026-12-21-act-as-the-review-sub-13917486/wave45b` | 5 | Yes | Yes | 6 | 31.9 | Wave 45B cross-audit of Wave 44D (`5/5 AUDITED`, `unconditional`) |
+| `wave45c/` | `2026-12-21-act-as-the-research-sub-95d2172c/wave45c` | 2 | Yes | Yes | 6 | 13.4 | Wave 45C: Wall 2 enriched $`223/224`$ binary survivor across 6 heights, 1,420 O-triangles, $`33/224`$ $`L^1`$ repair bound |
+| `wave46a/` | `2026-12-21-act-as-the-review-sub-80fb3c93/wave46a` | 2 | Yes | Yes | 6 | 27.6 | Wave 46A cross-audit of Wave 45C (`2/2 AUDITED`, `unconditional`) |
+| `wave45d/` | `2026-12-21-act-as-the-research-sub-bb24368f/wave45d` | 8 | Yes | Yes | 6 | 14.2 | Wave 45D: Perarnau–Serra Open Problem 4 translation stability, monotonicity/asymptotic refutations, sparse & height-independent bounds |
+| `wave46b/` | `2026-12-21-act-as-the-review-sub-b5b28f43/wave46b` | 8 | Yes | Yes | 6 | 35.4 | Wave 46B cross-audit of Wave 45D (`5/5 AUDITED` + `2 FALSIFIED` + `1 OPEN`, `unconditional`) |
+| `wave46c/` | `2026-12-21-act-as-the-research-sub-5a2d2a04/wave46c` | 4 | Yes | Yes | 6 | 17.4 | Wave 46C: Exact polynomial $`\max\{4/3,(\alpha+1)/2\}\frac{\log k}{k}`$ transition at $`\alpha=5/3`$, linear constant, $`O_{\Pr}(1/k)`$ window |
+| `wave46d/` | `2026-12-21-act-as-the-review-sub-4ea7de58/wave46d` | 4 | Yes | Yes | 6 | 32.6 | Wave 46D cross-audit of Wave 46C (`4/4 AUDITED`, `unconditional`) |
 | `research_index_notes/` | `research-index@c9a78439` | 0 | N/A | N/A | 7 | 504.0 | Lightweight Fable/Helium strike and idea notes from origin/research-index |
 
 ## Claim-ID Coverage (`_W\d+[A-Z]?_` prefixes in `native/claims.jsonl`)
@@ -149,10 +163,17 @@ Rescued against `origin/main` @ `6aed7951` (plus `40c60fd2` baseline) and `origi
 | `W41D` | 3/3 | Yes | Yes | `wave41d/`, `wave42c/` |
 | `W42B` | 6/6 | Yes | Yes | `wave42b/`, `wave43a/` |
 | `W42D` | 7/7 | Yes | Yes | `wave42d/`, `wave43b/` |
+| `W43C` | 4/4 | Yes | Yes | `wave43c/`, `wave44a/` |
+| `W43D` | 6/6 | Yes | Yes | `wave43d/`, `wave44b/` |
+| `W44C` | 6/6 | Yes | Yes | `wave44c/`, `wave45a/` |
+| `W44D` | 5/5 | Yes | Yes | `wave44d/`, `wave45b/` |
+| `W45C` | 2/2 | Yes | Yes | `wave45c/`, `wave46a/` |
+| `W45D` | 8/8 | Yes | Yes | `wave45d/`, `wave46b/` |
+| `W46C` | 4/4 | Yes | Yes | `wave46c/`, `wave46d/` |
 
 ## Unrecovered / Integration-Only Waves (`W10..W35`)
 
-See coverage table above: 384/386 `_W\d+[A-Z]?_` claims appear in a rescued `delta*.jsonl` manifest, and all 40 prefixes have both blueprint and verifier/reproduce files in `native/replays/`. The 2 claims not listed inside a `delta*.jsonl` file are both backed on disk:
+See coverage table above: 466/468 `_W\d+[A-Z]?_` claims appear in a rescued `delta*.jsonl` manifest, and all 56 prefixes have both blueprint and verifier/reproduce files in `native/replays/`. The 2 claims not listed inside a `delta*.jsonl` file are both backed on disk:
 
 - **`THM_W22B_UNIFORM_GAP`** — backed directly by `native/blueprints/THM_W22B_UNIFORM_GAP.md` (Steps 1–9).
 - **`OPEN_W22B_ASYMPTOTIC_RATIO`** — backed by `wave22b_fable/blueprint_phase2.md` (Steps 11, 14, 24; ledger B4, O2).

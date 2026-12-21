@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W44D_PHASE",
+      "kind": "proto_definition",
+      "symbol": "P,J",
+      "definition": "Sum over ternary relations e.v=0 with support size s of (-1/2)^s cos(2 pi e.alpha) for P, weighted additionally by s for J.",
+      "invariants": [
+        "Time gauge invariant",
+        "P>0"
+      ],
+      "status": "audited",
+      "source": "Wave 44D blueprint section 4. | Wave 45B independent cross-audit -> audited (verified independently via exact Fourier polynomial convolution)."
+    }
+  ],
+  "counterexamples": []
+}

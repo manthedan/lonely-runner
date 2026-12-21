@@ -1,0 +1,22 @@
+{
+  "wave_id": "wave43d",
+  "base_commit": "5a10dce83fff97820237d5167186a5e2fdaee17f",
+  "claim_ids": [
+    "THM_W43D_POWER",
+    "THM_W43D_CUTS",
+    "BARRIER_W43D_PRIME",
+    "BARRIER_W43D_FOURTH",
+    "THM_W43D_SAMPLE",
+    "OPEN_W43D_SIDON"
+  ],
+  "object_ids": [
+    "EX_W43D_PRIME"
+  ],
+  "files": {
+    "blueprint.md": "6d2a0cbfe76b251c585d8cde626f53e800069617c1161120ec595072a90449b7",
+    "delta_claims.jsonl": "9218667af549e97b92b6b2f4382dd2af2b7de696ab877c070f3ffa1e06dfae3b",
+    "delta_objects.yaml": "8a9f597c6b965ddff0febec962e3bebd933ab7e6c27f9c1c7861961915031654",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "ed15d8cc28414ecb1b29606fc49e1c9c5e621a781a78b2aabb70b49dab930dcf"
+  }
+}

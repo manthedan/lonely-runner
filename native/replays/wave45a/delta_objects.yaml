@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W44C_COUNT",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "R",
+      "definition": "Mean over unordered triples of the number of nonzero integer coefficient vectors of sup norm at most k^18 with absolute dot product below one after global minimum normalization.",
+      "invariants": [
+        "Both signs count",
+        "Zero coordinates allowed"
+      ],
+      "source": "Wave 44C blueprint.md TRIPLE; Wave 45A audit blueprint.md section 6"
+    }
+  ],
+  "counterexamples": []
+}

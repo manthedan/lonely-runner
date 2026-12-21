@@ -1,0 +1,11 @@
+{
+  "wave_id": "wave45d",
+  "base_commit": "827062d6bb99073b388c0fcd572a280de9407eff",
+  "files": {
+    "blueprint.md": "19dc813da97be574ba7cdedfbbb53a185bb67c5eb5f2ee0b49e94e587459aceb",
+    "delta_claims.jsonl": "f4fe8175b2305644e09bbe3bc9ee3689f622fc91ac0aefdebd5563d2fca312d6",
+    "delta_objects.yaml": "5c58073f6fcc0fd9630242ff7860a7a59d800090460a65bcaa6f918d810a6c30",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "58dc3e0912483ca1bddef14114aa09a516dd3de8ff834b0cdeb0078463d5b77b"
+  }
+}

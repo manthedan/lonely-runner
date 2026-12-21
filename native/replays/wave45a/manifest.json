@@ -1,0 +1,23 @@
+{
+  "wave_id": "wave45a",
+  "base_commit": "827062d6bb99073b388c0fcd572a280de9407eff",
+  "audited_wave": "wave44c",
+  "claim_ids": [
+    "THM_W44C_PEAK",
+    "THM_W44C_LAPS",
+    "THM_W44C_BOHR",
+    "THM_W44C_ONE",
+    "THM_W44C_SAMPLE",
+    "THM_W44C_TRIPLE"
+  ],
+  "object_ids": [
+    "OBJ_W44C_COUNT"
+  ],
+  "files": {
+    "blueprint.md": "915979ed0b3072cd54ee17984075183109e56953e8fa68b8cb1c862b2b21c22b",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "51e798895f48820b22e9ab8f8bb00a9cf4725bb12ed518555ee285c3e3ef8627",
+    "delta_claims.jsonl": "11a7f9a4c49a7e303ca9bb2da0af787b99ed10eb37ae471b8474ab282e599b9c",
+    "delta_objects.yaml": "ba8fb6cc389ebedc622d451bc030067c1a1003f3b6a6d66b22e652feddce6794"
+  }
+}

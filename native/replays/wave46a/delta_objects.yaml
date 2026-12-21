@@ -1,0 +1,16 @@
+{
+  "objects": [],
+  "counterexamples": [
+    {
+      "id": "EX_W45C_BITS",
+      "kind": "profinite_function",
+      "definition": "For parity e at position x use bit floor(112x) of NEW[e] in Wave 45C verify.py (cross-checked identically in Wave 46A verify.py), zero outside [0,9/4).",
+      "properties": [
+        "Mass 223/224 (105 even + 118 odd cells, support inside [0,225/112)).",
+        "Odd bins 186..224 all full, covering [186/112,225/112) containing [5/3,2].",
+        "Passes BARRIER_W45C_PURE at all six heights 9/4, 11/5, 17/8, 19/9, 21/10, 41/20.",
+        "Fails all 17 pairwise-disjoint O rows in THM_W45C_REPAIR (68 distinct empty cells; 386 full-line O violations total)."
+      ]
+    }
+  ]
+}

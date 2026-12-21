@@ -1,0 +1,16 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W46C_CENTER",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "max(S,kT/F)",
+      "definition": "Maximum of the three-class and corrected typical centers defined in Wave 46C.",
+      "invariants": [
+        "Uses the actual sampling fraction."
+      ],
+      "source": "Wave 46C blueprint.md THM_W46C_WINDOW (audited Wave 46D: native/replays/wave46d/blueprint.md Section 4)"
+    }
+  ],
+  "counterexamples": []
+}

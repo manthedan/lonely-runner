@@ -1,0 +1,11 @@
+{
+  "objects": [],
+  "counterexamples": [
+    {
+      "id": "EX_W45C_BITS",
+      "kind": "profinite_function",
+      "definition": "For parity e at position x use bit floor(112x) of NEW[e] in Wave 45C verify.py, zero outside [0,9/4).",
+      "properties": ["Mass 223/224.", "Passes BARRIER_W45C_PURE.", "Fails the 17 further O rows in THM_W45C_REPAIR."]
+    }
+  ]
+}

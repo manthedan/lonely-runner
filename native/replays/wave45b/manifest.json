@@ -1,0 +1,19 @@
+{
+  "wave_id": "wave45b",
+  "source_origin": "manthedan/lonely-runner@827062d6bb99073b388c0fcd572a280de9407eff",
+  "audited_wave": "wave44d",
+  "claim_ids": [
+    "THM_W44D_RESIDUE",
+    "THM_W44D_CONTACT",
+    "THM_W44D_BOX",
+    "THM_W44D_LEDGER",
+    "THM_W44D_SIGNED"
+  ],
+  "files": {
+    "blueprint.md": "4d6f8740cfc6d6618df7f1215454648791a7667eae6c3a9311cf497202ea88f2",
+    "delta_claims.jsonl": "171faaef5f2f0647fcd5dd4ffcb89c91ca952b4c8191f430e49b6b6e2f93a414",
+    "delta_objects.yaml": "b30cd58a0be7c4e242bbbe74d7537f08c495920fe47aea1c0f45188af2cf903a",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "0829f1926292c18a574a523f765f5f8c7521ba09104e8921caf59dd0e71d1527"
+  }
+}

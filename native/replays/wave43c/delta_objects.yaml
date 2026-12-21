@@ -1,0 +1,1 @@
+{"objects":[{"id":"OBJ_W43C_DELAY","kind":"proto_definition","status":"proved_unaudited","symbol":"P_i","definition":"Unit history through zero and P_i=P_(i-1)-(2/k)P_(i-h) for positive indices.","invariants":["Weighted count of index subsets with consecutive gaps at least h"],"source":"Wave 43C blueprint.md THM_W43C_DELAY"}],"counterexamples":[]}

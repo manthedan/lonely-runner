@@ -2290,6 +2290,94 @@ objects:
     status: "double_audited"
     source: "native/blueprints/THM_EFFECTIVE_INCIDENCE.md Steps 7–8"
 
+  - id: OBJ_TRANSVERSE_SPECTRUM
+    kind: "proto_definition"
+    symbol: "H_d, B_d, R_3"
+    definition: "As in THM_TRANSVERSE_SPECTRUM Steps 1–2, H_d is a harmonic sum restricted to d|m with arbitrary scalar weights, B_d the Möbius combination of deterministic residuals at bt, b|d, and R_3 the third residual. Here d uses one prime from each of k disjoint pools, with fixed total exponent u>0."
+    invariants: ["The total exponent u precedes the smoothness exponent θ","Rescaling by b preserves the bound for the largest prime factor"]
+    status: "audited"
+    source: "native/blueprints/THM_TRANSVERSE_SPECTRUM.md"
+
+  - id: OBJ_DILATION_RENEWAL
+    kind: "proto_definition"
+    symbol: "S, Φ"
+    definition: "At S=W/D the comparison signal Φ is the pointwise maximum of deterministic residual magnitudes at any finite family of scales ≈_*S with common list, coefficients and test. A mark d∼D contributes Φ(dt)."
+    invariants: ["Renewal changes W,D by the same factor and preserves Φ","The restriction on prime factors concerns d only"]
+    status: "audited"
+    source: "native/blueprints/THM_DILATION_RENEWAL.md"
+
+  - id: OBJ_RETURN_PROJECTION
+    kind: "proto_definition"
+    symbol: "q, Q, B, d"
+    definition: "A level T sample gives lists of lifted contacts at (t+j)/q over prime q∼Q=T/B and matching digits j. Per lifted list of size ≈_*B select transverse divisibility products d≈_*B by Cauchy over projective directions, with pools independent of the lift."
+    invariants: ["The denominator q is chosen before the test product d","All pair determinants are divided by q within one lift"]
+    status: "audited"
+    source: "native/blueprints/THM_PRIME_PROJECTION.md"
+
+  - id: OBJ_FOUR_DELETIONS
+    kind: "proto_definition"
+    symbol: "D=2p−3−B"
+    definition: "After deleting B heavy symbols from four distinct directions, deleting at most D further symbols leaves a primitive point provided no direction was exhausted. Reverse paired index orders to price fractional residual masks."
+    invariants: ["origin at degree below 2p−2","partial cover","orthogonal digit increments","balanced modulus five"]
+    status: "double_audited"
+    source: "native/blueprints/THM_FOUR_RAYS.md"
+
+  - id: OBJ_TERNARY_CARRY
+    kind: "proto_definition"
+    symbol: "X_i+Y_j=W_{i+j}"
+    definition: "A heavy extension of any projected ternary symbol at a concurrent pencil is shared across siblings. Concordance at all siblings would give three sections of reduction modulo three preserving addition on primitive inputs, impossible modulo nine."
+    invariants: ["four ternary directions","unpunctured lift","zero-symbol cost","bounded stopping"]
+    status: "double_audited"
+    source: "native/blueprints/THM_TERNARY_CARRY.md"
+
+  - id: OBJ_MIDPOINT_MODELS
+    kind: "proto_definition"
+    symbol: "A(x), B(y), C(y+x), D(y−x)"
+    definition: "Primitive-input covers in four directions at unrestricted marginal mass one. The grouped means of A, B and the two diagonals together are a whole group, two odd groups, or three groups active at mean two thirds on odd inputs. Compatible binary classes and the centered ternary mode give 23 models modulo twelve."
+    invariants: ["first-digit price","compatible mod-four classes","paired uniform marginals","linear distance to equality"]
+    status: "double_audited"
+    source: "native/blueprints/THM_SCALAR_MIDPOINT.md"
+
+  - id: OBJ_CHART_POSTERIOR
+    kind: "proto_definition"
+    symbol: "P_Y = Law(Ā | Y)"
+    definition: "At a chart step g use all clocks t↦qt+b/g+s/(gN²) with q positive rational, b,s rational. Take the ordinary frame modulo scalar signs chosen independently at finite places, and condition on an observation in a joining invariant under all clocks."
+    invariants: ["The action on rational columns sends y↦qy+sx and W↦qW−bJ","Sign classes preserve the real unimodular lattice","Clock covariance of the conditional law"]
+    status: "double_audited"
+    source: "native/blueprints/LEM_CHART_JOININGS.md Step 1 and native/blueprints/THM_ADELIC_POSTERIOR.md Step 1"
+
+  - id: OBJ_SEPARATED_OBSERVERS
+    kind: "proto_definition"
+    symbol: "J_i, X_i, T_i"
+    definition: "Finite sets of chart clocks translated by integer multiples of a fixed real shear. Count distinct labels by their nonempty incidence pattern in one block before or after Bernoulli speed sampling."
+    invariants: ["Finite mean on bounded clock lists","After trimming no shared hits across fixed distinct blocks in the limit","Count thinning determined by independent binomial channels"]
+    status: "double_audited"
+    source: "native/blueprints/THM_SPARSE_POSTERIOR.md Steps 1–4 and 9–10"
+
+  - id: OBJ_BALANCED_CHART
+    kind: "proto_definition"
+    symbol: "F(Λ), c_{ℓ,N}"
+    definition: "Use the ordinary chart lattice of step g. Sum the test w=(1+x∂x+y∂y)[ψ(x)φ(y)] over lattice vectors, where ψ is (x−1)²(2−x)² on (1,2) and zero elsewhere, and φ has Fourier transform |ξ|ψ(|ξ|). Take c_{ℓ,N} at the time frequency gℓ."
+    invariants: ["Each origin-centered ray integrates to zero","Global boundedness on the lattice space","No constant term in time","Explicit product frequency formula"]
+    status: "double_audited"
+    source: "native/blueprints/LEM_CHART_SPECTRUM.md Steps 1–4"
+
+  - id: OBJ_FOUR_STRANDS
+    kind: "proto_definition"
+    symbol: "p,F,H,x_i"
+    definition: "For i modulo four choose x_i modulo a prime p, avoiding mask F on each x_{i+1}−x_i and H=−H on x_{i+2}−x_i. For speeds V use masks obtained by projecting the signed speeds congruent to 1 and 2 modulo four, respectively, modulo p."
+    invariants: ["A common translate of all positions preserves the test","When no speed is divisible by 4p, a success gives the proper color s−x_{s mod 4} modulo p at s"]
+    status: "double_audited"
+    source: "native/blueprints/THM_FOUR_STRANDS.md Steps 1,12–14"
+
+  - id: OBJ_PUNCTURED_PERIOD
+    kind: "proto_definition"
+    symbol: "p,u,C_u,D"
+    definition: "At a prime p=4n+3≥7 and nonzero u modulo p, C_u is the set of nonzero residues modulo 4p whose projection modulo p lies in u[−n,n]. D is a symmetric set of nonzero forbidden differences modulo 4p. A coloring takes values modulo p and its unit increments are c(s+1)−c(s)."
+    invariants: ["C_u equals C_{−u}","C_u consists of p−1 opposite pairs counting the singleton 2p as one pair"]
+    status: "double_audited"
+    source: "native/blueprints/THM_PUNCTURED_PERIOD.md Steps 1,11"
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set

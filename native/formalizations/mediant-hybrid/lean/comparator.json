@@ -1,0 +1,40 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MediantHybrid.distToInt_eq_infDist",
+    "MediantHybrid.distToInt_eq_min",
+    "MediantHybrid.gap_localization",
+    "MediantHybrid.mediant_gap_formula",
+    "MediantHybrid.mediant_gap_lower",
+    "MediantHybrid.mediant_gap_eq_iff",
+    "MediantHybrid.sum_closure_lower",
+    "MediantHybrid.sum_forced",
+    "MediantHybrid.exact_cover_sum",
+    "MediantHybrid.kernel_hasSum",
+    "MediantHybrid.first_lobe_formula",
+    "MediantHybrid.first_lobe_bounds",
+    "MediantHybrid.first_lobe_triangle",
+    "MediantHybrid.first_lobe_sign",
+    "MediantHybrid.folded_residue_sign",
+    "MediantHybrid.window_mem",
+    "MediantHybrid.fibre_average",
+    "MediantHybrid.fibre_integral",
+    "MediantHybrid.hybrid_invariant_lower",
+    "MediantHybrid.hybrid_lower",
+    "MediantHybrid.hybrid_arc_lower",
+    "MediantHybrid.totient_lower",
+    "MediantHybrid.grid_arc",
+    "MediantHybrid.grid_arcs_disjoint",
+    "MediantHybrid.hybrid_grid_lower",
+    "MediantHybrid.hybrid_grid_positive",
+    "MediantHybrid.grid_majority_lower"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

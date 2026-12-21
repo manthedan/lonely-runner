@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GroupCubes.five_eighths_containment",
+    "GroupCubes.density_gap",
+    "GroupCubes.five_eighths_sharp",
+    "GroupCubes.five_eighths_bound",
+    "GroupCubes.five_eighths_maximum",
+    "GroupCubes.five_eighths_unique",
+    "GroupCubes.two_thirds_bound",
+    "GroupCubes.two_thirds_sharp",
+    "GroupCubes.two_thirds_containment",
+    "GroupCubes.two_thirds_equality",
+    "GroupCubes.three_quarters_bound",
+    "GroupCubes.three_quarters_sharp",
+    "GroupCubes.three_quarters_containment",
+    "GroupCubes.three_quarters_equality"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,127 @@
+version: v0.4
+project:
+  name: Schur triples in finite 2-groups and a four-generator example in C₁₆
+  description: >-
+    The sharp lower bound for ordered Schur triples holds unconditionally
+    in every finite 2-group, including nonabelian groups, with attainment
+    at every size. Every centered subset in the cyclic case attains it
+    (Long–Wagner Conjecture 1.7). For Conjecture 1.9 the prior C₁₆ example
+    reported in ProbXiv comment 1 and attributed there to GPT-5.5 beats
+    both centered size-13 sets for ordered generators and distinct supports.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+  role: substantive-development
+classification:
+  arxiv: [math.CO, math.GR]
+  msc2020: [11B13, 20D15]
+sources:
+  - title: A rearrangement inequality for words in finite 2-groups
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/tree/3bbd6438a41d386184638116d8936dec4ee0ba0f/two-groups
+    relationship: formalizes
+    note: Section 3 for Schur triples, using the splitting and sorting argument of Section 1.
+  - title: Minimizing high-dimensional cubes with up to three omissions
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/blob/3bbd6438a41d386184638116d8936dec4ee0ba0f/zero-sums/holes.md
+    relationship: formalizes
+    note: Only the finite example at d = 4, with both counting conventions checked.
+  - title: The largest projective cube-free subsets of Z/(2^n)
+    authors: [Jason Long, Adam Zsolt Wagner]
+    type: paper
+    id: arXiv:1810.01225
+    location: https://arxiv.org/abs/1810.01225
+    relationship: background
+    note: Conjectures 1.7 and 1.9 and the ordered convention following Theorem 1.8.
+related_formalizations: []
+status:
+  scope: All exported theorems are unconditional.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: TwoGroups.minimum_formula
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: TwoGroups.schur_upper
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: TwoGroups.schur_lower
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: TwoGroups.schur_attained
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: TwoGroups.centered_layers
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: TwoGroups.cyclic_centered
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: TwoGroups.long_wagner
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: TwoGroups.edge_values
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: TwoGroups.half_plus_one
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: TwoGroups.enumeration_spec
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: TwoGroups.centered_thirteen
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: TwoGroups.c16_counts
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: TwoGroups.c16_strict
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      tool_setup: Lean and Mathlib v4.37.0, LeanExport and Nanoda.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The Schur result specializes the word comparison to xy = z. Integer
+    polynomials cancel the denominators in the source formula. The cyclic
+    construction breaks ties by least residue and optimality allows all ties.
+    The C₁₆ result makes no assertion for growing dimension.
+review:
+  status: self-assessed
+  notes: >-
+    CheckStatements.lean tests the isolated challenge. CheckSignatures.lean
+    compares elaborated theorem types and definition bodies. CheckAxioms.lean
+    prints transitive axioms. The numerical proof uses kernel reduction.
+alignment:
+  namespace: TwoGroups

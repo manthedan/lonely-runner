@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TwoGroups.minimum_formula",
+    "TwoGroups.schur_upper",
+    "TwoGroups.schur_lower",
+    "TwoGroups.schur_attained",
+    "TwoGroups.centered_layers",
+    "TwoGroups.cyclic_centered",
+    "TwoGroups.long_wagner",
+    "TwoGroups.edge_values",
+    "TwoGroups.half_plus_one",
+    "TwoGroups.enumeration_spec",
+    "TwoGroups.centered_thirteen",
+    "TwoGroups.c16_counts",
+    "TwoGroups.c16_strict"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

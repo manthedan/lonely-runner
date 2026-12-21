@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Replacement.lonely",
+    "Replacement.strict_off_lattice",
+    "Replacement.replacement",
+    "Replacement.matching_time",
+    "Replacement.matching_bijection"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

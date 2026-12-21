@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PoissonGaps.poisson_gap",
+    "PoissonGaps.threshold_numeric",
+    "PoissonGaps.poisson_gap_numeric",
+    "PoissonGaps.nu_numeric",
+    "PoissonGaps.arbitrarily_late",
+    "PoissonGaps.long_gap_mass",
+    "PoissonGaps.mass_at_151",
+    "PoissonGaps.mass_at_152016235",
+    "PoissonGaps.cs_tail",
+    "PoissonGaps.frequency_bound",
+    "PoissonGaps.frequency_at_151",
+    "PoissonGaps.positive_frequency",
+    "PoissonGaps.perfect_difference_gap",
+    "PoissonGaps.interval_conventions"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

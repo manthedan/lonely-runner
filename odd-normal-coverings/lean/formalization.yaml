@@ -1,0 +1,104 @@
+version: v0.4
+project:
+  name: Normal coverings of alternating groups of odd degree
+  description: >-
+    Unconditionally, for every odd positive n, a primitive-triple-free set A
+    of residues satisfies 15|A| ≤ 7n, with equality exactly for the union
+    of multiples of 3 and 5 when 15 divides n. No symmetry is required.
+    With o(n²) primitive ordered triples the unconditional bound is
+    7n/15 + o(n). Unconditionally γ(A_n) ≤ 4n/15 + 2 for odd multiples
+    of 15, giving the asymptotic upper bound for arbitrarily large odd n.
+    Only the conclusion liminf over odd n of γ(A_n)/n = 4/15 assumes
+    PrimitiveTypes, the explicit classification hypothesis from
+    Eberhard–Mellon Lemma 3.2, cases 1–5.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+  role: substantive-development
+classification:
+  arxiv: [math.GR, math.CO]
+  msc2020: [20B30, 11B13]
+sources:
+  - title: Normal coverings of alternating groups of odd degree
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/tree/5c6508b15b8e45370cb6f8c4d587cb47aa301081/odd-normal-coverings
+    relationship: formalizes
+    note: Theorems 1 and 2, the upper bound in Theorem 5 and its lower-limit conclusion.
+  - title: Normal covering numbers for S_n and A_n and additive combinatorics
+    authors: [Sean Eberhard, Connor Mellon]
+    type: paper
+    id: arXiv:2410.06999
+    location: https://arxiv.org/abs/2410.06999
+    relationship: background
+    note: Lemma 3.2, cases 1–5, supplies the hypothesis of alternating_liminf.
+related_formalizations:
+  - id: https://github.com/manthedan/lonely-runner/tree/a5a21f0a76832d0f82b9ef3a2f4143af9191d45a/coprime-thirds/lean
+    relationship: adapts
+    note: >-
+      Local Lean sources specialize the coprime-thirds rank descent and
+      UnionProfile rigidity to modulus 15. DirectedRemoval supplies
+      directed_removal. AltUpper gives the two-prime construction.
+      CoverLowerSparse and CountCoverSparse supply the missed-pair
+      estimate and gamma_sparse under the same PrimitiveTypes hypothesis.
+status:
+  scope: Five unconditional results and one conditional lower-limit equality.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: OddNormalCoverings.odd_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: OddNormalCoverings.odd_equality
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: OddNormalCoverings.odd_sparse
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: OddNormalCoverings.alternating_upper
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: OddNormalCoverings.alternating_upper_frequently
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: OddNormalCoverings.alternating_liminf
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies:
+        - statement: OddNormalCoverings.PrimitiveTypes in degrees greater than 36
+          source: Eberhard and Mellon, arXiv:2410.06999, Lemma 3.2, cases 1–5
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      tool_setup: Lean and Mathlib v4.37.0, leanexport and Nanoda.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The proof uses the full inverse image at order 15n and uniform
+    directed removal. The sparse estimate holds at all positive odd
+    orders. The lower-limit equality takes PrimitiveTypes explicitly.
+    The quantitative O(n/log n) lower-bound error in Theorem 5 is
+    outside the scope of this formalization.
+review:
+  status: self-assessed
+  notes: >-
+    CheckStatements.lean tests the challenge independently in a fresh
+    Lean process. CheckSignatures.lean compares elaborated declarations
+    in separate environments.
+alignment:
+  namespace: OddNormalCoverings
+  conditional:
+    - OddNormalCoverings.alternating_liminf assumes PrimitiveTypes.

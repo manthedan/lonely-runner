@@ -1,0 +1,164 @@
+version: v0.4
+project:
+  name: Rigidity for projective three-cubes in finite abelian groups
+  description: >-
+    In a finite abelian group of order prime to three with cyclic Sylow
+    2-subgroup, every projective three-cube-free set of density at least
+    624/1000 lies in the union of the odd layer and the quadruples outside
+    8G. This forces the order to be divisible by eight and gives a unique
+    maximizer of density 5/8. The other two classes have sharp maxima
+    2/3 and 3/4, with containment and equality characterized by quotients.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+  role: substantive-development
+classification:
+  arxiv: [math.CO, math.GR]
+  msc2020: [11B30, 05D05, 20K01]
+sources:
+  - title: A gap below five eighths for projective three-cubes
+    type: paper
+    location: https://github.com/manthedan/lonely-runner/tree/e4b151d79e15347245a821ada9ef32e9377e03df/group-cubes
+    relationship: formalizes
+    note: The main theorem, sharp examples and both stability theorems in Sections 1–5 of README.md.
+  - title: The largest projective cube-free subsets of Z/(2^n)
+    authors: [Jason Long, Adam Zsolt Wagner]
+    type: paper
+    id: arXiv:1810.01225
+    location: https://arxiv.org/abs/1810.01225
+    relationship: background
+    note: Conjectures 1.12 and 5.1 and the dyadic construction.
+  - title: On Cube-Free Problems
+    authors: [Yuchen Meng]
+    type: paper
+    id: doi:10.37236/14052
+    location: https://doi.org/10.37236/14052
+    relationship: background
+    note: The two-thirds bound for cyclic groups.
+  - title: 3-Cube-Free Sets in Cyclic Groups
+    authors: [Žarko Ranđelović]
+    type: paper
+    id: arXiv:2611.23559
+    location: https://arxiv.org/abs/2611.23559
+    relationship: background
+    note: Theorem 1 and Proposition 2, including repeated-generator and parity arguments.
+  - title: A short proof of Kneser's addition theorem for abelian groups
+    authors: [Matt DeVos]
+    type: paper
+    id: arXiv:1303.3539
+    location: https://arxiv.org/abs/1303.3539
+    relationship: background
+    note: Source of the proof in the adapted Lean modules.
+related_formalizations:
+  - id: https://github.com/manthedan/lonely-runner/tree/c9c0eaca5b2b14e857eef15d6d7604a8394fd518/odd-cubes/lean/OddCubes
+    relationship: adapts
+    note: >-
+      Periods.lean, Convergent.lean, Pieces.lean and Kneser.lean from
+      upgrade-odd-cubes-v437, with local imports and namespace changes.
+  - id: https://github.com/manthedan/lonely-runner/tree/3dd6930914d905f034d01e70746031659ac1d16f/two-groups/lean
+    relationship: adapts
+    note: Package layout, license, verification script and signature checker.
+  - id: https://prove2.me/theorems/c040c7bf-4d05-41b6-8b0d-77c53c1ba8f8
+    relationship: independent
+    note: Prior Prove2Me listing for the cyclic dyadic bound at n at least four, cited by the preprint.
+  - id: https://prove2.me/theorems/335612ce-dc1b-40db-bce4-88fa27f920eb
+    relationship: independent
+    note: Prior formal work of sometik179 on large links, cited by the preprint. Neither listing was replayed here.
+status:
+  scope: All fourteen exported results are unconditional. The separate small-excess counts are outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: GroupCubes.five_eighths_containment
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: GroupCubes.density_gap
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: GroupCubes.five_eighths_sharp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: GroupCubes.five_eighths_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: GroupCubes.five_eighths_maximum
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: GroupCubes.five_eighths_unique
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: GroupCubes.two_thirds_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: GroupCubes.two_thirds_sharp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: GroupCubes.two_thirds_containment
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: GroupCubes.two_thirds_equality
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: GroupCubes.three_quarters_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: GroupCubes.three_quarters_sharp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: GroupCubes.three_quarters_containment
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: GroupCubes.three_quarters_equality
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      tool_setup: Lean and Mathlib v4.37.0, LeanExport, Nanoda and Lake Comparator.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The interface clears denominators. The proof uses full stabilizers
+    in Kneser's theorem, charges missing points to entire quotient supports,
+    and extends the partial additive map using intersections of four translates.
+    These changes preserve all three containment thresholds.
+review:
+  status: self-assessed
+  notes: >-
+    CheckStatements.lean tests the isolated challenge. CheckSignatures.lean
+    compares exact elaborated types and definition bodies. CheckAxioms.lean
+    prints the transitive axioms. Comparator targets the fourteen theorems.
+alignment:
+  namespace: GroupCubes
+  sections_1_to_4: five_eighths_containment, density_gap, five_eighths_sharp, five_eighths_bound, five_eighths_maximum, five_eighths_unique
+  section_5: The two_thirds and three_quarters families include bounds, sharpness, containment and equality.

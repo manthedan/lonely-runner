@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OddNormalCoverings.odd_bound",
+    "OddNormalCoverings.odd_equality",
+    "OddNormalCoverings.odd_sparse",
+    "OddNormalCoverings.alternating_upper",
+    "OddNormalCoverings.alternating_upper_frequently",
+    "OddNormalCoverings.alternating_liminf"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

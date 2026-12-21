@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RankThree.davenport_lower",
+    "RankThree.davenport_rank_three"
+  ],
+  "definition_names": [
+    "RankThree.HasNonemptyZeroSum",
+    "RankThree.davenport"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

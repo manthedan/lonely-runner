@@ -1,0 +1,189 @@
+version: v0.4
+project:
+  name: Mediant gaps, triple correlations and hybrid grids
+  description: >-
+    Exact uncovered length in top-layer Farey gaps, the sign of the
+    triple Fourier kernel for all residues, and explicit uncovered
+    measure bounds for a partial arithmetic grid with extra speeds.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11J71, 11B57, 42A16]
+sources:
+  - title: Mediant gaps, triple correlations and hybrid grids
+    type: research report
+    location: ../README.md
+    relationship: formalizes
+    note: Self-contained proofs of the Wave 4B results and the Wave 5A folded sign extension.
+related_formalizations: []
+acknowledgements: >-
+  The package layout and verification scripts adapt MissingReplacements
+  at commit 6731bc26d5aef36ef94b5ca64dbba9a247f25fff.
+status:
+  scope: All exported theorems are unconditional.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: MediantHybrid.distToInt_eq_infDist
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.distToInt_eq_min
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.gap_localization
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.mediant_gap_formula
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.mediant_gap_lower
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.mediant_gap_eq_iff
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.sum_closure_lower
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.sum_forced
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.exact_cover_sum
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.kernel_hasSum
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.first_lobe_formula
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.first_lobe_bounds
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.first_lobe_triangle
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.first_lobe_sign
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.folded_residue_sign
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.window_mem
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.fibre_average
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.fibre_integral
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.hybrid_invariant_lower
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.hybrid_lower
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.hybrid_arc_lower
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.totient_lower
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.grid_arc
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.grid_arcs_disjoint
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.hybrid_grid_lower
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.hybrid_grid_positive
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: MediantHybrid.grid_majority_lower
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      tool_setup: Lean 4.37.0, Mathlib v4.37.0, LeanExport, Nanoda and Lake Comparator.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The circle is represented by periodic sets on the real line.
+    The local height conditions are pointwise. The Fourier identity and
+    sign laws allow real inputs. The grid bound includes negative brackets
+    and proves positivity separately under a strict cost bound.
+review:
+  status: self-assessed
+  notes: >-
+    The isolated statement audit imports only Challenge. CheckSignatures
+    compares theorem types and definition bodies. CheckAxioms reports
+    transitive dependencies. Nanoda checks the exports and an extended
+    theorem list. Comparator checks theorem targets with Nanoda enabled.
+    Bubblewrap denied UID-map setup, so Comparator ran with
+    --inadvisably-no-sandbox.
+alignment:
+  namespace: MediantHybrid

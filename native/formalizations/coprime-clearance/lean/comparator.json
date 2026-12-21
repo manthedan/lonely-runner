@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CoprimeClearance.low_ratio_clearance",
+    "CoprimeClearance.low_ratio_nonempty",
+    "CoprimeClearance.singleton_obstruction",
+    "CoprimeClearance.pairwise_coprime_clearance",
+    "CoprimeClearance.prime_speeds_clearance",
+    "CoprimeClearance.concrete_070_clearance",
+    "CoprimeClearance.concrete_070_density",
+    "CoprimeClearance.concrete_074_clearance",
+    "CoprimeClearance.concrete_074_density",
+    "CoprimeClearance.concrete_0749_clearance",
+    "CoprimeClearance.concrete_0749_density",
+    "CoprimeClearance.distToInt_eq_round",
+    "CoprimeClearance.kernel_uniform_error",
+    "CoprimeClearance.kernel_global_bound",
+    "CoprimeClearance.master_fubini_limit",
+    "CoprimeClearance.kernel_maximum",
+    "CoprimeClearance.kernel_maximum_limit"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

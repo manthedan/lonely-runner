@@ -2600,6 +2600,14 @@ objects:
     invariants: ["Real shear stationarity", "A surviving exposed facing contact at time t maps to a contact at t/d", "Only the center and numerator are divided"]
     source: "blueprint_phase2.md Steps 17–23"
 
+  - id: OBJ_CLOCK_RECORD
+    kind: "proto_definition"
+    symbol: "λ*, (z,n,ℓ)"
+    definition: "On the closed support of an ordered center-packet limit, seek a law with the same first and ordered second packet measures that hits the unit gate for every rational change t ↦ q(t+b). Each letter carries real error z, finite numerator n, and a color ℓ containing the profinite speed and speed ratios to all positive-mass scales."
+    invariants: ["The clock sends (z,n) to (qz,q(n−b v_f))","At a tight scale, a common real shear adds s times the speed ratio to z and leaves every slower letter fixed"]
+    status: "double_audited"
+    source: "native/blueprints/THM_CLOCK_REMOVAL.md Steps 1–3 and 6–9"
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set

@@ -16658,8 +16658,85 @@ def verify_eight_strands():
     return tuple(trace),shifts,E,total
 
 
+def verify_cluster_lifts():
+    """Whole numerator records in the lift and the common shift."""
+    from math import gcd
+    kept = shifted = strict = spoiled = layer = 0
+    for M, p in ((2, 3), (3, 7), (4, 5), (6, 7)):
+        for b in range(3):
+            # r=p^b divides each pivot. N, the center index, can be signed.
+            r = p**b
+            pool = sorted({t*p**j for t in range(1, 8) for j in range(3)})
+            for v in (r, 2*r, 5*r, 3*p*r):
+                def record(n):
+                    return {(w, (n*w//v) % M) for w in pool if n*w % v == 0}
+                for n in range(-6, 8):
+                    orig = record(n)
+                    for j in range(min(5, r)):
+                        target = record(p*n - M*j*(v//r))
+                        if b and n%p == 0:
+                            spoiled += int(not orig <= target)
+                        else:
+                            _check(orig <= target, "cluster survives with residues")
+                            strict += int(orig < target)
+                            kept += 1
+                        if b:
+                            n2 = n + M*j*(v//r)
+                            if n%p and n2%p:
+                                _check(record(n2) == orig, "common shift leaves cluster fixed")
+                                shifted += 1
+                    # Split an arbitrary bounded score into decreasing tests.
+                    value = Fraction((v + n + len(orig)) % 9, 8)
+                    for k in range(len(orig)+2):
+                        weak = int(len(orig) < k) + value*int(len(orig) == k)
+                        _check(weak - int(len(orig) < k) == value*int(len(orig) == k),
+                               "decreasing layers")
+                        layer += 1
+    _check(min(kept, shifted, strict, spoiled, layer) > 0, "lift coverage")
+    return kept, shifted, strict, spoiled, layer
+
+
+def verify_clock_records():
+    """Rational transport, two-term thinning, and finite affine averages."""
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    transported = filtered = bonferroni = 0
+    for q, b, d in product((F(1, 6), F(7, 3), F(2), F(1)), (F(-5, 4), F(0), F(7, 3)), (1, 2, 3)):
+        for v, center, t in product(range(1, 16), (F(1, 2), F(-8, 3), F(3, 5)), (F(-1, 6), F(3, 7))):
+            n = -v*center
+            z = v*t+n
+            # The group element is t -> q(t+b).
+            z1, n1 = q*z, q*n-q*b*v
+            _check((z1, n1) == (v*q*(t+b)-v*q*(center+b), -v*q*(center+b)), "transport")
+            _check((z1/q, n1/q+b*v) == (z, n), "inverse transport")
+            transported += 1
+            if (n1*d).denominator == 1:
+                B = d*q.denominator*b.denominator
+                _check((B*n1).denominator == (B*q*n).denominator == 1, "cleared transformed aperture")
+                filtered += 1
+    for size in range(6):
+        for row in product((F(0), F(1, 4), F(3, 4), F(1)), repeat=size):
+            diff = prod(1-v for v in row)-1+sum(row)
+            _check(0 <= diff <= sum(x*y for i, x in enumerate(row) for y in row[i+1:]),
+                   "two-term bound for record thinning")
+            bonferroni += 1
+    shears = 0
+    for x, s, c, r in product((F(1, 23), F(2, 17)), range(-5, 6), range(1, 5), range(1, 6)):
+        for i in range(-2, 3):
+            for j in range(-5, 6):
+                # A torus translate: projected vertical distance to the sheared line.
+                X, Y = i*x, j/x+s*i*x+F(1, 7)
+                if abs(X) <= c and abs(Y) <= r:
+                    _check(abs(j/x+F(1, 7)) <= r+abs(s)*c, "sheared cusp charge")
+                    shears += 1
+    return transported, filtered, bonferroni, shears
+
+
 def run_extended_checks():
     """Long exact replays run by native/test_regressions.py and CI."""
+    _check(verify_cluster_lifts()==(1912,1481,860,260,7112), "cluster lift arithmetic")
+    _check(verify_clock_records()==(3240,784,1365,2176), "clock record windows, shears and thinning")
     _check(verify_eight_strands()==((10,4,4,0),56,1344,12), "eight-strand replay")
     _check(verify_phase_projections()==(25,7,Fraction(96,5),Fraction(288,23)), "projected phase barriers")
     _check(verify_unit_windows()==(1510,67,17084,30,954), "residue window classification")

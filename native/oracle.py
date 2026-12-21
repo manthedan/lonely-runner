@@ -14576,8 +14576,243 @@ def verify_effective_coprime():
     return expansions,folds,digits,cubics,cutoffs
 
 
+def verify_affine_pressure():
+    """Integrate the moving-window identity exactly and audit the clipping and median steps."""
+    from fractions import Fraction as F
+    from itertools import product
+
+    kernels = clips = medians = 0
+    for T in range(3, 7):
+        for left in (F(-1), F(-2, 3), F(1, 5)):
+            for right in (F(1, 3), F(5, 6), F(1)):
+                for cuts in ((-T, 0, T), (-T, -2, 1, T), (-T, F(1, 7), 2, T)):
+                    for weights in product((-1, 0, 1), repeat=len(cuts)-1):
+                        rows = tuple(zip(cuts, cuts[1:], weights))
+                        def kernel(z):
+                            return sum(F(f, 2*T)*max(0, min(b, right-z)-max(a, left-z))
+                                       for a, b, f in rows)
+                        knots = sorted({x-y for x in (left, right) for y in cuts})
+                        linear = square = F(0)
+                        for a, b in zip(knots, knots[1:]):
+                            u, v = kernel(a), kernel(b)
+                            _check(2*kernel((a+b)/2) == u+v, "missing shear breakpoint")
+                            linear += (b-a)*(u+v)/2
+                            square += (b-a)*(u*u+u*v+v*v)/3
+                        centered = sum((b-a)*f for a, b, f in rows)*F(right-left, 2*T)
+                        _check(linear == centered and square <= F(2*(T+1), T*T),
+                               "averaged kernel and diagonal cost")
+                        kernels += 1
+
+    # Integrate the span available to two facing intervals after clipping.
+    for x, y, cap in product(range(1, 13), repeat=3):
+        a, b = min(x, cap), min(y, cap)
+        u = F(x-a+y-b, 2)
+        for scale in (F(1), F(7, 5), F(2)):
+            lo, hi = scale*abs(x-y)/2, scale*(x+y)/2
+            length = hi-max(lo, scale*u)
+            area = length*((hi-scale*u)+max(0, lo-scale*u))/2
+            _check(2*area == scale*scale*a*b, "unequal-length clipping")
+            clips += 1
+
+    # Integer weights in [0,2] stand for N times the retained lengths.
+    for n in range(2, 9):
+        values = tuple((j+1)**3 for j in range(n))
+        for weights in product(range(3), repeat=n):
+            if sum(weights) <= n:
+                continue
+            p = next(i for i in range(n) if 2*sum(weights[:i+1]) >= sum(weights))
+            for R in (1, 2, 4, 8):
+                box = [i for i in range(n) if values[p] <= R*values[i] and values[i] <= R*values[p]]
+                if sum(weights[i] for i in box) <= n:
+                    continue
+                for mid in (values[(n-1)//2], values[n//2]):
+                    _check(values[box[0]] <= mid <= values[box[-1]], "ordinary median")
+                    _check(all(values[i] <= R*R*mid and mid <= R*R*values[i] for i in box),
+                           "median recentering")
+                    medians += 1
+    return kernels, clips, medians
+
+
+def verify_unit_gap():
+    """Finite Farey descent, exact holes, and deletion on centered grids."""
+    from fractions import Fraction as F
+    from math import gcd
+
+    def gap(labels, n):
+        arcs = sorted(
+            (F(n*j-1, n*v), F(n*j+1, n*v))
+            for v in labels for j in range(v+1)
+        )
+        end = answer = F(0)
+        for left, right in arcs:
+            answer = max(answer, left-end)
+            end = max(end, right)
+        return answer*n*n
+
+    steps = shifts = holes = tests = 0
+    for n, modulus in [(31, 2), (53, 3), (59, 6), (83, 15), (127, 30), (180, 210)]:
+        for q in range(1, n+1):
+            for r in range(n-q+1, n+1):
+                if gcd(q,r) != 1:
+                    continue
+                z, w = q, r
+                a, b, c, d = 1, 0, 0, 1
+                if w > z:
+                    z, w = w, z
+                    a, b, c, d = b, a, d, c
+                while 4*modulus*w > n:
+                    z, w, a, b, c, d = w, z % w, a*(z//w)+b, a, c*(z//w)+d, c
+                    _check(z > 0 and a >= b and c >= d, "Euclidean carry")
+                    steps += 1
+                    if not w:
+                        break
+                _check(a*z+b*w == q and c*z+d*w == r and abs(a*d-b*c) == 1,
+                       "Farey coefficient matrix")
+                sign = 1 if 2*z <= n else -1
+                j = next(i for i in range(modulus) if gcd(z+sign*i*w, modulus) == 1)
+                v = z+sign*j*w
+                _check(4*modulus*v >= n and v <= n, "unit denominator")
+                k, l = d-sign*j*c, sign*j*a-b
+                _check(abs(k*q+l*r) == v, "unit center lift")
+                bound = max(F(4*n,min(q,r))+8*modulus,32*modulus**3)
+                _check(n*n*(F(abs(k),r)+F(abs(l),q)) <= v*bound,
+                       "Farey center distance")
+                shifts += 1
+        for s in (1,3,10):
+            labels = {v for v in range(1,n+1) if v<=n//s or gcd(v,modulus)==1}
+            _check(gap(labels,n) <= 2*max(4*s+8*modulus,32*modulus**3),
+                   "unit maximum gap")
+            tests += 1
+    for n in range(4,30):
+        for q in range(1,(n+1)//2):
+            labels = set(range(1,n+1))-{q}
+            _check(gap(labels,n) >= F(n,2*q)-1, "missing denominator")
+            for a in range(q):
+                if gcd(a,q)!=1:
+                    continue
+                left, right = F(a,q)+F(1,2*n*q), F(a,q)+F(n-q,n*n*q)
+                for v in labels:
+                    m = (a*v)//q
+                    _check(v*left-m >= F(1,n) and m+1-v*right >= F(1,n),
+                           "trimmed hole at primitive fraction")
+                holes += 1
+    return steps, shifts, holes, tests
+
+
+def verify_effective_grid():
+    """Retained CRT neighborhoods, mask approximation, shared-center costs."""
+    from fractions import Fraction as Q
+    from itertools import combinations,product
+    from math import gcd,lcm,comb,prod
+    from collections import Counter
+
+    laws=states=brackets=0
+    for ds in ((2,3,6),(4,6,9),(4,4,3,5),(2,3,5,6,10),(4,8,6,3),(6,10,15)):
+        den=lcm(*ds)
+        adj=[{j for j,q in enumerate(ds) if j<i and gcd(q,d)>1}
+             for i,d in enumerate(ds)]
+        for u in (1,2,5):
+            # The pair (u+i,1) is jointly primitive at modulus d_i.
+            freq=Counter()
+            expected=sum((Q(1,d) for d in ds),Q(0))
+            for x,y in product(range(den),repeat=2):
+                raw={i for i,d in enumerate(ds) if ((u+i)*x+y+u*i)%d==0}
+                kept={i for i in raw if raw.isdisjoint(adj[i])}
+                _check(bool(kept)==bool(raw),"first active survives")
+                _check(all(gcd(ds[i],ds[j])==1 for i,j in combinations(kept,2)),
+                       "surviving digits are disjoint")
+                freq[len(kept)]+=1
+            size=den**2
+            partial=Q(1)
+            fact=1
+            for k in range(1,len(ds)+1):
+                m=Q(sum(comb(h,k)*count for h,count in freq.items() if h>=k),size)
+                fact*=k
+                _check(fact*m<=expected**k,"retained factorial moment")
+                partial+=(-1)**k*m
+                _check((-1)**k*(partial-Q(freq[0],size))>=0,"Bonferroni bounds")
+                brackets+=1
+            _check(partial==Q(freq[0],size),"avoidance restored")
+            laws+=1
+            states+=size
+
+    tests=small=0
+    for w,tests0 in [(48,(2,3,16)),(60,(4,6,15)),(210,(6,10,15,21,35)),
+                     (330,(2,15,22,33))]:
+        P=[p for p in (2,3,5,7,11) if any(d%p==0 for d in tests0)]
+        supports=[{p for p in P if d%p==0} for d in tests0]
+        for j in range(w):
+            def mask(active):
+                return int(all(not S<=set(active) or j%d for S,d in zip(supports,tests0)))
+            val=0
+            z=sum(j%p==0 for p in P)
+            for k in range(len(P)+1):
+                for A in combinations(P,k):
+                    val+=sum((-1)**(k-b)*mask(B)
+                              for b in range(k+1) for B in combinations(A,b))
+                error=(1+3**(k+1))*comb(z,k+1)
+                _check(abs(val-mask(P))<=error,"truncated prime mask")
+                if k>=z:
+                    _check(val==mask(P),"exact below active threshold")
+                    small+=1
+                tests+=1
+    # Ordered difference classes collapse with multiplicity gcd(v,w).
+    pairs=0
+    for x,y in combinations(range(1,26),2):
+        g=gcd(x,y)
+        counts=Counter((s*y-t*x)%(x*y) for s in range(x) for t in range(y))
+        _check(counts[0]==g and set(counts.values())=={g},"difference multiplicity")
+        _check(sum(j%(y//g)==0 for j in range(y))==g,"slower-mask divisor")
+        pairs+=1
+    return laws,states,brackets,tests,small,pairs
+
+
+def verify_effective_incidence():
+    """Prime-band normalization, weighted incidence costs and heredity."""
+    from fractions import Fraction as Q
+    from math import prod,gcd
+    primes=[p for p in range(2,2050) if all(p%d for d in range(2,p) if d*d<=p)]
+    bands=grids=slopes=classes=0
+    for X in range(100,2050):
+        # Product^4 > 3^X implies log mass > X/4, without floating logarithms.
+        _check(prod(p for p in primes if X//16<p<=X)**4>3**X,"prime band mass")
+        bands+=1
+    for h in range(1,19):
+        for p in (19,23,47,53):
+            for d in range(1,h*p+1):
+                if h*p%d:continue
+                phi=sum(gcd(t,d)==1 for t in range(d))
+                divisors=sum(d%t==0 for t in range(1,d+1))
+                _check(divisors<=2*h and d<=2*h*phi,"discrepancy multiplier")
+                grids+=1
+        # Explicit upper bound in Step 5 after n δ <= 201/200 and n >= 10^4 h.
+        upper=(Q(49,100)*Q(201,100)*(1+Q(4,10**8)+Q(32,100000))
+               +Q(1,1000)+Q(201,100)*Q(8*16,10**8))
+        _check(upper<Q(99,100),"union bound")
+    for p0 in (2,3,11,17):
+        for m in range(1,151):
+            ws=[Q(p0*4**i,m) for i in range(12)]
+            _check(sum(1/w for w in ws if 2*w>=1)<=4,"scale sum")
+            slopes+=1
+
+    def heavy(v,h,B):
+        return v%h==0 and any(v%p==0 and p>B for p in primes if p<=v)
+    for h in range(1,8):
+        for B in (1,3,7):
+            for g in range(1,21):
+                for V in ((1,2,5,9),(4,11,17),(7,12,13,19,25)):
+                    _check(all(not heavy(v,h,B) or heavy(g*v,h,B) for v in V),
+                           "hereditary condition")
+                    classes+=1
+    return bands,grids,slopes,classes
+
+
 def run_extended_checks():
     """Long exact replays run by native/test_regressions.py and CI."""
+    _check(verify_effective_incidence()==(1950,464,600,1260), "weighted prime incidence and hereditary tests")
+    _check(verify_effective_grid()==(18,21924,66,3084,2364,300), "projected digits, masks and pair grids")
+    _check(verify_unit_gap()==(78994,19256,625,18), "bounded gaps in centered masks")
+    _check(verify_affine_pressure()==(2268,5184,3740), "affine smoothing, clipped pairs, medians")
     _check(verify_effective_coprime()==(30,225,100,148,85225), "finite coprime reduction")
     _check(verify_vertical_tilt() == ((3024,57612,91536,57612),(20,8,1767),(1944,216,1512)), "vertical exclusions and finite certificates")
     _check(verify_affine_pair_trace()==(210,3), "pair recovery on affine layers")

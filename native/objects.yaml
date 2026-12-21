@@ -2242,6 +2242,54 @@ objects:
     status: "double_audited"
     source: "native/blueprints/THM_EFFECTIVE_COPRIME.md Steps 4–10"
 
+  - id: OBJ_AFFINE_CUT
+    kind: "proto_definition"
+    symbol: "Q_v(t,z)"
+    definition: "Average a chart test times a label hit over T times that label's interval length on either side, pairing the centered sum with a single slow event."
+    invariants: ["Summed conditional cross terms cancel","The diagonal costs O(1/T) with no upper speed bound"]
+    status: "double_audited"
+    source: "native/blueprints/THM_AFFINE_SCALE_CUT.md Steps 4–8"
+
+  - id: OBJ_AFFINE_MEDIAN
+    kind: "proto_definition"
+    symbol: "(s, μ, r)"
+    definition: "For labels sparse on translated progressions, place their original winning lengths at speed divided by weighted median. Record the limiting masses at zero, in the open positive half-line and at infinity."
+    invariants: ["s and r are each at most half the total","A typical location conditioned on centered frames can carry a stationary process from μ and a fixed slow bit from s"]
+    status: "double_audited"
+    source: "native/blueprints/THM_AFFINE_MEDIAN.md Steps 1,6–10"
+
+  - id: OBJ_UNIT_GAP
+    kind: "proto_definition"
+    symbol: "D_N, p_N(T)"
+    definition: "For a list G_N⊂[N], let D_N be N² times the largest distance to a hit at phase radius 1/N, and p_N(T) the probability this scaled distance exceeds T at a uniform origin."
+    invariants: ["Missing q<N/2 forces 2D_N≥N/(2q)−1","An initial segment plus a fixed unit mask bounds D_N uniformly"]
+    status: "double_audited"
+    source: "native/blueprints/BARRIER_UNIT_GAP.md"
+
+  - id: OBJ_NEIGHBOR_DIGITS
+    kind: "proto_definition"
+    symbol: "Z, Λ, L"
+    definition: "With Y rational tests sharing primitive CRT digits, join denominators sharing a prime. Keep each active row having no earlier active neighbor. Z counts these survivors, Λ sums all raw conditional probabilities on the base, and L is the lcm over the closed neighborhoods of a queried tuple."
+    invariants: ["Avoidance is exactly Z=0","Each conditional falling moment of order h is at most Λ^h","Every tuple is measurable using digits modulo L"]
+    status: "double_audited"
+    source: "native/blueprints/THM_EFFECTIVE_GRID.md Steps 5–6,9–10"
+
+  - id: OBJ_WEIGHTED_PRIME_INCIDENCE
+    kind: "proto_definition"
+    symbol: "S_g(hp)"
+    definition: "For reduced v/g=a_v/b_v and A=exp(n/G), sum 1/b_v over speeds with hp dividing a_v and a_v≤n^4 A. Evaluate on separated prime bands (X_i/16,X_i]."
+    invariants: ["Every charged prime divides the original speed","A grid row contributes one whenever charged"]
+    status: "double_audited"
+    source: "native/blueprints/THM_EFFECTIVE_INCIDENCE.md Steps 1–6"
+
+  - id: OBJ_SPARSE_MULTIPLES
+    kind: "proto_definition"
+    symbol: "H,B,M"
+    definition: "For some integer h between 1 and H at most M labels are h-multiples with a prime factor exceeding B. There is no limit on the number of other labels."
+    invariants: ["Deleting any labels or dividing the set by a common divisor preserves membership","Removing m arbitrary exceptions to a pair gcd cap D implies membership with H=D+1, B=1, M=m+1"]
+    status: "double_audited"
+    source: "native/blueprints/THM_EFFECTIVE_INCIDENCE.md Steps 7–8"
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set

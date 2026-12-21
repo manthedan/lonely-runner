@@ -1,0 +1,32 @@
+{
+  "wave_id": "wave29a",
+  "source_origin": "2026-12-20-act-as-the-research-sub-7a13d51d",
+  "claim_ids": [
+    "THM_W26B_SIGNED_LIFT_GRID",
+    "THM_W26B_FINITE_CONTACT_PATCH",
+    "THM_W26B_EFFECTIVE_SIMPLE_TORUS",
+    "THM_W26B_MTORUS_ACTUAL",
+    "THM_W26B_LINE_TEST",
+    "BARRIER_W26B_LINE_TRANSFER",
+    "THM_W26B_MIXED_PLANE_PEEL",
+    "THM_W26B_BAND_RADIUS",
+    "THM_W26B_SATURATED_DROP",
+    "THM_W26B_GAUSSIAN_DROP",
+    "BARRIER_W26B_HADAMARD_CORE",
+    "THM_W26B_COPRIME_MIXED_TORUS",
+    "THM_W26B_BUDGET_SHELL",
+    "THM_W26B_LIFT_SIZE_SPECTRUM",
+    "THM_W26B_EXPLICIT_KERNEL_SHELL",
+    "THM_W29A_ANISO_GAUSSIAN_SHARP",
+    "BARRIER_W29A_OVERSHOOT_AND_MIDPLANE",
+    "THM_W29A_MEDIAN_GAP",
+    "BARRIER_W29A_SUPEREXP_NO_GAP"
+  ],
+  "files": {
+    "blueprint.md": "eedba12844d61e499a0288b53fd5747aec86442834b1b478a77d760672062274",
+    "delta_claims.jsonl": "7afd4e76419ce9d9b00af1e78c166ee19cb601bbc008fdcd7e1079575a4e144b",
+    "delta_objects.yaml": "891829ef8d9009d4b091b8a2fe580067df7c48ca50e2f75453d8eca8452561fb",
+    "reproduce.sh": "b48466ed01bbb47a77ec102ca286f52ff7645c6ccd9e233f2acc3eeb7bbfb02c",
+    "verify.py": "96e8ded52a1cd7b92af9f7fd4b1bb23cbbe6eb144eaa663cfed81fcb9acc78e3"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "wave_id": "wave20a_fable",
+  "source_origin": "research-index@c9a78439",
+  "claim_ids": [
+    "THM_W20A_HARMONIC_CEILING",
+    "THM_W20A_BOTTOM_BLOCK",
+    "THM_W20A_R2_TABLE",
+    "THM_W20A_R1_TABLE",
+    "FALSE_W20A_BRIEF_R1_CRITERION",
+    "BARRIER_W20A_CRT_LIFT",
+    "BARRIER_W20A_WIDTH_PRUNE",
+    "OPEN_W20A_R2_ALL_K",
+    "THM_W20A_TOP_ACCELERATION",
+    "THM_W20A_R2_TIGHT_FAMILY",
+    "THM_W20A_R2_TABLE_EXT",
+    "FALSE_W20A_R2_STRICT_ALL_K",
+    "THM_W20A_PRIME_WINDOW",
+    "OPEN_W20A_R2_CLASSIFICATION"
+  ],
+  "files": {
+    "blueprint.md": "7549d11a57f54287f8104e763972a4044574825bddb49828e430be4b92c27e24",
+    "blueprint_phase2.md": "0efd648d0a3e9c033bfbc496cdd1f9bf5ed5cd1660419b7a696cc97a413d1077",
+    "delta_claims.jsonl": "9a78b76bfe55fa8e13af284b6fc2888d5c06970c8e21855ced4a87e3a1a93297",
+    "delta_objects.yaml": "b48f12295f1fa0a8c969938b074a46a147f06425c82c75edb3ab4bc7ed2dfcef",
+    "delta_phase2_claims.jsonl": "4ed846733ab1f4ccd84d395995bd05d96a8061504f08d488c9d14888d298bd7b",
+    "delta_phase2_objects.yaml": "190124dca7010c0cf883f20319d610c450ab937355744b0cd7deca363e8f5a10",
+    "reproduce.sh": "ad57e83dde07dde1c39cf195c314d0e766e98ecae6ee11fc7ffaa1bd4b6a9995",
+    "verify.py": "2c743956214dc05993742104de715d51412ed220e3129621ab7a936b04c26cce",
+    "verify_phase2.py": "9e1f8b34c503ff0a1098477d17fb042324d0636019aeb86176fe9456028b1512"
+  }
+}

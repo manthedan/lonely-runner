@@ -1,0 +1,99 @@
+objects:
+- id: OBJ_CARRY_SUBSHIFT
+  kind: proto_definition
+  symbol: Y_V(q,p;a,m), Lambda_w(V), w*(V)
+  definition: 'Carry subshift Y_V(q,p;a,m) = {e in {a..a+m-1}^Z : (e_n + ... + e_{n+v-1}) mod q in [p, q-p] for all n and all v in V} (integers q >= 2p >= 2, m >=
+    1); theta(n) = (e_0 + ... + e_{n-1})/q is a (q,p)-circular colouring of G(Z,V) with unit-increment jitter at most (m-1)/q. Jitter profile Lambda_w(V) = sup{d
+    : some theta: Z -> R has all unit increments in one interval of length w and ||theta(n+v) - theta(n)|| >= d for all n, v in V}. Critical jitter w*(V) = inf{w
+    : Lambda_w(V) >= 1/(k+1)}. LRC instance Y_V = union_{0<=a<=k} Y_V(k+1,1;a,2). G_a is the set of t in [a/q,(a+m-1)/q] clearing p/q on all speeds. Rot uses limits
+    of means of increasingly long blocks, not arbitrary invariant-measure mixtures.'
+  invariants:
+  - Lambda_0 = L(V), Lambda_1 = 1/chi_c(G(Z,V)), Lambda_w nondecreasing in w
+  - 'Plateau: Lambda_w(V) <= max(L(V), w/2), so Lambda_w(V) = L(V) for 0 <= w < 2L(V); finite window {0..2H-1} suffices'
+  - Rot(Y_V(q,p;a,m)) = q*G_a for m <= 2p, G_a = lonely set at level p/q inside [a/q, (a+m-1)/q]
+  - 'Trichotomy for 2 <= m <= 2p: Y empty / finite nonempty (periodic, period <= H) / h_top > 0 iff G_a empty / finite nonempty / contains an interval'
+  - LRC(V) iff Y_V nonempty; L(V) = 1/(k+1) iff Y_V finite nonempty; L(V) > 1/(k+1) iff h_top(Y_V) > 0
+  - w*(V) in {0} cup [2/(k+1), k/(k+1)]; greedy gives w* <= k/(k+1); LRC(V) iff w*(V) = 0
+  - 'Sharp: for {1,3,4,7}, Lambda_{2d} = d at d in {1/4, 2/9, 3/14, 3/13}'
+  status: audited
+  source: W11B D1-D4 and Wave 13A blueprint.md Steps 01-11,27
+- id: OBJ_W13A_HISTORY
+  kind: proto_definition
+  symbol: E_B(V,h)
+  definition: For H=max V and a legal H-color history h, the supremal number of further legal colors appendable while keeping increments in B. A saturated history
+    has used every increment in B.
+  invariants:
+  - A saturated length-m alphabet cannot be changed within the same budget.
+  - For EX_W13A_TRAPS the unique maximal continuation has length D-1 even with adaptive m-intervals.
+  status: proved_unaudited
+  source: Wave 13A blueprint.md Steps 20-26
+- id: OBJ_W13A_BALANCED_CYCLES
+  kind: proto_definition
+  symbol: J,K,P,M,R,U_N
+  definition: On 0..N label each positive speed edge by gap j in [0,2v]. Add independent unit edges. On directed walks let K sum j+1 forward and -j backward over
+    the R speed traversals. Count P forward and M backward unit steps. Balance means P=M. U_N is optimum N-step clearance at width w.
+  invariants:
+  - Balanced tests reduce to simple cycles and pairs with opposite unit imbalance, in canceling multiplicities.
+  - Signed speed vector belongs to the integral relation lattice.
+  - A label jump of magnitude one gives a rectangle with K=0,P=M=1,R=2.
+  status: proved_unaudited
+  source: Wave 13A blueprint_phase2.md Steps 08-12
+counterexamples:
+- id: EX_JITTER_THRESHOLD_1347
+  kind: finite_family
+  definition: 'V = {1,3,4,7} with periodic unit-increment words: [1,3,3,3] mod 4 (d=1/4), [6,4,5,5,2,4,5,5] mod 9 (d=2/9), [9,6,8,8,3,6,8,8] mod 14 (d=3/14), [9,6,7,7,3,6,7,7]
+    mod 13 (d=3/13), [3,9,3,3] mod 12 (d=1/4).'
+  properties:
+  - Each is a (q,p)-circular colouring of G(Z,V) with clearance d = p/q > L(V) = 1/5
+  - 'Increments lie in 2p+1 consecutive residues: jitter exactly 2d'
+  - With 2p consecutive residues the subshift is empty for every a
+  - Each word jumps one forbidden band (speed 3 or 4), so its gap index is not constant
+  - Shows the jitter hypothesis w < 2d of THM_W11B_JITTER_PLATEAU is sharp
+- id: EX_W13A_236810
+  kind: finite_set
+  definition: S={2,3,6,8,10}. Wave 13A Steps 12-16. Interpolate periodic increment words (6,-1,6,-1,6,7,-3,7)/18 and (1,0,1,0,1,2,-1,2)/4.
+  properties:
+  - L=2/9, clique {0,2,8,10}, chi_c=4
+  - Lambda_{1/2}=2/9 < min(1/4,1/chi_c)
+  - For 2/9<d<=1/4 the least jitter is 7d-1.
+- id: EX_W13A_TRAPS
+  kind: family
+  definition: Wave 13A Steps 20-25. q=k+1>=3, D multiple of q at least 4q, M=3D+1. Speeds M[1..q-2] plus (q-1)M+D or plus 1. Use the column tuples X,Z,Y and seam
+    construction of Steps 22-24.
+  properties:
+  - gcd=1 in both cases
+  - For every m from 2 through q-1 minus the indicator of speed 1, any m-interval avoiding 0 if speed 1 is present supports a global binary solution.
+  - A saturated legal history has D-1 forced steps then a dead end.
+- id: EX_W13A_MIXTURE
+  kind: finite_set
+  definition: Wave 13A Step 05. V={3}, q=2, p=1, a=0, m=2. Mix the uniform orbit measures of repeated 001 and repeated 1 in equal weights.
+  properties:
+  - Both words are admissible. Their mean increments are 1/3 and 1.
+  - The mixture mean 2/3 lies outside qG_a.
+- id: EX_W13A_ZERO
+  kind: family
+  definition: Wave 13A Step 17. For q=k+1>=3 take V={2,...,q}.
+  properties:
+  - Adding speed 1 gives a (q+1)-clique and chi=q+1.
+  - The original graph has the coloring floor(n/2) mod q, avoiding increment 2.
+- id: EX_W13A_STRANDS
+  kind: family
+  definition: Wave 13A Step 19. T=q!, q>=3, V=T[1..q-2] plus either 1 or qT+1.
+  properties:
+  - For every b=2,...,q each residue class mod b contains a (q-1)-clique.
+  - Disjoint palettes fail although (T+1)/(qT) clears 1/q.
+- id: EX_W13B_SLOW_RAMP
+  kind: finite_family
+  definition: S=EX_W13A_236810, T={2,5,6,7,8,10}. Wave 13B Step 7, Wave 13A Phase 2 Steps 07 and 12-14. S period 16 increments 2010212320302321 mod 4. T period 28
+    increments 3120302101203021302033033020 mod 5.
+  properties:
+  - Exact S profile max(2/9,min((1+w)/7,1/4)).
+  - Minimum width 3d for S at d=1/4, T at d=1/5. Same on grids 4,8,12 and 5,10 respectively.
+  - Flip level 1/6 for both.
+- id: EX_W13A_FLIP_3457
+  kind: finite_set
+  definition: V={3,4,5,7}, q=5, g=4, D flip. Wave 13A Phase 2 Steps 15-16.
+  properties:
+  - Pairwise coprime. Period 8 ternary flip with increments in {1,2,3}.
+  - No period-8 binary solution, no binary solution avoiding zero.
+  - Linear time 1/10 clears 3/10.

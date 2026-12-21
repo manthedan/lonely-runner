@@ -1,0 +1,42 @@
+objects:
+- id: OBJ_W13A_HISTORY
+  kind: proto_definition
+  symbol: E_B(V,h)
+  definition: For H=max V and a legal H-color history h, the supremal number of further legal colors appendable while keeping increments in B. A saturated history
+    has used every increment in B.
+  invariants:
+  - A saturated length-m alphabet cannot be changed within the same budget.
+  - For EX_W13A_TRAPS the unique maximal continuation has length D-1 even with adaptive m-intervals.
+  status: audited
+  source: Wave 13A blueprint.md Steps 20-26 + Wave 15B cross-audit (PASS)
+- id: OBJ_W13A_BALANCED_CYCLES
+  kind: proto_definition
+  symbol: J,K,P,M,R,U_N
+  definition: On 0..N label each positive speed edge by gap j in [0,2v]. Add independent unit edges. On directed walks let K sum j+1 forward and -j backward over
+    the R speed traversals. Count P forward and M backward unit steps. Balance means P=M. U_N is optimum N-step clearance at width w.
+  invariants:
+  - Balanced tests reduce to simple cycles and pairs with opposite unit imbalance, in canceling multiplicities.
+  - Signed speed vector belongs to the integral relation lattice Lambda_V with R = ||lambda||_1 + 2S and 2K - R = 1.lambda - 2*w_tilde.
+  - A label jump of magnitude one gives a rectangle with K=0,P=M=1,R=2; commuting squares have lambda=0,P=M=0,R=4.
+  status: audited
+  source: Wave 13A blueprint_phase2.md Steps 08-12 + Wave 15B cross-audit (PASS)
+- id: OBJ_W15B_BADIC_LAYERS
+  kind: proto_definition
+  symbol: r_b(V), e_i, omega_i
+  definition: For finite nonempty positive V and integer base b>=2, let e_1 < ... < e_r be the distinct maximal exponents e>=1 such that b^e divides v and b^{e+1}
+    does not divide v for some v in V. Put r_b(V)=r and omega_i(n)=floor(n/b^{e_i}) mod b in {0..b-1}.
+  invariants:
+  - For b=2, r_2(V) is the number of distinct 2-adic valuations among even elements of V, and omega_i = (1-sigma_i)/2.
+  - Composite b=2^a collapses up to a consecutive 2-adic valuations into one layer.
+  - r_b(V)=0 iff no element of V is divisible by b.
+  status: proved_unaudited
+  source: Wave 15B blueprint.md Steps 11-14
+counterexamples:
+- id: EX_W15B_NONCLIQUE_R0
+  kind: family
+  definition: For q=k+1>=3 and integer t>=2 (t odd if q=3), V_{q,t} = {2,...,q-1,tq}; also at q=4, m>=2, {2m,2m+1,2m+2}.
+  properties:
+  - 1 notin V and gcd(V)=1.
+  - V cup {1} is K_{q+1}-free (for V_{q,t}, the unique candidate {0,1,...,q-1,tq} misses edge tq-1).
+  - chi(G(Z, V cup {1})) = q+1 = k+2, so forbidden residue r=0 fails without a K_{q+1} clique.
+  - Every V_{q,t} (t>=1) still has L(V_{q,t}) >= 1/q via t_lin = 1/q - 1/(2tq), giving LRC_2 avoiding r=q-1.

@@ -1,0 +1,17 @@
+{
+  "wave_id": "wave17a",
+  "source_origin": "2026-12-20-act-as-the-research-sub-f2aa13dc",
+  "claim_ids": [
+    "BARRIER_W17_CONDITIONING",
+    "THM_W17_DIFFERENCE_STAR",
+    "THM_W17_Q1_5_2",
+    "BARRIER_W17_COLUMNS",
+    "THM_W17_HAAR_DEFECT"
+  ],
+  "files": {
+    "blueprint.md": "c29c39e4318bee7dfbfe0b5cc887e3ba02f21eb7ace82a334659acfb217e5374",
+    "delta_claims.jsonl": "6493289a1ce895dc2466c6da8d089b5fd8aaca95a159a457a0dcaea82e47912c",
+    "delta_objects.yaml": "2dff51941e9775a57f91efffcba7bae3071eda5a39382e20f92a0671cd6e6db0",
+    "reproduce.sh": "10750b7ba557f2a0f53945293c69aabf8e772b673d298e445c70c1de5fc5644a"
+  }
+}

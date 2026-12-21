@@ -1,0 +1,33 @@
+objects:
+  - id: OBJ_W15A_QUOTIENT_WINDOW
+    kind: proto_definition
+    symbol: "Z_g(q,Y)"
+    definition: "For v/g=a/b reduced, sum 1/b over speeds with q dividing a and a/b ≤ Y. In particular Z_g(q,qU) restricts the physical quotient v/(gq) to ≤ U."
+    invariants:
+      - "In the shifted primitive grid with x uniform on [ρA,A], the unfolded central hit has probability at most Z_g(q,δ/(ρA)) after union."
+      - "Positive Z_g(q,qU) bounded below on a positive proportion of q≤n at bounded U is equivalent to positive concentration in a linear interval dilated by g/b with b|g bounded."
+    status: proved_unaudited
+    source: "Wave 15A blueprint.md Steps 18–21, 35–38c"
+  - id: OBJ_W15A_OFFSET_MIXTURE
+    kind: proto_definition
+    symbol: "ν(g,W,θ)"
+    definition: "Choose q uniformly from [θn,2θn] with φ(q)/q≥1−θ. Independently conditional on q, take k uniform mod g, ℓ uniform among units mod q and x uniform on [θ²/(qW),θ/(qW)]. Take t=(k+ℓ/q+x)/g modulo one."
+    invariants:
+      - "For W≥n and 0<θ<1/10 the density is O_θ(W/n) by disjoint reduced fractions."
+      - "A hit anywhere in M+g{0,...,floor(W)} forces ||qMt||≤qδ+θ."
+    status: proved_unaudited
+    source: "Wave 15A blueprint.md Steps 29–34"
+counterexamples:
+  - id: EX_W15A_TRANSLATED_FAREY
+    kind: family
+    definition: "Wave 15A blueprint.md Steps 3–17. r→∞ a power of two, s=r or 2^r, n=4rs, D=n^10 lcm(1,...,r). Take all D u/d for 1≤u≤s, 1≤d≤r, gcd(u,d)=1, optionally pad with the Step 4 compressed divisor cover, and fill to n with consecutive speeds starting at n^7+1."
+    properties:
+      - "S_1(h)≥floor(m/h) for translated length m≥(3/4−o(1))n and fixed C≥15. Padding gives Z_1(q,qU(n))≥1 simultaneously for q≤n for any prescribed U(n)→∞."
+      - "B_{λn}≫_λ1 for every fixed λ>0 under the oracle convention. The expected number of winning hit triples grows at least logarithmically."
+      - "s=r has o(n) labels in every g[n^a] uniformly in g for fixed 1≤a<7. s=2^r has polynomial height and o(n) in every g[Kn] for fixed K."
+      - "The translated majority theorem gives positive constant avoidance. This is a barrier to deductions from statistics alone."
+  - id: EX_W15A_FINITE_16
+    kind: finite_set
+    definition: "Wave 15A blueprint.md Step 17. Unpadded finite specialization r=s=2 with free offsets M=50, D=128, giving {51,...,63,64,128,256}."
+    properties:
+      - "L=1/3 at t=1/96, p_16=17215046792153139/141936461211184640 and oracle B_16=7/64."

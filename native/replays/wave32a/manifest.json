@@ -1,0 +1,30 @@
+{
+  "wave_id": "wave32a",
+  "source_origin": "2026-12-21-act-as-the-research-sub-c1ce7e62",
+  "claim_ids": [
+    "THM_W32A_FIRST",
+    "THM_W32A_STRIP",
+    "THM_W32A_SPLIT",
+    "FALSE_W32A_AUTOMATIC_PALM",
+    "THM_W32A_BAND",
+    "THM_W32A_JITTER",
+    "BARRIER_W32A_MOMENTS",
+    "OPEN_W32A_UPGRADE",
+    "THM_W32A_SCALE_CUT",
+    "FALSE_W32A_LONG_MISS",
+    "THM_W32A_ONE_LAYER",
+    "THM_W32A_DILATION",
+    "THM_W32A_RAW_DILATION",
+    "FALSE_W32A_DYADIC_CONDITIONING",
+    "OPEN_W32A_FULL_DILATION"
+  ],
+  "files": {
+    "blueprint.md": "ef46824a2a6a1303e3b91f40e238c80d8b94a4356ae2f1db45ae46871a526555",
+    "blueprint_phase2.md": "3817476e7ae1832a62bfb77786811d6ce25c16a840c0cb121d8345e4391aeeb8",
+    "delta_claims.jsonl": "eeea1e645806417a890e639e4234961d2e217efa1d191518068ebfc84b5899c6",
+    "delta_objects.yaml": "18846ac1939c5c06e969ac15c894f69db8b0dc01108a0f94005d515ad9226426",
+    "reproduce.sh": "bd4d5579b6d79d488d9be070abdb80791cc930f9b0e0ee101829974c73406749",
+    "verify.py": "edb6a23222373637b953d7f594a65bc7aef639ba8a1c5de8896327a949a385e2",
+    "verify_phase2.py": "652a5221c084487e347c84c743dd892f5f5053fcb4bcef29628e0b0601229974"
+  }
+}

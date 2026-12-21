@@ -1,0 +1,28 @@
+{
+  "wave_id": "wave21b",
+  "source_origin": "2026-12-20-act-as-the-research-sub-dc213f77",
+  "claim_ids": [
+    "THM_W21B_Q2_ALL_5_2",
+    "THM_W21B_TOWER_FULL_LEFT_5_2",
+    "BARRIER_W21B_TOWER_STRICT_DEFICIT",
+    "BARRIER_W21B_PARITY_HALF_LOSS",
+    "THM_W21B_Z2_ALL_9_4",
+    "THM_W21B_Q3_ALL_7_3",
+    "THM_W21B_Z3_LOCAL",
+    "BARRIER_W21B_PRIME_UNIT_TRANSLATION",
+    "THM_W21B_ALL_PRIME_POWERS_9_4",
+    "THM_W21B_SPARSE_PRODUCTS_9_4",
+    "BARRIER_W21B_SCALAR_UNIT_DENSITY",
+    "BARRIER_W21B_SIX_WINDOW_319_108"
+  ],
+  "files": {
+    "blueprint.md": "cfd423b4e4ca87c0b1cf27db3fb20aeeb1fd1cf7bf7204f164841387c0bd69da",
+    "blueprint_phase2.md": "a6bc9a2dc49c3f9386d65399a84e41f890874e5e409f8cdd84b7bec7371675c4",
+    "blueprint_phase3.md": "2ec16d0fc8f34ad737df3b92c4f7cb7ef72e235adc9e7093423b31aaf844ca53",
+    "delta_claims.jsonl": "baf3e87e013aec9ea1acca114cb27b95ec90d5655a57744185c5b8576669de75",
+    "delta_objects.yaml": "9bb9e95dfb567666a1a722f823c0797d3e64fd879759e27fa25af68a9577b02f",
+    "reproduce.sh": "5f8472008643afb589e244558861e2460fc7c4ff5955e0a6c25f5b79fc86e8c3",
+    "verify_phase2.py": "b47189601979ce668a808e1f248e399d36ecf0ced12fb55a61fcd87e395c7d49",
+    "verify_phase3.py": "2621ce2e5fe677787289d6ce937a7f8e7447bae08192cde9fa6dd6430609abdb"
+  }
+}

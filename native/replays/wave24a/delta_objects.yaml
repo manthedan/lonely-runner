@@ -1,0 +1,33 @@
+objects:
+  - id: OBJ_SPARSIFIED_COALESCE
+    kind: proto_definition
+    symbol: "Z'(U,K,X_0)"
+    definition: "Given U in Z^{k x m} (rank m, rows u_a representing pairwise-coprime v = U c_0), pivot basis B (|B|=m, Q=|det U_B|), P = [k] \\ B (|P|=r=k-m), alpha^{(i)}=Q e_i (i in B) and alpha^{(j)}=adj(U_B)^T u_j (j in P), integer K >= 4, threshold X_0 >= 1, and M > 2 X_0 max_a ||alpha^{(a)}||_1: sample y in {1, M, ..., M^{K-1}}^m with |P_0(y)| <= 2r/K and B_np(y) <= 18 n^2/K (Markov), pick I_0 hitting supp(alpha^{(j)}) for each j in P_0(y), set y~_{l_s} = R_0^{s-1} on I_0 (R_0 = 1 + max_{j in P_0} ||alpha^{(j)}||_1), and form y' = N y + y~ (N = 1 if Z_max = 0 else 2(X_0+1) Z_max + 1), z' = U adj(U_B) y' in L_0 subset W^perp cap Z^k, Z' = {|z'_a| : a in [k]}."
+    invariants:
+      - "Every coordinate z'_a is strictly nonzero (a in B U P_+ by N-dominance, a in P_0 by base-R_0 uniqueness)."
+      - "Cardinality s = |Z'| <= r + K + |I_0| + |P_0| <= r + K + 4n/K (drops m basis rows down to K + 2n/K values)."
+      - "Base-M separation: for every non-parallel pair u_a n|| u_b, Pr_y(exists 1<=p',q'<=X_0, sigma in {+-1}: p' z_a(y) = sigma q' z_b(y)) <= 9/K, independent of X_0, T, and n."
+      - "Pairwise coprimality of V forces every parallel pair (u_a || u_b) to have reduced ratio max(|z'_a|,|z'_b|)/gcd = max(v_a, v_b), contributing <= (1 + pi(X_0))^2 bad pairs globally."
+    status: proved_unaudited
+    source: "Wave 24A blueprint.md, Steps 1.3-1.7"
+
+  - id: OBJ_PARALLEL_ROW_SUPPORT
+    kind: proto_definition
+    symbol: "S_par(U)"
+    definition: "For an integer matrix U in Z^{k x m} representing a pairwise-coprime positive integer vector v = U c_0 (c_0 in Z^m), S_par(U) = {a in [k] : exists b in [k] \\ {a} such that u_a and u_b are linearly dependent over Q}."
+    invariants:
+      - "For every a in S_par(U), writing u_a = lambda_a w and u_b = lambda_b w with primitive w in Z^m and w . c_0 > 0 gives w . c_0 | gcd(v_a, v_b) = 1, hence v_a = lambda_a <= ||u_a||_inf <= ||u_a||_2."
+      - "Any representation with >= floor(k/2) + 3 rows in S_par(U) having ||u_a||_inf <= 2^{k/6 - 1} (or >= ceil(k/2) + 1 having ||u_a||_inf <= 2^{-J} * 2 L_{floor(k/2)} at J = floor(2(k-2)/3)+1) contradicts L(V) <= 1/(k+1) effectively."
+      - "Can be strictly empty even with m = k/4, max_a ||u_a||_1 <= 631, and sqrt(det(U^T U)) <= exp(O(n)) (witness EX_COPRIME_MTORUS_BARRIER)."
+    status: proved_unaudited
+    source: "Wave 24A blueprint.md, Step 2.1"
+
+counterexamples:
+  - id: EX_COPRIME_MTORUS_BARRIER
+    kind: family
+    definition: "For every integer m >= 7 (k = 4m, n = 4m + 1) and arbitrary floor M_0 >= 1: U in Z^{k x m} with rows e_j (0<=j<m), e_0+e_1 and e_j+210 e_{j+1} (1<=j<m), 420 e_0+e_2 and e_j+420 e_{j+2} (1<=j<m), 630 e_0+e_3 and e_j+630 e_{j+3} (1<=j<m) (indices mod m). Choose c_0 = lcm(2 L_{floor(k/2)}, D_*, 210) * 2^t > M_0, assign each prime p in (2m, 4m] (count <= m - 2) to a distinct c_j (j >= 2), and pick c_1..c_{m-1} > max(M_0, 630^2 k c_{j-1}) sequentially by CRT with c_j = 1 (mod 210), c_j = 0 (mod p_j), avoiding 0 and -b/a mod every prime q >= 11 dividing previous rows, pairwise 2x2 dets of the <=7 newly determined rows, and unassigned primes in (2m, 4m]. Set v = U c_0."
+    properties:
+      - "m = k/4 (codimension <= 0.25 n), S_par(U) = empty (all 4m row supports are pairwise distinct for m >= 7), max_a ||u_a||_1 <= 631."
+      - "sqrt(det(U^T U)) = det(Z^k cap ker(U^T)) <= (2 + 630^2)^{3m/2} = exp(O(n)) << T^{r_0} << n^{(1/4+o(1))n}."
+      - "v = U c_0 is pairwise coprime with min(v) > M_0 (arbitrary, defeating THM_COPRIME_EXP_SHELL even at M_0 = 2^{10n}), 2 L_{floor(k/2)} | v_0, D_* | v_0, unique v_p with p^{ord_p(v_p)} > k/p for every prime p <= k, all v_i > (k/2 - 1) v_0 (i >= 1), and unit anchor v_0 = v_m - v_1 (||c'||_2^2 = 2, even sum)."
+      - "Verified constructively in pure int arithmetic for (m=7, k=28, M_0=2^28) and (m=8, k=32, M_0=2^40) in reproduce.sh."

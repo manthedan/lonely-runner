@@ -1,0 +1,21 @@
+objects:
+  - id: OBJ_W12C_HALF_TENSION
+    kind: proto_definition
+    symbol: "G_sigma, c_sigma, rho, w"
+    definition: "For V of k>=3 distinct positive integers, q=k+1, H=max V, orient each speed-i edge on 0..4H in direction sigma_i. Require circular increment in [1/q,1/2] along its orientation. In increasing-index coordinates the box has center c_sigma=(1/2)1-rho*sigma and radius rho=(1/2-1/q)/2. A winding w is one additive map from Lambda=ker(V dot) intersect Z^k to Z."
+    invariants:
+      - "Each commuting square has zero lifted circulation."
+      - "Feasibility iff one w satisfies |w(m)-m dot c_sigma| <= rho ||m||_1 on all primitive two-speed relations."
+      - "Projected closed sign boxes cover the full lonely-runner zonotope translate, allowing overlaps."
+    status: proved_unaudited
+    source: "Wave 12C blueprint.md Steps 1-13, following Wave 11A flatness and the Wave 12A square argument."
+  - id: OBJ_W12C_TEST_DEPTH
+    kind: proto_definition
+    symbol: "B_*(V)"
+    definition: "At q=|V|+1, least nonnegative integer B such that for every prescribed sign vector, existence of one integral winding w passing the half-arc box inequalities for every relation of l1 norm <=B implies feasibility of that sign vector."
+    invariants:
+      - "Equivalent to using all walks closed within 0..4H of length <=B with one winding."
+      - "B_*([k])=floor(q/2)+2 for odd q and q+1 for even q, k>=3."
+    status: proved_unaudited
+    source: "Wave 12C blueprint.md Steps 11,15-26."
+counterexamples: []

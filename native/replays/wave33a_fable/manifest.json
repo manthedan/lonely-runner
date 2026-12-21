@@ -1,0 +1,21 @@
+{
+  "wave_id": "wave33a_fable",
+  "source_origin": "research-index@c9a78439",
+  "claim_ids": [
+    "THM_W33A_WORD_THRESHOLDS",
+    "THM_W33A_MARK_RATIO_BARRIER",
+    "THM_W33A_SATURATION_RIGIDITY",
+    "THM_W33A_TWO_LENGTH_WORD_TEST",
+    "THM_W33A_LADDER_GRAM",
+    "FALSE_W33A_HOMOGENIZATION",
+    "BARRIER_W33A_FIRST_ORDER_BLIND",
+    "OPEN_W33A_UNSATURATED_LONG_GAPS"
+  ],
+  "files": {
+    "blueprint.md": "78d192f8170ea38875125a34b0217475f0770edc6c70aa1feb7dd32886dc32f6",
+    "delta_claims.jsonl": "3b59ea52b886cae68d5e4ff9f6e87aba0455ac042e2df7bd321bd6c0251ad263",
+    "delta_objects.yaml": "bbb99e6ccd1b4070878cc015cdcc1142042b5464fa4233070528bf3ad7e6f130",
+    "reproduce.sh": "781b9b0e09408b636049a52f3bacb05382a4821beb82ee78320b6eabe95afbf6",
+    "verify.py": "4adaac242e4d30d3ee377635b70dfc855dafaf46649d85e4e851d3bfeace65b8"
+  }
+}

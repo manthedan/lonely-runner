@@ -1,0 +1,18 @@
+{
+  "wave_id": "wave16c",
+  "source_origin": "2026-12-20-act-as-the-research-sub-7c497d85",
+  "claim_ids": [
+    "THM_W16C_MOD_FLOW_DICT",
+    "BARRIER_W16C_FLOW_MATROID",
+    "FALSE_W16C_ORIENTED_MATROID_FLOW",
+    "THM_W16C_VO_FLATNESS",
+    "BARRIER_W16C_FLATNESS_SCARF",
+    "FALSE_W16C_FLATNESS_SUFFICIENT"
+  ],
+  "files": {
+    "blueprint.md": "77ebe22670cb54323cbd3c8793d0d45098fba3e9dd0cab02641c1105929a232f",
+    "delta_claims.jsonl": "bbc5fbcfeae620bd790fbdce36e027be52803f9b31d849fbbecd45ac11598743",
+    "delta_objects.yaml": "7c1afe53fa734fe89eab024aad6a962b0cf980f3058cc79332140b3f97cfc5b3",
+    "reproduce.sh": "59f0eca6afbc8fb7647c630878c400de2c2e6a11bb8e49107d557c52c853879c"
+  }
+}

@@ -1,0 +1,65 @@
+objects:
+  - id: OBJ_W17_DIFFERENCE_STAR
+    kind: proto_definition
+    symbol: "d=v−u, y=u+v, x=u"
+    definition: "For 1<u<v, u+v<3, take the Band 2 star centered at (d,b) with leaves (u,c),(v,c+b),(2u,2c),(2v,2c+2b),(u+v,2c+b) on primitive (b,c). Zero extend beyond the support."
+    invariants:
+      - "Every center-leaf pair is independent as linear forms (det in {-1,-2}). The two pairs of parallel leaves need no joint law."
+      - "For fixed d the last three leaf slopes in u are 2. For odd b and Haar c they land in even, even, odd residues respectively."
+    status: audited
+    source: "Wave 17A f2aa13dc Steps 10–16, 31–33; audited in Wave 18B blueprint.md §0."
+  - id: OBJ_W17_ROUGH_RADIUS
+    kind: proto_definition
+    symbol: "R, D"
+    definition: "D is the integrated deficit 1−f on (3/2,2)×G. R is the essential supremum of (1/2−d)∏_{p|b}(1−1/p) over odd b and 0<d<1/2 with f(d,b)<1, or 0 for a null set."
+    invariants:
+      - "0≤R≤1/2. R=1/2 iff for every δ>0 there is a positive measure of nonsaturated points with d<δ and totient deficit below δ."
+    status: audited
+    source: "Wave 17A f2aa13dc Steps 31–37; audited in Wave 18B blueprint.md §0."
+  - id: OBJ_W18B_DEFICIT_SPLIT
+    kind: proto_definition
+    symbol: "L_{i,o}, L_{i,e}, D_S, E_S, m_Q"
+    definition: "On G=Zhat, split (0,1) into I_1=(0,1/2) and I_2=(1/2,1), writing L_{i,o}=∫_{I_i×(1+2G)}f and L_{i,e}=∫_{I_i×2G}f. For S in {1+2G, 2+4G, 4G, 2G}, put D_S=∫_{(3/2,2)×S}(1−f) and E_S=∫_{(1,3/2)×S}(1−f). For integer Q≥1, put m_Q=φ(2Q)/(2Q)."
+    invariants:
+      - "D = D_o + D_{2+4G} + D_{4G} with D_o = D_{1+2G}."
+      - "m_Q = μ({r in 1+2G : 1−4r in G_Q}); equals φ(Q)/Q for even Q and φ(Q)/(2Q) for odd Q."
+      - "Band 0 on I_2×G yields L_{2,o}≥D_{2+4G}+E_{2+4G} and L_{2,e}≥D_{4G}+E_{4G}."
+    status: proved_unaudited
+    source: "Wave 18B blueprint.md §§1–2 Steps 2, 7, 10, 12."
+counterexamples:
+  - id: EX_W17_ODD_HALF
+    kind: profinite_function
+    definition: "Wave 17A blueprint.md Steps 3–5. For 2<C<3 and 0<ε<min(1/2,C−2), overwrite the half profile on (0,2)×G (zero elsewhere) by 1 on (2−ε,2+ε)×(1+2G)."
+    properties:
+      - "Passes the forest laws, factors mod 2, mixed strip saturation on every slice. Has |S_1|=ε(1/2−μΩ)>0 for 0<η<1/4."
+      - "Mass 1+3ε/4, above the cap. Even conditional means do not approach 1. Audited in Wave 18B."
+  - id: EX_W17_AVERAGE
+    kind: profinite_function
+    definition: "Wave 17A blueprint.md Steps 6–8. C=7/3, indicator of (0,C)×G minus open holes of radius 1/1000 at 3/20 and 17/20 on all residues, 3/10 on odds and 21/20,19/10 on evens."
+    properties:
+      - "Passes Band 0 and primitive Band 1 and 2 forests. Haar mean fails Band 1 and free HW on open regions. Odd mean fails free HW."
+      - "Both strip sides full for ε=1/100. Mass above 1. Audited in Wave 18B."
+  - id: EX_W17_MOD4
+    kind: profinite_function
+    definition: "Wave 17A blueprint.md Step 9. On (0,7/3) take 1 except for zeros on even residues within 1/1000 of 17/20 and on nonzero residues mod 4 within 2/1000 of 17/10."
+    properties:
+      - "Passes Band 0 and all primitive Band 1 and 2 forest tests. The Haar mean has Band 0 sum 3/4 throughout the lower open interval."
+      - "Full strip for ε=1/100, above the mass cap. Audited in Wave 18B."
+  - id: EX_W18B_Q2_SWAP_FAIL
+    kind: profinite_function
+    definition: "Q=2 test profile at C=7/3, e=1/20: start from 1/2 on (0,2)×G (0 above 2), then set f_0=f_1=0 on (1−e,1−e/2), f_0=f_1=1 on (1−e/2,1), f_0=1 and f_1=0 on (2−2e,2−e), and f_0=0 and f_1=1 on (2−e,2+e)."
+    properties:
+      - "Has mass M_0=1, M_1=21/20, M=41/40=1+e/2, saturates all Band 0 inequalities, satisfies L_0+L_1+A_1=e tightly, and cancels D_0=e."
+      - "Killed by Band 1 at (y,x)=(23/16,11809/25360) for (b,c)=(0,1) and (1,0), where y−x in (1−e,1−e/2) and y+x in (2−2e,2−e) give score 3/4<1."
+  - id: EX_W18B_Q2_SHRINK_FAIL
+    kind: profinite_function
+    definition: "Q=2 test profile at C=7/3, e=1/20, eps=1/200: start from 1/2 on (0,2)×G (0 above 2), set f_0=f_1=1 on (1/2−e/2,1/2)∪(1−e/2,1), f_0=f_1=0 on (1−e,1−e/2)∪(3/2−e,3/2−e/2), f_0=1,f_1=0 on (2−2e,2−e), f_0=0,f_1=1 on (2−e,2), and f_1=1 on (2,2+eps)."
+    properties:
+      - "Has exact mass M_0=1, M_1=201/200, M=401/400=1+eps/2."
+      - "Killed by Band 0 at x=233/320 in (3/4−e/2,3/4−e/4), where 2x in (3/2−e,3/2−e/2) yields sum 1/2<1."
+  - id: EX_W18B_Q2_CASCADE_FAIL
+    kind: profinite_function
+    definition: "EX_W18B_Q2_SHRINK_FAIL with f_0=f_1=1 additionally set on (3/4−e/2,3/4−e/4) to repair Band 0 at 2x in (3/2−e,3/2−e/2)."
+    properties:
+      - "Has exact mass M_0=161/160, M_1=809/800, M=807/800."
+      - "Killed by Band 1 at (y,x)=(1931/1600,391/1600) for all primitive (b,c) in {(0,1),(1,0),(1,1)}, where forms (x,y−x,y,y+x,2y−x) take values (1/2,0,1/2,0,0), giving star score 3/4<1."

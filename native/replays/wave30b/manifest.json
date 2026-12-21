@@ -1,0 +1,38 @@
+{
+  "wave_id": "wave30b",
+  "source_origin": "2026-12-20-act-as-the-research-sub-5c0ddab2",
+  "claim_ids": [
+    "THM_W28B_COPRIME_BUDGET",
+    "THM_W28B_SPARSE_CONTACT",
+    "THM_W28B_SPARSE_GRID",
+    "THM_W28B_LONG_STRIP",
+    "OPEN_W28B_MIXED_HOLES",
+    "THM_W28B_NEXT_INTERVAL",
+    "THM_W28B_PAIRED_GRID",
+    "BARRIER_W28B_SCALAR_CONTACT_LIMIT",
+    "BARRIER_W28B_MOD15_CONTACTS",
+    "OPEN_W28B_FULL_AFTER_PAIRED",
+    "THM_W28B_RIGHT_THIRD",
+    "THM_W28B_RIGHT_Z2Z3",
+    "THM_W30B_JOINT_PRIME_CONDITIONING",
+    "THM_W30B_MOD15_SHORT_STRIPS",
+    "THM_W30B_PRIME7_AND_3_STRIPS",
+    "THM_W30B_K0D1_MOD15_REFINEMENT",
+    "OPEN_W30B_SMALL_MOD15_STRIP",
+    "THM_W30B_R_GT_HALF_CLOSURE",
+    "THM_W30B_LEFT_THIRD_MOD15_MOD21",
+    "OPEN_W30B_BELOW_HALF_AFTER_THIRD"
+  ],
+  "files": {
+    "blueprint.md": "d1746c0bc3da73e265e63d1a20e9e059077465483472cb07424020866e0561f1",
+    "blueprint_phase2.md": "27795bb8622fd99024aebb81d1d91b262533881db74fdf6c6939bdb8c6b81874",
+    "certs_w30b.py": "1bfb5bee13cf343aed2f146b12eee4a02116efcacc632e65b7917ff49d14c744",
+    "certs_w30b_p2.py": "0fd342aaf1acb2a725bb35622158af65d026a5b3ef063ccb6a1113e90862929e",
+    "delta_claims.jsonl": "76ed7427072af9b8f4ed4b84cfb1ee6cd3bf0eb39016edea84913677aaf3053c",
+    "delta_objects.yaml": "8d4260761793aefac3a09578f8c0f2e7d8cf035e564c1691c5e88fb233105b3e",
+    "reproduce.sh": "5f84a1773ba647c8ac2d0e99cb7ed686c4491b42f5c94c666f96f391876b4ddc",
+    "verify.py": "a8ab51cdf2d14e63f63e25ce382e8612ee313a45d1989bd3cc47e43d03da721e",
+    "verify_phase2.py": "dcf93ed846aa543e5ac12644e9a3e42574eeec5e84cc378629f95bdcec858bd4"
+  },
+  "notes": "Includes certs_w30b*.py directly imported by verify*.py"
+}

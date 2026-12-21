@@ -1,0 +1,32 @@
+{
+  "wave_id": "wave11b_fable",
+  "source_origin": "research-index@c9a78439",
+  "claim_ids": [
+    "THM_W11B_JITTER_PLATEAU",
+    "THM_W11B_CARRY_TRICHOTOMY",
+    "BARRIER_W11B_JITTER_2DELTA",
+    "THM_W13B_GRID_TRANSFER",
+    "THM_W13B_FLIP_RAMP",
+    "THM_W13B_LADDER_2ADIC",
+    "FALSE_W13B_PROFILE_GUESS",
+    "OPEN_W11B_JITTER_LADDER",
+    "THM_W14C_MEAN_INDEX",
+    "BARRIER_W14C_BRIDGE_SPLIT",
+    "THM_W14C_BASE_DEFORMATION",
+    "THM_W14C_EVASION",
+    "OPEN_W14C_UNIVERSAL_RUNG"
+  ],
+  "files": {
+    "blueprint.md": "a55cccfb56400731a3820a1d9181c1bd4b214c04fb5de33f83990d2afa51deca",
+    "blueprint_phase2.md": "059ffe681111187399f952a1bcccca0b2fa991fd80409ad4939d6f31479c12ae",
+    "blueprint_phase3.md": "27c5bd63edb4ded9389abde94e4432bfa290dab3b305fe440f2d6d2ec51fb227",
+    "delta_claims.jsonl": "8d6fe8e93b413a54e45c33ff2948edf4ff230d965df3bc2d4aa491dd1d60bf2f",
+    "delta_objects.yaml": "fe2430422361a5e41df3e94d4dabbbd607fde65f0937b090e5f77860838df04a",
+    "delta_phase3_claims.jsonl": "87d3dc630beed9f12e4095ef5a0b2793924caeb65b95301c7b9a7fd2109aaf18",
+    "delta_phase3_objects.yaml": "7c132d1d20e7a6b98897114d18f822eeaff7bd75a0b32ba6ef1ad40621bf54d3",
+    "reproduce.sh": "6f3bf9d6403f657a87b29ded769dd7b52d0a952051e9e07ef80dd2161750f294",
+    "verify.py": "5d983857f767b3425db68d04e6f16583998f15797ba0329e16b4449631980ee7",
+    "verify_phase2.py": "aa9d6d23c61350b4b2c98954ecbeb1d079e992fc859c4bcc9f11a0dcaf6178aa",
+    "verify_phase3.py": "302dcf6df4a95f964a55dcaf3f0f110fe2a1d689aa7df231eee5e708eb28d408"
+  }
+}

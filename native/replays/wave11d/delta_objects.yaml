@@ -1,0 +1,38 @@
+# Wave 11D Delta Objects & Counterexamples (Polynomial Method, Toric Arrangements, Equivariant Topology)
+# Schema matches native/objects.yaml: id -> {kind, symbol, definition, invariants, status, source}
+
+objects:
+  - id: OBJ_POLY_FOLDING_FP
+    kind: proto_definition
+    symbol: "P_{V,B}(x), B', pi_d, W_v cap G^k"
+    definition: "For prime p = m(k+1)+1 and V subset Z_{>0}, |V|=k: strict bad set B={-m..m} (|B|=2m+1), weak bad set B'={-(m-1)..(m-1)} (|B'|=2m-1), product P_{V,B}(x) = prod_{v in V} prod_{b in B} (v*x - b) in F_p[x], subgroup foldings pi_d(x)=x^d (d | p-1, H_d=ker pi_d), and linear-subspace intersection W_v cap G^k where W_v={(vx): x in F_p}, G=F_p\\B."
+    invariants: ["L(V) >= 1/(k+1) iff infinitely many p=m(k+1)+1 admit x with P_{V,B'}(x)!=0", "k*|pi_d(B\\{0})|/|(F_p*)^d| = k*|H_d*(B\\{0})|/(p-1) >= 2k/(k+1) > 1"]
+    status: open_investigation
+    source: "Wave 11D (PROVED_UNAUDITED)"
+
+  - id: OBJ_TORIC_ARRANGEMENT_NERVE
+    kind: proto_definition
+    symbol: "A_V, M_V(x,y), chi_{A_V}(q), N_V^comp(delta)"
+    definition: "1D toric arrangement A_V = {H_v = (1/v)Z/Z : v in V} on T=R/Z (Gale-dual to {pi_{v^perp}(e_i)^perp} on v^perp/L_v), intersection poset L(A_V), arithmetic Tutte M_V(x,y)=(x-1)+sum_{S!=empty} gcd(S)(y-1)^{|S|-1}, Moci characteristic chi_{A_V}(t)=(t-1)-|U_v H_v|, torsion quasi-polynomial chi_{A_V}(q)=#{t in T[q]: vt!=0 forall v}, divisor closure D_V={d: exists v in V, d|v}, runner nerve N_V(delta), and component nerve N_V^comp(delta) of the sum_{v} v open arcs I_{v,a} of length 2*delta/v."
+    invariants: ["chi_{A_V}(q) = sum_{d|q, d notin D_V} phi(d)", "N_V(delta) = Delta^{k-1} always", "for delta < 1/4, L(V) >= delta iff b_1(N_V^comp(delta)) = 0 iff chi(N_V^comp(delta)) = b_0 >= 1"]
+    status: open_investigation
+    source: "Wave 11D (PROVED_UNAUDITED)"
+
+  - id: OBJ_DM_EQUIV_LOOPS
+    kind: proto_definition
+    symbol: "G_m(V), L_m(V)"
+    definition: "For m >= 1 and V subset Z_{>0}, |V|=k: G_m(V) is the set of C^infty loops gamma: S^1 -> T^k with homology class [gamma]=v in H_1(T^k;Z)=Z^k, gamma(0)=0, and D_m-equivariance gamma(-t)=-gamma(t), gamma(t+1/m)=gamma(t)+v/m (mod Z^k). Pinning floor L_m(V) = max_{1<=a<=m} min_{v in V} ||a*v/(2m)||."
+    invariants: ["linear geodesic C_v(t)=t*v lies in G_m(V) for all m>=1", "inf_{gamma in G_m(V)} sup_t min_i ||gamma_i(t)|| >= L_m(V)", "equality inf = L_2(V) holds for all k>=3; sole exception for k>=2 is k=2 with one odd and one 4|v (L_2=0, inf=1/4)"]
+    status: open_investigation
+    source: "Wave 11D (PROVED_UNAUDITED)"
+
+counterexamples:
+  - id: EX_COPRIME_1257
+    kind: finite_set
+    definition: "V = {1, 2, 5, 7} (k = 4, pairwise coprime, sum = 15)."
+    properties: ["exact L(V) = 1/3 at t = 1/3", "shares k=4, sum=15, L(A_V), mu_L, r(A_V)=12, chi_{A_V}(t)=t-13, M_V(x,y), and Gale dual M_V(y,x) identically with EX_COPRIME_1347 (L=1/5)"]
+
+  - id: EX_DIV60_PAIRS
+    kind: family
+    definition: "Fixed-k pairs with identical divisor closure D_V = div(60): k=6 ({1,2,3,4,5,60} vs {1,3,5,15,20,60}) and k=7 ({1,2,3,4,5,6,60} vs {1,4,5,10,12,30,60})."
+    properties: ["identical chi_{A_V}(q) for ALL q>=1 and identical (D_V, mu_{D_V}) within each pair", "k=6: L=10/61 vs L=1/4 (ratio 61/40); k=7: L=1/7 vs L=3/13 (ratio 21/13)"]

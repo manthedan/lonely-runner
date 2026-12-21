@@ -1,0 +1,24 @@
+{
+  "wave_id": "wave15b",
+  "source_origin": "2026-12-20-act-as-the-research-sub-f236c560",
+  "claim_ids": [
+    "THM_W13A_JITTER_INTERPOLATION",
+    "THM_W13A_EXACT_JITTER",
+    "THM_W13A_PALETTE",
+    "BARRIER_W13A_FORCED_DELAY",
+    "THM_W13A_LAYERED_SPAN",
+    "THM_W13A_BALANCED_CYCLES",
+    "THM_W13A_SECOND_THRESHOLD",
+    "BARRIER_W13A_FLIP_COMPRESSION",
+    "THM_W13A_TERNARY_ENTROPY",
+    "THM_W15B_BALANCED_DUAL_DICT",
+    "THM_W15B_BADIC_LADDER",
+    "THM_W15B_LRCK_REDUCTIONS"
+  ],
+  "files": {
+    "blueprint.md": "9e31c8f5942c9888775fcf3416d53684e16ffed44e190b064e0add2fcdcf3bf3",
+    "delta_claims.jsonl": "0bc758f7b4ff5322eabfd19e9f97a251149c3d3e9a8c5647a2937b0d852260a8",
+    "delta_objects.yaml": "8cd7ddd221558e716f0e5df6bab7ac416e2b6f723560e0a694b55b55ee01401f",
+    "reproduce.sh": "81ce24163b14c5032a708077cab01cb25844421a16f647b4abfc204888c09e4f"
+  }
+}

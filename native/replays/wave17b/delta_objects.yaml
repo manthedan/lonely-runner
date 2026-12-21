@@ -1,0 +1,121 @@
+objects:
+  - id: OBJ_W15A_QUOTIENT_WINDOW
+    kind: proto_definition
+    symbol: "Z_g(q,Y)"
+    definition: "For v/g=a/b reduced, sum 1/b over speeds with q dividing a and a/b ≤ Y. In particular Z_g(q,qU) restricts the physical quotient v/(gq) to ≤ U."
+    invariants:
+      - "In the shifted primitive grid with x uniform on [ρA,A], the unfolded central hit has probability at most Z_g(q,δ/(ρA)) after union."
+      - "Positive Z_g(q,qU) bounded below on a positive proportion of q≤n at bounded U is equivalent to positive concentration in a linear interval dilated by g/b with b|g bounded."
+    status: audited
+    source: "Wave 15A blueprint.md Steps 18–21, 35–38c + Wave 17B cross-audit (PASS)"
+  - id: OBJ_W15A_OFFSET_MIXTURE
+    kind: proto_definition
+    symbol: "ν(g,W,θ)"
+    definition: "Choose q uniformly from [θn,2θn] with φ(q)/q≥1−θ. Independently conditional on q, take k uniform mod g, ℓ uniform among units mod q and x uniform on [θ²/(qW),θ/(qW)]. Take t=(k+ℓ/q+x)/g modulo one."
+    invariants:
+      - "For W≥n and 0<θ<1/10 the density is O_θ(W/n) by disjoint reduced fractions."
+      - "A hit anywhere in M+g{0,...,floor(W)} forces ||qMt||≤qδ+θ."
+    status: audited
+    source: "Wave 15A blueprint.md Steps 29–34 + Wave 17B cross-audit (PASS)"
+  - id: OBJ_W15A_AUDITED_OWNER
+    kind: proto_definition
+    symbol: "B_T, B₃ at D=1003/(500n)"
+    definition: "B_T=D² times the number of ordered distinct pairs with H=max(v,u)/gcd(v,u)≤T/D. Write R=(i+D/2)/v, I_u=1 if [R−sD,R] lies in a closed radius-D/2 u-hit interval and f_u=(1−su)_+. B₃=D³ times the sum over ordered distinct v,u,w of v times the integral on [0,1/v] of [D^(−2) average_{i mod v} I_u I_w−f_u f_w]_+."
+    invariants:
+      - "B_T=(nD)² oracle.exact_B_T(V,T/D). The audited cutoff at this radius is T=10^10."
+      - "Use closed containment for this statistic even when employing strict later edges in the owner proof."
+    status: audited
+    source: "Wave 7B a0b0a711 notation and Wave 8D 1756b6b3 audit_report.md §2, transcribed in Wave 15A blueprint_phase2.md Steps 1–2."
+  - id: OBJ_W15A_PACKING
+    kind: proto_definition
+    symbol: "Π₂(V), Π₃(V)"
+    definition: "K=10^9. Maximize total nonnegative weight on unordered pairs of reduced height H≤Kn with weights ≤1/H and each vertex load ≤1. Separately maximize total nonnegative weight on unordered triples admitting a primitive relation with all entries nonzero and least such sup height h≤Kn, weights ≤1/h, each unordered pair load ≤1."
+    invariants:
+      - "Removing the saturated vertices of an optimal pair packing leaves each eligible pair at full weight."
+      - "The triple capacity is imposed on all three pairs simultaneously."
+    status: audited
+    source: "Wave 15A blueprint_phase2.md Steps 17–18, 26–32 + Wave 17B cross-audit (PASS)"
+  - id: OBJ_W15A_TRIMMED_CUBIC
+    kind: proto_definition
+    symbol: "X, C₅(X)"
+    definition: "Trim a common time length ℓ from the right of each hit interval, removing intervals shorter than ℓ. Recenter the remaining intervals by the common shift ℓ/2. For the resulting hit count X use C₅(X)=X(X−1) min((X−2)_+,5)."
+    invariants:
+      - "12·1_{X>0}≤12X−5X(X−1)+C₅(X)."
+      - "Scoring each active ordered triple by min(1,5/(X−2)) gives total C₅(X) and at most 5 per ordered pair in fixed positions."
+    status: audited
+    source: "Wave 15A blueprint_phase2.md Steps 20–27 + Wave 17B cross-audit (PASS)"
+  - id: OBJ_W14C_INDEX_ROTATION
+    kind: proto_definition
+    symbol: "(t(e); jbar_v(e), rbar_v(e))_{v in V}, J(e)"
+    definition: "For a periodic point e of a carry subshift Y_V(q,p;a,m) (any alphabet width m) with period P and block sum R: window sums S_v(n) = q*j_v(n) + r_v(n) with p <= r_v(n) <= q-p; rotation time t(e) = R/(qP); mean gap index jbar_v and mean residue fraction rbar_v are the period means of j_v and r_v/q; jump set J(e) = {v : j_v not constant}."
+    invariants:
+      - "Mean-index law: v*t(e) = jbar_v + rbar_v with rbar_v in [p/q, 1-p/q], for every alphabet width"
+      - "Corridor: v*t-1+d <= jbar_v <= v*t-d with d = p/q; the corridor contains an integer iff ||v*t|| >= d"
+      - "dist(jbar_v, Z) >= d - ||v*t(e)||: every speed that is bad at t(e) jumps"
+      - "All jbar_v integral implies t(e) is d-lonely; L(V) >= p/q iff some periodic word has integral mean indices"
+      - "Flip word at q = k+1 (mixed parity r=1): t = 1/2, jbar_v = v/2 - 1/2 on even speeds"
+    status: audited
+    source: "Wave 14C (wave11b_fable/blueprint_phase3.md Steps 1-3, verify_phase3.py Q1, Q3) + Wave 17B cross-audit (PASS)"
+  - id: OBJ_W17B_SIGNED_SURPLUS
+    kind: proto_definition
+    symbol: "Σ±₃(V)"
+    definition: "In the W15A P2 setup (c=1003/1000, μ=2c, D=μ/n, K=10^9, ρ=1/1000, z=1/3, x=μ−z, trimmed widths a_v=(D−vℓ)_+ on U, b_v=(a_v+2ρ/n)/(1−ρ), ordered capped distinct-center H>Kn scores s_{vuw}, shortest nonzero relation norm λ), define Σ±₃(V)=sum_{λ≤Kn}(s_{vuw}−b_vb_ub_w)."
+    invariants:
+      - "Removes the positive part [·]_+ from THM_W15A_CAPPED_SURPLUS while preserving the >2/5 forced lower bound under P=o(1), Π₂=o(n)."
+      - "Upper-bounded by E[C₅^{dist,H>Kn}(X)]−sum_{λ≤Kn}b_vb_ub_w, killing discrete-quantum shot noise on M=αn² random sets."
+    status: proved_unaudited
+    source: "Wave 17B blueprint.md Steps 04, 12–13"
+counterexamples:
+  - id: EX_W15A_MANY_BLOCKS
+    kind: family
+    definition: "Wave 15A blueprint_phase2.md Steps 9–16. Use Phase 1 Step 4 compressed divisor cover with U(n)=n. Split remaining labels evenly across floor(sqrt(log₂ n)) consecutive blocks starting at n^14+j n³+j² n⁶+1, j starting at 1."
+    properties:
+      - "Satisfies prime and quotient fiber lower laws at g=1, has audited B_T=o(1) but B₃→∞ even from distinct winning centers after any o(n) deletions."
+      - "Additive energy o(n³), Π₂=o(n), Π₃=o(n²). No positive-density small-doubling subset. Constant positive avoidance at 1003/(1000n)."
+  - id: EX_W15A_QUADRATIC
+    kind: family
+    definition: "Wave 15A blueprint_phase2.md Steps 37–42. For primes p≡1 mod 4 take n=p−1 and speeds i(i+p), 1≤i≤n."
+    properties:
+      - "Π₃≫n² even with all three pair capacities, Π₂=o(n), B_T=o(1), liminf B₃>1/1000, S_1(h)≥floor(n/h)."
+      - "Energy n^(2+o(1)), o(n) labels per dilated interval of length n^α for fixed 1≤α<2. A nonsquare modulo p gives clearance ≥2/p."
+      - "Wave 17B exact Fraction check at p=17 (n=16): positive-part surplus = 0.420080 > 2/5 while signed excess = −2.115268 < 0 (p=13: signed = −1.979962)."
+  - id: EX_W14C_SPLIT_CELLS
+    kind: finite_family
+    definition: "Ternary flip cell Y_V(5,1;1,3) (letters {1,2,3}) for V = {1,3,4,7}, {1,3,4,5}, {1,4,5,7}, {3,4,5,7}; flip word (3,2,3,1,3,2,3,3)."
+    properties:
+      - "{1,3,4,7}: flip component has 77 of 85 states and rotation interval [16/45, 23/45]; binary words (1) at t=1/5 and (2) at t=2/5 are one-state components with no directed path to or from it"
+      - "{1,3,4,5}: flip component 26 of 31 states, interval [9/25, 14/25]; binary word (3,2,2,2,2) at t=11/25 lies in another component, no path either way"
+      - "{1,4,5,7}: one component of 202 states, interval [7/25, 23/45], contains the binary word (1,1,2,2,1,2,2) at t=11/35"
+      - "{3,4,5,7}: one component of 48 states, interval [9/25, 23/45], no binary word in the cell; binary words exist in cell a=0"
+      - "Kills universal compression of the flip word inside its irreducible component or inside its cell"
+  - id: EX_W14C_EVADERS
+    kind: family
+    definition: "U_k = {2,...,k+1} and V*_k = {2,...,k} u {2k+2}, k >= 3."
+    properties:
+      - "Neither contains 1; N_b >= floor((k+1)/b) for all 2 <= b <= k+1, so no palette base of THM_W13A_PALETTE applies"
+      - "No time t0 meets the flip hypothesis of THM_W13B_FLIP_RAMP at clearance 1/(k+1); 2^(r+1) > k+1"
+      - "U_k is the only palette-evading k-subset of [k+1] for all k >= 3 (omitting x >= 2 triggers P_x)"
+      - "Both are linearly lonely: U_k at t = 1/(k+3) with clearance 2/(k+3), V*_k at t = 3/(4(k+1))"
+      - "Checked exactly for 3 <= k <= 40"
+  - id: EX_W14C_BALANCED_JUMP
+    kind: finite_tuple
+    definition: "V = {1,3,5}, (q,p,a,m) = (4,1,1,3), periodic increment word (1,1,1,3,3,3)."
+    properties:
+      - "Speed 3 has gap indices 0,1,1,2,1,1 (it jumps) with integral mean 1"
+      - "All mean gap indices are integral and t = 1/2 is 1/4-lonely"
+      - "Shows integral mean indices are strictly weaker than jump-freeness"
+  - id: EX_W17B_RAND_QUAD
+    kind: family
+    definition: "Uniformly random n-subset V of I=(floor(M/2),M], M=floor(10^(-7)*n^2), n large."
+    properties:
+      - "With probability 1−o(1): gcd(V)=1, p_{1000n/1003}(V)=e^(−2006/1000)+o(1)>1/10, Π₂=o(n), B_T=o(1), E(V)≤n² log n."
+      - "With probability 1−o(1): satisfies THM_PRIME_FIBERS and THM_W15A_MULTISCALE prime-fiber laws at g=1 (with Z₁=S₁)."
+      - "With probability >24/25: positive-part capped surplus sum_{λ≤Kn}[s_{vuw}−a_va_ua_w]_+ > 3/5 > 2/5 via discrete-quantum shot noise (single intersection length Θ(n^(−3)/α) ≫ a_va_ua_w)."
+      - "With probability 1−o(1): signed excess Σ±₃(V) ≤ o(1) < 2/5, killed by THM_W17B_SIGNED_SURPLUS."
+  - id: EX_W17B_MOMENT_LP
+    kind: finite_tuple
+    definition: "Exact 3-point nonnegative integer distributions on {1,2,7} and {0,1,4} matching E[X]=x=2509/1500 and E[(X)_2]=x^2=6295081/2250000."
+    properties:
+      - "{1,2,7}: all weights strictly positive, p_0=0, E[C_5(X)]=22876567/2250000 > 10 > x^3 + 2/5."
+      - "{0,1,4}: p_4=x^2/12, p_1=x-4p_4, p_0=1-p_1-p_4 > 0, E[C_5(X)]=2x^2 > 559/100 > x^3 + 2/5."
+      - "Proves pure first/second factorial moment bounds from Pi_2=o(n) cannot refute Sigma_3^{+-}>2/5."

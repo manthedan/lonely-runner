@@ -1,0 +1,189 @@
+objects:
+- id: OBJ_SPARSIFIED_COALESCE
+  kind: proto_definition
+  symbol: Z'(U,K,X_0)
+  definition: 'Given U in Z^{k x m} (rank m, rows u_a representing pairwise-coprime v = U c_0), pivot basis B (|B|=m, Q=|det U_B|), P = [k] \ B (|P|=r=k-m),
+    alpha^{(i)}=Q e_i (i in B) and alpha^{(j)}=adj(U_B)^T u_j (j in P), integer K >= 4, threshold X_0 >= 1, and M > 2 X_0 max_a ||alpha^{(a)}||_1:
+    sample y in {1, M, ..., M^{K-1}}^m with |P_0(y)| <= 2r/K and B_np(y) <= 18 n^2/K (Markov), pick I_0 hitting supp(alpha^{(j)}) for each j in P_0(y),
+    set y~_{l_s} = R_0^{s-1} on I_0 (R_0 = 1 + max_{j in P_0} ||alpha^{(j)}||_1), and form y'' = N y + y~ (N = 1 if Z_max = 0 else 2(X_0+1) Z_max +
+    1), z'' = U adj(U_B) y'' in L_0 subset W^perp cap Z^k, Z'' = {|z''_a| : a in [k]}. Order B for positive determinant. Use zero perturbation if P_0
+    is empty. The probability invariant refers to the original unconditioned sampling.'
+  invariants:
+  - Every coordinate z'_a is strictly nonzero (a in B U P_+ by N-dominance, a in P_0 by base-R_0 uniqueness).
+  - Cardinality s = |Z'| <= r + K + |I_0| + |P_0| <= r + K + 4n/K (drops m basis rows down to K + 2n/K values).
+  - 'Base-M separation: for every non-parallel pair u_a n|| u_b, Pr_y(exists 1<=p'',q''<=X_0, sigma in {+-1}: p'' z_a(y) = sigma q'' z_b(y)) <= 9/K,
+    independent of X_0, T, and n.'
+  - Pairwise coprimality of V forces every parallel pair (u_a || u_b) to have reduced ratio max(|z'_a|,|z'_b|)/gcd = max(v_a, v_b), contributing <=
+    (1 + pi(X_0))^2 bad pairs globally.
+  status: audited
+  source: Wave 24A blueprint.md, Steps 1.3-1.7 | Wave 26B blueprint.md Steps 1–6
+- id: OBJ_PARALLEL_ROW_SUPPORT
+  kind: proto_definition
+  symbol: S_par(U)
+  definition: 'For an integer matrix U in Z^{k x m} representing a pairwise-coprime positive integer vector v = U c_0 (c_0 in Z^m), S_par(U) = {a in
+    [k] : exists b in [k] \ {a} such that u_a and u_b are linearly dependent over Q}.'
+  invariants:
+  - For every a in S_par(U), writing u_a = lambda_a w and u_b = lambda_b w with primitive w in Z^m and w . c_0 > 0 gives w . c_0 | gcd(v_a, v_b) =
+    1, hence v_a = lambda_a <= ||u_a||_inf <= ||u_a||_2.
+  - For k>=5 the two shell core sizes and height caps of THM_COPRIME_PARALLEL_COLLAPSE suffice.
+  - Can be strictly empty even with m = k/4, max_a ||u_a||_1 <= 631, and sqrt(det(U^T U)) <= exp(O(n)) (witness EX_COPRIME_MTORUS_BARRIER).
+  status: audited
+  source: Wave 24A blueprint.md, Step 2.1 | Wave 26B blueprint.md Steps 1,11
+- id: OBJ_W24B_LIFT_COST
+  kind: proto_definition
+  symbol: N_{m,v,d}(s), c_m(v;d), Delta_m(V;d)
+  definition: 'For m>=2 and m not dividing v, g=gcd(v,m): N_{m,v,d}(s)=#{0<=j<m : ||v(s+j)/m||<d}, c_m(v;d)=g*ceil(2dm/g), Delta_m(V;d)=m-sum_{v in
+    V_rem(m)} c_m(v;d). Take 0<d<=1/2.'
+  invariants:
+  - N = g(ceil(dm/g-theta)+ceil(dm/g+theta)-1) with theta={vs/g}. Its maximum is c_m and its mean is 2dm.
+  - max(g, 2dm) <= c_m(v;d) < 2dm+g.
+  - Delta_m(V;d)>0 and L(V_div(m))>=d imply L(V)>=d and mu_d(V) >= (Delta_m/m) mu_d(V_div(m)).
+  status: audited
+  source: Wave 24B wave24b_fable/blueprint.md N3-N5, Steps 03-06 | Wave 26B blueprint.md Steps 16
+- id: OBJ_W24B_LIFT_CLOSURE
+  kind: proto_definition
+  symbol: Cl_d(Base)
+  definition: Least class of finite speed sets containing Base (sets with certified L>=d, e.g. |W|<=1/(2d) or empty) and containing V whenever some
+    m>=2 has Delta_m(V;d)>0 and V_div(m) in the class.
+  invariants:
+  - Every member has L>=d. Each stage needs |V_rem(m)|<1/(2d) at the fixed level d.
+  - Contains every set whose p-adic valuation classes have fewer than p/ceil(2dp) elements. Assumes empty set in Base.
+  - 'At d=1/(k+1), trivial base: 342/560 (k=3, H=16), 174/715 (k=4, H=13), 148/792 (k=5, H=12), 0/462 (k=6, H=11) box sets.'
+  status: audited
+  source: Wave 24B wave24b_fable/blueprint.md Steps 12-14; verify.py in_closure | Wave 26B blueprint.md Steps 17
+- id: OBJ_W24B_TRANSFER_PAIRING
+  kind: proto_definition
+  symbol: T_n, <T_{v'}1_G, T_{m'}1_B>
+  definition: T_n h(z)=(1/n)sum_{i<n} h((z+i)/n), the transfer operator of x -> nx on R/Z. The pairing int T_{v'}1_G * T_{m'}1_B with v'=v/gcd(v,m),
+    m'=m/gcd(v,m), B={||y||<d}.
+  invariants:
+  - 'Equals mu{t : mt in G, ||vt||<d}, the mass that speed v removes from the lifted good set.'
+  - Lies in [2d floor(v'|I|)/v', 2d ceil(v'|I|)/v'] for an interval G=I. Equals 2d*mu(G) when N*lcm(V_div(m)) | v'. The equality clause uses d=1/N
+    and G=G_d(V_div(m)).
+  - Only the signed correction can pass majority within the exact first-order sum. Fast grids also contribute.
+  status: audited
+  source: Wave 24B wave24b_fable/blueprint.md N6, Steps 15-19, O1 | Wave 26B blueprint.md Steps 18,23–24
+- id: OBJ_W26B_CONTACT_PATCH
+  kind: proto_definition
+  symbol: Patch(R,L,sigma,J)
+  definition: Finite simple planar strips in the square of Step 48. Mark separated sites with supporting contact on an active P strip, w in [1/K,K].
+    Impose the twenty radius tests of Step 60, absolute sine >=sigma for local P versus distinct strips, and <=J walls up to radius 10L/sigma with
+    the buffers of Step 62.
+  invariants:
+  - Chord graph is trivalent internally, non-frame faces have even degree at least six.
+  - A radius J^2+10 hexagonal patch about a marked edge forces a straight progression crossing its forbidden wall.
+  status: proved_unaudited
+  source: Wave 26B blueprint.md Steps 48–66
+- id: OBJ_W26B_LINE_BAND
+  kind: proto_definition
+  symbol: B(U,c)
+  definition: Minimum sup norm of integral h with h.Uc=0 but U^T h nonzero, infinity if none.
+  invariants:
+  - B>=2D gives discrepancy <=100k/D by squared Fejer smoothing.
+  status: proved_unaudited
+  source: Wave 26B blueprint.md Steps 75
+# P2 additions
+- id: OBJ_W26B_PROJECTED_BAND
+  kind: proto_definition
+  symbol: P_H(U)
+  definition: Primitive parts of all nonzero U^T h for integral ||h||_infty <= H. With H=2D-2 the squared Fejer smoothing matches exactly
+    iff no member annihilates c.
+  invariants:
+  - Raw image l1 radius H max_{s in {+1,-1}^m} ||Us||_1.
+  - "The maximum primitive norm is a sufficient cutoff. The exact coprime-only minimum is obtained by Steps 7a\u20137f."
+  status: proved_unaudited
+  source: "Wave 26B blueprint_phase2.md Steps 2\u20137f"
+- id: OBJ_W26B_CONTENT_BUDGET
+  kind: proto_definition
+  symbol: Delta(W), g_i(W)
+  definition: For saturated dual basis U of Z^n intersect W-perp, Delta=sqrt(det(U^T U)), g_i=gcd of maximal minors containing row i
+    in absolute value.
+  invariants:
+  - g_i equals row content and is at most Delta. On nontrivial parallel classes representing coprime speeds it equals v_i.
+  - Each projected extension G has exact multiplicative cost sqrt(det(GG^T))/saturation index.
+  status: proved_unaudited
+  source: "Wave 26B blueprint_phase2.md Steps 8\u201311"
+# P2 end
+counterexamples:
+- id: EX_COPRIME_MTORUS_BARRIER
+  kind: family
+  definition: 'For every integer m >= 7 (k = 4m, n = 4m + 1) and arbitrary floor M_0 >= 1: U in Z^{k x m} with rows e_j (0<=j<m), e_0+e_1 and e_j+210
+    e_{j+1} (1<=j<m), 420 e_0+e_2 and e_j+420 e_{j+2} (1<=j<m), 630 e_0+e_3 and e_j+630 e_{j+3} (1<=j<m) (indices mod m). Choose c_0 = lcm(2 L_{floor(k/2)},
+    D_*, 210) * 2^t > M_0, assign each prime p in (2m, 4m] (count <= m - 2) to a distinct c_j (j >= 2), and pick c_1..c_{m-1} > max(M_0, 630^2 k c_{j-1})
+    sequentially by CRT with c_j = 1 (mod 210), c_j = 0 (mod p_j), avoiding 0 and -b/a mod every prime q >= 11 dividing previous rows, pairwise 2x2
+    dets of the <=7 newly determined rows, and unassigned primes in (2m, 4m]. Set v = U c_0. Use D_* at K=k. Override determinant avoidance at the
+    current assigned prime with residue 0 as in Wave 26B Step 15.'
+  properties:
+  - m = k/4 (codimension <= 0.25 n), S_par(U) = empty (all 4m row supports are pairwise distinct for m >= 7), max_a ||u_a||_1 <= 631.
+  - sqrt(det(U^T U)) = det(Z^k cap ker(U^T)) <= (2 + 630^2)^{3m/2} = exp(O(n)) << T^{r_0} << n^{(1/4+o(1))n}.
+  - v = U c_0 is pairwise coprime with min(v) > M_0 (arbitrary, escaping the small-core hypothesis of THM_COPRIME_EXP_SHELL even at M_0 = 2^{10n}),
+    2 L_{floor(k/2)} | v_0, D_* | v_0, unique v_p with p^{ord_p(v_p)} > k/p for every prime p <= k, all v_i > (k/2 - 1) v_0 (i >= 1), and unit anchor
+    v_0 = v_m - v_1 (||c'||_2^2 = 2, even sum).
+  - Verified constructively in pure int arithmetic for (m=7, k=28, M_0=2^28) and (m=8, k=32, M_0=2^40) in reproduce.sh.
+- id: EX_W24B_AVG_ONLY_3_6_50_77
+  kind: finite_set
+  definition: '{3,6,50,77} (k=4, m=3, V_div={1,2}). Wave 24B blueprint.md Step 21.'
+  properties:
+  - Delta_m(V;1/5)<=0 for every m>=2, so no pointwise lift certificate exists.
+  - Component-averaged bound 142/1925 > 0. Exact mu{f_V>=1/5} = 1411/9625 and L = 1/3.
+- id: EX_W24B_POINT_ONLY_1_2_5_10
+  kind: finite_set
+  definition: '{1,2,5,10} (k=4, m=5, V_div={1,2}). Wave 24B blueprint.md Steps 08, 21.'
+  properties:
+  - Delta_5(V;1/5) = 5 - 4 = 1, an exact-divisibility lift at r = 2 = floor(k/2).
+  - The averaged bound is negative on both components of G_{1/5}({1,2}). Exact mu = 4/25 and L = 1/3.
+- id: EX_W24B_TOWER_6
+  kind: finite_set
+  definition: '{1,2,4,6,12,18} = {1} u 2({1,2} u 3{1,2,3}) (k=6). Wave 24B blueprint.md Step 14.'
+  properties:
+  - 'Two-stage lift at d=1/7: Delta_2 = 1, then Delta_3 = 1 on {1,2,3,6,9}, trivial base {1,2,3}.'
+  - No single-stage certificate with a trivial base. L = 1/4.
+- id: EX_W24B_RESISTANT_FAMILIES
+  kind: finite_family
+  definition: '[k] (k>=2), U_k={2..k+1} (4<=k<=40), V''_N=[N-1]u{N+1} (even 4<=N<=40), {1,3,4,7}, {1,3,4,5,9}, {1,2,3,4,5,7,12}, EX_SQRT_GRIDS_4x4.
+    Wave 24B blueprint.md profile table, ledger B1-B2.'
+  properties:
+  - 'Delta_m(V;1/(k+1))<=0 for every m>=2: no single-stage or recursive lift certificate.'
+  - '[k] fails the gcd-sum test for m<k, has c_k(1)=2 at m=k, and fails the majority test for m>k. The sqrt grid has d_V(p)=4<8.'
+- id: EX_W26B_GRID_SIGNS
+  kind: family
+  definition: 'Wave 26B Steps 23–24: m=N-1=2s+1, Q=N lcm(1..s), m[s] plus jmQ ± 1 for 1<=j<=s+1.'
+  properties:
+  - Minus gains below majority in exact averaging. Plus reverses the correction.
+- id: EX_W26B_CONSEC_LINE
+  kind: family
+  definition: Wave 26B Step 77, identity plus representations of m+1..4m by remainder and last coordinate, multiples qm by e1+e_(m-1)+(q-1)e_m.
+  properties:
+  - All directions simple, row norm at most five, torus avoidance bounded below for large m, line avoidance zero.
+- id: EX_W26B_OCTET_LINE
+  kind: family
+  definition: Wave 26B Steps 78–81, k=8b, W divisible by k!, 1+jW in consecutive octets, each on its own two pivots with rows (1-t,t), t=0..7.
+  properties:
+  - Coprime, m=k/4, simple rows of norm at most 13. Torus avoidance tends to exp(-2), line limsup <=5/(4pi^2).
+- id: EX_W26B_SHARP_CRT
+  kind: family
+  definition: Wave 26B Step 74 subfamily of EX_COPRIME_MTORUS_BARRIER with Q=2a+b coprime to primes <=max(k,10000) and 2c_j=-3a mod Q for j>=2.
+  properties:
+  - L=1/3-1/(3Q), attained at h/Q where ah=(Q-1)/3 mod Q.
+# P2 additions
+- id: EX_W26B_HADAMARD_CORE
+  kind: family
+  definition: "Wave 26B blueprint_phase2.md Steps 16\u201326. Use a Sylvester block x=hAy, hA^T x=(y2,...,yr,z), y1=1. Adjust coordinates\
+    \ using a coprime radix list and progression Z+jP, P=lcm(1..2n). Include extra progression terms as simple three-support rows. Choose\
+    \ h=n or floor(sqrt(n))."
+  properties:
+  - n=4m, initial row l1<=3, volume exp(o(n)), pairwise-coprime speeds and unique even P.
+  - A complete independent relation list has sup norm <=10n or Euclidean norm <=16n respectively. Terminal rank one has majority heights
+    at the sharp leading exponents 3/2 or 1 per dropped dimension.
+- id: EX_W26B_BASIS_SHEAR
+  kind: family
+  definition: Wave 26B blueprint_phase2.md Step 6. v=(1,3,4,7,distinct primes >7,...), rows (v_i-M,1), c=(1,M). For higher dimensions
+    append unit columns as specified there.
+  properties:
+  - Fixed-volume saturated models hide the relation 1+3-4=0 even with arbitrarily large shortest coordinate relation.
+- id: EX_W26B_EVEN_DIGIT_LIFT
+  kind: family
+  definition: "Wave 26B blueprint_phase2.md Steps 47\u201348. For k=2s>=6 use N=2s+1, W=1,N,...,N^(s-2), V=2W union W union {N^(s-1),3N^(s-1)}."
+  properties:
+  - Only s-1 even speeds. Positive exact first-order surplus from independent base-N digits at m=2.
+# P2 end

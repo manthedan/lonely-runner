@@ -1,0 +1,46 @@
+objects:
+  - id: OBJ_W32A_BAND
+    kind: proto_definition
+    status: proved_unaudited
+    symbol: "Y, B_N, D_H"
+    definition: "Y is translated-sparse in W with l≤v/B_N≤L for fixed 0<l<L. Use W winners. For each H require positive probability of simultaneous miss for a.e. |u|≤H on charts with finite β_i=lim Ng_i/B_N under error shear z↦z+β_i x u."
+    invariants: ["One winner per center", "Fast charts have β_i infinite and are averaged separately", "No common lower bound required on probabilities over H"]
+    source: "blueprint.md Steps 13–18"
+  - id: OBJ_W32A_EDGE
+    kind: proto_definition
+    status: proved_unaudited
+    symbol: "p=13/108, e=p/2"
+    definition: "Given block occupations, independently for each occupied lag-37 edge set probabilities of low jitter at the left site and high jitter at the right. Use a fair choice of (2e,0),(0,2e) on consecutive pairs and (e/p,e/p) with probability p or (0,0) otherwise on nonconsecutive pairs. Missing edges supply e."
+    invariants: ["Marginal uniform jitter", "Product jitter after averaging pairs at each lag", "A consecutive gap has length at most (38−e)/24"]
+    source: "blueprint.md Steps 19–25 and verify.py"
+  - id: OBJ_W32A_CRITICAL_SCALE
+    kind: proto_definition
+    status: proved_unaudited
+    symbol: "B, w, s"
+    definition: "Order the finitely many quantile blocks of Phase 2 Step 4 from slow to fast. At the first block reducing a positive prefix miss to zero, B is its representative speed, w its W winning length and s the earlier W winning length."
+    invariants: ["Comparable speeds exhausted on compact bands", "Earlier hit indicators frozen on the critical time scale"]
+    source: "blueprint_phase2.md Steps 2–10"
+  - id: OBJ_W32A_DILATION
+    kind: proto_definition
+    status: proved_unaudited
+    symbol: "R_d, m, J"
+    definition: "Stationary marked centers (x,a,n) of length a>0 and profinite numerator n, intensity dx λ(da) dn with Haar probability dn and ordered factorial measure bounded by its product. R_d keeps n in d Zhat and divides x and n by d, preserving a. Require equality in law under the stated R_d. Write m=∫a dλ and J=(∫dλ)(∫a² dλ)."
+    invariants: ["Real shear stationarity", "A surviving exposed facing contact at time t maps to a contact at t/d", "Only the center and numerator are divided"]
+    source: "blueprint_phase2.md Steps 17–23"
+counterexamples:
+  - id: EX_W32A_SHEAR
+    kind: family
+    definition: "For g=N use the chart g[2N/5] and the translated block N²+1+g[3N/5] with integer floors. Observe the latter on time scale N^(-3) given chart miss."
+    properties: ["Centered-grid sparse remainder", "Conditional marked pair measure exceeds its product on explicit boxes", "Conditional law is not translation invariant", "No almost-cover hypothesis"]
+  - id: EX_W32A_COSETS
+    kind: point_process
+    definition: "Use independent copies of the repaired edge-jitter process at intensity 2(1−C), stretched by two and independently marked uniformly within each coset of the profinite integers. Add the independent chart from [CN] when C>0."
+    properties: ["0≤C<1−8195/10368", "Product remainder factorial measure on all adelic gates", "Zero base-gate miss", "Positive miss at the doubled gate"]
+  - id: EX_W32A_UNIT_ROW
+    kind: family
+    definition: "Centered indices through N/5 plus indices coprime to 30 through N, at step N³. Add N⁴+i² for 1≤i≤11N/20."
+    properties: ["Chart mass 31/75 and positive miss", "A bounded shear interval always contains a hit almost surely", "Translated-sparse comparable remainder", "No almost-cover claim"]
+  - id: EX_W32A_DYADIC_CELLS
+    kind: point_process
+    definition: "On each dyadic numerator shell use random-phase cells whose counts have matching Poisson means and second factorial moments, switching the third moment using a sheared and rescaled chart miss."
+    properties: ["Joint doubling symmetry", "Exact conditional products", "Conditional third moments vary after chart miss", "No coverage claim"]

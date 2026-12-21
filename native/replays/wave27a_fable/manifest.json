@@ -1,0 +1,33 @@
+{
+  "wave_id": "wave27a_fable",
+  "source_origin": "research-index@c9a78439",
+  "claim_ids": [
+    "THM_W27A_EXACT_DECOUPLING",
+    "THM_W27A_ANNIHILATOR_KERNEL",
+    "THM_W27A_SINGLE_GAP",
+    "THM_W27A_SINGLE_GAP_RATIOS",
+    "THM_W27A_WIDTH_TABLE",
+    "THM_W27A_SQRT_FAMILY",
+    "FALSE_W27A_WIDTH_OMEGA_ONE",
+    "BARRIER_W27A_SINGLE_INTERVAL",
+    "THM_W27A_PARSEVAL_MULTI",
+    "OPEN_W27A_WIDTH_EXPONENT",
+    "FALSE_W27A_STAR_FLOOR",
+    "THM_W27A_UNIFORM_PARSEVAL",
+    "THM_W27A_COMMON_DIVISOR_LIFT",
+    "THM_W27A_MEASURE_FLOOR_RATIOS",
+    "THM_W27A_GCD_SUM_ELEMENTARY",
+    "THM_W27A_SUBPOLY_SINGLE_GAP",
+    "BARRIER_W27A_GAMMA1_UNBOUNDED",
+    "OPEN_W27A_GAMMA1_ORDER"
+  ],
+  "files": {
+    "blueprint.md": "9a07760997e8fc9e9b5cc897d39f1d8aeda4b2443ed7dbdbf80101396362bdd5",
+    "blueprint_phase2.md": "4aa731edc9775cfb4fe46685b99b062eb044ec7e837382a8591407d0a6b1300b",
+    "delta_claims.jsonl": "41f0c972e4dbc27dda6960595705991783f0144705d76ecfd58d24f1d62a223e",
+    "delta_objects.yaml": "b8eeb5f18500852e8b29d75e8fb52112f1f6c3e901532a6728f45d6fb2fc2ba8",
+    "reproduce.sh": "a2e73e4ff0d4796f683ea156b8d3ea245790fc9ec254828d18091bbec4b6f859",
+    "verify.py": "8ee979a2cff78ae8ab5ba7cd8d0acadcfb59c30a231fcab1a3632bf382639daf",
+    "verify_phase2.py": "1ebc9ec6bfb204ad3ce70d94efd52acd8bcde9a2b93f9b063021d194dfb1a47d"
+  }
+}

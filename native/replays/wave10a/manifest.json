@@ -1,0 +1,24 @@
+{
+  "wave_id": "wave10a",
+  "source_origin": "2026-12-20-act-as-the-research-sub-ca28f981",
+  "claim_ids": [
+    "THM_UNIT_SHIFT_PRIM_TRANSFER",
+    "THM_CASE1_NON_SAT_CLOSED",
+    "THM_CASE1_Q1_BSTAR_RIGIDITY",
+    "THM_FINITE_CONDUCTOR_FULL_UNIT_SAT",
+    "THM_Q1_SLIVER_LT3",
+    "BARRIER_CASE1_MIXED_S1_B",
+    "OPEN_CONJ_TWO_SIDED_7D"
+  ],
+  "files": {
+    "blueprint.md": "ec43bd811a8036862bd06047e671a0be2ff826156b243d7bb16de3bdc4a0d7e3",
+    "blueprint_phase2.md": "12994658b24579734142312418647739e6167bb01fa541d249984ca0bc1fb1a4",
+    "blueprint_phase3.md": "ef23c7264d0b1ed192e273c2e6fdcf0300f59ff63fd930f7118cf31fa6ab54c9",
+    "delta_claims.jsonl": "ea78ac53219005ff2685034dda12fc5ce80a0faca0afb301d57b23f408a75809",
+    "delta_objects.yaml": "6e42c547e4df31fa40ec5ff6af9eca2e11d44c72fb581f11a7fae905cad1be37",
+    "reproduce.sh": "238759ca85d461d3f8898c292ccea1298db4c489a8171eba9090c3f94c01009e",
+    "verify_phase2.py": "ba383e1b97c05dc0ef641b37b41ef67145ce237b7006b4d10b7ded02523711e6",
+    "verify_phase3.py": "9bbad51244e5a736dfc9623636e3c0b2a2993f05de45c5a5262ad270c3c8dfad",
+    "verify_wave10a.py": "d8d069cd6c4d57d60c6acf007a5a5dbff01351782bae6dc156dd11527b07a7da"
+  }
+}

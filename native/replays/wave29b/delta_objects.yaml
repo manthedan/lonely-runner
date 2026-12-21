@@ -1,0 +1,30 @@
+objects:
+  - id: OBJ_W29B_CE_RELAXED_CONE
+    kind: proto_definition
+    symbol: "P_supp(v,delta), P_CE(v,delta), S_v, r_in(K_v), delta_rad(v)"
+    definition: "For mixed-parity primitive v in Z_{>0}^k (k>=2), 0<delta<1/2, rho=1-2*delta, zonotope K_v=pi_{v^perp}([-1/2,1/2]^k), cube slice S_v=[-1/2,1/2]^k cap v^perp subsetneq K_v, and L_0, L_1 of OBJ_INDEX2_ODD_COSET_ZONOTOPE: P_supp(v,delta) (THM_W20B_POISSON_IFF_LOWER) requires Schwartz phi on v^perp with hat{phi}>=0, supp(hat{phi}) subseteq rho*relint(K_v), and sum_{Lambda_v^even} phi - sum_{Lambda_v^odd} phi > 0. P_CE(v,delta) relaxes this to hat{phi}(y)<=0 for all y in v^perp \\ rho*relint(K_v) (no sign constraint inside), allowing analytic Gaussian-Laguerre and heat-kernel functions. r_in(K_v)=min_{i<j}(v_i+v_j)/(2*sqrt(v_i^2+v_j^2)) in (1/2,1/sqrt(2)], r_in(S_v)=1/(2*sqrt(1-v_min^2/||v||_2^2)) <= r_in(K_v), and delta_rad(v)=(1-lambda_1(L_1 \\ L_0, B_2)/r_in(K_v))/2."
+    invariants:
+      - "Both P_supp(v,delta) and P_CE(v,delta) are feasible iff lambda_1(L_1 \\ L_0, K_v) = 1 - 2*L(v) < rho iff L(v) > delta"
+      - "A radial phi in P_CE(v,delta) exists iff lambda_1(L_1 \\ L_0, B_2) < rho * r_in(K_v) iff delta < delta_rad(v)"
+      - "Exact tight-frame identity on v^perp: sum_{i<j} ((v_i+v_j)^2/(4||v||_2^2)) m_{ij} m_{ij}^T = I_{v^perp}, forcing tr_{v^perp}(Q^{-1}) <= ((k-2)||v||_2^2+||v||_1^2)/(4||v||_2^2) <= (k-1)/2 for every ellipsoid E={y^T Q y<=1} subseteq K_v"
+      - "Restricting Phi(x)=sum_{a=1}^r c_a prod_i f_{a,i}(x_i) with supp(hat{f}_{a,i}) subseteq (-rho/2,rho/2) to v^perp guarantees supp(hat{Phi|_{v^perp}}) subseteq rho*relint(K_v) and reduces Poisson summation identically to int_0^1 sum_a c_a prod_i g_{a,i}(v_i t) dt"
+    status: proved_unaudited
+    source: "Wave 29B blueprint.md Steps 1-4 and verify.py."
+  - id: OBJ_W29B_ORDER_R_CONE
+    kind: proto_definition
+    symbol: "O_{k,r}(delta), p_min(k,r), delta_max(k,r), G_2, G_3, F_{k,1,eps}, H_{k,t,eps,lambda}"
+    definition: "For integers k>=2, r>=1, delta in [0,1/2), O_{k,r}(delta) is the sign-free unbounded-degree interaction-order-r cone {G in L^1(T^k) : supp(hat{G}) subseteq {m in Z^k : |supp(m)|<=r}, hat{G}(0)>0, G(x)<=0 whenever min_i ||x_i||<=delta}. p_min(k,r) is the minimal p in (0,1] admitting an r-wise independent Bernoulli(p) distribution supported on {sum B_i >= 1}, and delta_max(k,r)=p_min(k,r)/2. Explicit families: G_2(S)=(1-S)(k-S)/k, G_3(S)=(1-S)(S-3)(S-4)/12 (S=sum 1_{[-delta,delta]}(x_i)), rank-2 F_{k,1,eps}(x)=prod q_1(x_i)-(1-eps^2)prod(q_1(x_i)+eps(1-q_1(x_i))) (q_1(u)=2 sin^2(pi u)), and rank-2 Jacobi heat-kernel difference H_{k,t,eps,lambda}(x)=prod theta_t(x_i)-lambda prod theta_{t+eps}(x_i) (theta_t(u)=sum_m (-1)^m exp(-pi t m^2) e(m u))."
+    invariants:
+      - "O_{k,r}(delta) is monotone decreasing in delta and contains OBJ_W20B_SCHUR_CERT cone C_{k,r}(delta)"
+      - "delta_max(k,1)=1/(2k) (k>=2); delta_max(k,2)=1/(2(k-1)) (k>=3); 1/(k+1) < delta_max(k,3) <= 1/(k-1) (k>=4)"
+      - "F_{k,1,eps}/eps -> F_{k,1} as eps->0 (border rank 2); H_{k,t,eps,lambda} has strictly radial Fourier transform on v^perp for all t,eps,lambda>0"
+    status: proved_unaudited
+    source: "Wave 29B blueprint.md Steps 5-6 and verify.py."
+counterexamples:
+  - id: EX_W29B_MU_R_DUALS
+    kind: family
+    definition: "Exact r-wise independent Bernoulli(p) distributions on {0,1}^k supported on {sum B_i >= 1}, lifted to T^k by 1 |-> Unif[-delta,delta], 0 |-> Unif(delta,1-delta) (p=2*delta): mu_1 (p=1/k, uniform on weight 1, k>=2); mu_2 (p=1/(k-1), mass k(k-2)/(k-1)^2 on weight 1 and 1/(k-1)^2 on weight k, k>=3); mu_3 (p=2/(k-1), weights on S in {1,2,3,4} equal to (2(k-2)(k-3), 6(k-3), 12, (k-3)(k+1))/(3(k-1)^2), k>=4); and Poi(2) limit witness (2/3)*delta_1 + (1/3)*delta_4."
+    properties:
+      - "Every support point of mu_r satisfies min_i ||x_i|| <= delta"
+      - "hat{mu}_r(m) = 1_{m=0} for all m in Z^k with |supp(m)| <= r (unbounded l_1 norm, no sign restriction on (2Z)^k)"
+      - "Kills O_{k,1}(delta) for delta>=1/(2k), O_{k,2}(delta) for delta>=1/(2(k-1)), and O_{k,3}(delta) for delta>=1/(k-1)"

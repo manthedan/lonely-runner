@@ -1,0 +1,20 @@
+objects:
+  - id: OBJ_COLORING_SPECTRAL
+    kind: proto_definition
+    symbol: "w_f, nu_f, P_min(V; C), chi_c(G(Z, V)), gamma_pm(f)"
+    definition: "For finite V subset Z_{>0} (|V|=k) and periodic proper C-coloring f: Z/PZ -> Z/CZ (C>=2), define g_m(n)=e(m*f(n)/C), w_f(r)=(1/(C-1))*sum_{m=1}^{C-1} |g_m_hat(r)|^2 on Z/PZ, normalized measure nu_f = (1/(1-w_f(0)))*sum_{r=1}^{P-1} w_f(r)*delta_{r/P} on T\\{0}, P_min(V; C)=min{P>=1 : G(Z/PZ, V) is C-colorable}, chi_c^{lin}(G(Z,V))=1/L(V), and single-harmonic pair energy gamma_pm(r)=|g_1_hat(r)|^2 + |g_1_hat(-r)|^2 (if 2r!=0 mod P) else |g_1_hat(r)|^2."
+    invariants: ["sum_{r=0}^{P-1} w_f(r)=1", "w_f(0)=(C*sum_c rho_c^2 - 1)/(C-1) in [0,1), =0 iff f balanced", "int cos(2*pi*v*t) d nu_f(t) <= -1/(C-1) for all v in V", "omega <= chi_f <= chi_c <= 1/L(V) <= P_min(V; C)"]
+    status: proved_unaudited
+    source: "Wave 11C"
+
+  - id: EX_COLORING_NONLONELY
+    kind: family
+    definition: "For m>=3, P=2^m, k=P/2-1, C=k+1=P/2: V_m^{spec} = {1,3,...,P/2-1} U {P/2+1,...,P-5} U {P/2} (|V_m^{spec}|=k), with balanced proper C-coloring f_m(2t)=floor(t/2), f_m(2t+1)=P/4+floor(t/2) on Z/PZ (m=3 gives {1,3,4}, P=8, C=4, f=[0,2,0,2,1,3,1,3])."
+    properties: ["w_{f_m}(0)=0 and all k+1 colors used equally", "exact w_{f_m}(r)=2*cos^2(2*pi*r/P)/(P-2) for 1<=r<P", "max_{t in supp(nu_{f_m})} min_{v in V_m^{spec}} ||v*t|| = 1/P = 1/(2(k+1))", "L(V_m^{spec}) > 1/(k+1) for all m>=3 (2/7 at m=3; t=(P-1)/(2P) gives >=5/(2P) for m>=4)", "0 mass on 1/(k+1)-lonely and L(V)-lonely times"]
+    source: "Wave 11C"
+
+  - id: EX_CHIC_LT_LIN
+    kind: family
+    definition: "For m>=2, P=2^m: W_m = {v in [1, P^2] : v odd or v == P/2 (mod P)}, with clique {0,1,P/2,P/2+1} and period-P proper 4-coloring f(n)=2*floor((n mod P)/(P/2))+(n mod 2)."
+    properties: ["omega=chi_f=chi_c=chi=4 for all m>=2", "exact L(W_m)=2^{-m} and P_min(W_m; 4)=2^m", "chi_c^{lin}(W_m)/chi_c(W_m) = 2^{m-2} -> +infty"]
+    source: "Wave 11C"

@@ -1,0 +1,16 @@
+{
+  "wave_id": "wave24a",
+  "source_origin": "2026-12-20-act-as-the-research-sub-13b18f56",
+  "claim_ids": [
+    "THM_UNCOND_COPRIME_PEELING_3Q",
+    "THM_COPRIME_PARALLEL_COLLAPSE",
+    "BARRIER_COPRIME_3Q_THM3_WEIGHT",
+    "BARRIER_COPRIME_MTORUS_EFFECTIVE"
+  ],
+  "files": {
+    "blueprint.md": "a53e43565a9308c34f280a63655d3dd59cb5bc2af3204202950fb4cec218a9f6",
+    "delta_claims.jsonl": "f3ddde6f6d6026547e8d00c70d566eeb7d71bdf65d0533b419686369e01f43ae",
+    "delta_objects.yaml": "dae21605a65fdbd1ab7e7dd23126dd40018fbf3479e33275dcb02e4ba262d185",
+    "reproduce.sh": "560a0e428489c40bc90eb4b57f86f02ea90b78e3db848b5efeeeb9cb0bae11cc"
+  }
+}

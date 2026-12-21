@@ -1,0 +1,40 @@
+# Wave 10B Delta Objects (ready to merge into main/native/objects.yaml)
+# Schema: id -> {kind, symbol, definition, invariants, status, source}
+
+objects:
+  - id: OBJ_UNIT_ANCHOR_LAW
+    kind: proto_definition
+    symbol: "rho_A, m_A = +-1, W_odd"
+    definition: "For V = {A} U V_odd (unique even speed A, k-1 odd speeds, k>=3) with L(V) <= 1/n: Wave 9D phase-defect law rho restricted to m_A odd, plus codim-1 slice W_odd = W cap {m_A = 0} of a b_Lambda(T)-maximizing subspace W."
+    invariants: ["P_rho(|m_A| >= 3) < (n-1)/(2(n-2)^2)", "exists c in Z^{k-1} with sum c_i even, A = sum c_i v_i, ||c||_2^2 < ((k-1)a - q_max)/(1 - q_max) = k + 7/2 + O(1/k)", "rank(W_odd) >= k/2 - O(k/log k) and det(Lambda_{V_odd} cap W_odd) <= det(Lambda_v cap W) <= T^r"]
+    status: proved_unaudited
+    source: "Wave 10B"
+
+  - id: OBJ_FREIMAN_LATTICE_MODEL
+    kind: proto_definition
+    symbol: "L_0 = Z^k cap W^perp, U in Z^{k x m}"
+    definition: "Dual orthogonal complement sublattice of a saturated relation subspace W subset Lambda_v of rank r, with m = k - r and basis matrix U in Z^{k x m} so v = U c for c in Z^m."
+    invariants: ["det(Z^k cap W^perp) = det(Z^k cap W) = det(Lambda_v cap W) (exact by unimodularity of Z^k)", "L(v) <= 1/n => m <= k/2 + O(k/log k) and det(L_0) <= T^{k-m} = exp(O(k log log k))", "Vaaler + Minkowski 2nd gives (lambda_1^inf * ... * lambda_r^inf)^{1/r} <= T on Lambda_v cap W"]
+    status: proved_unaudited
+    source: "Wave 10B"
+
+counterexamples:
+  - id: EX_SHIFTED_HALF_RANK
+    kind: family
+    definition: "For k >= 2, n = k+1, p = floor(k/2)+1, b = k-p: v = (1,...,1 [p times], R, R^2, ..., R^b) with shift s = (0, 2/n, ..., 2(p-1)/n, 0, ..., 0) and R > 2*sqrt(p*k)*T^k."
+    properties: ["L(v, s) <= 1/n (misses open cube (1/n, 1-1/n)^k)", "b_Lambda(T) = floor(k/2) exactly (no rank > floor(k/2) sublattice of det <= T^r)", "proves 1/2 is sharp for Wave 9D Thms 2 & 3 in their stated shifted/repeated-speed generality"]
+
+  - id: EX_COPRIME_POW2_SHIFT
+    kind: family
+    definition: "For k >= 4, D = lcm(1..k), W = lcm(D, {2^j - 2^i : 0 <= i < j <= k-2}), V = {W*D} U {1 + 2^i * W : 0 <= i <= k-2}."
+    properties: ["pairwise coprime (B_T(V) = 0 identically)", "minimal additive energy E(V) = 2k^2 - k and maximal difference set |V-V| = k^2 - k + 1", "k-3 independent relations 2*e_{i+1} - 3*e_{i+2} + e_{i+3} of norm sqrt(14) => b_Lambda(sqrt(14)) >= k-3", "kills inference from low-det relation sublattice to high E(V), small doubling, high B_T(V), or bounded height [1, CN]"]
+
+  - id: EX_RATIONAL_GEOM
+    kind: family
+    definition: "For k >= 2, gcd(a,b)=1, a > b >= 1, a+b odd: V = {b^{k-1}, a*b^{k-2}, ..., a^{k-1}}."
+    properties: ["exact odd girth g(V) = a+b (attained by a*v_0 - b*v_1 = 0)", "exact unshifted loneliness L(V) = 1/2 - 1/(2(a+b))", "generalizes Wave 9D even-base powers (b=1)"]
+
+  - id: EX_FREIMAN_LATTICE_BARRIER
+    kind: family
+    definition: "For k >= 2, n = k+1, p = floor(k/2)+1, m = k-p+1 = ceil(k/2): primitive U in Z^{k x m} with p rows equal to e_1 and m-1 rows e_2,...,e_m, shift s = (0, 2/n, ..., 2(p-1)/n, 0, ..., 0), and c = (1, R, ..., R^{m-1}) with R > 2*sqrt(p*k)*(T')^k."
+    properties: ["sqrt(det(U^T U)) = sqrt(p) = O(sqrt(k)) <= T^{k-m}", "G(U, s; 1/n) = empty on T^m (even for free x in T^m)", "L(U*c, s) <= 1/n yet b_{Lambda_c}(T') = 0 (zero dimension collapse of c)", "sharp obstruction to unconditional general-U iteration of OBJ_FREIMAN_LATTICE_MODEL"]

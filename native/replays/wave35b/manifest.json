@@ -1,0 +1,13 @@
+{
+  "wave_id": "wave35b",
+  "source_origin": "2026-12-21-act-as-the-implementation-sub-712dde6b",
+  "claim_ids": [],
+  "files": {
+    "audit.md": "2e85ae5b107e3710eefcebbf230aa544b4e106957c41465e2509037c1b36f499",
+    "audit.py": "a084bfdbb79a3674d0a590664f01abd6ca8c58e9aaa6ea1c169a51a978f7d833",
+    "check_delta.py": "74b943593a49cebc863e1e07c559703bdaf4e905ecdaac38cf36dd09300b6c20",
+    "joint.py": "2900e0dae970c82835d15feb90ca9bef85e1281a98f3c831f1ce44cdaf4c5663",
+    "witness_check.py": "f8d4e18cfb60f25836e409d435c3d38f3136fb1337a57ced9b3c57f8ae0a3ffc"
+  },
+  "notes": "Wave 35B cross-audit of Wave 33B"
+}

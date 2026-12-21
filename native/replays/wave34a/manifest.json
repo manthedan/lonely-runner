@@ -1,0 +1,13 @@
+{
+  "wave_id": "wave34a",
+  "source_origin": "2026-12-21-act-as-the-implementation-sub-8aa52117/w30b_audit",
+  "claim_ids": [],
+  "files": {
+    "AUDIT.md": "bfd4f14db2fe3cb001e34bbd9374d145da745c41b6fc3ad93700b697d1c7bd39",
+    "crosscheck.py": "6da742d68389aa1869b02d13d0fb418b13a25eed0abac1dbbb77d82107fe21d9",
+    "repair.py": "cfd46d6f1d40bf3e5e815c804142fe4c8430f43c8dbfc4fcf99cba5c3b66c0b4",
+    "replay34a.sh": "4cd968e16486e404a77b0cd8ccfd4b7781c1c9c321b566a1111346eceff64f82",
+    "verify_repair.py": "d9ff498bf2176b3dafcda3164a667c41c83d7fd0245645f103d659992d607421"
+  },
+  "notes": "Wave 34A cross-audit of Wave 30B (repair scripts only; base_native/w28b_audit excluded)"
+}

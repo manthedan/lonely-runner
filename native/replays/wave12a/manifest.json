@@ -1,0 +1,15 @@
+{
+  "wave_id": "wave12a",
+  "source_origin": "2026-12-20-act-as-the-research-sub-d3d6ed1d",
+  "claim_ids": [
+    "THM_CHI3_PERIOD_MULTIPLIER",
+    "THM_CHI3_IMPLIES_ONE_THIRD",
+    "THM_CHI3_FULL_LIFTS"
+  ],
+  "files": {
+    "blueprint.md": "699ea5aca7e0df0dc8b643f4f0c78b33d4f8cbb922166dce2ac2ff206a96b09c",
+    "delta_claims.jsonl": "41d69bb1399a5a8b3f10f2885fb1f48696a6354e9d48ad95d910bb4998acaaad",
+    "delta_objects.yaml": "e2778e87c14945ceb1509ea12402b02e3da0d9d66651eacbcf091fc723385707",
+    "reproduce.sh": "9a3dbf36395ed9d3a4e3eb7cf9837814e7a14f9444b888bfdf9e198498b4118a"
+  }
+}

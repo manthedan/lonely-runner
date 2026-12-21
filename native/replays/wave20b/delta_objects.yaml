@@ -1,0 +1,38 @@
+objects:
+  - id: OBJ_W20B_HIGHER_EDGE_SDP
+    kind: proto_definition
+    symbol: "S(V,delta), SDP_3^SA, SDP_{2m}^{univ}, FULL_SDP_4, c_2(L_min)"
+    definition: "For normalized finite V subset Z_{>0} (|V|=k, gcd=1), delta in (0,1/2], r=1/2-delta, and Lambda_V={w in Z^k : w.V=0}: centered zero-curvature lift set S(V,delta)={Z in [-r,r]^k : w.Z+s_w/2 in Z for all w in Lambda_V} (s_w=sum w_i), gap quadratic g_{w,m}(Z)=(w.Z+s_w/2-m)(w.Z+s_w/2-m-1), and degree-2m parity polynomial p_{2m}(x)=prod_{j=0}^{m-1}(x^2-r_j^2) (r_j=j+1/2 for odd s_w, r_j=j for even s_w). SDP_3^SA augments Wave 12B SDP(Lambda_V,delta) with degree-3 Sherali-Adams cross-walk inequalities m_max(w_1,r)*(w_2^T Sigma w_2 + x(x+1)) >= |2x+1|*|w_1^T Sigma w_2| (x=m-s_{w_2}/2). SDP_{2m}^{univ} enforces M_m>=0, box/walk localizing constraints to degree 2m, and E[p_{2m}(w.Z)]>=0, E[g_{w,m}(Z)]>=0 for all w in Lambda_V\\0. FULL_SDP_4 additionally enforces M_1(g_{w,m}.)>=0, E[g_{w_1,m_1} g_{w_2,m_2}]>=0, and all mixed degree-4 box/walk/gap products. c_2(L_min) is the supremum delta where an isotropic Sigma=s I_k (s>0) satisfies SDP(Lambda_V,delta) for all V with lambda_1(Lambda_V,B_1^k)>=L_min."
+    invariants:
+      - "S(V,delta) = -S(V,delta) is centrally symmetric, collapsing pure degree-3 Lasserre/PSD to Wave 12B degree-2"
+      - "c_2(4)=c_2(5)=1/6 exact; c_2(g)=1/2-Theta(g^{-1/2}) for odd g>=5"
+      - "Genuine product measure mu_{1/3,r/3} satisfies FULL_SDP_4(Lambda_V,delta) whenever lambda_1(Lambda_V,B_1^k)>=ceil(27/r^2)"
+    status: proved_unaudited
+    source: "Wave 20B blueprint.md Steps 0.2-2.4 (extends OBJ_W12B_EDGE_SDP)"
+
+  - id: OBJ_W20B_SCHUR_CERT
+    kind: proto_definition
+    symbol: "C_{k,d}(delta), P_3, P_5"
+    definition: "For integers k>=2, d>=1, and delta in [0,1/2), C_{k,d}(delta) is the cone of real trigonometric polynomials P(x)=1+sum_{0<||m||_1<=d} c_m e(m.x) on T^k (no sign restriction on c_m) satisfying P(x)<=0 whenever min_i ||x_i||<=delta. Averaging over B_k=S_k x| (Z/2)^k preserves C_{k,d}(delta) and c_0=1. Schur-2 and Schur-3 certificates are P_3 in C_{3,2}(0) and P_5 in C_{5,3}(0), where c_i=cos(2 pi x_i) and s_i=1+c_i>=0."
+    invariants:
+      - "Membership in C_{k,d}(delta) certifies L(V)>delta for all V with Lambda_V cap B_1(d)={0}"
+      - "C_{k,1}(0)=empty (k>=2); C_{k,2}(0)=empty (k>=4); C_{6,3}(0)=empty"
+      - "P_3(0,x_2,x_3)=-(2/3)(s_2-s_3)^2<=0, P_4(0,x_2,x_3,x_4)=-(1/4)Schur_3(s_2,s_3,s_4)<=0, and P_5(0,x_2..x_5)=-(2/5)sum_{|T|=3} Schur_3(s_T)<=0"
+    status: proved_unaudited
+    source: "Wave 20B blueprint.md Steps 3.2-3.4 (extends BARRIER_W15C_CLOSED_SUBGROUP_G_EQ_K)"
+
+counterexamples:
+  - id: EX_W20B_SCHUR_P3_P5
+    kind: finite_family
+    definition: "Explicit rational Fourier polynomials P_3(c)=1-(4/3)sum c_i-(1/3)sum cos(4 pi x_i)+(4/3)sum_{i<j} c_i c_j in C_{3,2}(0), P_4(c)=1-(17/16)sum c_i-(1/4)sum cos(4 pi x_i)-(1/16)sum cos(6 pi x_i)+sum_{i<j} c_i c_j+(1/8)sum_{i!=j} cos(4 pi x_i)c_j-(3/4)sum_{i<j<l} c_i c_j c_l in C_{4,3}(0), and P_5(c)=1-(21/10)sum c_i-sum cos(4 pi x_i)-(3/10)sum cos(6 pi x_i)+2 sum_{i<j} c_i c_j+(2/5)sum_{i!=j} cos(4 pi x_i)c_j-(6/5)sum_{i<j<l} c_i c_j c_l in C_{5,3}(0), where c_i=cos(2 pi x_i)."
+    properties:
+      - "Negative cos(4 pi x_1) coefficients (-1/3 in P_3, -1/4 in P_4, -1 in P_5) bypass BARRIER_W15C_CLOSED_SUBGROUP_G_EQ_K"
+      - "Nonpositive on EX_HALF_PARITY_SUBGROUP measure mu_0 (P_3, P_4 identically 0; P_5=0 at h=0,4 and -32/5 at h=2)"
+      - "Fail for every delta>0: P_3(c_1,0,0)=(2/3)(1-c_1)(c_1+3)>0, P_4(s_1,0,0,0)=(1/4)(2-s_1)(s_1^2+4s_1+24)>0, P_5(c_1,0,0,0,0)=(2/5)(1-c_1)(3c_1^2+8c_1+15)>0"
+
+  - id: EX_W20B_DEG2_DEG3_KILLS
+    kind: finite_family
+    definition: "Exact integer Farkas dual point measures on {x in {0,1/2,1/4}^k : x_1=0} killing C_{k,d}(0): at d=2, k=4 uses p(0,3,0), p(0,0,3) with weights (1,2); at d=2, even k>=6 uses (p(k-1,0,0), p(0,k-1,0), p((k-2)/2,k/2,0), p(0,1,k-2)) with weights (k-2, k, 2(k-1)(k-5), 2k(k-1)); at d=2, odd k>=5 uses the same tuple with m=(k-1)/2 and weights (2(k-2), k(k-3), k(k-5)(k-2), k(k-1)^2); at d=3, k=6 uses ((4,1,0), (0,5,0), (0,0,5), (0,1,4), (0,3,2), (3,2,0)) with weights (15,13,32,120,40,20) summing to 240."
+    properties:
+      - "Every non-constant B_k-symmetric Fourier average sums identically to 0 in exact integer/Fraction arithmetic"
+      - "No sign restriction on c_m is required, strictly strengthening BARRIER_W15C_CLOSED_SUBGROUP_G_EQ_K"

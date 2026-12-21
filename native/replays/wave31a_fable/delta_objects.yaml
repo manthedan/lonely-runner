@@ -1,0 +1,114 @@
+# Wave 31A delta. Merge the two lists into the matching sections of native/objects.yaml.
+objects:
+  - id: OBJ_W31A_TOUCHING_TREE
+    kind: proto_definition
+    symbol: "B_i(alpha), touching-tree cover"
+    definition: "For distinct positive integer speeds v_1<...<v_k and 0<d<1/2, the bad comb B_i(alpha)={t in R/Z : ||v_i t+alpha_i||<=d} is v_i closed arcs of length 2d/v_i centred at time offset s_i=-alpha_i/v_i mod 1/v_i. A cover is an alpha with union B_i=R/Z. Its touching graph joins i and j when an arc of B_i ends exactly where an arc of B_j starts. A touching-tree cover is one whose touching graph contains a spanning tree."
+    invariants:
+      - "L_shift(V)<=d iff a cover exists at radius d iff a touching-tree cover exists at radius d."
+      - "A tree edge {i,j} forces s_i-s_j = +-d(1/v_i+1/v_j) mod 1/lcm(v_i,v_j), so there are finitely many candidates: k^(k-2) trees, 2^(k-1) signs, v_parent/gcd residues per edge."
+      - "L_shift(V)>=d iff no touching-tree cover exists at radius d-eps, eps a positive infinitesimal handled as lexicographic integer pairs."
+    status: proved_unaudited
+    source: "Wave 31A wave31a_fable/blueprint.md Steps 03-06; verify.py find_cover, certify"
+
+  - id: OBJ_W31A_PEAK_CONE
+    kind: proto_definition
+    symbol: "Phi_V(alpha)"
+    definition: "For L(V)<1/2 let t_r run over the global maxima of min_i ||v_i t||, with R_r={i : v_i t_r = L mod 1} and F_r={i : v_i t_r = 1-L mod 1}. Phi_V(alpha)=max_r min_{i in R_r, j in F_r} (v_j alpha_i - v_i alpha_j)/(v_i+v_j), a positively homogeneous piecewise-linear function on R^k/Rv."
+    invariants:
+      - "L(V;alpha)=L(V)+Phi_V(alpha) for all alpha near 0."
+      - "alpha=0 is a local deep hole iff Phi_V>=0 everywhere. This holds when every top peak is simple, |R_r|=|F_r|=1, because t->-t swaps R and F."
+      - "Simple top peaks do not make alpha=0 a global deep hole: [5] has the single pair (1,5)."
+    status: proved_unaudited
+    source: "Wave 31A wave31a_fable/blueprint.md Steps 15-17; verify.py top_peaks, s6_origin_local"
+
+  - id: OBJ_W31A_SHIFT_MOMENTS
+    kind: proto_definition
+    symbol: "M_2(V,d), PZ(V,d)"
+    definition: "For Haar alpha in T^k and G_d(V;alpha)={t : min_i ||v_i t+alpha_i||>=d}: M_2(V,d)=E lambda(G_d)^2=int_0^1 prod_{v in V} c_d(v s) ds with c_d(s)=max(0,1-2d-min(2d,||s||)), and PZ(V,d)=(1-2d)^(2k)/M_2(V,d)."
+    invariants:
+      - "E lambda(G_d)=(1-2d)^k for every V, and (1-2d)^(2k)<=M_2<=(1-2d)^k."
+      - "P_alpha(L(V;alpha)>d)>=PZ(V,d)>=(1-2d)^k."
+      - "PZ([k],1/(k+1)) = 4/5, 162/191, 15116544/17101925, 4096000000/4554143933 for k=2,3,4,5."
+    status: proved_unaudited
+    source: "Wave 31A wave31a_fable/blueprint.md Steps 18-21; verify.py c_d, second_moment, s7_moments"
+
+  - id: OBJ_W31A_SHIFT_CONSTANT
+    kind: proto_definition
+    symbol: "c_k"
+    definition: "c_k = k * inf{L_shift(V) : V a set of k distinct positive integers}. Shifted LRC for k speeds is the statement c_k>=k/(k+1)."
+    invariants:
+      - "c_2=2/3. c_k>k/(2k-4/pi)>1/2 for k>=3. c_5<=75/94<5/6 and c_6<=4/5<6/7."
+      - "Whether liminf c_k equals 1/2 is open. Equal speeds give exactly 1/2."
+    status: open_investigation
+    source: "Wave 31A wave31a_fable/blueprint.md Steps 11-14, O1"
+
+  - id: OBJ_W31A_LHALF
+    kind: proto_definition
+    symbol: "L_half(V), L^(m)(V), A, B"
+    definition: "For distinct positive integer speeds, L^(m)(V)=min over alpha in ((1/m)Z/Z)^k of L(V;alpha) and L_half=L^(2). A half-integer shift is a split of the runners into A (start at 0) and B (start at 1/2); sigma=1-2alpha is the indicator of A. Every half-integer shift has f(-t)=f(t) for f(t)=min_i ||v_i t+alpha_i||."
+    invariants:
+      - "L_shift(V)<=L^(m)(V)<=L(V), L^(mn)<=L^(m), and L^(m)(V)>=L(V)/m."
+      - "t->t+1/2 replaces sigma by sigma+v mod 2, so for primitive v there are 2^(k-1) classes; L=1/2 exactly on the class of 0."
+      - "1-2L(V;alpha)=dist_{K_v}(pi(sigma/2),L_0), the minimum of the coset pi(sigma/2)+L_0 of L_0=pi(Z^k). Unshifted LRC is the single class sigma=1."
+    status: proved_unaudited
+    source: "Wave 31A wave31a_fable/blueprint_phase2.md Steps 01-06; verify_phase2.py s1_coset_dictionary, s3_floors"
+
+counterexamples:
+  - id: EX_W31A_SLRC_RANGE5
+    kind: finite_set
+    definition: "V={1,2,3,4,5} with shift alpha=(0,46,38,47,72)/94. Wave 31A blueprint.md Step 09; shift taken from Blanco-Criado-Santos arXiv:2603.24784 Prop 5.11 and replayed exactly."
+    properties:
+      - "L(V;alpha)=15/94=1/6-1/141, and L_shift(V)=15/94 exactly (no touching-tree cover at 15/94-eps)."
+      - "L(V)=1/6 at alpha=0, with top peaks t=1/6,5/6 simple on the pair (1,5): a local but not global deep hole."
+      - "No half-integer shift goes below 1/6."
+
+  - id: EX_W31A_SLRC_K6
+    kind: finite_family
+    definition: "{1,2,3,4,5,6} with alpha=(0,39,37,51,62,54)/67 and {2,3,4,5,6,8} with alpha=(0,29,17,0,16,22)/30. Wave 31A blueprint.md Step 10; shifts from arXiv:2603.24784 Prop 5.12."
+    properties:
+      - "L(V;alpha)=9/67=1/7-4/469 and 2/15=1/7-1/105 respectively."
+      - "Both are the exact L_shift by the deep replay (python3 -OB verify.py --deep)."
+
+  - id: EX_W31A_TIGHT_1346
+    kind: finite_set
+    definition: "V={1,3,4,6} with shift alpha=(0,19/20,0,1/2). Wave 31A blueprint.md Step 08."
+    properties:
+      - "L_shift(V)=1/5=1/(k+1) while L(V)=2/7: tight for the shifted bound only."
+      - "With [4] and {1,3,4,7} these are the only gcd-1 4-subsets of [1,9] with L_shift=1/5."
+
+  - id: EX_W31A_HOLE_124
+    kind: finite_set
+    definition: "V={1,2,4} with deep hole alpha=(0,1/7,3/7). Wave 31A blueprint.md Step 16."
+    properties:
+      - "L_shift(V)=2/7 exactly, L(V)=1/3, and the minimum over half-integer shifts is 3/10."
+      - "The top peak t=1/3 has R={1,4}, F={2}, so Phi_V takes negative values and alpha=0 is not even a local deep hole."
+
+  - id: EX_W31A_HALF_K6
+    kind: finite_family
+    definition: "Five 6-sets with a half-integer shift, B = runners started at 1/2: {1,2,3,4,6,9} B={2,3,4,6}; {1,2,3,4,7,9} B={2,3,4}; {1,2,3,4,8,12} B={2,3,4,8}; {1,3,4,5,6,9} B={3,4,5,6}; {2,3,4,5,6,9} B={4,6,9}. Wave 31A blueprint_phase2.md Step 09."
+    properties:
+      - "L(V;alpha)=3/22=1/7-1/154 for each, while L(V)>=2/13>1/7."
+      - "These are the only gcd-1 6-subsets of [1,14] with a half-integer shift below 1/7 ([1,26] under --deep), and each has exactly one failing class."
+      - "In the twin gauge {1,2,3,4,6,9} has runner 3 alone at 0 and the other five at 1/2."
+
+  - id: EX_W31A_HALF_K8
+    kind: finite_family
+    definition: "Three 8-sets with a half-integer shift: {1,3,4,5,6,7,9,11} B={3,4,5,6,7}; {1,2,3,4,6,8,10,15} B={2,3,4,6,8,10}; {1,2,3,4,8,11,12,16} B={2,3,4,8,16}. Wave 31A blueprint_phase2.md Step 10."
+    properties:
+      - "L(V;alpha)=3/28, 5/46, 1/10 respectively, all below 1/9, while L(V)=2/15, 1/6, 1/5."
+      - "The first is the only gcd-1 8-subset of [1,13] that fails; the three are the only ones in [1,16] under --deep."
+
+  - id: EX_W31A_TORSION_WITNESSES
+    kind: finite_family
+    definition: "[5] with alpha=(0,8,9,7,2)/17, [6] with alpha=(0,6,5,6,7,4)/15, {2,3,4,5,6,8} with alpha=(0,9,7,8,8,4)/17. Wave 31A blueprint_phase2.md Step 12."
+    properties:
+      - "L(V;alpha)=11/68<1/6, 23/165<1/7, 26/187<1/7 respectively."
+      - "No shift of smaller denominator goes below 1/(k+1): exhaustive for m<17, m<15, m<17."
+
+  - id: EX_W31A_CHARACTER_12
+    kind: finite_set
+    definition: "V={1,2}, alpha=0, sigma=(1,1). Lambda_v=Z(2,-1) and its odd coset is the odd multiples of (2,-1). Wave 31A blueprint_phase2.md Step 03."
+    properties:
+      - "The K_v-gauge of (2,-1) is 10/3, but 1-2L(V)=1/3."
+      - "The correct coset is pi((1,1)/2)+pi(Z^2), with minimum 1/3 at n=(1,1)."

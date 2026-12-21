@@ -1,0 +1,20 @@
+{
+  "wave_id": "wave11c",
+  "source_origin": "2026-12-20-act-as-the-research-sub-8fb1a2b6",
+  "claim_ids": [
+    "THM_COLORING_SPECTRAL_ID",
+    "BARRIER_NONLONELY_SPECTRUM",
+    "BARRIER_CHIC_LT_LIN",
+    "THM_PMIN_VS_L_INV",
+    "THM_SINGLE_MODE_DOMINANCE",
+    "FALSE_SPECTRUM_CONTAINS_LONELY",
+    "FALSE_CHIC_EQ_LIN",
+    "OPEN_CHI3_GE_THIRD"
+  ],
+  "files": {
+    "blueprint.md": "5f6b926e9553a7ca62da253c5517367b76e765bf6e587342a980fc13e986fea0",
+    "delta_claims.jsonl": "a83ef1c6f988c95f8bfb98feeff15b656187922df85a223dc6487a811e31385d",
+    "delta_objects.yaml": "6323909c7a3b9f93ba28f1f764569bdd08ca948592889a62ff63b04be5cc701c",
+    "reproduce.sh": "8eabbbce38feee61ef8acb15a37a49f9fd42a0142fc31ab933de845adf43dba4"
+  }
+}

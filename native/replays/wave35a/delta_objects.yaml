@@ -1,0 +1,71 @@
+objects:
+  - id: OBJ_W32A_BAND
+    kind: proto_definition
+    status: audited
+    symbol: "Y, B_N, D_H"
+    definition: "Y is translated-sparse in W with l≤v/B_N≤L for fixed 0<l<L. Use W winners. For each H require positive probability of simultaneous miss for a.e. |u|≤H on charts with finite β_i=lim Ng_i/B_N under error shear z↦z+β_i x u."
+    invariants: ["One winner per center", "Fast charts have β_i infinite and are averaged separately", "No common lower bound required on probabilities over H"]
+    source: "W32A blueprint.md Steps 13–18; audited W35A"
+  - id: OBJ_W32A_EDGE
+    kind: proto_definition
+    status: audited
+    symbol: "p=13/108, e=p/2"
+    definition: "Given block occupations, independently for each occupied lag-37 edge set probabilities of low jitter at the left site and high jitter at the right. Use a fair choice of (2e,0),(0,2e) on consecutive pairs and (e/p,e/p) with probability p or (0,0) otherwise on nonconsecutive pairs. Missing edges supply e."
+    invariants: ["Marginal uniform jitter", "Product jitter after averaging pairs at each lag", "A consecutive gap has length at most (38−e)/24"]
+    source: "W32A blueprint.md Steps 19–25 and verify.py; audited W35A"
+  - id: OBJ_W32A_CRITICAL_SCALE
+    kind: proto_definition
+    status: audited
+    symbol: "B, w, s"
+    definition: "Order the finitely many quantile blocks of Phase 2 Step 4 from slow to fast. At the first block reducing a positive prefix miss to zero, B is its representative speed, w its W winning length and s the earlier W winning length."
+    invariants: ["Comparable speeds exhausted on compact bands", "Earlier hit indicators frozen on the critical time scale"]
+    source: "W32A blueprint_phase2.md Steps 2–10; audited W35A"
+  - id: OBJ_W32A_DILATION
+    kind: proto_definition
+    status: audited
+    symbol: "R_d, m, J"
+    definition: "Stationary marked centers (x,a,n) of length a>0 and profinite numerator n, intensity dx λ(da) dn with Haar probability dn and ordered factorial measure bounded by its product. R_d keeps n in d Zhat and divides x and n by d, preserving a. Require equality in law under the stated R_d. Write m=∫a dλ and J=(∫dλ)(∫a² dλ)."
+    invariants: ["Real shear stationarity", "A surviving exposed facing contact at time t maps to a contact at t/d", "Only the center and numerator are divided"]
+    source: "W32A blueprint_phase2.md Steps 17–23; audited W35A"
+  - id: OBJ_W35A_SHELL_JITTER
+    kind: proto_definition
+    status: proved_unaudited
+    symbol: "S_d, p_P"
+    definition: "For a prime set P with p_P=∏_{p∈P}(1−1/p)>0, partition Zhat (up to null set) into shells S_d=d·∏_{p∈P}Z_p^× × ∏_{p∉P}Z_p for d∈⟨P⟩. Place independent copies of a unit-covering stationary process Ψ (intensity μ, g₂≤1 or g₂=1) scaled by d on each S_d, with i.i.d. Haar marks in S_d."
+    invariants: ["Exact ⟨P⟩-dilation invariance R_p for all p∈P", "Total intensity μ/p_P < ∞", "Preserves g₂≤1 and exact g₂=1 across shells"]
+    source: "blueprint.md Step 7"
+  - id: OBJ_W35A_DIL_GAP
+    kind: proto_definition
+    status: proved_unaudited
+    symbol: "f_d, s_0, s_1"
+    definition: "Two-point gap-density relaxation for equal-length covering processes on R×K: f(t)=∑_{d≥1}(γ/d²)f_d(t) with γ=1/ζ(2), s₀=∫₀¹f=1/m, s₁=∫₀¹tf=1/m², subject to 0≤f_d(t)≤f₁(t/d)≤1 (principal) or f(t)≤(1−1/d)+f(t/d)/d (all-coset)."
+    invariants: ["Necessary for OBJ_W32A_DILATION equal-length covers", "Does not encode ≥3-point cluster exclusions"]
+    source: "blueprint.md Step 9"
+  - id: OBJ_W35A_BURST_SPLIT
+    kind: proto_definition
+    status: proved_unaudited
+    symbol: "Φ_base, Φ_burst, ε_k, δ_k"
+    definition: "Sequence of decompositions Φ_k=Φ_{base,k}⊔Φ_{burst,k} of stationary simple processes on R×K with intensity m_k→m∈(0,∞), α_k^(2)≤m_k²(dx dn)^(⊗2), ⟨P⟩-dilation invariance (∑_{p∈P}1/p=∞), base bound N_{base,k}([0,1))≤B a.s. (or UI N_{base,k}²), and vanishing burst rates ε_k=Pr(Φ_{burst,k}([0,1)×K)≥1)→0 and δ_k=E[Φ_{burst,k}([0,1)×K)]→0."
+    invariants: ["Normalized base pair density g_{2,d}^{base,k}≤1 w.r.t. m_k²", "No coverage, equal-length, or burst-size hypothesis required"]
+    source: "blueprint_phase2.md Steps 5–7"
+counterexamples:
+  - id: EX_W32A_DYADIC_CELLS
+    kind: point_process
+    definition: "On each dyadic numerator shell 2^k(K\\2K) use random-phase cells whose counts have matching Poisson means and second factorial moments, switching the third moment using the miss E_k at local center x/2^k of the unimodular adelic sublattice L_k=diag(1,2^(-k)){p∈L:n_c(p)∈2^k Z_2} (for k≥0; extended to k∈Z via diag(1,2)∈GL_2^+(R×Q_2) on GL_2^+(R×Q_2)/GL_2^+(Z[1/2]), idele det 1)."
+    properties: ["Repaired unimodular joint doubling symmetry R_2", "Exact conditional products", "Conditional third moments vary after chart miss (witness lattice (1/2,0),(1/100,2))", "No coverage claim"]
+  - id: EX_W35A_DYADIC_COVER
+    kind: point_process
+    definition: "OBJ_W35A_SHELL_JITTER for P={2} using THM_ADJACENT_JITTER (μ=2, m=4, g₂<1) or THM_W32A_JITTER (μ=1581/1000, m=1581/500, exact g₂=1) on shells 2^k(K\\2K) for k≥0."
+    properties: ["Exact dyadic R_{2^k} invariance", "Almost-sure unit-window coverage", "Finite intensity m=4 (g₂<1) or m=1581/500 (exact g₂=1)"]
+  - id: EX_W35A_SAT_STEP
+    kind: profinite_function
+    definition: "Family f₁(s)=1_{s≥c}, f_d(t)=1_{t≥dc} for d≥1, with c*∈(19/100,1/5) solving s₁(c*)=s₀(c*)²."
+    properties: ["Satisfies f_{ke}(t)=f_e(t/k) with equality for all k,e≥1", "1/s₀(c*)<5/3 (numerically ≈1.6032)", "Vanishes on (0,c*), so cannot arise from a g₂=1 point process without cluster repair"]
+  - id: EX_W35A_SAT_COSET
+    kind: profinite_function
+    definition: "Function f(t)=(1−C/t)_+ on (0,1] at C=1/8, verifying t(1−f(t))≥(t/d)(1−f(t/d)) for all d≥1."
+    properties: ["Satisfies all-coset R_{d,r} inequalities for every d≥1", "s₀=7/8−(3/8)ln2>3/5 and s₁=49/128>s₀²", "1/s₀<5/3 (crossing ≈1.6114)"]
+  - id: EX_W35A_ADELIC_LATTICE_ND
+    kind: point_process
+    definition: "For any integer n≥2, real m>0, and bounded measurable cross-section S⊂R^(n−1) of volume m (default [0,m^(1/(n−1)))^(n−1)), sample (g,c)∈(SL_n(R)×(Zhat^n)_prim)/SL_n(Z) from Haar and (w,n₀) from Haar on (R^n×Zhat)/Λ_{g,c} where Λ_{g,c}={(gv,c(v)):v∈Z^n}; take Φ={(z,n):((x,z),n)∈((w,n₀)+Λ_{g,c})∩(S×R×Zhat)}."
+    properties: ["A.s. simple and stationary on R×Zhat with intensity m dz dn", "Exact product pair measure α^(2)=m²(dz dn)^(⊗2) (g₂=1)", "Exact full rational dilation invariance R_d(Φ)=^d Φ for all d≥1", "Singular collinear α^(3) mass ≥(m/3^(n−1))²>0 (g₃=∞) for all n≥2", "E[(N([0,1)))₃]=∞ for n=2 and <∞ for all n≥3", "Strictly positive void probability Pr(Φ([−1/2,1/2]×Zhat)=0)>0 for every bounded S and finite m>0"]

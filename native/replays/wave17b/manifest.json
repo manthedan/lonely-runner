@@ -1,0 +1,37 @@
+{
+  "wave_id": "wave17b",
+  "source_origin": "2026-12-20-act-as-the-research-sub-094324de",
+  "claim_ids": [
+    "THM_W15A_WINDOW",
+    "THM_W15A_MULTISCALE",
+    "THM_W15A_CLEARANCE",
+    "THM_W15A_QUOTIENT_INVERSE",
+    "THM_W15A_AFFINE_MAJORITY",
+    "BARRIER_W15A_QUOTIENT_THRESHOLD",
+    "THM_W15A_OWNER_OVERLAP",
+    "THM_W15A_PACKING",
+    "THM_W15A_PACKING_ENERGY",
+    "BARRIER_W15A_OWNER_BSG",
+    "BARRIER_W15A_DIFFUSE_PACKING",
+    "THM_W15A_CAPPED_SURPLUS",
+    "THM_W14C_MEAN_INDEX",
+    "BARRIER_W14C_BRIDGE_SPLIT",
+    "THM_W14C_BASE_DEFORMATION",
+    "THM_W14C_EVASION",
+    "OPEN_W14C_UNIVERSAL_RUNG",
+    "BARRIER_W17B_POSITIVE_SURPLUS",
+    "THM_W17B_SIGNED_SURPLUS",
+    "THM_W17B_MESOSCOPIC_SHELL",
+    "BARRIER_W17B_MOMENT_LP",
+    "THM_W17B_SHIFTED_ENERGY",
+    "OPEN_W17B_GENERAL_ENERGY"
+  ],
+  "files": {
+    "blueprint.md": "2be67b6b5f5d6b05de60df1e3e291102da00cda3e20e991da0698e6a0d923f0d",
+    "blueprint_phase2.md": "5d5f5537343ea9c4af8a4d5f7c8afee892e414abdeb77f4f69e010430cf76e0d",
+    "delta_claims.jsonl": "588c8bb23938e78aa7b44d5e7da943d79a90e95ae8547ab3fa3c1d85a402edef",
+    "delta_objects.yaml": "0ee42bb5c014f32a739509305df639dadb73b29d1a88b70528e4078def7fbe02",
+    "reproduce.sh": "b77d6867d1d096a9bfcd5ccdf543b593bd6f37e388f08ee3b08eef325fc8edf9",
+    "verify_phase2.py": "0098303c455aeee6ca6cd7c59451d70a76bae1c616b8efdd36bce815c0a1594d"
+  }
+}

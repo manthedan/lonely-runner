@@ -1,0 +1,21 @@
+{
+  "wave_id": "wave12c",
+  "source_origin": "2026-12-20-act-as-the-research-sub-005c5858",
+  "claim_ids": [
+    "THM_W12C_ARC_FLAT",
+    "THM_W12C_WINDING_DUAL",
+    "BARRIER_W12C_RANK_ONE",
+    "THM_W12C_SCHUR_SIGNS",
+    "THM_W12C_CELL_CLEARANCE",
+    "BARRIER_W12C_GENERIC_TRUNCATION",
+    "BARRIER_W12C_SHARP_DEPTH",
+    "BARRIER_W12C_UNIFORM_SIGNS",
+    "THM_W12C_SIGN_TABLE"
+  ],
+  "files": {
+    "blueprint.md": "ef6ef6e91e2c11064a9d81e27043fd33802ed228bee59b996a20ef5494f378b9",
+    "delta_claims.jsonl": "ea0bc2b00fcd1a3e92a1f7fc47e5bf7ddf5f0fece86aa7dc5a6b1e4379a665df",
+    "delta_objects.yaml": "a5b2d79a7e8ee07589485d5b442a1fabfd4e101d5157fc04e8678fef93e0a6e6",
+    "reproduce.sh": "c6de4ce5ee329ba04ad81c20742c47cde050e996f18791afe7f2a4ceb882d243"
+  }
+}

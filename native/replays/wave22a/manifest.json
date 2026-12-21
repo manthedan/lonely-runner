@@ -1,0 +1,35 @@
+{
+  "wave_id": "wave22a",
+  "source_origin": "2026-12-20-act-as-the-research-sub-98b11f44",
+  "claim_ids": [
+    "THM_W19A_SCALE_TRANSFER",
+    "THM_W19A_RICH_WALK",
+    "THM_W19A_AFFINE_COUNT",
+    "THM_W19A_SHIFTED_CUBIC",
+    "THM_W19A_WEIGHTED_SHELL",
+    "BARRIER_W19A_ARITY_TEN",
+    "THM_W19A_PENCIL_ENERGY",
+    "THM_W19A_FOUR_SUPPORT",
+    "THM_W19A_SEPARATED_CORE",
+    "THM_W19A_GAP_SIEVE",
+    "THM_W19A_SHIFTED_GAP_MAJORITY",
+    "BARRIER_W19A_NEARCUBIC_BSG",
+    "THM_W20A_HARMONIC_CEILING",
+    "THM_W20A_BOTTOM_BLOCK",
+    "THM_W20A_R2_TABLE",
+    "THM_W20A_R1_TABLE",
+    "FALSE_W20A_BRIEF_R1_CRITERION",
+    "BARRIER_W20A_CRT_LIFT",
+    "BARRIER_W20A_WIDTH_PRUNE",
+    "OPEN_W20A_R2_ALL_K",
+    "THM_W22A_PRIME_SUBDIV",
+    "BARRIER_W22A_GRAM_GCD_CEILING",
+    "THM_W22A_PSI_SURVIVOR"
+  ],
+  "files": {
+    "blueprint.md": "1021ef9947f72ba6696b98cb0af3f334e56bea6f7349e112023bc7b23335f34a",
+    "delta_claims.jsonl": "46bf67f57e5305828ec2c86f4cea42b3da7f07a0b8b61b03fff7e93d11750bd8",
+    "delta_objects.yaml": "8aac0f5fa65092d15e936d4cb53b0c0ee7ad9bc0e948b0b82f51d343f3d5e286",
+    "reproduce.sh": "9c3a46057ba7b9db780a9cb34c1076ca2ecb65ab50e0062efe429f556b2e0e61"
+  }
+}

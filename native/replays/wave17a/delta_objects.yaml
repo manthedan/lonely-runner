@@ -1,0 +1,37 @@
+objects:
+  - id: OBJ_W17_DIFFERENCE_STAR
+    kind: proto_definition
+    symbol: "d=v−u, y=u+v, x=u"
+    definition: "For 1<u<v, u+v<3, take the Band 2 star centered at (d,b) with leaves (u,c),(v,c+b),(2u,2c),(2v,2c+2b),(u+v,2c+b) on primitive (b,c). Zero extend beyond the support."
+    invariants:
+      - "Every center-leaf pair is independent as linear forms. The two pairs of parallel leaves need no joint law."
+      - "For fixed d the last three leaf slopes in u are 2. For odd b and Haar c they land in even, even, odd residues respectively."
+    status: proved_unaudited
+    source: "Wave 17A blueprint.md Steps 10–16 and 31–33."
+  - id: OBJ_W17_ROUGH_RADIUS
+    kind: proto_definition
+    symbol: "R, D"
+    definition: "D is the integrated deficit 1−f on (3/2,2)×G. R is the essential supremum of (1/2−d)∏_{p|b}(1−1/p) over odd b and 0<d<1/2 with f(d,b)<1, or 0 for a null set."
+    invariants:
+      - "0≤R≤1/2. R=1/2 iff for every δ>0 there is a positive measure of nonsaturated points with d<δ and totient deficit below δ."
+    status: proved_unaudited
+    source: "Wave 17A blueprint.md Steps 31–37."
+counterexamples:
+  - id: EX_W17_ODD_HALF
+    kind: profinite_function
+    definition: "Wave 17A blueprint.md Steps 3–5. For 2<C<3 and 0<ε<min(1/2,C−2), overwrite the half profile on (0,2)×G (zero elsewhere) by 1 on (2−ε,2+ε)×(1+2G)."
+    properties:
+      - "Passes the forest laws, factors mod 2, mixed strip saturation on every slice. Has |S_1|=ε(1/2−μΩ)>0 for 0<η<1/4."
+      - "Mass 1+3ε/4, above the cap. Even conditional means do not approach 1."
+  - id: EX_W17_AVERAGE
+    kind: profinite_function
+    definition: "Wave 17A blueprint.md Steps 6–8. C=7/3, indicator of (0,C)×G minus open holes of radius 1/1000 at 3/20 and 17/20 on all residues, 3/10 on odds and 21/20,19/10 on evens."
+    properties:
+      - "Passes Band 0 and primitive Band 1 and 2 forests. Haar mean fails Band 1 and free HW on open regions. Odd mean fails free HW."
+      - "Both strip sides full for ε=1/100. Mass above 1."
+  - id: EX_W17_MOD4
+    kind: profinite_function
+    definition: "Wave 17A blueprint.md Step 9. On (0,7/3) take 1 except for zeros on even residues within 1/1000 of 17/20 and on nonzero residues mod 4 within 2/1000 of 17/10."
+    properties:
+      - "Passes Band 0 and all primitive Band 1 and 2 forest tests. The Haar mean has Band 0 sum 3/4 throughout the lower open interval."
+      - "Full strip for ε=1/100, above the mass cap."

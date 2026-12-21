@@ -1,0 +1,22 @@
+{
+  "wave_id": "wave12b",
+  "source_origin": "2026-12-20-act-as-the-research-sub-22e51e0e",
+  "claim_ids": [
+    "THM_W12B_COLLAPSE",
+    "THM_W12B_SHATTER_1347",
+    "THM_W12B_TABLE",
+    "BARRIER_W12B_PAIR",
+    "BARRIER_W12B_EXACT_1347",
+    "BARRIER_W12B_CONSEC",
+    "BARRIER_W12B_SUMFREE_INF",
+    "FALSE_W12B_INF_TIGHT",
+    "OPEN_W12B_HIGHER_DEGREE"
+  ],
+  "files": {
+    "blueprint.md": "c94e467424019a06dbf27cbff8c2c86879c1486d8d69d697a5d55ca088b05499",
+    "delta_claims.jsonl": "7fccdfa859f7ce93fbf6d8d33f443c6a4d375d5621c4c0c957eb3661026bef23",
+    "delta_objects.yaml": "efaeccda954ca397ec7b5e0021e3a166a57384a4c597504e5e82844bea0cfc8f",
+    "reproduce.sh": "5c0627bbebd057997f876e7124e53675987425b932555b46a0bd50c2a680c4ff",
+    "verify_w12b.py": "9e42dc9400746c0d4440639fba55199199b64b54de58546d90bf21446b2331e2"
+  }
+}

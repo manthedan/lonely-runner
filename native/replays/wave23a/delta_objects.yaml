@@ -1,0 +1,32 @@
+objects:
+  - id: OBJ_MULTISCALE_PRIME_PACK
+    kind: proto_definition
+    symbol: "D(Y,X;z,eps)"
+    definition: "For large n, eps > 0, h >= 1 (h <= n^{eps/2}), X = n/(4h), Y = X e^{-W} (W >= 1), z = (log n)^4, delta = 1/2, bins J_k = [t_k, t_k+1/2) (t_k = log z + k/2) with prime sets P_k, and 1 <= s <= s_max = floor(log n / (4 log log n)), set b_{s,k} = max(1, floor(eps log n / (4 s (t_k+1/2)))) and partition P_k into Q_{s,k} = ceil(|P_k|/b_{s,k}) blocks B_{s,k,j} of size <= b_{s,k}. D(Y,X;z,eps) = bigcup_{s=1}^{s_max} {lcm(bigcup_{i=1}^s B_{s,k_i,j_i}) : k_1<=...<=k_s, log Y - s/2 < sum t_{k_i} <= log X, 1<=j_i<=Q_{s,k_i}}."
+    invariants:
+      - "Every squarefree z-rough m in [Y, X] divides at least one d in D(Y,X;z,eps) (100% coverage, zero exceptions)."
+      - "Every d in D satisfies h*d <= n^{1+eps} for all sufficiently large n (since sum_{b=1}(t_{k_i}+1/2) <= log X + s/2 and sum_{b>=2} <= (eps/4) log n)."
+      - "|D(Y,X;z,eps)| = O_eps((W+1) n / (h log n)), via PNT on width-1/2 bins, exact Abel-Stieltjes bound A_k(U) <= (log U)^k/k!, and super-exponential convergence of sum_{s>=1} (W+s+c_1) 2^{s-1} e^{s/2} (16s/eps)^s / (s!(s-1)!)."
+    status: proved_unaudited
+    source: "Wave 23A blueprint.md, Steps 1.1-1.6"
+
+  - id: OBJ_EXP_SHELL_THRESH
+    kind: proto_definition
+    symbol: "S_*(A,J)"
+    definition: "Sharpened half-period dyadic shell: choose j uniformly in {0,...,J-1}, then t = 1/2 + x with x uniform on [0, a_j], a_j = 2^{-j}/(4A), for integers A, J >= 1 and radius r in {1/n, 1/(n+1)} (n >= 5)."
+    invariants:
+      - "Exact periodic excess bound: for alpha in {0, 1/2} and all T >= 0, integral_{alpha}^{alpha+T} (1_{||u|| <= r} - 2r) du <= r(1 - 2r)."
+      - "For any v <= A odd, v*a_0 <= 1/4 < 1/2 - r (n >= 5), so hit probability is 0; any odd v > A with v*a_j < 1/2 - r also has hit probability 0."
+      - "For every v > A (both odd v and even e >= 2^J A), the (1-2r) factor cancels identically to give average hit probability < 2r(1 + 2/J), 4x tighter than OBJ_COPRIME_SHELLS's 2r(1 + 8/J)."
+    status: proved_unaudited
+    source: "Wave 23A blueprint.md, Steps 2.1-2.2"
+
+counterexamples:
+  - id: EX_PRIME_FIBERS_PACK
+    kind: family
+    definition: "For fixed eps > 0 (e.g. eps = C + 3 >= 4), W >= 1, h <= n^{min(eps/2, 1-delta_0)}, X = n/(4h), Y = X e^{-W}, z = (log n)^4: take A_h = {h*d : d in D(Y,X;z,eps)} subset [1, n^{1+eps}] (and optionally multiply by dyadic blocks of z-smooth integers u in [U, 2U) up to T = exp(sqrt(log n)) with eps/2 reserved for the smooth LCM)."
+    properties:
+      - "S_1(h) = |A_h| = O_eps((W+1) n / (h log n)), strictly o(n/h) by a full 1/log n factor for fixed h and W."
+      - "S_1(hm) >= 1 for 100% of all z-rough squarefree m in [Y, X] (z = (log n)^4), far stronger than S_g(hm) >= 1/1000 on almost all m."
+      - "With dyadic z-smooth block-LCM padding up to T = exp(sqrt(log n)), S_1(hm) >= 1 holds for all but o(1) weight (in sum (log m)/m) of ALL positive integers m in [Y, X] (no roughness or squarefree hypothesis), while keeping S_1(h) = O_eps((W+1) n / (h log n)) and A_h subset [1, n^{1+eps}]."
+      - "Obstructs only the THM_PRIME_FIBERS Step 6->7 single-modulus deduction; does NOT claim p_n(V) < n^{-C-3} for V = V_odd U A_h."

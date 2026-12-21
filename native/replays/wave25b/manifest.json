@@ -1,0 +1,35 @@
+{
+  "wave_id": "wave25b",
+  "source_origin": "2026-12-20-act-as-the-research-sub-df5269dc",
+  "claim_ids": [
+    "THM_W21B_Q2_ALL_5_2",
+    "THM_W21B_TOWER_FULL_LEFT_5_2",
+    "BARRIER_W21B_TOWER_STRICT_DEFICIT",
+    "BARRIER_W21B_PARITY_HALF_LOSS",
+    "THM_W21B_Z2_ALL_9_4",
+    "THM_W21B_Q3_ALL_7_3",
+    "THM_W21B_Z3_LOCAL",
+    "BARRIER_W21B_PRIME_UNIT_TRANSLATION",
+    "THM_W21B_ALL_PRIME_POWERS_9_4",
+    "THM_W21B_SPARSE_PRODUCTS_9_4",
+    "BARRIER_W21B_SCALAR_UNIT_DENSITY",
+    "BARRIER_W21B_SIX_WINDOW_319_108",
+    "THM_W25B_SCALAR_DENSITY_BELOW_13_18",
+    "BARRIER_W25B_SCALAR_1D_CEILING",
+    "THM_W25B_Q6_EXTENDED_LOCAL_KILL",
+    "BARRIER_W25B_Q6_NONUNIT_D_STAR",
+    "THM_W25B_Q6_E14_MACRO_KILL",
+    "THM_W25B_Q6_LOCAL_12D_POLYTOPE",
+    "THM_W25B_Q6_MACRO_CONTINUOUS_E",
+    "BARRIER_W25B_Z2Z3_VERBATIM_LIFT",
+    "BARRIER_W25B_Q6_MIDRANGE_GAP"
+  ],
+  "files": {
+    "blueprint.md": "47ff4d08f17cd5130f37e69ba76fc4574ca3e0cce12bf9408c74a33eae75e4f6",
+    "blueprint_phase2.md": "cc1b2420ffcb88157506bf25ca1efe477167f421062e47dcdcda2596d6439ebd",
+    "delta_claims.jsonl": "6b5e8ff128daea613652f0ad06f87205c8242563b0b8a0c4b23dc4504d9195f8",
+    "delta_objects.yaml": "eec40022df3f6aeaef89e6cb783a8a73bfcec3ff423cddebce2dd316bb0ebd98",
+    "reproduce.sh": "a5b5abd379dec3578cce07a9c77d4c98a25660015347d49e82a57c007fb39446",
+    "verify_phase2.py": "8f7cc104af554454fe5cb354abd344c2cf17a075fe94c1436353628a17d379ff"
+  }
+}

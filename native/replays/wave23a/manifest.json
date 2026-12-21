@@ -1,0 +1,15 @@
+{
+  "wave_id": "wave23a",
+  "source_origin": "2026-12-20-act-as-the-research-sub-1d19a556",
+  "claim_ids": [
+    "BARRIER_PRIME_FIBERS_SINGLE_MOD",
+    "THM_COPRIME_EXP_SHELL",
+    "BARRIER_EFFECTIVE_COPRIME_SHELL"
+  ],
+  "files": {
+    "blueprint.md": "f44c6cbbb07304155644a992b471680b5ae454d0b3593e546e2623f508548a49",
+    "delta_claims.jsonl": "b3f006d4756f30e0677186dfef44abcae80eda4ae45222bcdda4d167bd42477c",
+    "delta_objects.yaml": "581edee2ea98522ad1ea2790b79e4fe54d3a44b82e3942337c0998d134cc93d3",
+    "reproduce.sh": "2f4ecc835598efa90cf7b87395f5241d90d846137c60aa7b55e4f0ea6538b056"
+  }
+}

@@ -1,0 +1,44 @@
+objects:
+  - id: OBJ_W28B_SPARSE_TESTS
+    kind: proto_definition
+    symbol: "S,U,rho_*,J,K"
+    definition: "S is a set of primes at least 5 with product of (1-1/p) at least 4/5. U avoids S, rho_* is the totient product outside S, J=(7/4,9/4), K=(2-5/24,2+5/24). Missing mass means the integral of 1-f over the indicated region."
+    invariants:
+      - "For each open subinterval of J, positive odd missing mass in U implies positive missing mass at arbitrarily small total totient loss."
+      - "For each open subinterval of K, positive odd missing mass implies positive missing mass at arbitrarily small loss outside S."
+    status: proved_unaudited
+    source: "Wave 28B blueprint.md Steps 1–2, 14"
+  - id: OBJ_W28B_COPRIME_CONTACT
+    kind: proto_definition
+    symbol: "M,u,B,R"
+    definition: "For a free odd denominator q in the central window, M is selected mass coprime to q normalized by n, u is the limiting totient ratio, z counts signed lifts, B=(z-1)_+ and R(v)=B(v)-1_{z(v/2)=0} modulo q."
+    invariants:
+      - "The signed fold is summed on coprime sign pairs, preserved by doubling."
+      - "Right negative terms with even source j at most D are charged to missing q-j, separately from the odd budget."
+    status: proved_unaudited
+    source: "Wave 28B blueprint.md Steps 3–7"
+  - id: OBJ_W28B_PAIRED_CONTACTS
+    kind: proto_definition
+    symbol: "U,r,a,b,A,L,R"
+    definition: "U avoids S, any set of odd primes with positive avoidance density r. On every open subinterval of J=(7/4,9/4), a positive odd omission density in U implies positive omissions at arbitrarily small totient loss. The right and capped left widths of odd U fullness about 2 are b and a. A=a/b."
+    invariants:
+      - "The right telescope retains B(2h) for even h in (D/2,D] by cancelling a_0(h) at h."
+      - "L and R are the two budget differences divided by bn. L is needed only when A<1."
+    status: proved_unaudited
+    source: "Wave 28B blueprint_phase2.md Steps 1–7"
+  - id: OBJ_W28B_SCALAR_PATHS
+    kind: proto_definition
+    symbol: "G_w(r,A)"
+    definition: "Integrate over odd cores x with measure dx/2 on (0,1). Use the chain of Step 7 with z_j in [0,1] and adjacent sums at least one. Replace each high-low product by the positive part of the sum of its scalar marginal probabilities minus one, with high probability r. G_w minimizes L+wR in this relaxation."
+    invariants:
+      - "State values 0,1-r,r,1 suffice for each chain minimum."
+      - "For 1/5<=A<=1/3 the two parity tails sum by a two-step additive recurrence."
+    status: proved_unaudited
+    source: "Wave 28B blueprint_phase2.md Steps 7–8 and 11–13"
+counterexamples:
+  - id: EX_W28B_MOD15_PATHS
+    kind: family
+    definition: "Take A=1/3, endpoint marks both 1 modulo 15. For each core cell and residue at k<12 minimize lexicographically (2l+3r,l,r) for the chain costs of Step 7 before budget subtraction. Set all remaining bits to one."
+    properties:
+      - "Both reduced signed budgets are strictly negative at density 8/15."
+      - "No full-frame or actual almost-cover conclusion."

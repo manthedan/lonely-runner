@@ -1,0 +1,32 @@
+{
+  "wave_id": "wave31a_fable",
+  "source_origin": "research-index@c9a78439",
+  "claim_ids": [
+    "THM_W31A_TOUCHING_TREE_ENGINE",
+    "THM_W31A_LSHIFT_EXACT_TABLE",
+    "THM_W31A_RANK_TWO_CEILING",
+    "THM_W31A_FOURIER_ISOLATION",
+    "BARRIER_W31A_SHIFT_INVARIANCE",
+    "FALSE_W31A_SLRC_DISTINCT",
+    "FALSE_W31A_HALF_LATTICE_HOLES",
+    "THM_W31A_ORIGIN_PEAK_CONE",
+    "THM_W31A_SHIFT_MOMENTS",
+    "OPEN_W31A_SHIFT_CONSTANT",
+    "THM_W31A_HALF_COSET_DICTIONARY",
+    "FALSE_W31A_CHARACTER_COSET_PRIMAL",
+    "FALSE_W31A_HALF_LRC",
+    "BARRIER_W31A_REFLECTION_SYMMETRY",
+    "THM_W31A_HALF_SURVIVAL",
+    "THM_W31A_TORSION_ORDER",
+    "OPEN_W31A_HALF_RANGE"
+  ],
+  "files": {
+    "blueprint.md": "d1a14c5a9f1df72b616fc5c703148f58964902bceef64816dfc158b9afee71d2",
+    "blueprint_phase2.md": "64294755e0649d770a0e321de4f4e0f93459d1c9e53e848c938d70335c2218a1",
+    "delta_claims.jsonl": "661a3c4a1a18674b0442c6c9fa34b6fda36e03684fe410b4de790861ffe9ef36",
+    "delta_objects.yaml": "e7b5a992f039bb97ce5bb63214ec2ab6160b513489f24f4af5c1d5b6e4a4c71f",
+    "reproduce.sh": "6797315ecaba2d439512bdfd8370ab894113c0b3c6e0ed45c4b5aedcb43e001a",
+    "verify.py": "c4b0dfb50454ef625318a4b27d340c6e57544e2719fd4f281e5fe91992bf0aa3",
+    "verify_phase2.py": "943d88e331fd4f15061002eddd7dcc43f07c1c314d81fbec3adc3a2e2239094a"
+  }
+}

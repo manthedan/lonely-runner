@@ -1,0 +1,20 @@
+{
+  "wave_id": "wave11d",
+  "source_origin": "2026-12-20-act-as-the-research-sub-359a8181",
+  "claim_ids": [
+    "THM_CONSEC_MOD_M_TWO_PTS",
+    "BARRIER_POLY_FOLDING_CN",
+    "BARRIER_TORIC_TUTTE_CHI",
+    "FALSE_TORIC_INVARIANT_LRC",
+    "THM_COMP_NERVE_EXACT",
+    "THM_Z2_K2_BOUNDARY",
+    "BARRIER_DM_EQUIV_TOPOLOGY"
+  ],
+  "files": {
+    "blueprint.md": "f9b705c5100900f4f0d20943eb77c2c324536df099c702366cae71a453e1e3fb",
+    "delta_claims.jsonl": "7fac4ef0fe0e237e1f008760869bf6bf821e2af01613f34ce68b5eabab7326e6",
+    "delta_objects.yaml": "0c4a6995951930800285e911f33b614029d00638f6ff3282b37dd2516ae3a7a6",
+    "reproduce.sh": "048c7d1091b9375d9db565840f4dcb118003aa80be42f5f5b38d106844b9f2bb",
+    "verify_wave11d.py": "37e85966f009ed7a5dcc3a95e29b369d941bfbf9c4c096586ef2a23178a2d0a3"
+  }
+}

@@ -1,0 +1,104 @@
+objects:
+  - id: OBJ_W21B_MOVING_INTERVAL_DUAL
+    kind: proto_definition
+    symbol: "D(s)"
+    definition: "Nonnegative combination of integrated star rows on real intervals, priced by forced-full fiber sets and exact negative parts of residual step functions, with moving translated endpoints affine in one scalar."
+    invariants:
+      - "The lower bound is affine between endpoint collisions, including for arbitrary measurable profiles."
+      - "For integral intercepts and slopes in {0,1,2}, the only interior collision parameter on [0,1] is 1/2."
+    status: audited
+    source: "Wave 21B blueprint.md Steps 12–17; AUDITED Wave 25B reproduce.sh."
+  - id: OBJ_W21B_TWO_SCALE_WINDOW
+    kind: proto_definition
+    symbol: "W(e)"
+    definition: "Q=2 sum over both parities on (0,2e), (1−e,1), (2−3e,2+e) for maximal odd left width e≤1/6."
+    invariants:
+      - "The complementary reflected integral gives 2M≥W+2−6e."
+      - "The local dual for even initial width a≤7e/8 gives W≥779e/128."
+    status: audited
+    source: "Wave 21B blueprint.md Steps 18–25; AUDITED Wave 25B reproduce.sh."
+  - id: OBJ_W21B_PHASE2_RESIDUE_ROWS
+    kind: proto_definition
+    symbol: "B_i, X_1, X_3"
+    definition: "On measurable 2-adic profiles retain B_i, the conditional doubling image mean on 2i+8ℤ₂, and X_r, the mass conditional on r mod 4 over (t−2e,t−e), after normalizing the missing odd boundary residue to 1 mod 4."
+    invariants:
+      - "Conditioning on i mod 4 sends the double to B_i. The fourth multiple lands in one half of the class of B_(2i mod 4)."
+      - "In the local regime the even x-star and mod-4 reflection give J[(e,2e)]+4X+2U≥2e−2a for a<e."
+    status: audited
+    source: "Wave 21B blueprint_phase2.md Steps 12–15,21–24; AUDITED Wave 25B."
+  - id: OBJ_W21B_UNIT_CENTER_AVERAGE
+    kind: proto_definition
+    symbol: "g, h, r_S"
+    definition: "Average over a product of p-adic factors p≥5 of unit mass r_S>0. Clip the mean g to h=1 where g≥r_S, retaining g elsewhere."
+    invariants:
+      - "Every h-deficit has a positive conditional measure of unit deficits."
+      - "Cancel a deficient center before averaging leaves of slopes ±1,±2. The resulting linear row holds already for g≥r_S h."
+    status: audited
+    source: "Wave 21B blueprint_phase3.md Steps 4–6,18–24; AUDITED Wave 25B."
+  - id: OBJ_W21B_SIX_WINDOW
+    kind: proto_definition
+    symbol: "W_6"
+    definition: "Six-residue three-window relaxation with residue-1 reflection, zero initial widths, limiting triples, suffix probes, unit left fullness and low and middle doubling."
+    invariants: ["Exact normalized infimum W_6/(6e)=319/108."]
+    status: audited
+    source: "Wave 21B blueprint_phase3.md Steps 30–35; AUDITED Wave 25B."
+  - id: OBJ_W25B_SCALAR_DEFICIT_MEASURE
+    kind: proto_definition
+    symbol: "S, mu, r_*"
+    definition: "Measure mu=|S| of unit-fiber deficits S={d in (1,2) : g_U(d)<1} in e-normalized coordinates, coupling the lower mass bound D>=r(1-mu) with the Band 1 x-star deficit bound A+U+X>=2/3+mu/6."
+    invariants:
+      - "Positive root of 12r^2-10r+1=0 is r_*=(5+sqrt(13))/12<13/18."
+      - "Strictly lowers Wave 21B's a=0 local scalar density threshold below 13/18."
+    status: proved_unaudited
+    source: "Wave 25B blueprint.md Steps 14–22."
+  - id: OBJ_W25B_Q6_BOUNDARY_WINDOW
+    kind: proto_definition
+    symbol: "W_6(a,s)"
+    definition: "Extension of OBJ_W21B_SIX_WINDOW at half-width resolution (n=2, 84 columns) adding exact integral doubling and exact Band 1 x-star rows at d->a_i+ and d->(e-s_i)- for each fiber i mod 6."
+    invariants:
+      - "At a=s=0, W_6/(6e)>=6074073/2000000>3 (true LP opt 82/27)."
+      - "Across all 64 slices s in {0,e/2}^6 at a=0, W_6/(6e)>=36111107/12000000>3."
+      - "Non-unit fibers {2,4} alone give >=1211111/400000>3 at a=s=0."
+    status: proved_unaudited
+    source: "Wave 25B blueprint.md Steps 23–26, reproduce.sh."
+  - id: OBJ_W25B_Q6_TRIMMED_POLYTOPE
+    kind: proto_definition
+    symbol: "P_6(a,s)"
+    definition: "Zero-enlargement trimmed linear polytope bounds derived from OBJ_W25B_Q6_BOUNDARY_WINDOW (local n=2, 4*a_i/e and 4*s_i/e penalties) and static macro Q=6 builders (n=8,16, n*a_i diff-star and 2n*a_i x-star penalties, zero moving R_i rows)."
+    invariants:
+      - "Local trimming f_j+f_{j+i}+f_{j-i}+4(a_i/e)>=1 holds for all a_i in [0,e] with no cap (trivial when a_i>=e/4)."
+      - "Macro trimming LHS+n*a_i>=1 (diff-star) and LHS+2n*a_i>=1 (x-star) hold for all a_i in [0,1/2] with no cap."
+      - "All 40 certificates (LOC0, LOC1, 4 E716, 4 E12, 15 ZERO4, 15 ZERO2) verified via oracle.verify_lp_dual_exact."
+    status: proved_unaudited
+    source: "Wave 25B blueprint_phase2.md Steps 3–16, verify_phase2.py."
+counterexamples:
+  - id: EX_W21B_SIX_WINDOW
+    kind: profinite_function
+    definition: "Wave 21B blueprint_phase3.md Steps 32–35. Use LOW,HIGH,MID in verify_phase3.py divided by 6 with the alternating dyadic replacement on the first low cell for residues 0 and 3."
+    properties:
+      - "Sharp restricted minimizer. The half extension has mass 1−5e/108 and permits an added right saturation patch."
+      - "Fails the actual Band 1 x-star with score 17/18. Not a Case 1 survivor."
+  - id: EX_W21B_PARITY_HALF_LOSS
+    kind: profinite_function
+    definition: "Wave 21B blueprint_phase2.md Steps 1–3. At C=5/2, take 1 throughout support except zero on I=(1/10,1/9) on odds and 2I on 0 mod 4."
+    properties:
+      - "Passes the primitive forest tests and unit saturation before projection. Mass is greater than 1."
+      - "On I the parity means give F_1(x)+F_0(2x)=1/2, the sharp minimum under F_1(x)+K(2x)≥1."
+  - id: EX_W25B_Q6_NONUNIT_OMISSION
+    kind: profinite_function
+    definition: "Wave 25B blueprint.md Step 26, reproduce.sh. Exact half-width Q=6 primal tables over denominators 6 and 12 showing W_6/(6e)=53/18 (d-stars on {1,5} only), 215/72 (s-stars on {0,1,3,5} only), and 17/6 (no a-stars)."
+    properties:
+      - "Proves that non-unit Band 1 x-stars i in {2,4} and a-stars are strictly required to cross W_6/(6e)=3."
+      - "Exact rational primal vectors verified against all LP rows in reproduce.sh."
+  - id: EX_W25B_Q6_HALF_E14
+    kind: profinite_function
+    definition: "Wave 25B blueprint.md Step 27, reproduce.sh. Exact Q=6 table at n=8, m=18, e=1/4 (t=7/4), entries in sixths summing to 288/288 (M=1)."
+    properties:
+      - "Passes every integrated cell row of Band 0, Free Band 2 (HW), reflected R_i, full unit strip, and d->0 difference/triple tests at H=9/4."
+      - "Fails Band 1 x-star at i=1, j=0 on the open rectangle (d,y) in (1/2,5/8)x(3/2,13/8) with score 2/3<1 (2y-d>19/8>9/4). Not a Case 1 survivor."
+  - id: EX_W25B_Z2Z3_PROFINITE_LOSS
+    kind: profinite_function
+    definition: "Wave 25B blueprint_phase2.md Steps 17–20, verify_phase2.py. Pair of Q=12 and Q=18 profiles on (0,C] (C=9/4 or 5/2) with holes inside I=(1/10,1/9), 2I, 3I only (full on (1/3,C])."
+    properties:
+      - "Both satisfy Band 0, all 8 Hunter-Worsley Band 2 spanning trees (rooted at full v_3=y-x>1), Band 1, and full unit strip."
+      - "Q=12 gives 6-coset doubling F_i(x)+F_{2i}(2x)=1/2<1 on I for all odd i in {1,3,5}; Q=18 gives F_1(x)+F_2(2x)+F_3(3x)=1/3<1 on I (charge factor 3x). Not Case 1 survivors (M>1)."

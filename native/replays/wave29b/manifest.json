@@ -1,0 +1,19 @@
+{
+  "wave_id": "wave29b",
+  "source_origin": "2026-12-20-act-as-the-research-sub-a069079d",
+  "claim_ids": [
+    "THM_W29B_CE_EXACT_FORM",
+    "BARRIER_W29B_RADIAL_ELLIPSOID",
+    "THM_W29B_FOURIER_SLICE_RANK",
+    "THM_W29B_ORDER_HIERARCHY",
+    "FALSE_W29B_RADIAL_OR_ORDER2_LRC",
+    "OPEN_W29B_NONPRODUCT_RESIDUAL"
+  ],
+  "files": {
+    "blueprint.md": "1ff453ae77a88b3f83533a3ffab6954b3787e04dc57e40c260cb28190f3e1775",
+    "delta_claims.jsonl": "989e4c5735740c3492ed4662bddca00651474ebf9ad5d0c1456f8dc59211aecf",
+    "delta_objects.yaml": "b6be42b083ab4dbf129a6e734645022a28c42335730bbb14deb1088a4d33d89d",
+    "reproduce.sh": "6c862d774d53c2d866eb3d698516776f2d362f1bf93b0372e56cff1029042079",
+    "verify.py": "93622f8bf5c14feeb3cb17c503a4c99ae086d378cd892ff0ff0c04d40f68b545"
+  }
+}

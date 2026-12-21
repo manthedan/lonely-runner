@@ -1,0 +1,24 @@
+{
+  "wave_id": "wave27b",
+  "source_origin": "2026-12-20-act-as-the-research-sub-ddb5139f",
+  "claim_ids": [
+    "FALSE_W26A_MOTZKIN_CUTOFF",
+    "THM_W26A_MOTZKIN_GAP_TABLE",
+    "BARRIER_W26A_CIND_FLOOR",
+    "OPEN_W26A_CIND_VALUE",
+    "THM_W26A_BALANCED_DIAGONAL",
+    "THM_W26A_BALANCE_STAIRCASE",
+    "THM_W27B_GX_ORBIT_LAWS",
+    "THM_W27B_VAL_LATTICE_RT_23",
+    "BARRIER_W27B_ZHAT_RT_TWO_THIRDS",
+    "BARRIER_W27B_NON_VAL_HORBIT",
+    "OPEN_W27B_NONINV_AND_MACRO"
+  ],
+  "files": {
+    "blueprint.md": "d14923c33b00b6b755d3b95daafc0aaaa102530eb9d7ed9afbbb3cc0b5bcf0c2",
+    "delta_claims.jsonl": "3cf0d0a310d650749698b28f20cb026f6c2edc275d56fe09961422174bf00f02",
+    "delta_objects.yaml": "8290d188abfdc408ff54c87ce7c5a189e1bec2f01bc1d167bf6a973eb7ea984d",
+    "reproduce.sh": "b9c3895f1126f5708d7a11ceec9085136dbac86794bd89c26dda3ea2ed0f300f",
+    "verify.py": "b59132aa6b218280163a998a367f65b7dbaa8092b45afcf8dbfcd6544bdc1bd9"
+  }
+}

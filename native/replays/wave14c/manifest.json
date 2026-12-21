@@ -1,0 +1,20 @@
+{
+  "wave_id": "wave14c",
+  "source_origin": "2026-12-20-act-as-the-research-sub-094324de/w14c",
+  "claim_ids": [
+    "THM_W14C_MEAN_INDEX",
+    "BARRIER_W14C_BRIDGE_SPLIT",
+    "THM_W14C_BASE_DEFORMATION",
+    "THM_W14C_EVASION",
+    "OPEN_W14C_UNIVERSAL_RUNG"
+  ],
+  "files": {
+    "blueprint_phase3.md": "27c5bd63edb4ded9389abde94e4432bfa290dab3b305fe440f2d6d2ec51fb227",
+    "delta_phase3_claims.jsonl": "87d3dc630beed9f12e4095ef5a0b2793924caeb65b95301c7b9a7fd2109aaf18",
+    "delta_phase3_objects.yaml": "7c132d1d20e7a6b98897114d18f822eeaff7bd75a0b32ba6ef1ad40621bf54d3",
+    "verify.py": "5d983857f767b3425db68d04e6f16583998f15797ba0329e16b4449631980ee7",
+    "verify_phase2.py": "aa9d6d23c61350b4b2c98954ecbeb1d079e992fc859c4bcc9f11a0dcaf6178aa",
+    "verify_phase3.py": "302dcf6df4a95f964a55dcaf3f0f110fe2a1d689aa7df231eee5e708eb28d408"
+  },
+  "notes": "Wave 14C Phase 3 (built on Wave 11B)"
+}

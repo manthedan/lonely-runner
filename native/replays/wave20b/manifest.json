@@ -1,0 +1,22 @@
+{
+  "wave_id": "wave20b",
+  "source_origin": "2026-12-20-act-as-the-research-sub-c2fa5561",
+  "claim_ids": [
+    "THM_W20B_C2_EXACT_CEILING",
+    "THM_W20B_DEG3_COLLAPSE_AND_SA",
+    "THM_W20B_DEG4_EXCH_KILL",
+    "BARRIER_W20B_DEGD_GIRTH_INF",
+    "THM_W20B_1D_LOWER_BARRIER",
+    "THM_W20B_POISSON_IFF_LOWER",
+    "BARRIER_W20B_SIGNFREE_DEG2",
+    "THM_W20B_SCHUR_BYPASS_K3_K5",
+    "OPEN_W20B_HIGHER_DEGREE_RESIDUAL"
+  ],
+  "files": {
+    "blueprint.md": "847eff0e1c7ba33adacd4481a8decd462464df31d912fee30628004f623b3cdd",
+    "delta_claims.jsonl": "54f7a53b97272de0e315bdc9fc9c517f98887517581fd2771d9f00a5f89202d1",
+    "delta_objects.yaml": "b5e3cafbeea723bdb39134cf387c57e8c22918307df8259bdd1bcb945c39e870",
+    "reproduce.sh": "f27a6d9c272d26e8d44e5362da6ec149a010b6f2cd74bc9d6ac6a6ed3558dc0b",
+    "verify_w20b.py": "b7cdeee3bc5e0bdc6759a312741ce953b769b797301da8661e12f2a9939b186f"
+  }
+}

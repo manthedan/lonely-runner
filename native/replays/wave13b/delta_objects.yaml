@@ -1,0 +1,22 @@
+# Wave 11B delta cards (append to native/objects.yaml sections of the same name)
+# Schema: id -> {kind, symbol, definition, invariants, status, source}
+
+objects:
+  - id: OBJ_CARRY_SUBSHIFT
+    kind: proto_definition
+    symbol: "Y_V(q,p;a,m), Lambda_w(V), w*(V)"
+    definition: "Carry subshift Y_V(q,p;a,m) = {e in {a..a+m-1}^Z : (e_n + ... + e_{n+v-1}) mod q in [p, q-p] for all n and all v in V} (integers q >= 2p >= 2, m >= 1); theta(n) = (e_0 + ... + e_{n-1})/q is a (q,p)-circular colouring of G(Z,V) with unit-increment jitter (m-1)/q. Jitter profile Lambda_w(V) = sup{d : some theta: Z -> R has all unit increments in one interval of length w and ||theta(n+v) - theta(n)|| >= d for all n, v in V}. Critical jitter w*(V) = inf{w : Lambda_w(V) >= 1/(k+1)}. LRC instance Y_V = union_a Y_V(k+1,1;a,2)."
+    invariants: ["Lambda_0 = L(V), Lambda_1 = 1/chi_c(G(Z,V)), Lambda_w nondecreasing in w", "Plateau: Lambda_w(V) <= max(L(V), w/2), so Lambda_w(V) = L(V) for 0 <= w < 2L(V); finite window {0..2H-1} suffices", "Rot(Y_V(q,p;a,m)) = q*G_a for m <= 2p, G_a = lonely set at level p/q inside [a/q, (a+m-1)/q]", "Trichotomy for 2 <= m <= 2p: Y empty / finite (periodic, period <= H) / h_top > 0 iff G_a empty / finite / contains an interval", "LRC(V) iff Y_V nonempty; L(V) = 1/(k+1) iff Y_V finite; L(V) > 1/(k+1) iff h_top(Y_V) > 0", "w*(V) in {0} cup [2/(k+1), k/(k+1)]; greedy gives w* <= k/(k+1); LRC(V) iff w*(V) = 0", "Sharp: for {1,3,4,7}, Lambda_{2d} = d at d in {1/4, 2/9, 3/14, 3/13}"]
+    status: proved_unaudited
+    source: "Wave 11B (wave11b_fable/blueprint.md, verify.py C1-C4)"
+
+counterexamples:
+  - id: EX_JITTER_THRESHOLD_1347
+    kind: finite_family
+    definition: "V = {1,3,4,7} with periodic unit-increment words: [1,3,3,3] mod 4 (d=1/4), [6,4,5,5,2,4,5,5] mod 9 (d=2/9), [9,6,8,8,3,6,8,8] mod 14 (d=3/14), [9,6,7,7,3,6,7,7] mod 13 (d=3/13), [3,9,3,3] mod 12 (d=1/4)."
+    properties: ["Each is a (q,p)-circular colouring of G(Z,V) with clearance d = p/q > L(V) = 1/5", "Increments lie in 2p+1 consecutive residues: jitter exactly 2d", "With 2p consecutive residues the subshift is empty for every a", "Each word jumps one forbidden band (speed 3 or 4), so its gap index is not constant", "Shows the jitter hypothesis w < 2d of THM_W11B_JITTER_PLATEAU is sharp"]
+
+  - id: EX_W13B_SLOW_RAMP
+    kind: finite_family
+    definition: "V = {2,3,6,8,10} (L = 2/9, even valuations 1 and 3) with the period-16 proper 4-colouring increment word [2,0,1,0,2,1,2,3,2,0,3,0,2,3,2,1] mod 4; and V = {2,5,6,7,8,10} (L = 1/6) with a period-28 proper 5-colouring."
+    properties: ["Circular clearance 1/4 (resp. 1/5) exists, so 1/chi_c > L", "Y_V(8,2;a,6) and Y_V(12,3;a,9) are empty for every a: clearance 1/4 is impossible at every jitter <= 7/12", "Y_V(12,3;a,10) is nonempty: clearance 1/4 at jitter 3/4", "Minimal grid jitter is exactly 3d on grids 4, 8, 12 (first set) and 5, 10 (second set)", "Kills Lambda_w = min(w/2, 1/chi_c): the ramp above the plateau need not have slope 1/2", "No admissible flip time has level above L (mixed 2-adic valuations)"]

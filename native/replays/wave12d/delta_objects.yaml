@@ -1,0 +1,58 @@
+objects:
+  - id: OBJ_ONE_SIDED_CUTOFF_CERT
+    kind: proto_definition
+    symbol: "T_p(V; mu, m)"
+    definition: "For finite V subset Z_{>0} (|V|=n>=2), mu=2c>0, D=mu/n, p in (0,1/2] with D(1+p)<1, and common cutoff lam>=0 with A_v=min(D/v,lam), m=sum_{v in V} v A_v in [0,mu]: T_p(V; mu, m) = (mu - m) + sum_{v!=u in V} sum_{0<=i<v, 0<=j<=u, j/u>i/v} |S_{D/v,D/u}(j/u-i/v) cap [0,A_v]|, where S_{a,b}(d) = {z in [0,a] : -z<=r, pz-b<=r<=pz}, r = d - (a+b)/2."
+    status: proved_unaudited
+    invariants:
+      - "T_p(V; mu, m) < 1 implies |U_{mu/2}(V)| >= p*sigma^2 / (2*p*sigma + mu + 2*mu^2) > 0 for sigma = 1 - T_p (Corollary A2)"
+      - "Scale-invariant: T_p(gV; mu, m) = T_p(V; mu, m) for all g in Z_{>0}"
+      - "Pairing inequality already Lean-verified for all lam in R in formalize-coprime-clearance Cover.lean:pairing"
+    source: "Wave 8C Target A (Lemma A2.0, Cor A2) audited in Wave 12D against formalize-coprime-clearance Cover.lean"
+
+counterexamples:
+  - id: EX_FREE_CUTOFF_KILL
+    kind: finite_set
+    definition: "V = {27, 60, 72, 160, 192, 270, 720} (n=7, 2-3-5-smooth S=11 ratio graph) evaluated at mu = 14/11 + 1/100000 = 1400011/1100000 (c approx 0.63637)."
+    properties:
+      - "10 of 21 unordered pairs satisfy (v+u)/gcd(v,u) = 11 with sum 2/(v1*u1) = 49/45"
+      - "Exact Fraction interval branch-and-bound proves T_p(V; mu, m) > 103/100 for ALL real (p, m) in (0, 1/2] x (0, mu] (and > 1 even with strict 0<=j<u)"
+      - "Easy LRC instance: exact L(V) = 5/11 (true c = 35/11 approx 3.1818)"
+
+  - id: EX_N7_130
+    kind: finite_set
+    definition: "V = {9, 20, 24, 35, 42, 90, 108} (n=7, 2-3-5-7-smooth S=11 ratio graph) evaluated at mu = 13/10 (c = 0.65)."
+    properties:
+      - "Exact Fraction interval branch-and-bound proves T_p(V; 13/10, m) > 1 for ALL real (p, m) in (0, 1/2] x (0, 13/10] (also strict 0<=j<u)"
+      - "Directly refutes Wave 8C Conjecture A (c = 0.65 for all finite V with n >= 2)"
+      - "Easy LRC instance: exact L(V) = 5/11 (true c = 35/11 approx 3.1818)"
+
+  - id: EX_N6_140
+    kind: finite_set
+    definition: "V = {16, 20, 25, 56, 70, 160} (n=6, S=9 ratio graph) evaluated at mu = 7/5 (c = 0.70); companions EX_N6_135 = {7,16,20,25,56,70} at mu = 27/20, EX_N7_140 = {9,11,21,24,49,81,189} at mu = 7/5, EX_N10_145 = {5,8,9,10,18,19,33,65,117,143} at mu = 29/20."
+    properties:
+      - "Exact Fraction interval branch-and-bound proves T_p(V; 7/5, m) > 1 for ALL real (p, m) in (0, 1/2] x (0, 7/5]"
+      - "Directly refutes Wave 8C Theorem A4(c) expectation that free-cutoff T_p clears c = 0.70 on all finite V"
+      - "Easy LRC instance: exact L(V) = 4/9 (true c = 8/3 approx 2.6667)"
+
+  - id: EX_PAIR_1_2
+    kind: finite_set
+    definition: "V = {1, 2} (n=2) evaluated at any mu > 4/3 (c > 2/3)."
+    properties:
+      - "Exact L(V) = 1/3 = (2/3)/2, so U_{mu/2}(V) = empty for all mu > 4/3"
+      - "By Corollary A2 (and direct 3-line check), T_p({1,2}; mu, m) >= 1 for ALL mu > 4/3 and ALL admissible (p, m)"
+
+  - id: EX_CUBE_13
+    kind: finite_set
+    definition: "V = {72, 84, 162, 189, 240, 280, 540, 630} (primitive form of 3-cube {3,10} x {4,9} x {6,7}, n=8, S=13)."
+    properties:
+      - "Near-miss at mu = 5/4 (c = 0.625): exact T_{1/20}(V; 5/4, 7/8) approx 0.992978; at mu = 16/13 + 1/10000: T_{1/10}(V; mu, 0.7*mu) approx 0.994316"
+      - "Easy LRC instance: exact L(V) = 6/13 (true c = 48/13 approx 3.6923)"
+
+  - id: EX_FREE_CUTOFF_LARGE_N
+    kind: family
+    definition: "For primes M > 400 (n=299*M, N=200*M, mu=299/200=1.495, D=1/(200*M)): V_M = A_M U B_M with A_M = [140*M, 280*M) cap Z (|A_M|=140*M, L_A=7/10) and B_M consisting of 159*M distinct primes in [(200*M)^4, 2*(200*M)^4] (159 in each residue class 400k+1 mod 400M coprime to M, plus 159 extra primes, by Dirichlet)."
+    properties:
+      - "Uniformly as M -> inf, {D*u_j/2} equidistributes on [0,1) to error O(1/M), making A_M x B_M -> m_B*m_A(lam) and B_M x B_M -> (1+2p)/(2(1+p))*m_B^2 uniformly over ALL real p in (0, 1/2] and lam"
+      - "Uses ONLY k=1 coprime pairs in A_M x A_M (6/pi^2 > 6079/10000, no sigma_{-1} needed); cnt=1 on 100% of pairs involving B_M (v/u <= 2) and A_M x A_M"
+      - "Exact integer-scaled branch-and-bound proves liminf_{M->inf} inf_{p in (0,1/2], m in (0,299/200]} T_p(V_M; 299/200, m) > 1.000002 (243 boxes; regime m<=159/200 gives 81281/80000 = 1.0160125)"

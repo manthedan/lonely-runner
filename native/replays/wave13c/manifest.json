@@ -1,0 +1,28 @@
+{
+  "wave_id": "wave13c",
+  "source_origin": "2026-12-20-act-as-the-research-sub-af80b6aa",
+  "claim_ids": [
+    "THM_CHI3_PERIOD_MULTIPLIER",
+    "THM_CHI3_IMPLIES_ONE_THIRD",
+    "THM_CHI3_FULL_LIFTS",
+    "THM_W12C_ARC_FLAT",
+    "THM_W12C_WINDING_DUAL",
+    "BARRIER_W12C_RANK_ONE",
+    "THM_W12C_SCHUR_SIGNS",
+    "THM_W12C_CELL_CLEARANCE",
+    "BARRIER_W12C_GENERIC_TRUNCATION",
+    "BARRIER_W12C_SHARP_DEPTH",
+    "BARRIER_W12C_UNIFORM_SIGNS",
+    "THM_W12C_SIGN_TABLE",
+    "THM_W13C_CHAMBER_REDUCTION",
+    "THM_W13C_LPLUS_LOW_ARITY",
+    "BARRIER_W13C_LOCAL_ARITY",
+    "BARRIER_W13C_LINF_DEPTH"
+  ],
+  "files": {
+    "blueprint.md": "d90bda4dbec10baf7880e190bd88ca46886e3fd1944d85bd2d81cd5447dd38c7",
+    "delta_claims.jsonl": "7109783d22fab1cbf172802cb6f2d683c831b1622babd623ab1b82ce0ddd125c",
+    "delta_objects.yaml": "b4a08731621fc2004c51c7bfeb9abd9b6aa509daca9eaae4ff2ab0268b3b6b0c",
+    "reproduce.sh": "f1b6f8ba5ef5822b1e252bb7aba925bc452eae663975f897ee2ee1cd0aabad47"
+  }
+}

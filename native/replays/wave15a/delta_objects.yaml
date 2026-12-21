@@ -1,0 +1,41 @@
+objects:
+  - id: OBJ_W15A_AUDITED_OWNER
+    kind: proto_definition
+    symbol: "B_T, B₃ at D=1003/(500n)"
+    definition: "B_T=D² times the number of ordered distinct pairs with H=max(v,u)/gcd(v,u)≤T/D. Write R=(i+D/2)/v, I_u=1 if [R−sD,R] lies in a closed radius-D/2 u-hit interval and f_u=(1−su)_+. B₃=D³ times the sum over ordered distinct v,u,w of v times the integral on [0,1/v] of [D^(−2) average_{i mod v} I_u I_w−f_u f_w]_+."
+    invariants:
+      - "B_T=(nD)² oracle.exact_B_T(V,T/D). The audited cutoff at this radius is T=10^10."
+      - "Use closed containment for this statistic even when employing strict later edges in the owner proof."
+    status: audited
+    source: "Wave 7B a0b0a711 notation and Wave 8D 1756b6b3 audit_report.md §2, transcribed in Wave 15A blueprint_phase2.md Steps 1–2."
+  - id: OBJ_W15A_PACKING
+    kind: proto_definition
+    symbol: "Π₂(V), Π₃(V)"
+    definition: "K=10^9. Maximize total nonnegative weight on unordered pairs of reduced height H≤Kn with weights ≤1/H and each vertex load ≤1. Separately maximize total nonnegative weight on unordered triples admitting a primitive relation with all entries nonzero and least such sup height h≤Kn, weights ≤1/h, each unordered pair load ≤1."
+    invariants:
+      - "Removing the saturated vertices of an optimal pair packing leaves each eligible pair at full weight."
+      - "The triple capacity is imposed on all three pairs simultaneously."
+    status: proved_unaudited
+    source: "Wave 15A blueprint_phase2.md Steps 17–18, 26–32."
+  - id: OBJ_W15A_TRIMMED_CUBIC
+    kind: proto_definition
+    symbol: "X, C₅(X)"
+    definition: "Trim a common time length ℓ from the right of each hit interval, removing intervals shorter than ℓ. Recenter the remaining intervals by the common shift ℓ/2. For the resulting hit count X use C₅(X)=X(X−1) min((X−2)_+,5)."
+    invariants:
+      - "12·1_{X>0}≤12X−5X(X−1)+C₅(X)."
+      - "Scoring each active ordered triple by min(1,5/(X−2)) gives total C₅(X) and at most 5 per ordered pair in fixed positions."
+    status: proved_unaudited
+    source: "Wave 15A blueprint_phase2.md Steps 20–27. Capped factorial moments also appear in short-relations/moments.md."
+counterexamples:
+  - id: EX_W15A_MANY_BLOCKS
+    kind: family
+    definition: "Wave 15A blueprint_phase2.md Steps 9–16. Use Phase 1 Step 4 compressed divisor cover with U(n)=n. Split remaining labels evenly across floor(sqrt(log₂ n)) consecutive blocks starting at n^14+j n³+j² n⁶+1, j starting at 1."
+    properties:
+      - "Satisfies prime and quotient fiber lower laws at g=1, has audited B_T=o(1) but B₃→∞ even from distinct winning centers after any o(n) deletions."
+      - "Additive energy o(n³), Π₂=o(n), Π₃=o(n²). No positive-density small-doubling subset. Constant positive avoidance at 1003/(1000n)."
+  - id: EX_W15A_QUADRATIC
+    kind: family
+    definition: "Wave 15A blueprint_phase2.md Steps 37–42. For primes p≡1 mod 4 take n=p−1 and speeds i(i+p), 1≤i≤n."
+    properties:
+      - "Π₃≫n² even with all three pair capacities, Π₂=o(n), B_T=o(1), liminf B₃>1/1000, S_1(h)≥floor(n/h)."
+      - "Energy n^(2+o(1)), o(n) labels per dilated interval of length n^α for fixed 1≤α<2. A nonsquare modulo p gives clearance ≥2/p."

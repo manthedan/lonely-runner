@@ -1,0 +1,17 @@
+{
+  "wave_id": "wave34b",
+  "source_origin": "2026-12-21-act-as-the-research-sub-5020d0aa",
+  "claim_ids": [
+    "BARRIER_W34B_PARITY",
+    "THM_W34B_BINARY_LIFTS",
+    "THM_W34B_MOD6_PRESSURE",
+    "OPEN_W34B_HIGH_CELLS"
+  ],
+  "files": {
+    "blueprint.md": "2cbb02d75b37e5bcdab0f101d0648310958cdde73f07d8000b76d1a17de1701b",
+    "delta_claims.jsonl": "dbd91d2264185ae5ae908b0f5265ee50807ee17a0d82cc105be67b285f88bbf1",
+    "delta_objects.yaml": "17a9ef6c2ef4412eaf2d5462e4f6b45362fd572e22b6782f23f5e8348c714f81",
+    "reproduce.sh": "8d893d005971fd445f3a91924daa397128495938b158ef900e08ab50ebce9732",
+    "verify.py": "1b430d0687921fb5edb200529ebc0165080e277710c04544c0ccf5fa84451516"
+  }
+}

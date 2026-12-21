@@ -1,0 +1,136 @@
+objects:
+  - id: OBJ_W11A_COSINE
+    kind: core_invariant
+    symbol: "M(V), D(V)"
+    definition: "For Phi(x)=cos(2 pi x), M=min_probability_nu max_v int Phi(vt) dnu over T excluding 0. D restricts to a single atom."
+    invariants: ["M<=D=cos(2 pi L)", "M=max over probability weights a on V of min_{[-1,1]} sum a_v T_v"]
+    status: core
+    source: "Wave 11A blueprint.md 0.3, 1.3 + Wave 11E Audit (PASS)"
+  - id: OBJ_W11A_POOL
+    kind: proto_definition
+    symbol: "X, Sigma, sigma, C, R"
+    definition: "X is the proper q-letter shift, Sigma the circular shift at separation 1/q. Round before pooling. For a stationary letter process sigma_hat(n)=(q Pr[f(n)=f(0)]-1)/(q-1). C minimizes the maximum cosine moment on V after deleting DC and renormalizing. R maximizes sum p_a^2 of letter proportions over simple cycles of the legal H-word graph."
+    invariants: ["M<=C=-R/(1-R)", "Every stationary pool before DC deletion is a weak limit of finite mixtures of periodic pools"]
+    status: audited
+    source: "Wave 11A blueprint.md 1.1-1.2 + Wave 11E Audit (PASS)"
+  - id: OBJ_W11A_SQUARE
+    kind: proto_definition
+    symbol: "K_uv, flat"
+    definition: "For q-letter f, d_v(i) in [1,q-1] is the positive residue of f(i+v)-f(i). K_uv(i)=(d_u(i)+d_v(i+u)-d_v(i)-d_u(i+v))/q. For circular f use positive real lifts and denominator 1. Flat means all defined K vanish."
+    invariants: ["K in {-1,0,1}", "For normalized speeds flat feasibility on 0..4H is equivalent to a linear witness"]
+    status: audited
+    source: "Wave 11A blueprint.md 2.1-2.3 + Wave 11E Audit (PASS)"
+  - id: OBJ_W11A_COST
+    kind: proto_definition
+    symbol: "beta(V,q)"
+    definition: "Minimum stationary expectation of sum_{u<v in V} K_uv(0)^2 on the nonempty proper q-letter shift."
+    invariants: ["Minimum cycle mean on legal 2H-word graph", "For gcd V=1, beta=0 or beta>=1/(4H+1)"]
+    status: audited
+    source: "Wave 11A blueprint.md 2.4 + Wave 11E Audit (PASS)"
+  - id: OBJ_W11A_CONTACT
+    kind: proto_definition
+    symbol: "A(name)"
+    definition: "Last coordinate of the root of the Chebyshev contact system in Wave 11A blueprint.md 3.3 in the sup box centered at Wave 11A certificates/name.json z/10^82 with radius 10^-44. The same file fixes active speeds, contacts, reduction h and endpoint flag. Note: certificates/EX_SQRT_GRIDS_4x4.json certifies EX_W11A_SQRT15, not 24246bd EX_SQRT_GRIDS_4x4."
+    invariants: ["Unique algebraic root in each supplied box", "Primal and dual optimality checked using integer interval arithmetic"]
+    status: audited
+    source: "Wave 11A blueprint.md 3.3-3.5 + Wave 11E Audit (PASS-WITH-MINOR-FIX)"
+  - id: OBJ_W11A_FOLD
+    kind: proto_definition
+    symbol: "R_{p,V}"
+    definition: "p odd prime not dividing any speed, h=(p-1)/2, b=floor((p-1)/q). Reduce product over distinct z=v^(-2) mod p and 1<=j<=b of (X-z j^2) modulo X^h-1 in F_p[X]."
+    invariants: ["Multiplication rank equals number of witness pairs", "Degree before reduction strictly below 2h"]
+    status: audited
+    source: "Wave 11A blueprint.md 4.1-4.2 + Wave 11E Audit (PASS)"
+  - id: OBJ_W11A_DOUBLE
+    kind: proto_definition
+    symbol: "U_M, ell, c, m"
+    definition: "For odd M with 2q<M<=3q, U_M is the unit group modulo signs, h=|U_M|, ell=ord_{U_M}(2), c=h/ell. Each distinct unit speed class contributes an edge {x,2x} with x its inverse. m counts these classes."
+    invariants: ["Worst-case survivor count h-min(h,2m,m+c floor(ell/2)) when M divides no speed"]
+    status: audited
+    source: "Wave 11A blueprint.md 4.3-4.4 + Wave 11E Audit (PASS)"
+  - id: OBJ_W11A_NERVE
+    kind: proto_definition
+    symbol: "omega"
+    definition: "On the nerve of individual open bad arcs at 1/q (q>=3), assign an oriented edge the unique integer shift making the second chosen center lift overlap the first."
+    invariants: ["Cocycle class independent of center lifts", "Class zero iff a lonely point exists"]
+    status: audited
+    source: "Wave 11A blueprint.md 5.1 + Wave 11E Audit (PASS)"
+  - id: OBJ_W11A_GUARD
+    kind: proto_definition
+    symbol: "J_v(x)"
+    definition: "For based maps of degrees V satisfying F(t+1/q)=F(t)+V/q and optionally F(-t)=-F(t), J_v(x)={j mod q: ||x+jv/q||<1/q}. An anchor is v divisible by q."
+    invariants: ["Avoidance is equivalent to guarding all indices at every point of the lifted fundamental path"]
+    status: audited
+    source: "Wave 11A blueprint.md 5.2-5.5 + Wave 11E Audit (PASS)"
+  - id: OBJ_W11A_EDGE_SPECTRUM
+    kind: proto_definition
+    symbol: "S, tau, B, a"
+    definition: "Matrix spectral law S of stationary normalized positive edge lifts, tau=tr S, B=dS/dtau, a_v(t)=exp(2 pi i v t)-1."
+    invariants: ["Square cost integral equals integral of ||a||^2 tr B - a* B a against tau", "Zero iff B has range in span(a) off 0 for normalized V"]
+    status: audited
+    source: "Wave 11A blueprint.md 2.8 + Wave 11E Audit (PASS)"
+  - id: OBJ_W11A_BRANCH
+    kind: proto_definition
+    symbol: "[B], Gamma_uv"
+    definition: "On 0..4H, x_i in [0,1) represents f. B(i,j)=1[x_j<x_i]. Take its class modulo integral vertex gradients. Gamma_uv adds u modulo u+v using -v on wraps."
+    invariants: ["Continuous proper path-component invariant", "For gcd V=1 recovered by dB and k-1 periods B(Gamma_uv) at the least u"]
+    status: audited
+    source: "Wave 11A blueprint_phase2.md 3-8 + Wave 11E Phase 2 Audit (PASS)"
+  - id: OBJ_W11A_SECTOR
+    kind: proto_definition
+    symbol: "S, admissible C"
+    definition: "Closed integer C is admissible when (u+v)/q-u <= gcd(u,v) C(Gamma_uv) <= v-(u+v)/q for all u<v. S contains floor(tV) for 0<=t<1 of separation >=1/q."
+    invariants: ["Flat components have classes [-pi b] for b in S", "pi b(i,i+v)=b_v"]
+    status: audited
+    source: "Wave 11A blueprint_phase2.md 9-10 + Wave 11E Phase 2 Audit (PASS)"
+  - id: OBJ_W11A_SLIP
+    kind: proto_definition
+    symbol: "J, D(f), D_b"
+    definition: "J is the signed change of floor of each edge difference along continued real vertex lifts. D counts minimum edge-time collisions on a continuous deformation to flat proper. D_b restricts the final sector to b."
+    invariants: ["J attainable iff dJ=dB and B-J passes the pair tests", "D_b is the maximum absolute winding discrepancy summed over edge-disjoint cycles"]
+    status: audited
+    source: "Wave 11A blueprint_phase2.md 11-14 + Wave 11E Phase 2 Audit (PASS)"
+  - id: OBJ_W11A_PROTECT
+    kind: proto_definition
+    symbol: "P, distinct-edge collision cost"
+    definition: "A protected edge must retain separation >=1/q throughout a deformation to flat proper. The distinct-edge cost minimizes the number of edges ever colliding."
+    invariants: ["P protectable iff B+pi b has zero integral on every P-cycle for some b in S", "Distinct-edge cost is the smallest number of edges that must be left unprotected"]
+    status: audited
+    source: "Wave 11A blueprint_phase2.md 11-12 + Wave 11E Phase 2 Audit (PASS)"
+counterexamples:
+  - id: EX_W11A_CORNER
+    kind: family
+    definition: "k>=3, q=k+1, V={3} union {1+jq:0<=j<=k-2}, f(i)=i/q mod 1 except f(0)=2/q."
+    properties: ["Sharp minimum nonzero square energy k-1", "Both repair costs equal 1"]
+  - id: EX_W11A_FILL
+    kind: finite_set
+    definition: "V={1,4,5}, q=4, word 121023021013032021013 divided by 4."
+    properties: ["Minimum integral curvature filling cost 7", "Minimum admissible filling cost 8"]
+  - id: EX_W11A_PERIODS
+    kind: finite_set
+    definition: "V=[5], q=6, first 21 letters of periodic 031542 and 013524 divided by 6."
+    properties: ["Identical signed curvature", "Total collision minima 19 and 16"]
+  - id: EX_W11A_SEVEN
+    kind: family
+    definition: "r>=1, H=4r+1, 1<=s<=r, V={1,2,H}, a=H-2s-1. Start at 0 and repeat four times the increments 1^a,2,3^(2s-1),2 in quarter units."
+    properties: ["Energy 7", "Both collision minima 4s, up to H-1"]
+  - id: EX_W11A_RELABEL
+    kind: finite_set
+    definition: "V={1,2,3}, q=4, stationary periodic words 0123 and 0132."
+    properties: ["Identical pooled spectra at all lags", "Mean square costs 0 and 1 respectively"]
+  - id: EX_W11A_PERIOD
+    kind: family
+    definition: "q>=4, P=4 floor(q/2), V=[1..q] minus 2, f(i)=2 floor(i/4)+(i mod 2) for 0<=i<P."
+    properties: ["Proper with q letters", "No a/P reaches 1/q"]
+  - id: EX_W11A_OPTIMAL
+    kind: finite_set
+    definition: "V={1,3,4,7}, q=5, periodic word 01012323. Dual weights (1,2,2,1)/6."
+    properties: ["M=C=-1/3", "Every optimizer gives zero mass to G_{1/5}", "L=1/5"]
+  - id: EX_W11A_QUARTER
+    kind: finite_set
+    definition: "V={1,3,4,5,7,9,11,12}, q=4 independent of k, 8-periodic word 01012323."
+    properties: ["Circular separation 1/4 possible", "Linear optimum 2/15"]
+  - id: EX_W11A_SQRT15
+    kind: finite_set
+    definition: "V={2,3,4,5,6,7,8,9,10,12,14,15,20,21,28}={2,3,5,7}*[1..4] (|V|=15, H=28; stale pre-24246bd EX_SQRT_GRIDS_4x4)."
+    properties: ["L=2/17 at t=1/17", "floor(10^6 M)=-139060 certified by Wave 11A certificates/EX_SQRT_GRIDS_4x4.json", "Distinct from 24246bd EX_SQRT_GRIDS_4x4={5,7,11,13}*[1..4] (|V|=16, H=52, L=1/6)"]

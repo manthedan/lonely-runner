@@ -1,0 +1,43 @@
+# Wave 10A Phase 2 + Wave 14A Phase 3 Delta Objects & Counterexamples
+# Strictly additive onto main/native/ @ cbe85a8109a99c8d60acc9845a88e36594718d55 (no duplicate IDs).
+
+objects:
+  - id: OBJ_UNIT_SHIFT_PRIM_COUPLE
+    kind: proto_definition
+    symbol: "E_{P,M,r_0} subset P_prim"
+    definition: "For P > max(4, 1/eta_0), Q = P!, eta_0 in (0, 1/4), M = prod_{i=1}^t p_i (distinct primes p_i > P) with eta_0 <= 1 - phi(M)/M <= 2*eta_0, and r_0 in G: E_{P,M,r_0} = ((r_0+QG) x (1-r_0+QG)) cap P_prim cap {M | (r_1+r_2)}."
+    invariants: ["M | (r_1+r_2) => r_1+r_2 notin Omega_{eta_0} (1 - phi(r_1+r_2)/(r_1+r_2) >= eta_0)", "mu(E_{P,M,r_0}) >= 1/(4 Q^2 M) since phi(M)/M >= 1/2 and sum_{p>P} 1/p^2 < 1/P", "Factor 1/M cancels identically in bad/good ratios: mu((B_i x cyl) cap E)/mu(E) <= 4 Q mu(B_i) -> 0 as P -> inf", "Transfers a.e. P_prim cap {r_1+r_2 notin Omega_{eta_0}} inequalities to a.e. r_0 in G with exact uniform Haar marginals (r_0, 1-r_0)"]
+    status: proved_unaudited
+    source: "Wave 10A Phase 2"
+
+  - id: OBJ_CASE1_SAT_EXCESS
+    kind: proto_definition
+    symbol: "S_1, B, b_*, Delta_sat(eps_0, eta_0)"
+    definition: "For 2 < C < 3, two-sided saturated f on [0,C] x G (f=1 on P_sat = (2-eps_0, 2+eps_0) x Omega_{eta_0}): S_1 = {(x,r) in ((0,2)xG)\\P_sat : f=1}, B = {(x,r) in (0,2-eps_0)xG : f<1/2}, b_* = ess sup {x in (0,2-eps_0) : mu_G({r:f(x,r)<1/2})>0}, Delta_sat = (3/2)*eps_0*mu(Omega_{eta_0})."
+    invariants: ["mu(S_1)=0 => int f >= 1 + eps_0*mu(Omega_{eta_0}) > 1 for ALL 2 < C <= 12/5 (THM_CASE1_NON_SAT_CLOSED)", "b_*=0 (f>=1/2 outside P_sat) => int f >= 1 + Delta_sat > 1 for ALL G, C > 2", "Q=1, b_*=2-eps_0 => int f >= 1 + eps_0/6 > 1 for ALL 2 < C < 3 (THM_CASE1_Q1_BSTAR_RIGIDITY)", "Remaining Case-1 frontier: mu(S_1)>0 AND mu(B)>0 AND 0 < b_* < 2-eps_0"]
+    status: proved_unaudited
+    source: "Wave 10A Phase 2"
+
+  - id: OBJ_Q1_DYADIC_CERT_3_8
+    kind: proto_definition
+    symbol: "L(z) >= (3/8)z for a >= z/16"
+    definition: "For f: [0, z] -> [0, 1] obeying f(u) + f(2u) >= 1 a.e. on (0, z/2) and f = 1 a.e. on (0, z/16), exact 4-term multiplier certificate (1, 1, 1/2, 3/4) on dyadic slices (0, z/16, z/8, z/4, z/2, z) with column weights (1, 1, 1, 1, 3/8) <= 1 and RHS (3/8)z."
+    invariants: ["Combined with L(z) >= z/3 (always), L(z) >= z/4 + a (0<=a<=z/4), L(z) >= z/2 (z/4<=a<=z/2)", "Yields Q=1 sliver exclusion e <= (32/51)*(2 - C/2) (strictly sharper than (8/13)*(2 - C/2))", "Verified exactly with Fraction arithmetic in verify_phase3.py"]
+    status: proved_unaudited
+    source: "Wave 14A (Phase 3)"
+
+counterexamples:
+  - id: EX_HALF_TWO_SIDED_SAT
+    kind: profinite_function
+    definition: "For 2 < C < 3, 0 < eps < min(1/2, C-2, 2-C/2), 0 < eta < 1/2: f(x,r) = 1 on (2-eps, 2+eps) x Omega_eta, 1/2 on ((0,2) x G) \\ ((2-eps,2) x Omega_eta), 0 elsewhere."
+    properties: ["Exact mass 1 + (3/2)*eps*mu(Omega_eta) > 1 (sharp conjectured minimum for Case 1 under two-sided saturation)", "Passes ALL nonlinear forests (connected or disconnected!) in B0, B1, B2, HW, 3L, 3R via Forest-Rooting Lemma (any 1-vertex yields >=1 on its component, >=0 elsewhere; all-1/2 components satisfy k/2-(k-1)/4 >= 1 for k>=3)", "T = empty automatically since f=1 on (2-eps, 2+eps) x Omega_eta", "Satisfies THM_TWO_SIDED_DGRID_STRICT for ALL d >= 2"]
+
+  - id: EX_NON_SAT_HOLE_KILL
+    kind: profinite_function
+    definition: "For 2 < C <= 12/5, 0 < eps < min(1/2, 2-C/2, (C-2)/2, (8/3-C)/4), 0 < eta < 1/4 with mu(Omega_eta) < 1/4: f(x,r) = 1 on (2-eps, 2+eps) x Omega_eta, 1/2 on (0, 2-eps) x G, 0 on ((2-eps, 2) x (G\\Omega_eta)) U ((2+eps, C) x G)."
+    properties: ["Exact mass 1 - eps/2 + 2*eps*mu(Omega_eta) < 1 (e.g. 1 - 3*eps/10 at mu(Omega)=1/10)", "Satisfies f < 1 a.e. outside P_sat and two-sided saturation", "Explicitly killed by Piece 2 of THM_CASE1_NON_SAT_CLOSED: B1 at y in (2-eps, 2), b notin Omega_eta, x = y - C/2 gives h(x)+h(y) = -1/2 < 0 (star centered at y-x=C/2 gives 7/8 < 1)"]
+
+  - id: EX_PRIMORIAL_23_KILL
+    kind: profinite_function
+    definition: "For Q = 23# = 223092870, O = (1+2G)\\G_Q, S = union_{k>=0} (2^{-2k-1}*(2/3), 2^{-2k}*(2/3)): f = 1 on ((0, 2+eps) x G_Q) U ((1, 2) x 2O) U ((2/3, 1) x 2^k G_Q) U (S x (G\\G_Q)), 0 elsewhere."
+    properties: ["First primorial with 5/6 + phi(Q)/Q < 1 (exact mass 4043747/4056234 at eps->0; 19# stays > 1)", "Passes B0 on (0, 1) x (G_Q U O U 2^k G_Q)", "Killed by B0 at (x=3/4, r=10) (in 2O) and by B1 at (y=3/2, x=1/4, b=2, c=5) (all four active forms {y, x, y-x, y+x} evaluate to 0)"]

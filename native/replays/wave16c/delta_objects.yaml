@@ -1,0 +1,63 @@
+objects:
+  - id: OBJ_W16C_FLOW_VO
+    kind: proto_definition
+    symbol: B, phi_c^mod(B), phi_c^R(B), phi_Z^mod(B), F_B(q)
+    definition: >-
+      For finite nonempty V subset Z_{>0} (k=|V|, g=gcd(V), V_0=V/g sorted strictly increasing),
+      let B in Z^{(k-1) x k} be any Z-basis matrix of the saturated relation lattice
+      Lambda_V = {m in Z^k : m . V_0 = 0} (0 x 1 matrix when k=1). Define the modular circular
+      flow number phi_c^mod(B) = inf{r >= 2 : exists f in [1,r-1]^k, B f in r Z^{k-1}},
+      real circular flow number phi_c^R(B) = inf{r >= 2 : exists g in ker_R(B), |g_i| in [1,r-1]},
+      discrete modular flow number phi_Z^mod(B) = min{r in Z_{>=2} : exists f in {1..r-1}^k, B f in r Z^{k-1}},
+      and mod-q flow count F_B(q) = #{f in (Z/qZ \ {0})^k : B f = 0 mod q}.
+      The same definitions apply to any integer matrix A in Z^{m x k} (in particular totally unimodular A).
+    invariants:
+      - "phi_c^mod(B) = 1/L(V) identically (attained at r = 1/L(V))"
+      - "phi_Z^mod(B) = q_min(V_0) = min(Z_{>0} \\ D_{V_0}) and F_B(q) = chi_{A_{V_0}}(q) for all q >= 1"
+      - "For every totally unimodular A and real r >= 2, phi_c^mod(A) = phi_c^R(A)"
+      - "Signed maximal minors of B equal +/- V_0, so max_i |det(B_{\\i})| = max(V_0)"
+    status: proved_unaudited
+    source: Wave 16C (linking Bienia-Goddyn-Gvozdjak-Sebo-Tarsi / Goddyn-Tarsi-Zhang flow theory to main/native/)
+
+  - id: OBJ_W16C_VO_POLYTOPE
+    kind: proto_definition
+    symbol: Q_d(V), P_d(V), H_{ij}(d), w(Q_d(V)), lambda_1(Lambda_V, B_1^k)
+    definition: >-
+      For finite nonempty V subset Z_{>0} (k=|V|, V_0=V/gcd(V)) and 0 < d <= 1/2, define the
+      view-obstruction polyhedron Q_d(V) = {z in R^k : exists t in R with d <= v_i t - z_i <= 1-d for all i}
+      = R*V_0 + [-(1/2-d), 1/2-d]^k - (1/2)*1, the bounded lift
+      P_d(V) = {(t, z) in [0,1] x R^k : d <= v_i t - z_i <= 1-d for all i},
+      and the k(k-1) pairwise halfspaces H_{ij}(d) = {z in R^k : v_j z_i - v_i z_j <= (1-d)v_i - d v_j} (i != j).
+      Set lattice width w(Q_d(V)) = min_{m in Z^k \ {0}} (sup_{Q_d} m.z - inf_{Q_d} m.z)
+      and lambda_1(Lambda_V, B_1^k) = min{||m||_1 : m in Lambda_V \ {0}}.
+    invariants:
+      - L(V) >= d iff Q_d(V) cap Z^k != empty iff ((1-2d)K_V - pi((1/2)*1)) cap Lambda_V^* != empty
+      - Q_d(V) = cap_{i != j} H_{ij}(d) with all k(k-1) facets irredundant for 0 < d < 1/2
+      - w(Q_d(V)) = (1-2d) * lambda_1(Lambda_V, B_1^k) = 2(1-2d) * lambda_1(K_V^circ, Lambda_V)
+      - Vol_{k+1}(P_d(V)) = (1-2d)^k and Vol_{k-1}((1-2d)K_V)/det(Lambda_V^*) = (1-2d)^{k-1} * sum(V_0)
+    status: proved_unaudited
+    source: Wave 16C (view-obstruction polytope / lattice-width / Doignon-Bell-Scarf lens)
+
+counterexamples:
+  - id: EX_W16C_SP_FLOW
+    kind: family
+    definition: >-
+      For integer m >= 1, set T_1 = (m^2+3m+2)/2 and T_j = T_1 - j(j-1)/2 (1 <= j <= m), so T_m = 2m+1.
+      Let G_m be the two-terminal series-parallel digraph (vertices w_0..w_{m-1}, t) with 2m+1 edges:
+      return edge t->w_0 (flow T_1), spine w_{j-1}->w_j (flow T_{j+1}, 1<=j<=m-1),
+      spokes w_{j-1}->t (flow j, 1<=j<=m), and parallel final edge w_{m-1}->t (flow m+1).
+      Its distinct edge flow set is V_m = [m+1] U {T_1..T_m} (k = 2m+1).
+    properties:
+      - "Treewidth 2, two-terminal series-parallel, bridgeless, exact circular flow number phi_c(G_m) = 3"
+      - "Explicit nowhere-zero Z/3Z-flow: f(t->w_0)=1, outgoing edges at w_j carry 2^{j+1} mod 3"
+      - "Contains [m+1], hence L(V_m) <= 1/(m+2) -> 0 as m -> inf (at m=5, k=11: L(V_5) = 3/23 <= 1/7 < 1/6)"
+
+  - id: EX_W16C_WIDTH2_FAMILY
+    kind: family
+    definition: >-
+      For integer r >= 2, V_r = {1, 2r+1, 2r^2} (k = 3, pairwise primitive, gcd = 1).
+    properties:
+      - Exact clearance L(V_r) = (r^2 - r + 1)/(2r^2 + 1) for all r >= 2
+      - Exact relation minimum lambda_1(Lambda_{V_r}, B_1^3) = 2r + 1 (witnessed by (r, -r, 1) and (r+1, r-1, -1))
+      - Exact lattice width w(Q_{L(V_r)}(V_r)) = (4r^2 - 1)/(2r^2 + 1) = 2 - 3/(2r^2 + 1) -> 2^- as r -> inf
+      - Unbounded mod-to-real flow gap phi_c^R(B)/phi_c^mod(B) = r^2 - r + 1 = Theta(r^2)

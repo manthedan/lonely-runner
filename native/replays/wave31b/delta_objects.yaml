@@ -1,0 +1,170 @@
+objects:
+- id: OBJ_W27A_KERNEL_EXCESS
+  kind: proto_definition
+  symbol: E_phi(v), U_w, annihilator kernel
+  definition: 'For 0<d<1/2, a probability density phi on an interval of length W and a positive integer v, E_phi(v) = sup_x phi(B_v(d)-x) - 2d
+    with B_v(d)={t : ||vt||<d}. U_w is the uniform density on an interval of length w. The annihilator kernel of a finite set F with sum_{v in
+    F} 1/v <= W is the convolution of the U_{1/v}, v in F, with U_{W - sum 1/v}. W>0. Omit U_0. Spline bounds use actual total width W, zeta only
+    for m>=2.'
+  invariants:
+  - If phi is supported in a component of G_d(S) and sum_{v in F} (2d + E_phi(v)) < 1 then L(S u F) > d.
+  - E_phi(v) >= 0, and E_{phi*nu}(v) <= E_phi(v) for every probability measure nu. E_phi(v)=0 when phi has a factor U_{j/v} with j a positive
+    integer.
+  - 'Uniform: E <= 2d(1-2d)/(vW). Fejer: E <= 2d(1-2d)/(vW)^2. Order m B-spline: E <= 4d*zeta(m)*(m/(pi*vW))^m.'
+  status: audited
+  source: Wave 27A wave27a_fable/blueprint.md N2, Steps 01-08; verify.py kernel_mass, excess1, excess2 W31B audit §§2–29.
+- id: OBJ_W27A_PHI_ALPHA
+  kind: proto_definition
+  symbol: Phi_alpha(m), Phi(m)
+  definition: Phi_alpha(m) = inf over m-sets U of positive integers of W_{alpha/m}(U)*max U, with W_d as in OBJ_W16B_GOOD_SET. Phi(m) is the same
+    infimum at the half threshold d=1/(2m+1), the smallest d at which an m-set can serve as the slow part of a k-set with 2s/(k+1)<1. Here m>=2,
+    0<alpha/m<1/2.
+  invariants:
+  - Dilation invariant. W_d decreases in d, so Phi_alpha(m) >= Phi(m) for alpha <= m/(2m+1).
+  - Phi_alpha(m) >= (1-2alpha)/m and Phi(m) >= (22m+211)/(200m(2m+1)). Under LRC Phi(m) >= 2m/((m+1)(2m+1)).
+  - Phi(m) <= 2/sqrt(m) for m>=16, by the two-block family.
+  status: open_investigation
+  source: Wave 27A wave27a_fable/blueprint.md N3, Steps 14-23; verify.py q2_table, q2_family W31B audit §§2–29.
+- id: OBJ_W27A_GAMMA1
+  kind: proto_definition
+  symbol: Gamma_1(F)
+  definition: For a finite set F of positive integers, Gamma_1(F) = sum over ordered pairs (v,v') in F x F of min(F)/lcm(v,v').
+  invariants:
+  - sum_{v in F} min(F)/v <= Gamma_1(F) <= |F|^2, and Gamma_1(F) <= sum gcd(v,v')/sqrt(v v').
+  - Gamma_1(F) <= 2|F| for pairwise coprime F with min F >= |F|. Gamma_1(g*[200]) < 67 for every g.
+  - It is the only arithmetic input of the multi-interval criterion THM_W27A_PARSEVAL_MULTI.
+  status: audited
+  source: Wave 27A wave27a_fable/blueprint.md N4, Steps 25-27; verify.py gamma1, q2_parseval W31B audit §§2–29.
+- id: OBJ_W27A_GAMMA_BETA
+  kind: proto_definition
+  symbol: Gamma_beta(F), G(F), P_eps(l), Theta(s)
+  definition: For a finite set F of positive integers and beta>0, Gamma_beta(F) = sum over ordered pairs (v,v') of (min(F)/lcm(v,v'))^beta, and
+    G(F) = sum over ordered pairs of gcd(v,v')/sqrt(v v'). P_eps(l) = f(1-f)/(n+f)^2 where 2*eps*l = n+f with n an integer and 0<=f<1. Theta(s)
+    = min(2 sqrt(s), 1 + min over n>=1 of s^(1/n) 6^n e^(n(1+8a))), with a the bit length of ceil(2 log2 s)-1. Nonempty F, eps>0, l positive integer,
+    Theta(1)=1 separately.
+  invariants:
+  - Gamma_beta is dilation invariant and nonincreasing in beta. Gamma_1(F) <= G(F), and Gamma_1(F) = (1/max D) sum gcd(d,d') for D = {lcm(F)/v}.
+  - 'Gamma_2(F) <= s H_s and Gamma_1(F) <= s Theta(s) = s^(1+o(1)) for every s-set F. Gamma_1(F)/s is unbounded: at least (H_s-2)/2 on co-divisor
+    sets.'
+  - P_eps(l) is the sum over i != 0 of |psihat(i l)|^2 for psi uniform on [-eps,eps]. P_eps(l) <= min(1/(2 eps l), 1/(16 eps^2 l^2)), and it vanishes
+    iff 2*eps*l is an integer.
+  status: audited
+  source: Wave 27A Phase 2 wave27a_fable/blueprint_phase2.md P2-P4, Steps 31, 40-48, 51-52; verify_phase2.py P, gamma, gcd_sum, families W31B
+    audit §§2–29.
+- id: OBJ_W29B_CE_RELAXED_CONE
+  kind: proto_definition
+  symbol: P_supp(v,delta), P_CE(v,delta), S_v, r_in(K_v), delta_rad(v)
+  definition: 'For mixed-parity primitive v in Z_{>0}^k (k>=2), 0<delta<1/2, rho=1-2*delta, zonotope K_v=pi_{v^perp}([-1/2,1/2]^k), cube slice
+    S_v=[-1/2,1/2]^k cap v^perp subsetneq K_v, and L_0, L_1 of OBJ_INDEX2_ODD_COSET_ZONOTOPE: P_supp(v,delta) (THM_W20B_POISSON_IFF_LOWER) requires
+    Schwartz phi on v^perp with hat{phi}>=0, supp(hat{phi}) subseteq rho*relint(K_v), and sum_{Lambda_v^even} phi - sum_{Lambda_v^odd} phi > 0.
+    P_CE(v,delta) relaxes this to hat{phi}(y)<=0 for all y in v^perp \ rho*relint(K_v) (no sign constraint inside), allowing analytic Gaussian-Laguerre
+    and heat-kernel functions. r_in(K_v)=min_{i<j}(v_i+v_j)/(2*sqrt(v_i^2+v_j^2)) in (1/2,1/sqrt(2)], r_in(S_v)=1/(2*sqrt(1-v_min^2/||v||_2^2))
+    <= r_in(K_v), and delta_rad(v)=(1-lambda_1(L_1 \ L_0, B_2)/r_in(K_v))/2.'
+  invariants:
+  - Both P_supp(v,delta) and P_CE(v,delta) are feasible iff lambda_1(L_1 \ L_0, K_v) = 1 - 2*L(v) < rho iff L(v) > delta
+  - A radial phi in P_CE(v,delta) exists iff lambda_1(L_1 \ L_0, B_2) < rho * r_in(K_v) iff delta < delta_rad(v)
+  - 'Exact tight-frame identity on v^perp: sum_{i<j} ((v_i+v_j)^2/(4||v||_2^2)) m_{ij} m_{ij}^T = I_{v^perp}, forcing tr_{v^perp}(Q^{-1}) <= ((k-2)||v||_2^2+||v||_1^2)/(4||v||_2^2)
+    <= (k-1)/2 for every ellipsoid E={y^T Q y<=1} subseteq K_v'
+  - Restricting Phi(x)=sum_{a=1}^r c_a prod_i f_{a,i}(x_i) with supp(hat{f}_{a,i}) subseteq (-rho/2,rho/2) to v^perp guarantees supp(hat{Phi|_{v^perp}})
+    subseteq rho*relint(K_v) and reduces Poisson summation identically to int_0^1 sum_a c_a prod_i g_{a,i}(v_i t) dt
+  status: audited
+  source: Wave 29B blueprint.md Steps 1-4 and verify.py. W31B audit §§2–29.
+- id: OBJ_W29B_ORDER_R_CONE
+  kind: proto_definition
+  symbol: O_{k,r}(delta), p_min(k,r), delta_max(k,r), G_2, G_3, F_{k,1,eps}, H_{k,t,eps,lambda}
+  definition: 'For integers k>=2, r>=1, delta in [0,1/2), O_{k,r}(delta) is the sign-free unbounded-degree interaction-order-r cone {G in L^1(T^k)
+    : supp(hat{G}) subseteq {m in Z^k : |supp(m)|<=r}, hat{G}(0)>0, G(x)<=0 whenever min_i ||x_i||<=delta}. p_min(k,r) is the minimal p in (0,1]
+    admitting an r-wise independent Bernoulli(p) distribution supported on {sum B_i >= 1}, and delta_max(k,r)=p_min(k,r)/2. Explicit families:
+    G_2(S)=(1-S)(k-S)/k, G_3(S)=(1-S)(S-3)(S-4)/12 (S=sum 1_{[-delta,delta]}(x_i)), rank-2 F_{k,1,eps}(x)=prod q_1(x_i)-(1-eps^2)prod(q_1(x_i)+eps(1-q_1(x_i)))
+    (q_1(u)=2 sin^2(pi u)), and rank-2 Jacobi heat-kernel difference H_{k,t,eps,lambda}(x)=prod theta_t(x_i)-lambda prod theta_{t+eps}(x_i) (theta_t(u)=sum_m
+    (-1)^m exp(-pi t m^2) e(m u)). Use a.e. signs in L^1, thresholds are suprema, C membership after normalization.'
+  invariants:
+  - O_{k,r}(delta) is monotone decreasing in delta and contains OBJ_W20B_SCHUR_CERT cone C_{k,r}(delta)
+  - delta_max(k,1)=1/(2k) (k>=2); delta_max(k,2)=1/(2(k-1)) (k>=3); 1/(k+1) < delta_max(k,3) <= 1/(k-1) (k>=4)
+  - F_{k,1,eps}/eps tends to a border rank two limit. The parity-stripped canonical Gaussian extension of H restricts to a radial function.
+  status: audited
+  source: Wave 29B blueprint.md Steps 5-6 and verify.py. W31B audit §§2–29.
+- id: OBJ_W31B_PAIRED_GRID
+  kind: proto_definition
+  symbol: M,b,h,s
+  definition: M=2q, b>=1 integer, h integer, s odd. For every v in V require hv mod Mb to have cyclic distance >=b from each of 0,sb,-sb.
+  invariants:
+  - The paired coloring at slope h/b works for every intercept iff this condition holds.
+  - Over all real slopes it suffices to test b in V.
+  status: proved_unaudited
+  source: Wave 31B blueprint.md §§33–44.
+- id: OBJ_W31B_LAYERS
+  kind: proto_definition
+  symbol: A_r(b), c(n+b)=c(n)+1
+  definition: With colors in Z/q remove from A_r=Z/q each -j with bj+r in signed V.
+  invariants:
+  - With no bq multiple, a repeated increment block of length b summing to one is proper iff each cyclic r-sum belongs to A_r for 1<=r<b.
+  - Complementary cyclic sums correspond to A_{b-r}=1-A_r.
+  status: proved_unaudited
+  source: Wave 31B blueprint.md §§33–44.
+counterexamples:
+- id: EX_W27A_TWO_BLOCK
+  kind: family
+  definition: U_{m,j} = [1,j] u [m+1, 2m-j] for m>=4j>=4, at d=1/(2m+1). Wave 27A blueprint.md Steps 16-22.
+  properties:
+  - '[2/(2m+1), (2-d)/(2m-j)] is a component, so W_d*max >= (2j+1)/(2m+1).'
+  - 'With j=floor(sqrt(m)): W_d*max = (2j+1)/(2m+1) for m=16, 25, 36, 49, 64, 81, 100, 144, 196, 256, e.g. 7/67 at m=100 and 11/171 at m=256.'
+  - With j=floor(sqrt(m)) and m>=16, W*max < 2/sqrt(m).
+  - For fixed 0<alpha<1/2 use the shifted block in W31B §7, leaving a component of scaled length approaching (1-2alpha)/(1-alpha).
+- id: EX_W27A_SMALL_EXTREMALS
+  kind: finite_family
+  definition: 'Minimisers of W_{1/(2m+1)}(U)*max U over gcd-1 m-subsets of [1,N]: {1,2} (N=40), {1,3,4} (N=30), {1,4,5,6} (N=26), {1,3,4,5,7}
+    (N=20), {1,4,7,9,10,11} (N=17). Wave 27A blueprint.md Step 15.'
+  properties:
+  - Values 2/5, 1/3, 3/10, 3/11, 31/130. {1,4,5,6,7} and {1,6,7,8,9} also attain 3/11.
+  - '[m] gives m/(2m+1), beaten in the listed boxes for m>=3.'
+  - 'Annealed upper bounds, replayed in verify.py SEARCHED: 145/663 at {1,2,9,11,12,13,14,15}, 11/57 at {1,2,3,7,9,11,12,13,15}, 5/29 at a 14-set,
+    41/344 at a 21-set. Each lies between 0.54/sqrt(m) and 0.65/sqrt(m).'
+- id: EX_W27A_UNORDERED_SLOW
+  kind: finite_set
+  definition: V={1,2,25,30} split as S={1,2,30}, F={25}, d=1/5. Wave 27A blueprint.md Step 13.
+  properties:
+  - W_{1/5}(S)=1/50 and 25*W=1/2>2d, so THM_W27A_SINGLE_GAP gives L(V)>1/5 although 25<max S.
+- id: EX_W27A_STAR_FLOOR_WITNESS
+  kind: finite_family
+  definition: 'Pairs (S, d'') with d'' < L(S): ({1,2,3}, 1/8), ([6], 1/9), ({7,11,13}, 1/8), ({5,7,11,13,17}, 1/12), ([9], 1/13). Wave 27A blueprint_phase2.md
+    Step 29.'
+  properties:
+  - 'Measures of G_{d''}(S): 11/24, 23/135, 1669/4004, 14519/39270, 211/1638. Values of 1 - d''/L(S): 1/2, 2/9, 3/4, 5/6, 3/13.'
+  - Each measure is below 1 - d'/L(S) and at least 1 - 2 k_eff(S) d', as THM_W22B_STAR_PROFILE states.
+  - The same holds for every gcd-1 3-subset of [8] at d' = L/2, 3L/4, 9L/10 (156 cases). One runner gives equality.
+- id: EX_W27A_CODIVISOR
+  kind: family
+  definition: 'F_s = {lcm(1..s)/d : 1 <= d <= s}, the co-divisor set of [s]. Wave 27A blueprint_phase2.md Step 52. All decimal data are approximate.'
+  properties:
+  - Gamma_1(F_s) = (1/s) sum_{g<=s} phi(g) floor(s/g)^2, so Gamma_1(F_s)/s >= (H_s-2)/2.
+  - Gamma_1(F_s)/s = 4.44988 at s=1000 and 7.2434 at s=100000, of size (6/pi^2) ln s + O(1).
+- id: EX_W27A_SMOOTH_WINDOW
+  kind: finite_family
+  definition: 'F = {lcm(D)/d : d in D} for D the y-smooth numbers up to N, with (y,N) = (19, 20000) and (47, 200000). Wave 27A blueprint_phase2.md
+    Step 53. All decimal data are approximate.'
+  properties:
+  - '(19, 20000): s=1641, Gamma_1/s = 6310124/1025625 = 6.152. (47, 200000): s=14114, Gamma_1/s = 26697232901/2822800000 = 9.458.'
+  - Both exceed the co-divisor set of the same size, by factors 1.29 and 1.56. The second equals 0.99 ln s.
+  - Farey fractions with denominators up to 30 (s=278) give 4.337. Squarefree divisor sets give prod (p+3)/(2p) <= 5/4.
+- id: EX_W29B_MU_R_DUALS
+  kind: family
+  definition: 'Exact r-wise independent Bernoulli(p) distributions on {0,1}^k supported on {sum B_i >= 1}, lifted to T^k by 1 |-> Unif[-delta,delta],
+    0 |-> Unif(delta,1-delta) (p=2*delta): mu_1 (p=1/k, uniform on weight 1, k>=2); mu_2 (p=1/(k-1), mass k(k-2)/(k-1)^2 on weight 1 and 1/(k-1)^2
+    on weight k, k>=3); mu_3 (p=2/(k-1), weights on S in {1,2,3,4} equal to (2(k-2)(k-3), 6(k-3), 12, (k-3)(k+1))/(3(k-1)^2), k>=4); and Poi(2)
+    limit witness (2/3)*delta_1 + (1/3)*delta_4.'
+  properties:
+  - Every support point of mu_r satisfies min_i ||x_i|| <= delta
+  - hat{mu}_r(m) = 1_{m=0} for all m in Z^k with |supp(m)| <= r (unbounded l_1 norm, no sign restriction on (2Z)^k)
+  - Kills O_{k,1}(delta) for delta>=1/(2k), O_{k,2}(delta) for delta>=1/(2(k-1)), and O_{k,3}(delta) for delta>=1/(k-1)
+- id: EX_W31B_TWO_BUMPS
+  kind: family
+  definition: v=1, W=3/4, d=1/4, density 2 on [0,1/4] union [1/2,3/4], with arbitrary translation.
+  properties:
+  - All half-circle arcs have mass 1/2.
+- id: EX_W31B_PERIOD_TRAPS
+  kind: finite_family
+  definition: q=10,V=20[1,8] union {21} and q=6,V=6[1,5].
+  properties:
+  - 'First: P=110,320 loop-free but impossible, L=1/9.'
+  - 'Second: L=1/6 but no prime or dyadic multiplier gives a valid period.'

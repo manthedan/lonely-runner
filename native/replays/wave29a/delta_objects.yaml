@@ -1,0 +1,75 @@
+objects:
+- id: OBJ_W26B_CONTACT_PATCH
+  kind: proto_definition
+  symbol: Patch(R,L,sigma,J)
+  definition: Finite simple planar strips in the square of Wave 26B P1 Step 48. Mark separated sites with supporting contact on an active P strip, w in [1/K,K]. Impose the twenty radius tests of Step 60, absolute sine >=sigma for local P versus distinct strips, and <=J walls up to radius 10L/sigma with the buffers of Step 62.
+  invariants:
+  - Chord graph is trivalent internally, non-frame faces have even degree at least six. Degree-7 frame faces give total bad degree <=25b+14<=40b (b>=4).
+  - A radius J^2+10 hexagonal patch about a marked edge forces a straight progression crossing its forbidden wall.
+  - RCF elimination enumerates m_0 in {1,...,M} and is_P[i] in {0,1} explicitly with closed distance complements of strict bad events.
+  status: audited
+  source: Wave 26B blueprint.md Steps 48-66 | Wave 29A blueprint.md Step 1
+- id: OBJ_W26B_LINE_BAND
+  kind: proto_definition
+  symbol: B(U,c)
+  definition: Minimum sup norm of integral h with h.Uc=0 but U^T h nonzero, infinity if none.
+  invariants:
+  - B>=2D gives discrepancy <=4k/D<=100k/D by squared Fejer smoothing.
+  status: audited
+  source: Wave 26B blueprint.md Step 75 | Wave 29A blueprint.md Step 1
+- id: OBJ_W26B_PROJECTED_BAND
+  kind: proto_definition
+  symbol: P_H(U)
+  definition: Primitive parts of all nonzero U^T h for integral ||h||_infty <= H. With H=2D-2 the squared Fejer smoothing matches joint phase laws iff no member annihilates c.
+  invariants:
+  - Raw image l1 radius H max_{s in {+1,-1}^m} ||Us||_1.
+  - The maximum primitive norm is a sufficient cutoff. The exact coprime-only minimum is obtained by Wave 26B P2 Steps 7a-7f (with CRT residue z=1 mod p for p in S' per Wave 29A Step 2).
+  status: audited
+  source: Wave 26B blueprint_phase2.md Steps 2-7f | Wave 29A blueprint.md Step 2
+- id: OBJ_W26B_CONTENT_BUDGET
+  kind: proto_definition
+  symbol: Delta(W), g_i(W)
+  definition: For saturated dual basis U of Z^n intersect W-perp, Delta=sqrt(det(U^T U)), g_i=gcd of maximal minors containing row i in absolute value.
+  invariants:
+  - g_i equals row content and is at most Delta. On nontrivial parallel classes representing coprime speeds it equals v_i.
+  - Each projected extension G has exact multiplicative cost sqrt(det(GG^T))/saturation index.
+  status: audited
+  source: Wave 26B blueprint_phase2.md Steps 8-11 | Wave 29A blueprint.md Step 1
+- id: OBJ_W29A_SMOOTHED_EXCESS
+  kind: proto_definition
+  symbol: A_F(t; r_0, Delta)
+  definition: For finite positive integer speeds F, radius r_0 in (0,1/2), and shift half-width Delta>0, define A_F(t; r_0, Delta) = (2*Delta)^{-1} int_{-Delta}^{Delta} sum_{f in F} 1_{||f(t+x)|| < r_0} dx.
+  invariants:
+  - Mean E[A_F] = 2*r_0*|F|. If A_F(t_0) < 1 - eps then at least an eps fraction of x in [-Delta, Delta] avoids all speeds in F at radius r_0.
+  - For pairwise-coprime F with min(F) >= G*v_r, Delta = gamma/(n*v_r), and r_0 = 101/(100n), Fourier Parseval gives Diag <= 20402/(10000*gamma*G) (n cancels) and Off-diag <= (101/100)^2 * |F|^2 / (3*gamma^2*G^4*v_r^2).
+  - Strictly tighter than the naive LCM-sum Gamma_1(F)/min(F) bound because sinc^2 damps common frequencies j*f*f'*Delta.
+  status: proved_unaudited
+  source: Wave 29A blueprint.md Steps 11-14
+- id: OBJ_W29A_ANISO_COVARIANCE
+  kind: proto_definition
+  symbol: Sigma, Sigma_tilde(U)
+  definition: For a positive definite smoothing covariance Sigma on F=W^perp (orthonormal basis U(U^T U)^{-1/2}, rows u_i^{on}=(U^T U)^{-1/2} u_i), define the pullback Sigma_tilde = (U^T U)^{-1/2} Sigma (U^T U)^{-1/2} in pivot coordinates of U.
+  invariants:
+  - For every pivot row u_i=e_i, (u_i^{on})^T Sigma u_i^{on} = Sigma_tilde_{ii}.
+  - For every pivot-supported relation h, g = (U^T U)^{-1/2} h satisfies g^T Sigma g = h^T Sigma_tilde h with zero (U^T U) loss.
+  - On any rank-(m-1) sublattice L_0 in Z^m intersect c^perp, det(Sigma_tilde|_E^{1/2} L_0)^2 = c_hat^T adj(Sigma_tilde) c_hat * det(L_0)^2 <= m*(delta/(m-1))^{2(m-1)} * det(L_0)^2 whenever sum_{i<=m} sqrt(Sigma_tilde_{ii}) <= delta.
+  status: proved_unaudited
+  source: Wave 29A blueprint.md Steps 4-7
+counterexamples:
+- id: EX_W29A_MID_PLANE_ADV
+  kind: family
+  definition: For any n>=4 and integer K > 2^200 * n^3, let p_1 < ... < p_n be the first n primes, U in Z^{n x 2} with rows (1, p_i), c = (1, M) where M = p_n! * K, and v = U c = (1 + p_i * M)_{i=1}^n.
+  properties:
+  - Distinct positive pairwise-coprime speeds (gcd(1+p_i*M, 1+p_j*M) = gcd(1+p_i*M, (p_j-p_i)*M) = 1 since 0 < p_j - p_i < p_n).
+  - Rank 2, saturated (p_2 - p_1 = 1), Delta(W) = sqrt(n*sum p_i^2 - (sum p_i)^2) = Theta(n^2 log n), Gamma = proj_F(Lambda) has rank 1 and generator norm ||v||_2 / Delta(W) > T = 10*(ceil(log_2(2n))+2)*2^154*n, passing both the box stop D=800n*2^150 and Gaussian stop sigma=2^(-154)/n.
+  - All n rows lie in one plane (n > (1-2^{-50})n) and every direction has 1 <= 21n/40 row, lying strictly in the excluded middle of THM_W26B_EXPLICIT_KERNEL_SHELL.
+  - Verified constructively in pure int arithmetic for n=16, 32 in verify.py.
+- id: EX_W29A_SUPEREXP_NO_GAP
+  kind: family
+  definition: For every integer n >= 8192, let k_n = ceil(log_2 n), M = n^{floor(n/4)}, I_j = floor(M * (1 + 2*k_n/n)^j) for 0 <= j <= n, e = ceil(M / L_n) * L_n in (I_0, I_1], and greedily choose v_j in (I_j, I_{j+1}] (1 <= j <= n-1) coprime to e and all prior v_i via Bonferroni inclusion-exclusion at odd r = 20*floor(log_2 n) + 1. Finite constructive analogues (exact greedy coprime) built for n = 52, 56 in verify.py.
+  properties:
+  - Distinct positive pairwise-coprime n-set with L_n | e and min(V) >= n^{floor(n/4)} >> L_n (defeats THM_COPRIME_EXP_SHELL even upgraded from L_{floor((n-1)/2)} to L_n).
+  - Consecutive gap ratios satisfy v_{r+1}/v_r <= (1 + 2*k_n/n)^2 < 1 + 10*(log_2 n)/n -> 1 for all 1 <= r < n (defeats THM_W29A_MEDIAN_GAP and all fixed-ratio lacunary bounds).
+  - Dyadic shell occupancy <= n/k_n = O(n/log n) = o(n) (defeats dense-shell pigeonhole).
+  - Total span v_n / v_1 > n > n/2 (defeats the small-t window 1/(n*v_1) < 1/(2*v_n)).
+  - No assertion that L(V) <= 1/n; proves a sharp ceiling of shell + gap + occupancy methods alone.

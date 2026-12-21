@@ -1,0 +1,20 @@
+{
+  "wave_id": "wave12d",
+  "source_origin": "2026-12-20-act-as-the-research-sub-ee9ecfd7",
+  "claim_ids": [
+    "AUDIT_FABLE_A2_0",
+    "BARRIER_FREE_CUTOFF_CEILING",
+    "FALSE_FABLE_CONJ_A",
+    "BARRIER_FREE_CUTOFF_LARGE_N",
+    "OPEN_FREE_CUTOFF_LARGE_N"
+  ],
+  "files": {
+    "blueprint.md": "b990d808598c5c73bf1a624052b744e89e9257d394706ce0f858057fccbd1057",
+    "blueprint_phase2.md": "832b64fb5075d88ccedd217ba52c893665f26fce4cbda02421ffe872621e0afc",
+    "delta_claims.jsonl": "5b4516e39dabf5a7b8dfadebaec2303e01a8914dee69e8366c1475d0ba564f7a",
+    "delta_objects.yaml": "fe4e9997fec5701a04e1eb5515e4e5bd1de260785b0f2b9fce36bd408f62e0be",
+    "reproduce.sh": "02d91f90210f4ce91a3db97124d245380c8ccdc4364ee93b32a7d892411615ed",
+    "verify_phase2.py": "198dff3ad6a13ea0daa1290954f9fd4445d8f518f34a4ba033d9e368fb9c6c1c",
+    "verify_wave12d.py": "48658afed97b81cad55fd4098d919f2f7691854f5c9e79392beaab1b9d65dc34"
+  }
+}

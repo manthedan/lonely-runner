@@ -1,0 +1,30 @@
+{
+  "wave_id": "wave15a",
+  "source_origin": "2026-12-20-act-as-the-research-sub-85378689",
+  "claim_ids": [
+    "THM_W15A_OWNER_OVERLAP",
+    "THM_W15A_PACKING",
+    "THM_W15A_PACKING_ENERGY",
+    "BARRIER_W15A_OWNER_BSG",
+    "BARRIER_W15A_DIFFUSE_PACKING",
+    "THM_W15A_CAPPED_SURPLUS",
+    "THM_W15A_WINDOW",
+    "THM_W15A_MULTISCALE",
+    "THM_W15A_CLEARANCE",
+    "THM_W15A_QUOTIENT_INVERSE",
+    "THM_W15A_AFFINE_MAJORITY",
+    "BARRIER_W15A_QUOTIENT_THRESHOLD"
+  ],
+  "files": {
+    "blueprint.md": "2db1f4d996cdd39aef2f174e95ef2834765cd1166b65217115efb27222759ba0",
+    "blueprint_phase2.md": "d7924d4d2f4b06d4da91e31e6f66c2c3e221b169b0004bf41914debf0ca5728d",
+    "delta_claims.jsonl": "2ed3e0a93f713b7297cabc48e81f1376fcfe48a1d7597683201aa7b2fa9d484f",
+    "delta_objects.yaml": "56e47a9fb72a764eb4bfa15295e9f07a71b9f5039af5d74d5aa6e4ded05d443b",
+    "delta_phase1_claims.jsonl": "367c336dfbb474f9e63b44997ddabb352112ed7ac8860b44e868111a95a55496",
+    "delta_phase1_objects.yaml": "45ddd1e766df228b4d1b040240881cf2279b9e9720f87698818a935213e8808f",
+    "reproduce.sh": "70bc9284c749668eacf9639723ef7f6b410b9ed74b3e011fb0c5221e021d5cdc",
+    "reproduce_phase1.sh": "ef7f9ffffafed3650a6d88177d2eb8d2c01fdf420d51b6d6f0da8ac57478b22c",
+    "verify_phase2.py": "56fe7da8b836b8782ec6d9cbf346a53af9fc1607ed83a6ab645faa9a1b0490d2"
+  },
+  "notes": "Phase 1 + Phase 2; Phase 1 delta/reproduce archived as *_phase1.* from f36348f5/w15a"
+}

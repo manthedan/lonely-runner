@@ -1,0 +1,21 @@
+{
+  "wave_id": "wave13b",
+  "source_origin": "2026-12-20-act-as-the-research-sub-19991204/w13b",
+  "claim_ids": [
+    "THM_W11B_JITTER_PLATEAU",
+    "THM_W11B_CARRY_TRICHOTOMY",
+    "BARRIER_W11B_JITTER_2DELTA",
+    "THM_W13B_GRID_TRANSFER",
+    "THM_W13B_FLIP_RAMP",
+    "THM_W13B_LADDER_2ADIC",
+    "FALSE_W13B_PROFILE_GUESS",
+    "OPEN_W11B_JITTER_LADDER"
+  ],
+  "files": {
+    "blueprint_phase2.md": "059ffe681111187399f952a1bcccca0b2fa991fd80409ad4939d6f31479c12ae",
+    "delta_claims.jsonl": "8d6fe8e93b413a54e45c33ff2948edf4ff230d965df3bc2d4aa491dd1d60bf2f",
+    "delta_objects.yaml": "fe2430422361a5e41df3e94d4dabbbd607fde65f0937b090e5f77860838df04a",
+    "verify_phase2.py": "aa9d6d23c61350b4b2c98954ecbeb1d079e992fc859c4bcc9f11a0dcaf6178aa"
+  },
+  "notes": "Phase 2 of Wave 11B"
+}

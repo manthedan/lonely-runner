@@ -1,0 +1,19 @@
+{
+  "wave_id": "wave26a_fable",
+  "source_origin": "research-index@c9a78439",
+  "claim_ids": [
+    "FALSE_W26A_MOTZKIN_CUTOFF",
+    "THM_W26A_MOTZKIN_GAP_TABLE",
+    "BARRIER_W26A_CIND_FLOOR",
+    "OPEN_W26A_CIND_VALUE",
+    "THM_W26A_BALANCED_DIAGONAL",
+    "THM_W26A_BALANCE_STAIRCASE"
+  ],
+  "files": {
+    "blueprint.md": "f02cb16f9b47a5e1a0ba17735f74bfa583258079c72a65bf934e5f77fb933c63",
+    "delta_claims.jsonl": "a53b47613a75d3e91f40554030da28a99835584fa1519dbb55e30bee708a5da0",
+    "delta_objects.yaml": "120c4d64d28b6b7670ce336c5d3e03c1dc7d79ae41d8e7e7467e45598a998a3e",
+    "reproduce.sh": "671eeb3be1c22375064bf9f3ebd953308cc7c94dc9af77357612b864140bec4d",
+    "verify.py": "9a06a31acc76f5bbfa0bc66692edccd07f72103ba146b6ecf4c810a9023e12dd"
+  }
+}

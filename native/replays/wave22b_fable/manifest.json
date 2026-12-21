@@ -1,0 +1,33 @@
+{
+  "wave_id": "wave22b_fable",
+  "source_origin": "research-index@c9a78439",
+  "claim_ids": [
+    "THM_W22B_STAR_PROFILE",
+    "THM_W22B_PAR_GE_2",
+    "THM_W22B_MEASURE_AMPLIFY",
+    "THM_W22B_PAIR_MEAN",
+    "THM_W22B_FAREY_MEAN",
+    "FALSE_W22B_CONSEC_MIN_MEAN",
+    "BARRIER_W22B_MEAN_ROUTE",
+    "OPEN_W22B_MEAN_FLOOR",
+    "OPEN_W22B_PAR_GAP",
+    "THM_W22B_SPAN_INTEGRALS",
+    "THM_W22B_PAR_GAP_BOUND",
+    "THM_W22B_MEAN_FROM_MEASURE",
+    "FALSE_W22B_MEAN_QUARTER_FAMILY",
+    "FALSE_W22B_MEASURE_LEVEL_35",
+    "OPEN_W22B_MEAN_WINDOW",
+    "OPEN_W22B_NEAR_TILING"
+  ],
+  "files": {
+    "blueprint.md": "3315ffe8cb9af6a7fc5f584eb6a5ea852fb9c161f6a8beda670d4d36f48734be",
+    "blueprint_phase2.md": "548cce7b43e69dd16049807e02443d21c17a64dbdff42bc505134462410c33a6",
+    "delta_claims.jsonl": "57cea635ad0d91b3d56999ae08a657cdb955ab53858c491588096f52474d6c57",
+    "delta_objects.yaml": "9d8b2851fb47d34d5952d6bedb10b2844745531072548cabc1bd36f1af3c1355",
+    "delta_phase2_claims.jsonl": "5855312642e7167dae3088e5defefc09ff69e1e682e5decfeae1a2935b19cafa",
+    "delta_phase2_objects.yaml": "d0d9683db11b6c76db4c03b22c6f05b91c9ced22228e15bcff64092ec7cf261f",
+    "reproduce.sh": "f19e460c8a5f049c6b461deff2232885f9350761d66c44c79117b507b70ea4d7",
+    "verify.py": "0446c101410d01ed85591b2261e5e39d7d57f450c5676693f30369997bc907f7",
+    "verify_phase2.py": "13706b97f784c948ddaf100a7dd70c8160fe195442211d8ca5a27cc83f57bdcc"
+  }
+}

@@ -1,0 +1,61 @@
+# Wave 16B delta: killer spectrum and pre-exposure good set.
+# Schema: objects -> {id, kind, symbol, definition, invariants, status, source}; counterexamples -> {id, kind, definition, properties}
+
+objects:
+  - id: OBJ_W16B_GOOD_SET
+    kind: proto_definition
+    symbol: "G_d(V'), W_d(V'), mu_d(V'), component data (u, i, v, i'', Delta, r)"
+    definition: "For finite V' in Z_{>0} and 0<d<1/2, G_d(V') = {t in R/Z : ||vt|| >= d for all v in V'}. W_d is the largest component width and mu_d the measure. A component is [(i+d)/u, (i''-d)/v] with binding pair u,v in V'. Delta = i''u - iv. At d = 1/q, r = q*Delta - u - v."
+    invariants:
+      - "Width = (Delta - d(u+v))/(uv). At d = 1/q width = r/(q u v) with r a nonnegative integer, r = -(u+v) mod q."
+      - "W_d(gV') = W_d(V')/g, so W_d(V')*max V' is dilation invariant."
+      - "G_{1/(k+1)}([k-1]) has phi(k) intervals with r = 1 and phi(k+1)-2 isolated points."
+      - "Isolated points are local maxima of value exactly d. They matter only for the strict spectrum."
+    status: proved_unaudited
+    source: "Wave 16B blueprint.md Steps 00-03, 10"
+
+  - id: OBJ_W16B_KILLER_SPECTRUM
+    kind: proto_definition
+    symbol: "K_d(V'), K_d^<=(V'), lambda_{V'}(w)"
+    definition: "lambda_{V'}(w) = L(V' u {w}) for w in Z_{>0}. K_d(V') = {w : lambda_{V'}(w) < d} and K_d^<=(V') = {w : lambda_{V'}(w) <= d}."
+    invariants:
+      - "LRC(k) iff K_{1/(k+1)}(V') is empty for every (k-1)-set V'."
+      - "A k-set V has L(V) <= 1/(k+1) iff v lies in K_{1/(k+1)}^<=(V minus v) for one, equivalently every, v in V."
+      - "w in K_d^<= iff every nondegenerate component of G_d(V') lies in one closed bad arc of w."
+      - "K_d^<= is contained in [1, 2d/W_d]. lambda_{V'}(w) >= L(V') w/(w + max V')."
+      - "K_d^<=([k-1]) = {jk : j/(jk+1) <= d} for d < 1/k."
+      - "K_d(gV') = g K_d(V') for d < min(1/4, L(V'))."
+    status: proved_unaudited
+    source: "Wave 16B blueprint.md Steps 00, 02, 04, 07, 11, 13"
+
+counterexamples:
+  - id: EX_W16B_1345
+    kind: finite_set
+    definition: "V' = {1,3,4,5}, k = 5, d = 1/6. Wave 16B blueprint.md Steps 15, 18."
+    properties:
+      - "L(V') = 2/9 at t = 4/9. Widest component [13/30, 11/24] has binding pair (5,4), r = 3, width 1/40."
+      - "W*H = 1/8 < 1/6, the value for [4]."
+      - "K_{1/6}^<= = {2, 9}. 9 = 5+4 is the mediant, allowed because r = 3 <= 4. Width ceiling 13, trivial ceiling 25."
+
+  - id: EX_W16B_TIGHT_TABLE
+    kind: finite_family
+    definition: "All primitive (k-1)-sets with k = 3,...,7 and max at most 40, 26, 18, 15, 13, at d = 1/(k+1). Wave 16B blueprint.md Step 14."
+    properties:
+      - "Nonempty weak spectrum only for subsets of [k], {1,3,4,7}, {1,3,4,5,9}, {1,2,3,4,5,7,12}, {1,4,5,6,7,11,13}."
+      - "Top killers are mediants with (u,v,r) = (1,k-1,1), (3,4,3), (5,4,3), (7,5,4), (7,6,3)."
+      - "Width minima W*H = 1/4, 1/5, 1/8, 3/28, 3/40 at {1,2}, {1,2,3}, {1,3,4,5}, {1,3,4,5,7}, {1,2,5,6,7,8}."
+
+  - id: EX_W16B_TWO_BLOCK
+    kind: finite_family
+    definition: "V' = [a] u [x, x+k-2-a] at d = 1/(k+1), 5 <= k <= 24, x < 3k. Wave 16B blueprint.md Step 16."
+    properties:
+      - "Replayed instances: (k,a,x) = (13,5,7) gives W*H = 65/1848, (16,5,11) gives 25/867, (24,7,16) gives 279/10000."
+      - "In a one-off exact scan the minimum of k*W*H per k stayed between 0.45 and 0.80."
+
+  - id: EX_W16B_CONSEC_LADDER
+    kind: family
+    definition: "V' = [k-1] with the thresholds d_j = j/(jk+1), j >= 1, k >= 2. Wave 16B blueprint.md Steps 11, 17."
+    properties:
+      - "L([k-1] u {jk}) = j/(jk+1) and L([k-1] u {w}) = 1/k when k does not divide w."
+      - "At d_j the top weak killer is jk and the width ceiling is 2j(k-1)."
+      - "Sporadic ladders: L({1,3,4,7j}) = 2j/(7j+3) for j <= 5, L({1,3,4,5,9j}) = 2j/(9j+4) for j = 2,3,4 and 1/6 at j = 1."

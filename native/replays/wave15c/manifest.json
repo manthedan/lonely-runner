@@ -1,0 +1,18 @@
+{
+  "wave_id": "wave15c",
+  "source_origin": "2026-12-20-act-as-the-research-sub-592867fb",
+  "claim_ids": [
+    "THM_W15C_INDEX2_COSET_PACKING",
+    "THM_W15C_SHIFTED_GAP_WITNESSES",
+    "BARRIER_W15C_ODD_GIRTH_LINEAR_K",
+    "BARRIER_W15C_CLOSED_SUBGROUP_G_EQ_K",
+    "THM_W15C_FAMILY_1_2M1_2M2",
+    "THM_W15C_DEGREE_M_SIGNED_BALANCE"
+  ],
+  "files": {
+    "blueprint.md": "91dcf382967a17c2bf71427d7607d232192f02bf469587826e3647599f1b13c9",
+    "delta_claims.jsonl": "435c1ef851ab7acc8dc441ae4de8571f17857616d238f32e32e0f64a83de0f57",
+    "delta_objects.yaml": "41e062ea46758c6aa600e25186b1fd2aad544e52972fb906f963e05af2a5fc3f",
+    "reproduce.sh": "0771fc9be9a1257899f17baf29c1ce2467201135d90f3a1c4161f5d13c9c1867"
+  }
+}

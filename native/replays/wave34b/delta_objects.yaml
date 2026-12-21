@@ -1,0 +1,17 @@
+objects:
+  - id: OBJ_W34B_PACK
+    kind: proto_definition
+    status: proved_unaudited
+    symbol: "R_e(x)"
+    definition: "Parity loads of triples in the exact 57-row mixed, ordinary and pure packing at height 9/4."
+    invariants:
+      - "Total load including pure equals 1/2 on each parity and each of 32 bins."
+      - "The integrated minimum of the three doubling costs on I is 27/640."
+    source: "Wave 34B blueprint.md Steps 12–15 and verify.py ROWS"
+counterexamples:
+  - id: EX_W34B_PARITY
+    kind: profinite_function
+    definition: "On (0,2) take 1/4 at odd marks and 3/4 at even marks, zero elsewhere, with capped individual sums for fused rays."
+    properties:
+      - "Mass one. Passes the two numerical disjunctions, linear Q/D/L and scalar midpoint inequality at every height 2<C<=9/4."
+      - "Fails the four-ray inverse and right saturation. No actual Case 1 realization."

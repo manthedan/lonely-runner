@@ -2664,6 +2664,14 @@ objects:
     status: "double_audited"
     source: "native/blueprints/THM_ARC_WINDING.md Steps 1–4"
 
+  - id: OBJ_VOID_CUT
+    kind: "proto_definition"
+    symbol: "F_H, h_p, D_s(R)"
+    definition: "For each valuation cut h at a prime p, track the lower-valuation part of a diffuse miss F_H, the centered frames moved by the cut, and the ordered different-center pairs R divisible by p^h in both roles. On terminal cells use a common retained miss at h_p, the last cut below all frame valuations dropping at most δN labels. D_s(R) narrows both test intervals by s."
+    invariants: ["A selected cut removes a frame or a positive fraction of the diffuse labels","On every terminal cell the retained miss after the lift is common to the eligible pairs"]
+    status: "double_audited"
+    source: "native/blueprints/THM_VOID_PAIRS.md Steps 4–10"
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set

@@ -17222,8 +17222,58 @@ def verify_arc_winding():
     return ans
 
 
+def verify_void_projections():
+    """Check the two cuts, row phase invariance and positive exact rank masks."""
+    from itertools import product
+    from fractions import Fraction as F
+    from math import gcd
+    nodes = erased = ranks = transformed = 0
+    for p in (2, 3, 5):
+        for e in range(4):
+            for heights in product(range(4), repeat=3):
+                def losses(h):
+                    return sum(a < h for a in heights)
+                h0 = max(h for h in range(e+1) if losses(h) <= 1)
+                for a, b in product(range(4), repeat=2):
+                    h = min(a,b)
+                    nodes += 1
+                    if h > e:
+                        # common shifts in complete classes mod p
+                        U = sorted({F(j*p**e, p**(e+1)) % 1 for j in range(p)})
+                        _check(U == [F(j,p) for j in range(p)], "unfolded first lift")
+                        continue
+                    if h > h0:
+                        _check(losses(h0+1) >= 2, "heavy lower side on the new branch")
+                        erased += 1
+                        continue
+                    _check(losses(h0) <= 1, "light terminal loss")
+                    for d in heights:
+                        if d >= h0:
+                            _check(p**d % p**h == 0, "surviving rows are shift invariant")
+                            transformed += 1
+    W = (2, 3, 4, 6, 8, 10, 12, 24, 30)
+    for v in W:
+        for n in range(2*v):
+            g = gcd(v,n)
+            true = [w for w in W if (w*n)%v == 0]
+            for j in range(21):
+                z = F(j,20)
+                idx = [w for w in true if w*z <= v]
+                P = [w for w in true if w < v]
+                S = [w for w in true if w > v and w*z <= v]
+                P0 = [(w, (n//g)*(w//(v//g)) % 6) for w in W if w < v and w%(v//g)==0]
+                _check(P0 == [(w, w*n//v % 6) for w in P], "reduced numerator")
+                for k in range(1,len(W)+1):
+                    actual = len(idx)==k and idx[-1]==v
+                    mask = (int(len(P) <= k-1 and not S)-int(len(P)<k-1 and not S))
+                    _check(actual == bool(mask), "positive last-letter predicate")
+                    ranks += 1
+    return nodes, erased, transformed, ranks
+
+
 def run_extended_checks():
     """Long exact replays run by native/test_regressions.py and CI."""
+    _check(verify_void_projections()==(12288,1188,20862,37422), "diffuse valuation cuts, row invariance and rank assignments")
     _check(verify_arc_winding()==(15,65,54,3,174,52,48), "arc winding")
     _check(verify_third_divisor()==(213,62811,576,6,14038,15), "third divisor")
     _check(verify_cusp_windows()==(7820, 9384, 14, 20155), "cuspwindows replay")

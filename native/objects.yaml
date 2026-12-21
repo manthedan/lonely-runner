@@ -3881,7 +3881,7 @@
     {
       "id": "OBJ_W34B_PACK",
       "kind": "proto_definition",
-      "status": "proved_unaudited",
+      "status": "audited",
       "symbol": "R_e(x)",
       "definition": "Parity loads of triples in the exact 57-row mixed, ordinary and pure packing at height 9/4.",
       "invariants": [
@@ -4063,7 +4063,7 @@
         "Failure is certified by a nonnegative linear plus pair form; three symbols {0,U,D} per cell suffice because a D window contains the U window of the same cell.",
         "At n=4 the threshold cost is 6 = j_4 for l=2 and l=3, and at least 11/2 for l=3/2, where the equal-length test on the same half-integer grid also has threshold 11/2."
       ],
-      "status": "proved_unaudited",
+      "status": "audited",
       "source": "Wave 33A wave33a_fable/blueprint.md Steps 05-06; verify.py min_marked, s3_two_length"
     },
     {
@@ -4075,7 +4075,7 @@
         "b_n = floor(3n/2) = j_n for n=2,...,8.",
         "n times the real threshold tends to 3/2, the continuum bathtub with gap law uniform on [1/3,1]."
       ],
-      "status": "proved_unaudited",
+      "status": "audited",
       "source": "Wave 33A wave33a_fable/blueprint.md Step 04; verify.py bathtub_ok"
     },
     {
@@ -4088,8 +4088,20 @@
         "All pairwise differences D_j - D_i share one uniform law, whose characteristic function sin(x)/x is -2/(3 pi) at x = 3 pi/2; six points violate Gram positivity.",
         "Not realizable. Variable lengths force the same ladder on the cores (l-L)_+."
       ],
-      "status": "proved_unaudited",
+      "status": "audited",
       "source": "Wave 33A wave33a_fable/blueprint.md Steps 11-12; verify.py s4_ladder"
+    },
+    {
+      "id": "OBJ_W37A_BURST",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "Q_N",
+      "definition": "Expected T(Z) for uniform time and distinct hit centers Z at radius 1/N, T(j)=(j−1)(j−4)+2 for j≥5 and zero otherwise. Also used with specified elected or process counts.",
+      "source": "Wave 37A blueprint.md Step 1; Wave 38A audit blueprint.md Section 2",
+      "invariants": [
+        "Nondecreasing on nonnegative integers",
+        "Vanishes through four"
+      ]
     }
   ],
   "counterexamples": [

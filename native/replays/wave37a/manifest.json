@@ -1,0 +1,17 @@
+{
+  "wave_id": "wave37a",
+  "source_origin": "2026-12-21-act-as-the-research-sub-ec353f6e",
+  "claim_ids": [
+    "THM_W37A_TWO_TIME",
+    "THM_W37A_CLOCK_BURST",
+    "THM_W37A_BURST_BRIDGE",
+    "THM_W37A_ENERGY_BURST"
+  ],
+  "files": {
+    "blueprint.md": "7af3d834e64819adcb05df8a362d7a936f00d56b3ee085c6d2d5e87e130c3295",
+    "delta_claims.jsonl": "52c0e37ca801731d5a90df065c2efa96801428fa94c97a20bb1c52bec73928f4",
+    "delta_objects.yaml": "6da6dbc734eca4a9a813b50b6bc86bb5c29d1ca74c4c31273471b254f2cee5e0",
+    "reproduce.sh": "3cb3cd4aaf1186581b41e4bb346db40e94aa5a9766f2d4352a045274d0236efb",
+    "verify.py": "6884dbb5c0856a391724e8c153c8111aaf6b3c959205391da5d413016a2bb9b7"
+  }
+}

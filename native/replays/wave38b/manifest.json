@@ -1,0 +1,17 @@
+{
+  "wave_id": "wave38b",
+  "base_commit": "2f5b80e11d036dc9e946b8d60220c715ace3fde2",
+  "claim_ids": [
+    "INPUT_AFFINE_COLORS",
+    "INPUT_AFFINE_WITNESS",
+    "THM_POLYNOMIAL_HEIGHT_MAJORITY"
+  ],
+  "files": {
+    "blueprint.md": "f11b74b7219a71676b731c5b01938d404b76318a891e1550ef5ab3dd1e21ff79",
+    "delta_claims.jsonl": "5a6b6ca0a859fd3ea00f3783dc0fa6df94df7f992691292c0b5fcc6d9fb24593",
+    "delta_objects.yaml": "6e2525903888e102802d66c1df19629afe8818f95b69cde0db8250f06d95c99a",
+    "reproduce.sh": "70ba15c9e9f6db2024dee65cc06a05be00500473961a9ba5a9aa6f6b4860e461",
+    "verify.py": "76415fffdd630876848e3107b37d2b5ab4ad876df538f272584b357059842495"
+  },
+  "notes": "Wave 38B independent adversarial audit of INPUT_AFFINE_COLORS, INPUT_AFFINE_WITNESS, and THM_POLYNOMIAL_HEIGHT_MAJORITY (Protocol v3.0)."
+}

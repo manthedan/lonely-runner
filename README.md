@@ -16,7 +16,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 - [`STATE.md`](STATE.md) — Honest <=5-page state of the project (Lean checks, transitive dependency caveats, and literature baselines).
 - [`native/Lean-claims.md`](native/Lean-claims.md) & [`native/reproduce_all.py`](native/reproduce_all.py) — Full 21-package Lean verification map and single master reproducibility runner (`--fast`, `--manifests-only`, `--wave`, `--from-scratch`).
-- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory of all rescued Lever 1 proofs, SHA256 manifests, and exact verifiers (including `wave9b/`, `wave8a/`, `wave9d/`).
+- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory of all rescued Lever 1 proofs, SHA256 manifests, and exact verifiers (through `wave38c/`).
 - [`native/PROTOCOL.md`](native/PROTOCOL.md) — Research workflow, review criteria and extended test instructions.
 - [`native/objects.yaml`](native/objects.yaml) — Canonical mathematical objects, new proto-definitions, and killer counterexamples (JSON-compatible YAML).
 - [`native/claims.jsonl`](native/claims.jsonl) — Machine-readable Implication & Obstruction DAG.
@@ -37,6 +37,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 | Normalized clearance | $`\inf L/\bar L>2`$ outside $`\{g\},\{g,2g\}`$ | [Uniform gap](native/blueprints/THM_W22B_UNIFORM_GAP.md), audited |
 | Stationary unit-window covers | The least intensity for $`g_2\le1`$ is computable and at most $`\nu\le19/12`$. The infimum for $`g_2=1`$ is exactly $`\nu`$. | [Word test](native/blueprints/THM_STATIONARY_WORDS.md), [complete positivity](native/blueprints/THM_CP_GAPS.md), audited |
 | Almost covers with $`2k_{\mathrm{eff}}/N\le1.504+o(1)`$ | One grid of length $`NT_N`$ suffices for any $`T_N\to\infty`$, at arbitrary list size and height | [Effective cover](native/blueprints/THM_EFFECTIVE_COVER.md), audited |
+| Arbitrary-height burst-penalty bridge (`THM_W37A_BURST_BRIDGE`, `THM_W37A_ENERGY_BURST`) | Grid-sparse sets with $`\limsup Q_N\le1/8`$ (or $`<1/3`$ on all translates) satisfy eventual $`L(V)>1/N`$; low-energy core $`X\cup S`$ obeys $`\liminf\mathbb ET\ge a(r-2)^2+(2a-1)_+/3>0`$ | **Conditional AI-audited** (Waves 37A-P1/38A; `THM_W37A_ENERGY_BURST`, `THM_CLOCK_REMOVAL`, and `THM_SPARSE_MEDIAN` are `unconditional`; `THM_W37A_BURST_BRIDGE` rests on `INPUT_VOID_EXCHANGE`) |
 | Near $`g[1,n-1]`$ with $`r=o(n)`$ holes and at most $`n`$ speeds | $`p_n\gg ((r-\log^*n)/n)^2`$ when $`r-\log^*n\to\infty`$ | [Sharp isolation](native/blueprints/THM_QUADRATIC_ISOLATION.md), [examples](native/blueprints/THM_GRID_EDGE.md), audited |
 | Two complete grids $`g_1[m_1] \cup g_2[m_2]`$ | **Exact LRC $`1/(\lvert V\rvert+1)`$ for ALL dilations & lengths** | **Lean 4.37** ([`two-grids/lean`](native/formalizations/two-grids/lean/)) |
 | Arbitrary-height replacements omitting $`1`$ or $`d\le 2N/5`$ | Clearance $`>1/(N+1)`$ for $`m \le N/4`$ ($`1\notin V`$) & $`m \le N\varphi(d)/(20d)`$ | **Lean 4.37** ([`missing-replacements/lean`](native/formalizations/missing-replacements/lean/)) |

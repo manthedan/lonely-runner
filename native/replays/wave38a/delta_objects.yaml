@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W37A_BURST",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "Q_N",
+      "definition": "Expected T(Z) for uniform time and distinct hit centers Z at radius 1/N, T(j)=(j−1)(j−4)+2 for j≥5 and zero otherwise. Also used with specified elected or process counts.",
+      "source": "Wave 37A blueprint.md Step 1; Wave 38A audit blueprint.md Section 2",
+      "invariants": [
+        "Nondecreasing on nonnegative integers",
+        "Vanishes through four"
+      ]
+    }
+  ],
+  "counterexamples": []
+}

@@ -123,6 +123,17 @@ class Regressions(unittest.TestCase):
             with self.assertRaises(ValueError):
                 query_graph.load_claims()
 
+    def test_query_graph_dir_flag(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            shutil.copy2(query_graph.DIR / "claims.jsonl", t / "claims.jsonl")
+            shutil.copy2(query_graph.DIR / "objects.yaml", t / "objects.yaml")
+            cmd = [sys.executable, "-OB", str(query_graph.DIR / "query_graph.py"),
+                   "--dir", str(t), "--validate"]
+            proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
+            self.assertIn("DAG VALID:", proc.stdout)
+            self.assertIn("invalid=0", proc.stdout)
+
     def test_result_multiplicity(self):
         for name in ("half-seven/check_half.py", "seven-quarter/check_four.py",
                      "seven-quarter/check_seven.py", "pair-spectrum/check_turnover.py"):
@@ -163,15 +174,26 @@ class Regressions(unittest.TestCase):
             root = Path(tmp)
             make_fixture(root)
             self.assertEqual(check_state_sync.run_checks(root)["errors"], [])
+            live_claims = query_graph.load_claims()
+            live_assurance = query_graph.compute_transitive_assurance(live_claims)
+            dt = sum(1 for c in live_claims.values() if c["status"] == "DOUBLE_AUDITED")
+            dc = sum(1 for cid, (eff, _) in live_assurance.items()
+                     if live_claims[cid]["status"] == "DOUBLE_AUDITED" and eff == "conditional")
+            at = sum(1 for c in live_claims.values() if c["status"] == "AUDITED")
+            ac = sum(1 for cid, (eff, _) in live_assurance.items()
+                     if live_claims[cid]["status"] == "AUDITED" and eff == "conditional")
+            live_total = len(live_claims)
+            live_dc = f"{dc} of {dt}"
+            live_ac = f"{ac} of {at}"
             for name, token, replacement in [
-                ("STATE.md", "832 claim cards", "claim cards"),
-                ("STATE.md", "76 of 244", "75 of 244"),
-                ("STATE.md", "57 of 385", "57 of 386"),
+                ("STATE.md", f"{live_total} claim cards", "claim cards"),
+                ("STATE.md", live_dc, f"{dc - 1} of {dt}"),
+                ("STATE.md", live_ac, f"{ac} of {at + 1}"),
                 ("STATE.md", "## 4.", "### 4."),
                 ("STATE.md", "## 8.", "## 8. LEM_UNKNOWN"),
                 ("STATE.md", "| `THM_GAIN55` |", "| `THM_GAIN55` | extra |"),
-                ("STATE.md", "| 244 |", "| 245 |"),
-                ("README.md", "| Poisson pair", "Poisson pair"),
+                ("STATE.md", f"| {dt} |", f"| {dt + 1} |"),
+                ("README.md", "| Poisson pair", "| Poisson pair | extra |"),
                 ("README.md", "| Problem |", "| Topic |"),
                 ("native/Lean-claims.md", "## 2.", "### 2."),
                 ("native/Lean-claims.md", "| `OddCubes`", "`OddCubes`"),
@@ -192,7 +214,7 @@ class Regressions(unittest.TestCase):
             t = Path(tmp)
             make_fixture(t)
             state = t / "STATE.md"
-            state.write_text(state.read_text(encoding="utf-8").replace("832 claim cards", "999 claim cards"),
+            state.write_text(state.read_text(encoding="utf-8").replace(f"{live_total} claim cards", "999 claim cards"),
                              encoding="utf-8")
             res = check_state_sync.run_checks(t)
             self.assertFalse(res["ok"])

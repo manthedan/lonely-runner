@@ -1,0 +1,25 @@
+{
+  "wave_id": "wave37c",
+  "source_origin": "helium-cross-audit-w34b-w33a@121e238d",
+  "claim_ids": [
+    "BARRIER_W34B_PARITY",
+    "THM_W34B_BINARY_LIFTS",
+    "THM_W34B_MOD6_PRESSURE",
+    "OPEN_W34B_HIGH_CELLS",
+    "THM_W33A_WORD_THRESHOLDS",
+    "THM_W33A_MARK_RATIO_BARRIER",
+    "THM_W33A_SATURATION_RIGIDITY",
+    "THM_W33A_TWO_LENGTH_WORD_TEST",
+    "THM_W33A_LADDER_GRAM",
+    "BARRIER_W33A_FIRST_ORDER_BLIND",
+    "FALSE_W33A_HOMOGENIZATION",
+    "OPEN_W33A_UNSATURATED_LONG_GAPS"
+  ],
+  "files": {
+    "blueprint.md": "75ebc528766820fa13cccb86207aca767331468e300b5ac1fc4a5f3ccd118dd6",
+    "delta_claims.jsonl": "722f52e65f7ae6ad360ee36bb7c6390edae9a285025acb1d4e299388497afafa",
+    "delta_objects.yaml": "fe0874cf457f0e7f81f2441f1146a303376dadddcf88df45df56b89d76679635",
+    "reproduce.sh": "034ecfefdad928b232fd94d8ba8449aa2b4f0aaf526af771b76a7e7ab2e594b1",
+    "verify.py": "9f31cc42de60085914eb81dd4a42a3b5f3ab8cbe528ee9c4f757a7ab70309e06"
+  }
+}

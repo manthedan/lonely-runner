@@ -1,0 +1,21 @@
+{
+  "wave_id": "wave38a",
+  "base_commit": "2f5b80e11d036dc9e946b8d60220c715ace3fde2",
+  "audited_wave": "wave37a",
+  "claim_ids": [
+    "THM_W37A_TWO_TIME",
+    "THM_W37A_CLOCK_BURST",
+    "THM_W37A_BURST_BRIDGE",
+    "THM_W37A_ENERGY_BURST"
+  ],
+  "object_ids": [
+    "OBJ_W37A_BURST"
+  ],
+  "files": {
+    "blueprint.md": "b503d08aee720bf35d5a3f9a0d6f43650f050cfe1837d6a50a8f45ef5a60a77e",
+    "delta_claims.jsonl": "840b91af432dba2b0dcb9d3b8a4579ce39e7682b3906d87509ebe5013469b639",
+    "delta_objects.yaml": "002776cf36fdb58b75e024192b2353ded6501da79689d375d885b21971623106",
+    "reproduce.sh": "3cb3cd4aaf1186581b41e4bb346db40e94aa5a9766f2d4352a045274d0236efb",
+    "verify.py": "2d3a6e45348bc205561615bff511beeaccc44b2c44ec4ed3fb5f1874773d33eb"
+  }
+}

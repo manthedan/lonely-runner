@@ -212,7 +212,9 @@ def transitive_deps(claims, target):
 
 
 def main():
+    global DIR
     p = argparse.ArgumentParser(description="Validate & query LRC LLM-native claims DAG")
+    p.add_argument("--dir", metavar="PATH", help="Directory containing claims.jsonl and objects.yaml")
     p.add_argument("--validate", action="store_true")
     p.add_argument("--summary", action="store_true")
     p.add_argument("--open", action="store_true")
@@ -222,11 +224,17 @@ def main():
     p.add_argument("--assurance", action="store_true")
     args = p.parse_args()
 
+    old_dir = DIR
+    if args.dir is not None:
+        DIR = pathlib.Path(args.dir).resolve()
     try:
-        claims = load_claims()
-        obj_ids = load_object_ids()
-    except (OSError, ValueError) as exc:
-        p.error(str(exc))
+        try:
+            claims = load_claims()
+            obj_ids = load_object_ids()
+        except (OSError, ValueError) as exc:
+            p.error(str(exc))
+    finally:
+        DIR = old_dir
     errors = validate(claims, obj_ids)
     if errors:
         p.error("\n".join(errors))

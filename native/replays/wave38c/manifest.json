@@ -1,0 +1,19 @@
+{
+  "wave_id": "wave38c",
+  "base_commit": "2f5b80e11d036dc9e946b8d60220c715ace3fde2",
+  "source_origin": "2026-12-21-act-as-the-review-sub-a2acddee",
+  "claim_ids": [
+    "INPUT_AFFINE_AVERAGES",
+    "THM_COLOR_RECORD_INPUT",
+    "THM_PRIME_COLOR_INPUT",
+    "THM_PROGRESSION_PARTS_INPUT",
+    "THM_SLOPE_MOMENTS_INPUT"
+  ],
+  "files": {
+    "blueprint.md": "813ec0d0166b8c2018087029f38669d6cb0002978ebf95371518f8d5361af37a",
+    "delta_claims.jsonl": "fe45d1826de4ae229c2a98bef24f2fa154621b818ff5a0701e251b7cf14d5825",
+    "delta_objects.yaml": "6e2525903888e102802d66c1df19629afe8818f95b69cde0db8250f06d95c99a",
+    "reproduce.sh": "3cb3cd4aaf1186581b41e4bb346db40e94aa5a9766f2d4352a045274d0236efb",
+    "verify.py": "0df84ebb8017743155e4b679f5bf288501aae706ca68be11d19908bf659a4804"
+  }
+}

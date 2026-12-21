@@ -1,0 +1,18 @@
+{
+  "wave_id": "wave37b",
+  "base_commit": "121e238df94b8b520137b3c5b7943770e2189af0",
+  "claim_ids": [
+    "INPUT_DISTINCT_UI",
+    "INPUT_MARKED_PAIRS",
+    "INPUT_SEPARATED_GRIDS",
+    "INPUT_GRID_MEAN",
+    "INPUT_CLUSTER_RIGIDITY"
+  ],
+  "files": {
+    "blueprint.md": "e4f808f5a43a54ead40d63f29b1ed9b9ab70ffa765ecc3a20ccfdbbdac9a14fc",
+    "delta_claims.jsonl": "7bcbe6c996c6da21f733bcc80b22ac877e93c95989bc682d2f60f9fc5eb55fea",
+    "delta_objects.yaml": "89049671153e3cf97902b173a71f3a0127dc61663ff6343e24e7fe4aa1df8d69",
+    "reproduce.sh": "13a8e6452283d5752f36aeb8b0b06ca2ef813cb22a487b5cdb9ecd14fee59c4b",
+    "verify.py": "6c4f08da0438397ac10ebbb639cf28ec7d2b6b4ce06365e46c17a4a0b233f480"
+  }
+}

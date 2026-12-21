@@ -2,9 +2,9 @@
 
 Rescued against `origin/main` @ `6aed7951` (plus `40c60fd2` baseline) and `origin/research-index` @ `c9a78439`.
 
-- **Wave replay folders:** 56 (9 Fable clean-room folders from `origin/research-index` + 47 scratch wave/audit folders, including `wave8a/`, `wave9b/`, `wave9d/`, `wave36a/`, `wave36c/`)
+- **Wave replay folders:** 62 (9 Fable clean-room folders from `origin/research-index` + 53 scratch wave/audit folders, including `wave8a/`, `wave9b/`, `wave9d/`, `wave36a/`, `wave36c/`, `wave37a/`, `wave37b/`, `wave37c/`, `wave38a/`, `wave38b/`, `wave38c/`)
 - **Supplemental notes:** `research_index_notes/` (7 lightweight Fable/Helium strike and idea markdown files from `origin/research-index`)
-- **Archive size (before this index):** 389 files, 4.82 MB (target < 10 MB; 0 files > 500 KB; largest file: `wave21b/reproduce.sh` at 487,554 bytes)
+- **Archive size (excl. `INVENTORY.md`):** 451 files, 5.24 MB (target < 10 MB; 0 files > 500 KB; largest file: `wave21b/reproduce.sh` at 487,554 bytes)
 - **Scope:** Source evidence only (`blueprint*.md`/`report.md`, `verify*.py`, `phase*.py`, `audit*.md`/`AUDIT.md`, `audit*.py`, `reproduce.sh`/`replay34a.sh`, `delta*.jsonl`, `delta*.yaml`, plus helper/certificate `.py` modules directly imported or executed by `verify*.py`/`reproduce.sh`). Excluded: cloned repos, `base_native/`, `oracle.py`, `query_graph.py`, `__pycache__`, `.git`, `.zip`, logs, binary/data dumps.
 
 ## Rescued Wave Folders
@@ -67,6 +67,12 @@ Rescued against `origin/main` @ `6aed7951` (plus `40c60fd2` baseline) and `origi
 | `wave35b/` | `2026-12-21-act-as-the-implementation-sub-712dde6b` | 0 | Yes | Yes | 5 | 17.9 | Wave 35B cross-audit of Wave 33B |
 | `wave36a/` | `2026-12-21-act-as-the-review-sub-281d9e3c` | 2 | Yes | Yes | 6 | 42.1 | Wave 36A independent audit of `THM_VOLUME_ANCHOR` & `THM_DISPLACEMENT` (unlocks unconditional `THM_EFFECTIVE_COPRIME` & `THM_COPRIME_FINITE_REDUCTION`) |
 | `wave36c/` | `2026-12-21-act-as-the-review-sub-339b0f23` | 10 | Yes | Yes | 10 | 89.7 | Wave 36C independent audit of Wave 35A (8/8 proved claims `AUDITED`, plus updated `OPEN_W35A_DIL_EXISTENCE`, `FALSE_W35A_POISSON_RIGIDITY`, and 7 objects/counterexamples) |
+| `wave37a/` | `2026-12-21-act-as-the-research-sub-ec353f6e` | 4 | Yes | Yes | 6 | 12.7 | Wave 37A Phase 1: Wall 3 burst penalty `OBJ_W37A_BURST` & strict LRC bridge (`THM_W37A_TWO_TIME`, `THM_W37A_CLOCK_BURST`, `THM_W37A_BURST_BRIDGE`, `THM_W37A_ENERGY_BURST`) |
+| `wave37b/` | `2026-12-21-act-as-the-review-sub-9b3dcbf8` | 5 | Yes | Yes | 6 | 33.3 | Wave 37B independent audit of 5 Wall 3 `INPUT_*` bottlenecks (`INPUT_DISTINCT_UI`, `INPUT_MARKED_PAIRS`, `INPUT_SEPARATED_GRIDS`, `INPUT_GRID_MEAN`, `INPUT_CLUSTER_RIGIDITY`) |
+| `wave37c/` | `2026-12-21-act-as-the-review-sub-e4c53a5a` | 12 | Yes | Yes | 6 | 54.9 | Wave 37C independent cross-audit of Wave 34B (`3/3`) & Wave 33A (`6/6`), plus 4 objects upgraded to `audited` |
+| `wave38a/` | `2026-12-21-act-as-the-review-sub-b0d31079` | 4 | Yes | Yes | 6 | 28.8 | Wave 38A independent cross-audit of Wave 37A Phase 1 (`4/4` claims `AUDITED`, `OBJ_W37A_BURST` `audited`) |
+| `wave38b/` | `2026-12-21-act-as-the-review-sub-3f005fb1` | 3 | Yes | Yes | 6 | 40.3 | Wave 38B independent audit of `INPUT_AFFINE_COLORS`, `INPUT_AFFINE_WITNESS`, and `THM_POLYNOMIAL_HEIGHT_MAJORITY` |
+| `wave38c/` | `2026-12-21-act-as-the-review-sub-a2acddee` | 5 | Yes | Yes | 6 | 45.6 | Wave 38C independent audit of final 5 draft ancestors of `THM_CLOCK_REMOVAL` & `THM_SPARSE_MEDIAN` (`INPUT_AFFINE_AVERAGES`, `THM_COLOR_RECORD_INPUT`, `THM_PRIME_COLOR_INPUT`, `THM_PROGRESSION_PARTS_INPUT`, `THM_SLOPE_MOMENTS_INPUT`) |
 | `research_index_notes/` | `research-index@c9a78439` | 0 | N/A | N/A | 7 | 504.0 | Lightweight Fable/Helium strike and idea notes from origin/research-index |
 
 ## Claim-ID Coverage (`_W\d+[A-Z]?_` prefixes in `native/claims.jsonl`)
@@ -113,6 +119,7 @@ Rescued against `origin/main` @ `6aed7951` (plus `40c60fd2` baseline) and `origi
 | `W33B` | 8/8 | Yes | Yes | `wave33b/` |
 | `W34B` | 4/4 | Yes | Yes | `wave34b/` |
 | `W35A` | 10/10 | Yes | Yes | `wave35a/`, `wave36c/` |
+| `W37A` | 4/4 | Yes | Yes | `wave37a/`, `wave38a/` |
 
 ## Unrecovered / Integration-Only Waves (`W10..W35`)
 

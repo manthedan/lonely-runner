@@ -70,6 +70,15 @@ card changes. Lint runs the generator in `--check` mode.
 9. **Explicit Stop-and-Pivot Trigger:**
    If your best achievable result is an incremental constant tweak inside a known framework, **STOP**, prove the sharp obstruction/ceiling (`BARRIER` / `FALSIFIED` card), and name the new object required to bypass it.
 
+## Verification & Synthesis Rules (`ds-frontier` Borrow)
+
+1. **Manuscript ↔ DAG lockstep (`native/check_state_sync.py`):**
+   Run `python3 -OB native/check_state_sync.py --check` (wired into `native/lint_repo.py`) after any edit to `claims.jsonl`, `STATE.md`, `README.md`, or `native/Lean-claims.md`. Enforces exact counts, transitive conditional fractions, claim ID existence, Lean-card completeness, repo-relative link/path existence, and anti-overclaim qualifiers in `README.md`.
+2. **Master reproducibility runner (`native/reproduce_all.py`):**
+   Run `python3 -OB native/reproduce_all.py --fast` before merging (verifies SHA256s across every `native/replays/*/manifest.json` plus DAG, state-sync, lint, oracle, and smoke regressions under `-OB`). Use `--wave <wave_id>` for isolated temp-dir replay of a single wave or `--from-scratch --jobs 2` to replay all waves in parallel without dirtying the working tree.
+3. **Dedicated simplification waves & multi-paradigm collision prompts:**
+   Schedule periodic simplification waves whose sole goal is shorter blueprints, fewer dependencies, and cleaner objects (zero new theorems). When a wall resists two sprints, launch multi-paradigm collision prompts pairing genuinely distinct lenses (e.g. profinite harmonic analysis vs. geometry of numbers vs. extremal combinatorics) against the exact same `OPEN_BRIDGE` card.
+
 ## Card conventions
 
 Use the fields and kind/status pairs enforced by `query_graph.py`. Every object requires a source. Every claim requires both reference lists. An empty `killed_by` means no separate witness card is registered. Use `depends_on` for supporting claims and record motivation in the source or hypotheses.

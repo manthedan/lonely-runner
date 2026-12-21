@@ -15,6 +15,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 ```
 
 - [`STATE.md`](STATE.md) — Honest <=5-page state of the project (Lean checks, transitive dependency caveats, and literature baselines).
+- [`native/Lean-claims.md`](native/Lean-claims.md) & [`native/reproduce_all.py`](native/reproduce_all.py) — Full 21-package Lean verification map and single master reproducibility runner (`--fast`, `--manifests-only`, `--wave`, `--from-scratch`).
 - [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory of all rescued Lever 1 proofs, SHA256 manifests, and exact verifiers (including `wave9b/`, `wave8a/`, `wave9d/`).
 - [`native/PROTOCOL.md`](native/PROTOCOL.md) — Research workflow, review criteria and extended test instructions.
 - [`native/objects.yaml`](native/objects.yaml) — Canonical mathematical objects, new proto-definitions, and killer counterexamples (JSON-compatible YAML).
@@ -43,7 +44,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 | Hybrid $`G \cup R`$ & finite congruence engine | $`s^2/24 \le p_N \le 4\sqrt{s}`$, Band/Four-Set/One-Third/Doubling-Cover laws | **Lean 4.37** ([`mediant-hybrid/lean`](native/formalizations/mediant-hybrid/lean/), [`band-laws/lean`](native/formalizations/band-laws/lean/), [`window-forcing/lean`](native/formalizations/window-forcing/lean/)) |
 | Small-doubling stability ($`\lvert V-V\rvert \le KN`$, any height) | **Reduces to linear-height stability $`[CN]`$** for every fixed $`C`$ | **Audited** (Wave 3B/4D) |
 | Linear-height stability $`V \subset [CN]`$ | **Case 2 closed for every fixed $`C \ge 1`$** (conductor-free), **Nonlinear Hunter–Worsley** survives all 8 trees; **only Case 1 open** | **Double-Audited** (`<3N`) + Waves 9B and 10A (all fixed $`C`$) |
-| Poisson pair correlations | $`\nu > 1.52016235`$; cyclic perfect difference step $`> 1.520148k`$ ($`k\ge 10^5`$) | **Lean 4.37** (`poisson-gaps/lean`) |
+| Poisson pair correlations | $`\nu > 1.52016235`$; cyclic perfect difference step $`> 1.520148k`$ ($`k\ge 10^5`$) | **Lean 4.37** ([`poisson-gaps/lean`](archive/legacy/poisson-gaps/lean/)) |
 
 ## Active Open Walls (`native/claims.jsonl`)
 

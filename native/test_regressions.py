@@ -1,8 +1,10 @@
 """Independent oracle and tooling controls. Run with python3 -B native/test_regressions.py."""
 
+import hashlib
 import itertools
 import json
 import math
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -11,8 +13,10 @@ import unittest
 from fractions import Fraction
 from unittest.mock import patch
 
+import check_state_sync
 import oracle
 import query_graph
+import reproduce_all
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import verify_preprints
@@ -124,6 +128,120 @@ class Regressions(unittest.TestCase):
             verify_preprints.check_output(name, "\n".join(required))
             with self.assertRaises(SystemExit):
                 verify_preprints.check_output(name, "\n".join(dict.fromkeys(required)))
+
+    def test_check_state_sync(self):
+        real_root = query_graph.DIR.parent
+        report = check_state_sync.run_checks(real_root)
+        self.assertTrue(report["ok"], report["errors"])
+
+        def make_fixture(tmp_path):
+            (tmp_path / "native").mkdir()
+            shutil.copy2(real_root / "native" / "claims.jsonl", tmp_path / "native" / "claims.jsonl")
+            shutil.copy2(real_root / "STATE.md", tmp_path / "STATE.md")
+            shutil.copy2(real_root / "README.md", tmp_path / "README.md")
+            shutil.copy2(real_root / "native" / "Lean-claims.md", tmp_path / "native" / "Lean-claims.md")
+            # Stub referenced directories/paths so negative tests isolate the intended failure.
+            for rel in ("gain55-preprint/lean", "archive/legacy/poisson-gaps/lean",
+                        "native/formalizations", "native/claims.jsonl", "native/check_state_sync.py",
+                        "odd-cubes/lean", "DoubleGap.lean"):
+                target = tmp_path / rel
+                if rel.endswith((".lean", ".jsonl", ".py")):
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.touch()
+                else:
+                    target.mkdir(parents=True, exist_ok=True)
+            for sub in ("coprime-clearance/lean", "two-grids/lean", "missing-replacements/lean",
+                        "replacement-rigidity/lean", "mediant-hybrid/lean", "band-laws/lean",
+                        "window-forcing/lean"):
+                (tmp_path / "native" / "formalizations" / sub).mkdir(parents=True, exist_ok=True)
+            for sub in ("bounded-height", "coprime-odd", "coprime-thirds", "even-cubes",
+                        "group-cubes", "interval-cubes", "odd-normal-coverings", "rank-three",
+                        "two-groups", "uniform-count"):
+                (tmp_path / "archive" / "legacy" / sub / "lean").mkdir(parents=True, exist_ok=True)
+
+        # (a) Wrong claim count in STATE.md
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            make_fixture(t)
+            state = t / "STATE.md"
+            state.write_text(state.read_text(encoding="utf-8").replace("832 claim cards", "999 claim cards"),
+                             encoding="utf-8")
+            res = check_state_sync.run_checks(t)
+            self.assertFalse(res["ok"])
+            self.assertTrue(any("total claims count 999" in e for e in res["errors"]), res["errors"])
+
+        # (b) Nonexistent claim ID THM_FAKE_999 in STATE.md
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            make_fixture(t)
+            state = t / "STATE.md"
+            state.write_text(state.read_text(encoding="utf-8") + "\nSee `THM_FAKE_999`.\n",
+                             encoding="utf-8")
+            res = check_state_sync.run_checks(t)
+            self.assertFalse(res["ok"])
+            self.assertTrue(any("THM_FAKE_999" in e for e in res["errors"]), res["errors"])
+
+        # (c) README.md labeling 0.53565/k as bare **Audited**
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            make_fixture(t)
+            readme = t / "README.md"
+            old_cell = "**Conditional / Unaudited draft** (depends on DRAFT_REPLAYED gain71; see [STATE.md](STATE.md))"
+            readme.write_text(readme.read_text(encoding="utf-8").replace(old_cell, "**Audited**"),
+                              encoding="utf-8")
+            res = check_state_sync.run_checks(t)
+            self.assertFalse(res["ok"])
+            self.assertTrue(any("overclaim risk" in e and "0.53565" in e for e in res["errors"]), res["errors"])
+
+        # (d) Missing LEAN_VERIFIED card in native/Lean-claims.md
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            make_fixture(t)
+            lean_doc = t / "native" / "Lean-claims.md"
+            lines = [ln for ln in lean_doc.read_text(encoding="utf-8").splitlines()
+                     if not ln.startswith("| `THM_TWO_GRIDS` |")]
+            lean_doc.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            res = check_state_sync.run_checks(t)
+            self.assertFalse(res["ok"])
+            self.assertTrue(any("missing LEAN_VERIFIED claim `THM_TWO_GRIDS`" in e for e in res["errors"]),
+                            res["errors"])
+
+    def test_reproduce_manifests(self):
+        real_res = reproduce_all.verify_manifests()
+        self.assertTrue(real_res["ok"], real_res["errors"])
+        self.assertGreaterEqual(real_res["dirs"], 50)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            wave = Path(tmp) / "wave_test"
+            wave.mkdir()
+            data_file = wave / "verify.py"
+            data_file.write_text("print('ok')\n", encoding="utf-8")
+            digest = hashlib.sha256(data_file.read_bytes()).hexdigest()
+            manifest = wave / "manifest.json"
+            manifest.write_text(json.dumps({"wave_id": "wave_test", "files": {"verify.py": digest}}),
+                                encoding="utf-8")
+            self.assertTrue(reproduce_all.verify_manifests(Path(tmp))["ok"])
+
+            # Tampered file (SHA256 mismatch)
+            data_file.write_text("print('tampered')\n", encoding="utf-8")
+            bad = reproduce_all.verify_manifests(Path(tmp))
+            self.assertFalse(bad["ok"])
+            self.assertTrue(any("sha256 mismatch" in e for e in bad["errors"]), bad["errors"])
+
+            # Missing file
+            data_file.unlink()
+            missing = reproduce_all.verify_manifests(Path(tmp))
+            self.assertFalse(missing["ok"])
+            self.assertTrue(any("missing file" in e for e in missing["errors"]), missing["errors"])
+
+    def test_new_scripts_ast_gate(self):
+        cmd = [
+            sys.executable, "-OB", str(query_graph.DIR / "check_verifier_ast.py"),
+            str(query_graph.DIR / "check_state_sync.py"),
+            str(query_graph.DIR / "reproduce_all.py"),
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
 
 if __name__ == "__main__":

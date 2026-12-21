@@ -167,6 +167,7 @@ def main():
     if not errors:
         check_research_layout(errors)
         check_subcommand("generate_indexes.py", ["--check"], errors)
+        check_subcommand("check_state_sync.py", ["--check"], errors)
     check_subcommand("oracle.py", [], errors)
 
     if errors:

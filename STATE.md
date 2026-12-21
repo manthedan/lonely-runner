@@ -194,20 +194,20 @@ If $`\min F/\max S>C_1(k,r)\,\Gamma_1(F)`$ then $`L(V)>1/(k+1)`$. Moreover $`\Ga
 
 ## 8. All ten Lean-verified claims
 
-"Static scan" means: no `sorry`, `admit`, `axiom`, `native_decide` or `unsafe` outside the statement file, and a `CheckAxioms.lean` is present. Only the first row has a build I could confirm from CI. The other nine now live in eight Lean packages merged into `main`. Fable found **no GitHub CI run** for those eight packages at audit time. They were not rebuilt for this audit, and except for `THM_COPRIME_3Q` their card text was not compared line by line with the Lean statements.
+"Static scan" means: no `sorry`, `admit`, `axiom`, `native_decide` or `unsafe` outside the statement file, and a `CheckAxioms.lean` is present. Only the first row has a build confirmed from CI. The other nine live in eight Lean packages merged into `main` (see [`native/Lean-claims.md`](native/Lean-claims.md) for the full 21-package Lean map, exact theorem names, and explicit inputs). Fable found **no GitHub CI run** for those eight packages at audit time. They were not rebuilt for this audit, and except for `THM_COPRIME_3Q` their card text was not compared line by line with the Lean statements.
 
 | Card | Statement ($`k=\vert V\vert`$ unless noted) | Location | Evidence |
 |---|---|---|---|
-| `THM_GAIN55` | Theorem A | `lonely-runner-formal/gain55` | Static scan, external CI pass, statement read |
+| `THM_GAIN55` | Theorem A | [`gain55-preprint/lean/`](gain55-preprint/lean/) (mirror: `lonely-runner-formal/gain55`) | Static scan, CI pass, statement read |
 | `THM_COPRIME_3Q` | Result B′. Also a general version for sets with few pairs $`(u,v)`$ of small $`\max(u,v)/\gcd(u,v)`$ | [`coprime-clearance/lean`](native/formalizations/coprime-clearance/lean/) (5409b1ce) | Static scan, statement read |
 | `THM_TWO_GRIDS` | $`V=g_1\{1..m_1\}\cup g_2\{1..m_2\}`$ implies $`L(V)\ge1/(k+1)`$: exact LRC for unions of two dilated intervals | [`two-grids/lean`](native/formalizations/two-grids/lean/) (2bf20272) | Static scan |
 | `THM_MISSING_1_D` | $`V`$ with $`m`$ speeds above $`N`$: if $`1\notin V`$ and $`4m\le N`$, or some $`d\notin V`$ has $`5d\le2N`$ and $`20dm\le N\varphi(d)`$, then $`L(V)>1/(N+1)`$ | [`missing-replacements/lean`](native/formalizations/missing-replacements/lean/) (6731bc26) | Static scan |
 | `THM_REPLACEMENT_RIGIDITY` | Replace $`r`$ elements of $`g\{1..n-1\}`$ by arbitrary speeds: $`L\ge1/n`$ if $`r=1`$, or if $`n\ge10^8`$ and $`101(1+\log_2n)\,r\le n`$ | [`replacement-rigidity/lean`](native/formalizations/replacement-rigidity/lean/) (3fc1c5be) | Static scan |
 | `THM_MEDIANT_HYBRID` | Explicit lower bound for $`p_N(G\cup R)`$, $`G\subseteq g\{1..m\}`$, $`R`$ arbitrary. Exact miss length on a Farey interval | [`mediant-hybrid/lean`](native/formalizations/mediant-hybrid/lean/) (7232667e) | Static scan |
 | `THM_WITNESS_DENSITY_EQ` | For $`V\subseteq[1,H]`$: $`s^2/24\le p_N(V)\le4\sqrt s`$, with $`s`$ the density of rational times of denominator $`\le2H`$ that clear $`1/N`$ | [`band-laws/lean`](native/formalizations/band-laws/lean/) (2c5fbd61) | Static scan |
-| `THM_BAND_FOURSET_ONETHIRD` | Exact criterion for a specific rational time to clear. If $`H<3N`$, $`1\notin V`$, $`p_N(V)=0`$ then $`3\,\vert V\cap(N,H]\vert \ge N-2`$ | same package | Static scan |
+| `THM_BAND_FOURSET_ONETHIRD` | Exact criterion for a specific rational time to clear. If $`H<3N`$, $`1\notin V`$, $`p_N(V)=0`$ then $`3\,\vert V\cap(N,H]\vert \ge N-2`$ | [`band-laws/lean`](native/formalizations/band-laws/lean/) (same package) | Static scan |
 | `THM_WINDOW_FORCING_6C` | Counting inequalities forcing elements of $`V`$ into windows when $`p_N(V)`$ is small and $`2N\le H<3N`$ | [`window-forcing/lean`](native/formalizations/window-forcing/lean/) (aede8e1d) | Static scan |
-| `THM_POISSON_GAPS_152016` | Not about runners. Sequences with Poisson pair correlations have $`\limsup`$ gap $`>1.52016235`$. Cyclic perfect difference sets of size $`k\ge10^5`$ have a gap $`>1.520148k`$ | `poisson-gaps/lean` (2784738f) | Static scan |
+| `THM_POISSON_GAPS_152016` | Not about runners. Sequences with Poisson pair correlations have $`\limsup`$ gap $`>1.52016235`$. Cyclic perfect difference sets of size $`k\ge10^5`$ have a gap $`>1.520148k`$ | [`poisson-gaps/lean`](archive/legacy/poisson-gaps/lean/) (2784738f) | Static scan |
 
 None of the ten depends on another card. Only `THM_GAIN55` and `THM_COPRIME_3Q` bound $`L(V)`$ for a broad class. The rest are exact results for structured families or tools for the stability programme.
 

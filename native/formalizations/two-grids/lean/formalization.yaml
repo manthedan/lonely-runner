@@ -1,0 +1,100 @@
+version: v0.4
+project:
+  name: Exact loneliness for unions of two complete integer grids
+  description: >-
+    For the union of two finite initial segments of positive multiples
+    with arbitrary positive integer steps, there is a time at which
+    every speed has distance at least 1/(N+1) from the integers, where
+    N counts distinct speeds. A rational witness lies in a finite list.
+    With fixed proportional slack and sufficiently large scale, the measure
+    of times achieving an improved radius has a uniform positive lower bound.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11J71, 11B25]
+sources:
+  - title: Lonely times for unions of integer grids
+    type: research report
+    location: Sections 1 and 2, exact loneliness and uniform measure for two complete grids
+    relationship: formalizes
+    note: The proof and the finite cases are described in ../README.md.
+  - title: Lonely times for several grids, translates and boxes
+    type: research report
+    location: Section 1.1, two initial grids
+    relationship: adapts
+    note: Endpoint argument, overlap count and short sieve audit.
+related_formalizations: []
+acknowledgements: >-
+  The verification scripts and Lake configuration adapt the PoissonGaps
+  package at commit 2784738fccfcf3e1474b98ec0e73f6a0100e003f.
+status:
+  scope: All exported theorems are unconditional.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: TwoGrids.distToInt_eq_min
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: TwoGrids.coprime_grid_intersection
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: TwoGrids.coprime_grid_card
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: TwoGrids.reduce_steps
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: TwoGrids.two_grids_rational
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: TwoGrids.two_grids_lonely_runner
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: TwoGrids.two_grids_measure
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [gpt-6.3-astra]
+      tool_setup: Lean and Mathlib v4.37.0, LeanExport, Nanoda and Lake Comparator.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The period is scaled to N+1 inside the proof. A recursive sieve error
+    estimate treats all cases with at least eight distinct prime factors.
+    The small table uses a product lower bound and covers additional rows.
+    The rational witness follows by moving to a closed left endpoint.
+    For the measure bound, a finite count of positive mesh offsets and
+    equal-length intervals replaces the overlap integral. The final constants
+    and size hypothesis agree with the report.
+review:
+  status: self-assessed
+  notes: >-
+    CheckStatements.lean tests the isolated challenge. CheckSignatures.lean
+    compares elaborated types and shared definition bodies. CheckAxioms.lean
+    reports transitive axioms. Nanoda checks the exports and an extended set
+    of supporting theorems. Comparator checks theorem targets only.
+    The local run used --inadvisably-no-sandbox after Bubblewrap failed
+    to set up the UID map.
+alignment:
+  namespace: TwoGrids

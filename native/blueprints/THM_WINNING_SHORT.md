@@ -1,0 +1,50 @@
+# THM_WINNING_SHORT
+
+[THM_WINNING_SHORT](../claims.jsonl) · AI-assisted proof for independent review.
+
+Step 1 [uses OBJ_WINNING_SHORT]. As $`N\to\infty`$ let $`W`$ be a list of $`O(N)`$ distinct positive integers at most $`N^{4/3+o(1)}`$. Suppose
+
+```math
+E_+(W)=o(N^3),\qquad
+\#\{(v,w)\in W^2:H(v,w)\le JN\}=o_J(N^2)
+  \quad(J>0\ \text{fixed}),
+  \qquad H(v,w)=\max(v,w)/(v,w).
+```
+
+Elect the least label of $`W`$ at each rational center and let $`\alpha_v`$ be the winning fraction of numerators mod $`v`$. In each of three positions take a sublist $`W_i`$ with this same election. A hit requires a winner at $`n/v`$ on the common real lift and $`N(vt-n)\in I_{i,v}\subset[-R,R]`$, with arbitrary deterministic intervals and fixed $`R`$. For nonnegative measurable periodic scores $`\le1`$ on ordered hit triples with distinct centers, with a fixed pointwise cap on total completions at each fixed pair of labels in prescribed positions, we have
+
+```math
+\mathbb E_t\sum \operatorname{score}
+  \le \prod_{i=1}^3\left(N^{-1}\sum_{v\in W_i}|I_{i,v}|\alpha_v\right)+o(1).
+\tag{1}
+```
+
+Here $`t`$ is uniform modulo one. In particular (1) keeps all three winning fractions in the pure short-grid test of [Critical Triples](../../critical-triples/local.md#1-a-variable-width-version-of-the-short-grid-estimate), allowing noncentered intervals as well.
+
+Step 2 [uses THM_RELATIVE_SPLIT_INPUT]. Use (1) with the left side minus its main term as excess in [Relative Grid, Descent](../../relative-grid/descent.md). Under each restriction reelect in the restricted $`W`$ before testing sublists. Scores on surviving labels are still admissible. Scores touching a set of $`\eta N`$ labels cost $`O(\eta)`$ by the cap and the distinct-center bound $`O_R(N^{-2})`$ per pair. The total is uniformly integrable by the cap and [Cluster Pairs](../../cluster-pairs/README.md#1-the-theorems) for the winning square on the enclosing centered window. Thus small probability events are negligible too.
+
+Step 3 [uses Step 2, THM_RELATIVE_SPLIT_INPUT]. The descent proposition applies once its local hypothesis (4) holds. Here are the checks for the new excess. Products expand using the three sublists as in the mixed problem. [Outer §4](../../relative-grid/outer.md#4-elections-and-scored-triples) and [Lifts §§4–5](../../relative-grid/lifts.md#4-a-large-denominator-in-a-scored-triple) allow winner tests on all three labels, and compare to actual means. Thus the two estimates (6) and (7) of Descent hold with the same costs, including the negligible changes of means in the separated case. The extremal proof in its §3 uses just these estimates, the local hypothesis, closure under restrictions and diagonal choices, size $`s=|W|/N`$ and score bound $`O(s^2)`$. These apply with fixed interval and cap bounds. The condition on label pairs makes each $`H_t`$ there diverge.
+
+Step 4 [uses THM_RELATIVE_SPLIT_INPUT]. For the local hypothesis use [Aggregation §§1–4](../../relative-grid/aggregate.md) with all roles winning. The W sublists have the same decomposition, with no observed labels. Its [Class Moments](../../relative-grid/class-moments.md) includes three winner tests in the containing election and negligible change of winning means at each child. [Exterior (1)](../../relative-grid/exterior.md) retains all marks for separate label intervals. Consequently all non-child products except the planar products (1)–(2) of Aggregation already have the required comparisons, with arbitrarily small total error. On each child keep its positive excess with internal election as in the mixed problem. Thus it remains to compare one of finitely many planar products, with every hypothesis of [Planes §1](../../relative-grid/planes.md#1-data-and-conclusions) through its paragraph on the cap. Each product has at least two shifted positions. All three masks are still those of the containing election.
+
+Step 5 [uses Step 2, THM_PLANE_LEVEL_INPUT]. Omit labels with $`\alpha_v<\xi`$ for small fixed $`\xi>0`$, without changing the masks. Their enclosing winner intervals have total measure $`O_R(\xi)`$ by a union bound. By uniform integrability the score cost tends to zero as $`\xi\downarrow0`$ for the fixed decomposition. Thus each positive-density sublist of a remaining role covers a positive measure at radius $`R/N`$, by its winning first moment and the distinct-center bound for the second moment. This verifies condition (3) of [Plane Normals](../../plane-normals/README.md#2-nonzero-levels-and-marks) on the original rows, including in a long-axis role. We take $`R>0`$. Every sublist retains sparse energy.
+
+Step 6 [uses THM_RELATIVE_PLANE_INPUT]. In the notation of Planes let $`P\to\infty`$ be the outer scale, $`P\le N^{1/3+o(1)}`$. The rows have volume $`IJ=NP^{o(1)}`$ and individual denominators $`P^{o(1)}`$. Their form has gap $`P^\lambda\le H_0=\max(AI,BJ)/N\le P^C`$ for fixed positive $`\lambda,C`$. Make the denominator splits and cuts of [Planes §§2–3](../../relative-grid/planes.md#2-the-cuts). The cap is fixed, so the original cuts and the negligible bound on the central level hold throughout, using only the enclosing bounded intervals. On the remaining triples all pair determinants are nonzero. Denote the primitive row normal by $`a`$, the hit numerator vector by $`n`$, and the level by $`\ell=a\cdot n\ne0`$.
+
+Step 7 [uses Step 6, THM_RELATIVE_PLANE_INPUT]. Transfer the three winner masks following [Marks §§1–3](../../relative-grid/marks.md), with **no observed layer and no compact weight**. We spell out the changes. Let $`G`$ be the normalized step in Planes, $`d_v=G/(G,v)`$. In one product put $`F=\operatorname{lcm}(d_{v_1},d_{v_2},d_{v_3})`$, $`Q=G/F`$, $`w_i=v_i/Q`$. By [Lifts §6](../../relative-grid/lifts.md#6-fixed-denominators-in-an-arithmetic-comparison) at $`Qt\bmod1`$ the averaged score off the exceptional event is bounded by the geometric tests times $`1+o(1)`$ times the product of three decreasing marks
+
+```math
+\bar f_i(m)=Q^{-1}\sum_{j\bmod Q} f_i(m+jw_i).
+```
+
+Here $`f_i`$ is the original mask. These projected marks are functions of $`(w_i,m)`$ and have the original means. The exceptional event is common with negligible cost. Both level and displacements are invariant under $`n\mapsto n+jw`$. Changing to the common integral rows of Planes §2 preserves errors and numerators using an enlarged period as in Marks §1.
+
+Step 8 [uses THM_RELATIVE_PLANE_INPUT]. Round intervals out at fixed fine mesh and split by rounded intervals. Use fixed smooth majorants bounded by one on slightly larger intervals. At each role use the square of the truncated divisor inversion on level sets from Marks §2. This majorizes $`\bar f_i`$ and equals it when $`(m,w_i)\le Z`$, with $`Z=\exp((\log\log P)^2)`$. All three expansions together have $`P^{o(1)}`$ cost. Apply [Plane Kernels](../../relative-grid/plane-kernels.md) as there to the nonzero levels. Its divisor hypotheses were imposed by the Planes cuts. No structural test is inserted. Its power errors sum to $`o(1)`$ over all denominator products since the inner scale $`H`$ is in a fixed positive power range of $`P`$. Uniformity follows by choosing a worst product and taking a further subsequence if necessary. Drop the extra geometric cuts by positivity on the torus while retaining nonzero determinants.
+
+Step 9 [uses THM_RELATIVE_PLANE_INPUT]. For each triple the comparison now uses the section measure of Planes (6) and uniform numerator residues subject to $`a\cdot n=\ell`$ in the common modulus. Remove the three squares by Marks §2. Indeed, under this nonzero-level measure multiplied by $`N^3`$, every fixed moment of each square is $`(\log Z)^{O(1)}`$ and the mass where $`(n_i,w_i)>Z`$ is $`(\log\log P)^{O(1)}/\log P`$ outside the negligible label exceptions there. Use Cauchy–Schwarz on that union and Hölder with sixth moments on the product. The cost is $`o(1)`$ after summing over disjoint triples. The exceptional labels are omitted before the transfer as there.
+
+Step 10 [uses Steps 7–9, THM_PLANE_LEVEL_INPUT]. We may directly use the projected masks in the level evaluation. For each triple $`\bar f_i`$ depends on $`(v_i,n_i)`$ since $`w_i\mid v_i`$. Although $`Q`$ can vary with the other two labels, the proof of [Plane Normals, Levels §2](../../plane-normals/levels.md#2-comparing-congruences) bounds the discrepancy after multiplication by $`N^3`$ by a constant and, for $`\|a\|_\infty/N\to\infty`$, by a uniform $`o_R(1)`$ plus its (27). The latter estimates are independent of the gcd tests in $`[0,1]`$. The exceptional triples in that proof are determined by the rows, before the denominator splits. Thus the sum of absolute discrepancies tends to zero by Step 5, also with these projected masks.
+
+Step 11 [uses THM_RELATIVE_PLANE_INPUT, THM_PLANE_LEVEL_INPUT]. Alternatively one can return to the original masks first, using Marks §3 with all three roles. Indeed the uniform level law is invariant under the simultaneous shifts of Step 7. Small primes in $`Q`$ contribute common invariant gcd data off the exceptions there. At each larger prime $`p`$, after fixing the other digits, each factor divided by its positive maximum has the form $`1-e_i`$ with $`e_i\ge0`$ and mean $`\le1/p`$, supported on at most one residue modulo $`p`$. The common product mean is at least $`1-\sum_i\mathbb E e_i`$, hence at least $`(1-O(p^{-2}))\prod_i(1-\mathbb E e_i)`$. A zero maximum is immediate. Apply this successively, preserving monotonicity, to lose only $`1+o(1)`$. Then [Plane Normals Corollary 3](../../plane-normals/README.md#2-nonzero-levels-and-marks) applies verbatim.
+
+Step 12 [uses Steps 4–10]. Both computations give the product of original means at the enlarged intervals, plus $`o(1)`$. The normalization is unchanged because the section measure uses the same primitive row normal under a common dilation, and the enlarged residue period gives the same uniform reductions. Send the interval enlargements and mesh to zero and restore the omitted low fractions by Step 5. All comparisons sum on disjoint products and give the local hypothesis, proving (1).

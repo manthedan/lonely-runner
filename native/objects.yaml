@@ -2773,6 +2773,86 @@ objects:
       - "The integrated minimum of the three doubling costs on I is 27/640."
     source: "Wave 34B blueprint.md Steps 12–15 and verify.py ROWS"
 
+  - id: OBJ_WINNING_SHORT
+    kind: "proto_definition"
+    symbol: "W, W_i, α_v"
+    definition: "On a sparse list W in [N^{4/3+o(1)}] elect the least label at each rational center. Every sublist in a triple score inherits this election. Use as charge the product of the actual winning masses, allowing label-dependent intervals in bounded scaled error."
+    invariants: ["Restriction to a smaller containing list only enlarges the masks","On a common plane the nonzero-level discrepancy is uniform in all three gcd marks"]
+    status: "audited"
+    source: "native/blueprints/THM_WINNING_SHORT.md"
+
+  - id: OBJ_MEDIAN_BAND
+    kind: "proto_definition"
+    symbol: "B, D_ξ, H, D, λ"
+    definition: "B is an ordinary speed median of the original list. D_ξ consists of vertices with at least N^{1−ξ} distinct other neighbors at reduced pair height H=max(x,y)/gcd(x,y)≤N^{1+ξ}. On a triple, D is the maximum speed divided by the triple gcd and λ is the least sup norm of a nonzero integral relation."
+    invariants: ["Common integral division preserves H,D,λ and additive energy","Partite triangle completion preserves role speed bounds and edge restrictions"]
+    status: "audited"
+    source: "native/blueprints/THM_MEDIAN_BAND.md"
+
+  - id: OBJ_ASSIGNED_PRIMES
+    kind: "proto_definition"
+    symbol: "Pᵢ, Lᵢ, Vᵢ, Δ"
+    definition: "For a modulus G assign each speed v failing divisibility by G to one failed primary power Pᵢ. Its group Vᵢ is contained in the full defect set Lᵢ. The assignment loss Δ is the sum of mean distinct hit-center counts in the individual groups minus the overall distinct count mean."
+    invariants: ["A group shift by M/Pᵢ preserves all letters outside Lᵢ","The expected excess number of group appearances at shared roots is RΔ on the gate of radius R"]
+    status: "double_audited"
+    source: "native/blueprints/THM_ASSIGNED_PRIMES.md Steps 1–2,5,8"
+
+  - id: OBJ_PROJECTED_ROOTS
+    kind: "proto_definition"
+    symbol: "r, uᵣ, τ"
+    definition: "For x=Gt modulo M, on the lift t=(x+Mj)/G place a return n of dv at the real root r=Gn/(dv)−Mj. Its conditional occupancy probability given x is uᵣ. For any coprime partition of G let τ sum the squared defect sizes in units of N."
+    invariants: ["Each lift identifies occupied projected roots bijectively with packets","The difference of two lifts as CRT coordinates separate is uniform over a subgroup of the original clock"]
+    status: "double_audited"
+    source: "native/blueprints/THM_PROJECTED_ROOTS.md Steps 1–5"
+
+  - id: OBJ_TERNARY_RUNG
+    kind: "proto_definition"
+    symbol: "V_d, f, a_i"
+    definition: "For a prime p and sole p-multiple M in a set V of p−1 speeds, V_d is the set of signed speeds ±V in nonzero residue d. When V_d={v} and V_{2d}={w₁,w₂} allowing repetitions, set a_i=w_i−2v. Correct the standard coloring at s to s+d f(s) modulo p with f taking three values 0,1,2."
+    invariants: ["The only required f differences are inequality across M, avoiding −1 across v, and avoiding −2 across w_i","At fixed Mt and a_i t modulo one, vt can move in a full translate of the p-grid"]
+    status: "double_audited"
+    source: "native/blueprints/THM_TERNARY_RUNG.md Steps 1–3"
+
+  - id: OBJ_TERNARY_RESONANCE
+    kind: "proto_definition"
+    symbol: "m, r, f, D"
+    definition: "A bi-infinite word f in {0,1,2} must avoid changes 0,−1,−2,−2 at shifts m,r,2r+2m,2r+3m respectively. D is the signed sum of four translated indicator differences in Step 3."
+    invariants: ["A periodic realization exists whenever any realization does","The five-position defect D vanishes on a periodic realization"]
+    status: "double_audited"
+    source: "native/blueprints/BARRIER_TERNARY_RESONANCE.md Steps 1–3"
+
+  - id: OBJ_SIX_MIXED_MOMENT
+    kind: "proto_definition"
+    symbol: "(1−11H/30)L"
+    definition: "At a finite digit let H count the heavy symbols hit and L sum the remaining values on the six tested directions. Compare this weighted sum to T(1−H)+TH(H−1)/6 before pairing the light deletion indices."
+    invariants: ["six nonparallel directions","one puncture at a first digit","concurrent lines","modulo twenty-five carry"]
+    status: "double_audited"
+    source: "native/blueprints/THM_SIX_RAYS.md"
+
+  - id: OBJ_PIVOT_CHORD
+    kind: "proto_definition"
+    symbol: "M=max(D−d)"
+    definition: "For one digit with grouped partner slopes let D be one minus the partner sum, d its mean. Through a point maximizing D draw one line per slope and sum D−d with multiplicity. This equals pM, controlling the primitive maxima on all nonzero pivot fibers."
+    invariants: ["arbitrary repeated slopes","one deleted origin","power chord","primorial price"]
+    status: "double_audited"
+    source: "native/blueprints/THM_PIVOT_PRICE.md"
+
+  - id: OBJ_ODD_PAYMENT_PENCIL
+    kind: "proto_definition"
+    symbol: "UV,XA,YB′,J,K"
+    definition: "At an odd omitted pivot q choose odd h<2−q, x=(q−h)/2. Use both-hit bits on h,x,x+h and their doubles, and the single bits at q−2h,q+2h. On primitive inputs their sum is at least one and equals the sum of the three signed-slot counts minus three."
+    invariants: ["primitive coordinates x,h","five partner slopes","unrestricted high-prime means","even valuation slots"]
+    status: "double_audited"
+    source: "native/blueprints/THM_UNIT_MEAN.md"
+
+  - id: OBJ_HORIZONTAL_TILT
+    definition: "In a local moving basis of a progression presentation let H be the coefficient subgroup of polynomials ignoring the vertical coordinate. Smooth its compact identity orbit by small left translates at a finite observation level, preserving the higher conditional Haar lifts. p_c is the conditional probability of a selected horizontal index at a moving rational column c, given the full structured observations."
+    invariants: ["At a column with (j,k) nonzero horizontal evaluations still fill the value group","Tilt density need only be bounded for each fixed stage"]
+    kind: "proto_definition"
+    source: "native/blueprints/THM_HORIZONTAL_TILT.md"
+    status: "double_audited"
+    symbol: "H⊂U, p_c"
+
 counterexamples:
   - id: EX_CONSEC
     kind: finite_set

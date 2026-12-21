@@ -17271,8 +17271,876 @@ def verify_void_projections():
     return nodes, erased, transformed, ranks
 
 
+def verify_structure_band():
+    """Exact checks for the intermediate-height triangle and multiplier blueprints."""
+
+    def check_thm_winning_short():
+        from itertools import product
+        from math import gcd, prod
+
+        n_masks = n_shifts = n_rare = 0
+        for V, N in CANONICAL_SETS.values():
+            for p in (3, 5, 7, 11, 13):
+                W = sorted(set(V) | {p * v for v in V})
+                tests = set()
+                for w in V:
+                    v = p * w
+                    divs = {v // gcd(v, u) for u in W if u < v}
+                    for n in range(min(v, 2 * p)):
+                        f = tuple(
+                            (
+                                int(all(((n + j * w) % d for d in divs)))
+                                for j in range(p)
+                            )
+                        )
+                        tests.add(f)
+                        n_masks += 1
+                for a, b, c in product(tests, repeat=3):
+                    if not sum(a) * sum(b) * sum(c):
+                        continue
+                    common = sum((x * y * z for x, y, z in zip(a, b, c)))
+                    _check(
+                        p**4 * common >= (p * p - 9) * prod(map(sum, (a, b, c))),
+                        "THM_WINNING_SHORT #1: p ** 4 * common >= (p * p - 9) * prod(map(sum, (a, b, c)))",
+                    )
+                    n_shifts += 1
+                    n_rare += p**2 * common < prod(map(sum, (a, b, c)))
+        _check(n_rare > 0, "THM_WINNING_SHORT #2: n_rare > 0")
+        return True
+
+    _check(check_thm_winning_short(), "THM_WINNING_SHORT")
+
+    def check_thm_median_band():
+        from math import gcd
+        from fractions import Fraction as F
+
+        def mass(U):
+            return {
+                v: F(sum((all((k * w % v for w in U if w < v)) for k in range(v))), v)
+                for v in U
+            }
+
+        masks = pairs = steps = 0
+        for V, N in CANONICAL_SETS.values():
+            for I in range(0, len(V), 9):
+                T = sorted(V[I : I + 9])
+                if not T:
+                    continue
+                total = mass(T)
+                for mask in (0, 1, 2, 3, 5, 9, 17, 35, 86, 255, 509, 511):
+                    U = [v for i, v in enumerate(T) if mask >> i & 1]
+                    if not U:
+                        continue
+                    small = mass(U)
+                    _check(
+                        all((small[v] >= total[v] for v in U)),
+                        "THM_MEDIAN_BAND #1: all((small[v] >= total[v] for v in U))",
+                    )
+                    _check(
+                        sum(small.values()) <= sum(total.values()),
+                        "THM_MEDIAN_BAND #2: sum(small.values()) <= sum(total.values())",
+                    )
+                    masks += 1
+                    for g in (2, 7):
+                        large = mass([v * g for v in U])
+                        _check(
+                            all((small[v] == large[g * v] for v in U)),
+                            "THM_MEDIAN_BAND #3: all((small[v] == large[g * v] for v in U))",
+                        )
+                        steps += len(U)
+                        for x in U:
+                            for y in U:
+                                _check(
+                                    max(g * x, g * y) // gcd(g * x, g * y)
+                                    == max(x, y) // gcd(x, y),
+                                    "THM_MEDIAN_BAND #4: max(g * x, g * y) // gcd(g * x, g * y) == max(x, y) // gcd(x, y)",
+                                )
+                                pairs += 1
+        return True
+
+    _check(check_thm_median_band(), "THM_MEDIAN_BAND")
+    return True
+
+
+def verify_assigned_primes():
+    """Unit shift displacement bound and the distinction from conditioning."""
+    from math import lcm
+    from itertools import product
+
+    def prefix(m, c, k, p):
+        # Sum m−c*h over 1 ≤ h ≤ k except multiples of p.
+        if k <= 0:
+            return 0
+        r = k // p
+        return (k - r) * m - c * (k * (k + 1) - p * r * (r + 1)) // 2
+
+    tests = failures = 0
+    for n in range(3, 15):
+        for v, w in product(range(1, n + 1), repeat=2):
+            for p, e in product((2, 3, 5), range(1, 4)):
+                P = p**e
+                if not v % P or not w % P:
+                    continue
+                powers = [1] + [q**f for q in (2, 3, 5) if q != p for f in range(1, 4)]
+                for A in powers:
+                    den = lcm(v, w, P, A)
+                    cap = 2 * den * min(v, w)
+                    b = den * (v + w)
+                    c = n * v * w
+                    k = (b - cap) // c
+                    mass = (
+                        prefix(cap, 0, k, p)
+                        + prefix(b, c, b // c, p)
+                        - prefix(b, c, k, p)
+                    )
+                    _check(
+                        2 * mass * n <= 4 * den * den, "unit submass in assigned shift"
+                    )
+                    failures += 2 * mass * n * p > 4 * (p - 1) * den * den
+                    tests += 1
+    _check((tests, failures) == (48307, 13406), "assigned shift coverage")
+    return tests, failures
+
+
+def _assigned_cells(n, labels, blocks, d, period):
+    from math import prod, lcm, gcd
+
+    G = prod(blocks)
+    width = n * d * lcm(*labels)
+    lows = {P: {v for v in labels if v % P} for P in blocks}
+    groups = {v: next(P for P in blocks if v % P) for v in labels}
+    primes = {P: next(p for p in range(2, P + 1) if P % p == 0) for P in blocks}
+    apertures = shifts = comparisons = 0
+    cross = 0
+    charges = {(P, i): 0 for P in blocks for i in (0, 1)}
+    sum_x = sum_h = overlap = 0
+    max_low = max(map(len, lows.values()))
+    first = [0] * 3
+    second = [0] * 3
+    third = [0] * 3
+    for k in range(width * period):
+        packets = []
+        group_x = []
+        counts = []
+        for j in range(G):
+            tnum = 2 * k + 1 + 2 * width * period * j
+            cells = {}
+            for v in labels:
+                pos = d * v * tnum
+                a = (pos + width * G) // (2 * width * G)
+                if abs(pos - 2 * width * G * a) * n <= 2 * width * G:
+                    r = (width // (d * v)) * G * a - width * period * j
+                    cells.setdefault(r, []).append(v)
+                    _check(
+                        (pos - 2 * width * G * a) == d * v * (2 * k + 1 - 2 * r),
+                        "projected root location",
+                    )
+            packets.append(cells)
+            group_x.append({groups[v] for row in cells.values() for v in row})
+            counts.append(len(cells))
+            overlap += sum(len({groups[v] for v in row}) - 1 for row in cells.values())
+        proj = {}
+        for P in blocks:
+            a = [0] * (G // P)
+            for j, row in enumerate(group_x):
+                a[j % (G // P)] += P in row
+            proj[P] = [x * (G // P) for x in a] * P
+        hs = [sum(proj[P][j] for P in blocks) for j in range(G)]
+        _check(sum(hs) == G * sum(map(len, group_x)), "assigned averaging")
+        sum_x += sum(map(len, group_x))
+        sum_h += sum(hs)
+
+        def pair_count(rows, step):
+            by_shift = [0] * step
+            by_root = {}
+            for j, row in enumerate(rows):
+                for r, cnt in row.items():
+                    by_shift[j % step] += cnt
+                    key = (j % step, r)
+                    by_root[key] = by_root.get(key, 0) + cnt
+            return sum(v * v for v in by_shift) - sum(v * v for v in by_root.values())
+
+        prefix_size = 1
+        for P in blocks:
+            active = [
+                {r: len(lows[P].intersection(row)) for r, row in c.items()}
+                for c in packets
+            ]
+            for which in (0, 1):
+                if which:
+                    prefix_size *= P
+                charges[P, which] += pair_count(active, G // prefix_size) * (
+                    G // prefix_size
+                )
+                comparisons += 1
+        occupied = {}
+        for row in packets:
+            for r in row:
+                occupied[r] = occupied.get(r, 0) + 1
+        independent = sum(counts) ** 2 - sum(num * num for num in occupied.values())
+        cross += abs(G * sum(c * (c - 1) for c in counts) - independent)
+
+        if d == period == 1:
+            for j, row in enumerate(group_x):
+                x, h, c = len(row), hs[j], counts[j]
+                for idx, K in enumerate((1, 2, 3)):
+                    first[idx] += (h - x * G) * min(h, K * G)
+                    second[idx] += h * min(x, K) - x * G * min(max(0, x - 1), K)
+                    third[idx] += x * min(max(0, x - 1), K) - c * (c - 1)
+                for P in row:
+                    for shift in range(1, P):
+                        if shift % primes[P] == 0:
+                            continue
+                        l = (j + shift * (G // P)) % G
+                        Y = sum(
+                            len(lows[P].intersection(vs)) for vs in packets[l].values()
+                        )
+                        Z = 0
+                        for Q in blocks:
+                            if Q == P:
+                                continue
+                            for z in range(0, G, G // Q):
+                                for vs in packets[(l + z) % G].values():
+                                    Z += (G // Q) * sum(
+                                        v in lows[P] and groups[v] == Q for v in vs
+                                    )
+                        _check(
+                            len(group_x[l]) <= x - 1 + Y, "one-sided assigned removal"
+                        )
+                        _check(hs[l] <= h + Z, "one-sided projected removal")
+                        shifts += 1
+        apertures += 1
+
+    _check(G * sum_x == sum_h, "group sum")
+    for (P, _), total in charges.items():
+        _check(
+            n * n * total <= 4 * len(lows[P]) ** 2 * apertures * G * G,
+            "active layer at distinct roots",
+        )
+    _check(cross <= 4 * sum(charges.values()), "projected covariance bound")
+    for i, K in enumerate((1, 2, 3)):
+        p = min(primes.values())
+        rhs = (4 * p * max_low + 2 * n * K) * apertures * G
+        _check(
+            n * p * first[i] <= rhs * G * G and n * p * second[i] <= rhs * G,
+            "capped transfer",
+        )
+        _check(third[i] <= 2 * K * overlap, "assignment surcharge")
+
+    def charge(W):
+        seen = set()
+        ans = 0
+        for v in sorted(W):
+            for a in range(v):
+                c = (a // gcd(a, v), v // gcd(a, v))
+                if c not in seen:
+                    seen.add(c)
+                    ans += 2 * (width // (n * v))
+        return ans
+
+    delta = sum(charge([v for v in labels if groups[v] == P]) for P in blocks) - charge(
+        labels
+    )
+    _check(overlap == delta * period * G, "integrated assignment loss")
+    return apertures, shifts, comparisons, overlap, cross > 0
+
+
+def verify_projected_roots():
+    families = [
+        (5, (1, 2, 3, 4), (2, 3)),
+        (7, (1, 2, 3, 4, 5, 6), (4, 3)),
+        (8, (1, 2, 3, 4, 5, 6, 10, 15), (2, 3, 5)),
+    ]
+    cases = []
+    for n, labels, blocks in families:
+        for d, period in ((1, 1), (2, 1), (1, 2)):
+            cases.append(_assigned_cells(n, labels, blocks, d, period))
+    result = tuple(map(sum, zip(*cases)))
+    _check(result == (4800, 53760, 24000, 32160, 9), "projected root coverage")
+    return result
+
+
+def verify_ternary_rung():
+    """Cyclic offset tests and the six complementary arc solutions."""
+    from fractions import Fraction as F
+    from itertools import combinations_with_replacement
+    from math import gcd
+
+    def need(c):
+        _check(c, "ternary rung")
+
+    def valid(f,s,m,v,w1,w2):
+        return (f(s+m)!=f(s) and f(s+v)-f(s)!=-1 and
+                f(s+w1)-f(s)!=-2 and f(s+w2)-f(s)!=-2)
+
+    arcs=sets=0
+    for h in range(4,19):
+        for m in range((h+3)//4,h//2+1):
+            for v in range(h):
+                x,y=sorted((m,min(v,h-v)))
+                for w in range(h):
+                    if 3*m>=h and 2*v<=h-m and (-w)%h<=m:
+                        def f(i):
+                            u=2*(i%h)
+                            return int(u>=h-m)+int(u>=h+m)
+                        need(all(valid(f,s,m,v,w,w) for s in range(h)))
+                        arcs+=1
+                    if 2*x+y>=h and min((w-v)%h,(v-w)%h)>=x:
+                        def f(i):
+                            return 2 if i%h<x else (0 if (i-v)%h<x else 1)
+                        need(all(valid(f,s,m,v,w,w) for s in range(h)))
+                        sets+=1
+
+    half=remaining=0
+    for m in range(1,37):
+        h=2*m
+        for a,b in combinations_with_replacement(range(h),2):
+            half+=1
+            for j in range(1,h,2):
+                lo,hi=sorted((j*a%h,j*b%h))
+                # Twice each theta span in units of 1/h.
+                ok=61*min(m,h-hi,lo,m+lo-hi)>=2*h
+                for sign in (j,-j):
+                    ok |= 61*(m-max(sign*a%h,sign*b%h))>=2*h
+                if ok:break
+            else:
+                remaining+=1
+                need(b-a==m)
+    rho=F(1,61)
+    l=(1+rho)/4
+    u=(1-rho)/3
+    band=0
+    A,B=F(1,3),F(1,2)
+    data={(1,0):(A,B,1),(1,1):(A,B,1),(2,1):(A,B,1),
+          (1,4):(A,F(2,5),2),(1,5):(F(2,5),B,3),(1,8):(F(3,8),F(4,9),4)}
+    left=set()
+    need(16*(u-l)>1 and 5*(F(2,7)-2*rho)>1)
+    for d in range(1,5):
+        for e in range(16):
+            if gcd(e,d)!=1: continue
+            band+=1
+            a=e*l+d*rho
+            b=(e+d)*u-d*rho
+            if -((-a)//1)>b:left.add((d,e))
+    need(left==set(data)|{(1,2)})
+    for (d,e),(a,b,j) in data.items():
+        need(A<=a<b<=B and 15*(b-a)>=1)
+        for z in (a,b):
+            for E,u in ((e,j),(-e-d,1-j)):
+                need((d+E)*z<=d*u<=d+E*z)
+
+    parity=0
+    for m in range(2,28,2):
+        for r in range(1,20,2):
+            if gcd(m,r)!=1:continue
+            def f(s):
+                i=s*pow(r,-1,m)%m
+                j=(s-r*i)//m
+                return 2-(j+r*((i+1)//m))%2 if i%2 else j%2
+            for s in range(2*m):
+                need(valid(f,s,m,r,2*r+2*m,2*r+3*m))
+                parity+=1
+    return arcs,sets,half,remaining,band,parity
+
+
+def verify_ternary_resonance():
+    """Local telescoping, propagation, periodic witnesses and exceptional lists."""
+    from itertools import product
+    from math import gcd
+
+    def defect(a, b, c, d, e):
+        return (
+            (a == 0) - (c == 0)
+            + ((a, c) == (1, 0)) - ((c, d) == (1, 0))
+            + ({d, e} == {1, 2}) - ({a, b} == {1, 2})
+            + ((a, d) == (1, 0)) - ((b, e) == (1, 0))
+        )
+
+    tested = tight = boxes = witnesses = 0
+    for a, b, c, d, e in product(range(3), repeat=5):
+        if a == b or d == e or b-c == 1 or 2 in (a-d, a-e, b-e):
+            continue
+        val = defect(a, b, c, d, e)
+        formulas = {
+            (0, 1): 1-((c, d) == (1, 0)) + int(d*e > 0) - (e == 0),
+            (0, 2): 1-(c == 0) + int(d != 0),
+            (1, 0): int(d*e > 0) + (d == 0) - ((c, d) == (1, 0)),
+            (1, 2): 0,
+            (2, 0): 1-(c == 0),
+            (2, 1): 0,
+        }
+        _check(val == formulas[a, b] and val >= 0, "ternary defect")
+        tested += 1
+        tight += val == 0
+
+    cols = [s for s in product(range(3), repeat=4)
+            if all(x != y for x, y in zip(s, s[1:]))]
+    for u, v, w in product(cols, repeat=3):
+        if any(x-y == 1 for x, y in zip(u+v, v+w)):
+            continue
+        if any(x-y == 2 for k in (2, 3) for x, y in zip(u, w[k:])):
+            continue
+        if defect(u[0], u[1], v[1], w[2], w[3]) == 0:
+            if u[:2] == (2, 0):
+                _check(v[:2] == u[:2], "20 propagation")
+            if u[:2] == (0, 2):
+                _check(v[1:3] == u[:2], "02 propagation")
+        boxes += 1
+
+    def color(n, m, r):
+        if r % 2 == 0:
+            return n % 2
+        if m % 2 == 0:
+            i = n * pow(r, -1, m) % m
+            j = (n - i*r) // m
+            if not i % 2:
+                return j % 2
+            return 2 - ((j + r*((i+1)//m)) % 2)
+        sign = 1 if r % 3 == 0 else -1
+        return sign * n * pow(m, -1, 3) % 3
+
+    for m, r in product(range(1, 11), range(-15, 16)):
+        if gcd(m, r) != 1 or (m*r % 2 and r*(r+m) % 3):
+            continue
+        for n in range(6*m):
+            u = color(n, m, r)
+            _check(color(n+m, m, r) != u, "vertical change")
+            _check(color(n+r, m, r) != u-1, "first rung")
+            for s in (2*r+2*m, 2*r+3*m):
+                _check(color(n+s, m, r) != u-2, "second rung")
+            witnesses += 1
+
+    # The cyclic two-class test in Step 9.
+    for word in product(range(3), repeat=5):
+        if not all(word[i] != word[i-2] for i in range(5)):
+            continue
+        _check(any((word[i+1 if i<4 else 0]-x == -1 or word[i-1]-x == -1)
+                   for i, x in enumerate(word)), "five-cycle")
+
+    cases = 0
+    for p in (61, 67, 71, 73, 79, 83):
+        sign = 1 if p % 3 == 2 else -1
+        V = {p, 5}
+        for j in range(1, (p+1)//2):
+            if j != 5:
+                v = j-p + p*{1:3,10:3 if sign==1 else -2,20:0 if sign==1 else -1}.get(j,0)
+                V.update([abs(v), abs(v+p)])
+        _check(len(V) == p-1 and min(V) > 1, "size")
+        _check({x for x in V if x % p == 0} == {p}, "multiple")
+        signed = V | {-x for x in V}
+        sets = [{x for x in signed if x % p == i} for i in range(p)]
+        _check(gcd(p, 5) == 1 and 5*(sign*5+p) % 3, "resonance")
+        for d in range(1, p):
+            if d == (-sign*5)%p or 2*d % p == (-sign*5)%p:
+                d = p-d
+            A, B = sets[d], sets[2*d % p]
+            if len(A) == 1:
+                _check(A == {5*sign} and B == {10*sign+2*p, 10*sign+3*p}, "singleton")
+            else:
+                v = min(A)
+                _check(A == {v, v+p}, "pair")
+                if len(B) == 1:
+                    _check(B == {5*sign} and 2*v+p == 5*sign, "predecessor")
+                else:
+                    u = min(B)
+                    _check(B == {u, u+p} and (u-2*v) % p == 0, "neighbor")
+                    _check((u-2*v)//p % 3 != 2, "orientation")
+            cases += 1
+    counts = tested, tight, boxes, witnesses, cases
+    _check(counts == (56, 30, 1389, 4824, 428), "resonance totals")
+    return counts
+
+
+def six_ray_masks():
+    """Line-cap margins for every small mask, then the twenty-five sharp pencils."""
+    from itertools import combinations, product
+
+    def geometry(p):
+        points = list(product(range(p), repeat=2))
+        forms = range(p + 1) if p == 5 else range(1, p)
+        rows = [
+            [
+                sum(
+                    1 << i
+                    for i, (x, y) in enumerate(points)
+                    if (y if j == p else (x + j * y) % p) == r
+                )
+                for r in range(p)
+            ]
+            for j in forms
+        ]
+        return (1 << len(points)) - 1, rows, [t for row in rows for t in row]
+
+    def cap(N, lines, p, threshold, price):
+        counts = [0] * (p + 1)
+        for line in lines:
+            counts[(line & N).bit_count()] += 1
+        best = -10000
+        remainder = 0
+        hits = 0
+        for d in range(p, 0, -1):
+            best = max(best, threshold * N.bit_count() - 20 * remainder - d * price)
+            hits += counts[d]
+            remainder += hits
+        return best
+
+    U, rows, lines = geometry(7)
+    seven = [0] * 3
+    for B in (4, 5, 6):
+        gap = 10000
+        for selected in combinations(range(6), B):
+            for word in product(range(7), repeat=B):
+                if next((s for s in word if s), 1) != 1:
+                    continue
+                seven[B - 4] += 1
+                N = U - 1
+                for i, s in zip(selected, word):
+                    N &= ~rows[i][s]
+                gap = min(gap, cap(N, lines, 7, 25, 175 - 20 * B))
+        _check(gap == (115, 140, 150)[B - 4], "seven line-cap margins")
+
+    U, rows, lines = geometry(5)
+    choices = [
+        [
+            tuple(sum(row[s] for s in word) for word in combinations(range(5), r))
+            for r in range(3)
+        ]
+        for row in rows
+    ]
+    five = [0] * 3
+    for B in (3, 4, 5):
+        gaps = [10000, 10000]
+        for multiplicities in product(range(3), repeat=6):
+            if sum(multiplicities) != B:
+                continue
+            for masks in product(
+                *(family[r] for family, r in zip(choices, multiplicities))
+            ):
+                five[B - 3] += 1
+                N = U
+                for mask in masks:
+                    N &= ~mask
+                for j in (0, 1):
+                    gap = cap(N & (U - j), lines, 5, 24, 125 - 5 * j - 20 * B)
+                    gaps[j] = min(gaps[j], gap)
+        _check(gaps == [[33, 44], [22, 28], [11, 12]][B - 3], "five line-cap margins")
+    concurrent = 0
+    for masks in product(*rows):
+        union = 0
+        common = U
+        for mask in masks:
+            union |= mask
+            common &= mask
+        if union | 1 == U:
+            _check(common.bit_count() == 1 and union == U, "primitive pencils")
+            concurrent += 1
+    return tuple(seven), tuple(five), concurrent
+
+
+def six_ray_prices():
+    """Primitive completion, one-digit moments, reversal bounds and carry."""
+    from fractions import Fraction as F
+    from itertools import product
+
+    T = F(1250001, 10**6)
+    lam = F(11, 30)
+    for k in range(1, 7):
+        _check(
+            min(0, (1 - lam * k) * (6 - k)) >= T * (1 - k) + T * k * (k - 1) / 6,
+            "mixed moment",
+        )
+    c = F(2001, 10000)
+    _check(
+        T - 1 - lam * T * (1 - c) <= -F(1166, 10000)
+        and (lam - T / 6) * (1 - c) <= F(12667, 10**5),
+        "quadratic coefficients",
+    )
+    masses = []
+    for v in product(range(2), repeat=6):
+        r = w = F(1)
+        for p, h in zip((5, 7, 11, 13, 17, 19), v):
+            w *= F(1 if h else p - 1, p)
+            if h:
+                r *= F(p - 1, p)
+        masses.append((w, r))
+    for u, v in ((751, F(1, 8)), (376, F(1, 10**10))):
+        _check(
+            sum(w * min(1, 31 * (F(u, 1000) / r) ** 80) for w, r in masses) < v,
+            "heavy tail",
+        )
+    _check(
+        3 * F(376, 1000) ** 50 < F(1, 10**6 * 101**2) and 376 * 103**2 < 1000 * 101**2,
+        "large primes",
+    )
+    first = second = 0
+    for p in (11, 13, 17, 19, 23, 29, 31):
+        for B in range(5, 1251 * p // 1000 + 1):
+            z = F(B, p)
+            D = 2 * p - 5 - B
+            h, r = divmod(D, 3)
+            h += 1
+            H = F(3 * h * (h + 1), 3 * (h + 1) - r)
+            _check(
+                H >= F(2 * p - 2 - B, 3) - F(1, 6) and h + int(r > 0) <= p - c * B,
+                "paired lengths",
+            )
+            if (
+                -F(1166, 10000) * z + F(12667, 10**5) * z * z + F(1251, 1000 * p * p)
+                < 0
+            ):
+                first += 1
+            else:
+                _check(
+                    z > F(4, 5) and B + T * H > T * p + F(6, 10**6 * p),
+                    "reversal margin",
+                )
+                second += 1
+    carry = 0
+    for lifts in product(range(5), repeat=5):
+        W = [r + 5 * v for r, v in enumerate(lifts)]
+        _check(
+            len({(W[(j + 2) % 5] - W[(j + 1) % 5]) % 25 for j in range(5)}) > 1,
+            "no carry splitting",
+        )
+        carry += 1
+    R = F(2, 10**14)
+    _check(25 * R * 10**7 + 150 * R / F(18, 1000) ** 2 < 1, "martingale stopping")
+    return len(masses), first, second, carry
+
+
+def pivot_price_digits():
+    """Grouped slopes, maximum deficit through all lines, rational square-root chords."""
+    from itertools import product
+    from math import isqrt
+
+    total = repeated = masked = active = 0
+    for p, k, base in ((2, 3, 3), (3, 2, 3), (3, 3, 2), (5, 2, 2)):
+        maps = list(product(range(base), repeat=p))
+        for slopes in product(range(p), repeat=k):
+            if slopes[0] or tuple(sorted(slopes)) != slopes:
+                continue
+            a = len(set(slopes))
+            for H in product(maps, repeat=k):
+                d = p * (base - 1) - sum(map(sum, H))
+                if d <= 0:
+                    continue
+                D = [
+                    [
+                        p
+                        * (
+                            (base - 1)
+                            - sum(h[(y + s * x) % p] for h, s in zip(H, slopes))
+                        )
+                        for y in range(p)
+                    ]
+                    for x in range(p)
+                ]
+                _check(all(sum(row) == p * d for row in D), "constant pivot mean")
+                M = max(map(max, D)) - d
+                r = [max(D[0][1:])] + [max(row) for row in D[1:]]
+                C = next(
+                    (x, y) for x, y in product(range(p), repeat=2) if D[x][y] == M + d
+                )
+                charge = sum(
+                    D[x][(C[1] + s * (C[0] - x)) % p] - d
+                    for x, s in product(range(p), set(slopes))
+                )
+                _check(
+                    charge == p * M and a * sum(t - d for t in r[1:]) >= (p - a) * M,
+                    "line sum",
+                )
+                _check((d - r[0]) * (p - 1) <= M, "missing origin")
+
+                def positive(pairs):
+                    reduced = {}
+                    for v, u in pairs:
+                        if v > 0:
+                            factor = max(
+                                j for j in range(1, isqrt(v) + 1) if v % (j * j) == 0
+                            )
+                            w = v // (factor * factor)
+                            reduced[w] = reduced.get(w, 0) + u * factor
+                    return (
+                        sum(
+                            c * isqrt(w * 10**24) + min(0, c)
+                            for w, c in reduced.items()
+                        )
+                        >= 0
+                    )
+
+                terms = [(v, a) for v in r]
+                _check(
+                    positive([*terms, (d, -a * p)])
+                    or positive([*terms, (d, -p * (a - 1)), (p * d, a - p)]),
+                    "rational root bounds",
+                )
+                total += 1
+                repeated += int(a < k)
+                masked += int(r[0] < 0)
+                active += int(M > 0 and r[0] < d)
+    return total, repeated, masked, active
+
+
+def pivot_price_masks():
+    """Finite product tests for singleton interpolation and the sharp two-direction loss."""
+    from fractions import Fraction as F
+    from itertools import product
+    from math import gcd
+
+    systems = tested = saturated = 0
+    for n in (6, 10, 12):
+        rows = [sum(1 << y for y in range(n) if gcd(x, y, n) == 1) for x in range(n)]
+        for H in range(1 << n):
+            r = H.bit_count()
+            if r == n:
+                continue
+            d = F(n - r, n)
+            b = F(sum(bool(t & ~H) for t in rows), n)
+            primes = [
+                p
+                for p in range(2, n + 1)
+                if n % p == 0 and all(p % j for j in range(2, p))
+            ]
+            for m in (1, 2, 3, 4, 5, 8, 20):
+                C = d
+                for p in primes:
+                    C *= min(1, p * F(p - 1, p) ** m)
+                _check(b**m >= C, "one-partner price")
+                tested += 1
+                saturated += int(b**m == C)
+            systems += 1
+    example = 0
+    for x, y in product(range(6), repeat=2):
+        if gcd(x, y, 6) != 1:
+            continue
+        _check(any(gcd(t, 6) == 1 for t in (x, y, x + y)), "unit cover")
+        example += 1
+    _check(
+        F(1, 3) ** 3 < F(1, 3) * min(1, F(1, 2) ** 3 * 2) * min(1, F(2, 3) ** 3 * 3),
+        "two-partner obstruction",
+    )
+    return systems, tested, saturated, example
+
+
+def unit_mean_prices():
+    """Power cutoffs and endpoint comparison, with downward rational roots."""
+    from fractions import Fraction as F
+
+    scale = 10**6
+    totals = []
+    for k in (3, 5):
+        c = F(1)
+        for p in range(5, 54):
+            if any(p % q == 0 for q in range(2, p)):
+                continue
+            lo = scale
+            hi = 2 * scale
+            while lo + 1 < hi:
+                mid = (lo + hi) // 2
+                if mid**40 <= p * scale**40:
+                    lo = mid
+                else:
+                    hi = mid
+            _check(lo**40 <= p * scale**40 < (lo + 1) ** 40, "fortieth root enclosure")
+            rate = 1 - F(1, p) + (F(1, k) - F(1, p)) * F(lo - scale, scale)
+            if p == 53:
+                _check(rate >= 1, "cutoff prime")
+            c *= min(1, rate)
+        totals.append(int(c * scale))
+    a = F(546, 1000)
+    b = F(486, 1000)
+    m = F(5, 12)
+    _check(
+        totals[0] >= a * scale and totals[1] >= b * scale, "uniform price coefficients"
+    )
+    ratio = (8 * (m / a) ** 40 + (m / b) ** 40 / 2) * 180 / m
+    _check(ratio < 1, "strict endpoint")
+    return tuple(totals), int(ratio * scale)
+
+
+def unit_mean_slots():
+    """All eight-bit local words and exact disjoint signed slots."""
+    from itertools import product
+
+    ordinary = empty = double = 0
+    for U, V, X, Y, A, B, C, D in product(range(2), repeat=8):
+        if not (U + V and X + A and Y + B and U + A + B and V + C + D and X + Y):
+            continue
+        if not U and not ((A + C) and (B + D)):
+            continue
+        rows = [U + V - 1, X + A - 1, Y + B - 1, C, D]
+        _check(min(rows) >= 0 and max(rows) <= 1 and sum(rows) >= 1, "five excess rows")
+        _check(sum(rows) + 3 == U + A + B + V + C + D + X + Y, "fourth payment")
+        ordinary += 1
+        empty += int(not U)
+        double += int(sum(rows) >= 2)
+    cases = direct = paired = 0
+    for n in range(16, 150):
+        for e in range(1, 1 + n // 4):
+            q = 2 * n - e
+            if q % 2 == 0 or q % 3 == 0:
+                continue
+            used = set()
+            for h in range(1, e, 2):
+                for v in (h, 2 * h, (q - h) // 2):
+                    _check(0 < 2 * v < q and v not in used, "odd slots")
+                    used.add(v)
+                direct += 1
+            sign = 1 if 8 * e >= n else -1
+            for h in range(3, 1 + n // 8, 3):
+                if 8 * h >= max(4 * e, n - 4 * e):
+                    continue
+                v = (h & -h).bit_length() - 1
+                if v < 2 or v % 2:
+                    continue
+                for x in (h, 2 * h):
+                    _check(0 < 2 * x < q and x not in used, "even slots")
+                    _check(
+                        7 * n < 4 * (q + sign * x) < 8 * n
+                        and (q + sign * x) % 6 in (1, 5),
+                        "unit slot",
+                    )
+                    used.add(x)
+                paired += 1
+            cases += 1
+    return ordinary, empty, double, cases, direct, paired
+
+
+def verify_horizontal_tilt():
+    from itertools import product
+    from collections import Counter
+    def multiply(a,b,p):
+     x,y,z=a
+     u,v,w=b
+     return (x+u)%p,(y+v)%p,(z+w+x*v)%p
+    n_groups=n_lines=0
+    for p in (2,3,5):
+     G=list(product(range(p),repeat=3))
+     for j,n in product(range(1,p),range(p)):
+      H=Counter((j*x%p,j*y%p,j*j*z%p) for x,y,z in G)
+      _check(H==Counter(G), 'Check failed: H==Counter(G)')
+      for v in G:
+       b=(n*v[0]%p,n*v[1]%p,n*n*v[2]%p)
+       _check(Counter(multiply(b,q,p) for q in H)==Counter(G), 'Check failed: Counter(multiply(b,q,p) for q in H)==Counter(G)')
+       n_groups+=1
+      n_lines+=1
+    return n_groups, n_lines
+
+
 def run_extended_checks():
     """Long exact replays run by native/test_regressions.py and CI."""
+    _check(verify_horizontal_tilt()==(2678,28), "horizontal column translations")
+    _check(unit_mean_prices() == ((546092, 486292), 527240), "unit mean pivot coefficients")
+    _check(unit_mean_slots() == (76, 20, 63, 927, 5392, 237), "unit mean partitions")
+    _check(pivot_price_digits() == (3322, 1144, 21, 365), "pivot digit chord")
+    _check(pivot_price_masks() == (5181, 36267, 24, 24), "pivot singleton cost")
+    _check(six_ray_masks() == ((6015, 16812, 19609), (4000, 25875, 123750), 25), "six-direction incidence margins")
+    _check(six_ray_prices() == (64, 96, 51, 3125), "mixed moment and carry")
+    _check(verify_ternary_resonance()==(56,30,1389,4824,428), "ternary resonance")
+    _check(verify_ternary_rung()==(987,1132,33078,666,42,3036), "ternary rung")
+    _check(verify_assigned_primes()==(48307,13406), "assigned prime shifts")
+    _check(verify_projected_roots()==(4800,53760,24000,32160,9), "projected roots")
+    _check(verify_structure_band(), "winning short lists and median band")
     _check(verify_void_projections()==(12288,1188,20862,37422), "diffuse valuation cuts, row invariance and rank assignments")
     _check(verify_arc_winding()==(15,65,54,3,174,52,48), "arc winding")
     _check(verify_third_divisor()==(213,62811,576,6,14038,15), "third divisor")

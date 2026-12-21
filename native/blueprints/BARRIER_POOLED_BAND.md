@@ -36,7 +36,7 @@ Use the geometric sum and, below, the real part after centering the phases. Take
   \quad\text{for some }1\le a<f.
 ```
 
-Each prime is marked with probability $`\asymp 1/W`$. There are $`\gg F/\log F`$ eligible primes by the elementary dyadic estimate in [Cluster Planes §1](../../cluster-planes/converse.md#1-choosing-a-scale-and-prime-denominators). The expected total count over all rows is $`\gtrsim N`$. Distinct reduced fractions are $`F^{-2}`$ separated. Thus the count in any row is at most $`1+2F^2/(100s)\le N/b`$.
+Each prime is marked with probability $`\asymp 1/W`$. There are $`\gg F/\log F`$ eligible primes by the elementary dyadic estimate in [Cluster Planes §1](../../archive/legacy/cluster-planes/converse.md#1-choosing-a-scale-and-prime-denominators). The expected total count over all rows is $`\gtrsim N`$. Distinct reduced fractions are $`F^{-2}`$ separated. Thus the count in any row is at most $`1+2F^2/(100s)\le N/b`$.
 
 Step 4 [uses Step 3]. Drop a mark $`(i,f)`$ if another row marks the same prime or if
 

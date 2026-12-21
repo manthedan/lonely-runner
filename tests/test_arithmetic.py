@@ -16,11 +16,15 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
+LEGACY = ROOT / "archive/legacy"
 FULL = os.environ.get("INVARIANTS_FULL") == "1"
 
 
 def load(name):
-    spec = importlib.util.spec_from_file_location(name, ROOT / (name + ".py"))
+    path = ROOT / (name + ".py")
+    if not path.exists():
+        path = LEGACY / (name + ".py")
+    spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -31,7 +35,7 @@ def primes(a, b):
 
 
 def run(path, *args):
-    return subprocess.check_output([sys.executable, "-IB", ROOT / path, *map(str, args)],
+    return subprocess.check_output([sys.executable, "-IB", LEGACY / path, *map(str, args)],
                                    text=True)
 
 
@@ -203,7 +207,7 @@ class Matching(unittest.TestCase):
         m = load("primitive-matching/check_matching")
         self.assertEqual(m.moment_primes, primes(5,97))
         self.assertEqual([(r[0], r[1]) for r in m.rows], list(itertools.pairwise(primes(3,23))))
-        paper = (ROOT / "primitive-matching/README.md").read_text()
+        paper = (LEGACY / "primitive-matching/README.md").read_text()
         for i, label in [(2, r"\ell"), (3, "c"), (4, "r_0")]:
             self.assertIn(label + "&" + "&".join(str(row[i]) for row in m.rows), paper)
         for p, q, ell, c, r, *margins in m.rows:
@@ -221,7 +225,7 @@ class Matching(unittest.TestCase):
     def test_many(self):
         m = load("primitive-matching/check_matching_many")
         self.assertEqual(m.steps, tuple(reversed(primes(5,43))))
-        paper = (ROOT / "primitive-matching/matching-many.md").read_text()
+        paper = (LEGACY / "primitive-matching/matching-many.md").read_text()
         for p, powers in m.powers.items():
             self.assertIn(f"P={p}&" + "&".join(f"{v/10:.1f}" for v in powers), paper)
         lines = run("primitive-matching/check_matching_many.py").splitlines()

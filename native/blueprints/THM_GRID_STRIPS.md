@@ -57,9 +57,9 @@ Step 7 [uses OBJ_GRID_STRIP]. Suppose $`A=h/M\ge N^\epsilon`$, $`h\le\sqrt N`$. 
   \qquad q,U\ge1,\quad \Delta=qU\lesssim \min(M^{7/2},X/M).
 ```
 
-Then $`V`$ has the progression in [Inverse Hits (2)](../../inverse-hits/README.md#1-the-characterization), including injectivity after enlarging both lengths by some $`R_0\asymp_*A`$. Thus the single-grid masks causing the cubic obstruction, even with composite moduli and continuous shifts in these strips, require genuine label structure.
+Then $`V`$ has the progression in [Inverse Hits (2)](../../archive/legacy/inverse-hits/README.md#1-the-characterization), including injectivity after enlarging both lengths by some $`R_0\asymp_*A`$. Thus the single-grid masks causing the cubic obstruction, even with composite moduli and continuous shifts in these strips, require genuine label structure.
 
-Step 8 [uses Step 7, THM_GRID_INPUT]. Keep one strip with the same lower order of measure. By [pruning](../../inverse-hits/lifts.md#1-few-hits-at-each-remaining-center) keep $`\gtrsim N/M`$ distinct centers on measure $`\gtrsim\sigma`$. Fix $`b=(v,q)`$ by pigeonholing first among surviving hits and then among times. There are subpower many choices. The selected $`V_b`$ retains the same bounds even after deleting one more center, and $`S_b\gtrsim X\sigma=M^3`$ by the change of variables.
+Step 8 [uses Step 7, THM_GRID_INPUT]. Keep one strip with the same lower order of measure. By [pruning](../../archive/legacy/inverse-hits/lifts.md#1-few-hits-at-each-remaining-center) keep $`\gtrsim N/M`$ distinct centers on measure $`\gtrsim\sigma`$. Fix $`b=(v,q)`$ by pigeonholing first among surviving hits and then among times. There are subpower many choices. The selected $`V_b`$ retains the same bounds even after deleting one more center, and $`S_b\gtrsim X\sigma=M^3`$ by the change of variables.
 
 Step 9 [uses Step 8, THM_GRID_INPUT]. If $`\mu=\lim\log_N M\le1/3`$, apply Inverse Hits directly with multiplier length $`h`$, amplitude $`A`$ and height parameter $`h`$. All limiting exponents can be taken on subsequences, since failure up to subpowers gives a fixed power failure on some subsequence. Otherwise $`\mu>1/3`$. Write $`a=\lim\log_N A`$ and $`R=\max(1,\Delta/Y)\lesssim A`$.
 

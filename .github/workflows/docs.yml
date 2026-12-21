@@ -70,7 +70,7 @@ jobs:
              ! git diff --quiet "$CHANGE_BASE" HEAD -- scripts/lint_math.py; then
             python3 scripts/lint_math.py --check --github-api
           else
-            git diff --no-renames --diff-filter=AMT --name-only -z "$baseline" HEAD -- '*.md' > "$RUNNER_TEMP/pages"
+            git diff -M100% --diff-filter=AMT --name-only -z "$baseline" HEAD -- '*.md' > "$RUNNER_TEMP/pages"
             xargs -0 -r python3 scripts/lint_math.py --check --github-api -- < "$RUNNER_TEMP/pages"
           fi
 

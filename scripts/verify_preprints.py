@@ -17,6 +17,12 @@ from time import monotonic
 from check_links import check_links, preprint_directories
 from lint_math import ROOT
 
+LEGACY_ROOT = ROOT / "archive/legacy"
+
+
+def resolve_check(name):
+    return (ROOT / name) if name.startswith("odd-cubes/") else (LEGACY_ROOT / name)
+
 # Check coverage independently of exit status. Several defaults are shorter
 # than the published runs, and some empty ranges exit successfully.
 CHECKS = {
@@ -6581,7 +6587,7 @@ def check_output(name, output):
 
 def run(name):
     start = monotonic()
-    source = ROOT / name
+    source = resolve_check(name)
     args, _ = CHECKS[name]
     with TemporaryDirectory() as tmp:
         if source.suffix == ".cpp":
@@ -6716,7 +6722,7 @@ def main():
     start = monotonic()
     check_links()
     sources = {
-        str(path.relative_to(ROOT))
+        str(path.relative_to(ROOT if directory == ROOT / "odd-cubes" else LEGACY_ROOT))
         for directory in preprint_directories()
         for path in directory.rglob("*")
         if path.suffix in (".cpp", ".py") and path.is_file()

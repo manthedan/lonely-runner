@@ -15,7 +15,7 @@ For every $`n\ge n_0`$ and every set $`V`$ of $`n`$ distinct pairwise coprime po
 \Pr(\min_{v\in V}\|vt\|>1/n+e^{-n/100})\ge e^{-200n}.
 ```
 
-We use the conditioning strategy of [Polynomial Height](../../polynomial-height/README.md) and [Coprime Majority](THM_COPRIME_MAJORITY.md). Here we allow logarithmically many pivots and use simultaneous finite projection, removing any dependence on the thresholds of those theorems. Write $`l=\log n`$. The estimates below use $`A_{J+1}<l^{1/10}`$, $`l^{20(J+10)}\le n^{.001}`$, $`n^{-.001}<\gamma^{100}`$, immediate by taking logarithms.
+We use the conditioning strategy of [Polynomial Height](../../archive/legacy/polynomial-height/README.md) and [Coprime Majority](THM_COPRIME_MAJORITY.md). Here we allow logarithmically many pivots and use simultaneous finite projection, removing any dependence on the thresholds of those theorems. Write $`l=\log n`$. The estimates below use $`A_{J+1}<l^{1/10}`$, $`l^{20(J+10)}\le n^{.001}`$, $`n^{-.001}<\gamma^{100}`$, immediate by taking logarithms.
 
 **Step 2 [1].** For $`0\le j\le J`$ maximize the size of a sublist $`R`$ containing all speeds $`\le n^{100}`$, with
 
@@ -39,7 +39,7 @@ P a_v C/d_v=b_v/q_v,\qquad DPv=b_v\cdot g'/q_v.
 
 Call the $`q_v=1`$ sublist $`I`$, the remainder $`Y`$ (also its hit count at radius $`1/n`$). Every $`v\in Y`$ exceeds $`n^{100}`$ and $`q_v>n^{.1}`$. Connect two such rows if their $`q`$'s share a prime. Each has degree $`\le2 l^3 n^{.4}<n^{.5}`$ by considering the first unabsorbed power at that prime.
 
-**Step 6 [5, THM_PRESENTATION_BUDGET, THM_COPRIME_COMPLETION].** If $`|I|\ge(1-10^{-300})n`$, apply [Presentation Budget](THM_PRESENTATION_BUDGET.md) to its rows $`b_v`$ directly. Their log cost is at most $`3l^2 n^{.85}`$. Also finish by Completion Step 6 if $`0.51n`$ speeds are $`\le e^{.11n}`$. Assume neither. At uniform $`\theta\in\mathbb T^k`$ the integral rows $`b_v,\ v\in I`$, have probability $`\ge10^{-900}`$ of avoiding all closed arcs of radius $`1/n`$ about zero [THM_VOLUME_ANCHOR, THM_GAIN55]. Indeed every rational line has $`<0.51n`$ such rows as in Completion Step 7 by coprimality and their norm bound. Merge arcs on each primitive direction. Each line has total width $`\le1-10^{-14}`$ by Gain55 or directly for a singleton. Every subspace of dimension at least two has total width at most $`2(1-10^{-300})`$. The [volume lemma](../../torus-lines/volume.md) with $`\rho=1-10^{-300}`$ gives the claim.
+**Step 6 [5, THM_PRESENTATION_BUDGET, THM_COPRIME_COMPLETION].** If $`|I|\ge(1-10^{-300})n`$, apply [Presentation Budget](THM_PRESENTATION_BUDGET.md) to its rows $`b_v`$ directly. Their log cost is at most $`3l^2 n^{.85}`$. Also finish by Completion Step 6 if $`0.51n`$ speeds are $`\le e^{.11n}`$. Assume neither. At uniform $`\theta\in\mathbb T^k`$ the integral rows $`b_v,\ v\in I`$, have probability $`\ge10^{-900}`$ of avoiding all closed arcs of radius $`1/n`$ about zero [THM_VOLUME_ANCHOR, THM_GAIN55]. Indeed every rational line has $`<0.51n`$ such rows as in Completion Step 7 by coprimality and their norm bound. Merge arcs on each primitive direction. Each line has total width $`\le1-10^{-14}`$ by Gain55 or directly for a singleton. Every subspace of dimension at least two has total width at most $`2(1-10^{-300})`$. The [volume lemma](../../archive/legacy/torus-lines/volume.md) with $`\rho=1-10^{-300}`$ gives the claim.
 
 **Step 7 [5–6].** In this model, for $`v\in Y`$ put
 
@@ -120,7 +120,7 @@ because at most $`6(N-2)D_*`$ ordered triples contain an edge. Below the cutoff 
 
 Use Steps 11–13 and nonnegativity, counting the separated external triples globally. Moreover $`\Pr(F,S=0)\le e`$ since no integral row hits there, the discarded list costs at most $`2\gamma`$ and truncation costs at most $`10^{-30000}`$. Also $`p\ge u-1-e`$ by Step 7.
 
-**Step 15 [14].** We quantify [the cubic argument](../../polynomial-height/conditioning.md#the-cubic-argument). First $`u\ge.99`$ by the first moment. By Cauchy,
+**Step 15 [14].** We quantify [the cubic argument](../../archive/legacy/polynomial-height/conditioning.md#the-cubic-argument). First $`u\ge.99`$ by the first moment. By Cauchy,
 
 ```math
 (p u^2-e)^2\le(p(u-1)+3e)(t_*+2p u^2+2e),
@@ -142,7 +142,7 @@ p\,u(u-1)(2-u)^2\le 10^{-14000}.
 
 Thus $`2-u,1-p\le10^{-3000}`$. Using $`t_*\le8+e`$, the integral of $`(S-1)(S-4)^2`$ over $`F`$ is below $`10^{-2000}`$. The negative mass costs at most $`16e`$. Hence $`S\in\{1,4\}`$ on $`F`$ except for probability below $`10^{-1900}`$.
 
-**Step 16 [15, THM_DISPLACEMENT].** The raw count therefore lies in $`\{1,4\}`$ except for probability $`<10^{-1800}`$, restoring the truncated events and the discarded speeds and allowing all of $`F^c`$. Distinct speeds share only center zero by coprimality. Delete that center everywhere. Both mean and probability change by at most $`(2/n)(1+\log n)`$ by the union bound. The initial mean was two. This contradicts [the displacement lemma](../../polynomial-height/displacement.md#why-one-and-four-hits-cannot-account-for-almost-every-time), which forces the sum of the mean deficit and exceptional probability to exceed $`10^{-12}`$. This proves Step 1.
+**Step 16 [15, THM_DISPLACEMENT].** The raw count therefore lies in $`\{1,4\}`$ except for probability $`<10^{-1800}`$, restoring the truncated events and the discarded speeds and allowing all of $`F^c`$. Distinct speeds share only center zero by coprimality. Delete that center everywhere. Both mean and probability change by at most $`(2/n)(1+\log n)`$ by the union bound. The initial mean was two. This contradicts [the displacement lemma](../../archive/legacy/polynomial-height/displacement.md#why-one-and-four-hits-cannot-account-for-almost-every-time), which forces the sum of the mean deficit and exceptional probability to exceed $`10^{-12}`$. This proves Step 1.
 
 **Step 17 [16, THM_COPRIME_PROFILE].** Consequently the full pairwise coprime conjecture has an explicit finite reduction. For $`2\le n<n_0`$ apply [Coprime Profile](THM_COPRIME_PROFILE.md) Steps 2–8 at $`G=1,\lambda=1/(n+1)`$ to decide whether any strict counterexample exists. The one-speed case is immediate. One may equally decide all exceptions to strict clearance $`>1/n`$ for $`n\ge2`$, classifying them by finitely many homogeneous tests and residues. The reduction is far beyond feasible enumeration and does not assert that all these tests pass.
 

@@ -10,7 +10,7 @@ For all sufficiently large $`n`$, every set of $`n`$ distinct pairwise coprime p
 
 for absolute constants $`\eta>0`$ and $`B<\infty`$. Here $`t`$ is uniform modulo one, $`\|x\|`$ is distance to the nearest integer, and $`L(V)=\max_t\min_{v\in V}\|vt\|`$. [Exact checks](../oracle.py) cover interval clipping, the dyadic average and the small-modulus choice. [Prime fibers](THM_PRIME_FIBERS.md) gives a second proof with a weaker divisibility hypothesis.
 
-**Step 1 [polynomial-height, Theorem 1].** Write $`n=|V|`$ for a set of distinct pairwise coprime positive integer speeds. There are absolute $`c>0`$ and integer $`C\ge1`$ such that for all large $`n`$, if $`p_n(V)=\Pr(\min_{v\in V}\|vt\|>1/n)<c`$, more than $`51n/100`$ speeds are at most $`A=n^C`$. Indeed use [Theorem 1](../../polynomial-height/README.md#results) with $`N=n`$ and any one fixed tolerance, say $`1/2`$. The extracted list has gcd one.
+**Step 1 [polynomial-height, Theorem 1].** Write $`n=|V|`$ for a set of distinct pairwise coprime positive integer speeds. There are absolute $`c>0`$ and integer $`C\ge1`$ such that for all large $`n`$, if $`p_n(V)=\Pr(\min_{v\in V}\|vt\|>1/n)<c`$, more than $`51n/100`$ speeds are at most $`A=n^C`$. Indeed use [Theorem 1](../../archive/legacy/polynomial-height/README.md#results) with $`N=n`$ and any one fixed tolerance, say $`1/2`$. The extracted list has gcd one.
 
 **Step 2 [elementary].** $`L_h=\operatorname{lcm}(1,\ldots,h)\ge2^{h-1}`$. Every $`h\binom{h-1}j`$ divides $`L_h`$. At each prime power $`d`$ the factorial valuation summand is $`\lfloor h/d\rfloor-\lfloor j/d\rfloor-\lfloor(h-1-j)/d\rfloor\in\{0,1\}`$, zero for $`d>h`$. Summing the $`h`$ inequalities $`h\binom{h-1}j\le L_h`$ gives $`h2^{h-1}\le hL_h`$.
 

@@ -1,6 +1,3 @@
-.github
-DoubleGap
-LonelyRunner
 abelian-kernels
 above-four-half
 absolute-grid
@@ -141,7 +138,6 @@ divisor-paths
 divisor-profiles
 divisor-repair
 divisor-scales
-docs
 double-angles
 dual-clusters
 dual-triples
@@ -152,8 +148,8 @@ endpoint-shells
 energy-exponent
 energy-height
 enlarged-radius
-entropy-slopes
 entropy
+entropy-slopes
 escaping-fiber
 essential
 even-cubes
@@ -195,7 +191,6 @@ free-colors
 freeze
 fresh-labels
 full-branches
-gain55-preprint
 gain68
 gain70
 gain71
@@ -316,21 +311,19 @@ multiplier-exchange
 narrow-boxes
 narrow-cover
 narrow-spread
-native
 near-half
 near-linear-grid
 near-linear-pairs
 nested-gaps
+nil
 nil-incidence
 nil-marks
-nil
 nine-rows
 no-kernel
 obstruction
-odd-cubes
 odd-lifts
-odd-normal-coverings-exact
 odd-normal-coverings
+odd-normal-coverings-exact
 odd-paths
 one-anchor
 one-grid
@@ -369,7 +362,6 @@ panel-spectrum
 panel-three
 panel-wedges
 panel-weights
-paper
 parallel-classes
 parity-contact
 parity-exact
@@ -585,7 +577,6 @@ scalar-three
 scale-mass
 scaled-groups
 schur
-scripts
 seven-degrees
 seven-quarter
 shared-grids
@@ -675,7 +666,6 @@ taller-grid
 tangent-rank
 template-stability
 terminal-tags
-tests
 theta-sieve
 thin-labels
 three-colors
@@ -692,8 +682,8 @@ tight-subcover
 tilt-frame
 timing-rate
 torus-lines
-translated-colors
 translated
+translated-colors
 transverse-products
 transverse-tags
 tree-charts

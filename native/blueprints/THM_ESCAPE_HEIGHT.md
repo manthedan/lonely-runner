@@ -20,7 +20,7 @@ Indeed take an integer basis of $`H^\perp\cap\mathbb Z^m`$ as rows of $`B`$, so 
   = |I|-r_H(I)\le(1-\lambda)|I|.
 ```
 
-Use [Gao–Geroldinger–Wang–Zeng, Lemma 4.3](https://arxiv.org/pdf/2611.24775v5#page=8), equivalently [Lattice trace, degree zero](../../lattice-trace/moments.md), with every length $`1-\lambda'`$ for $`0<\lambda'<\lambda`$. Translate to intervals centered at $`1/2`$, and take $`\lambda'\uparrow\lambda`$ by compactness. Rank zero for $`B`$ is immediate.
+Use [Gao–Geroldinger–Wang–Zeng, Lemma 4.3](https://arxiv.org/pdf/2611.24775v5#page=8), equivalently [Lattice trace, degree zero](../../archive/legacy/lattice-trace/moments.md), with every length $`1-\lambda'`$ for $`0<\lambda'<\lambda`$. Translate to intervals centered at $`1/2`$, and take $`\lambda'\uparrow\lambda`$ by compactness. Rank zero for $`B`$ is immediate.
 
 **Step 3 [1,2].** For every rational $`H`$ containing $`v`$ of codimension $`r\le n-2`$, some $`\tau\in H\bmod1`$ has $`\min_i\|\tau_i\|\ge1/(r+2)`$. If each class of proportional coordinate forms on $`H`$ has size at most $`(r+2)/2`$, use Step 2 with $`\lambda=2/(r+2)`$. Indeed every nonempty $`I`$ has rank $`s\ge1`$ since $`v_i>0`$, and for $`s\ge2`$,
 

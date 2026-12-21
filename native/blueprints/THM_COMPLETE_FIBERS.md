@@ -21,7 +21,7 @@ Here $`C,D`$ run over retained centers, each role includes its interval, and the
 
 This includes **arbitrary** bounded scores of the whole fiber over any prescribed auxiliary list of positive integers, of any size, with multiplicity. At each $`w`$ read whether $`v\mid wa`$ and if so $`wa/v\bmod M`$, even when $`w/v`$ escapes every compact scale. Step 12 gives the reduction.
 
-**Step 2 [uses 1, INPUT_DISTINCT_UI, INPUT_MARKED_PAIRS].** Apply the [Scale Mass deletion](../../scale-mass/README.md#2-reduction-to-large-reduced-ratios) to $`W`$, keeping the old election and all mark functions. It costs $`o(1)`$ in hit probability, hence also in bounded-score first and second moments by uniform integrability of the square of the distinct count. We may assume
+**Step 2 [uses 1, INPUT_DISTINCT_UI, INPUT_MARKED_PAIRS].** Apply the [Scale Mass deletion](../../archive/legacy/scale-mass/README.md#2-reduction-to-large-reduced-ratios) to $`W`$, keeping the old election and all mark functions. It costs $`o(1)`$ in hit probability, hence also in bounded-score first and second moments by uniform integrability of the square of the distinct count. We may assume
 
 ```math
 \#\{(v,w)\in W^2:\max(v,w)/(v,w)\le LN\}=o_L(N^2)
@@ -33,9 +33,9 @@ at each fixed $`L`$. Write $`A_s`$ for the distinct count on this reduced list a
 \mathbb E A_s\le 2K/s,\qquad \mathbb E(A_s)_2\le 4K^2/s^2,
 ```
 
-by the [distinct pair bound](../../short-relations/moments.md#1-two-nearby-times), where $`(x)_2=x(x-1)`$. The unconditional pair identity follows from [Scale Mass (6)](../../scale-mass/README.md#3-marked-pair-correlation-away-from-identical-centers) as in [Prefix Step 6](LEM_ADELIC_PREFIX.md). Take time $`t/M`$ and speeds $`Mv`$, so the original gcd and the fixed residue are available. The two signed displacement trapezoids give the product. This applies at any fixed interval scaling and with arbitrary sublists.
+by the [distinct pair bound](../../archive/legacy/short-relations/moments.md#1-two-nearby-times), where $`(x)_2=x(x-1)`$. The unconditional pair identity follows from [Scale Mass (6)](../../archive/legacy/scale-mass/README.md#3-marked-pair-correlation-away-from-identical-centers) as in [Prefix Step 6](LEM_ADELIC_PREFIX.md). Take time $`t/M`$ and speeds $`Mv`$, so the original gcd and the fixed residue are available. The two signed displacement trapezoids give the product. This applies at any fixed interval scaling and with arbitrary sublists.
 
-**Step 3 [uses 2, INPUT_AFFINE_WITNESS].** Test a nonempty product $`B_N(t)`$ of centered bounded continuous tests on finitely many separate observations, at common level $`m`$ divisible by $`M`$, all norms at most one. Use prime blocks $`\mathcal P=[P,Q]\cap\{p\equiv1\bmod m\}`$ with $`P`$ and $`H=\sum_{p\in\mathcal P}1/p`$ tending to infinity. Take $`N\to\infty`$ first. By [Grid Witness §2](../../grid-witness/conditional.md#2-prime-averages) and [Bases §3](../../progressions/bases.md#3-qualitative-mixing-of-one-prime-step),
+**Step 3 [uses 2, INPUT_AFFINE_WITNESS].** Test a nonempty product $`B_N(t)`$ of centered bounded continuous tests on finitely many separate observations, at common level $`m`$ divisible by $`M`$, all norms at most one. Use prime blocks $`\mathcal P=[P,Q]\cap\{p\equiv1\bmod m\}`$ with $`P`$ and $`H=\sum_{p\in\mathcal P}1/p`$ tending to infinity. Take $`N\to\infty`$ first. By [Grid Witness §2](../../archive/legacy/grid-witness/conditional.md#2-prime-averages) and [Bases §3](../../archive/legacy/progressions/bases.md#3-qualitative-mixing-of-one-prime-step),
 
 ```math
 B_N(pt)=Z_{p,N}(t)+T_{p,N}(t)
@@ -47,16 +47,16 @@ where the $`T_{p,N}`$ are prime means on the old observations with limiting Haar
 \limsup_N \mathbb E[(p A_p+p^2(A_p)_2)|T_{p,N}|]\ll_K\|T_p\|_1. \tag{2}
 ```
 
-The unmarked [narrow tail](../../cusp-pairs/lift.md#2-a-narrow-count-tail) also gives
+The unmarked [narrow tail](../../archive/legacy/cusp-pairs/lift.md#2-a-narrow-count-tail) also gives
 
 ```math
 \lim_{D\to\infty}\limsup_{\mathcal P}\limsup_N
 H^{-1}\sum_{p\in\mathcal P}p\mathbb E[(A_p)_2\,1_{A_p>D}]=0. \tag{3}
 ```
 
-**Step 4 [uses 3].** Write $`e_p=\min_g\nu_p(g)`$ over the steps in $`B_N`$. Use the following deletion separately for singles and ordered pairs. Put $`b=\nu_p(v)`$ or $`b=\nu_p((v,w))`$ respectively and $`J_p=\{b>e_p\}`$. The contribution of $`J_p`$ against $`B_N`$ at the original radius is uniformly negligible as $`N`$ then $`p`$ tend to infinity, including on any further deterministic label restriction. Indeed the shifts $`t\mapsto t+mu/p^{e_p+1}`$, $`0\le u<p`$, preserve both the errors and these marks and elections unless $`p`$ divides a numerator before or after the shift. The residues modulo $`M`$ and all gcd parts away from $`p`$ are unchanged. Dividing the affected label and numerator by $`p`$ costs $`O_K(1/p)`$ in total by the first or distinct pair bound. The averaged observation tends to zero in mean square by [Joint Moments §1](../../joint-moments/prime.md#1-pairs-with-greater-common-divisibility), so uniform integrability suffices.
+**Step 4 [uses 3].** Write $`e_p=\min_g\nu_p(g)`$ over the steps in $`B_N`$. Use the following deletion separately for singles and ordered pairs. Put $`b=\nu_p(v)`$ or $`b=\nu_p((v,w))`$ respectively and $`J_p=\{b>e_p\}`$. The contribution of $`J_p`$ against $`B_N`$ at the original radius is uniformly negligible as $`N`$ then $`p`$ tend to infinity, including on any further deterministic label restriction. Indeed the shifts $`t\mapsto t+mu/p^{e_p+1}`$, $`0\le u<p`$, preserve both the errors and these marks and elections unless $`p`$ divides a numerator before or after the shift. The residues modulo $`M`$ and all gcd parts away from $`p`$ are unchanged. Dividing the affected label and numerator by $`p`$ costs $`O_K(1/p)`$ in total by the first or distinct pair bound. The averaged observation tends to zero in mean square by [Joint Moments §1](../../archive/legacy/joint-moments/prime.md#1-pairs-with-greater-common-divisibility), so uniform integrability suffices.
 
-For any $`\eta>0`$, pass to limits of the normalized cardinalities of all finite Boolean combinations of these sets. Delete $`J_p`$ for fixed large primes whenever the remaining normalized cardinality there exceeds $`\eta`$, as in [Cusp Pairs §3](../../cusp-pairs/lift.md#3-a-common-restriction-for-one-product-of-tests). Normalize by $`N`$ or $`N^2`$ respectively. At most $`1/\eta`$ deletions cost at most $`\eta`$ together if the cutoff is large. Let $`\mathcal R`$ be the remaining restriction. For each fixed prime above the cutoff the remaining $`J_p`$ costs $`O_K(\eta)`$ even absolutely at the original radius or after narrowing by $`p`$ and restoring a factor $`p`$ or $`p^2`$ respectively.
+For any $`\eta>0`$, pass to limits of the normalized cardinalities of all finite Boolean combinations of these sets. Delete $`J_p`$ for fixed large primes whenever the remaining normalized cardinality there exceeds $`\eta`$, as in [Cusp Pairs §3](../../archive/legacy/cusp-pairs/lift.md#3-a-common-restriction-for-one-product-of-tests). Normalize by $`N`$ or $`N^2`$ respectively. At most $`1/\eta`$ deletions cost at most $`\eta`$ together if the cutoff is large. Let $`\mathcal R`$ be the remaining restriction. For each fixed prime above the cutoff the remaining $`J_p`$ costs $`O_K(\eta)`$ even absolutely at the original radius or after narrowing by $`p`$ and restoring a factor $`p`$ or $`p^2`$ respectively.
 
 **Step 5 [uses 4].** Work modulo $`m`$. Push a source hit with interval divided by $`p`$ to
 
@@ -88,7 +88,7 @@ except for a fraction at most $`1/p`$ of the shifts. For $`c=b>0`$ the target nu
   H^{-1}\sum_p p^{k-1}\mathbb E Y_p^*(c_p)B_N(pt)+O_K(L\eta)+o_L(1). \tag{5}
 ```
 
-For pairs the insertion of $`H^{-1}\sum_p c_p1_{p\mid d}`$ costs $`o_L(1)`$ by [Cusp Pairs §2](../../cusp-pairs/lift.md#2-a-narrow-count-tail). At reduced height divided by $`N`$ equal to $`R`$, each displacement costs $`O_K(1/(N^2 R))`$, with $`d\le2KR`$. Over that integer range the centered sum before division by $`H`$ has mean square $`O_K(L^2H)+o_{\mathcal P,L}(1)`$ by CRT as $`R\to\infty`$, uniformly in the bounded weights. Use Step 2 for bounded $`R`$. For singles insertion is exact using $`H^{-1}\sum_p c_p/p`$.
+For pairs the insertion of $`H^{-1}\sum_p c_p1_{p\mid d}`$ costs $`o_L(1)`$ by [Cusp Pairs §2](../../archive/legacy/cusp-pairs/lift.md#2-a-narrow-count-tail). At reduced height divided by $`N`$ equal to $`R`$, each displacement costs $`O_K(1/(N^2 R))`$, with $`d\le2KR`$. Over that integer range the centered sum before division by $`H`$ has mean square $`O_K(L^2H)+o_{\mathcal P,L}(1)`$ by CRT as $`R\to\infty`$, uniformly in the bounded weights. Use Step 2 for bounded $`R`$. For singles insertion is exact using $`H^{-1}\sum_p c_p/p`$.
 
 After insertion use Step 5. The terms with $`b>e_p`$ cost $`O_K(L\eta)`$ on the source side, even with raw hits. To justify the source election, first use unit weights and no marks or observation. Off the exceptions in Step 5 any earlier competing label retained as a competitor at the source also occurs at the target, since the gcd can only grow. Thus the target election is dominated by the source election there. Their integrated masses after the prime average agree up to $`o(1)`$ by the insertion just proved and Step 2 with $`\mathcal R`$ a fixed finite Boolean combination of rectangles. Here use **all** lifts including $`b>e_p`$, since no observation is present. Consequently the absolute discrepancy is $`o(1)`$, which remains negligible on multiplying by arbitrary bounded scores. This proves (5).
 

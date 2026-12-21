@@ -10,11 +10,11 @@ p_n(V)=\frac{2}{n}\sum_{q\in Q}\frac1q
   \left(\frac{d_q}{F}-\frac1{k_q}\right). \tag{1}
 ```
 
-For the equality classification at zero more generally see [Replacement](../../bounded-height/replacement.md) and its reference to Alvarez. Here the formula is for the full measure including positive values.
+For the equality classification at zero more generally see [Replacement](../../archive/legacy/bounded-height/replacement.md) and its reference to Alvarez. Here the formula is for the full measure including positive values.
 
 Step 2 [centers]. All $`k_q q\in((k_q-1)n,k_q n)`$, so the new speeds are distinct and outside $`[1,n-1]`$. By the smallest circular gap among $`0,t,\ldots,(n-1)t`$, any strict miss lies within $`1/(nq)`$ of some fraction $`p/q`$ with $`q\in Q`$. A nonreduced fraction would yield a hit at a retained denominator at most $`q/2`$. The reduced strips are disjoint since distinct centers have distance at least $`(q,q')/(qq')\ge2/(qq')`$. Endpoints may be omitted. By reflection use $`t=(p+x/n)/q`$ with $`0<x<1`$. Its own new speed clears iff $`x>1/k_q`$ since $`n>K+1`$ when $`Q\ne\varnothing`$.
 
-Step 3 [retained speeds]. Write $`d=d_q`$ and $`1\le F<q`$ for the inverse with $`pF\equiv-1\bmod q`$. If $`F<d`$, the speed $`q+F<n`$ is retained since coprime to $`q`$. It hits because $`(q+F)x>q/K>d`$. If $`F\ge d`$ and $`xF\ge d`$, the speed $`F`$ is retained for the same reason and hits. Conversely for $`F\ge d`$, $`xF<d`$, all retained speeds clear by [Replacement §1](../../bounded-height/replacement.md#1-setting-up-a-contradiction). Thus exactly the intervals in (1) remain to test.
+Step 3 [retained speeds]. Write $`d=d_q`$ and $`1\le F<q`$ for the inverse with $`pF\equiv-1\bmod q`$. If $`F<d`$, the speed $`q+F<n`$ is retained since coprime to $`q`$. It hits because $`(q+F)x>q/K>d`$. If $`F\ge d`$ and $`xF\ge d`$, the speed $`F`$ is retained for the same reason and hits. Conversely for $`F\ge d`$, $`xF<d`$, all retained speeds clear by [Replacement §1](../../archive/legacy/bounded-height/replacement.md#1-setting-up-a-contradiction). Thus exactly the intervals in (1) remain to test.
 
 Step 4 [no other insertion]. A hit by $`k' q'`$ with $`q'\ne q`$ would require an integer $`e`$ with
 

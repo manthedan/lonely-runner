@@ -9,7 +9,7 @@
   \frac{\#\{a\le d\le b:(u,Q)=1,\ L(A(u))\ge d+\epsilon\}}{HN}=0. \tag{1}
 ```
 
-This is a test on the actual multiplier lists. It needs no approximation hypotheses on selections. The [diagonal test](../../diagonal-frames/README.md) instead works on tight grids with a joint approximation assumption.
+This is a test on the actual multiplier lists. It needs no approximation hypotheses on selections. The [diagonal test](../../archive/legacy/diagonal-frames/README.md) instead works on tight grids with a joint approximation assumption.
 
 2. **Step 2 [uses 1, INPUT_SZEMEREDI].** Take $`B`$ an integer exceeding $`10(1+C)/a`$, $`D=\operatorname{lcm}(1,\ldots,B)`$, $`P>B`$ and $`0<\eta<1`$ sufficiently small in terms of $`a,b,C,\epsilon`$. Suppose the fraction in (1) exceeds a fixed $`\alpha>0`$ for arbitrarily large fixed $`P`$ and arbitrarily large $`N`$ for each. In $`\gg_\alpha\varphi(Q)`$ invertible classes modulo $`Q`$ a positive fraction of the indices through $`N`$ are bad, by averaging. In each such class keep a common bad mask $`A(u)\subset[1,B]`$ of relative density at least $`c(\alpha,B)>0`$. For $`\gg\varphi(Q)(N/Q)^2`$ pairs $`(u,r)`$ with $`0<Dr<\eta N`$, $`Q\mid r`$, all
 

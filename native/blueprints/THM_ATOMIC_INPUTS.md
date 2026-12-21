@@ -6,7 +6,7 @@
 
    **Theorem.** On the absolutely continuous part of $`\nu`$ relative to $`\pi`$, the atoms of the conditional sign-class law given all observations belong to the union of the atom lists given $`(B,Y_i)`$ separately. Off this union the conditional **marked** law, when normalized if nonzero, is the original law. In particular conditional independence given $`B`$ suffices. For arbitrary dependence the probability of an actual new atom is at most the singular mass of $`\nu`$ relative to $`\pi`$.
 
-   This is a chart analogue of [Independent Inputs](../../independent-inputs/README.md#1-location-theorem). The proof uses the joint independence of any number of distinct sign classes. It does not require a variance bound on an output point process.
+   This is a chart analogue of [Independent Inputs](../../archive/legacy/independent-inputs/README.md#1-location-theorem). The proof uses the joint independence of any number of distinct sign classes. It does not require a variance bound on an output point process.
 
 2. **Step 2 [uses 1, THM_ADELIC_POSTERIOR].** Restrict the joint law to the absolutely continuous region and to $`\bar A`$ off the union of the separate lists. These are invariant events up to null sets since the clocks are countable and all conditional laws are equivariant. If this restriction has positive probability, normalize it. The marginal of $`C`$ remains its original law by ergodicity and absolute continuity. Under this new law the conditional sign class given any one $`(B,Y_i)`$ is atomless by domination before normalization.
 

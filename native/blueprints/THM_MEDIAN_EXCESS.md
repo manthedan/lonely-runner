@@ -54,7 +54,7 @@ Step 7 [uses Step 6]. Replace the first square by $`u^2/2`$ on $`e_0=0`$. If $`i
   \le u^2 b(l+1)/J^2
 ```
 
-by concavity. By stationarity a run with beginning is almost surely finite. If $`\pi_l`$ is the probability of a run of length $`l`$ beginning at a specified index, each age costs at most $`\pi_l`$ and $`\sum l\pi_l\le g`$. For $`b\le\min(l,J)`$ sum the displayed bound using $`(l+1)\sum b\le l(J+1)^2/2`$. The total extra is at most $`(1+1/J)^2gu^2/2`$. Send $`J\to\infty`$ for (3). This is the [common interval argument](../../raw-common/laws.md#2-starting-outside-the-one-dimensional-union).
+by concavity. By stationarity a run with beginning is almost surely finite. If $`\pi_l`$ is the probability of a run of length $`l`$ beginning at a specified index, each age costs at most $`\pi_l`$ and $`\sum l\pi_l\le g`$. For $`b\le\min(l,J)`$ sum the displayed bound using $`(l+1)\sum b\le l(J+1)^2/2`$. The total extra is at most $`(1+1/J)^2gu^2/2`$. Send $`J\to\infty`$ for (3). This is the [common interval argument](../../archive/legacy/raw-common/laws.md#2-starting-outside-the-one-dimensional-union).
 
 Step 8 [uses Steps 2–3]. Suppose neither inequality in (1) holds. Write $`z=\mathbb E[(x)_2 1_{\{y=0\}}]`$. Since $`\mathbb E(x)_2 y\le h^2s`$ and $`(x)_2\ge2(x-1)`$, charging the excess $`(y-1)_+`$ with (2) gives
 

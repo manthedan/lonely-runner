@@ -21,7 +21,7 @@ Thus any limit on fixed gates as in [Prefix](LEM_ADELIC_PREFIX.md) has a Poisson
   \ge s\exp[-(m(V)+\Delta)/s]-O(\beta+1/p_*). \tag{2}
 ```
 
-Use zero at $`s=0`$. Compare [Digit Avoidance Theorem 2](../../digit-avoidance/README.md#2-weighted-intervals-and-finite-torus-quotients), which projects raw rows and works also with small primes. The present cost takes the union within each assigned group. For (1) compare [Poisson Rows](../../poisson-rows/README.md#1-the-law), which allows general gcd tests under denominator hypotheses. We use ordered observations of actual hits and impose no bound on the sum of reciprocal primes.
+Use zero at $`s=0`$. Compare [Digit Avoidance Theorem 2](../../archive/legacy/digit-avoidance/README.md#2-weighted-intervals-and-finite-torus-quotients), which projects raw rows and works also with small primes. The present cost takes the union within each assigned group. For (1) compare [Poisson Rows](../../archive/legacy/poisson-rows/README.md#1-the-law), which allows general gcd tests under denominator hypotheses. We use ordered observations of actual hits and impose no bound on the sum of reciprocal primes.
 
 **Step 4 [uses 1–2, THM_PACKET_PAIRS].** The list is sparse in every translated progression of length $`O(N)`$. If such a progression contained $`cN`$ labels, then for every $`i`$ at least $`(c-\beta)N`$ terms would be multiples of $`P_i`$. Unless the step is divisible by $`P_i`$ there are $`O(N/p_*+1)`$ such terms. Hence every term is divisible by every $`P_i`$, impossible.
 

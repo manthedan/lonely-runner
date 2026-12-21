@@ -6,6 +6,8 @@ from urllib.parse import unquote, urlsplit
 from lint_math import ROOT, discover_markdown_files
 from markdown_it import MarkdownIt
 
+LEGACY_ROOT = ROOT / "archive/legacy"
+
 # These chapters are indexed in their preprint's README. The preprint
 # itself and all other papers must appear in the root table.
 CHAPTERS = {
@@ -2806,12 +2808,15 @@ def page_links(parser, page, anchors):
 
 def preprint_directories():
     archive = set((ROOT / "native/legacy_dirs.txt").read_text(encoding="utf-8").splitlines())
-    archive -= {"native", "scripts", "tests", "gain55-preprint"}
-    return [
+    dirs = [
         path.parent
-        for path in ROOT.glob("*/README.md")
+        for path in LEGACY_ROOT.glob("*/README.md")
         if path.parent.name in archive and not path.parent.name.startswith(".")
     ]
+    odd_cubes = ROOT / "odd-cubes"
+    if (odd_cubes / "README.md").is_file():
+        dirs.append(odd_cubes)
+    return dirs
 
 
 def check_links():
@@ -2825,8 +2830,9 @@ def check_links():
         headings[page] = set()
         for where, target, fragment, label, in_table in page_links(parser, page, headings[page]):
             links.append((where, target, fragment))
-            if page == target.parent / "README.md" and target.relative_to(ROOT).as_posix() in CHAPTERS:
-                chapters.add(target)
+            if page == target.parent / "README.md" and target.is_relative_to(LEGACY_ROOT):
+                if target.relative_to(LEGACY_ROOT).as_posix() in CHAPTERS:
+                    chapters.add(target)
             if page == ROOT / "CATALOG.md" and in_table and label:
                 if target.name != "README.md" or not fragment:
                     indexed.add(target)
@@ -2845,7 +2851,7 @@ def check_links():
     required = {ROOT / "gain55-preprint/README.md"}
     for directory in preprint_directories():
         required.update(directory.rglob("*.md"))
-    required_chapters = {ROOT / name for name in CHAPTERS}
+    required_chapters = {LEGACY_ROOT / name for name in CHAPTERS}
     if required_chapters - chapters:
         raise SystemExit(f"Missing chapter links in preprint indexes: {sorted(required_chapters - chapters)}")
     missing = sorted(str(p.relative_to(ROOT)) for p in required - required_chapters - indexed)

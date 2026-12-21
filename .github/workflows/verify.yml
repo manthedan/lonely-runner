@@ -27,7 +27,16 @@ jobs:
       - name: Check frozen directory allowlist
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
-        run: git diff --exit-code "$BASE" HEAD -- native/legacy_dirs.txt
+        run: |
+          if ! git diff --quiet "$BASE" HEAD -- native/legacy_dirs.txt; then
+            # Allow only pure removals during archive migration; never allow additions.
+            added=$(comm -13 <(git show "$BASE:native/legacy_dirs.txt" | sort) <(sort native/legacy_dirs.txt))
+            if [[ -n "$added" ]]; then
+              echo "Unauthorized additions to native/legacy_dirs.txt:"
+              echo "$added"
+              exit 1
+            fi
+          fi
       - name: Check native cards and run exact regression suite
         run: |
           python3 -m venv "$RUNNER_TEMP/native"
@@ -50,7 +59,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Compare the complete exact replay
-        working-directory: ${{ matrix.directory }}
+        working-directory: archive/legacy/${{ matrix.directory }}
         run: |
           ./verify.sh > "$RUNNER_TEMP/complete-replay.out"
           cmp replay.out "$RUNNER_TEMP/complete-replay.out"
@@ -69,7 +78,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Run the exact checker
-        working-directory: bounded-height/${{ matrix.directory }}
+        working-directory: archive/legacy/bounded-height/${{ matrix.directory }}
         run: python3 -IB check.py
 
   five-progressions:
@@ -81,7 +90,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Check the digit tests and integer tables
-        working-directory: bounded-height/five-progressions
+        working-directory: archive/legacy/bounded-height/five-progressions
         run: |
           python3 -IB check_transversal.py
           python3 -IB check_history.py
@@ -101,7 +110,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Compile and replay the full search
-        working-directory: bounded-height/five-progressions/cells
+        working-directory: archive/legacy/bounded-height/five-progressions/cells
         env:
           CHECKER: ${{ matrix.checker }}
         run: |
@@ -132,11 +141,11 @@ jobs:
           persist-credentials: false
       - name: Run the count proof
         if: matrix.family != '01331-profile'
-        working-directory: bounded-height/five-counts
+        working-directory: archive/legacy/bounded-height/five-counts
         run: python3 -IB check.py --replay ${{ matrix.family }} --workers 3
       - name: Run the exceptional profile
         if: matrix.family == '01331-profile'
-        working-directory: bounded-height/five-progressions
+        working-directory: archive/legacy/bounded-height/five-progressions
         run: python3 -IB check_01331.py --replay
 
   coprime-sums:
@@ -150,13 +159,13 @@ jobs:
       - name: Replay the prime tests and unit bounds
         run: |
           for paper in coprime-three coprime-four coprime-five-plus coprime-eleven coprime-seventeen coprime-twentythree coprime-finite-primes/units; do
-            (cd "$paper" && python3 -IB check.py)
+            (cd "archive/legacy/$paper" && python3 -IB check.py)
           done
-          python3 -IB coprime-eleven/examples.py
-          python3 -IB coprime-seventeen/examples.py
-          python3 -IB coprime-seventeen/penalties.py
-          python3 -IB coprime-twentythree/penalties.py
-          python3 -IB prime-normal-coverings/check.py
+          python3 -IB archive/legacy/coprime-eleven/examples.py
+          python3 -IB archive/legacy/coprime-seventeen/examples.py
+          python3 -IB archive/legacy/coprime-seventeen/penalties.py
+          python3 -IB archive/legacy/coprime-twentythree/penalties.py
+          python3 -IB archive/legacy/prime-normal-coverings/check.py
 
   five-paired:
     name: Check coupled rounding (${{ matrix.family }})
@@ -172,7 +181,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Run the exact checks
-        working-directory: bounded-height/five-paired
+        working-directory: archive/legacy/bounded-height/five-paired
         run: python3 -IB check.py --only ${{ matrix.family }}
 
   five-averaging:
@@ -194,7 +203,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Run the exact checks
-        working-directory: bounded-height/${{ matrix.directory }}
+        working-directory: archive/legacy/bounded-height/${{ matrix.directory }}
         run: python3 -IB check.py --only "${{ matrix.family }}"
 
   five-ring:
@@ -211,7 +220,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Run the exact checks
-        working-directory: bounded-height/five-ring
+        working-directory: archive/legacy/bounded-height/five-ring
         run: python3 -IB check.py --only ${{ matrix.family }}
 
   five-quarter:
@@ -228,7 +237,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Run the exact checks
-        working-directory: bounded-height/five-quarter
+        working-directory: archive/legacy/bounded-height/five-quarter
         run: python3 -IB check.py --only ${{ matrix.family }}
 
   finite-moduli:
@@ -246,9 +255,9 @@ jobs:
           persist-credentials: false
       - name: Check all 186 tables modulo 25
         if: matrix.modulus == 25
-        working-directory: bounded-height/order25
+        working-directory: archive/legacy/bounded-height/order25
         run: python3 -IB check.py --workers 2
       - name: Rebuild the projection and separation checks modulo 35
         if: matrix.modulus == 35
-        working-directory: bounded-height/order35
+        working-directory: archive/legacy/bounded-height/order35
         run: OMP_NUM_THREADS=2 bash check.sh

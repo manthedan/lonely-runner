@@ -21,7 +21,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 - [`native/claims.jsonl`](native/claims.jsonl) — Machine-readable Implication & Obstruction DAG.
 - [`native/blueprints/`](native/blueprints/) — Compact numbered proof blueprints for new claims.
 - [`FRONTIER_INDEX.md`](FRONTIER_INDEX.md) — Concise human-readable narrative overview.
-- [`CATALOG.md`](CATALOG.md) — Full historical catalog of all 731 archived preprint directories (every existing link preserved verbatim).
+- [`CATALOG.md`](CATALOG.md) — Full historical catalog of all 731 archived preprint directories (721 legacy directories organized under [`archive/legacy/`](archive/legacy/), every existing link preserved).
 
 ## Best Current Verified & Audited Bounds
 

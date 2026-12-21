@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import unittest
 
-from test_arithmetic import FULL, ROOT
+from test_arithmetic import FULL, LEGACY, ROOT
 
 
 class Search(unittest.TestCase):
@@ -18,12 +18,12 @@ class Search(unittest.TestCase):
         cls.stress = tmp.name + "/stress"
         flags = [os.environ.get("CXX", "g++"), "-std=c++20", "-O2",
                  "-fsanitize=undefined", "-fno-sanitize-recover=all"]
-        subprocess.run([*flags, ROOT / "coprime-thirds/extrema.cpp", "-o", cls.extrema],
+        subprocess.run([*flags, LEGACY / "coprime-thirds/extrema.cpp", "-o", cls.extrema],
                        check=True)
         # Call the real matcher for individual E as well as the published sweep.
         driver = """
         #define main sweep
-        #include "primitive-matching/stress_exchange.cpp"
+        #include "archive/legacy/primitive-matching/stress_exchange.cpp"
         #undef main
         int main(int argc, char**) {
             if (argc == 2) return sweep();

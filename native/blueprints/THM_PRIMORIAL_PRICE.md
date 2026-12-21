@@ -40,7 +40,7 @@ Step 8 [tail]. For every $`0<c<15e^{-\gamma_E}/4`$ and all small $`u>0`$,
 \Pr\{\Psi\le u\}\le\exp\{-\exp(c/u)\}.
 ```
 
-Choose $`c<c'<15e^{-\gamma_E}/4`$ and $`Z=\exp(c'/u)`$. By the [Mertens product formula](../../primitive-matching/matching-stability.md#6-the-elementary-product-estimate) the product over all primes from 7 through $`Z`$ is asymptotic to $`15e^{-\gamma_E}/(4\log Z)`$. Hence the tested event requires $`\sum_{p>Z,\ p\mid t}1/p`$ bounded below by a fixed positive constant. The exponential moment at parameter $`Z`$ is at most $`\exp(2Z\sum_{n>Z}n^{-2})=O(1)`$ by independent Haar digits. This proves the bound.
+Choose $`c<c'<15e^{-\gamma_E}/4`$ and $`Z=\exp(c'/u)`$. By the [Mertens product formula](../../archive/legacy/primitive-matching/matching-stability.md#6-the-elementary-product-estimate) the product over all primes from 7 through $`Z`$ is asymptotic to $`15e^{-\gamma_E}/(4\log Z)`$. Hence the tested event requires $`\sum_{p>Z,\ p\mid t}1/p`$ bounded below by a fixed positive constant. The exponential moment at parameter $`Z`$ is at most $`\exp(2Z\sum_{n>Z}n^{-2})=O(1)`$ by independent Haar digits. This proves the bound.
 
 Step 9 [uses 7–8]. Since there are at most seven rows, initially $`D=o(\eta)`$ by Step 8. Reinsert $`A\le\eta+D`$ into Step 7, giving the claimed pointwise estimate and (1). In the exceptional geometric frames use THM_FINITE_FRAME Step 11. The reduced system has excess at most $`\eta`$ and the same masks, extended by zero. An input deleted in the original system is still deleted after reduction since fused activation can only decrease. This proves the stated uniform conclusions.
 

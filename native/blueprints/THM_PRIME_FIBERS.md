@@ -4,7 +4,7 @@
 
 A shortage of multiples of even one fixed integer forces a polynomial measure of good times. In particular this implies [coprime clearance](THM_COPRIME_SHELLS.md) by taking $`h=2`$. All logarithms here are natural. Write $`\|x\|`$ for distance to the nearest integer, $`t`$ uniform modulo one and $`p_n(V)=\Pr(\min_{v\in V}\|vt\|>1/n)`$.
 
-**Step 1 [uses THM_POLYNOMIAL_HEIGHT_MAJORITY, OBJ_PRIME_FIBERS].** Let $`n`$ be sufficiently large and $`V`$ consist of $`n`$ distinct positive integer speeds. Write $`\delta=(1+\eta)/n`$ with $`0<\eta\le\min(c/4,1/200)`$, where $`c,C`$ come from [Polynomial Height, Theorem 1](../../polynomial-height/README.md#results) at tolerance $`1/2`$, enlarging $`C`$ to at least 1. Assume
+**Step 1 [uses THM_POLYNOMIAL_HEIGHT_MAJORITY, OBJ_PRIME_FIBERS].** Let $`n`$ be sufficiently large and $`V`$ consist of $`n`$ distinct positive integer speeds. Write $`\delta=(1+\eta)/n`$ with $`0<\eta\le\min(c/4,1/200)`$, where $`c,C`$ come from [Polynomial Height, Theorem 1](../../archive/legacy/polynomial-height/README.md#results) at tolerance $`1/2`$, enlarging $`C`$ to at least 1. Assume
 
 ```math
 \Pr_t(\min_{v\in V}\|vt\|>\delta)< n^{-C-3}.

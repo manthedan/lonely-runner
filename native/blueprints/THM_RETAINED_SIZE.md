@@ -23,13 +23,13 @@ In particular
 \Pr(X(t)>0)\ge M-O_A\big(M(M^\gamma+N^{-\gamma})\big). \tag{2}
 ```
 
-2. **Step 2 [uses 1]. Inputs.** Use [Uniform Turnover, product estimate §3](../../uniform-turnover/product.md#3-random-sublists), separating the pair bound from the sublist bound. In its notation $`C_{vw}`$ is the nonnegative coefficient
+2. **Step 2 [uses 1]. Inputs.** Use [Uniform Turnover, product estimate §3](../../archive/legacy/uniform-turnover/product.md#3-random-sublists), separating the pair bound from the sublist bound. In its notation $`C_{vw}`$ is the nonnegative coefficient
 
 ```math
 N^{-2}(x_v x_w+x_w W(ab)q(R)1_{\mathcal P}),\qquad v\le w,
 ```
 
-with $`x_v=Ny_v/2`$ and the other quantities defined in [the weighted estimate §§1–2](../../uniform-turnover/weighted.md#2-a-bound-for-each-pair). Two properties are used.
+with $`x_v=Ny_v/2`$ and the other quantities defined in [the weighted estimate §§1–2](../../archive/legacy/uniform-turnover/weighted.md#2-a-bound-for-each-pair). Two properties are used.
 
    * For the retained changes, the contribution from labels $`v,w`$ to $`\mathbb E[K(K-1)]`$ is $`O(\alpha_v\alpha_w C_{vw})`$. Apply this bound to the sublist consisting of the one or two labels involved, with **the original masks held fixed**. Indeed membership and the corresponding change event of every retained interval remain identical. The bound includes $`v=w`$.
    * On any set $`U`$ of at most $`N`$ labels, writing $`s=\sum_{v\in U} y_v`$,

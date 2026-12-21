@@ -16,10 +16,24 @@ import sys
 NATIVE_DIR = pathlib.Path(__file__).resolve().parent
 REPO_ROOT = NATIVE_DIR.parent
 MAX_README_LINES = 160
-APPROVED_EXTRA_DIRS = {"native", "breakthroughs", ".github"}
+APPROVED_ROOT_DIRS = {
+    ".github",
+    "DoubleGap",
+    "LonelyRunner",
+    "archive",
+    "breakthroughs",
+    "docs",
+    "gain55-preprint",
+    "native",
+    "odd-cubes",
+    "paper",
+    "scripts",
+    "tests",
+}
+APPROVED_ARCHIVE_SUBDIRS = {"legacy"}
 LOCAL_DIRS = {".git", ".lake", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache", "build", "dist"}
-# Frozen archive at cb98f6d. Adding a name to the file must not authorize it.
-LEGACY_SHA256 = "a71f45abcf1a5205434a883a53805bd4e689ad0bef0491538e7b4b134b9212ce"
+# Frozen archive under archive/legacy/. Adding a name to the file must not authorize it.
+LEGACY_SHA256 = "b7e4bb97b3fc37fb0790832c279cec5b5495b7c40d939e7a1a496314cd543b2e"
 
 
 def git(*args):
@@ -50,6 +64,31 @@ def check_readme(errors):
     return len(lines)
 
 
+def _collect_child_dirs(rel_prefix):
+    """Collect immediate child directory names on disk, in HEAD, and in the git index."""
+    base = REPO_ROOT / rel_prefix if rel_prefix else REPO_ROOT
+    dirs = set()
+    if base.is_dir():
+        dirs.update(p.name for p in base.iterdir() if p.is_dir() and p.name not in LOCAL_DIRS)
+    if (REPO_ROOT / ".git").exists():
+        pathspec = f"{rel_prefix}/" if rel_prefix else ""
+        ls_tree_args = ["ls-tree", "-dz", "--name-only", "HEAD"]
+        ls_files_args = ["ls-files", "--cached", "-z"]
+        if pathspec:
+            ls_tree_args.extend(["--", pathspec])
+            ls_files_args.extend(["--", pathspec])
+        for entry in filter(None, git(*ls_tree_args).split("\0")):
+            sub = entry[len(pathspec):] if pathspec else entry
+            if sub:
+                dirs.add(sub.split("/", 1)[0])
+        for entry in filter(None, git(*ls_files_args).split("\0")):
+            if not pathspec or entry.startswith(pathspec):
+                sub = entry[len(pathspec):] if pathspec else entry
+                if "/" in sub:
+                    dirs.add(sub.split("/", 1)[0])
+    return dirs
+
+
 def check_top_level_dirs(errors):
     legacy_file = NATIVE_DIR / "legacy_dirs.txt"
     if not legacy_file.exists():
@@ -58,24 +97,36 @@ def check_top_level_dirs(errors):
     legacy = legacy_file.read_text(encoding="utf-8")
     if hashlib.sha256(legacy.encode()).hexdigest() != LEGACY_SHA256:
         errors.append("Unauthorized change to the frozen legacy_dirs.txt allowlist")
-    allowed = set(legacy.splitlines()) | APPROVED_EXTRA_DIRS
+    legacy_allowed = set(legacy.splitlines())
 
-    dirs = {p.name for p in REPO_ROOT.iterdir() if p.is_dir() and p.name not in LOCAL_DIRS}
-    if (REPO_ROOT / ".git").exists():
-        dirs.update(filter(None, git("ls-tree", "-dz", "--name-only", "HEAD").split("\0")))
-        staged = git("ls-files", "--cached", "-z").split("\0")
-        dirs.update(name.split("/", 1)[0] for name in staged if "/" in name)
-        if git("diff", "--cached", "--name-only", "--", "native/legacy_dirs.txt"):
-            errors.append("Unauthorized staged change to legacy_dirs.txt")
+    if (REPO_ROOT / ".git").exists() and git("diff", "--cached", "--name-only", "--", "native/legacy_dirs.txt"):
+        errors.append("Unauthorized staged change to legacy_dirs.txt")
 
-    unauthorized = sorted(d for d in dirs if d not in allowed)
-    if unauthorized:
+    root_dirs = _collect_child_dirs("")
+    unauthorized_root = sorted(d for d in root_dirs if d not in APPROVED_ROOT_DIRS)
+    if unauthorized_root:
         errors.append(
-            f"Unauthorized new top-level directories ({len(unauthorized)}): {unauthorized[:10]}. "
+            f"Unauthorized new top-level directories ({len(unauthorized_root)}): {unauthorized_root[:10]}. "
             "Stop creating top-level micro-lemma folders! Put blueprints in native/blueprints/ "
             "and typed cards in native/claims.jsonl (or breakthroughs/ only when an OPEN_BRIDGE falls)."
         )
-    return len(dirs)
+
+    archive_dirs = _collect_child_dirs("archive")
+    unauthorized_archive = sorted(d for d in archive_dirs if d not in APPROVED_ARCHIVE_SUBDIRS)
+    if unauthorized_archive:
+        errors.append(
+            f"Unauthorized directories under archive/ ({len(unauthorized_archive)}): {unauthorized_archive[:10]}. "
+            "Only archive/legacy/ is permitted."
+        )
+
+    legacy_dirs = _collect_child_dirs("archive/legacy")
+    unauthorized_legacy = sorted(d for d in legacy_dirs if d not in legacy_allowed)
+    if unauthorized_legacy:
+        errors.append(
+            f"Unauthorized directories under archive/legacy/ ({len(unauthorized_legacy)}): {unauthorized_legacy[:10]}. "
+            "archive/legacy/ is strictly frozen to native/legacy_dirs.txt."
+        )
+    return len(root_dirs)
 
 
 def check_research_layout(errors):

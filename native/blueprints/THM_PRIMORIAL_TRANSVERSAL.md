@@ -66,7 +66,7 @@ H+N\le k m(W)+ \left(\frac{1}{1+L\eta}+o(\eta)\right)(H+N),
 
 since $`\tau+u+u/(\eta\tau)=o(\eta)`$. Hence $`d_L(A)\ll_{\delta,k}m(W)/\eta`$.
 
-Step 8 [sharp tail]. Write $`w_p=-\log(1-1/p)`$ and $`b_*=\delta(1-1/L)`$. On $`W`$, $`\sum_{p>P,p\mid x} w_p\ge-\log(1-b_*+\delta\eta)`$, because Haar probability of a common prime with $`x`$ is at least $`m(A)b(x)`$. This threshold differs from $`\sum_{P<p\le Y}w_p`$ by $`O_\delta(\eta+1/Y)`$. By the [Mertens product](../../primitive-matching/matching-stability.md#6-the-elementary-product-estimate), $`Y`$ has the power in (1) and $`Y/P\to\infty`$ uniformly. At $`\lambda=Y\log Y`$ the log moment under Haar is
+Step 8 [sharp tail]. Write $`w_p=-\log(1-1/p)`$ and $`b_*=\delta(1-1/L)`$. On $`W`$, $`\sum_{p>P,p\mid x} w_p\ge-\log(1-b_*+\delta\eta)`$, because Haar probability of a common prime with $`x`$ is at least $`m(A)b(x)`$. This threshold differs from $`\sum_{P<p\le Y}w_p`$ by $`O_\delta(\eta+1/Y)`$. By the [Mertens product](../../archive/legacy/primitive-matching/matching-stability.md#6-the-elementary-product-estimate), $`Y`$ has the power in (1) and $`Y/P\to\infty`$ uniformly. At $`\lambda=Y\log Y`$ the log moment under Haar is
 
 ```math
 \sum_{p>P}\log(1+(e^{\lambda w_p}-1)/p)

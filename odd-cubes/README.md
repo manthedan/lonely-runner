@@ -30,7 +30,7 @@ This proves the sharp uniform constant in [Eberhard and Mellon, Remark 5.8](http
 
 **Idea.** Fix one summand $`x`$. A primitive cube becomes an additive triple modulo $`n-x`$ with coprimality tests. Varying $`x`$ changes the modulus. We compare the links at successive choices by keeping track of the missing integers in a common set of residue classes. A matching along cycles of residues pays for a possible period in Kneser's theorem. Earlier links then restrict later ones by a sum-free condition. Counting classes gives a contradiction. [Section 7](#7-the-group-application) explains why the group application allows $`o(n^3)`$ exceptional triples.
 
-We use [uniform removal of primitive additive triples](../coprime-finite-primes/primitive-removal.md), Kneser's addition theorem and the elementary numerical estimate in [tail.py](tail.py). No removal lemma for cubes is needed. All group averages are normalized counting averages.
+We use [uniform removal of primitive additive triples](../archive/legacy/coprime-finite-primes/primitive-removal.md), Kneser's addition theorem and the elementary numerical estimate in [tail.py](tail.py). No removal lemma for cubes is needed. All group averages are normalized counting averages.
 
 ## 1. A finite profile lemma
 

@@ -57,7 +57,7 @@ U(kL)\exp(-o(1/\log L))\ \le\ \inf b\
   \le U(L)\exp(o(1/\log L)). \tag{3}
 ```
 
-In particular the asymptotic is $`(1+o(1))U(L)`$ by [Mertens](../../primitive-matching/matching-stability.md#6-the-elementary-product-estimate). For the upper bound take the largest initial segment whose product is at most $`e^L`$. The last prime is $`(1+o(1))L`$ by the prime number theorem, so the extra log cost is $`o(1/\log L)`$ by counting primes near $`L`$. Use Step 6 and increase the partner on the multiples to attain the exact deficit.
+In particular the asymptotic is $`(1+o(1))U(L)`$ by [Mertens](../../archive/legacy/primitive-matching/matching-stability.md#6-the-elementary-product-estimate). For the upper bound take the largest initial segment whose product is at most $`e^L`$. The last prime is $`(1+o(1))L`$ by the prime number theorem, so the extra log cost is $`o(1/\log L)`$ by counting primes near $`L`$. Use Step 6 and increase the partner on the multiples to attain the exact deficit.
 
 Step 8 [lower asymptotic]. Put $`\alpha=1/(L\log(kL))`$. For $`p>kL+k`$ the factors are one since $`p^\alpha-1\ge1/L`$. Between $`kL`$ and $`kL+k`$ the log loss is $`O_k(1/L)`$. For $`p\le kL`$,
 

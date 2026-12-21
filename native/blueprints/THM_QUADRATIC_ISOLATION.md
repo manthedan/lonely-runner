@@ -32,9 +32,9 @@ Step 3 [inverse tests, uses bounded-height/replacement §§1–3]. For $`F\in[d,
 aU\equiv-e\bmod bq,\qquad |wx-ne/b|\le q.
 ```
 
-Over all tested residues the normalized length blocked with $`e\ne0`$ in $`0<x<C\le1`$ is at most $`6qC/n`$ per insertion by [Replacement §2](../../bounded-height/replacement.md#2-a-bound-for-nonzero-residues).
+Over all tested residues the normalized length blocked with $`e\ne0`$ in $`0<x<C\le1`$ is at most $`6qC/n`$ per insertion by [Replacement §2](../../archive/legacy/bounded-height/replacement.md#2-a-bound-for-nonzero-residues).
 
-Step 4 [zero residues]. Pair $`q`$ to the least $`k\ge2`$ with $`kq`$ inserted and $`kd<n/2`$, if any. This is injective since $`kn-n/2<kq<kn`$. If $`u`$ holes are unpaired there are at most $`u+o(s)`$ nonintegral insertions. Use only $`x>d/(2n)`$. For $`b>1`$, $`e=0`$ requires $`a=lq,\ ld<2bn,\ b\mid U`$. Let $`H_q`$ sum $`1/b`$ over these potential insertions without requiring $`b\mid U`$. Then $`\sum H_q\le2u+o(s)`$ since $`0<ln-a<2bn`$ gives at most $`2b`$ choices. A fraction at least $`\exp(-2H_q)`$ of lifts for each $`F`$ avoid them by [Replacement §3](../../bounded-height/replacement.md#3-zero-residues-and-the-uniformity-in-the-dilation). For $`b=1`$ a zero obstruction requires $`w=lq,\ lx\le1`$. Thus on tests excluding integral zero obstructions, with total $`x`$-length $`M`$ summed over $`F`$ and at most $`R`$ possible interfering insertions,
+Step 4 [zero residues]. Pair $`q`$ to the least $`k\ge2`$ with $`kq`$ inserted and $`kd<n/2`$, if any. This is injective since $`kn-n/2<kq<kn`$. If $`u`$ holes are unpaired there are at most $`u+o(s)`$ nonintegral insertions. Use only $`x>d/(2n)`$. For $`b>1`$, $`e=0`$ requires $`a=lq,\ ld<2bn,\ b\mid U`$. Let $`H_q`$ sum $`1/b`$ over these potential insertions without requiring $`b\mid U`$. Then $`\sum H_q\le2u+o(s)`$ since $`0<ln-a<2bn`$ gives at most $`2b`$ choices. A fraction at least $`\exp(-2H_q)`$ of lifts for each $`F`$ avoid them by [Replacement §3](../../archive/legacy/bounded-height/replacement.md#3-zero-residues-and-the-uniformity-in-the-dilation). For $`b=1`$ a zero obstruction requires $`w=lq,\ lx\le1`$. Thus on tests excluding integral zero obstructions, with total $`x`$-length $`M`$ summed over $`F`$ and at most $`R`$ possible interfering insertions,
 
 ```math
 e^{-2H_q}M\le L_q+6R q C/n. \tag{2}

@@ -14,7 +14,7 @@ The expected sum over such columns has base measure $`ds\,da/\zeta(2)`$ times Ha
 (u,(1+a u)/s),\qquad(\beta,\delta)+h(\alpha,\gamma),\quad \alpha\delta-\beta\gamma=1,
 ```
 
-for any fixed integral completion, with $`(u/s,h)`$ uniform in $`[0,1)\times K`$. Indeed a unique real completion lies in this strip modulo adding integral first columns. [Grid Lines (3)](../../grid-lines/pairs.md#2-a-frame-calculation) gives $`ds\,da\,du/s`$ on unfolded frames times the coprime density $`\prod_p(1-p^{-2})`$ at level one, with uniform determinant-one completions at every finite level. First work on compact patches and sum with multiplicity.
+for any fixed integral completion, with $`(u/s,h)`$ uniform in $`[0,1)\times K`$. Indeed a unique real completion lies in this strip modulo adding integral first columns. [Grid Lines (3)](../../archive/legacy/grid-lines/pairs.md#2-a-frame-calculation) gives $`ds\,da\,du/s`$ on unfolded frames times the coprime density $`\prod_p(1-p^{-2})`$ at level one, with uniform determinant-one completions at every finite level. First work on compact patches and sum with multiplicity.
 2. **Step 2 [uses 1, OBJ_ADELIC_ROW].** Given $`s,a,\alpha,(D_p)`$ let
 
 ```math
@@ -48,7 +48,7 @@ M=\frac1s\int_{A_+} f(x,J)\frac{\Delta}{\xi_U}
 ```
 
 Here $`x>0`$, and the membership mean at $`(x,J)`$ is $`f(x,J)`$ by the array law.
-5. **Step 5 [uses 4].** At $`p`$ the change to $`J`$ gives density $`p^{E_p}1_{\gamma J-q\in p^{E_p}\mathbb Z_p}`$. Average over the unit part of $`\gamma`$ holding $`D_p`$ fixed. For $`E_p\le t_p`$ the result is $`p^{E_p}1_{\nu_p(q)\ge E_p}`$. Otherwise it is $`p^{t_p}(1-1/p)^{-1}1_{\nu_p(q)=t_p}`$ by counting units. This product calculation is valid on each gate $`J\in d^{-1}K`$. Outside primes dividing $`d`$ or the numerator or denominator of $`q`$, integrality of the two output coordinates is equivalent to $`t\in\mathbb Z_p`$ by unimodularity. The averaged local density there is one unless $`p\mid\alpha`$, in which case it is normalized restriction to units. The product converges in total variation by the reciprocal-sum bound in Step 3. Hence the surviving $`q`$ are exactly $`\Delta k`$ in Step 3 with common density $`\Delta/\xi_U`$. Exhaust gates and sum by Tonelli. When $`f`$ is supported on $`J\in K`$ this recovers [Diagonal Frames (1)](../../diagonal-frames/transversal.md#1-setup).
+5. **Step 5 [uses 4].** At $`p`$ the change to $`J`$ gives density $`p^{E_p}1_{\gamma J-q\in p^{E_p}\mathbb Z_p}`$. Average over the unit part of $`\gamma`$ holding $`D_p`$ fixed. For $`E_p\le t_p`$ the result is $`p^{E_p}1_{\nu_p(q)\ge E_p}`$. Otherwise it is $`p^{t_p}(1-1/p)^{-1}1_{\nu_p(q)=t_p}`$ by counting units. This product calculation is valid on each gate $`J\in d^{-1}K`$. Outside primes dividing $`d`$ or the numerator or denominator of $`q`$, integrality of the two output coordinates is equivalent to $`t\in\mathbb Z_p`$ by unimodularity. The averaged local density there is one unless $`p\mid\alpha`$, in which case it is normalized restriction to units. The product converges in total variation by the reciprocal-sum bound in Step 3. Hence the surviving $`q`$ are exactly $`\Delta k`$ in Step 3 with common density $`\Delta/\xi_U`$. Exhaust gates and sum by Tonelli. When $`f`$ is supported on $`J\in K`$ this recovers [Diagonal Frames (1)](../../archive/legacy/diagonal-frames/transversal.md#1-setup).
 6. **Step 6 [uses 2, THM_ADELIC_ATLAS].** The full limiting miss probability is at least
 
 ```math

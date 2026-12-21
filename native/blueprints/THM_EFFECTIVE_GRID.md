@@ -15,7 +15,7 @@ Let $`n\ge n_*`$ and let $`V`$ be **any** $`n`$ distinct positive integers. At l
 \exists g\ge1:\ |V\cap g[1,\lfloor e^{n/G}\rfloor]|\ge0.51n.
 ```
 
-Here $`g`$ is integral, and $`t`$ is uniform modulo one. This finite inverse has a weaker height conclusion than [Polynomial Height](../../polynomial-height/README.md). We use its cubic method, the growing presentations of [Effective Coprime](THM_EFFECTIVE_COPRIME.md), and two local comparisons below. The proof allows arbitrary pair gcds.
+Here $`g`$ is integral, and $`t`$ is uniform modulo one. This finite inverse has a weaker height conclusion than [Polynomial Height](../../archive/legacy/polynomial-height/README.md). We use its cubic method, the growing presentations of [Effective Coprime](THM_EFFECTIVE_COPRIME.md), and two local comparisons below. The proof allows arbitrary pair gcds.
 
 **Step 2 [THM_COPRIME_COMPLETION, THM_PRESENTATION_BUDGET].** Suppose both alternatives fail. On any torus model of a sublist by integral rows with the speed column in the real column span, a rational line of at least $`0.51n`$ rows, each of sup norm $`\le e^{n/G}`$, is impossible. Indeed the row multipliers on a primitive vector are integral and proportional to the speeds. Dividing the speeds by their gcd gives those multipliers up to sign divided by their gcd. This gives the second alternative.
 
@@ -74,7 +74,7 @@ for integral coefficients. At most $`\gamma n`$ speeds are discarded, and pair d
 
 For $`w\in W`$ retain a raw hit $`|wt-j|\le1/n`$ if no slower row of $`W`$ sharing this center has pair height $`\le n`$ with $`w`$. This mask on $`j`$ preserves the union. Write $`X`$ for the masked count and $`m`$ for its true mean.
 
-**Step 8 [7].** We simplify the [external mask construction](../../polynomial-height/remainder.md#approximating-one-masked-hit) at our larger budgets. The mask tests divisors $`d\mid w,\ d\le n`$ for nondivisibility of $`j`$, because a slower $`v`$ shares $`j/w`$ iff $`H(v,w)\mid j`$. For primes in these tests record $`j`$ modulo their highest tested powers. Call $`p`$ active when $`p\mid j`$. Let $`f(B')`$ evaluate the mask using the true records on $`B'`$ and declaring other primes inactive. Sum
+**Step 8 [7].** We simplify the [external mask construction](../../archive/legacy/polynomial-height/remainder.md#approximating-one-masked-hit) at our larger budgets. The mask tests divisors $`d\mid w,\ d\le n`$ for nondivisibility of $`j`$, because a slower $`v`$ shares $`j/w`$ iff $`H(v,w)\mid j`$. For primes in these tests record $`j`$ modulo their highest tested powers. Call $`p`$ active when $`p\mid j`$. Let $`f(B')`$ evaluate the mask using the true records on $`B'`$ and declaring other primes inactive. Sum
 
 ```math
 \sum_{B'\subseteq A}(-1)^{|A|-|B'|} f(B')
@@ -111,7 +111,7 @@ Indeed the ideal bracket width in Step 6 is multiplied by the product of the mea
 
 For each triple in either range the raw order-$`n`$ majorant of Effective Coprime Step 11 gives upper bound $`(8/n)^3(1+2n/H)`$. For larger heights use Step 10. Hence the expected number of ordered separated external triples is $`\le m^3+10^6\gamma`$.
 
-**Step 12 [7,10–11].** Any distinct external pair has joint masked probability at most $`6/n^2`$. Indeed at different centers the raw cost is at most $`4/n^2`$ by summing the decreasing overlap kernel on each half of the difference grid as in [Polynomial Height](../../polynomial-height/remainder.md#moments-outside-the-rational-presentation). At a common center the mask excludes the pair when $`H(v,w)\le n`$, and the cost otherwise is $`\le2/(nH(v,w))`$. Thus all ordered graph pairs together cost $`\le1000\gamma`$. Adding graph pairs back and accounting also for the omitted products and diagonal products, Step 10 yields
+**Step 12 [7,10–11].** Any distinct external pair has joint masked probability at most $`6/n^2`$. Indeed at different centers the raw cost is at most $`4/n^2`$ by summing the decreasing overlap kernel on each half of the difference grid as in [Polynomial Height](../../archive/legacy/polynomial-height/remainder.md#moments-outside-the-rational-presentation). At a common center the mask excludes the pair when $`H(v,w)\le n`$, and the cost otherwise is $`\le2/(nH(v,w))`$. Thus all ordered graph pairs together cost $`\le1000\gamma`$. Adding graph pairs back and accounting also for the omitted products and diagonal products, Step 10 yields
 
 ```math
 \mathbb E(X)_a=m^a\pm10^5\gamma,\qquad
@@ -128,7 +128,7 @@ p(2-m)m^2 \le (m-1)(1-p)(m^3-2m^2+2m)+2\gamma^{.15}.
 
 Thus $`pm(m-1)(2-m)^2\le\gamma^{.14}`$. It follows that $`2-m,1-p\le\gamma^{.03}`$. Testing $`(X'-1)(X'-4)^2`$ on $`F`$ as there yields $`\Pr(X\notin\{1,4\})\le\gamma^{.01}`$ on restoring the discarded events, including $`F^c`$.
 
-**Step 14 [11–13, THM_DISPLACEMENT].** Finally keep only one masked interval per center on $`W`$, by retaining a slowest one. The expected loss is bounded by the sum of common-center pair costs in Step 12. Graph pairs cost at most $`1000\gamma`$ and all others at most $`2n/e^{l^{10}}`$ in total. Probability of any change is bounded by the same sum. This contradicts [the displacement lemma](../../polynomial-height/displacement.md), since the mean deficit from two plus the exceptional probability is below $`10^{-12}`$. This proves Step 1.
+**Step 14 [11–13, THM_DISPLACEMENT].** Finally keep only one masked interval per center on $`W`$, by retaining a slowest one. The expected loss is bounded by the sum of common-center pair costs in Step 12. Graph pairs cost at most $`1000\gamma`$ and all others at most $`2n/e^{l^{10}}`$ in total. Probability of any change is bounded by the same sum. This contradicts [the displacement lemma](../../archive/legacy/polynomial-height/displacement.md), since the mean deficit from two plus the exceptional probability is below $`10^{-12}`$. This proves Step 1.
 
 **Step 15 [1–14].** In fact, under failure of the first alternative, one may insist on $`p_n(V\cap g[1,\lfloor e^{n/G}\rfloor])<1/G`$, where $`p_n`$ denotes avoidance at radius $`1/n`$. To see this, forbid only grids meeting both requirements. By Step 2, any line of at least $`0.51n`$ rows within the height bound then has avoidance at least $`1/G`$. Check each use of line exclusion:
 * In Completion Step 7, rank one would put all but at most $`c^2 n`$ speeds on one such line. Its avoidance is at most $`p_n(V)+2c^2<1/G`$.

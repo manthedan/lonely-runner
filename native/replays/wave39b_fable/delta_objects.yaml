@@ -1,0 +1,51 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W39B_FOLDED_RUNNER",
+      "kind": "proto_definition",
+      "symbol": "phi_a(x)=max(||x+a||,||x-a||)",
+      "definition": "For a half-integer start beta in {0,1/2}^k and one runner j displaced by a, the folded runner is t -> phi_a(v_j t+beta_j), the larger of the distances of the two mirror images started at beta_j+a and beta_j-a. With g(t)=min_{i!=j} ||v_i t+beta_i||, L(V;beta+a e_j)=max_t min(g(t), phi_a(v_j t+beta_j)).",
+      "invariants": [
+        "phi_a(x)>=min(||x||, 1/2-||a||) for all x and a, with phi_0(x)=||x|| and phi_{1/2}(x)=1/2-||x||.",
+        "L(V;beta+a e_j)>=min(L(V;beta), 1/2-||a||); the identity needs every other runner on a 2-torsion point.",
+        "No analogue for two displaced runners: FALSE_W39B_TWO_DEFECT_FOLD."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 39B wave39b_fable/blueprint.md Steps 2-4; verify.py s1_pointwise, fold_table"
+    },
+    {
+      "id": "OBJ_W39B_COLLISION_COUNT",
+      "kind": "proto_definition",
+      "symbol": "k_eff(V;alpha), c(V;alpha), defect",
+      "definition": "For distinct positive integer speeds and alpha in T^k let C_i(alpha)={p in R/Z : v_i p+alpha_i in Z}. k_eff(V;alpha)=sum over p in the union of the C_i of 1/min{v_i : p in C_i(alpha)}. The collision number c(V;alpha) is the largest number of C_i through one point and the defect is k-c. All three are invariant under the time gauge alpha -> alpha+t_0 v.",
+      "invariants": [
+        "lambda{min_i ||v_i t+alpha_i||<d}<=2d k_eff(V;alpha), with equality for small d; k_eff(V;0)=k_eff(V) of THM_KEFF_BOUND.",
+        "k_eff(V;alpha)>=k_eff(V) for every alpha, with equality also at some other half-integer shifts.",
+        "Defect 0 is exactly the gauge class of alpha=0. The failing classes of EX_W31A_HALF_K6 have collision numbers 2,3,2,2,3."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 39B wave39b_fable/blueprint.md Steps 1, 6-8; verify.py centres, keff, s4_collision"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W39B_TWO_DEFECT_SADDLE",
+      "kind": "finite_family",
+      "definition": "{1,2,4} with runners 1 and 2 displaced by eps, and {1,2,3,5} with runners 1 and 3 displaced by eps. Wave 39B blueprint.md Step 10.",
+      "properties": [
+        "L({1,2,4};eps(e_1+e_2))=1/3-eps/3 at eps=1/12, 1/48, 1/1000, while all four corners of runners 1,2 in {0,1/2}^2 have L=1/3.",
+        "L({1,2,3,5};eps(e_1+e_3))=1/4-eps/2 at eps=1/24, 1/48, 1/1000, and L=17/72<1/4 at eps=1/12; the corners of runners 1,3 are 1/4, 1/3, 2/7, 1/4.",
+        "Both stay above 1/(k+1); on each coordinate arc ||a||<=1/2-L(V), L(V;a e_j)>=L(V)."
+      ]
+    },
+    {
+      "id": "EX_W39B_QUARTER_CAP",
+      "kind": "finite_set",
+      "definition": "V={2,3,4} with runner 3 started at 1/4 and the others at 0. Wave 39B blueprint.md Step 4.",
+      "properties": [
+        "L=3/10, below L(V)=1/3 and below L(V;e_3/2)=1/3, but above the cap 1/2-1/4=1/4.",
+        "Shows the term 1/2-||a|| in THM_W39B_ONE_DEFECT_FOLD cannot be dropped."
+      ]
+    }
+  ]
+}

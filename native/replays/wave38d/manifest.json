@@ -1,0 +1,17 @@
+{
+  "wave_id": "wave38d",
+  "base": "2f5b80e11d036dc9e946b8d60220c715ace3fde2",
+  "files": {
+    "blueprint.md": "d2c4d075cbe631284a2f0084216204b9d55d0df66bfff969b39057f32d355589",
+    "delta_claims.jsonl": "a774653284c9ec47f7ad06407a123f66d53d1093e6781317a8eb732640c966fd",
+    "delta_objects.yaml": "1908bb03fcc8dd2c4a7d74fdc631102720ff386770ffee9b248367d8ae2b6dde",
+    "reproduce.sh": "23e652863062f79728ef3e513807ea47ad2e991e4916fa09e28b10b7e7fdc55f",
+    "verify.py": "f1ede957a0f8ea0cf2f454e2bbad564fef50e2e2fd0ea6d28681d18af04afc16",
+    "w36b_src/blueprint.md": "aedfef58468a8e6e43d25145368647ca1483f18a4c485be895ae0df71afded77",
+    "w36b_src/delta_claims.jsonl": "07281d522413ffaa579e6c141038de65cf7183c007c8683981501b1c1349ef6b",
+    "w36b_src/delta_objects.yaml": "173e119a5c81d0f8edeb99db895bd3a8f27df8430017e57307d7fb4950f1493f",
+    "w36b_src/manifest.json": "768b0427bd914286ce7f3169875efcef69ec62bc2314a9c8570a0555ce73b0fd",
+    "w36b_src/reproduce.sh": "79f9d5caa7029c5a80eab1520e1f2e262eb56c849d2020c9fbbdb922cf23c10e",
+    "w36b_src/verify.py": "e4445c8e19ce8c2cbfb60c20566f8ecc23c072a395b4f73febba79cd791cfb5c"
+  }
+}

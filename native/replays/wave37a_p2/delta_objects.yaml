@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W37A_SHORT_RELATIONS",
+      "kind": "proto_definition",
+      "status": "proved_unaudited",
+      "symbol": "R₃(V)",
+      "definition": "Sum over unordered triples v<w<z of the number of nonzero integer vectors (a,b,c) with av+bw+cz=0 and sup norm at most 2000(k+1), k=|V|.",
+      "invariants": [
+        "Counts both signs and permits zero coordinates",
+        "Unchanged by common positive integral scaling"
+      ],
+      "source": "Wave 37A Phase 2 blueprint.md Step 1"
+    }
+  ],
+  "counterexamples": []
+}

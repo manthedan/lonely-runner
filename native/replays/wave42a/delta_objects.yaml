@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W41B_RELATIONS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "R_j(H)",
+      "definition": "Average number of nonzero integer relation vectors of sup norm at most H over unordered j-subsets of V.",
+      "invariants": [
+        "Both signs count and zero coordinates are allowed",
+        "Invariant under common positive integral scaling"
+      ],
+      "source": "Wave 41B blueprint.md THM_W41B_TRIPLES; audited in Wave 42A wave42a/blueprint.md"
+    }
+  ],
+  "counterexamples": []
+}

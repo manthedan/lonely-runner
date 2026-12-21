@@ -1,0 +1,21 @@
+{
+  "wave_id": "wave39a",
+  "pinned_base": "2f5b80e11d036dc9e946b8d60220c715ace3fde2",
+  "claim_ids": [
+    "THM_W39A_EFFECTIVE_COPRIME",
+    "THM_W39A_COPRIME_FINITE_REDUCTION",
+    "BARRIER_W39A_SINGLE_EXP_PIGEONHOLE"
+  ],
+  "object_ids": [
+    "OBJ_W39A_LINEAR_PIVOT_BUDGET",
+    "OBJ_W39A_MODULAR_FOURIER_FACTOR"
+  ],
+  "files": {
+    "blueprint.md": "baf52a290d1574e83759edc0f2d08fbcc0ec817f79eb05be3a5d4cea5b9cbd6d",
+    "delta_claims.jsonl": "a566304147f6f77b2784c4dbe3064b8594d98d3d1b21e2e336928ddf5429e4e3",
+    "delta_objects.yaml": "40d974352b5e493616304e5e7680edcf648c99dd2bd4750ec6c4b0345df6a2b4",
+    "reproduce.sh": "70ba15c9e9f6db2024dee65cc06a05be00500473961a9ba5a9aa6f6b4860e461",
+    "verify.py": "a720f17861ecdaa14079fbfd1d4fe86af4b463211c0238a9647b414b6dd4445c"
+  },
+  "notes": "Wave 39A simplification strike: collapses THM_EFFECTIVE_COPRIME cutoff by one full exponential story via exact modular Fourier decoupling (OBJ_W39A_MODULAR_FOURIER_FACTOR) and flat denominator / linear pivot budget (OBJ_W39A_LINEAR_PIVOT_BUDGET), plus sharp single-exponential-in-J pigeonhole barrier."
+}

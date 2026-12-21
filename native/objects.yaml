@@ -4102,6 +4102,110 @@
         "Nondecreasing on nonnegative integers",
         "Vanishes through four"
       ]
+    },
+    {
+      "id": "OBJ_W37A_SHORT_RELATIONS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "R₃(V)",
+      "definition": "Sum over unordered triples v<w<z of the number of nonzero integer vectors (a,b,c) with av+bw+cz=0 and sup norm at most 2000(k+1), k=|V|.",
+      "invariants": [
+        "Counts both signs and permits zero coordinates",
+        "Unchanged by common positive integral scaling"
+      ],
+      "source": "Wave 37A Phase 2 blueprint.md Step 1; Wave 40A audit blueprint.md Section 2"
+    },
+    {
+      "id": "OBJ_W39A_LINEAR_PIVOT_BUDGET",
+      "kind": "proto_definition",
+      "symbol": "(A_j, d_max, B_j) = (1+2Jj, e^(4Jl^2), n^(4/5)(400J^2l)^j)",
+      "definition": "Linear pivot-count cap, stage-independent denominator cap, and multiplicative log-height budget for the j-th maximization stage (0<=j<=J) of THM_W39A_EFFECTIVE_COPRIME: D d_v v = a_v . g with r<=A_j l, 1<=D<=e^(B_j), 1<=d_v<=e^(4Jl^2), ||a_v||_1<=e^(B_j).",
+      "invariants": [
+        "Replaces geometric tower A_j=(10^6 J)^(j+1) and growing d_v<=e^(A_j l^2) of OBJ_GROWING_PIVOTS.",
+        "Mixed core growth plus frozen Y uses <=Jl pivots, denominator <=exp(2Jl^2), leaving old rows intact.",
+        "All Step 8, 8b-d, and Step 11 captured rows satisfy d_w<=n^20<=e^(4Jl^2) with zero q_v multiplier.",
+        "For n>=ceil(e^(10^7 J)) at J=10^10000 (or ceil(e^(10^8 J)) at J=10^100000), B_J<=n^(81/100)."
+      ],
+      "status": "audited",
+      "source": "Wave 39A with Wave 41A replacement steps"
+    },
+    {
+      "id": "OBJ_W39A_MODULAR_FOURIER_FACTOR",
+      "kind": "proto_definition",
+      "symbol": "g_{v,c_v}(theta)",
+      "definition": "For v in Y with DPv = b_v . g'/q_v and c_v in {0,...,q_v-1}, g_{v,c_v}(theta) = q_v^(-1) sum_{a_v=0}^{q_v-1} 1_{||(b_v.theta+a_v)/q_v||<=1/n} exp(-2 pi i c_v(b_v.theta+a_v)/q_v).",
+      "invariants": [
+        "Exact Z^k-periodic factor in 1_{||vt||<=1/n} = sum_{c_v=0}^{q_v-1} g_{v,c_v}(theta(t)) exp(2 pi i c_v vt).",
+        "g_{v,0}(theta) = mu_v(theta) and |g_{v,c_v}(theta)| <= 1 everywhere.",
+        "Smooth W_pm(wt) of degree n^20 are inserted before expanding in c_v, preventing L*n^(-9) blowup while sum_c Fejer smoothing error on theta is <= 4 e^(8Jl^2) * 10 e^(-7B) <= e^(-6B).",
+        "Eliminates L = prod_{v in S} q_v from Step 8's external denominator bound |j_w| <= n^20 via bipartite E_XY and bad XYY/XXY exclusions.",
+        "Correct internal Fejer tail <=r exp(-40B), independently of T."
+      ],
+      "status": "audited",
+      "source": "Wave 39A with Wave 41A replacement steps"
+    },
+    {
+      "id": "OBJ_W36B_UNIT_LAW",
+      "kind": "proto_definition",
+      "symbol": "G(τ)",
+      "definition": "G(τ)=Haar{r odd: 1−ρ(r)<τ}/Haar{r odd} on the profinite integers, ρ(r)=∏_{p|r}(1−1/p). The same value in each odd class mod 4. Nondecreasing and left-continuous.",
+      "invariants": [
+        "G(τ)≥1/(2√P) for every odd P≥1/τ, so G(τ)/τ→∞ as τ→0.",
+        "G(1/65)>51/200, G(3/200)>63/250, 2555/10000<G(1/64)<2564/10000, G(1/40)<3/10, G(27/1600)<27/100.",
+        "Two-sided exact bounds from an integer dynamic program over the primes up to a cutoff with a first-moment tail (verify.py g_lower, g_upper)."
+      ],
+      "status": "audited",
+      "source": "Wave 36B wave36b_fable/blueprint.md Steps 3,5; verify.py g_lower, g_upper"
+    },
+    {
+      "id": "OBJ_W39B_FOLDED_RUNNER",
+      "kind": "proto_definition",
+      "symbol": "phi_a(x)=max(||x+a||,||x-a||)",
+      "definition": "For a half-integer start beta in {0,1/2}^k and one runner j displaced by a, the folded runner is t -> phi_a(v_j t+beta_j), the larger of the distances of the two mirror images started at beta_j+a and beta_j-a. With g(t)=min_{i!=j} ||v_i t+beta_i|| (empty minimum +inf for k=1), L(V;beta+a e_j)=max_t min(g(t), phi_a(v_j t+beta_j)).",
+      "invariants": [
+        "phi_a(x)>=min(||x||, 1/2-||a||) for all x and a, with phi_0(x)=||x|| and phi_{1/2}(x)=1/2-||x||.",
+        "L(V;beta+a e_j)>=min(L(V;beta), 1/2-||a||); the identity needs every other runner on a 2-torsion point.",
+        "No analogue for two displaced runners: FALSE_W39B_TWO_DEFECT_FOLD."
+      ],
+      "status": "audited",
+      "source": "Wave 39B wave39b_fable/blueprint.md Steps 2-4; verify.py s1_pointwise, fold_table | W41E cross-audit -> audited."
+    },
+    {
+      "id": "OBJ_W39B_COLLISION_COUNT",
+      "kind": "proto_definition",
+      "symbol": "k_eff(V;alpha), c(V;alpha), defect",
+      "definition": "For distinct positive integer speeds and alpha in T^k let C_i(alpha)={p in R/Z : v_i p+alpha_i in Z}. k_eff(V;alpha)=sum over p in the union of the C_i of 1/min{v_i : p in C_i(alpha)}. The collision number c(V;alpha) is the largest number of C_i through one point and the defect is k-c. All three are invariant under the time gauge alpha -> alpha+t_0 v.",
+      "invariants": [
+        "lambda{min_i ||v_i t+alpha_i||<d}<=2d k_eff(V;alpha), with equality for small d; k_eff(V;0)=k_eff(V) of THM_KEFF_BOUND.",
+        "k_eff(V;alpha)>=k_eff(V) for every alpha, with equality also at some other half-integer shifts.",
+        "Defect 0 is exactly the gauge class of alpha=0. The failing classes of EX_W31A_HALF_K6 have collision numbers 2,3,2,2,3."
+      ],
+      "status": "audited",
+      "source": "Wave 39B wave39b_fable/blueprint.md Steps 1, 6-8; verify.py centres, keff, s4_collision | W41E cross-audit -> audited."
+    },
+    {
+      "id": "OBJ_W41B_RELATIONS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "R_j(H)",
+      "definition": "Average number of nonzero integer relation vectors of sup norm at most H over unordered j-subsets of V.",
+      "invariants": [
+        "Both signs count and zero coordinates are allowed",
+        "Invariant under common positive integral scaling"
+      ],
+      "source": "Wave 41B blueprint.md THM_W41B_TRIPLES; audited in Wave 42A wave42a/blueprint.md"
+    },
+    {
+      "id": "OBJ_W42D_KERNEL",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "D(t,s)",
+      "definition": "Population average of (I_v(t)-q)(I_v(s)-q) for shifted hits of common length q.",
+      "invariants": [
+        "Symmetric in times",
+        "Zero row integrals"
+      ],
+      "source": "Wave 42D blueprint.md THM_W42D_PAIR (audited Wave 43B: native/replays/wave43b/blueprint.md Step 5)"
     }
   ],
   "counterexamples": [
@@ -6044,6 +6148,54 @@
       "properties": [
         "Mark a has intensity w lambda and pair density w lambda^2, so g_2 = 1/w > 1: ratio 2 at w=1/2.",
         "The pair bound is convex only at fixed marked intensity, so scale or mark mixtures are never admissible at saturated displacements."
+      ]
+    },
+    {
+      "id": "EX_W36B_NAIVE_SATURATION",
+      "kind": "profinite_function",
+      "definition": "Wave 34B parity family with 0<g<t<1/3. At each position below 2 fill a measurable subset of odd 3-units of relative odd measure g equally split between nonzero residues modulo 3, independent of higher binary digits. Use u=(t−g)/(1−g) elsewhere on odds and 1−t on evens. Zero above 2. Require independence of the binary input within odds and dependence at three only on the first digit.",
+      "properties": [
+        "Conditional on first digits, odd means are u at zero and (3t−u)/2 at either nonzero digit. For full 3-adic conditioning take the set independent of higher ternary digits as well.",
+        "At the Wave 34B sharp frame (q,h,q−h,q+h) with q,h odd, q+h above 2 and 3-adic inputs (0,c), c≠0, the four means are u,(3t−u)/2,1−t,0, so S+m=2−(t−u)/2<2 and THM_FOUR_RAYS (1) fails.",
+        "Tests conditioned only at 2 do not see the defect. No actual realization is asserted or excluded for rebalanced variants."
+      ]
+    },
+    {
+      "id": "EX_W38D_P2_MASK",
+      "kind": "profinite_function",
+      "definition": "At height 9/4, use bin i=floor(112x), parity e, and f=1 if U(x)<mask.json[e][i]/1000, zero otherwise. U(x)={112x} above one, 1−U(2x) below. Also include odd 3-units in bin 225. See Wave 38D Phase 2 Step 3 and Wave 41C audit.",
+      "properties": [
+        "Mass 668093/672000, T empty.",
+        "Passes BARRIER_W38D_P2_INTEGRATED tests (using the packing subset of Step 1 pure rows: Low all s, High all s, Middle odd s).",
+        "Fails full Step 1 pure row on even marks in (1/2,3/4): 21/28 bins fail in integral average and bins 60,62,70,71 have identically zero sum.",
+        "Fails pointwise O at bins 70,113,183 with parities even, odd, odd."
+      ]
+    },
+    {
+      "id": "EX_W39B_TWO_DEFECT_SADDLE",
+      "kind": "finite_family",
+      "definition": "{1,2,4} with runners 1 and 2 displaced by eps, and {1,2,3,5} with runners 1 and 3 displaced by eps. Wave 39B blueprint.md Step 10; audited in Wave 41E.",
+      "properties": [
+        "L({1,2,4};eps(e_1+e_2))=1/3-|eps|/3 at eps=+-1/12, +-1/48, +-1/1000, while L({1,2,4};eps e_2)=1/3+|eps|/3 and all four corners of runners 1,2 in {0,1/2}^2 have L=1/3.",
+        "L({1,2,3,5};eps(e_1+e_3))=1/4-|eps|/2 at eps=+-1/24, +-1/48, +-1/1000, L({1,2,3,5};eps e_3)=1/4+|eps|/4, and L=17/72<1/4 at eps=1/12; the corners of runners 1,3 are 1/4, 1/3, 2/7, 1/4.",
+        "Both stay above 1/(k+1); on each coordinate arc ||a||<=1/2-L(V), L(V;a e_j)>=L(V) (locally flat along the R-runners)."
+      ]
+    },
+    {
+      "id": "EX_W39B_QUARTER_CAP",
+      "kind": "finite_set",
+      "definition": "V={2,3,4} with runner 3 started at 1/4 and the others at 0. Wave 39B blueprint.md Step 4; audited in Wave 41E.",
+      "properties": [
+        "L=3/10, below L(V)=1/3 and below L(V;e_3/2)=1/3, but above the cap 1/2-1/4=1/4.",
+        "Shows the term 1/2-||a|| in THM_W39B_ONE_DEFECT_FOLD cannot be dropped."
+      ]
+    },
+    {
+      "id": "EX_W42B_GREEDY",
+      "kind": "finite_set",
+      "definition": "First six positive greedy Sidon speeds {1,2,4,8,13,21}.",
+      "properties": [
+        "L = 7/29 < 1/4, attained at 10/29."
       ]
     }
   ]

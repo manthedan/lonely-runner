@@ -1,0 +1,11 @@
+{
+  "wave_id": "wave36b_fable",
+  "provenance": "Local reconstruction including replacement wrapper. No upstream digest supplied.",
+  "files": {
+    "blueprint.md": "aedfef58468a8e6e43d25145368647ca1483f18a4c485be895ae0df71afded77",
+    "reproduce.sh": "79f9d5caa7029c5a80eab1520e1f2e262eb56c849d2020c9fbbdb922cf23c10e",
+    "delta_objects.yaml": "173e119a5c81d0f8edeb99db895bd3a8f27df8430017e57307d7fb4950f1493f",
+    "delta_claims.jsonl": "07281d522413ffaa579e6c141038de65cf7183c007c8683981501b1c1349ef6b",
+    "verify.py": "e4445c8e19ce8c2cbfb60c20566f8ecc23c072a395b4f73febba79cd791cfb5c"
+  }
+}

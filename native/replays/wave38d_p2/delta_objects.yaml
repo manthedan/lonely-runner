@@ -1,0 +1,15 @@
+{
+  "objects": [],
+  "counterexamples": [
+    {
+      "id": "EX_W38D_P2_MASK",
+      "kind": "profinite_function",
+      "definition": "At height 9/4, use bin i=floor(112x), parity e, and f=1 if U(x)<mask.json[e][i]/1000, zero otherwise. U(x)={112x} above one, 1−U(2x) below. Also include odd 3-units in bin 225. See Wave 38D Phase 2 Step 3.",
+      "properties": [
+        "Mass 668093/672000, T empty.",
+        "Passes BARRIER_W38D_P2_INTEGRATED tests.",
+        "Fails pointwise O at bins 70,113,183 with parities even, odd, odd."
+      ]
+    }
+  ]
+}

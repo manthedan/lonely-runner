@@ -1,0 +1,19 @@
+{
+  "wave_id": "wave41b",
+  "source_origin": "2026-12-21-act-as-the-research-sub-6a0bdcc3",
+  "claim_ids": [
+    "THM_W41B_LINEAR",
+    "THM_W41B_HEIGHT",
+    "THM_W41B_TRIPLES",
+    "THM_W41B_SIEVE",
+    "BARRIER_W41B_MOMENTS",
+    "THM_W41B_ENERGY"
+  ],
+  "files": {
+    "blueprint.md": "ab0e49386bd32120b0ce23155611eb6a45e3f9a313db5a7707e75a678418250a",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "delta_objects.yaml": "1ceaf0bebd88ba2b0db786ebb88c23da9ae609890b6c1b86ffe6fdce53bfd50a",
+    "delta_claims.jsonl": "69c7345b7a1a90418f83af691bafa5de8d5eaaf327c903e91e76ea3491e50a84",
+    "verify.py": "3694f9816b7c0dc588578b332cecf4f61701b2f79de5742ba4f988d49d3d165a"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "wave_id": "wave42d",
+  "source_origin": "2026-12-21-act-as-the-research-sub-b9b45dcb",
+  "claim_ids": [
+    "THM_W42D_FLOOR",
+    "THM_W42D_NET",
+    "THM_W42D_SHIFT",
+    "THM_W42D_PAIR",
+    "THM_W42D_BRIDGE",
+    "THM_W42D_INTERVAL",
+    "THM_W42D_PHASE"
+  ],
+  "files": {
+    "blueprint.md": "6905f5f33049c8be4903a21feb1cebb20777b5e621d64dfca48f88d11a5e7de2",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "delta_objects.yaml": "e2f744eb0051dfb238d3077e6a9909045d8bbd475fe8f48f9f568ec736d9a199",
+    "delta_claims.jsonl": "26f9c9c8523f7f2558e460292c7c024294cde7080e583c31dc885939d4022bec",
+    "verify.py": "9dbb64e617ca5e7198dcb1b7ea1d74309619a607f0144354f57c79473886cf32"
+  }
+}

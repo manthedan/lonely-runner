@@ -1,0 +1,20 @@
+{
+  "claim_ids": [
+    "THM_W39A_EFFECTIVE_COPRIME",
+    "THM_W39A_COPRIME_FINITE_REDUCTION",
+    "BARRIER_W39A_SINGLE_EXP_PIGEONHOLE"
+  ],
+  "object_ids": [
+    "OBJ_W39A_LINEAR_PIVOT_BUDGET",
+    "OBJ_W39A_MODULAR_FOURIER_FACTOR"
+  ],
+  "wave_id": "wave41a",
+  "pinned_base": "5a10dce83fff97820237d5167186a5e2fdaee17f",
+  "files": {
+    "blueprint.md": "3fc46a410385ed7045cf328955f9058a2278b4975a35675dd3e42a81419dbe98",
+    "delta_claims.jsonl": "1e04850169351fa3bb09419550bd527f3f7c1fc0da400e13d735ae83db7f2daf",
+    "delta_objects.yaml": "2213c2989858adb5db63cccee9951162816cc8d37d5e5dd21a0f1dd5d300993b",
+    "reproduce.sh": "70ba15c9e9f6db2024dee65cc06a05be00500473961a9ba5a9aa6f6b4860e461",
+    "verify.py": "213b18fa2d3c06da475efabbd5f816f0dd21a54226f372c6179a5251eda87dd4"
+  }
+}

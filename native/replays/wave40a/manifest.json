@@ -1,0 +1,23 @@
+{
+  "wave_id": "wave40a",
+  "source_origin": "2026-12-21-act-as-the-review-sub-7bc0c228",
+  "audited_wave": "wave37a_p2",
+  "base_commit": "2f5b80e11d036dc9e946b8d60220c715ace3fde2",
+  "claim_ids": [
+    "THM_W37A_CUBIC",
+    "THM_W37A_SHORT_TRIPLES",
+    "THM_W37A_QUADRATIC_FAMILY",
+    "BARRIER_W37A_THREE_WINDOWS",
+    "BARRIER_W37A_COPRIME_B5"
+  ],
+  "object_ids": [
+    "OBJ_W37A_SHORT_RELATIONS"
+  ],
+  "files": {
+    "blueprint.md": "9f1243383a345a4fcc0397975dc4428ab3721ae3891c60f74040dc32ebe751c9",
+    "delta_claims.jsonl": "3e76d58ae75cbb339e79020a5ff6c9733361c3c6057f3334946d55854e85004c",
+    "delta_objects.yaml": "17ea9b2a327f473702b392acc836d0bfb5e9633aa7adc3bdeb8a6540aeb9dbb5",
+    "reproduce.sh": "3cb3cd4aaf1186581b41e4bb346db40e94aa5a9766f2d4352a045274d0236efb",
+    "verify.py": "c80747418c78d548f25197583f2abe41f94143c2b359ac2d7bc8879f43c194df"
+  }
+}

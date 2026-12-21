@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W42D_KERNEL",
+      "kind": "proto_definition",
+      "status": "proved_unaudited",
+      "symbol": "D(t,s)",
+      "definition": "Population average of (I_v(t)-q)(I_v(s)-q) for shifted hits of common length q.",
+      "invariants": [
+        "Symmetric in times",
+        "Zero row integrals"
+      ],
+      "source": "Wave 42D blueprint.md THM_W42D_PAIR"
+    }
+  ],
+  "counterexamples": []
+}

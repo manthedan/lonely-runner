@@ -1,0 +1,17 @@
+{
+  "wave_id": "wave41d",
+  "base_commit": "5a10dce83fff97820237d5167186a5e2fdaee17f",
+  "claim_ids": [
+    "THM_W41D_VOID",
+    "THM_W41D_EXCESS",
+    "THM_W41D_DIL_BOUND"
+  ],
+  "object_ids": [],
+  "files": {
+    "blueprint.md": "a2de5061f00d9a19d4784f7234c8106af2e51cc75eeccc9179352b2d505fe88e",
+    "verify.py": "c0b4ac85a7d9ab0039199e0139737136ebf24ff760cede89d4cf686ccd83fecf",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "delta_claims.jsonl": "ad354870a10641c2a8371eb853d8e674569060bc16a62afe74d2b27de349cefa",
+    "delta_objects.yaml": "6461f930cad5593683bfd696c18e983c3256bda5bc104df7a64abd343cdc16b9"
+  }
+}

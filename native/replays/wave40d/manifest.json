@@ -1,0 +1,16 @@
+{
+  "wave_id": "wave40d",
+  "base_commit": "5a10dce83fff97820237d5167186a5e2fdaee17f",
+  "claim_ids": [
+    "INPUT_FIBER_TILT",
+    "INPUT_RAY_CHANGE",
+    "INPUT_VOID_EXCHANGE"
+  ],
+  "files": {
+    "blueprint.md": "1971423186eb200141bc417486176da01c1d926200d6c579a7cad33901a0105c",
+    "delta_claims.jsonl": "d562d0decf2d87c865aad68693cbc607aab63edfd210bfde0164e9d28d9b5e2b",
+    "delta_objects.yaml": "6e2525903888e102802d66c1df19629afe8818f95b69cde0db8250f06d95c99a",
+    "reproduce.sh": "3cb3cd4aaf1186581b41e4bb346db40e94aa5a9766f2d4352a045274d0236efb",
+    "verify.py": "5482fa88a3e94c15bdd04261525c15d14ce592d41722f94c884373bac9955964"
+  }
+}

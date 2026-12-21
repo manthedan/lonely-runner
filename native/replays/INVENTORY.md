@@ -2,9 +2,9 @@
 
 Rescued against `origin/main` @ `6aed7951` (plus `40c60fd2` baseline) and `origin/research-index` @ `c9a78439`.
 
-- **Wave replay folders:** 62 (9 Fable clean-room folders from `origin/research-index` + 53 scratch wave/audit folders, including `wave8a/`, `wave9b/`, `wave9d/`, `wave36a/`, `wave36c/`, `wave37a/`, `wave37b/`, `wave37c/`, `wave38a/`, `wave38b/`, `wave38c/`)
+- **Wave replay folders:** 83 (9 Fable clean-room folders from `origin/research-index` + 74 scratch wave/audit folders, including `wave8a/`, `wave9b/`, `wave9d/`, `wave36a/`..`wave43b/`)
 - **Supplemental notes:** `research_index_notes/` (7 lightweight Fable/Helium strike and idea markdown files from `origin/research-index`)
-- **Archive size (excl. `INVENTORY.md`):** 451 files, 5.24 MB (target < 10 MB; 0 files > 500 KB; largest file: `wave21b/reproduce.sh` at 487,554 bytes)
+- **Archive size (excl. `INVENTORY.md`):** 584 files, 5.82 MB (target < 10 MB; 0 files > 500 KB; largest file: `wave21b/reproduce.sh` at 487,554 bytes)
 - **Scope:** Source evidence only (`blueprint*.md`/`report.md`, `verify*.py`, `phase*.py`, `audit*.md`/`AUDIT.md`, `audit*.py`, `reproduce.sh`/`replay34a.sh`, `delta*.jsonl`, `delta*.yaml`, plus helper/certificate `.py` modules directly imported or executed by `verify*.py`/`reproduce.sh`). Excluded: cloned repos, `base_native/`, `oracle.py`, `query_graph.py`, `__pycache__`, `.git`, `.zip`, logs, binary/data dumps.
 
 ## Rescued Wave Folders
@@ -73,6 +73,27 @@ Rescued against `origin/main` @ `6aed7951` (plus `40c60fd2` baseline) and `origi
 | `wave38a/` | `2026-12-21-act-as-the-review-sub-b0d31079` | 4 | Yes | Yes | 6 | 28.8 | Wave 38A independent cross-audit of Wave 37A Phase 1 (`4/4` claims `AUDITED`, `OBJ_W37A_BURST` `audited`) |
 | `wave38b/` | `2026-12-21-act-as-the-review-sub-3f005fb1` | 3 | Yes | Yes | 6 | 40.3 | Wave 38B independent audit of `INPUT_AFFINE_COLORS`, `INPUT_AFFINE_WITNESS`, and `THM_POLYNOMIAL_HEIGHT_MAJORITY` |
 | `wave38c/` | `2026-12-21-act-as-the-review-sub-a2acddee` | 5 | Yes | Yes | 6 | 45.6 | Wave 38C independent audit of final 5 draft ancestors of `THM_CLOCK_REMOVAL` & `THM_SPARSE_MEDIAN` (`INPUT_AFFINE_AVERAGES`, `THM_COLOR_RECORD_INPUT`, `THM_PRIME_COLOR_INPUT`, `THM_PROGRESSION_PARTS_INPUT`, `THM_SLOPE_MOMENTS_INPUT`) |
+| `wave36b_fable/` | `2026-12-21-act-as-the-research-sub-4b7839a0/wave38d/w36b_src` | 4 | Yes | Yes | 6 | 25.3 | Wave 36B (Fable): Wall 2 $`C=9/4`$ marginal saturation, strip kill, saturation window barrier |
+| `wave37a_p2/` | `2026-12-21-act-as-the-research-sub-ec353f6e/wave37a_p2` | 5 | Yes | Yes | 6 | 15.8 | Wave 37A Phase 2: cubic energy, short-triple strict LRC, quadratic family, 3-window & coprime $`B_5`$ barriers |
+| `wave38d/` | `2026-12-21-act-as-the-research-sub-4b7839a0/wave38d` | 5 | Yes | Yes | 12 | 44.1 | Wave 38D Phase 1: odd/even price for Wall 2 $`C=9/4`$; bundles `w36b_src/` per manifest |
+| `wave38d_p2/` | `2026-12-21-act-as-the-research-sub-4b7839a0/wave38d_p2` | 3 | Yes | Yes | 7 | 19.8 | Wave 38D Phase 2: noncoprime & odd mod-4 strip closures through $`1/3`$; includes `mask.json` |
+| `wave39a/` | `2026-12-21-act-as-the-research-sub-22504fe8/wave39a` | 3 | Yes | Yes | 6 | 43.9 | Wave 39A: Wall 1 single-exponential cutoff collapse to $`\lceil e^{10^{10007}}\rceil`$ |
+| `wave39b_fable/` | `2026-12-21-act-as-the-review-sub-36fe0373/wave39b_fable` | 5 | Yes | Yes | 6 | 37.3 | Wave 39B (Fable): Wall 4 one-defect fold, collision-count minimality, two-defect falsification |
+| `wave40a/` | `2026-12-21-act-as-the-review-sub-7bc0c228/wave40a` | 5 | Yes | Yes | 6 | 30.0 | Wave 40A cross-audit of Wave 37A Phase 2 (`5/5 AUDITED`, `unconditional`) |
+| `wave40b/` | `2026-12-21-act-as-the-review-sub-45058a6d/wave40b` | 3 | Yes | Yes | 6 | 31.8 | Wave 40B cross-audit of `INPUT_RAY_MARKS`, `INPUT_GRID_BESSEL`, `INPUT_NIL_COEFFICIENTS` (`3/3 AUDITED`) |
+| `wave40c/` | `2026-12-21-act-as-the-review-sub-66665a6c/wave40c` | 5 | Yes | Yes | 6 | 28.7 | Wave 40C cross-audit of Wave 36B + Wave 38D Phase 1 (`4/4 AUDITED` + `1 OPEN`) |
+| `wave40d/` | `2026-12-21-act-as-the-review-sub-6d9a1a0a/wave40d` | 3 | Yes | Yes | 6 | 38.0 | Wave 40D cross-audit of `INPUT_VOID_EXCHANGE`, `INPUT_FIBER_TILT`, `INPUT_RAY_CHANGE` (`3/3 AUDITED`) |
+| `wave41a/` | `2026-12-21-act-as-the-review-sub-0ea9ba08/wave41a` | 3 | Yes | Yes | 6 | 18.2 | Wave 41A cross-audit of Wave 39A (`3/3 AUDITED`, `unconditional`) |
+| `wave41b/` | `2026-12-21-act-as-the-research-sub-6a0bdcc3/wave41b` | 6 | Yes | Yes | 6 | 16.9 | Wave 41B: linear random phase law, height bound, pure 3-term triples, bounded-order sieve, moment barrier, energy |
+| `wave41c/` | `2026-12-21-act-as-the-review-sub-da676cfb/wave41c` | 3 | Yes | Yes | 6 | 25.6 | Wave 41C cross-audit of Wave 38D Phase 2 (`3/3 AUDITED`, `unconditional`) |
+| `wave41d/` | `2026-12-21-act-as-the-research-sub-7181845f/wave41d` | 3 | Yes | Yes | 6 | 10.9 | Wave 41D: Wall 3 void, excess, and dilation intensity bound $`m > 1.6049`$ |
+| `wave41e/` | `2026-12-21-act-as-the-review-sub-36fe0373/wave41e` | 5 | Yes | Yes | 6 | 47.8 | Wave 41E cross-audit of Wave 39B (`3/3 AUDITED`, `1 FALSIFIED`, `1 OPEN`) |
+| `wave42a/` | `2026-12-21-act-as-the-review-sub-3696c296/wave42a` | 6 | Yes | Yes | 6 | 31.6 | Wave 42A cross-audit of Wave 41B (`6/6 AUDITED`, `unconditional`) |
+| `wave42b/` | `2026-12-21-act-as-the-research-sub-07f63661/wave42b` | 6 | Yes | Yes | 6 | 14.1 | Wave 42B: refutation of strong Perarnau–Serra Open Problem 10, $`B_h`$ strict LRC, grid barrier |
+| `wave42c/` | `2026-12-21-act-as-the-review-sub-88634ae4/wave42c` | 3 | Yes | Yes | 6 | 25.5 | Wave 42C cross-audit of Wave 41D (`3/3 AUDITED`, `unconditional`) |
+| `wave42d/` | `2026-12-21-act-as-the-research-sub-b9b45dcb/wave42d` | 7 | Yes | Yes | 6 | 18.4 | Wave 42D: full $`(k, M)`$ random Lonely Runner phase diagram, real speeds & fixed shifts |
+| `wave43a/` | `2026-12-21-act-as-the-review-sub-31c3f7ba/wave43a` | 6 | Yes | Yes | 6 | 33.0 | Wave 43A cross-audit of Wave 42B (`5/5 AUDITED` + `1 OPEN`, `unconditional`) |
+| `wave43b/` | `2026-12-21-act-as-the-review-sub-a43af531/wave43b` | 7 | Yes | Yes | 6 | 39.0 | Wave 43B cross-audit of Wave 42D (`7/7 AUDITED`, `unconditional`) |
 | `research_index_notes/` | `research-index@c9a78439` | 0 | N/A | N/A | 7 | 504.0 | Lightweight Fable/Helium strike and idea notes from origin/research-index |
 
 ## Claim-ID Coverage (`_W\d+[A-Z]?_` prefixes in `native/claims.jsonl`)
@@ -119,7 +140,15 @@ Rescued against `origin/main` @ `6aed7951` (plus `40c60fd2` baseline) and `origi
 | `W33B` | 8/8 | Yes | Yes | `wave33b/` |
 | `W34B` | 4/4 | Yes | Yes | `wave34b/` |
 | `W35A` | 10/10 | Yes | Yes | `wave35a/`, `wave36c/` |
-| `W37A` | 4/4 | Yes | Yes | `wave37a/`, `wave38a/` |
+| `W36B` | 4/4 | Yes | Yes | `wave36b_fable/`, `wave40c/` |
+| `W37A` | 9/9 | Yes | Yes | `wave37a/`, `wave37a_p2/`, `wave38a/`, `wave40a/` |
+| `W38D` | 4/4 | Yes | Yes | `wave38d/`, `wave38d_p2/`, `wave40c/`, `wave41c/` |
+| `W39A` | 3/3 | Yes | Yes | `wave39a/`, `wave41a/` |
+| `W39B` | 5/5 | Yes | Yes | `wave39b_fable/`, `wave41e/` |
+| `W41B` | 6/6 | Yes | Yes | `wave41b/`, `wave42a/` |
+| `W41D` | 3/3 | Yes | Yes | `wave41d/`, `wave42c/` |
+| `W42B` | 6/6 | Yes | Yes | `wave42b/`, `wave43a/` |
+| `W42D` | 7/7 | Yes | Yes | `wave42d/`, `wave43b/` |
 
 ## Unrecovered / Integration-Only Waves (`W10..W35`)
 

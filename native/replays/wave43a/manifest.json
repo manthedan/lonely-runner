@@ -1,0 +1,23 @@
+{
+  "wave_id": "wave43a",
+  "base_commit": "5a10dce83fff97820237d5167186a5e2fdaee17f",
+  "audited_wave": "wave42b",
+  "claim_ids": [
+    "THM_W42B_UNIFORM",
+    "THM_W42B_DENSE",
+    "THM_W42B_COVER",
+    "THM_W42B_PRODUCT",
+    "BARRIER_W42B_GRID",
+    "OPEN_W42B_SIDON"
+  ],
+  "object_ids": [
+    "EX_W42B_GREEDY"
+  ],
+  "files": {
+    "blueprint.md": "b22e6160ac5d76fa449277f97285fbfb3655004e94b416195b969486766514fd",
+    "delta_claims.jsonl": "510f3f2426eefa02b00b7672ebf91a77adf5136635082b70c93938415ee7bfe1",
+    "delta_objects.yaml": "fc96c2ed748e9a0c659592c833fbb15c2a7bfe7a5e7ba1b584a6282575a1af30",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "55002d9514a4be351e9bf65e670a50415d2d9159c8edbcc383b6db68b94c9b98"
+  }
+}

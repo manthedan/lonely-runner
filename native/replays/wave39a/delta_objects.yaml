@@ -1,0 +1,33 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W39A_LINEAR_PIVOT_BUDGET",
+      "kind": "proto_definition",
+      "symbol": "(A_j, d_max, B_j) = (1+2Jj, e^(4Jl^2), n^(4/5)(400J^2l)^j)",
+      "definition": "Linear pivot-count cap, stage-independent denominator cap, and multiplicative log-height budget for the j-th maximization stage (0<=j<=J) of THM_W39A_EFFECTIVE_COPRIME: D d_v v = a_v . g with r<=A_j l, 1<=D<=e^(B_j), 1<=d_v<=e^(4Jl^2), ||a_v||_1<=e^(B_j).",
+      "invariants": [
+        "Replaces geometric tower A_j=(10^6 J)^(j+1) and growing d_v<=e^(A_j l^2) of OBJ_GROWING_PIVOTS.",
+        "Step 3 adds <=Jl+1<=2Jl pivots and d_z<=(2n)^(Jl)<=e^(2Jl^2)<=e^(4Jl^2) independently of j.",
+        "All Step 8, 8b-d, and Step 11 captured rows satisfy d_w<=n^20<=e^(4Jl^2) with zero q_v multiplier.",
+        "For n>=ceil(e^(10^7 J)) at J=10^10000 (or ceil(e^(10^8 J)) at J=10^100000), B_J<=n^(81/100)."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 39A blueprint.md Steps 1-3, 8 and verify.py"
+    },
+    {
+      "id": "OBJ_W39A_MODULAR_FOURIER_FACTOR",
+      "kind": "proto_definition",
+      "symbol": "g_{v,c_v}(theta)",
+      "definition": "For v in Y with DPv = b_v . g'/q_v and c_v in {0,...,q_v-1}, g_{v,c_v}(theta) = q_v^(-1) sum_{a_v=0}^{q_v-1} 1_{||(b_v.theta+a_v)/q_v||<=1/n} exp(-2 pi i c_v(b_v.theta+a_v)/q_v).",
+      "invariants": [
+        "Exact Z^k-periodic factor in 1_{||vt||<=1/n} = sum_{c_v=0}^{q_v-1} g_{v,c_v}(theta(t)) exp(2 pi i c_v vt).",
+        "g_{v,0}(theta) = mu_v(theta) and |g_{v,c_v}(theta)| <= 1 everywhere.",
+        "Smooth W_pm(wt) of degree n^20 are inserted before expanding in c_v, preventing L*n^(-9) blowup while sum_c Fejer smoothing error on theta is <= 4 e^(8Jl^2) * 10 e^(-7B) <= e^(-6B).",
+        "Eliminates L = prod_{v in S} q_v from Step 8's external denominator bound |j_w| <= n^20 via bipartite E_XY and bad XYY/XXY exclusions."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 39A blueprint.md Steps 9-10 and verify.py"
+    }
+  ],
+  "counterexamples": []
+}

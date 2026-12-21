@@ -1,0 +1,19 @@
+{
+  "wave_id": "wave42a",
+  "audit_target": "wave41b",
+  "claim_ids": [
+    "THM_W41B_LINEAR",
+    "THM_W41B_HEIGHT",
+    "THM_W41B_TRIPLES",
+    "THM_W41B_SIEVE",
+    "BARRIER_W41B_MOMENTS",
+    "THM_W41B_ENERGY"
+  ],
+  "files": {
+    "blueprint.md": "a042775df2c6db09d1be84e905af2bf88b163729b3a401c7b9c35fefb6e16d00",
+    "verify.py": "cc2c5549a48b72617ee1998cb351b3fe43a11769db27d123c78c373e6db453ed",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "delta_claims.jsonl": "62704ed862d2a04fc0735d287ee2e08337150d757c65e9a5d12a6dcef27bae14",
+    "delta_objects.yaml": "f22a4323a82d8a4a7800c5ace6d40e1be95ac045244c20439133cff7912462ad"
+  }
+}

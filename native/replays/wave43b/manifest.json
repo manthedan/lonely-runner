@@ -1,0 +1,20 @@
+{
+  "wave_id": "wave43b",
+  "audits": "wave42d",
+  "claim_ids": [
+    "THM_W42D_FLOOR",
+    "THM_W42D_NET",
+    "THM_W42D_SHIFT",
+    "THM_W42D_PAIR",
+    "THM_W42D_BRIDGE",
+    "THM_W42D_INTERVAL",
+    "THM_W42D_PHASE"
+  ],
+  "files": {
+    "blueprint.md": "ee62850264e9eaaa78ccd27144bc4b23cae1729081647dc1f0fb80ff7e467200",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "delta_objects.yaml": "d11274c9da87026a76316adfd00085ee5ae5358cf27dcd57101c4e9019f8cf74",
+    "delta_claims.jsonl": "2824167efc4bdaa417fdb9c0c661d360f26162cf2686771d3e12a0999a3414e9",
+    "verify.py": "922a36f0dae78a7a5bafa416bd3856c0a5a24e37e247fe5ab93cb24fc1240bba"
+  }
+}

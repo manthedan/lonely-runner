@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W36B_UNIT_LAW",
+      "kind": "proto_definition",
+      "symbol": "G(τ)",
+      "definition": "G(τ)=Haar{r odd: 1−ρ(r)<τ}/Haar{r odd} on the profinite integers, ρ(r)=∏_{p|r}(1−1/p). The same value in each odd class mod 4. Nondecreasing and left-continuous.",
+      "invariants": [
+        "G(τ)≥1/(2√P) for every odd P≥1/τ, so G(τ)/τ→∞ as τ→0.",
+        "G(1/65)>51/200, G(3/200)>63/250, 2555/10000<G(1/64)<2564/10000, G(1/40)<3/10, G(27/1600)<27/100.",
+        "Two-sided exact bounds from an integer dynamic program over the primes up to a cutoff with a first-moment tail (verify.py g_lower, g_upper)."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 36B wave36b_fable/blueprint.md Steps 3,5; verify.py g_lower, g_upper"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W36B_NAIVE_SATURATION",
+      "kind": "profinite_function",
+      "definition": "EX_W34B_PARITY with the odd marks redistributed at fixed odd mean t<1/3: value 1 on a 3-coprime cylinder of relative measure g<t among odd marks, value u=(t−g)/(1−g) on the other odd marks, 1−t on even marks, zero above 2.",
+      "properties": [
+        "Odd conditional means are u on multiples of 3 and (3t−u)/2 off them; parity marginals are those of EX_W34B_PARITY.",
+        "At the Wave 34B sharp frame (q,h,q−h,q+h) with q,h odd, q+h above 2 and 3-adic inputs (0,c), c≠0, the four means are u,(3t−u)/2,1−t,0, so S+m=2−(t−u)/2<2 and THM_FOUR_RAYS (1) fails.",
+        "Tests conditioned only at 2 do not see the defect. No actual realization is asserted or excluded for rebalanced variants."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"objects":[],"counterexamples":[{"id":"EX_W42B_GREEDY","kind":"finite_set","definition":"First six positive greedy Sidon speeds {1,2,4,8,13,21}.","properties":["L = 7/29 < 1/4, attained at 10/29."]}]}

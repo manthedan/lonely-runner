@@ -1,0 +1,17 @@
+{
+  "wave_id": "wave39b_fable",
+  "claim_ids": [
+    "THM_W39B_ONE_DEFECT_FOLD",
+    "THM_W39B_COLLISION_COUNT_MIN",
+    "BARRIER_W39B_ZERO_SCALE_TWO_DEFECT",
+    "FALSE_W39B_TWO_DEFECT_FOLD",
+    "OPEN_W39B_DEFECT_NUMBER"
+  ],
+  "files": {
+    "blueprint.md": "eb67b6c849dd361d6c26576f29f95b7c8261473332bd156685b2eddc11346587",
+    "delta_claims.jsonl": "a773d01e1f4dd3b7e434c85e1ac19dd7dd3ea256da6389c0c9332a7afeb476e5",
+    "delta_objects.yaml": "53f1bf00c5b96b2a458f4eb4035c65a755a8c861ca63c12c1c31e5560a6cd99b",
+    "reproduce.sh": "814930c5f7b39cef18adc51304db4b4beb9ec52db9b59412252f15df9e6924fc",
+    "verify.py": "6c8b3583dca6ef4275501cd525fc27a08464bd1d516f01fa0f50471b1d8f0d59"
+  }
+}

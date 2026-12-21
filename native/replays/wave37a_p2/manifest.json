@@ -1,0 +1,18 @@
+{
+  "wave_id": "wave37a_p2",
+  "source_origin": "2026-12-21-act-as-the-research-sub-ec353f6e",
+  "claim_ids": [
+    "THM_W37A_CUBIC",
+    "THM_W37A_SHORT_TRIPLES",
+    "THM_W37A_QUADRATIC_FAMILY",
+    "BARRIER_W37A_THREE_WINDOWS",
+    "BARRIER_W37A_COPRIME_B5"
+  ],
+  "files": {
+    "blueprint.md": "55b5281fe8fff6ad300525318dc444263c2474f591e578810efc82af4bb9acad",
+    "delta_claims.jsonl": "d722e20aa875b134fd1c80d320a87375042acd2bdff94d83cd6917a2e78b6537",
+    "delta_objects.yaml": "d1a1ab4b9e8262057fb0338c62355177fad672b3320e0d6ccd87bd2523a0dc5d",
+    "reproduce.sh": "3cb3cd4aaf1186581b41e4bb346db40e94aa5a9766f2d4352a045274d0236efb",
+    "verify.py": "5bb1c34ec0fbe92ca300aeafb3dedd03d56c0f92f8e2ab87bfeb21f296aadbc9"
+  }
+}

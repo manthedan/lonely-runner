@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W36B_UNIT_LAW",
+      "kind": "proto_definition",
+      "symbol": "G(τ)",
+      "definition": "G(τ)=Haar{r odd: 1−ρ(r)<τ}/Haar{r odd} on the profinite integers, ρ(r)=∏_{p|r}(1−1/p). The same value in each odd class mod 4. Nondecreasing and left-continuous.",
+      "invariants": [
+        "G(τ)≥1/(2√P) for every odd P≥1/τ, so G(τ)/τ→∞ as τ→0.",
+        "G(1/65)>51/200, G(3/200)>63/250, 2555/10000<G(1/64)<2564/10000, G(1/40)<3/10, G(27/1600)<27/100.",
+        "Two-sided exact bounds from an integer dynamic program over the primes up to a cutoff with a first-moment tail (verify.py g_lower, g_upper)."
+      ],
+      "status": "audited",
+      "source": "Wave 36B wave36b_fable/blueprint.md Steps 3,5; verify.py g_lower, g_upper"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W36B_NAIVE_SATURATION",
+      "kind": "profinite_function",
+      "definition": "Wave 34B parity family with 0<g<t<1/3. At each position below 2 fill a measurable subset of odd 3-units of relative odd measure g equally split between nonzero residues modulo 3, independent of higher binary digits. Use u=(t−g)/(1−g) elsewhere on odds and 1−t on evens. Zero above 2. Require independence of the binary input within odds and dependence at three only on the first digit.",
+      "properties": [
+        "Conditional on first digits, odd means are u at zero and (3t−u)/2 at either nonzero digit. For full 3-adic conditioning take the set independent of higher ternary digits as well.",
+        "At the Wave 34B sharp frame (q,h,q−h,q+h) with q,h odd, q+h above 2 and 3-adic inputs (0,c), c≠0, the four means are u,(3t−u)/2,1−t,0, so S+m=2−(t−u)/2<2 and THM_FOUR_RAYS (1) fails.",
+        "Tests conditioned only at 2 do not see the defect. No actual realization is asserted or excluded for rebalanced variants."
+      ]
+    }
+  ]
+}

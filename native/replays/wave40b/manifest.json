@@ -1,0 +1,17 @@
+{
+  "wave_id": "wave40b",
+  "base_commit": "2f5b80e11d036dc9e946b8d60220c715ace3fde2",
+  "source_origin": "2026-12-21-act-as-the-review-sub-45058a6d",
+  "claim_ids": [
+    "INPUT_RAY_MARKS",
+    "INPUT_GRID_BESSEL",
+    "INPUT_NIL_COEFFICIENTS"
+  ],
+  "files": {
+    "blueprint.md": "8562f328ee9e027b0da6bedb54f5cde6df10a72ce8666494f13093f116629ca7",
+    "delta_claims.jsonl": "f1700f3c5b8995a66170e4d232151fde162ff2785ea5ffdec9f681b48a0df8b7",
+    "delta_objects.yaml": "89049671153e3cf97902b173a71f3a0127dc61663ff6343e24e7fe4aa1df8d69",
+    "reproduce.sh": "3cb3cd4aaf1186581b41e4bb346db40e94aa5a9766f2d4352a045274d0236efb",
+    "verify.py": "4a755309f4ce4b188ce8b2e971ffcb28d1a77f4d07b1a87aa8ff07c9d23e54cb"
+  }
+}

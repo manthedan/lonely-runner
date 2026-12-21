@@ -10,6 +10,10 @@ python3 query_graph.py --validate --open
 python3 oracle.py
 ```
 
+> **Local delegate clones:** On machines with a warm mirror at `/home/ddbb/projects/lonely-runner`, clone read-only audit/sprint sandboxes with
+> `git clone --reference-if-able /home/ddbb/projects/lonely-runner --dissociate git@github.com:manthedan/lonely-runner.git ./repo_ref`
+> so object transfer finishes in seconds without touching the mirror.
+
 ## v3.0 publication gates
 
 1. **Durability.** Commit `blueprint.md`, `verify.py` and `manifest.json` together under

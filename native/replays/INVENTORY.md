@@ -2,7 +2,7 @@
 
 Rescued against `origin/main` @ `6aed7951` (plus `40c60fd2` baseline) and `origin/research-index` @ `c9a78439`.
 
-- **Wave replay folders:** 54 (9 Fable clean-room folders from `origin/research-index` + 45 scratch wave/audit folders, including `wave8a/`, `wave9b/`, `wave9d/`)
+- **Wave replay folders:** 56 (9 Fable clean-room folders from `origin/research-index` + 47 scratch wave/audit folders, including `wave8a/`, `wave9b/`, `wave9d/`, `wave36a/`, `wave36c/`)
 - **Supplemental notes:** `research_index_notes/` (7 lightweight Fable/Helium strike and idea markdown files from `origin/research-index`)
 - **Archive size (before this index):** 389 files, 4.82 MB (target < 10 MB; 0 files > 500 KB; largest file: `wave21b/reproduce.sh` at 487,554 bytes)
 - **Scope:** Source evidence only (`blueprint*.md`/`report.md`, `verify*.py`, `phase*.py`, `audit*.md`/`AUDIT.md`, `audit*.py`, `reproduce.sh`/`replay34a.sh`, `delta*.jsonl`, `delta*.yaml`, plus helper/certificate `.py` modules directly imported or executed by `verify*.py`/`reproduce.sh`). Excluded: cloned repos, `base_native/`, `oracle.py`, `query_graph.py`, `__pycache__`, `.git`, `.zip`, logs, binary/data dumps.
@@ -65,6 +65,8 @@ Rescued against `origin/main` @ `6aed7951` (plus `40c60fd2` baseline) and `origi
 | `wave34b/` | `2026-12-21-act-as-the-research-sub-5020d0aa` | 4 | Yes | Yes | 5 | 24.2 |  |
 | `wave35a/` | `2026-12-21-act-as-the-research-sub-efb1d646` | 20 | Yes | Yes | 7 | 83.6 |  |
 | `wave35b/` | `2026-12-21-act-as-the-implementation-sub-712dde6b` | 0 | Yes | Yes | 5 | 17.9 | Wave 35B cross-audit of Wave 33B |
+| `wave36a/` | `2026-12-21-act-as-the-review-sub-281d9e3c` | 2 | Yes | Yes | 6 | 42.1 | Wave 36A independent audit of `THM_VOLUME_ANCHOR` & `THM_DISPLACEMENT` (unlocks unconditional `THM_EFFECTIVE_COPRIME` & `THM_COPRIME_FINITE_REDUCTION`) |
+| `wave36c/` | `2026-12-21-act-as-the-review-sub-339b0f23` | 10 | Yes | Yes | 10 | 89.7 | Wave 36C independent audit of Wave 35A (8/8 proved claims `AUDITED`, plus updated `OPEN_W35A_DIL_EXISTENCE`, `FALSE_W35A_POISSON_RIGIDITY`, and 7 objects/counterexamples) |
 | `research_index_notes/` | `research-index@c9a78439` | 0 | N/A | N/A | 7 | 504.0 | Lightweight Fable/Helium strike and idea notes from origin/research-index |
 
 ## Claim-ID Coverage (`_W\d+[A-Z]?_` prefixes in `native/claims.jsonl`)
@@ -110,7 +112,7 @@ Rescued against `origin/main` @ `6aed7951` (plus `40c60fd2` baseline) and `origi
 | `W33A` | 8/8 | Yes | Yes | `wave33a_fable/` |
 | `W33B` | 8/8 | Yes | Yes | `wave33b/` |
 | `W34B` | 4/4 | Yes | Yes | `wave34b/` |
-| `W35A` | 10/10 | Yes | Yes | `wave35a/` |
+| `W35A` | 10/10 | Yes | Yes | `wave35a/`, `wave36c/` |
 
 ## Unrecovered / Integration-Only Waves (`W10..W35`)
 

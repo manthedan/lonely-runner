@@ -1,0 +1,27 @@
+{
+  "wave_id": "wave36c",
+  "source_origin": "2026-12-21-act-as-the-review-sub-339b0f23",
+  "claim_ids": [
+    "THM_W35A_HARMONIC_COLLAPSE",
+    "THM_W35A_FINITE_PRIME_BARRIER",
+    "THM_W35A_DILATION_LIMIT",
+    "BARRIER_W35A_TWO_POINT_SAT",
+    "THM_W35A_G3_DILATION",
+    "OPEN_W35A_DIL_EXISTENCE",
+    "THM_W35A_ADELIC_LATTICE",
+    "FALSE_W35A_POISSON_RIGIDITY",
+    "THM_W35A_NO_CLUSTER_REPAIR",
+    "THM_W35A_BOUNDED_MULT"
+  ],
+  "files": {
+    "blueprint.md": "640fe83e63cb99f4018198d9e1fa7f85cef40444389abbb68b0c9f70ae7481ff",
+    "delta_claims.jsonl": "1a3bf08aa319d97f21d2139a5287d2d9f71b69f24aaaf4ba1f47791cff30cd2f",
+    "delta_objects.yaml": "13198e7c5a31a8d57e9271b5dafcfb7e1c06743559cc0507dc9cc56a4644ac68",
+    "reproduce.sh": "3cb3cd4aaf1186581b41e4bb346db40e94aa5a9766f2d4352a045274d0236efb",
+    "upstream/blueprint.md": "e8725bb165d16459617cc74b7e18472212297ec5506a16359a0782009c2181a1",
+    "upstream/blueprint_phase2.md": "d32e1f9318db60b2279611d9a6c0936ddc040c7bf46c3abf34b766cd390e605f",
+    "upstream/verify.py": "dd1be54f44139073a2b33a9e30c8eaeee6ba6562afee11c0badab5e4c65a13cb",
+    "upstream/verify_phase2.py": "4d2f328a7e2d12eb7d03390cf70c4a56278221f8f2a674a9d593d3527fc52704",
+    "verify.py": "188e3c6bf1dcbdfc0aac3016fabe081c6f9b695d643da11f24b072abc7d425b5"
+  }
+}

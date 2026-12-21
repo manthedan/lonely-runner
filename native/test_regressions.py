@@ -165,8 +165,8 @@ class Regressions(unittest.TestCase):
             self.assertEqual(check_state_sync.run_checks(root)["errors"], [])
             for name, token, replacement in [
                 ("STATE.md", "832 claim cards", "claim cards"),
-                ("STATE.md", "121 of 244", "120 of 244"),
-                ("STATE.md", "56 of 375", "56 of 376"),
+                ("STATE.md", "76 of 244", "75 of 244"),
+                ("STATE.md", "57 of 385", "57 of 386"),
                 ("STATE.md", "## 4.", "### 4."),
                 ("STATE.md", "## 8.", "## 8. LEM_UNKNOWN"),
                 ("STATE.md", "| `THM_GAIN55` |", "| `THM_GAIN55` | extra |"),

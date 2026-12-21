@@ -1,8 +1,8 @@
 # State of the Lonely Runner project
 
-*Draft, 21 December 2026. Audited against `manthedan/lonely-runner` @ `40c60fd2` (832 claim cards in `native/claims.jsonl`) and `manthedan/lonely-runner-formal` @ `d4190ee`; updated on `main` after `6aed7951` with the Lean package inventory. Section 9 says what was and was not checked.*
+*Draft, 21 December 2026. Audited against `manthedan/lonely-runner` @ `40c60fd2` (832 claim cards in `native/claims.jsonl`) and `manthedan/lonely-runner-formal` @ `d4190ee`; updated on `main` after `6aed7951` (Lean package inventory) and `121e238d` (Wave 36A & 36C cross-audits). Section 9 says what was and was not checked.*
 
-**Bottom line.** The Lonely Runner Conjecture is open and nothing here proves it. The project has one machine-checked theorem valid for every speed set (clearance $`>0.5275/k`$), one asymptotic theorem for pairwise coprime speeds that rests on two unaudited lemmas, partial stability results near the extremal examples, and a set of proved limitations on proof methods. No result has been reviewed by a human mathematician. AI systems produced the arguments, the audits and this summary.
+**Bottom line.** The Lonely Runner Conjecture is open and nothing here proves it. The project has one machine-checked theorem valid for every speed set (clearance $`>0.5275/k`$), one asymptotic theorem for pairwise coprime speeds whose graph dependencies are now all audited (`unconditional` after Wave 36A), partial stability results near the extremal examples, and a set of proved limitations on proof methods. No result has been reviewed by a human mathematician. AI systems produced the arguments, the audits and this summary.
 
 ## 1. Notation and normalization
 
@@ -24,14 +24,14 @@ This is the same normalization as Tao (2018) and Hu–Jing (2026): their $`n`$ i
 |---|---|---:|
 | `LEAN_VERIFIED` | A Lean 4 proof exists with no `sorry` and only the three standard axioms. Evidence strength differs by claim, see Section 8. | 10 |
 | `DOUBLE_AUDITED` | Two separate AI model passes read the proof and accepted it. **Not** human review. | 244 |
-| `AUDITED` | One AI cross-audit pass by a different model. | 375 |
-| `PROVED_UNAUDITED` | A written proof exists, no cross-audit yet. | 41 |
-| `DRAFT_MAIN_REPO` | An older prose draft in the repository, never audited in this system. | 39 |
+| `AUDITED` | One AI cross-audit pass by a different model. | 385 |
+| `PROVED_UNAUDITED` | A written proof exists, no cross-audit yet. | 33 |
+| `DRAFT_MAIN_REPO` | An older prose draft in the repository, never audited in this system. | 37 |
 | `DRAFT_REPLAYED` | Draft whose finite computations were rerun, argument not audited. | 1 |
 
 Two cautions apply to every non-Lean tier.
 
-1. **A card's tier is local.** It does not account for what the proof uses. Following `depends_on` transitively, **121 of 244** `DOUBLE_AUDITED` cards and **56 of 375** `AUDITED` cards rest on at least one `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Five cards cause most of this: `INPUT_DISTINCT_UI`, `INPUT_MARKED_PAIRS`, `INPUT_SEPARATED_GRIDS`, `INPUT_GRID_MEAN` (57–59 dependants each) and `THM_VOLUME_ANCHOR` (46).
+1. **A card's tier is local.** It does not account for what the proof uses. Following `depends_on` transitively, **76 of 244** `DOUBLE_AUDITED` cards and **57 of 385** `AUDITED` cards rest on at least one `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Four cards cause most of this: `INPUT_DISTINCT_UI`, `INPUT_MARKED_PAIRS`, `INPUT_SEPARATED_GRIDS` and `INPUT_GRID_MEAN` (58–60 dependants each). (`THM_VOLUME_ANCHOR` and `THM_DISPLACEMENT` were audited in Wave 36A.)
 2. **Auditor reliability is unmeasured.** Cross-audits found proof-breaking errors in most waves, so pre-audit error rates are high. How many errors audits miss is not known.
 
 A card with an empty `depends_on` list counts as unconditional in the graph only because nothing is listed. That is weaker than a checked dependency list.
@@ -42,10 +42,10 @@ A card with an empty `depends_on` list counts as unconditional in the graph only
 |---|---|---|---|---|---|
 | A | All $`V`$, $`k\ge2`$: $`L(V)>0.5275/k`$, on a set of $`t`$ of measure $`>10^{-14}`$ | `LEAN_VERIFIED` | No dependencies. Proof self-contained in Lean + Mathlib | Hu–Jing 2026: $`L(V)>(1+c)/(2k)`$, all $`k\ge2`$, $`c`$ not evaluated | Not the first constant-factor gain. An explicit constant for a known type of theorem |
 | A′ | All $`V`$, $`k\ge k_0`$: $`L(V)>0.5355/k`$ (and $`0.53565/k`$) | `DRAFT_REPLAYED` (`AUDITED` add-on) | The `AUDITED` card depends on the unaudited draft | Same | $`k_0`$ and the measure are not evaluated. Not formalized |
-| B | Pairwise coprime $`V`$, $`k\ge k_0`$: $`L(V)>1/k`$, which is stronger than LRC | `DOUBLE_AUDITED` | **Two direct `DRAFT_MAIN_REPO` dependencies** | None found for this class | $`k_0`$ is a triple exponential. Small $`k`$ untouched |
+| B | Pairwise coprime $`V`$, $`k\ge k_0`$: $`L(V)>1/k`$, which is stronger than LRC | `DOUBLE_AUDITED` | **All ancestors audited (`unconditional`)** after Wave 36A | None found for this class | $`k_0`$ is a triple exponential. Small $`k`$ untouched. No human review |
 | B′ | Pairwise coprime $`V`$, $`k\ge k_0(c)`$: $`L(V)>c/k`$ for each $`c<3/4`$ | `LEAN_VERIFIED` | No dependencies | None found | $`k_0(c)`$ is not explicit. Below LRC |
 | C | Near-extremal sets of height $`\le Ck`$ are close to a dilate of $`\{1,\dots,k\}`$, in a sub-case for all $`C`$, and fully only for $`C`$ slightly above 2 under a conductor hypothesis | `DOUBLE_AUDITED` / `AUDITED` | All ancestors audited; Wave 9B recovered in `native/replays/wave9b/` | None known | Height window shrinks to $`2`$. The general case is open |
-| D | Structure theorems for hypothetical near-counterexamples of unbounded height | `DOUBLE_AUDITED` | **4–7 `DRAFT_MAIN_REPO` and 4 `PROVED_UNAUDITED` ancestors each** | None known | No theorem yet turns these into a statement about $`L(V)`$ |
+| D | Structure theorems for hypothetical near-counterexamples of unbounded height | `DOUBLE_AUDITED` / `AUDITED` | **4–7 `DRAFT_MAIN_REPO` and 4 `PROVED_UNAUDITED` ancestors** on `THM_CLOCK_REMOVAL` / `THM_SPARSE_MEDIAN`; Wave 35A (`8/8`) audited in Wave 36C | None known | No theorem yet turns these into a statement about $`L(V)`$ |
 | E | One multiplicative gap of size $`k^{o(1)}`$ near the middle of the sorted speeds implies strict LRC | `AUDITED` | All ancestors audited or Lean | Lacunary results need every consecutive ratio large | Constant about $`4\times10^{18}`$. Asymptotic in $`k`$ |
 | F | Barriers: classes of arguments that provably cannot reach $`1/(k+1)`$ | `AUDITED` | Mostly clean, exceptions noted | Shifted LRC refuted for $`k\ge5`$ (arXiv:2603.24784) | The $`k=5`$ item is a replay of published work |
 
@@ -112,11 +112,11 @@ Hence $`L(V)>1/k>1/(k+1)`$: LRC holds with room to spare for this class once $`k
 
 **Corollary (`THM_COPRIME_FINITE_REDUCTION`).** The exact conjecture for *all* pairwise coprime sets reduces to a terminating decision procedure over $`2\le k<k_0`$.
 
-**Transitive dependency check: not clean.** The blueprint (16 steps, in `native/blueprints/`) uses two results that are `DRAFT_MAIN_REPO` and were never audited in this system:
-- `THM_VOLUME_ANCHOR` (a lower bound for the measure of a torus avoiding arcs, `torus-lines/volume.md` App. A), used in Step 6.
-- `THM_DISPLACEMENT` (hit counts cannot be concentrated on $`\{1,4\}`$, `polynomial-height/displacement.md`), used in Step 16 to close the contradiction.
+**Transitive dependency check: clean (`unconditional` after Wave 36A).** Both former `DRAFT_MAIN_REPO` dependencies in the 16-step blueprint (`native/blueprints/THM_EFFECTIVE_COPRIME.md`) were independently cross-audited and promoted to `AUDITED` in Wave 36A (`native/replays/wave36a/`):
+- `THM_VOLUME_ANCHOR` (lower bound for the measure of a torus avoiding arcs, `torus-lines/volume.md` App. A), used in Step 6 — self-contained proof A.1–A.3 audited; Step 6 interface verified (disjoint maximal closed arcs per primitive covector $`u`$).
+- `THM_DISPLACEMENT` (hit counts cannot be concentrated on $`\{1,4\}`$, `polynomial-height/displacement.md`), used in Step 16 — all 7 routines of legacy `check.py` replayed without `assert`s or floats, and the omitted justification $`s+d\le 167/1050<1/2`$ for all $`N\ge20`$ is proved explicitly in `wave36a/blueprint.md` Step 9.
 
-Both are load-bearing. The remaining ancestors are `DOUBLE_AUDITED` or Theorem A. **Until these two lemmas are audited, Theorem B is conditional on them**, whatever its card says.
+All remaining ancestors are `DOUBLE_AUDITED`, `AUDITED`, or Theorem A (`LEAN_VERIFIED`), so **both `THM_EFFECTIVE_COPRIME` and `THM_COPRIME_FINITE_REDUCTION` are now transitively `unconditional`** in the claim graph. No human mathematician has reviewed the proof or the audit.
 
 **Other caveats.**
 - $`k_0\approx 2^{10^{1.2\times10^{100006}}}`$. The theorem says nothing about any $`k`$ that will ever be computed.
@@ -166,7 +166,7 @@ Hypothesis $`(\mathrm D_S)`$ is a detection condition on the limit profile near 
 - **Transitive check: not clean.** `THM_CLOCK_REMOVAL` has 4 `DRAFT_MAIN_REPO` and 4 `PROVED_UNAUDITED` ancestors out of 29. `THM_SPARSE_MEDIAN` has 7 and 4 out of 26. One draft (`INPUT_CLUSTER_RIGIDITY`) is a direct dependency.
 - **No theorem of the form "these invariances imply $`L(V)>c/k`$ for class X" exists yet.** The connecting question (`OPEN_ADELIC_JOINING`) is open.
 - Wave 32A (`AUDITED`) studies the abstract model: stationary families of intervals of mean total length $`m`$ covering the line, with pair correlations at most the product. Under invariance for dilations $`d\le48`$ and bounded length dispersion, coverage needs $`m>19/12`$. Without dilation invariance, coverage is possible at any $`m>8195/5184\approx1.581`$. Several Wave 32A cards inherit the unaudited inputs above.
-- Wave 35A (`PROVED_UNAUDITED`, 8 cards) claims that invariance under all integer dilations forces pair correlations to be exactly product, improves $`19/12`$ to $`8/5`$, and gives a lattice-based example showing these invariances do not force a Poisson process. Unaudited. Do not cite.
+- Wave 35A (`8/8` theorem/barrier cards) is now **`AUDITED`** by Wave 36C (`native/replays/wave36c/`): invariance under all integer dilations forces pair correlations to be exactly product (`THM_W35A_HARMONIC_COLLAPSE`, narrower corollaries), improves $`19/12`$ to $`8/5`$ (`THM_W35A_DILATION_LIMIT`), gives a lattice-based example showing these invariances do not force a Poisson process (`THM_W35A_ADELIC_LATTICE`, `FALSE_W35A_POISSON_RIGIDITY`), and repairs `THM_W35A_NO_CLUSTER_REPAIR` via a two-sided resampling argument. Seven of the eight audited cards are `unconditional`; `THM_W35A_ADELIC_LATTICE` remains `conditional` on `INPUT_AFFINE_COLORS` (`DRAFT_MAIN_REPO`, via `THM_W32A_ONE_LAYER`). `OPEN_W35A_DIL_EXISTENCE` remains open. Waves 33A and 34B remain unaudited.
 - An actual almost-cover has $`m\le2`$, so the target is to show that $`m<2`$ is impossible. Current bounds sit near $`1.6`$.
 
 **E. A single gap suffices (`THM_W27A_SUBPOLY_SINGLE_GAP`, `AUDITED`).** Sort the speeds and split $`V=S\sqcup F`$ with $`S`$ the $`r`$ smallest and $`F`$ the $`s=k-r`$ largest, where $`k\ge3`$, $`r\ge2`$, $`2r\ge k`$ and $`400r<211(k+1)`$. Define
@@ -215,9 +215,9 @@ None of the ten depends on another card. Only `THM_GAIN55` and `THM_COPRIME_3Q` 
 
 **Did.** Read the Lean statement, solution and axiom checks for `gain55`. Scanned all Lean sources of `gain55` and of eight `formalize-*` branch tips for escape hatches. Confirmed CI results through the GitHub API. Read the cards for every result above and computed transitive dependency tiers over all 832 cards. Read the blueprint for Theorem B and located where the draft lemmas enter. Read the Hu–Jing abstract and introduction and the preprint's reference list.
 
-**Did not.** Rebuild any Lean project. Check any non-Lean proof for correctness. Read `THM_VOLUME_ANCHOR` or `THM_DISPLACEMENT`. Verify the value of Uyar's constant from the primary source. Conduct a full literature search. Paraphrases in Sections 6 and 7 compress technical hypotheses, and the cards are authoritative where they differ.
+**Did not.** Rebuild any Lean project. Check any non-Lean proof for correctness (outside the targeted Wave 36A/36C AI cross-audits below). Verify the value of Uyar's constant from the primary source. Conduct a full literature search. Paraphrases in Sections 6 and 7 compress technical hypotheses, and the cards are authoritative where they differ.
 
-**Post-audit updates applied on `main`:** `PROTOCOL v3.0` (`6aed7951` and subsequent updates) added computed transitive assurance in `native/query_graph.py`, stdlib-only JSON-compatible `native/objects.yaml`, `native/check_verifier_ast.py`, fast smoke regressions, rescued Lever 1 proofs in `native/replays/` (including `wave9b/`, `wave8a/`, and `wave9d/`), wired `evidence_paths` on 403 claim cards (386/386 Lever 1 + 17 from `wave9b`/`wave8a`/`wave9d`), fixed the 16 mislabeled `novelty: "literature"` tags on internal repo-draft `INPUT_*` claims (keeping the 5 genuine external citations), and updated `README.md`'s `0.53565/k` wording.
+**Post-audit updates applied on `main`:** `PROTOCOL v3.0` (`6aed7951` and subsequent updates) added computed transitive assurance in `native/query_graph.py`, stdlib-only JSON-compatible `native/objects.yaml`, `native/check_verifier_ast.py`, fast smoke regressions, rescued Lever 1 proofs in `native/replays/` (including `wave9b/`, `wave8a/`, and `wave9d/`), wired `evidence_paths` on 403 claim cards (386/386 Lever 1 + 17 from `wave9b`/`wave8a`/`wave9d`), fixed the 16 mislabeled `novelty: "literature"` tags on internal repo-draft `INPUT_*` claims (keeping the 5 genuine external citations), and updated `README.md`'s `0.53565/k` wording. Wave 36A (`native/replays/wave36a/`) independently audited `THM_VOLUME_ANCHOR` and `THM_DISPLACEMENT`, flipping `THM_EFFECTIVE_COPRIME`, `THM_COPRIME_FINITE_REDUCTION`, and 52 other cards (including Wave 36C upgrades) to `unconditional` (`452 -> 506`, `conditional_audited: 177 -> 133`, `invalid=0`). Wave 36C (`native/replays/wave36c/`) independently audited all `8/8` Wave 35A proved claims (`PROVED_UNAUDITED -> AUDITED`).
 
 ## 10. Recommended wording and next actions
 
@@ -228,16 +228,15 @@ None of the ten depends on another card. Only `THM_GAIN55` and `THM_COPRIME_3Q` 
 
 **Do not say yet.**
 - "First constant-factor improvement over Tao." Hu–Jing has priority.
-- "LRC proved for pairwise coprime speeds." It is asymptotic with an astronomical threshold and two unaudited lemmas.
+- "LRC proved for pairwise coprime speeds." It is asymptotic with an astronomical threshold, and AI-audited only (now `unconditional` in the graph after Wave 36A, not human-reviewed).
 - "$`0.5355/k`$" or "$`0.53565/k`$" as established.
 - "Stability past $`2N`$" without the qualifier that the height window collapses to 2.
-- Anything from Waves 33A, 34B or 35A.
+- Anything from Waves 33A or 34B (still unaudited). Wave 35A is now AI-audited (`AUDITED`, Wave 36C; not human-reviewed), and `THM_W35A_ADELIC_LATTICE` still rests on `INPUT_AFFINE_COLORS`.
 
 **Actions, in order of value.**
-1. Audit `THM_VOLUME_ANCHOR` and `THM_DISPLACEMENT`. This alone decides whether Theorem B is real.
-2. Audit the four `INPUT_*` cards that block about 59 audited results each.
-3. Run CI for the eight merged packages, or downgrade nine cards to "Lean, unbuilt in CI".
-4. Send Theorem A and Result E to a human number theorist. Both are short to state and have clean dependencies.
+1. Audit the four `INPUT_*` cards that block about 58–60 audited results each. (`THM_VOLUME_ANCHOR` and `THM_DISPLACEMENT` are now done via Wave 36A.)
+2. Run CI for the eight merged packages, or downgrade nine cards to "Lean, unbuilt in CI".
+3. Send Theorem A, Result B and Result E to a human number theorist. Theorem A and Result E are short to state and have clean dependencies; Result B is now `unconditional` in the graph.
 
 ## References
 

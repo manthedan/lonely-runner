@@ -1,0 +1,16 @@
+{
+  "wave_id": "wave36a",
+  "source_origin": "2026-12-21-act-as-the-review-sub-281d9e3c",
+  "claim_ids": [
+    "THM_VOLUME_ANCHOR",
+    "THM_DISPLACEMENT"
+  ],
+  "files": {
+    "blueprint.md": "b3bc037e6e456a95a56812b18d3a286fdd55586ae47911766ddaa407631fcc90",
+    "delta_claims.jsonl": "c6e58e50152597de68706cb390e9c5adbdfeebc8fa8f4411e95ff1ac88b2296d",
+    "delta_objects.yaml": "6e2525903888e102802d66c1df19629afe8818f95b69cde0db8250f06d95c99a",
+    "reproduce.sh": "70ba15c9e9f6db2024dee65cc06a05be00500473961a9ba5a9aa6f6b4860e461",
+    "verify.py": "399af8dc8a3318775290e060edd879a9dfa665e13a17974e8975a04f9e870d0e"
+  },
+  "notes": "Wave 36A independent audit of THM_VOLUME_ANCHOR and THM_DISPLACEMENT unlocking THM_EFFECTIVE_COPRIME and THM_COPRIME_FINITE_REDUCTION."
+}

@@ -323,7 +323,7 @@ def run_wave(wave_id, replays_dir=REPLAYS_DIR, timeout=120):
                             ignore=shutil.ignore_patterns("replays", "__pycache__"))
             # These proofs locate oracle.py and objects.yaml two levels up.
             root = pathlib.Path(tmp)
-            if re.fullmatch(r"wave(?:54[a-f]|55[a-g]|5[678][a-f]|59[a-h]|60[a-e]|61[a-f]|62[a-i])", wave_id):
+            if re.fullmatch(r"wave(?:54[a-f]|55[a-g]|5[678][a-f]|59[a-h]|60[a-e]|61[a-f]|62[a-i]|64[a-c])", wave_id):
                 root = native_copy / "replays"
             work_wave = root / wave_id
             shutil.copytree(wave_src, work_wave)

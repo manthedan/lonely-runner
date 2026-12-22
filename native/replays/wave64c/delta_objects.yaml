@@ -1,0 +1,50 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W64C_DENSITY",
+      "kind": "proto_definition",
+      "symbol": "J_g(y)",
+      "definition": "Average over e uniform in [-d,d] of the sum of g((j+e)/y)/y over positive integers j, extending g by zero.",
+      "invariants": [
+        "Equals positive-center mass divided by 2d.",
+        "J_g<=1 for g(u)=60u^2(1-u)^3 on [0,1], 0<d<=1/8."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 64C blueprint.md Steps 2-5"
+    },
+    {
+      "id": "OBJ_W64C_MEDIAN",
+      "kind": "proto_definition",
+      "symbol": "P,Y,W",
+      "definition": "Bisect the weighted deletion budgets at scale c. On each side with outside-to-cut losses l_i put P=1-sum l_i, Y=sum l_i min(1,H min(a_i/c,c/a_i)), W=P+Y. On the right take the reverse triangular recurrence with equality.",
+      "invariants": [
+        "The residual before final initial-interval correction is at least P_left P_right - Y_left Y_right.",
+        "Under Step 6 dispersion, Y/W is at most the budget within factor R on its side plus eta/6."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 64C blueprint.md Steps 6-12"
+    },
+    {
+      "id": "OBJ_W64C_SHORTEST",
+      "kind": "proto_definition",
+      "symbol": "(t,z;i,u)",
+      "definition": "In time s=8t_lap keep the two latest right endpoints z/v_t and u/v_i of a shortest chain passing the target. After generic perturbation the next left endpoint must exceed z/v_t.",
+      "invariants": [
+        "The extra strict ratio constraint is v_j/v_t < (w-2)/z for the next endpoint w/v_j."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 64C blueprint.md Steps 13-14"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W64C_SEVEN",
+      "kind": "family",
+      "definition": "n(297,698,931,1243,1551,1719,2209)+(0,2,1,2,1,2,2) for integer n>=1. Wave 64C blueprint.md Step 15.",
+      "properties": [
+        "Maximum to minimum ratio below 8.",
+        "First arrival at radius 1/8 equals 26433n/(8(2209n+2)) slowest laps."
+      ]
+    }
+  ]
+}

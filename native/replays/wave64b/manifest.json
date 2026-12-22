@@ -1,0 +1,15 @@
+{
+  "wave_id": "wave64b",
+  "source_origin": "manthedan/lonely-runner@56955f58bf6214a206194790d5d5e6d0e726bd71",
+  "claim_ids": [
+    "THM_W64B_CONTACT_CHAINS",
+    "BARRIER_W64B_TIME_DOMAIN"
+  ],
+  "files": {
+    "blueprint.md": "49b080d7e305f4b7fbae5bba028d22fb1d115323ffbcb9b95543a21cfca004db",
+    "delta_claims.jsonl": "4b2c36fdce6f275ce0aa43597198a4094f5fe211cf2f8a8d7c27d5641fb9e3c3",
+    "delta_objects.yaml": "ccb974f9c0553cc8ccb1656f3004609c3755706369bbcfb2d38e88ab38a9d475",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "7324f5a99c91e54f86816c9fba6ae54a15c4e5e0868f587722bbd63bfdc5f0cf"
+  }
+}

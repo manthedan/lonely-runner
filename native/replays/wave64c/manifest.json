@@ -1,0 +1,17 @@
+{
+  "wave_id": "wave64c",
+  "source_origin": "manthedan/lonely-runner@56955f58bf6214a206194790d5d5e6d0e726bd71",
+  "claim_ids": [
+    "BARRIER_W64C_DENSITY",
+    "THM_W64C_DISPERSION",
+    "THM_W64C_SEVEN",
+    "OPEN_W64C_TAIL"
+  ],
+  "files": {
+    "blueprint.md": "50d1fbad8eaaffcc15514d9f843b04b2880f37daebe2f47a116bbf950e5cce5a",
+    "delta_claims.jsonl": "2f14696ab0290e2ca5fe20ea9d83af3d02e69c7c23c1292992f3d2e863d97122",
+    "delta_objects.yaml": "a73c16549d268888c6e9b13bff64a6a4310f0f519c00c25483f68aac5bbca034",
+    "reproduce.sh": "c6b67b4d77d5faf5813f020232fd81528db8986fbcc64292b93e19f860087d6d",
+    "verify.py": "643533c66c3188ee6108e92e7f8e10c42988a7767fb641d4bc4ca768f0e2a181"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W64A_SIGN_LIFT",
+      "kind": "proto_definition",
+      "status": "proved_unaudited",
+      "symbol": "Q(x)",
+      "definition": "Enlarge each retained sign group of size n to 2N=2048n signs. Condition on half-sums x and polynomially extend the hypergeometric conditional expectation to the central box |x|<=N/2 using the continuous Fourier transform of the binomial characteristic function as weight.",
+      "invariants": [
+        "Weighted multilinear degree bounds weighted polynomial degree.",
+        "The simultaneous substitutions x_j cos(j theta) give a single circle degree bound."
+      ],
+      "source": "Wave 64A blueprint.md Steps 2–6."
+    },
+    {
+      "id": "OBJ_W64A_BANDS",
+      "kind": "proto_definition",
+      "status": "proved_unaudited",
+      "symbol": "g_j",
+      "definition": "For dyadic j and mean-one Fejer kernel U_j of order j-1 use K_j=-2U_j+5U_{2j}-2U_{4j}, g_1=K_1-1 and g_j=(K_j-K_{j/2})/j for j>1.",
+      "invariants": [
+        "The sum of absolute values of g_j is uniformly bounded, while sum_{j<=J} j g_j reproduces evaluation minus integration through degree J.",
+        "Each sign coupled through g_j requires at least j/2 Fourier degree."
+      ],
+      "source": "Wave 64A blueprint.md Steps 7–10."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W64A_QUARTER",
+      "kind": "finite_tuple",
+      "definition": "Wave 64A blueprint.md Step 14. Pin one of six coordinates uniformly to zero. On the other five use a random ordering with counts at zero and one half (0,1),(0,4),(3,1) of probabilities 2/3,1/6,1/6 respectively. Remaining entries are independently uniform on the two odd quarters.",
+      "properties": [
+        "Positive Haar cubature through total degree three supported on the hyperplanes, ruling out unrestricted separators of that degree."
+      ]
+    },
+    {
+      "id": "EX_W64A_THREE",
+      "kind": "finite_tuple",
+      "definition": "Wave 64A blueprint.md Step 14. For three coordinates and u_i=cos(2 pi x_i), take 3-2 sum u_i-sum u_i^2+2 sum_{i<j}u_i u_j.",
+      "properties": [
+        "Mean 3/2, degree two and nonpositive on coordinate zero hyperplanes, excluding positive degree-two Haar cubature there."
+      ]
+    }
+  ]
+}

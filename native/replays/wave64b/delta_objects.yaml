@@ -1,0 +1,51 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W64B_CONTACT_CHAINS",
+      "kind": "proto_definition",
+      "status": "proved_unaudited",
+      "symbol": "H, E(A), G_R",
+      "definition": "H(x,y) is the maximum numerator or denominator of x/y reduced, infinite for irrational ratios. E(A) is the ordered sum of 1/H on A squared, diagonal included, divided by ambient k. G_R joins unequal labels of height at most Rk. Deleting an edge costs its reciprocal height.",
+      "invariants": [
+        "Under common scaling all heights are unchanged.",
+        "At width 1/k in the time coordinate x=kMt retain successive records of interval right endpoints in start order. Their transitions across short windows give paths in G_R except for the events bounded in Step 7."
+      ],
+      "source": "native/replays/wave64b/blueprint.md Steps 3–9."
+    },
+    {
+      "id": "OBJ_W64B_PROBE_TAIL",
+      "kind": "proto_definition",
+      "status": "proved_unaudited",
+      "symbol": "B",
+      "definition": "A sequence of speed subsets B has uniformly vanishing tail if the supremum over instances and arbitrary x>0 of the sum over v in B with H(x,v)>D of 1/H(x,v) goes to zero as D tends to infinity.",
+      "invariants": [
+        "Preserved by taking subsets, common rescaling and finite unions.",
+        "Holds for integer bands [N,2N] with gcd of every fixed r distinct entries bounded by a fixed constant."
+      ],
+      "source": "native/replays/wave64b/blueprint.md Steps 11–12."
+    },
+    {
+      "id": "OBJ_W64B_FIBER_WEIGHT",
+      "kind": "proto_definition",
+      "status": "proved_unaudited",
+      "symbol": "f",
+      "definition": "On [0,1] take f(t)=min(1,sqrt(2)-1+2 min(t,1-t)).",
+      "invariants": [
+        "For any real v>=1 and phase, the sum of f over each fiber of vt+alpha modulo one is at most v.",
+        "The total weight equals 2(sqrt(2)-1)."
+      ],
+      "source": "native/replays/wave64b/blueprint.md Step 14."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W64B_TWO_BLOCKS",
+      "kind": "family",
+      "definition": "For k=2m put s=1/sqrt(2), w=(sqrt(2)-1)/m. With j=0,...,m-1 take speeds 1 and sqrt(2) with respective first centers 1-s+(j+1/2)w and (j+1/2)sw. Freeze phases at minus original speed times center and perturb speeds by j times a small positive number.",
+      "properties": [
+        "Distinct perturbed speeds have minimum one. As perturbations vanish, k times first-unit-window clearance tends to sqrt(2)-1 for each fixed even k.",
+        "This violates the Haar floor only in a bounded time window. See native/replays/wave64b/blueprint.md Steps 13–15."
+      ]
+    }
+  ]
+}

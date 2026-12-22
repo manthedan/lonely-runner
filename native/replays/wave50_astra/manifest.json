@@ -1,0 +1,19 @@
+{
+  "wave_id": "wave50_astra",
+  "claim_ids": [
+    "THM_W50A_FOUR",
+    "THM_W50A_FIVE",
+    "THM_W50A_SIX",
+    "THM_W50A_WINDOW",
+    "THM_W50A_BOUND",
+    "THM_W50A_DECIDE",
+    "OPEN_W50A_GROWTH"
+  ],
+  "files": {
+    "blueprint.md": "bf55f0640d137487dc99f4aed0774eb8db3e13616251706f14bd1ba971d032fe",
+    "verify.py": "6c07869c78301d62977f03a845021120ed10fab1ededc9b80a0a83085e31b1a9",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "delta_claims.jsonl": "88d57443f09d176fe3a7017500da28e378c6a19fa7024cced9527bc1bf469778",
+    "delta_objects.yaml": "8b7722dab36c35793d7f6ed97abb046c58176f049bf738f7d4691e622c83d96a"
+  }
+}

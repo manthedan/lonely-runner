@@ -1,0 +1,36 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W50A_ORDER",
+      "kind": "proto_definition",
+      "symbol": "destructive order",
+      "definition": "A strict coordinate order on a tight tuple in which at each feasible time some falling contact ranks above some rising contact.",
+      "invariants": [
+        "Finite test on a fixed integer tuple",
+        "A simple peak precludes such an order by reflection"
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 50A blueprint.md WINDOW"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W50A_FOUR",
+      "kind": "family",
+      "definition": "(11n,24n+1,36n+1,99n+1) for integer n>=2.",
+      "properties": [
+        "First lap time 341n/(5(99n+1))",
+        "Limit 31/45"
+      ]
+    },
+    {
+      "id": "EX_W50A_FIVE",
+      "kind": "family",
+      "definition": "(9139n,20995n+1,26455n+1,34595n+2,45695n+1) for integer n>=1.",
+      "properties": [
+        "First lap time 25*9139n/(6(26455n+1))",
+        "Limit 95/66"
+      ]
+    }
+  ]
+}

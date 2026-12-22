@@ -4276,6 +4276,30 @@
       ],
       "status": "audited",
       "source": "Wave 48B blueprint.md §6; Wave 49B audit blueprint.md section 6"
+    },
+    {
+      "id": "OBJ_W50A_ORDER",
+      "kind": "proto_definition",
+      "symbol": "destructive order",
+      "definition": "A strict coordinate order on a tight tuple in which at each feasible time in (0,1) some falling contact (residue 1-d) ranks above some rising contact (residue d).",
+      "invariants": [
+        "Finite test on a fixed integer tuple",
+        "A simple peak precludes such an order by reflection"
+      ],
+      "status": "audited",
+      "source": "Wave 50A blueprint.md WINDOW; Wave 50A audit blueprint.md WINDOW"
+    },
+    {
+      "id": "OBJ_W50O_TAU",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "tau(V)",
+      "definition": "v_1 times the least t>0 at which every v in V has distance at least 1/(|V|+1) from the integers after multiplication by t, with v_1=min V. Use +infinity when no such time exists.",
+      "invariants": [
+        "Invariant under scaling all speeds",
+        "At least 1/(|V|+1)"
+      ],
+      "source": "Wave 50-Opus blueprint.md preamble | Independent cross-audit Steps 1-3."
     }
   ],
   "counterexamples": [
@@ -6377,6 +6401,48 @@
         "k*L_bar=6409391227/19884636200 < 32/99, by 161693357/178961725800. Smallest k*L_bar found.",
         "L=4/43 at t=11/43. Caps any universal mean constant, so the mean route gives at most (6409391227/9942318100)/k.",
         "k*L_bar > 0.26775, so the target of OPEN_W22B_MEAN_FLOOR is not refuted. Minimality among 12-sets was not checked."
+      ]
+    },
+    {
+      "id": "EX_W50A_FOUR",
+      "kind": "family",
+      "definition": "(11n,24n+1,36n+1,99n+1) for integer n>=2.",
+      "properties": [
+        "First lap time 341n/(5(99n+1))",
+        "Limit 31/45"
+      ]
+    },
+    {
+      "id": "EX_W50A_FIVE",
+      "kind": "family",
+      "definition": "(9139n,20995n+1,26455n+1,34595n+2,45695n+1) for integer n>=1.",
+      "properties": [
+        "First lap time 25*9139n/(6(26455n+1))",
+        "Limit 95/66"
+      ]
+    },
+    {
+      "id": "EX_W50O_FOUR",
+      "kind": "finite_family",
+      "definition": "Speeds proportional to (1, 9/4, 33/10, 9+e) for rational 0<e<=1/1000.",
+      "properties": [
+        "tau=31/(5(9+e)), tending to 31/45"
+      ]
+    },
+    {
+      "id": "EX_W50O_FIVE",
+      "kind": "finite_family",
+      "definition": "Speeds proportional to (1, 12/5, 55/19+e, 19/5, 5+e) for rational 0<e<=1/1000.",
+      "properties": [
+        "tau=(25/6)/(55/19+e), tending to 95/66"
+      ]
+    },
+    {
+      "id": "EX_W50O_NINE",
+      "kind": "finite_set",
+      "definition": "(2000, 4596, 5642, 6479, 8056, 10239, 12308, 15043, 18006)",
+      "properties": [
+        "tau=5050/3077"
       ]
     }
   ]

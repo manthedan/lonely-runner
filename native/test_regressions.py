@@ -133,7 +133,14 @@ class Regressions(unittest.TestCase):
         claims = query_graph.load_claims()
         card = claims["INPUT_SZEMEREDI"]
         query_graph.check_claim(card)
-        self.assertEqual([i for i, c in claims.items() if c["status"] == "LITERATURE"], ["INPUT_SZEMEREDI"])
+        self.assertEqual({i for i, c in claims.items() if c["status"] == "LITERATURE"},
+                         {"INPUT_SZEMEREDI", "INPUT_FIVE_SPEEDS"})
+        self.assertIn("10.37236/1602", claims["INPUT_FIVE_SPEEDS"]["citation"])
+        direct = claims["THM_W50A_BOUND_DIRECT"]
+        self.assertIn("INPUT_FIVE_SPEEDS", direct["depends_on"])
+        assurance = query_graph.compute_transitive_assurance(claims)
+        for cid in ("THM_W50A_BOUND", "THM_W50A_BOUND_DIRECT"):
+            self.assertEqual(assurance[cid], ("unconditional", []))
         reference = card["citation"]
         for change in [
             {"novelty": "new"}, {"depends_on": ["THM_GAIN55"]}, {"evidence_paths": ["STATE.md"]},

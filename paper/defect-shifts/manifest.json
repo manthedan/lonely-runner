@@ -1,47 +1,44 @@
 {
   "title": "Half-Integer Shifts and Collision Defects in the Shifted Lonely Runner Conjecture",
-  "version": 2,
-  "previous_title": "Half-Integer Shifts, Collision Defects, and Signed Relations in the Shifted Lonely Runner Conjecture",
+  "version": 3,
   "author": "Daniel Dubats",
   "date": "2026-12-21",
   "source_repository": "manthedan/lonely-runner",
-  "source_commit": "72ef57a65352ff03ba0a305393aad002138e5320",
-  "revision": "answers the referee report (3 major, 7 minor issues); see response_to_referee.md",
+  "source_commit": "1b7a178d13410a979d1fc69bc22875cd33802ce0",
+  "revision": "version 2 plus the audited Wave 48A/49A results: L_half([k]) = 1/(k+1) for every k (Theorem 2.6), Proposition 2.10, Corollary 3.9, and Subsections 5.5 to 5.8 (Theorems 5.11, 5.14, 5.16, Corollary 5.12, Propositions 5.13, 5.15); all numbered statements, tables and equations of version 2 keep their numbers. Updated scope, singleton coverage in C04, doubling indices, attribution and review disclosures.",
+  "review_status": "AI-assisted. A focused independent AI review included Proposition 5.13(c) and Theorem 5.16. Minor revisions applied. Human review pending.",
   "files": {
     "paper.tex": {
-      "sha256": "eb63081af5a2d16d3b7437529495c8ee2e4b971a867011b2651d08d2e58c8f37",
-      "bytes": 110861
-    },
-    "paper.md": {
-      "sha256": "3ace1ef1957f96cb880d7fdb9a416f143642cb82012d867c021149422ed45213",
-      "bytes": 106419
+      "sha256": "6659574006c5f5e19b54ce67ec01bee170940f0040e7852a08b549c4f814da00",
+      "bytes": 153032
     },
     "paper.pdf": {
-      "sha256": "650d4187bc0d635ce136e5aade31e6a128f6c6fa8f4c2d35081307a650736155",
-      "bytes": 311627
+      "sha256": "ffcf78d402202b3206ee36afc8f253591b03f30dd3f90e3e828041da59625869",
+      "bytes": 389653
+    },
+    "paper.md": {
+      "sha256": "971ce8cae8d9ac04a733d21d7b61bed32951f0ef85653f2ec1795217aef6997f",
+      "bytes": 148416
     },
     "verify_paper.py": {
-      "sha256": "65dd2d3035bc4fadd54fd2ea35b64f823aee0c66c7a666746f5d1455661819a7",
-      "bytes": 59920
+      "sha256": "83e96791889879054fc4059127ea558c5cc537a1301ba58fff1e29492237ce22",
+      "bytes": 80859
     },
     "reproduce.sh": {
-      "sha256": "44e26b426ebfd616196e6e5e7e1f9f803ea36b064e08462f0a6a89ce3842dee4",
-      "bytes": 363
-    },
-    "response_to_referee.md": {
-      "sha256": "849c8494d2f6b64735760c834251522a95e3230c4dfab3ab614303da4ca06d84",
-      "bytes": 12013
+      "sha256": "be59d8b4ae5328af0bd6d58faa1995bf3742ba4e2df76d70d1307ad23b8f6a9c",
+      "bytes": 383
     }
   },
   "build": {
-    "paper.pdf": "tectonic 0.15.0, built from scratch (pdflatex and latexmk are not installed on this host); 24 pages, no undefined references, no overfull or underfull boxes, no warnings",
-    "paper.md": "generated from paper.tex, then formatted with scripts/lint_math.py --fix; 54 displays and 2410 inline formulas identical to the TeX in order"
+    "paper.pdf": "tectonic 0.15.0, offline; 31 pages, no undefined references, no overfull or underfull boxes, no warnings",
+    "paper.md": "Updated alongside paper.tex. All 55 displays and 3577 inline formulas match in order after normalizing whitespace and equation labels/tags."
   },
   "gates": {
-    "lint_math --check paper.md": "pass (2464 math expressions, 0 issues)",
-    "lint_math --check --mathjax paper.md": "pass (2464 math expressions, MathJax base+ams)",
+    "lint_math --check paper.md": "pass (3632 math expressions, 0 issues)",
+    "lint_math --check --mathjax paper.md": "pass (3632 math expressions, MathJax base+ams)",
     "check_verifier_ast.py verify_paper.py": "pass (exit 0)",
-    "bash reproduce.sh": "pass (exit 0), C01-C20, 23 s",
-    "bash reproduce.sh --full": "pass (exit 0), C01-C20, 70 s"
+    "no int/int division (every executed '/' and '**' instrumented, default and --full)": "pass (21 division lines, all with a Fraction operand)",
+    "bash reproduce.sh": "pass (exit 0), C01-C28, about 30 s",
+    "bash reproduce.sh --full": "pass (exit 0), C01-C28, about 75 s"
   }
 }

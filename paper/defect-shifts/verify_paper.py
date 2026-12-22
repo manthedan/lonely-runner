@@ -2,12 +2,12 @@
 """Companion verifier for
 
     "Half-Integer Shifts and Collision Defects
-     in the Shifted Lonely Runner Conjecture" (version 2).
+     in the Shifted Lonely Runner Conjecture" (version 3).
 
 Standalone (Python 3 standard library only), exact int/Fraction arithmetic only:
 no binary floats, no assert statements, safe under ``python3 -OB``.
 
-    python3 -OB verify_paper.py          default run (about 25 s)
+    python3 -OB verify_paper.py          default run (about 30 s)
     python3 -OB verify_paper.py --full   adds the heavier box exhaustions (about 70 s)
 
 The only accepted argument is the ASCII option ``--full``; anything else is rejected with exit status 2,
@@ -285,14 +285,17 @@ def c03_floors():
 
 
 def c04_range(top):
-    """Theorem 2.6: the explicit time for k = 1 mod 4, and L_half([k]) = 1/(k+1) for all k <= top."""
+    """Theorem 2.6 without use of its proof: L_half([k]) = 1/(k+1) for all k <= top, by exhaustion of all starts.
+
+    The first loop checks the times 1/q and 1/q + 1/2 for k = 1 mod 4 (the case q = 2 mod 4 of the proof).
+    """
     for k in (5, 9, 13):
         h, q = (k + 1) // 2, k + 1
         for bits in product((0, 1), repeat=k):
             e = bits[h - 1]  # use t = 1/q + e/2: the half turn moves the odd runner h to the start 0
             check(all(q * dist(F(i, q) + F(e * i + bits[i - 1], 2)) >= 1 for i in range(1, k + 1)),
                   ("proof time", k, bits))
-    for k in range(2, top + 1):
+    for k in range(1, top + 1):
         V = tuple(range(1, k + 1))
         masks = half_masks(V, k + 1)
         check(not failing_half_classes(V, masks), ("[k] has a failing half-integer shift", k))
@@ -395,7 +398,7 @@ def fold_table(V, base, N):
 
 
 def c07_fold():
-    """Theorem 3.3, Corollary 3.6 and Table 4 (global coordinate-circle minimality on the five 6-sets)."""
+    """Theorem 3.3, Corollaries 3.5 and 3.6, and Table 4 (global coordinate-circle minimality on the five 6-sets)."""
     rng = Lcg(39)
     total = 0
     for (V, B), L0 in zip(FAIL6, L0_FAIL6):
@@ -1033,7 +1036,7 @@ COS_TURN = {F(0): F(1), F(1, 2): F(-1), F(1, 4): F(0), F(3, 4): F(0), F(1, 6): F
 
 
 def relation_PJ(V, al):
-    """P and J of (20) for a rational start, by direct enumeration of the ternary relations.
+    """P and J of (18) for a rational start, by direct enumeration of the ternary relations.
 
     cos(2 pi e.alpha) must be rational: every e.alpha that occurs must be a multiple of 1/4 or of 1/6
     (otherwise the lookup fails and the check raises).
@@ -1200,6 +1203,431 @@ def c19_signed():
             "%d coordinate-circle interpolations" % (n_tight, n_free, n_circ))
 
 
+# ----------------------------------------------------------------------------
+# Version 3: all half-integer starts on [k] (Theorem 2.6) and one further runner moved (Corollary 3.9)
+# ----------------------------------------------------------------------------
+
+def proof_times(q):
+    """The times listed after Theorem 2.6 for q = k + 1 >= 4, each with the values eps_v that it forces.
+
+    Every speed that is not listed is free at that time.
+    """
+    if q % 2:
+        return [(F(1, 3 * q), {1: 1, 2: 1}), (F(pow(q - 2, -1, 2 * q), 2 * q), {q - 2: 1, 2: 0})]
+    out = [(F(1, q), {q // 2: 0})]
+    if q == 4:
+        out.append((F(1, 12), {1: 1, 2: 1}))
+    elif q % 8 == 4:
+        x = q // 4
+        r = pow(4, -1, x)
+        out.append((F(2, q - 2), {q // 2 - 1: 1, q - 2: 1}))
+        out.append((F(4 * r, q) + F(4, 3 * q * q), {x: 1, 2 * x: 1, q - 2: 0}))
+    elif q % 8 == 0:
+        x = q
+        while x % 2 == 0:
+            x //= 2
+        out.append((F(1, x) + F(1, 3 * x * q), {x: 1, 2 * x: 1}))
+        y = 2 * x
+        while 8 * y <= q:
+            out.append((F(1, 2 * y) + F(1, 3 * y * q), {y: 0, 2 * y: 1}))
+            y *= 2
+        out.append((F(2, q) + F(4, 3 * q * q), {q // 4: 0, q // 2: 1, q - 1: 1}))
+    return out
+
+
+def forced_values(q, t):
+    """{v: value of eps_v forced at time t} for the speeds 1, ..., q - 1, from the definition in the proof of 2.6."""
+    D = t.denominator
+    num = t.numerator % D
+    out = {}
+    for v in range(1, q):
+        x = num * v % D
+        near0 = q * min(x, D - x) < D
+        near_half = q * abs(2 * x - D) < 2 * D
+        check(not (near0 and near_half), ("exclusive conditions", q, t, v))
+        if near0:
+            out[v] = 1
+        elif near_half:
+            out[v] = 0
+    return out
+
+
+def covers_all(rows, coords):
+    """True if every assignment coords -> {0,1} agrees with one of the partial assignments in rows (truth table)."""
+    size = 1 << len(coords)
+    full = (1 << size) - 1
+    ones = {}
+    for i, v in enumerate(coords):
+        block = 1 << i
+        m = ((1 << block) - 1) << block
+        width = 2 * block
+        while width < size:
+            m |= m << width
+            width *= 2
+        ones[v] = m
+    seen = 0
+    for row in rows:
+        m = full
+        for v, e in row.items():
+            m &= ones[v] if e else full ^ ones[v]
+        seen |= m
+    return seen == full
+
+
+def c21_forced(top, large):
+    """Theorem 2.6: forced values at the listed times and coverage of all 2^k starts, for every q <= top and larger q."""
+    for e2, times in ((1, (Z, H)), (0, (F(1, 6), F(2, 3)))):
+        for e1 in (0, 1):
+            check(any(dist(t + F(e1, 2)) >= F(1, 3) and dist(2 * t + F(e2, 2)) >= F(1, 3) for t in times),
+                  ("k = 2", e1, e2))
+    longest = 0
+    qs = sorted(set(range(4, top + 1)) | set(large))
+    for q in qs:
+        rows = []
+        for t, want in proof_times(q):
+            check(forced_values(q, t) == want, ("forced values", q, t))
+            flip = {v: (1 - e if v % 2 else e) for v, e in want.items()}
+            check(forced_values(q, t + H) == flip, ("forced values at the half translate", q, t))
+            rows += [want, flip]
+        coords = sorted({v for row in rows for v in row})
+        check(covers_all(rows, coords), ("a half-integer start is missed", q))
+        check(2 ** len(rows) <= max(64, q * q), ("number of times", q))
+        if q % 4 == 0:
+            check(not covers_all(rows[2:], coords), ("the time 1/q cannot be omitted", q))
+        longest = max(longest, len(rows))
+    check(forced_values(8, F(1, 8)) == forced_values(8, F(5, 8)) == {4: 0}, "[7]: 1/8 and 5/8 fail if eps_4 = 1")
+    return "%d moduli up to %d, at most %d times" % (len(qs), qs[-1], longest)
+
+
+def c22_one_free(kmax):
+    """Corollary 3.9 on whole coordinate circles: all real a, for every half-integer start of the other runners.
+
+    The times at which the other runners are at distance >= 1/q are projected to t -> j t.  Some of them works for
+    every a if and only if these points do not lie in one open arc of length 2/q, that is, if and only if the
+    largest cyclic gap between them is at most 1 - 2/q.
+    """
+    n = 0
+    for q in range(4, kmax + 2):
+        T = sorted({s * t % 1 for t0, _ in proof_times(q) for t in (t0, t0 + H) for s in (1, -1)})
+        rows = [(t, forced_values(q, t)) for t in T]
+        for j in range(1, q):
+            others = [v for v in range(1, q) if v != j]
+            for bits in product((0, 1), repeat=q - 2):
+                eps = dict(zip(others, bits))
+                pts = sorted({j * t % 1 for t, row in rows if all(v == j or eps[v] == e for v, e in row.items())})
+                check(pts, ("no time for the other runners", q, j, bits))
+                gap = max(y - x for x, y in zip(pts, pts[1:] + [pts[0] + 1]))
+                check(gap <= 1 - F(2, q), ("one free coordinate", q, j, bits))
+                n += 1
+    return "%d circles, k = 3..%d" % (n, kmax)
+
+
+# ----------------------------------------------------------------------------
+# Version 3: defect two on residue systems with q even (Theorems 5.11, 5.14, 5.16, Propositions 5.13, 5.15)
+# ----------------------------------------------------------------------------
+
+def exceptional(q):
+    """Definition 5.10 for even q: tuples (type, u, w, ca, cb) with residues u, w and centres ca/q, cb/q of a, b."""
+    out = []
+    if q % 4 == 0:
+        x = q // 4
+        out += [("E1", 2 * x, w, 2 * x, 2 * x) for w in (x, 3 * x)]
+        out += [("E2", x, 3 * x, s * x, s * x) for s in (1, -1)]
+    if q % 6 == 0:
+        x = q // 6
+        out += [("E3", x, 5 * x, s * x, s * x) for s in (1, -1)]
+        out += [("E4", 2 * e * x % q, f * x % q, 2 * r * e * x, -r * f * x) for e in (1, -1) for f in (1, -1)
+                for r in (1, -1)]
+    return out
+
+
+def fits(lo, hi, d):
+    """The closed interval [lo, hi] of positions stays at distance >= d from the origin of the circle."""
+    return lo <= hi and (lo - d) % 1 + (hi - lo) <= 1 - 2 * d
+
+
+def rectangle_ok(V, u, w, A, B, t, d):
+    """All runners at distance >= d at time t for every real (a, b) in the closed rectangle A x B.
+
+    V maps residues to speeds; the runners of residues u and w start in A and B, the others at 0.
+    """
+    for r, v in V.items():
+        lo, hi = A if r == u else B if r == w else (Z, Z)
+        if not fits(v * t + lo, v * t + hi, d):
+            return False
+    return True
+
+
+def c23_grid(top):
+    """Theorem 5.11 and Corollary 5.12: the exact failure set of all times r/q, for all real a, b.
+
+    A runner at c/q + a is within less than 1/q of the origin exactly for a in the open arc (-c-1, -c+1)/q.  So
+    failure is constant on the 2q cells consisting of the points j/q (index 2j) and the open arcs between them
+    (index 2j + 1).  Only the integers r at which no stationary runner is at the origin matter.
+    """
+    cells = 0
+    empty = []
+    for q in range(4, top + 1, 2):
+        D = 2 * q
+        full = (1 << D) - 1
+        near = [sum(1 << ((2 * c + i) % D) for i in (-1, 0, 1)) for c in range(q)]
+        want = {}
+        for _, u, w, ca, cb in exceptional(q):
+            for x, y, cx, cy in ((u, w, ca, cb), (w, u, cb, ca)):
+                for i in (-1, 0, 1):
+                    key = (x, y, (2 * cx + i) % D)
+                    want[key] = want.get(key, 0) | near[cy % q]
+        if not want:
+            empty.append(q)
+        zero = [frozenset(v for v in range(1, q) if r * v % q == 0) for r in range(q)]
+        for u, w in combinations(range(1, q), 2):
+            images = {(-u * r % q, -w * r % q) for r in range(q) if zero[r] <= {u, w}}
+            rows = {i: full for i in range(D)}
+            for x, y in images:
+                bad = {}
+                for i, m in rows.items():
+                    if not near[x] >> i & 1:
+                        m &= near[y]
+                    if m:
+                        bad[i] = m
+                rows = bad
+            for i in range(D):
+                check(rows.get(i, 0) == want.get((u, w, i), 0), ("failure set of the times r/q", q, u, w, i))
+            cells += D * D
+    check(empty == [q for q in range(4, top + 1, 2) if q % 12 in (2, 10)], "no exceptional data iff q = 2, 10 mod 12")
+    return "%d cell pairs, even q = 4..%d" % (cells, top)
+
+
+def c24_controls():
+    """Proposition 5.13(b), (c), the example after Theorem 5.14 on estimate (R), and a sign control for (E4)."""
+    start = {2: H, 4: H}
+    for r in range(8):
+        check(any((F(v * r, 8) + start.get(v, Z)) % 1 == 0 for v in range(1, 8)), ("[7] at r/8", r))
+    row = [dist(v * F(25, 48) + start.get(v, Z)) for v in range(1, 8)]
+    check(row == [F(x, 48) for x in (23, 22, 21, 20, 19, 6, 17)] and min(row) == F(1, 8), "[7] at 25/48")
+    check(dist(F(1, 4) - F(1, 6)) < F(1, 6), "starts 1/4 are of type (E3) for q = 6")
+    quarter = {1: F(1, 4), 5: F(1, 4)}
+    check([F(j, 12) + quarter.get(j, Z) for j in range(1, 6)] == [F(x, 12) for x in (4, 2, 3, 4, 8)], "phases at 1/12")
+    for j in range(1, 6):
+        for n in (0, 1):
+            check(dist(F(j + 6 * n, 12) + quarter.get(j, Z)) >= F(1, 6), ("uniform time 1/12", j, n))
+    for V in ((1, 2, 3, 4, 5), (7, 8, 9, 10, 11), (601, 62, 27, 1204, 5)):
+        al = [quarter.get(v % 6, Z) for v in V]
+        check(all(any(dist(F(v * r, 6) + a) < F(1, 6) for v, a in zip(V, al)) for r in range(6)), ("grid fails", V))
+        check(all(dist(F(v, 12) + a) >= F(1, 6) for v, a in zip(V, al)), ("1/12 succeeds", V))
+    start = {4: F(2, 5), 6: H}
+    check(dist(F(4, 6) + start[4]) == F(1, 15) < F(1, 8), "(R) does not apply to displaced runners")
+    row = [dist(F(-v, 6) + start.get(v, Z)) for v in range(1, 8)]
+    check(row[3] == F(4, 15) and min(row) == F(1, 6), "the time -1/6")
+    n = 0
+    for q in range(6, 98, 6):
+        for typ, u, w, ca, cb in exceptional(q):
+            if typ != "E4":
+                continue
+
+            def works(r, c):
+                return all((v * r + (ca if v == u else c if v == w else 0)) % q != 0 for v in range(1, q))
+
+            check(not any(works(r, cb) for r in range(q)), ("(E4) at its centre", q, u, w))
+            check(works(1, -cb) or works(-1, -cb), ("(E4) with one sign reversed is not exceptional", q, u, w))
+            n += 1
+    return "[7], q = 6, estimate (R), %d (E4) sign controls" % n
+
+
+def c25_consecutive(top, large):
+    """Theorem 5.14, odd k >= 7: the time chosen in the proof works on the whole closed exceptional rectangle."""
+    n = {"E1": 0, "E2": 0, "E3": 0, "E4": 0}
+    for q in list(range(8, top + 1, 2)) + list(large):
+        d = F(1, q)
+        V = {r: r for r in range(1, q)}
+        for typ, u, w, ca, cb in exceptional(q):
+            A, B = ((ca - 1) * d, (ca + 1) * d), ((cb - 1) * d, (cb + 1) * d)
+            sa, sb = (1 if ca > 0 else -1), (1 if cb > 0 else -1)
+            if typ == "E1" and 4 * w == 3 * q:
+                parts = [(F(1, w), (H, A[1])), (F(-1, w), (A[0], H))]
+            elif typ == "E1":
+                parts = [(F(4, q) + F(4, 3 * q * q), A)]
+            elif typ in ("E2", "E3"):
+                parts = [(F(sa, w), A)]
+            elif 6 * w == 5 * q:
+                parts = [(F(sb, w), A)]          # b is close to rho/6
+            elif 3 * u == 2 * q:
+                parts = [(F(sa, u), A)]          # a is close to -rho/3
+            else:
+                parts = [(F(6, q) + F(2 * sb, q * q), A)]   # b is close to -rho/6
+            for t, A1 in parts:
+                check(rectangle_ok(V, u, w, A1, B, t, d), ("exceptional rectangle on [k]", q, typ, u, w))
+            n[typ] += 1
+    return "%d rectangles, even q up to %d" % (sum(n.values()), max(large))
+
+
+def c26_spread(top):
+    """Proposition 5.15 on sample systems, with whole closed rectangles, and the example after it."""
+    n = systems = 0
+    for q in range(14, top + 1, 2):
+        special = [r for r in range(1, q) if 4 * r % q == 0 or 6 * r % q == 0]
+        lifts = []
+        for off in (-1, 0, 1):          # max V close to 3 min V
+            V = {r: q + r for r in range(1, q)}
+            V[3 + off] = 3 * (q + 1) + off
+            lifts.append(V)
+        for base in (q, (10 ** 10 + 7) * q):
+            for i in special:           # the least special speed is z0; the others are as large as allowed, or small
+                z0 = base + i
+                V = {r: (z0 + (r - z0) % q if r in special else r) for r in range(1, q)}
+                if 3 * i % q not in (0, i):
+                    V[3 * i % q] = 3 * z0
+                lifts.append(V)
+                lifts.append({r: (z0 if r == i else 3 * z0 - (3 * z0 - r) % q) for r in range(1, q)})
+        for V in lifts:
+            top_speed = max(V.values())
+            check(all(v > 0 and v % q == r for r, v in V.items()), ("complete system", q))
+            check(all(top_speed <= 3 * V[r] for r in special), ("spread condition", q))
+            systems += 1
+            for typ, u, w, ca, cb in exceptional(q):
+                m = 4 if typ in ("E1", "E2") else 6
+                z = min(v for r, v in V.items() if r not in (u, w) and m * r % q == 0)
+                A, B = (F(ca - 1, q), F(ca + 1, q)), (F(cb - 1, q), F(cb + 1, q))
+                for s in ((1, -1) if typ == "E1" else (1 if cb > 0 else -1,)):
+                    check(rectangle_ok(V, u, w, A, B, F(m, q) + F(s, q * z), F(1, q)), ("spread", q, typ, u, w))
+                    n += 1
+    V = {r: 18 + r for r in range(1, 18)}
+    V[3], V[6] = 57, 42
+    al = {3: F(1, 6), 15: F(1, 6)}
+    check(max(V.values()) == 57 == 3 * min(V.values()) and V[15] == 33, "the example for q = 18")
+    check(min(v for r, v in V.items() if r not in al and 6 * r % 18 == 0) == 27, "z = 27")
+    plus, minus = F(6, 18) + F(1, 18 * 27), F(6, 18) - F(1, 18 * 27)
+    check(all(dist(v * plus + al.get(r, Z)) >= F(1, 18) for r, v in V.items()), "the sign tau = sigma works")
+    check(dist(57 * minus + F(1, 6)) == F(4, 81) < F(1, 18), "the other sign fails")
+    return "%d rectangles on %d systems, even q = 14..%d" % (n, systems, top)
+
+
+def c27_lifts(k, N, expected):
+    """Theorem 5.16: every exceptional closed rectangle on every complete system of nonzero residues in [1, N].
+
+    Each rectangle is divided into h x h closed squares, h = 1, 2, 4, 8, and one time i/(120 q) is sought for each
+    square.  Bit i of a mask says that a runner is at distance >= 1/q at time i/(120 q), for all starts in a side.
+    """
+    q = k + 1
+    M = 120
+    D = q * M
+    memo = {}
+
+    def mask(v, lo, width, h):
+        """Starts in [lo, lo + width]/(q h); positions are computed in units of 1/(D h)."""
+        key = (v, lo, width, h)
+        if key not in memo:
+            memo[key] = sum(1 << i for i in range(D)
+                            if M * h <= (i * v * h + lo * M) % (D * h) <= (D - M) * h - width * M)
+        return memo[key]
+
+    def side(v, c, h):
+        return [mask(v, lo, 2, h) for lo in range((c - 1) * h, (c + 1) * h, 2)]
+
+    counts = {}
+    left = []
+    for typ, u, w, ca, cb in exceptional(q):
+        if ca < 0:
+            continue                    # equivalent under t -> -t
+        for sp in product(*(range(r, N + 1, q) for r in range(1, q))):
+            good = -1
+            for r, v in enumerate(sp, 1):
+                if r not in (u, w):
+                    good &= mask(v, 0, 0, 1)
+            for h in (1, 2, 4, 8):
+                X, Y = side(sp[u - 1], ca, h), side(sp[w - 1], cb, h)
+                if all(good & x & y for x in X for y in Y):
+                    counts[h] = counts.get(h, 0) + 1
+                    break
+            else:
+                m = min(sp)
+                check(q == 6 and typ == "E3" and ca == cb == 1 and sorted(sp) == [m * i for i in range(1, 6)] and
+                      {sp[u - 1], sp[w - 1]} == {m, 5 * m}, ("rectangle without certificate", sp, typ))
+                left.append(m)
+    check(counts == expected and sorted(left) == ([1, 5, 7] if k == 5 else []), ("subdivision counts", counts, left))
+    return sum(counts.values()) + len(left)
+
+
+def c27_polygons():
+    """The last part of the proof of Theorem 5.16: V = [5], runners 1, 5 started at 0 <= a, b <= 1/3.
+
+    On each polygon all positions are affine in (a, b), so their extreme values are taken at the vertices.
+    """
+    e = F(1, 12)
+    cases = (
+        (((e, Z), (4 * e, Z), (4 * e, 4 * e), (e, 4 * e)), lambda a, b: e),
+        (((Z, e), (4 * e, e), (4 * e, 4 * e), (Z, 4 * e)), lambda a, b: 5 * e),
+        (((Z, Z), (e, Z), (e, e), (e / 5, e)), lambda a, b: 2 * e - a),
+        (((Z, Z), (Z, e), (e / 5, e)), lambda a, b: -2 * e - a),
+    )
+    for vertices, clock in cases:
+        for v in range(1, 6):
+            ys = [v * clock(a, b) + (a if v == 1 else b if v == 5 else 0) for a, b in vertices]
+            check(fits(min(ys), max(ys), F(1, 6)), ("polygon", v, vertices))
+    # the four polygons cover the square: every point of a fine grid lies in one of the four regions of the proof
+    for i in range(121):
+        for j in range(121):
+            a, b = F(i, 360), F(j, 360)
+            check(a >= e or b >= e or (a <= e and b <= e and (b <= 5 * a or (b >= 5 * a and a <= F(1, 60)))),
+                  ("regions", a, b))
+
+
+def c27_all():
+    n5 = c27_lifts(5, 53, {1: 295211, 2: 25, 4: 3, 8: 3})
+    c27_polygons()
+    n7 = c27_lifts(7, 31, {1: 49081, 2: 71})
+    check((n5, n7) == (5 * 9 ** 5, 3 * 4 ** 7) == (295245, 49152), "numbers of rectangles")
+    return n5, n7
+
+
+def c28_classes():
+    """Proposition 2.10: residue tests for (a), (b), the coset count for (c), and direct checks on small sets."""
+    for q in range(2, 403, 4):
+        for r in range(1, q):
+            for v in (r, r + 7 * q):
+                for a in (Z, H):
+                    n = sum(dist(v * t + a) >= F(1, q) for t in (F(1, q), F(1, q) + H))
+                    check(n == (1 if 2 * r == q else 2), ("class (a)", q, v, a))
+    for v in range(1, 121):
+        for a in (Z, H):
+            if v % 6:
+                n = sum(dist(v * t + a) >= F(1, 6) for t in (F(1, 3), F(5, 6)))
+                check(n == (1 if v % 3 == 0 else 2), ("class (b)", v, a))
+    # (c): the times t0 + j/p spoiled by one outside runner, for every residue of its speed and every real position at
+    # t0.  The set changes only when the position passes a multiple of 1/(6p); odd multiples of 1/(12p) lie between.
+    primes = [p for p in range(3, 32) if all(p % x for x in range(2, p))]
+    for p in primes:
+        D = 12 * p
+        spoiled = set()
+        for v in range(1, p):
+            for x in range(D):
+                bits = sum(1 << j for j in range(p) if not 2 * p <= (x + 12 * v * j) % D <= 10 * p)
+                check(bin(bits).count("1") <= (p + 2) // 3, ("points of a coset in an open third", p, v, x))
+                spoiled.add(bits)
+        check(all(x | y != (1 << p) - 1 for x in spoiled for y in spoiled), ("two outside runners", p))
+    check(sum(dist(F(1, 6) + F(j, 3)) <= F(1, 6) for j in range(3)) == 2, "a closed third can contain two points")
+    # direct checks with half-integer starts and with arbitrary rational starts
+    n = 0
+    for V in combinations(range(1, 17), 5):
+        a_ok = all(v % 6 for v in V) and sum(v % 6 == 3 for v in V) <= 1
+        b_ok = all(v % 6 for v in V) and sum(v % 3 == 0 for v in V) <= 1
+        check(a_ok == b_ok, ("for k = 5 the classes (a) and (b) coincide", V))
+        if a_ok:
+            check(not failing_half_classes(V, half_masks(V, 6)), ("classes (a), (b)", V))
+            n += 1
+    rng = Lcg(48)
+    m = 0
+    while m < 60:
+        V = rng.subset(16, 5)
+        if not any(sum(v % p == 0 for v in V) == 3 for p in (3, 5)):
+            continue
+        den = 2 + rng.below(16)
+        check(exact_L(V, [F(rng.below(den), den) for _ in V]) >= F(1, 6), ("class (c)", V))
+        m += 1
+    check(exact_L([1, 2, 3, 4, 5], [F(x, 17) for x in (0, 8, 9, 7, 2)]) == F(11, 68) < F(1, 6), "no such bound on [5]")
+    return "%d five-element sets with all half-integer starts, %d primes, %d seeded starts for (c)" % (n, len(primes), m)
+
+
 def main(argv):
     unknown = [x for x in argv if x != "--full"]
     if unknown:
@@ -1207,11 +1635,14 @@ def main(argv):
               file=sys.stderr)
         return 2
     full = "--full" in argv
-    t0 = time.monotonic()
+    t0 = time.monotonic_ns()
+
+    def seconds():
+        return (time.monotonic_ns() - t0) // 10 ** 9
 
     def run(tag, text, fn, *args):
         res = fn(*args)
-        print("[%s] %s: %s -- PASS (%d s)" % (tag, text, res, int(time.monotonic() - t0)), flush=True)
+        print("[%s] %s: %s -- PASS (%d s)" % (tag, text, res, seconds()), flush=True)
 
     run("C01", "exact engine vs grid, L([k]), gauge (cases)", c01_engines)
     run("C02", "coset dictionary (half-integer shifts, gauge-of-cube points)", c02_dictionary)
@@ -1233,7 +1664,16 @@ def main(argv):
     run("C18", "defect ledger of 14 witnesses", c18_ledger)
     run("C19", "signed criterion of Yi-Gill-Kim-Bu at the starts of the paper", c19_signed)
     run("C20", "reflection symmetry forces half-integer starts", c20_reflection)
-    print("VERIFY_PAPER OK (%s mode, %d s)" % ("full" if full else "default", int(time.monotonic() - t0)))
+    run("C21", "half-integer starts on [k]: forced values and coverage", c21_forced, 512,
+        [2 ** i for i in range(10, 17)] + [780, 2328, 6096, 12288, 40960, 65535, 65538, 65540])
+    run("C22", "one runner moved from a half-integer start on [k]", c22_one_free, 11)
+    run("C23", "times r/q and the exceptional pairs (E1)-(E4)", c23_grid, 64)
+    run("C24", "scope of the grid obstruction and controls", c24_controls)
+    run("C25", "defect two on [k], k >= 7 odd", c25_consecutive, 192, (256, 384, 512))
+    run("C26", "defect two on residue systems of bounded spread", c26_spread, 96)
+    run("C27", "bounded lifts, all exceptional rectangles for (k,N) = (5,53), (7,31)", c27_all)
+    run("C28", "three classes of arbitrary speeds", c28_classes)
+    print("VERIFY_PAPER OK (%s mode, %d s)" % ("full" if full else "default", seconds()))
     return 0
 
 

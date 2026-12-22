@@ -1,0 +1,26 @@
+{
+  "wave_id": "wave50_audit_opus",
+  "base_commit": "1b7a178d13410a979d1fc69bc22875cd33802ce0",
+  "audited_wave": "wave50_astra",
+  "claim_ids": [
+    "THM_W50A_FOUR",
+    "THM_W50A_FIVE",
+    "THM_W50A_SIX",
+    "THM_W50A_WINDOW",
+    "THM_W50A_BOUND",
+    "THM_W50A_DECIDE",
+    "OPEN_W50A_GROWTH",
+    "INPUT_FIVE_SPEEDS",
+    "THM_W50A_BOUND_DIRECT"
+  ],
+  "object_ids": [
+    "OBJ_W50A_ORDER"
+  ],
+  "files": {
+    "blueprint.md": "26ce0b54b36f680a55a538d892956ee0a844f74d76aaffc9bf92436e89af575f",
+    "verify.py": "5dfccddb876c2357b3dd92c1a847b39056e3d9588ff5feca6f650d3019cbe6a4",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "delta_claims.jsonl": "96f86cf4656ee44e86975dc1a4bc394c142fb96b8e7e1d8dbb7f93577f11a571",
+    "delta_objects.yaml": "63f24bd2f8448da5536b1f3ffd2b275a3ef5a450e9ee257c021fe10734ae5c86"
+  }
+}

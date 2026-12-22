@@ -1,0 +1,27 @@
+{
+  "wave_id": "wave50_opus",
+  "base_commit": "f0b26af777c6ecf874c8c5b620e8175220c8ca49",
+  "claim_ids": [
+    "THM_W50O_GAP",
+    "THM_W50O_LOWER",
+    "THM_W50O_FOUR",
+    "BARRIER_W50O_CONSECUTIVE",
+    "OPEN_W50O_GROWTH",
+    "OPEN_W50O_FOURTAIL"
+  ],
+  "object_ids": [
+    "OBJ_W50O_TAU"
+  ],
+  "example_ids": [
+    "EX_W50O_FOUR",
+    "EX_W50O_FIVE",
+    "EX_W50O_NINE"
+  ],
+  "files": {
+    "blueprint.md": "e005d8d6e45f9a01295aa55e8017b023c145122ce464a79056bf2b0c3d81d1ed",
+    "verify.py": "9c609ff8522625e0999fcfdff7f78a5123af864d37ebefcaeeb9e60b6c0dc9d2",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "delta_claims.jsonl": "4df891c41c849d7e25e6cd9f3544cef0b6cbcce6876f0375109c006e7ba8e715",
+    "delta_objects.yaml": "afea6360b6b02382f6faac5a45fbfb7f3305b45e15e494c0e9e72a7c70a30760"
+  }
+}

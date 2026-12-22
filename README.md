@@ -16,13 +16,28 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 - [`STATE.md`](STATE.md) — Honest <=5-page state of the project (Lean checks, transitive dependency caveats, and literature baselines).
 - [`native/Lean-claims.md`](native/Lean-claims.md) & [`native/reproduce_all.py`](native/reproduce_all.py) — Full 21-package Lean verification map and single master reproducibility runner (`--fast`, `--manifests-only`, `--wave`, `--from-scratch`).
-- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 104 folders through `wave51_integrity/`.
+- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 108 folders through `wave51_integrity/`.
 - [`native/PROTOCOL.md`](native/PROTOCOL.md) — Research workflow, review criteria and extended test instructions.
 - [`native/objects.yaml`](native/objects.yaml) — Canonical mathematical objects, new proto-definitions, and killer counterexamples (JSON-compatible YAML).
 - [`native/claims.jsonl`](native/claims.jsonl) — Machine-readable Implication & Obstruction DAG.
 - [`native/blueprints/`](native/blueprints/) — Compact numbered proof blueprints for new claims.
 - [`FRONTIER_INDEX.md`](FRONTIER_INDEX.md) — Concise human-readable narrative overview.
 - [`CATALOG.md`](CATALOG.md) — Full historical catalog of all 731 archived preprint directories (721 legacy directories organized under [`archive/legacy/`](archive/legacy/), every existing link preserved).
+
+## Latest results
+
+[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 947 claims and 564 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
+
+Transitive assurance is `unconditional=695`, `conditional=117`, `conditional_audited=75`, `invalid=0`.
+
+**Wave 50 · Rifford’s first-lap problem.** Let $`S_k`$ be the supremum of the first time all runners reach distance $`1/(k+1)`$ or more from the origin, measured in laps of the slowest runner.
+
+- **Four speeds.** The supremum $`S_4=31/45`$ is unattained. The strict bound for real speeds in `THM_W50A_FOUR` resolves `OPEN_W50O_FOURTAIL`.
+- **Lower bounds.** $`S_5\ge 95/66`$, with equality for the supremum restricted to speed ratios below 16 (`THM_W50A_FIVE`). An explicit nine-speed set gives $`S_9\ge 5050/3077`$ (`THM_W50O_LOWER`).
+- **Six speeds.** Both $`S_6<2^{34695}`$ (`THM_W50A_BOUND`) and $`S_6\le 2^{1320}`$ (`THM_W50A_BOUND_DIRECT`) are unconditional in the graph. The sharper argument uses the published five-speed theorem.
+- **General case.** `THM_W50A_DECIDE` decides finiteness for each fixed $`k\ge 2`$. `THM_W50O_GAP` gives a residue test for earliest possible arrival and an upper bound for separated speeds. Fixed additive perturbations of dilated consecutive speeds eventually arrive in less than one lap (`BARRIER_W50O_CONSECUTIVE`). Growth with $`k`$ remains open.
+
+**Wave 51 · Integrity.** A 12-speed example gives $`k\bar L=6409391227/19884636200<32/99`$, refuting the proposed mean-window infimum (`FALSE_W51_MEAN_32_99`). Ten restored dependencies on six cards changed assurance. Validation now checks stated proof inputs against `depends_on`. The AST checker rejects inexact math and requires a visible `Fraction` operand for division in replays from Wave 51 onward.
 
 ## Best Current Verified & Audited Bounds
 
@@ -71,13 +86,13 @@ The baseline 2% Lean 4.34.0 verification guide remains in [`CATALOG.md`](CATALOG
 | Preprint | Verification |
 | --- | --- |
 | [The Sharp Phase Diagram of Random Lonely Runners](paper/phase-diagram/paper.pdf) | Exact finite checks and rational bounds for the survival product |
-| [Quasirandomness, Sidon and $`B_h`$ Sets, and Short Relations in the Lonely Runner Conjecture](paper/sidon-triples/paper.pdf) | Exact checks of Singer, Bose and Ruzsa examples |
-| [Half-Integer Shifts and Collision Defects in the Shifted Lonely Runner Conjecture](paper/defect-shifts/paper.pdf) | C01–C20, including exhaustive finite searches and reflection tests |
+| [Quasirandomness, Sidon and $`B_h`$ Sets, and Short Relations in the Lonely Runner Conjecture](paper/sidon-triples/paper.pdf) | v3 · Poisson avoidance for short sums, Sidon translates and a triples criterion. Exact checks include Singer, Bose and Ruzsa families. |
+| [Half-Integer Shifts and Collision Defects in the Shifted Lonely Runner Conjecture](paper/defect-shifts/paper.pdf) | v3 · Half-integer starts on consecutive speeds for every size and defect-at-most-two certificates on finite boxes. C01–C28 pass in both modes. |
 | [A 5.5 percent gain in the Lonely Runner problem](gain55-preprint/gain55.pdf) | Lean 4 verification of the universal bound |
 
 These AI-assisted papers await independent human review. `AUDITED` denotes an AI cross-audit. The finite checks leave the asymptotic proofs for human refereeing.
 
-Palomar has registered gain55 as [PALOMAR-2026-12-21-000093](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000093&version=1) alongside rank-three (`PALOMAR-2026-12-19-000264`). `defect-shifts` was submitted to Palomar (`a8muobu1oo4l`). `uniform-count` passed mechanical verification and automated review with zero blocking issues.
+**Palomar.** Registered entries are `rank-three` ([PALOMAR-2026-12-19-000264](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000264&version=1)), `gain55` ([PALOMAR-2026-12-21-000093](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000093&version=1)) and `uniform-count` ([PALOMAR-2026-12-22-000003](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000003&version=1)). The `defect-shifts` submission (`a8muobu1oo4l`) is `awaiting-review`.
 
 ## Credit and License
 

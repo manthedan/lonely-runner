@@ -1,12 +1,12 @@
 # Half-Integer Shifts and Collision Defects in the Shifted Lonely Runner Conjecture
 
-Daniel Dubats — 21 December 2026 (version 2)
+Daniel Dubats — 21 December 2026 (version 3)
 
-**Abstract.** For $`k`$ runners with distinct positive integer speeds $`v_1,\dots,v_k`$ and starting positions $`\alpha_1,\dots,\alpha_k`$ on the unit circle, let $`L(V;\alpha)=\max_t\min_i\|v_it+\alpha_i\|`$. The Lonely Runner Conjecture asserts $`L(V;0)\ge 1/(k+1)`$. Its shifted form, with arbitrary $`\alpha`$, is now known to be false, with counterexamples already for $`k=5`$. We study what lies between the two statements. First, we restrict the starts to the $`2`$-torsion points $`\alpha\in\{0,\tfrac12\}^k`$, which are exactly the starts that keep the reflection symmetry $`t\mapsto -t`$. The bound $`1/(k+1)`$ survives on $`\{1,\dots,k\}`$ for $`k\equiv 1\pmod 4`$ and for all $`k\le 20`$, but it fails at $`k=6`$: on $`\{1,2,3,4,6,9\}`$, with the runners $`2,3,4,6`$ started at $`\tfrac12`$, the value is $`\tfrac3{22}<\tfrac17`$. Second, we grade starts by their *collision defect*, the number of runners missing from the largest simultaneous collision. Defect $`0`$ is the original conjecture. We prove a fold inequality which reduces defect $`1`$ to starts with a single runner at $`\tfrac12`$, and we show that the analogous statement for defect $`2`$ is false. We prove that the origin minimises a zero-scale collision count among all starts, by a compression lemma for cosets of cyclic groups that fails in the Klein four-group. We prove the bound for defect $`1`$ and, when $`k`$ is even, for defect $`2`$ on all speed sets that represent every nonzero residue class modulo $`k+1`$ exactly once, give an exact finite decision procedure for two moving starts, and report exhaustive computations through $`k=10`$. All fourteen explicit shifted counterexamples that we examine have defect between $`3`$ and $`5`$. Finally we apply to these starts a criterion of Yi, Gill, Kim and Bu (arXiv:2610.40694v3, Theorem 1.18 and Remark 17.2): for $`k\ge 9`$, any start with $`L(V;\alpha)\le 1/(k+1)`$ forces a nonzero relation $`\sum e_iv_i=0`$ with $`e\in\{-1,0,1\}^k`$ of negative phase weight, and for half-integer starts this is a relation with an odd number of terms outside the set of runners started at $`\tfrac12`$. The criterion is theirs. New here are its phase data at our half-integer failures, an explicit start on $`\{1,\dots,9\}`$ showing that it is necessary and not sufficient, and the linearity of the phase data along coordinate circles through half-integer starts.
+**Abstract.** For $`k`$ runners with distinct positive integer speeds $`v_1,\dots,v_k`$ and starting positions $`\alpha_1,\dots,\alpha_k`$ on the unit circle, let $`L(V;\alpha)=\max_t\min_i\|v_it+\alpha_i\|`$. The Lonely Runner Conjecture asserts $`L(V;0)\ge 1/(k+1)`$. Its shifted form, with arbitrary $`\alpha`$, is now known to be false, with counterexamples already for $`k=5`$. We study what lies between the two statements. First, we restrict the starts to the $`2`$-torsion points $`\alpha\in\{0,\tfrac12\}^k`$, which are exactly the starts that keep the reflection symmetry $`t\mapsto -t`$. We prove that on the consecutive speeds $`\{1,\dots,k\}`$ the bound $`1/(k+1)`$ holds for all of these starts and for every $`k`$, and that for $`k\ge 3`$ it still holds after one runner is moved to an arbitrary position. For general speeds it fails at $`k=6`$: on $`\{1,2,3,4,6,9\}`$, with the runners $`2,3,4,6`$ started at $`\tfrac12`$, the value is $`\tfrac3{22}<\tfrac17`$. Second, we grade starts by their *collision defect*, the number of runners missing from the largest simultaneous collision. Defect $`0`$ is the original conjecture. We prove a fold inequality which reduces defect $`1`$ to starts with a single runner at $`\tfrac12`$, and we show that the analogous statement for defect $`2`$ is false. We prove that the origin minimises a zero-scale collision count among all starts, by a compression lemma for cosets of cyclic groups that fails in the Klein four-group. On $`\{1,\dots,k\}`$ with $`k\ge 5`$ we prove the sharp bound $`1/(k+1)`$ for every start of defect at most $`2`$. On all speed sets that represent every nonzero residue class modulo $`k+1`$ exactly once we prove the bound for defect $`1`$ and, when $`k`$ is even or $`k\equiv 1,9\pmod{12}`$, for defect $`2`$. For every odd $`k`$ we determine exactly the pairs of displaced runners on such sets that defeat all times in $`\tfrac1{k+1}\mathbb{Z}`$. We also give an exact finite decision procedure for two moving starts, and report exhaustive computations through $`k=10`$. All fourteen explicit shifted counterexamples that we examine have defect between $`3`$ and $`5`$. Finally we apply to these starts a criterion of Yi, Gill, Kim and Bu (arXiv:2610.40694v3, Theorem 1.18 and Remark 17.2): for $`k\ge 9`$, any start with $`L(V;\alpha)\le 1/(k+1)`$ forces a nonzero relation $`\sum e_iv_i=0`$ with $`e\in\{-1,0,1\}^k`$ of negative phase weight, and for half-integer starts this is a relation with an odd number of terms outside the set of runners started at $`\tfrac12`$. The criterion is theirs. New here are its phase data at our half-integer failures, an explicit start on $`\{1,\dots,9\}`$ showing that it is necessary and not sufficient, and the linearity of the phase data along coordinate circles through half-integer starts.
 
-**Transparency note.** This manuscript was produced by AI-assisted research and drafting under the direction of the author. The exploration, the proofs, the code and the text were generated by large language models and were directed, selected and assembled by the author. Anthropic language models generated the draft. An OpenAI language model independently reviewed version 1 in a separate session. The present version 2 answers that report. In particular the criterion of Section 6, which version 1 presented as a new theorem, is now attributed to Yi, Gill, Kim and Bu [YGKB26].
+**Transparency note.** This manuscript was produced by AI-assisted research and drafting under the direction of the author. The exploration, the proofs, the code and the text were generated by OpenAI, Anthropic, and Google language models and were directed, selected and assembled by the author. An OpenAI language model independently reviewed version 1 in a separate session, and version 2 answered that report. In particular the criterion of Section 6, which version 1 presented as a new theorem, is attributed to Yi, Gill, Kim and Bu [YGKB26]. Version 3 adds the proof of Theorem 2.6 for every $`k`$, Proposition 2.10, Corollary 3.9 and Subsections 5.5 to 5.8. The numbered statements of version 2 keep their numbers. The added statements were proved in one model session and cross-audited in a separate one. The audit corrected the scope or the proof of three of them (Theorems 5.11 and 5.14 and Proposition 5.13), and the corrected forms are the ones printed here. It also produced Theorem 5.16 and Proposition 5.13(c). A subsequent independent AI review of version 3 examined both results and the rectangle certificates.
 
-In the source repository [Dub26] the underlying claims carry the status label `AUDITED`. This label means that one AI cross-audit pass, by a model session different from the one that wrote the proof, read the proof and accepted it. It does not mean review by a human mathematician. No human referee has read the manuscript yet, and it awaits such review. Every exact finite computation quoted below is reproduced by the companion script `verify_paper.py`, which uses only integer and rational arithmetic. The Appendix maps each statement to a check.
+Table 11 includes audited claims, counterexample records and open questions. An audit records a proof check by a separate AI session. No human referee has read the manuscript yet, and it awaits such review. Every exact finite computation quoted below is reproduced by the companion script `verify_paper.py`, which uses only integer and rational arithmetic. The Appendix maps each statement to a check.
 
 ## 1. Introduction
 
@@ -26,7 +26,7 @@ The Lonely Runner Conjecture of Wills [Wil67] and Cusick [Cus73] asserts that
 L(V)\ge\frac1{k+1} \tag{2}
 ```
 
-for every $`V`$. The value $`1/(k+1)`$ is attained by $`[k]=\{1,2,\dots,k\}`$. The conjecture is known for $`k\le 9`$. See [BGGST98, BHK01, BS08] for $`k\le 6`$, Rosenfeld [Ros25] for $`k=7`$ and Trakulthongchai [Tra25] for $`k=8,9`$. Tao [Tao18] and the survey of Perarnau and Serra [PS25] give general background. For arbitrary $`V`$ the best known lower bounds have the form $`L(V)>(1+c)/(2k)`$ with an absolute constant $`c>0`$, by Hu and Jing [HJ26]. These bounds concern the start $`\alpha=0`$ and are not used below.
+for every $`V`$. The value $`1/(k+1)`$ is attained by $`[k]=\{1,2,\dots,k\}`$. The conjecture is known for $`k\le 9`$. See [BGGST98, BHK01, BS08] for $`k\le 6`$, Rosenfeld [Ros25] for $`k=7`$ and Trakulthongchai [Tra25] for $`k=8,9`$. Tao [Tao18] and the survey of Perarnau and Serra [PS25] give general background. For arbitrary $`V`$ with $`k\ge 2`$, the best known lower bounds have the form $`L(V)>(1+c)/(2k)`$ with an absolute constant $`c>0`$, by Hu and Jing [HJ26]. These bounds concern the start $`\alpha=0`$ and are not used below.
 
 The *shifted* conjecture asks for the same bound with arbitrary starts,
 
@@ -60,13 +60,13 @@ Since each $`C_i(\alpha)`$ is non-empty, $`0\le d(V;\alpha)\le k-1`$. A time tra
 
 **Theorem A (Half-integer starts).**
 
-(i) If all speeds in $`V`$ have the same $`2`$-adic valuation, then $`L_{\mathrm{half}}(V)\ge\tfrac14`$. If $`k\equiv 1\pmod 4`$, then $`L_{\mathrm{half}}([k])=1/(k+1)`$. The last equality also holds for every $`k\le 20`$.
+(i) For every $`k\ge 1`$ we have $`L_{\mathrm{half}}([k])=1/(k+1)`$. Moreover, if $`k\ge 3`$, then $`L([k];\beta+ae_j)\ge 1/(k+1)`$ for every half-integer start $`\beta`$, every runner $`j`$ with unit vector $`e_j`$, and every $`a\in\mathbb{T}`$. If all speeds of a set $`V`$ have the same $`2`$-adic valuation, then $`L_{\mathrm{half}}(V)\ge\tfrac14`$.
 
 (ii) For $`V=\{1,2,3,4,6,9\}`$ and $`B=\{2,3,4,6\}`$ we have $`L(V;\beta_B)=\tfrac3{22}<\tfrac17`$, while $`L(V)=\tfrac15`$. So $`L_{\mathrm{half}}(V)\ge 1/(k+1)`$ fails at $`k=6`$.
 
 (iii) Among the $`6`$-element sets $`V\subseteq\{1,\dots,26\}`$ with $`\gcd(V)=1`$, exactly five have $`L_{\mathrm{half}}(V)<\tfrac17`$. For each of them the value is $`\tfrac3{22}`$, attained on a single gauge class of half-integer starts. No set with $`\gcd(V)=1`$ fails for $`k=5`$ in $`\{1,\dots,36\}`$ or for $`k=7`$ in $`\{1,\dots,18\}`$. For $`k=8`$ exactly three subsets of $`\{1,\dots,16\}`$ fail.
 
-For $`k\le 4`$ there is no failure at all, by [ACS26]. So $`k=6`$ is the smallest number of speeds for which a failure is known, and $`k=5`$ is the only smaller case left open (Problem 7.3).
+The first equality of (i) was proved for $`k\equiv 1\pmod 4`$ in version 2 and posed there as a problem for the other $`k`$. The proof in Section 2 is elementary and constructive: it lists at most $`\max(6,2\log_2(k+1))`$ times, one of which works for any given half-integer start. For $`k\le 4`$ there is no failure at all, on any set, by [ACS26]. So $`k=6`$ is the smallest number of speeds for which a failure is known, and $`k=5`$ is the only smaller case left open (Problem 7.3).
 
 **Theorem B (One-defect fold).** Let $`\beta\in\{0,\tfrac12\}^k`$, let $`j`$ be an index, and let $`e_j`$ be the $`j`$-th unit vector. For every $`a\in\mathbb{T}`$,
 
@@ -89,15 +89,15 @@ k_{\mathrm{eff}}(V;\alpha)\ \ge\ k_{\mathrm{eff}}(V;0)\qquad\text{for every }\al
 
 The proof rests on the inequality $`|\bigcup_i(x_i+H_i)|\ge|\bigcup_iH_i|`$ for cosets of subgroups $`H_i`$ of a cyclic group. This inequality is false in the Klein four-group. On the five sets of Theorem A(iii) the resulting bound at the origin is at most $`\tfrac3{22}`$, so it does not reach $`\tfrac17`$.
 
-**Theorem D (Defect one and defect two).** Let $`q=k+1`$ and suppose that the speeds of $`V`$ are pairwise distinct and nonzero modulo $`q`$.
+**Theorem D (Defect one and defect two).** Let $`q=k+1`$.
 
-(i) If $`k\ge 5`$, then $`L(V;\alpha)\ge 1/q`$ for every start of defect at most $`1`$.
+(i) For every $`k\ge 5`$, every start $`\alpha`$ of defect at most $`2`$ on $`[k]`$ satisfies $`L([k];\alpha)\ge 1/q`$.
 
-(ii) If $`k\ge 6`$ is even, then $`L(V;\alpha)\ge 1/q`$ for every start of defect at most $`2`$.
+(ii) Suppose that the speeds of $`V`$ are pairwise distinct and nonzero modulo $`q`$. If $`k\ge 5`$, then $`L(V;\alpha)\ge 1/q`$ for every start of defect at most $`1`$. If $`k\ge 6`$ is even, or if $`k\ge 9`$ and $`k\equiv 1`$ or $`9\pmod{12}`$, then $`L(V;\alpha)\ge 1/q`$ for every start of defect at most $`2`$.
 
-Both bounds are attained on $`[k]`$. Moreover, for arbitrary $`V`$ with $`k\ge 3`$ and two prescribed moving runners there is an exact finite procedure which decides whether some real shifts of these two runners give $`L<1/q`$ (Theorem 5.6). For $`k=2`$ both runners move, and the bound is the shifted conjecture for two runners, which is known [ACS26]. With it we find that no start of defect at most $`2`$ is below $`1/(k+1)`$ for any $`k`$-element subset of $`\{1,\dots,16\}`$ when $`5\le k\le 8`$, or of $`\{1,\dots,14\}`$ when $`k=9,10`$.
+These bounds are attained on $`[k]`$ at $`\alpha=0`$. For the remaining odd $`k`$ and $`V`$ as in (ii), two displaced runners defeat every time $`r/q`$ with $`r\in\mathbb{Z}`$ if and only if they belong to one of four explicit families (Theorem 5.11). Moreover, for arbitrary $`V`$ with $`k\ge 3`$ and two prescribed moving runners there is an exact finite procedure which decides whether some real shifts of these two runners give $`L<1/q`$ (Theorem 5.6). For $`k=2`$ both runners move, and the bound is the shifted conjecture for two runners, which is known [ACS26]. With it we find that no start of defect at most $`2`$ is below $`1/(k+1)`$ for any $`k`$-element subset of $`\{1,\dots,16\}`$ when $`5\le k\le 8`$, or of $`\{1,\dots,14\}`$ when $`k=9,10`$.
 
-Theorems A to D are the results of this paper. Section 6 adds an application of a theorem of Yi, Gill, Kim and Bu [YGKB26] to the starts studied here. It is described in Section 1.3 and contains no new criterion.
+By (i), a start on $`[k]`$ with $`L<1/(k+1)`$ has defect at least $`3`$. Such starts exist for $`5\le k\le 17`$ [BCS26, Proposition 5.14]. Theorems A to D are the results of this paper. Section 6 adds an application of a theorem of Yi, Gill, Kim and Bu [YGKB26] to the starts studied here. It is described in Section 1.3 and contains no new criterion.
 
 Table 1 summarises what is known for each defect.
 
@@ -110,7 +110,11 @@ Table 1 summarises what is known for each defect.
 | $`d\le 1`$ | proved for residue systems modulo $`k+1`$, $`k\ge 5`$ | Theorem 5.1 |
 | $`d\le 1`$ | holds on all $`k`$-subsets of $`\{1,\dots,20\}`$, $`5\le k\le 10`$ | Theorem 5.8 |
 | $`d\le 2`$ | no fold inequality; the origin can be a saddle | Theorem 3.8 |
+| $`d\le 2`$ | proved for $`[k]`$, every $`k\ge 5`$ | Theorem 5.14 |
 | $`d\le 2`$ | proved for residue systems modulo $`k+1`$, $`k\ge 6`$ even | Theorem 5.1 |
+| $`d\le 2`$ | proved for residue systems modulo $`k+1`$, $`k\ge 9`$, $`k\equiv 1,9\pmod{12}`$ | Corollary 5.12 |
+| $`d\le 2`$ | proved for residue systems modulo $`k+1`$, $`k\ge 13`$ odd, $`\max V\le 3\min V`$ | Proposition 5.15 |
+| $`d\le 2`$ | holds on residue systems in $`\{1,\dots,53\}`$, $`k=5`$, and $`\{1,\dots,31\}`$, $`k=7`$ | Theorem 5.16 |
 | $`d\le 2`$ | holds on all $`k`$-subsets of $`\{1,\dots,16\}`$, $`5\le k\le 8`$, and $`\{1,\dots,14\}`$, $`k=9,10`$ | Theorem 5.8 |
 | $`d=3`$ | fails: $`\{1,2,3,4,7,9\}`$ and $`\{2,3,4,5,6,9\}`$ at $`\tfrac3{22}<\tfrac17`$ | Table 6 |
 | $`d=4,5`$ | fails: twelve further explicit counterexamples | Table 6 |
@@ -119,13 +123,17 @@ Table 1 summarises what is known for each defect.
 
 The failure of (3) at $`k=5`$ is due to [BCS26]. We replay three of their shifts exactly in Table 6, only to record their defects. The contributions of this paper are the following.
 
-(1) The half-integer problem (4), its survival ranges, and its failure at $`k=6`$ with the value $`\tfrac3{22}`$ (Section 2).
+(1) The half-integer problem (4), its complete solution on $`[k]`$ (Theorem 2.6), and its failure at $`k=6`$ with the value $`\tfrac3{22}`$ (Section 2).
 
 (2) The one-defect fold inequality, and the minimality of $`k_{\mathrm{eff}}`$ at the origin by coset compression (Sections 3 and 4).
 
-(3) The defect hierarchy of Table 1. Defect $`1`$ reduces to single half defects. Defect $`2`$ survives on infinitely many residue classes and on every box we could exhaust, although no fold inequality holds. Every explicit counterexample we examine has defect at least $`3`$ (Section 5).
+(3) The defect hierarchy of Table 1. Defect $`1`$ reduces to single half defects. Defect $`2`$ survives on $`[k]`$ for every $`k\ge 5`$, on infinitely many residue classes and on every box we could exhaust, although no fold inequality holds. Every explicit counterexample we examine has defect at least $`3`$ (Section 5).
 
-These three items are the content of Theorems A to D.
+(4) The exact classification of the pairs of displaced runners that defeat all times $`r/(k+1)`$ on a residue system with $`k`$ odd, and exact certificates for whole rectangles of real starts in the exceptional families (Subsections 5.5 to 5.8).
+
+These four items are the content of Theorems A to D and 5.16.
+
+*A statement that is not new.* Proposition 2.10(c), on five speeds of which exactly three are divisible by an odd prime, follows from results of Malikiosis, Santos and Schymura [MSS25] and of Alcántara, Criado and Santos [ACS26]. We include it with a short direct proof because it restricts the open case $`k=5`$, and we claim no priority for it.
 
 *Signed relations: what is not new, and what is.* Short integer relations among the speeds of a counterexample or tight instance were introduced by Beck and Everett [BE26], who bound the size of such a relation and include shifted runners. Yi, Gill, Kim and Bu [YGKB26] sharpened this by a Riesz product corrected by cotangents. Their Theorem 1.14 shows that for $`k\ge 9`$ a tight instance or counterexample with $`\alpha=0`$ has a relation with coefficients in $`\{-1,0,1\}`$ and an odd number of terms. Their Theorem 1.18 treats an arbitrary start $`s`$ and thresholds $`\delta_1,\dots,\delta_k`$ with $`\sum_i\tan^2(\pi\delta_i)<1`$: if $`(-1)^{|m|_1}\cos(2\pi m\cdot s)\ge 0`$ for every relation $`m\in\{-1,0,1\}^k`$, then the set of times at which every runner $`i`$ is farther than $`\delta_i`$ from the origin has positive measure. With all $`\delta_i=1/(k+1)`$ and $`k\ge 9`$, the contrapositive is the statement about relations of negative phase weight quoted in the abstract. Their Remark 17.2 specialises the hypothesis to starts in $`(\tfrac12\mathbb{Z})^k`$: it is a parity condition in which the runners started at the antipode do not count. Version 1 of this paper stated these two facts as a new Theorem E and claimed the dependence on the start as its contribution. That claim was wrong. Both facts are in [YGKB26], and we withdraw it.
 
@@ -139,7 +147,7 @@ Section 6 now restates the criterion in our notation, with a short derivation fo
 
 ### 1.4. Conventions
 
-Indices and speeds are used interchangeably when no confusion can arise. For instance $`e_3`$ on $`\{2,3,4\}`$ is the unit vector of the runner of speed $`3`$. Arcs of $`\mathbb{T}`$ are named by their end points in the positive direction. The Lebesgue measure on $`\mathbb{T}`$ is $`\lambda`$, with $`\lambda(\mathbb{T})=1`$. Statements described as computed are finite exact computations. They are listed with their checks in the Appendix. The symbol $`[k]`$ always denotes the set of speeds $`\{1,\dots,k\}`$. Citations carry letter labels, so that no citation can be mistaken for such a set.
+Indices and speeds are used interchangeably when no confusion can arise. For instance $`e_3`$ on $`\{2,3,4\}`$ is the unit vector of the runner of speed $`3`$. Arcs of $`\mathbb{T}`$ are named by their end points in the positive direction. The Lebesgue measure on $`\mathbb{T}`$ is $`\lambda`$, with $`\lambda(\mathbb{T})=1`$. A *complete system of nonzero residues modulo $`q`$* is a set of $`q-1`$ positive integers that represents every nonzero residue class modulo $`q`$ exactly once. Statements described as computed are finite exact computations. They are listed with their checks in the Appendix. The symbol $`[k]`$ always denotes the set of speeds $`\{1,\dots,k\}`$. Citations carry letter labels, so that no citation can be mistaken for such a set.
 
 ## 2. Half-integer starts
 
@@ -217,23 +225,63 @@ Both floors are sharp for $`m=2`$: on $`\{1,3,5,7\}`$ we have $`L(V)=\tfrac12`$ 
 
 ### 2.5. Consecutive speeds
 
-**Theorem 2.6.** If $`k\equiv 1\pmod 4`$, then $`L(V;\beta)\ge 1/(k+1)`$ for every half-integer start $`\beta`$ on $`V=[k]`$, and $`L_{\mathrm{half}}([k])=1/(k+1)`$. By computation, $`L_{\mathrm{half}}([k])=1/(k+1)`$ for all $`2\le k\le 20`$.
+**Theorem 2.6.** Let $`k\ge 1`$. Then $`L([k];\beta)\ge 1/(k+1)`$ for every half-integer start $`\beta`$ on $`[k]`$, and $`L_{\mathrm{half}}([k])=1/(k+1)`$.
 
-*Proof.* Let $`q=k+1`$ and $`h=q/2`$. Since $`k\equiv 1\pmod 4`$, the integer $`h`$ is odd. Let $`B`$ be the set of runners started at $`\tfrac12`$.
+*Proof.* Let $`q=k+1`$ and write $`\beta_v=\tfrac12\varepsilon_v`$ with $`\varepsilon_v\in\{0,1\}`$ for $`1\le v\le k`$.
 
-Suppose first that $`h\notin B`$, and take $`t=1/q`$. A runner $`i\notin B`$ is at $`i/q`$ with $`1\le i\le q-1`$, at distance at least $`1/q`$ from the origin. A runner $`i\in B`$ is at $`i/q+\tfrac12`$. Since $`\|x+\tfrac12\|=\tfrac12-\|x\|`$, its distance from the origin is
+*Small cases.* For $`k=1`$ we have $`L=\tfrac12`$ for every start. Let $`k=2`$. If $`\varepsilon_2=1`$, runner $`2`$ is at $`\tfrac12`$ at the times $`0`$ and $`\tfrac12`$, and runner $`1`$ is at $`\tfrac12`$ at one of them. If $`\varepsilon_2=0`$, runner $`2`$ is at $`\tfrac13`$ at the times $`\tfrac16`$ and $`\tfrac23`$, and runner $`1`$ is at $`\tfrac23`$ at one of them. So $`L\ge\tfrac13`$ in both cases. From now on let $`q\ge 4`$.
+
+*Forced values.* Let $`t\in\mathbb{T}`$. Since $`\|x+\tfrac12\|=\tfrac12-\|x\|`$, runner $`v`$ is at time $`t`$ at distance $`\|vt\|`$ from the origin if $`\varepsilon_v=0`$, and at distance $`\tfrac12-\|vt\|`$ if $`\varepsilon_v=1`$. If $`\|vt\|<\tfrac1q`$, this distance is at least $`\tfrac1q`$ exactly when $`\varepsilon_v=1`$, and we say that $`t`$ *forces* $`\varepsilon_v=1`$. If $`\|vt\|>\tfrac12-\tfrac1q`$, it is at least $`\tfrac1q`$ exactly when $`\varepsilon_v=0`$, and $`t`$ forces $`\varepsilon_v=0`$. The two conditions exclude each other because $`q\ge 4`$. If neither holds, the distance is at least $`\tfrac1q`$ for both values, and $`v`$ is *free* at $`t`$. We say that $`t`$ *succeeds* if every speed that is not free has the value forced by $`t`$. This means exactly that all runners are at distance at least $`\tfrac1q`$ at time $`t`$.
+
+*Half translates.* Replacing $`t`$ by $`t+\tfrac12`$ adds $`\tfrac v2`$ to $`vt`$. So free speeds stay free, the forced value of an odd speed changes to the other one, and the forced value of an even speed stays the same. In particular, if exactly one of the speeds that are not free at $`t`$ is odd, and the even ones have their forced values, then $`t`$ or $`t+\tfrac12`$ succeeds.
+
+Assume now that no time succeeds. We derive a contradiction, first collecting three consequences of this assumption.
+
+*Step 1: if $`q`$ is even, then $`\varepsilon_{q/2}=1`$.* Take $`t=\tfrac1q`$. For $`v\ne\tfrac q2`$ we have $`\|\tfrac vq\|\ge\tfrac1q`$ and $`\tfrac12-\|\tfrac vq\|=\tfrac{|q-2v|}{2q}\ge\tfrac1q`$, since $`q-2v`$ is even and not $`0`$. So only $`\tfrac q2`$ is not free, and it is forced to $`0`$. As $`t`$ fails, $`\varepsilon_{q/2}=1`$.
+
+*Step 2: if $`x=1`$, or if $`x`$ is odd with $`3\le x\le\tfrac q6`$, then $`\varepsilon_{2x}=0`$.* Take $`t=\tfrac1x+\tfrac1{3xq}`$. A multiple $`ax\le k`$ of $`x`$ is at $`axt\equiv\tfrac a{3q}`$ modulo $`1`$. Here $`a\le q-1`$, so
 
 ```math
-\frac12-\frac{\min(i,q-i)}{q}=\frac{|q-2i|}{2q}.
+\frac a{3q}\le\frac{q-1}{3q}\le\frac{q-2}{2q}=\frac12-\frac1q,
 ```
 
-Here $`q-2i`$ is even, and it is nonzero because $`i\ne h`$. So the distance is at least $`1/q`$.
+because $`q\ge 4`$. Hence $`ax`$ is forced to $`1`$ for $`a=1,2`$ and is free for $`a\ge 3`$. If $`x\nmid v`$, then $`x\ge 3`$, and $`\tfrac vx`$ is at distance at least $`\tfrac1x`$ from $`0`$ and at least $`\tfrac1{2x}`$ from $`\tfrac12`$, since $`x`$ is odd. The remaining displacement $`\tfrac v{3xq}`$ is less than $`\tfrac1{3x}`$. So $`vt`$ is at distance more than $`\tfrac1{2x}-\tfrac1{3x}=\tfrac1{6x}\ge\tfrac1q`$ from $`0`$ and from $`\tfrac12`$, and $`v`$ is free. So $`t`$ forces $`\varepsilon_x=\varepsilon_{2x}=1`$ and nothing else. The speed $`x`$ is odd and $`2x`$ is even. If $`\varepsilon_{2x}=1`$, then $`t`$ or $`t+\tfrac12`$ would succeed. Hence $`\varepsilon_{2x}=0`$.
 
-Suppose now that $`h\in B`$. By Lemma 2.2(c) with $`g=1`$, the start $`\beta_B`$ is gauge equivalent to $`\beta_{B'}`$, where $`B'`$ is the symmetric difference of $`B`$ and the set of odd speeds. Since $`h`$ is odd, $`h\notin B'`$, and the first case applies to $`B'`$.
+*Step 3 (doubling): if $`2\le y\le\tfrac q6`$ and $`\varepsilon_y=0`$, then $`\varepsilon_{2y}=0`$.* Take $`t=\tfrac1{2y}+\tfrac1{3yq}`$. A multiple $`ay\le k`$ is at $`\tfrac a2+\tfrac a{3q}`$, and $`\tfrac a{3q}<\tfrac1{3y}\le\tfrac16`$. So it is at distance $`\tfrac a{3q}`$ from $`\tfrac12`$ if $`a`$ is odd and from $`0`$ if $`a`$ is even, and it is at distance more than $`\tfrac13`$ from the other of these two points, where $`\tfrac13>\tfrac1q`$. Hence $`y`$ is forced to $`0`$, $`2y`$ is forced to $`1`$, and $`ay`$ is free for $`a\ge 3`$. If $`y\nmid v`$, then $`\tfrac v{2y}`$ is at distance at least $`\tfrac1{2y}`$ from $`0`$ and from $`\tfrac12`$, and the displacement $`\tfrac v{3yq}`$ is less than $`\tfrac1{3y}`$. This leaves more than $`\tfrac1{6y}\ge\tfrac1q`$, so $`v`$ is free. Since $`t`$ fails and $`\varepsilon_y=0`$ is the forced value, $`\varepsilon_{2y}\ne 1`$.
 
-Hence $`L([k];\beta)\ge 1/q`$ for all half-integer $`\beta`$. For $`\beta=0`$ there is equality: among the $`q`$ points $`0,t,2t,\dots,kt`$ of $`\mathbb{T}`$ two are at distance at most $`1/q`$, and their difference is $`\pm it`$ with $`1\le i\le k`$, so $`f_0(t)\le 1/q`$ for every $`t`$. □
+We now treat the residue classes of $`q`$.
 
-By contrast, $`L_{\mathrm{shift}}([k])<1/(k+1)`$ for $`5\le k\le 17`$ [BCS26, Proposition 5.14]. Table 6 replays the cases $`k=5`$ and $`k=6`$. So for $`5\le k\le 17`$ the half-integer starts on $`[k]`$ respect the bound, while some other starts on $`[k]`$ do not.
+*Case $`q`$ odd.* Here $`q\ge 5`$, and $`\varepsilon_2=0`$ by Step 2 with $`x=1`$. The number $`s=q-2`$ is coprime to $`2q`$. Let $`rs\equiv 1\pmod{2q}`$ and $`t=\tfrac r{2q}`$. The speed $`v`$ is forced to $`1`$ exactly when $`vr\equiv 0`$ or $`\pm1\pmod{2q}`$, that is $`v\equiv 0`$ or $`\pm s\pmod{2q}`$. For $`1\le v\le q-1`$ this leaves only $`v=s`$. It is forced to $`0`$ exactly when $`vr\equiv q`$ or $`q\pm1\pmod{2q}`$, that is $`v\equiv qs`$ or $`qs\pm s\pmod{2q}`$. As $`s`$ is odd, $`qs\equiv q`$, and only $`v=q-s=2`$ remains. So $`t`$ forces $`\varepsilon_{q-2}=1`$ and $`\varepsilon_2=0`$ and nothing else. The second holds, and $`q-2`$ is odd. So $`t`$ or $`t+\tfrac12`$ succeeds, a contradiction.
+
+*Case $`q\equiv 2\pmod 4`$.* In Step 1 the only speed that is not free at $`\tfrac1q`$ is $`\tfrac q2`$, which is odd. So $`\tfrac1q`$ or $`\tfrac1q+\tfrac12`$ succeeds, a contradiction.
+
+*Case $`q=4`$.* Step 1 gives $`\varepsilon_2=1`$ and Step 2 with $`x=1`$ gives $`\varepsilon_2=0`$, a contradiction.
+
+*Case $`q\equiv 4\pmod 8`$, $`q\ge 12`$.* Let $`x=\tfrac q4`$, which is odd and at least $`3`$. By Step 1, $`\varepsilon_{2x}=1`$.
+
+First we show $`\varepsilon_{q-2}=0`$. Let $`y=\tfrac q2-1`$, an odd number, and $`t=\tfrac1y`$. Since $`3y\ge q`$, the only multiples of $`y`$ among the speeds are $`y`$ and $`2y=q-2`$. Both are at $`0`$ and are forced to $`1`$. For $`y\nmid v`$ the point $`\tfrac vy`$ is at distance at least $`\tfrac1y>\tfrac1q`$ from $`0`$ and at least $`\tfrac1{2y}=\tfrac1{q-2}>\tfrac1q`$ from $`\tfrac12`$, so $`v`$ is free. Since $`y`$ is odd and $`q-2`$ is even, $`\varepsilon_{q-2}=1`$ would let $`t`$ or $`t+\tfrac12`$ succeed. So $`\varepsilon_{q-2}=0`$.
+
+Now choose an integer $`r`$ with $`4r\equiv 1\pmod x`$ and take $`t=\tfrac rx+\tfrac4{3q^2}`$. The speed $`v`$ is displaced from $`\tfrac{rv}x`$ by $`\tfrac{4v}{3q^2}<\tfrac4{3q}`$, in the positive direction. The multiples $`x,2x,3x`$ of $`x`$ are at $`\tfrac1{3q},\tfrac2{3q},\tfrac1q`$. So $`x`$ and $`2x`$ are forced to $`1`$ and $`3x`$ is free. Let $`x\nmid v`$. Then $`\tfrac{rv}x`$ is at distance at least $`\tfrac1x=\tfrac4q`$ from $`0`$, and $`vt`$ is still at distance more than $`\tfrac4q-\tfrac4{3q}>\tfrac1q`$ from $`0`$. The distance of $`\tfrac{rv}x`$ from $`\tfrac12`$ is an odd multiple of $`\tfrac1{2x}=\tfrac2q`$. If it is at least $`\tfrac6q`$, then $`v`$ is free. If $`\tfrac{rv}x\equiv\tfrac12+\tfrac2q`$, then $`v`$ moves away from $`\tfrac12`$ and stays free. If $`\tfrac{rv}x\equiv\tfrac12-\tfrac2q=\tfrac{x-1}{2x}`$, then $`rv\equiv\tfrac{x-1}2\pmod x`$, and multiplication by $`4`$ gives $`v\equiv -2\pmod x`$. This $`v`$ is not free exactly when $`\tfrac{4v}{3q^2}>\tfrac1q`$, that is $`v>\tfrac{3q}4=3x`$. With $`v<4x`$ this leaves $`v=4x-2=q-2`$, which is forced to $`0`$. So $`t`$ forces $`\varepsilon_x=1`$, $`\varepsilon_{2x}=1`$ and $`\varepsilon_{q-2}=0`$ and nothing else. The two even speeds $`2x`$ and $`q-2`$ have these values, and $`x`$ is odd. So $`t`$ or $`t+\tfrac12`$ succeeds, a contradiction.
+
+*Case $`8\mid q`$.* Write $`q=2^nx`$ with $`x`$ odd and $`n\ge 3`$. By Step 1, $`\varepsilon_{q/2}=1`$. Since $`x\le\tfrac q8`$, Step 2 gives $`\varepsilon_{2x}=0`$. Step 3 applies in turn to $`y=2x,4x,\dots,\tfrac q8`$ (there is no such $`y`$ if $`n=3`$). Thus $`\varepsilon_{2^j x}=0`$ for $`1\le j\le n-2`$. So in every case $`\varepsilon_{q/4}=0`$.
+
+Take $`t=\tfrac2q+\tfrac4{3q^2}`$. The speed $`v`$ is displaced from $`\tfrac{2v}q`$ by $`\tfrac{4v}{3q^2}<\tfrac4{3q}`$ in the positive direction. The speeds $`\tfrac q4,\tfrac q2,\tfrac{3q}4`$ are at $`\tfrac12+\tfrac1{3q}`$, $`\tfrac2{3q}`$ and $`\tfrac12+\tfrac1q`$ modulo $`1`$. So $`\tfrac q4`$ is forced to $`0`$, $`\tfrac q2`$ is forced to $`1`$, and $`\tfrac{3q}4`$ is free. For every other $`v`$ the point $`\tfrac{2v}q`$ is a multiple of $`\tfrac2q`$ different from $`0`$ and $`\tfrac12`$ modulo $`1`$, and these two points are themselves multiples of $`\tfrac2q`$. So $`vt`$ can come closer than $`\tfrac1q`$ to one of them only if $`\tfrac{2v}q`$ is $`\tfrac2q`$ below it and the displacement exceeds $`\tfrac1q`$. The first condition means $`v\equiv -1\pmod{q/4}`$ and the second means $`v>\tfrac{3q}4`$. This leaves $`v=q-1`$, which is forced to $`1`$. So $`t`$ forces $`\varepsilon_{q/4}=0`$, $`\varepsilon_{q/2}=1`$ and $`\varepsilon_{q-1}=1`$ and nothing else. The even speeds $`\tfrac q4`$ and $`\tfrac q2`$ have these values, and $`q-1`$ is odd. So $`t`$ or $`t+\tfrac12`$ succeeds, a contradiction.
+
+*Equality.* We have shown $`L([k];\beta)\ge\tfrac1q`$ for all half-integer $`\beta`$. For $`\beta=0`$ there is equality: among the $`q`$ points $`0,t,2t,\dots,kt`$ of $`\mathbb{T}`$ two are at distance at most $`\tfrac1q`$, and their difference is $`\pm it`$ with $`1\le i\le k`$, so $`f_0(t)\le\tfrac1q`$ for every $`t`$. □
+
+The proof is constructive. Read without the assumption that all times fail, it says that every half-integer start on $`[k]`$ with $`q=k+1\ge 4`$ succeeds at one of the following times or at one of their translates by $`\tfrac12`$.
+
+(1) For $`q`$ odd: $`\tfrac1{3q}`$ and $`\tfrac r{2q}`$ with $`r(q-2)\equiv 1\pmod{2q}`$.
+
+(2) For $`q\equiv 2\pmod 4`$: $`\tfrac1q`$. For $`q=4`$: $`\tfrac14`$ and $`\tfrac1{12}`$.
+
+(3) For $`q\equiv 4\pmod 8`$ with $`q\ge 12`$: $`\tfrac1q`$, $`\tfrac2{q-2}`$ and $`\tfrac{4r}q+\tfrac4{3q^2}`$ with $`4r\equiv 1\pmod{q/4}`$.
+
+(4) For $`q=2^nx`$ with $`x`$ odd and $`n\ge 3`$: $`\tfrac1q`$, $`\tfrac1x+\tfrac1{3xq}`$, $`\tfrac1{2y}+\tfrac1{3yq}`$ for $`y=2x,4x,\dots,\tfrac q8`$, and $`\tfrac2q+\tfrac4{3q^2}`$.
+
+These are at most three times, or $`n\le\log_2q`$ times in (4), before the translates are added. Which of them succeeds depends on the start. For example, on $`[7]`$ with $`\varepsilon_4=1`$ both $`\tfrac18`$ and $`\tfrac58`$ fail. Independently of the proof, one representative per half-integer gauge class on $`[k]`$ with $`1\le k\le 20`$ was tested by Lemma 2.1(b).
+
+By contrast, $`L_{\mathrm{shift}}([k])<1/(k+1)`$ for $`5\le k\le 17`$ [BCS26, Proposition 5.14]. Table 6 replays the cases $`k=5`$ and $`k=6`$. So the half-integer starts on $`[k]`$ respect the bound for every $`k`$, while for $`5\le k\le 17`$ some other starts on $`[k]`$ do not.
 
 ### 2.6. The first known failure
 
@@ -285,7 +333,7 @@ so $`f_\beta(t^*)=\tfrac3{22}`$, attained by the runners $`2`$ and $`9`$. For th
 | $`\{1,2,3,4,6,8,10,15\}`$ | $`\{2,3,4,6,8,10\}`$ | $`5/46`$ | $`1/9`$ | $`1/6`$ |
 | $`\{1,2,3,4,8,11,12,16\}`$ | $`\{2,3,4,8,16\}`$ | $`1/10`$ | $`1/9`$ | $`1/5`$ |
 
-The search uses Lemma 2.1(b) with $`\delta=1/(k+1)`$. One start is tested per gauge class, by Lemma 2.2(c). The second representative of the failing class of $`V_0`$ is $`B_0'=\{1,2,4,6,9\}`$: runner $`3`$ alone starts at $`0`$ and the other five start at $`\tfrac12`$. For $`k\le 4`$ part (a) is a special case of the theorem of [ACS26]. Theorem A collects Proposition 2.5(b) and Theorems 2.6, 2.7 and 2.8.
+The search uses Lemma 2.1(b) with $`\delta=1/(k+1)`$. One start is tested per gauge class, by Lemma 2.2(c). The second representative of the failing class of $`V_0`$ is $`B_0'=\{1,2,4,6,9\}`$: runner $`3`$ alone starts at $`0`$ and the other five start at $`\tfrac12`$. For $`k\le 4`$ part (a) is a special case of the theorem of [ACS26]. Theorem A collects Proposition 2.5(b), Theorems 2.6, 2.7 and 2.8, and Corollary 3.9 below.
 
 ### 2.7. Reflection symmetry
 
@@ -308,6 +356,28 @@ f_\alpha(t)=m(p)\,|t-p|\qquad\text{for all }t\text{ sufficiently close to }p. \t
 For the last assertion, $`f_\alpha(t_0+t)=f_{\alpha+t_0v}(t)`$. So $`f_\alpha`$ is symmetric about $`t_0`$ if and only if $`f_{\alpha+t_0v}`$ is even, that is $`2(\alpha+t_0v)\in\mathbb{Z}^k`$. □
 
 The fold of Section 3 uses only the first, immediate direction. The converse justifies the description of half-integer starts as exactly the reflection-symmetric ones.
+
+### 2.8. Three classes of arbitrary speeds
+
+The method of forced values gives the bound for some speed sets other than $`[k]`$.
+
+**Proposition 2.10.** Let $`V`$ be a set of $`k`$ distinct positive integers and $`q=k+1`$.
+
+(a) If $`k\equiv 1\pmod 4`$, no speed is divisible by $`q`$, and at most one speed is congruent to $`\tfrac q2`$ modulo $`q`$, then $`L_{\mathrm{half}}(V)\ge\tfrac1q`$. This applies to every complete system of nonzero residues modulo $`q`$.
+
+(b) If $`k\ge 5`$, no speed is divisible by $`6`$, and at most one speed is divisible by $`3`$, then $`L_{\mathrm{half}}(V)\ge\tfrac16\ge 1/(k+1)`$.
+
+(c) If $`k=5`$ and some odd prime $`p`$ divides exactly three of the speeds, then $`L(V;\alpha)\ge\tfrac16`$ for every start $`\alpha\in\mathbb{T}^5`$.
+
+*Proof.* (a) Here $`q`$ is even and $`\tfrac q2`$ is odd. A speed $`v\not\equiv 0,\tfrac q2\pmod q`$ is, at the times $`\tfrac1q`$ and $`\tfrac1q+\tfrac12`$ and for both starts $`0`$ and $`\tfrac12`$, at a multiple of $`\tfrac1q`$ other than $`0`$. So its distance from the origin is at least $`\tfrac1q`$. A speed $`w\equiv\tfrac q2\pmod q`$ is odd. With start $`0`$ or $`\tfrac12`$ it is at $`0`$ at one of the two times and at $`\tfrac12`$ at the other. If there is no such speed, both times succeed. If there is exactly one, one of them succeeds.
+
+(b) Use the times $`\tfrac13`$ and $`\tfrac56=\tfrac13+\tfrac12`$. A speed prime to $`3`$, started at $`0`$ or $`\tfrac12`$, is at distance $`\tfrac13`$ or $`\tfrac16`$ from the origin at both times. A speed divisible by $`3`$ and not by $`6`$ is odd, so it is at $`\tfrac12`$ at one of the two times. There is at most one such speed.
+
+(c) Let $`W`$ be the set of the three multiples of $`p`$. For $`0<\delta<\tfrac16`$ the set of times at which some runner of $`W`$ is closer than $`\delta`$ to the origin has measure at most $`3\cdot 2\delta<1`$. Since the maximum in (1) is attained, the runners of $`W`$ are all at distance at least $`\tfrac16`$ at some time $`t_0`$. At the $`p`$ times $`t_0+\tfrac jp`$, $`0\le j<p`$, the positions of the runners of $`W`$ are the same. Each of the other two runners has a speed prime to $`p`$, so at these times it visits the $`p`$ points of a translate of $`\tfrac1p\mathbb{Z}/\mathbb{Z}`$, each once. If the open arc of length $`\tfrac13`$ about the origin contains $`n\ge 1`$ of these points, then $`\tfrac{n-1}p<\tfrac13`$, so $`n\le\lceil\tfrac p3\rceil`$. The two runners together therefore spoil at most $`2\lceil\tfrac p3\rceil`$ of the $`p`$ times. This is $`2`$ for $`p=3`$, it is $`4`$ for $`p=5`$, and for $`p\ge 7`$ it is at most $`\tfrac{2(p+2)}3<p`$. So for some $`j`$ all five runners are at distance at least $`\tfrac16`$. □
+
+By (a), (b) and (c), a five-element set $`V`$ with $`L_{\mathrm{half}}(V)<\tfrac16`$, if there is one, has a speed divisible by $`6`$ or at least two speeds congruent to $`3`$ modulo $`6`$, and no odd prime divides exactly three of its speeds. In (c) the arc must be open. For $`p=3`$ a closed arc of length $`\tfrac13`$ can contain two of the three points.
+
+*Prior art for (c).* Part (c) is not new. After division by $`\gcd(V)`$, which does not change $`L`$ and is prime to $`p`$, it follows from Theorem F and Corollary 6.6 of Malikiosis, Santos and Schymura [MSS25] together with the shifted conjecture for four speeds, which is Corollary 1.4 of [ACS26]. The direct proof above is included for completeness.
 
 ## 3. The one-defect fold
 
@@ -487,6 +557,14 @@ For $`\varepsilon e_1`$ and $`\varepsilon e_5`$ one argument of each minimum is 
 
 The computation also confirms the formulas of (a) for $`\varepsilon=\pm\tfrac1{12},\pm\tfrac1{48},\pm\tfrac1{1000}`$ and those of (b) for $`\varepsilon=\pm\tfrac1{24},\pm\tfrac1{48},\pm\tfrac1{1000}`$. On $`\{1,2,4\}`$ the four starts $`xe_1+ye_2`$ with $`x,y\in\{0,\tfrac12\}`$ all have $`L=\tfrac13`$. The reason for the failure is visible in Lemma 3.2. The fold needs the same runner on both mirror branches. With two displaced runners, the times $`t`$ and $`-t`$ can be spoiled by different runners.
 
+### 3.4. Consecutive speeds with one runner moved
+
+On $`[k]`$ the hypothesis of Corollary 3.5(c) is now a theorem.
+
+**Corollary 3.9.** Let $`k\ge 3`$, let $`\beta`$ be a half-integer start on $`[k]`$, let $`1\le j\le k`$ and $`a\in\mathbb{T}`$. Then $`L([k];\beta+ae_j)\ge 1/(k+1)`$. Consequently, if $`L([k];\alpha)<1/(k+1)`$, then in every gauge at least two runners start outside $`\{0,\tfrac12\}`$.
+
+*Proof.* By Theorem 2.6, both $`\beta`$ and $`\beta+\tfrac12e_j`$ have $`L\ge 1/(k+1)`$, and $`1/(k+1)\le\tfrac14`$. So (10) gives the first statement. If in some gauge at most one runner started outside $`\{0,\tfrac12\}`$, the first statement would apply to it, and $`L`$ does not depend on the gauge. □
+
 ## 4. Collision counts at the origin
 
 ### 4.1. The zero-scale count
@@ -575,7 +653,7 @@ The proposition is a finite computation. The count separates the origin from the
 
 ## 5. Defect one and defect two
 
-Throughout this section $`q=k+1`$.
+Throughout this section $`q=k+1`$. We begin with speed sets that form a complete system of nonzero residues modulo $`q`$, then give a decision procedure for arbitrary speeds and the computations made with it. Subsections 5.5 to 5.8 return to residue systems with $`q`$ even, where the times $`r/q`$ do not always suffice, and settle defect $`2`$ on $`[k]`$.
 
 ### 5.1. Residue systems modulo $`k+1`$
 
@@ -603,7 +681,7 @@ With one displaced runner, the proportion of bad units is at most $`\tfrac12<1`$
 
 *Sharpness.* For $`V=[k]`$ the pigeonhole argument at the end of the proof of Theorem 2.6 gives $`L([k])\le 1/q`$. □
 
-**Remark 5.2.** (1) If $`V=gV'`$, then $`L(V;\alpha)=L(V';\alpha)`$, because $`t\mapsto gt`$ maps $`\mathbb{T}`$ onto itself. So the theorem applies to all dilates of such sets. (2) The same argument proves (i) for $`k=3,4`$: for $`q=4`$ the even case applies unchanged, and for $`q=5`$ the proportion of bad units is at most $`2/\varphi(5)=\tfrac12`$. These cases are covered by [ACS26]. (3) For even $`q`$ the unit times alone do not prove (ii): already for $`q=6,8,10,12`$ there are pairs $`u,w`$ and starts for which every unit time fails. Whether (ii) holds for odd $`k`$ is not known to us; Theorem 5.8 contains no counterexample.
+**Remark 5.2.** (1) If $`V=gV'`$, then $`L(V;\alpha)=L(V';\alpha)`$, because $`t\mapsto gt`$ maps $`\mathbb{T}`$ onto itself. So the theorem applies to all dilates of such sets. (2) The same argument proves (i) for $`k=3,4`$: for $`q=4`$ the even case applies unchanged, and for $`q=5`$ the proportion of bad units is at most $`2/\varphi(5)=\tfrac12`$. These cases are covered by [ACS26]. (3) For even $`q`$ the unit times alone do not prove (ii): already for $`q=6,8,10,12`$ there are pairs $`u,w`$ and starts for which every unit time fails. Theorem 5.11 determines what all times $`r/q`$ together prove for even $`q`$. It gives (ii) for $`k\equiv 1,9\pmod{12}`$, $`k\ge 9`$, and Theorem 5.14 gives the bound on $`[k]`$ for all $`k\ge 5`$. Whether (ii) holds for all odd $`k\ge 5`$ is not known to us (Problem 7.2).
 
 ### 5.2. An exact decision procedure for two moving runners
 
@@ -689,7 +767,7 @@ In (b) the sample of a pair consists of all multiples of $`1/(60q)`$ in $`[0,1)`
 
 (c). The half-integer starts are tested by Lemma 2.1(b). The consequence follows from (10): for $`B=\emptyset`$ it needs the starts $`0`$ and $`\tfrac12e_j`$, and for $`B=\{u\}`$ and $`j\ne u`$ it needs $`\tfrac12e_u`$ and $`\tfrac12e_u+\tfrac12e_j`$. For $`B=\{u\}`$ and $`j=u`$ the start is $`(a+\tfrac12)e_u`$, which is covered by the case $`B=\emptyset`$. Here $`1/(k+1)\le\tfrac14`$. □
 
-Theorem D collects Theorems 5.1, 5.6 and 5.8. Part (c) involves $`8314020`$ pairs for $`k=10`$. For $`k=3`$ and $`k=4`$ the single half defects were also checked on $`\{1,\dots,24\}`$ and $`\{1,\dots,20\}`$, in agreement with [ACS26].
+Theorem D collects Theorems 5.1, 5.6 and 5.8 and, from the subsections below, Theorem 5.11, Corollary 5.12 and Theorem 5.14. Part (c) of Theorem 5.8 involves $`8314020`$ pairs for $`k=10`$. For $`k=3`$ and $`k=4`$ the single half defects were also checked on $`\{1,\dots,24\}`$ and $`\{1,\dots,20\}`$, in agreement with [ACS26].
 
 ### 5.4. The defects of explicit counterexamples
 
@@ -715,6 +793,136 @@ Theorem D collects Theorems 5.1, 5.6 and 5.8. Part (c) involves $`8314020`$ pair
 | 14 | $`\{1,2,3,4,8,11,12,16\}`$ | $`B=\{2,3,4,8,16\}`$ | $`1/10`$ | $`3`$ | $`5`$ |
 
 The values of $`L`$ come from Lemma 2.1(a) and the collision numbers from Definition 1.1. The entry $`d`$ was confirmed independently as the least number of nonzero coordinates in the gauge orbit, by Lemma 2.2(b). Row 8 shows that a half-integer start may have many runners at $`\tfrac12`$ and still a small defect: on $`\{1,2,3,4,7,9\}`$ with $`B=\{2,3,4\}`$ the three runners $`1,7,9`$ meet at the origin at time $`0`$. We do not know a start of defect $`1`$ or $`2`$ below $`1/(k+1)`$ for any $`V`$. Rows 8 and 11 show that the least defect of a failing start on six speeds is at most $`3`$. They do not show that it equals $`3`$, because Theorem 5.8 excludes the defects $`1`$ and $`2`$ only in the stated boxes. The table contains the counterexamples examined here, not all counterexamples in the literature. We have not computed the defects of the others.
+
+### 5.5. The times $`r/q`$ for even $`q`$
+
+In this subsection $`q\ge 4`$ is even, $`V`$ is a complete system of nonzero residues modulo $`q`$, and the start is $`ae_u+be_w`$ with two different speeds $`u,w\in V`$ and $`a,b\in\mathbb{T}`$. The runners other than $`u`$ and $`w`$ are *stationary*. Speeds are compared modulo $`q`$. For $`x,c\in\mathbb{T}`$ we write $`x\approx c`$ if $`\|x-c\|<\tfrac1q`$. We say that an integer $`r`$ *succeeds* if all runners are at distance at least $`\tfrac1q`$ from the origin at time $`\tfrac rq`$, and that it *fails* otherwise.
+
+**Definition 5.10.** The data $`(u,w;a,b)`$ are *exceptional* if, possibly after exchanging $`(u,a)`$ with $`(w,b)`$, one of the following holds.
+
+(E1) $`4\mid q`$, $`u\equiv\tfrac q2`$, $`w\equiv\pm\tfrac q4`$, $`a\approx\tfrac12`$ and $`b\approx\tfrac12`$.
+
+(E2) $`4\mid q`$, $`u\equiv\tfrac q4`$, $`w\equiv\tfrac{3q}4`$, $`a\approx\tfrac\sigma4`$ and $`b\approx\tfrac\sigma4`$ for a sign $`\sigma\in\{1,-1\}`$.
+
+(E3) $`6\mid q`$, $`u\equiv\tfrac q6`$, $`w\equiv\tfrac{5q}6`$, $`a\approx\tfrac\sigma6`$ and $`b\approx\tfrac\sigma6`$ for a sign $`\sigma\in\{1,-1\}`$.
+
+(E4) $`6\mid q`$, $`u\equiv\tfrac{\eta q}3`$, $`w\equiv\tfrac{\eta'q}6`$, $`a\approx\tfrac{\rho\eta}3`$ and $`b\approx-\tfrac{\rho\eta'}6`$ for signs $`\eta,\eta',\rho\in\{1,-1\}`$.
+
+**Theorem 5.11 (Grid times).** Let $`q\ge 4`$ be even, let $`V`$ be a complete system of nonzero residues modulo $`q`$, and let $`u\ne w`$ be in $`V`$ and $`a,b\in\mathbb{T}`$. Some integer $`r`$ succeeds if and only if $`(u,w;a,b)`$ is not exceptional.
+
+*Proof.* The position of a runner at time $`\tfrac rq`$ depends only on the residue of its speed. A stationary runner $`x`$ is at distance at least $`\tfrac1q`$ unless $`q\mid xr`$. We say that $`u`$ *blocks* $`r`$ if $`\tfrac{ur}q+a\approx 0`$, and that $`w`$ blocks $`r`$ if $`\tfrac{wr}q+b\approx 0`$. The *order* of $`u`$ is $`m=q/\gcd(u,q)\ge 2`$.
+
+*Units.* Let $`r`$ run through the units modulo $`q`$. As in the proof of Theorem 5.1, $`\tfrac{ur}q`$ runs through the fractions $`\tfrac nm`$ with $`\gcd(n,m)=1`$, each taken equally often. Two different such fractions are at distance at least $`\tfrac2q`$: if $`m<q`$ this holds because $`\tfrac1m\ge\tfrac2q`$, and if $`m=q`$ because $`q`$ is even and the numerators are odd. So an open arc of length $`\tfrac2q`$ contains at most one of them, and $`u`$ blocks either no unit or a proportion $`\tfrac1{\varphi(m)}`$ of the units, namely those with $`\tfrac{ur}q`$ equal to one particular fraction. The same holds for $`w`$. We have $`\varphi(m)=1`$ only for $`m=2`$, $`\varphi(m)=2`$ only for $`m=3,4,6`$, and $`\varphi(m)\ge 4`$ for all other $`m\ge 2`$.
+
+Suppose now that no $`r`$ succeeds. No stationary runner is at the origin at a unit time, so every unit is blocked by $`u`$ or by $`w`$. Since $`\tfrac12+\tfrac14<1`$, either one of the two orders is $`2`$, or both are in $`\{3,4,6\}`$.
+
+*Case A: one order is $`2`$.* Exchanging the runners, let $`u\equiv\tfrac q2`$. The order of $`w\not\equiv u`$ is not $`2`$, so $`w`$ blocks at most half of the units and $`u`$ blocks some unit $`r`$. As $`r`$ is odd, $`\tfrac12+a\approx 0`$, that is $`a\approx\tfrac12`$. Consider $`r=2r'`$ with $`r'`$ prime to $`\tfrac q2`$. Then $`q\mid xr`$ only if $`\tfrac q2\mid x`$, that is $`x\equiv u`$. So no stationary runner is at the origin, and $`u`$ is at $`a`$, at distance more than $`\tfrac12-\tfrac1q\ge\tfrac1q`$. Hence $`w`$ blocks all these $`r`$. Let $`m'\ge 2`$ be the order of $`w`$ modulo $`\tfrac q2`$. The points $`\tfrac{wr}q=\tfrac{wr'}{q/2}`$ run through the fractions with denominator $`m'`$ and numerator prime to $`m'`$. If $`m'\ge 3`$, there are at least two of them, at distance at least $`\tfrac1{m'}\ge\tfrac2q`$, and they cannot all be blocked. So $`m'=2`$. This means $`4\mid q`$ and $`w\equiv\pm\tfrac q4`$, and $`\tfrac12+b\approx 0`$. This is (E1).
+
+*Case B: both orders are in $`\{3,4,6\}`$.* Each of the two runners blocks at most half of the units. So each blocks exactly half, and no unit is blocked by both. Let $`m\in\{3,4,6\}`$. The residues of order $`m`$ are $`\pm\tfrac qm`$, and a unit $`r`$ is congruent to $`1`$ or $`-1`$ modulo $`m`$. If $`u\equiv\tfrac{\eta q}m`$ with a sign $`\eta`$, then $`u`$ blocks exactly the units $`r\equiv\rho_u\pmod m`$ for one sign $`\rho_u`$, and $`a\approx-\tfrac{\eta\rho_u}m`$. In the same way $`w\equiv\tfrac{\eta'q}{m'}`$ blocks the units $`r\equiv\rho_w\pmod{m'}`$, and $`b\approx-\tfrac{\eta'\rho_w}{m'}`$.
+
+*Orders $`4`$ and $`3`$, or $`4`$ and $`6`$.* Then $`12\mid q`$. By the Chinese remainder theorem there is a unit modulo $`12`$ with prescribed signs modulo $`4`$ and modulo $`3`$, and for a unit the sign modulo $`3`$ is also the sign modulo $`6`$. It lifts to a unit modulo $`q`$. So some unit is blocked by neither runner, a contradiction.
+
+*Orders $`3`$ and $`3`$.* Here $`q\ge 6`$ and $`\{u,w\}\equiv\{\tfrac q3,\tfrac{2q}3\}`$, and $`a`$ and $`b`$ are within $`\tfrac1q`$ of $`\pm\tfrac13`$, so $`\|a\|,\|b\|>\tfrac13-\tfrac1q\ge\tfrac1q`$. Take $`r=3`$. The two displaced runners are at $`a`$ and $`b`$. A stationary runner $`x`$ is at the origin only if $`x\equiv\pm\tfrac q3`$, and these residues are taken. So $`r=3`$ succeeds, a contradiction.
+
+*Orders $`4`$ and $`4`$, or $`6`$ and $`6`$.* Exchanging the runners, let $`u\equiv\tfrac qm`$ and $`w\equiv-\tfrac qm`$ with $`m\in\{4,6\}`$. Since no unit is blocked by both, $`\rho_w=-\rho_u`$. So $`a\approx-\tfrac{\rho_u}m`$ and $`b\approx\tfrac{\rho_w}m=-\tfrac{\rho_u}m`$. With $`\sigma=-\rho_u`$ this is (E2) for $`m=4`$ and (E3) for $`m=6`$.
+
+*Orders $`3`$ and $`6`$.* Let $`u\equiv\tfrac{\eta q}3`$ and $`w\equiv\tfrac{\eta'q}6`$. The sign of a unit modulo $`3`$ equals its sign modulo $`6`$, so again $`\rho_w=-\rho_u`$. With $`\rho=\rho_w`$ we get $`a\approx\tfrac{\rho\eta}3`$ and $`b\approx-\tfrac{\rho\eta'}6`$. This is (E4).
+
+*The converse.* Let the data be exceptional and let $`r`$ be any integer. In case (E1) the runner $`u`$ blocks every odd $`r`$, since it is at $`\tfrac12+a`$. The runner $`w`$ blocks every $`r\equiv 2\pmod 4`$, since it is at $`\tfrac12+b`$. If $`4\mid r`$, the stationary runner of residue $`-w`$ is at the origin. In the cases (E2), (E3) and (E4) the residue $`\tfrac q2`$ is stationary, and this runner is at the origin for even $`r`$. Let $`r`$ be odd. In case (E2), $`r\equiv\pm1\pmod 4`$. If $`r\equiv-\sigma`$, then $`u`$ is at $`a-\tfrac\sigma4\approx 0`$, and if $`r\equiv\sigma`$, then $`w`$ is at $`b-\tfrac\sigma4\approx 0`$. In the cases (E3) and (E4) at least one of the residues $`\pm\tfrac q3`$ is stationary, and this runner is at the origin if $`r\equiv 3\pmod 6`$. The other odd $`r`$ are $`\equiv\pm1\pmod 6`$. In case (E3), $`u`$ is at $`a-\tfrac\sigma6\approx 0`$ if $`r\equiv-\sigma`$, and $`w`$ is at $`b-\tfrac\sigma6\approx 0`$ if $`r\equiv\sigma`$. In case (E4), $`u`$ is at $`a-\tfrac{\rho\eta}3\approx 0`$ if $`r\equiv-\rho`$, and $`w`$ is at $`b+\tfrac{\rho\eta'}6\approx 0`$ if $`r\equiv\rho`$. So every $`r`$ fails. □
+
+**Corollary 5.12.** Let $`k\ge 9`$ with $`k\equiv 1`$ or $`9\pmod{12}`$, and let $`V`$ be a complete system of nonzero residues modulo $`q=k+1`$. Then $`L(V;\alpha)\ge 1/q`$ for every start $`\alpha`$ of defect at most $`2`$.
+
+*Proof.* By Lemma 2.2, $`\alpha=ae_u+be_w`$ in a suitable gauge, where $`a`$ or $`b`$ may be $`0`$. Here $`q\equiv 2`$ or $`10\pmod{12}`$, so $`q`$ is even and divisible neither by $`4`$ nor by $`6`$. There are no exceptional data, and Theorem 5.11 applies. □
+
+Conversely, if $`q\ge 4`$ is even and divisible by $`4`$ or by $`6`$, then every complete system has exceptional data. So Theorem 5.11 gives no further values of $`k`$. The following proposition says what this obstruction means and what it does not mean.
+
+**Proposition 5.13 (Scope of the obstruction).**
+
+(a) Let $`k\equiv 3\pmod 4`$ or $`k\equiv 5\pmod 6`$, and let $`q=k+1`$. On every complete system $`V`$ of nonzero residues modulo $`q`$ there are starts of the form $`ae_u+be_w`$ for which every time $`\tfrac rq`$ with $`r\in\mathbb{Z}`$ fails.
+
+(b) On $`[7]`$ with the runners $`2`$ and $`4`$ started at $`\tfrac12`$, some runner is at the origin at each of the times $`\tfrac r8`$. At time $`\tfrac{25}{48}`$ the least distance of a runner from the origin is exactly $`\tfrac18`$.
+
+(c) Let $`q=6`$, let $`V`$ be any complete system of nonzero residues modulo $`6`$, and let the runners of residues $`1`$ and $`5`$ start at $`\tfrac14`$, the others at $`0`$. These data are of type (E3), so every time $`\tfrac r6`$ fails. But at time $`\tfrac1{12}`$ all runners are at distance at least $`\tfrac16`$ from the origin, whatever the speeds in the residue classes are.
+
+*Proof.* (a) The hypothesis says $`4\mid q`$ or $`6\mid q`$. So exceptional data exist, and Theorem 5.11 applies.
+
+(b) This is type (E1) with $`u=4`$, $`w=2`$ and $`a=b=\tfrac12`$. For odd $`r`$ runner $`4`$ is at $`\tfrac r2+\tfrac12\equiv 0`$, for $`r\equiv 2\pmod 4`$ runner $`2`$ is at $`\tfrac r4+\tfrac12\equiv 0`$, and for $`4\mid r`$ runner $`6`$ is at $`\tfrac{3r}4\equiv 0`$. At time $`\tfrac{25}{48}`$ the distances of the runners $`1,\dots,7`$ from the origin are $`\tfrac{23}{48},\tfrac{22}{48},\tfrac{21}{48},\tfrac{20}{48},\tfrac{19}{48},\tfrac6{48},\tfrac{17}{48}`$.
+
+(c) We have $`\|\tfrac14-\tfrac16\|=\tfrac1{12}<\tfrac16`$, so the data are of type (E3) with $`\sigma=1`$. A speed $`j+6n`$ is at $`\tfrac j{12}+\tfrac n2`$ at time $`\tfrac1{12}`$, before its start is added. For $`j=1,\dots,5`$ the positions are $`\tfrac4{12},\tfrac2{12},\tfrac3{12},\tfrac4{12},\tfrac8{12}`$, up to the addition of $`\tfrac12`$. All these points and their translates by $`\tfrac12`$ are at distance at least $`\tfrac16`$ from the origin. □
+
+So (a) concerns only witness times of the form $`\tfrac rq`$. It does not say that the bound fails, nor that every argument based on residues alone fails. Part (c) is an example of a single time outside $`\tfrac1q\mathbb{Z}`$ that serves all lifts of the residues at once, for instance $`V=\{7,8,9,10,11\}`$.
+
+### 5.6. Defect two on consecutive speeds
+
+**Theorem 5.14 (Consecutive speeds).** Let $`k\ge 5`$. Every start $`\alpha`$ of defect at most $`2`$ on $`[k]`$ satisfies $`L([k];\alpha)\ge 1/(k+1)`$. Equality holds for $`\alpha=0`$.
+
+*Proof.* Equality at $`\alpha=0`$ was shown at the end of the proof of Theorem 2.6. By Lemma 2.2 we may assume $`\alpha=ae_u+be_w`$ with $`u\ne w`$ in $`[k]`$. For even $`k\ge 6`$ the bound is Theorem 5.1(ii). For $`k=5`$ it is Theorem 5.8(a), since $`[5]\subseteq\{1,\dots,16\}`$. A second and independent proof for $`k=5`$ is given by Theorem 5.16 below.
+
+Let $`k\ge 7`$ be odd, so $`q\ge 8`$ is even. By Theorem 5.11 we may assume that $`(u,w;a,b)`$ is exceptional, and that no exchange is needed. The speeds in $`[k]`$ are the least positive residues. In types (E3) and (E4) we have $`6\mid q`$, so $`q\ge 12`$. For each type we name a time at which all runners are at distance at least $`\tfrac1q`$. We use the following estimate for *stationary* runners.
+
+(R) *Let $`s\in[k]`$ with $`2s\ge q`$, and let $`r`$ be prime to $`s`$. Then $`\|\tfrac{vr}s\|\ge\tfrac1s>\tfrac1q`$ for all $`v\in[k]`$ with $`v\ne s`$.* Indeed $`0<v<q\le 2s`$ and $`v\ne s`$, so $`s`$ does not divide $`v`$, nor $`vr`$.
+
+In the uses of (R) below, $`s`$ is one of the two displaced speeds, which at time $`\tfrac rs`$ is at its start. The position of the other displaced runner is computed separately.
+
+*Type (E1), $`w=\tfrac{3q}4`$.* Write $`a=\tfrac12+r\delta`$ with $`r\in\{1,-1\}`$ and $`0\le\delta<\tfrac1q`$, and take $`t=\tfrac rw`$. Runner $`w`$ is at $`b\approx\tfrac12`$, at distance more than $`\tfrac12-\tfrac1q\ge\tfrac1q`$. Runner $`u=\tfrac q2`$ is at $`\tfrac{2r}3+\tfrac12+r\delta\equiv r(\tfrac16+\delta)`$, at distance $`\tfrac16+\delta\ge\tfrac1q`$. The stationary runners are covered by (R).
+
+*Type (E1), $`w=\tfrac q4`$.* Take $`t=\tfrac4q+\tfrac4{3q^2}`$. Runner $`v`$ is displaced from $`\tfrac{4v}q+\alpha_v`$ by $`\tfrac{4v}{3q^2}<\tfrac4{3q}`$. The point $`\tfrac{4v}q`$ is an integer only for $`v=\tfrac q4,\tfrac q2,\tfrac{3q}4`$. The stationary runner $`\tfrac{3q}4`$ is at $`\tfrac1q`$. The runners $`\tfrac q4`$ and $`\tfrac q2`$ are at $`b+\tfrac1{3q}`$ and $`a+\tfrac2{3q}`$, at distance more than $`\tfrac12-\tfrac5{3q}\ge\tfrac1q`$. For all other $`v`$ the point $`\tfrac{4v}q`$ is at distance at least $`\tfrac4q`$ from $`0`$, and more than $`\tfrac4q-\tfrac4{3q}>\tfrac1q`$ remains.
+
+*Type (E2).* Take $`t=\tfrac\sigma w`$ with $`w=\tfrac{3q}4`$. Runner $`w`$ is at $`b`$, at distance more than $`\tfrac14-\tfrac1q\ge\tfrac1q`$. Runner $`u=\tfrac q4`$ is at $`\tfrac\sigma3+a\approx\tfrac{7\sigma}{12}`$, at distance more than $`\tfrac5{12}-\tfrac1q\ge\tfrac1q`$. The others are covered by (R).
+
+*Type (E3).* Take $`t=\tfrac\sigma w`$ with $`w=\tfrac{5q}6`$. Runner $`w`$ is at $`b`$, at distance more than $`\tfrac16-\tfrac1q\ge\tfrac1q`$. Runner $`u=\tfrac q6`$ is at $`\tfrac\sigma5+a\approx\tfrac{11\sigma}{30}`$, at distance more than $`\tfrac{11}{30}-\tfrac1q\ge\tfrac1q`$. The others are covered by (R).
+
+*Type (E4), $`w=\tfrac{5q}6`$.* Here $`\eta'=-1`$ and $`b\approx\tfrac\rho6`$. Take $`t=\tfrac\rho w`$. Runner $`w`$ is at $`b`$, at distance more than $`\tfrac16-\tfrac1q\ge\tfrac1q`$. If $`u=\tfrac q3`$, then $`a\approx\tfrac\rho3`$ and $`u`$ is at $`\tfrac{2\rho}5+a\approx\tfrac{11\rho}{15}`$. If $`u=\tfrac{2q}3`$, then $`a\approx-\tfrac\rho3`$ and $`u`$ is at $`\tfrac{4\rho}5+a\approx\tfrac{7\rho}{15}`$. In both cases it is at distance more than $`\tfrac4{15}-\tfrac1q\ge\tfrac1q`$. The others are covered by (R).
+
+*Type (E4), $`w=\tfrac q6`$ and $`u=\tfrac{2q}3`$.* Here $`b\approx-\tfrac\rho6`$ and $`a\approx-\tfrac\rho3`$. Take $`t=-\tfrac\rho u`$, and use (R) with $`s=u`$. Runner $`u`$ is at $`a`$, at distance more than $`\tfrac13-\tfrac1q\ge\tfrac1q`$. Runner $`w`$ is at $`-\tfrac\rho4+b\approx-\tfrac{5\rho}{12}`$, at distance more than $`\tfrac5{12}-\tfrac1q\ge\tfrac1q`$.
+
+*Type (E4), $`w=\tfrac q6`$ and $`u=\tfrac q3`$.* Here $`b\approx-\tfrac\rho6`$ and $`a\approx\tfrac\rho3`$. Take $`t=\tfrac6q-\tfrac{2\rho}{q^2}`$. Runner $`v`$ is displaced from $`\tfrac{6v}q+\alpha_v`$ by $`-\tfrac{2\rho v}{q^2}`$, which is less than $`\tfrac2q`$ in absolute value. The point $`\tfrac{6v}q`$ is an integer only for the multiples of $`\tfrac q6`$. The stationary ones among them, $`\tfrac q2`$, $`\tfrac{2q}3`$ and $`\tfrac{5q}6`$, are at $`-\tfrac\rho q`$, $`-\tfrac{4\rho}{3q}`$ and $`-\tfrac{5\rho}{3q}`$. Runner $`w`$ is at $`b-\tfrac\rho{3q}`$, at distance more than $`\tfrac16+\tfrac1{3q}-\tfrac1q=\tfrac16-\tfrac2{3q}\ge\tfrac1q`$. Runner $`u`$ is at $`a-\tfrac{2\rho}{3q}`$, at distance more than $`\tfrac13-\tfrac5{3q}\ge\tfrac1q`$. For all other $`v`$ the point $`\tfrac{6v}q`$ is at distance at least $`\tfrac6q`$ from $`0`$, and more than $`\tfrac4q`$ remains. □
+
+Estimate (R) is a statement about the points $`\tfrac{vr}s`$ and does not extend to displaced runners. For $`q=8`$, $`u=4`$, $`w=s=6`$, $`a=\tfrac25`$ and $`b=\tfrac12`$ the time $`\tfrac16`$ puts runner $`4`$ at distance $`\tfrac1{15}<\tfrac18`$ from the origin. The sign rule in the proof selects $`-\tfrac16`$ instead, where runner $`4`$ is at distance $`\tfrac4{15}`$ and all runners are at distance at least $`\tfrac16`$.
+
+### 5.7. Residue systems of bounded spread
+
+For $`V\ne[k]`$ the times in the proof of Theorem 5.14 need not work, because they depend on the speeds and not only on the residues. If the speeds with small order modulo $`q`$ are not too different in size, a perturbation of $`\tfrac4q`$ or $`\tfrac6q`$ works.
+
+**Proposition 5.15 (Bounded spread).** Let $`k\ge 13`$ be odd, and let $`V`$ be a complete system of nonzero residues modulo $`q=k+1`$. Suppose that $`\max V\le 3v`$ for every $`v\in V`$ whose order $`q/\gcd(v,q)`$ divides $`4`$ or $`6`$. This holds in particular if $`\max V\le 3\min V`$. Then $`L(V;\alpha)\ge 1/q`$ for every start $`\alpha`$ of defect at most $`2`$.
+
+*Proof.* As before let $`\alpha=ae_u+be_w`$, and by Theorem 5.11 let the data be exceptional. Put $`n=4`$ for the types (E1) and (E2), and $`n=6`$ for (E3) and (E4). Then $`n\mid q`$ and $`q\ge 14`$, so $`q\ge 16`$ if $`n=4`$ and $`q\ge 18`$ if $`n=6`$. There are $`n-1\ge 3`$ nonzero residues $`x`$ with $`nx\equiv 0\pmod q`$, and $`u`$ and $`w`$ represent two of them. So there are stationary speeds with this property. Let $`z`$ be the least of them. Its order divides $`n`$, so $`\max V\le 3z`$ by hypothesis. For a sign $`\tau`$ consider
+
+```math
+t=\frac nq+\frac\tau{qz}.
+```
+
+Runner $`v`$ is displaced from $`\tfrac{nv}q+\alpha_v`$ by $`\tau\tfrac v{qz}`$, and $`0<\tfrac v{qz}\le\tfrac3q`$. If $`v`$ is stationary and $`nv\equiv 0\pmod q`$, then $`v\ge z`$, and the distance of $`v`$ from the origin is between $`\tfrac1q`$ and $`\tfrac3q`$. If $`v`$ is stationary and $`nv\not\equiv 0`$, then $`\tfrac{nv}q`$ is a multiple of $`\tfrac nq`$ and not an integer, so the distance is at least $`\tfrac{n-3}q\ge\tfrac1q`$. The runners $`u`$ and $`w`$ are at $`a+\tau\tfrac u{qz}`$ and $`b+\tau\tfrac w{qz}`$. It remains to choose $`\tau`$.
+
+In type (E1) both signs work, since the distances of $`u`$ and $`w`$ are more than $`\tfrac12-\tfrac1q-\tfrac3q\ge\tfrac1q`$. In the types (E2) and (E3) we have $`a,b\approx\tfrac\sigma n`$. Take $`\tau=\sigma`$. Then both runners are at points $`\sigma y`$ with $`\tfrac1n-\tfrac1q<y<\tfrac1n+\tfrac4q`$. Since $`\tfrac1n\ge\tfrac2q`$ and $`\tfrac1n+\tfrac5q<1`$, they are at distance at least $`\tfrac1q`$. In type (E4) take $`\tau=-\rho\eta'`$. The same estimate with $`n=6`$ applies to $`w`$, because $`b\approx\tfrac\tau6`$. Runner $`u`$ is at distance more than $`\tfrac13-\tfrac4q\ge\tfrac1q`$. □
+
+The sign matters. Let $`q=18`$ and let $`V`$ arise from $`\{19,20,\dots,35\}`$ by replacing $`21`$ and $`24`$ with $`57`$ and $`42`$. Let the runners $`57`$ and $`33`$ start at $`\tfrac16`$. This is type (E3) with $`\sigma=1`$, the hypothesis holds with $`\max V=57=3\min V`$, and $`z=27`$. With $`\tau=-1`$ runner $`57`$ is at distance $`\tfrac4{81}<\tfrac1{18}`$ from the origin. With $`\tau=1`$ all runners are at distance at least $`\tfrac1{18}`$.
+
+### 5.8. Exact certificates for bounded lifts
+
+For $`k=5`$ and $`k=7`$ the exceptional data can be treated on all complete systems of moderate size, for whole rectangles of real starts at once.
+
+**Theorem 5.16 (Bounded lifts).** Let $`(k,N)=(5,53)`$ or $`(k,N)=(7,31)`$, and let $`V\subseteq\{1,\dots,N\}`$ be a complete system of nonzero residues modulo $`q=k+1`$. Then $`L(V;\alpha)\ge 1/q`$ for every start $`\alpha\in\mathbb{T}^k`$ of defect at most $`2`$.
+
+*Proof, with a finite computation.* By Lemma 2.2 and Theorem 5.11 only exceptional data need to be considered. For given $`V`$, $`u`$, $`w`$ and given signs, the exceptional pairs $`(a,b)`$ form an open square of side $`\tfrac2q`$. We prove the bound on its closure, which we call an *exceptional rectangle*. The substitution $`t\mapsto -t`$ replaces $`(a,b)`$ by $`(-a,-b)`$, so it suffices to treat $`\sigma=1`$ in (E2) and (E3) and $`\rho\eta=1`$ in (E4).
+
+For $`q=6`$ only (E3) and (E4) occur, with $`1+4`$ choices of $`u`$, $`w`$ and the signs. Each residue class has $`9`$ elements up to $`53`$. This gives $`5\cdot 9^5=295245`$ exceptional rectangles. For $`q=8`$ only (E1) and (E2) occur, with $`2+1`$ choices, and each class has $`4`$ elements up to $`31`$. This gives $`3\cdot 4^7=49152`$ exceptional rectangles.
+
+A rectangle is divided into $`h\times h`$ equal closed squares with $`h\in\{1,2,4,8\}`$. For each square the program looks for one time $`t=\tfrac i{120q}`$ with the following property: every stationary runner is at distance at least $`\tfrac1q`$ at time $`t`$, and as $`(a,b)`$ runs through the square, the positions of $`u`$ and of $`w`$ at time $`t`$ stay in the arc $`[\tfrac1q,1-\tfrac1q]`$. Such a time proves the bound on the whole square, for all real $`a`$ and $`b`$ in it. For $`q=6`$ all rectangles except three are settled in this way: $`295211`$ with $`h=1`$, $`25`$ with $`h=2`$, $`3`$ with $`h=4`$ and $`3`$ with $`h=8`$. For $`q=8`$ all are settled, $`49081`$ with $`h=1`$ and $`71`$ with $`h=2`$.
+
+The three remaining rectangles have $`V=m[5]=\{m,2m,3m,4m,5m\}`$ with $`m=1,5,7`$, displaced speeds $`m`$ and $`5m`$, and type (E3). By Remark 5.2(1) we may divide the speeds by $`m`$. So let $`V=[5]`$, let the runners $`1`$ and $`5`$ start at $`a`$ and $`b`$ with $`0\le a,b\le\tfrac13`$, and let the runners $`2,3,4`$ start at $`0`$. The following times put all runners at distance at least $`\tfrac16`$ from the origin.
+
+(1) If $`a\ge\tfrac1{12}`$, take $`t=\tfrac1{12}`$. The positions of the runners $`1,\dots,5`$ are $`\tfrac1{12}+a`$, $`\tfrac16`$, $`\tfrac14`$, $`\tfrac13`$, $`\tfrac5{12}+b`$.
+
+(2) If $`b\ge\tfrac1{12}`$, take $`t=\tfrac5{12}`$. The positions are $`\tfrac5{12}+a`$, $`\tfrac56`$, $`\tfrac14`$, $`\tfrac23`$, $`\tfrac1{12}+b`$.
+
+(3) If $`a,b\le\tfrac1{12}`$ and $`b\le 5a`$, take $`t=\tfrac16-a`$. The positions are $`\tfrac16`$, $`\tfrac13-2a`$, $`\tfrac12-3a`$, $`\tfrac23-4a`$, $`\tfrac56-(5a-b)`$, and $`0\le 5a-b\le\tfrac5{12}`$.
+
+(4) If $`a,b\le\tfrac1{12}`$ and $`b\ge 5a`$, take $`t=-\tfrac16-a`$. Then $`a\le\tfrac1{60}`$. The positions are $`-\tfrac16`$, $`-\tfrac13-2a`$, $`-\tfrac12-3a`$, $`-\tfrac23-4a`$, $`\tfrac16+(b-5a)`$, and $`0\le b-5a\le\tfrac1{12}`$.
+
+In each case all five positions lie in $`[\tfrac16,\tfrac56]`$ modulo $`1`$. □
+
+Theorem 5.16 is a finite result. It covers all real starts of defect at most two on finitely many speed sets, and it does not settle the exceptional data for speeds of arbitrary size. Together with Theorem 5.14, Corollary 5.12 and Proposition 5.15 it leaves the question stated in Problem 7.2(a).
 
 ## 6. Signed relations: the criterion of Yi, Gill, Kim and Bu
 
@@ -790,7 +998,7 @@ So $`G(q)\le G(10)<1`$ for all $`q\ge 10`$, which gives $`\tan^2(\pi/q)<1/(q-1)`
 
 For the second claim, $`\tan x\ge x+x^3/3`$ for $`0\le x<\pi/2`$, because the Taylor series of the tangent has non-negative coefficients. With $`x_0=\tfrac{157}{450}<\tfrac\pi9`$ we get $`\tan(\pi/9)>x_0+x_0^3/3`$, and $`(x_0+x_0^3/3)^2>\tfrac18`$ by direct calculation. So $`\cot^2(\pi/9)<8`$. □
 
-The next statement is Theorem 1.18 of [YGKB26] with all thresholds equal to $`1/(k+1)`$, in contrapositive form, together with Remark 17.2 there. Version 1 of this paper called it Theorem E.
+The existence of a negative-weight relation in the next proposition follows from Theorem 1.18 of [YGKB26] with all thresholds equal to $`1/(k+1)`$, by contraposition. Remark 17.2 gives the parity rule. The stronger conclusion $`J<0`$ follows from (19) and Lemma 6.2. Version 1 of this paper called it Theorem E.
 
 **Proposition 6.3 (Yi, Gill, Kim and Bu [YGKB26]).** Let $`k\ge 9`$ and $`L(V;\alpha)\le 1/(k+1)`$. Then $`J<0`$. Hence there is a nonzero $`e\in\mathcal{R}(V)`$ with
 
@@ -802,7 +1010,7 @@ If $`\alpha=\beta_B`$ is a half-integer start, this means that the number of ind
 
 *Proof.* By Lemma 6.2 with $`q=k+1`$, the factor $`\cot^2(\pi/(k+1))-k`$ is positive, and $`P>0`$. So (19) gives $`J<0`$. The term $`e=0`$ contributes $`0`$ to $`J`$, so some nonzero $`e\in\mathcal{R}(V)`$ has $`s(e)\omega_\alpha(e)<0`$, which is the displayed inequality. For $`\alpha=\beta_B`$ we have $`e\cdot\alpha\equiv\tfrac12\#\{i:e_i\ne 0,\ v_i\in B\}\pmod 1`$, because $`e_i\equiv|e_i|\pmod 2`$. So $`\cos(2\pi e\cdot\alpha)=(-1)^{\#\{i:e_i\ne 0,\,v_i\in B\}}`$, and the sign of $`(-1)^{s(e)}\cos(2\pi e\cdot\alpha)`$ is $`(-1)^{\#\{i:e_i\ne 0,\,v_i\notin B\}}`$. □
 
-*Derivation from [YGKB26].* In Theorem 1.18 of [YGKB26] take the start $`s=\alpha`$ and all thresholds $`\delta_i=1/(k+1)`$. For $`k\ge 9`$ the hypothesis $`\sum_i\tan^2(\pi\delta_i)<1`$ holds. If every relation $`e`$ had $`(-1)^{s(e)}\cos(2\pi e\cdot\alpha)\ge 0`$, that theorem would give a set of times of positive measure on which every runner is farther than $`1/(k+1)`$ from the origin, so that $`L(V;\alpha)>1/(k+1)`$. The contrapositive is Proposition 6.3, including the tight case $`L(V;\alpha)=1/(k+1)`$. The parity statement for $`\alpha=\beta_B`$ is Remark 17.2 of [YGKB26]: runners that start at the antipode do not count. The case $`\alpha=0`$ is Theorem 1.14 of [YGKB26].
+*Derivation from [YGKB26].* In Theorem 1.18 of [YGKB26] take the start $`s=\alpha`$ and all thresholds $`\delta_i=1/(k+1)`$. For $`k\ge 9`$ the hypothesis $`\sum_i\tan^2(\pi\delta_i)<1`$ holds. If every relation $`e`$ had $`(-1)^{s(e)}\cos(2\pi e\cdot\alpha)\ge 0`$, that theorem would give a set of times of positive measure on which every runner is farther than $`1/(k+1)`$ from the origin, so that $`L(V;\alpha)>1/(k+1)`$. The contrapositive gives the existence of a negative-weight relation in Proposition 6.3, including the tight case $`L(V;\alpha)=1/(k+1)`$. The parity statement for $`\alpha=\beta_B`$ is Remark 17.2 of [YGKB26]: runners that start at the antipode do not count. The case $`\alpha=0`$ is Theorem 1.14 of [YGKB26].
 
 The inequality (19) weights all relations, and it is gauge invariant. The method starts at $`k=9`$ and not earlier, since for $`k=8`$ the factor $`\cot^2(\pi/9)-8`$ is negative by Lemma 6.2. The authors of [YGKB26] show in addition that this threshold cannot be lowered by any certificate with Fourier support in $`\{-1,0,1\}^k`$.
 
@@ -920,25 +1128,29 @@ For starts of defect $`1`$ the circle passes through $`0`$ and $`\tfrac12e_j`$, 
 
 ## 7. Open problems
 
-**Problem 7.1 (Single half defects).** Is $`L(V;\tfrac12e_j)\ge 1/(k+1)`$ for every $`V`$ and every runner $`j`$? By Corollary 3.5(b), this together with the Lonely Runner Conjecture is equivalent, for $`k\ge 3`$, to the bound for all starts of defect at most $`1`$. By Lemma 2.2(d), the single half defect at $`j`$ is the Lonely Runner Conjecture itself when $`v_j`$ is the unique speed of least $`2`$-adic valuation. Theorems 5.1 and 5.8 give the bound for residue systems modulo $`k+1`$ and for all $`k`$-subsets of $`\{1,\dots,20\}`$ with $`5\le k\le 10`$.
+*Resolved since version 2.* Version 2 asked whether $`L_{\mathrm{half}}([k])=1/(k+1)`$ for all $`k`$. Theorem 2.6 answers this affirmatively. Version 2 also asked whether every start of defect at most $`2`$ satisfies the bound $`1/(k+1)`$. Theorem 5.14 proves this on $`[k]`$ for all $`k\ge 5`$. For general speeds the second question remains open, as part of the following list.
 
-**Problem 7.2 (Defect two).** Is $`L(V;\alpha)\ge 1/(k+1)`$ for every start of defect at most $`2`$? More generally, what is the least defect of a start with $`L(V;\alpha)<1/(k+1)`$, as a function of $`k`$? Table 6 shows that it is at most $`3`$ for $`k=6`$; no lower bound, and no minimality of the listed examples, is claimed. There is no fold inequality for two displaced runners (Theorem 3.8), so a proof needs a new idea. Extending Theorem 5.1(ii) to odd $`k`$ would be a first step.
+**Problem 7.1 (Single half defects).** Is $`L(V;\tfrac12e_j)\ge 1/(k+1)`$ for every $`V`$ and every runner $`j`$? By Corollary 3.5(b), this together with the Lonely Runner Conjecture is equivalent, for $`k\ge 3`$, to the bound for all starts of defect at most $`1`$. By Lemma 2.2(d), the single half defect at $`j`$ is the Lonely Runner Conjecture itself when $`v_j`$ is the unique speed of least $`2`$-adic valuation. The bound is known for $`V=[k]`$ (Theorem 2.6), for residue systems modulo $`k+1`$ with $`k\ge 5`$ (Theorem 5.1) and for all $`k`$-subsets of $`\{1,\dots,20\}`$ with $`5\le k\le 10`$ (Theorem 5.8).
+
+**Problem 7.2 (Defect two).**
+
+(a) (Exceptional lifts.) Let $`k\ge 5`$ be odd with $`q=k+1`$ divisible by $`4`$ or by $`6`$, let $`V`$ be a complete system of nonzero residues modulo $`q`$, and let $`(u,w;a,b)`$ be exceptional in the sense of Definition 5.10. Is $`L(V;ae_u+be_w)\ge 1/q`$? The answer is yes if $`V=[k]`$, if $`V`$ satisfies the spread condition of Proposition 5.15 and $`k\ge 13`$, and if $`V`$ lies in one of the boxes of Theorems 5.8(a) and 5.16. By Theorem 5.11 no time $`\tfrac rq`$ is a witness. A positive answer for all such $`V`$ would extend Theorem 5.1(ii) to all $`k\ge 5`$.
+
+(b) Is $`L(V;\alpha)\ge 1/(k+1)`$ for every $`V`$ and every start of defect at most $`2`$? There is no fold inequality for two displaced runners (Theorem 3.8), so a proof needs a new idea.
+
+(c) What is the least defect of a start with $`L(V;\alpha)<1/(k+1)`$, as a function of $`k`$? Table 6 shows that it is at most $`3`$ for $`k=6`$. No lower bound, and no minimality of the listed examples, is claimed.
 
 **Problem 7.3 (Half-integer starts).**
 
-(a) Is $`L_{\mathrm{half}}(V)\ge\tfrac16`$ for all $`5`$-element sets $`V`$? No failure exists with speeds up to $`36`$.
+(a) Is $`L_{\mathrm{half}}(V)\ge\tfrac16`$ for all $`5`$-element sets $`V`$? No failure exists with speeds up to $`36`$, and Proposition 2.10 restricts the divisibility of the speeds of a failure by $`6`$ and by odd primes.
 
-(b) Does $`L_{\mathrm{half}}(V)\ge 1/(k+1)`$ hold for all odd $`k`$? No failure was found for $`k=7`$ with speeds up to $`18`$, while $`k=6`$ and $`k=8`$ fail.
+(b) Does $`L_{\mathrm{half}}(V)\ge 1/(k+1)`$ hold for all odd $`k`$ and all $`V`$? No failure was found for $`k=7`$ with speeds up to $`18`$, while $`k=6`$ and $`k=8`$ fail.
 
-(c) Is $`L_{\mathrm{half}}([k])=1/(k+1)`$ for all $`k`$? Theorem 2.6 proves this for $`k\equiv 1\pmod 4`$.
-
-(d) Explain why each failing $`6`$-set in Theorem 2.8 fails on exactly one gauge class, always with the value $`\tfrac3{22}`$.
+(c) Explain why each failing $`6`$-set in Theorem 2.8 fails on exactly one gauge class, always with the value $`\tfrac3{22}`$.
 
 ## Appendix A. Verification and repository map
 
-All computations are reproduced by the script `verify_paper.py`. The wrapper `reproduce.sh` runs it as `python3 -OB verify_paper.py`. The script uses the Python standard library only, with integer and `Fraction` arithmetic. It contains no floating-point literal and no `assert` statement. The default run takes about twenty-five seconds. The option `--full` adds the larger exhaustions and takes about seventy seconds. This option is spelled with two ASCII hyphens. The script accepts no other argument and stops with an error on any other, so that a mistyped option cannot silently select the default run. Each check prints one line with a label `C01` to `C20`.
-
-Table 11 maps the statements of this paper to these checks and to the claim identifiers of the repository [Dub26], from which the results were assembled. The identifiers are not used anywhere else in the paper. The repository card `THM_W44D_SIGNED` records the statement of Proposition 6.3 without the attribution to [YGKB26]. The attribution made in this paper supersedes that card. The ranges in Theorem 2.8 for $`k=5,6,7`$ and for the three $`8`$-sets, the boxes of Theorem 5.8(a) other than $`(5,16)`$, the full list in Theorem 5.8(b), and the range $`\{1,\dots,20\}`$ in Theorem 5.8(c) for $`k\ge 6`$ are checked under `--full`. The default run checks smaller ranges of the same statements, which it prints. For Theorem 5.8(b) the default run treats only the four sets with $`k\in\{5,6\}`$, $`m\in\{2,3\}`$ and $`i=2`$. The bound $`L\ge 1/(2k_{\mathrm{eff}})`$ of Lemma 4.1(a) is tested in `C10` only on the seeded cases with $`k\le 4`$, and the script prints how many these are.
+All computations are reproduced by the script `verify_paper.py`. The wrapper `reproduce.sh` runs it as `python3 -OB verify_paper.py`. The script uses the Python standard library only, with integer and `Fraction` arithmetic. It contains no floating-point literal and no `assert` statement. The default run takes about thirty seconds. The option `--full` adds the larger exhaustions and takes about seventy seconds. This option is spelled with two ASCII hyphens. The script accepts no other argument and stops with an error on any other, so that a mistyped option cannot silently select the default run. Each check prints one line with a label `C01` to `C28`. The checks `C21` to `C28` are new in version 3 and run completely in the default run.
 
 **Table 11.** Statements, checks in `verify_paper.py`, and repository claim identifiers.
 
@@ -946,14 +1158,17 @@ Table 11 maps the statements of this paper to these checks and to the claim iden
 |---|---|---|
 | Lemma 2.1, Lemma 2.2 | C01, C13 | `OBJ_W31A_LHALF` |
 | Proposition 2.3, Remark 2.4 | C02 | `THM_W31A_HALF_COSET_DICTIONARY` |
-| Proposition 2.5, Theorem 2.6 | C03, C04 | `THM_W31A_HALF_SURVIVAL` |
+| Proposition 2.5 | C03 | `THM_W31A_HALF_SURVIVAL` |
+| Theorem 2.6 | C04, C21 | `THM_W48A_HALF_CONSECUTIVE` |
 | Theorem 2.7, Table 2 | C05 | `EX_W31A_HALF_K6` |
 | Theorem 2.8, Table 3 | C05 | `EX_W31A_HALF_K6`, `EX_W31A_HALF_K8` |
 | Proposition 2.9 | C20 | none (new in version 2) |
+| Proposition 2.10 | C28 | `THM_W48A_HALF_CLASSES` |
 | Lemmas 3.1, 3.2, Theorem 3.3 | C06, C07 | `THM_W39B_ONE_DEFECT_FOLD` |
 | Example 3.4 | C08 | `THM_W39B_ONE_DEFECT_FOLD` |
-| Corollary 3.6, Table 4 | C07 | `THM_W39B_ONE_DEFECT_FOLD` |
+| Corollaries 3.5, 3.6, Table 4 | C07 | `THM_W39B_ONE_DEFECT_FOLD` |
 | Proposition 3.7, Theorem 3.8 | C09 | `FALSE_W39B_TWO_DEFECT_FOLD` |
+| Corollary 3.9 | C22 | `THM_W48A_HALF_PLUS_ONE` |
 | Lemmas 4.1, 4.2, Theorem 4.4 | C10 | `THM_W39B_COLLISION_COUNT_MIN` |
 | Example 4.3 | C10 | `THM_W39B_COLLISION_COUNT_MIN` |
 | Proposition 4.5, Table 5 | C11 | `BARRIER_W39B_ZERO_SCALE_TWO_DEFECT` |
@@ -961,11 +1176,23 @@ Table 11 maps the statements of this paper to these checks and to the claim iden
 | Lemmas 5.3, 5.5, Theorem 5.6 | C14 | `THM_W44D_CONTACT` |
 | Theorem 5.8 | C15, C16, C17 | `THM_W44D_BOX` |
 | Proposition 5.9, Table 6 | C18 | `THM_W44D_LEDGER` |
+| Definition 5.10 | C23 | `OBJ_W48A_EXCEPTIONAL_PAIRS` |
+| Theorem 5.11, Corollary 5.12 | C23 | `THM_W48A_EVEN_RESIDUE_TWO` |
+| Proposition 5.13(a), (b) | C23, C24 | `BARRIER_W48A_GRID_TIMES` |
+| Proposition 5.13(c) | C24 | `EX_W49A_UNIFORM_E3` |
+| Theorem 5.14 | C25, C24 | `THM_W48A_CONSECUTIVE_TWO` |
+| Proposition 5.15 | C26 | `THM_W48A_SPREAD_TWO` |
+| Theorem 5.16 | C27 | recorded in `OPEN_W48A_EXCEPTIONAL_LIFTS` |
 | Propositions 6.1, 6.3 (from [YGKB26]), Lemma 6.2 | C19 | `THM_W44D_SIGNED` |
 | Example 6.5, Tables 7, 8 | C19 | none (new in version 2) |
 | Example 6.6, Tables 9, 10 | C19 | `OBJ_W44D_PHASE` |
 | Proposition 6.7 | C19 | none (new in version 2) |
-| Problems 7.1, 7.2, 7.3 |  | `OPEN_W39B_DEFECT_NUMBER` |
+| Problem 7.2(a) |  | `OPEN_W48A_EXCEPTIONAL_LIFTS` |
+| Problems 7.1, 7.2(b), (c), 7.3 |  | `OPEN_W39B_DEFECT_NUMBER` |
+
+Table 11 maps the statements of this paper to these checks and to the claim identifiers of the repository [Dub26], from which the results were assembled. The identifiers are not used anywhere else in the paper. The repository card `THM_W44D_SIGNED` records the statement of Proposition 6.3, and its source field now names Theorem 1.18 and Remark 17.2 of [YGKB26]. The ranges in Theorem 2.8 for $`k=5,6,7`$ and for the three $`8`$-sets, the boxes of Theorem 5.8(a) other than $`(5,16)`$, the full list in Theorem 5.8(b), and the range $`\{1,\dots,20\}`$ in Theorem 5.8(c) for $`k\ge 6`$ are checked under `--full`. The default run checks smaller ranges of the same statements, which it prints. For Theorem 5.8(b) the default run treats only the four sets with $`k\in\{5,6\}`$, $`m\in\{2,3\}`$ and $`i=2`$. The bound $`L\ge 1/(2k_{\mathrm{eff}})`$ of Lemma 4.1(a) is tested in `C10` only on the seeded cases with $`k\le 4`$, and the script prints how many these are.
+
+The checks of the statements that are new in version 3 have the following scope. `C04` tests one representative per half-integer gauge class on $`[k]`$ for $`1\le k\le 20`$. `C21` recomputes, for all $`q`$ from $`4`$ to $`512`$ and for selected larger $`q`$, the forced values at the times listed after Theorem 2.6, and verifies by an exact truth table on the forced coordinates that every half-integer start succeeds at one of them. `C22` verifies Corollary 3.9 on all $`20476`$ coordinate circles for $`3\le k\le 11`$, for all real $`a`$. `C23` compares, for all even $`q`$ from $`4`$ to $`64`$ and for all real $`a`$ and $`b`$, the set of failing pairs with Definition 5.10. This is a finite comparison because failure at the times $`\tfrac rq`$ is constant on the points $`\tfrac jq`$ and on the open arcs between them. `C24` replays Proposition 5.13(b) and (c) and the example after Theorem 5.14. `C25` verifies the times in the proof of Theorem 5.14 on whole closed exceptional rectangles, for all even $`q`$ from $`8`$ to $`192`$ and selected larger $`q`$. `C26` does the same for Proposition 5.15 on sample systems and replays the example after it. `C27` is the computation of Theorem 5.16. `C28` tests Proposition 2.10, part (c) of it on all pairs of positions of the two outside runners for $`p\le 31`$. For all other values of the parameters the statements rest on the proofs.
 
 ## References
 
@@ -987,11 +1214,13 @@ Table 11 maps the statements of this paper to these checks and to the claim iden
 
 [HJ26] X. Hu and Y. Jing, Near optimal gap in the Lonely Runner Conjecture, preprint, arXiv:2610.23790, 2026.
 
+[MSS25] R.-D. Malikiosis, F. Santos and M. Schymura, Linearly-exponential checking is enough for the lonely runner conjecture and some of its variants, Forum Math. Sigma 13 (2025), Paper No. e164, 32 pp.; arXiv:2411.06903v2.
+
 [PS25] G. Perarnau and O. Serra, The Lonely Runner Conjecture turns 60, preprint, arXiv:2409.20160v3, 2025.
 
 [Pol26] D. Poliakova, More (shifted) runners, less loneliness, preprint, arXiv:2609.23952v1, 2026.
 
-[Dub26] D. Dubats, *lonely-runner*, software repository at commit `72ef57a`, 2026, <https://github.com/manthedan/lonely-runner>.
+[Dub26] D. Dubats, *lonely-runner*, software repository at commit `1b7a178`, 2026, <https://github.com/manthedan/lonely-runner>.
 
 [Ros25] M. Rosenfeld, The lonely runner conjecture holds for eight runners, preprint, arXiv:2509.14111, 2025.
 

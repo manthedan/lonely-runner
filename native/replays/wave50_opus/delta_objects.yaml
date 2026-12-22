@@ -1,0 +1,42 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W50O_TAU",
+      "kind": "proto_definition",
+      "status": "proved_unaudited",
+      "symbol": "tau(V)",
+      "definition": "v_1 times the least t>0 at which every v in V has distance at least 1/(|V|+1) from the integers after multiplication by t, with v_1=min V.",
+      "invariants": [
+        "Invariant under scaling all speeds",
+        "At least 1/(|V|+1)"
+      ],
+      "source": "Wave 50-Opus blueprint.md preamble"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W50O_FOUR",
+      "kind": "finite_family",
+      "definition": "Speeds proportional to (1, 9/4, 33/10, 9+e) for rational 0<e<=1/1000.",
+      "properties": [
+        "tau=31/(5(9+e)), tending to 31/45"
+      ]
+    },
+    {
+      "id": "EX_W50O_FIVE",
+      "kind": "finite_family",
+      "definition": "Speeds proportional to (1, 12/5, 55/19+e, 19/5, 5+e) for rational 0<e<=1/1000.",
+      "properties": [
+        "tau=(25/6)/(55/19+e), tending to 95/66"
+      ]
+    },
+    {
+      "id": "EX_W50O_NINE",
+      "kind": "finite_set",
+      "definition": "(2000, 4596, 5642, 6479, 8056, 10239, 12308, 15043, 18006)",
+      "properties": [
+        "tau=5050/3077"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W62H_PIVOT",
+      "kind": "proto_definition",
+      "symbol": "E, F, T",
+      "definition": "For even q ≥ 6 and positive integer speeds v_i ≡ i (mod q), 1 ≤ i ≤ q−1, let E be the real annihilator of the integer relations of sup norm ≤T=q(16q)^6. Partition the coordinate maps on E by proportionality. A large class F has size ≥q/2.",
+      "invariants": [
+        "Every point of E is approximated modulo one in sup norm within 1/(8q²) by tv.",
+        "Two coordinates in a common class have equal J_i/v_i for every J in E. A large class has primitive height at most (q−1)! T^(q−1)."
+      ],
+      "status": "audited",
+      "source": "Wave 62H blueprint.md Steps 2–6. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62H_CONTACT",
+      "kind": "proto_definition",
+      "symbol": "F₀, t_j, z′",
+      "definition": "For a bounded rational cell of slow periods and time offsets, F₀ is the closure face where all uncovered closed gaps shrink to points t_j. Use endpoint increments on the active constraints as new targets. For each remaining row share torus offsets across these targets according to the integral coefficient matrix of the affine locations t_j. Rational constants give residue branches at integer frequencies and one extra shared offset at free real frequencies.",
+      "invariants": [
+        "Strict coverage of the cell gaps at some parameters is equivalent to solvability of the resulting real problem when F₀ is nonempty and fewer than q/2 rows remain.",
+        "Between real stages either the number of remaining rows drops or a normalized target variable is eliminated."
+      ],
+      "status": "audited",
+      "source": "Wave 62H blueprint.md Steps 13–19. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W62H_JOINT",
+      "kind": "family",
+      "definition": "Wave 62H blueprint.md Steps 7–11. For prime d≥31 and positive signs in any E family, prescribe delay residues modulo q lcm(1,…,d−1), retain speed 1 and realize the two oriented layers by ranked shifts at that modulus.",
+      "properties": [
+        "For open exceptional boxes, combining grids of multiplier below d with every translate through closed radius (q−2)/(m−1) still fails.",
+        "The layer vector belongs to the short-relation space, every parallel class has size ≤m, and all starts have strict continuous clearance above 1/q."
+      ]
+    }
+  ]
+}

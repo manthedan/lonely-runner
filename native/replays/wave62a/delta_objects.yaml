@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W62A_ZERO_INSERTION",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "g_s",
+      "definition": "On total degree at most d in m-1 variables with m>d, assign a Fourier mode of support s the moment (-1)^s/binom(m-1,s).",
+      "invariants": [
+        "Inserting a uniformly positioned zero annihilates every nonconstant mode through degree d.",
+        "Positivity on nonnegative tests follows for m>=10^6 d (1+ceil(log_2 d))^2."
+      ],
+      "source": "Wave 62A blueprint.md Steps 2–8. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62A_MARKED_PAIRS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "A(w,C)",
+      "definition": "Given a retained core and optional single marked outside speed among t anchors w, count pairs (i,q) with i a fresh core position, 1<=q<=Ck and q v_i=c.w for integral c of height at most Ck.",
+      "invariants": [
+        "After the short-relation exclusion of Step 10, each divisor b>=k^a of q occurs at at most t distinct fresh positions for sufficiently large k.",
+        "Multiplicity at a fixed pair is bounded by one plus the nonzero relation count on the anchors at doubled height."
+      ],
+      "source": "Wave 62A blueprint.md Steps 10–13. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    }
+  ],
+  "counterexamples": []
+}

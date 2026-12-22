@@ -27,19 +27,19 @@ jobs:
         run: python3 -B -m unittest discover -s tests
       - name: Install MathJax validator
         run: |
-          mkdir -p /tmp/mj
-          npm --prefix /tmp/mj install --no-save --silent mathjax-full@3.2.2
-          echo "NODE_PATH=/tmp/mj/node_modules" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/mj"
+          npm --prefix "$RUNNER_TEMP/mj" install --no-save --silent mathjax-full@3.2.2
+          echo "NODE_PATH=$RUNNER_TEMP/mj/node_modules" >> "$GITHUB_ENV"
       - name: Lint all Markdown and run MathJax
         run: python3 scripts/lint_math.py --check --mathjax
       - name: Verify gain55 package manifest
         run: python3 gain55-preprint/scripts/check_package.py
       - name: Verify reproducible PDFs
         run: |
-          python3 -m venv /tmp/uv-venv
-          /tmp/uv-venv/bin/pip install --quiet uv
-          /tmp/uv-venv/bin/uv run --script scripts/build_paper.py --check
-          /tmp/uv-venv/bin/uv run --script gain55-preprint/scripts/build_paper.py --check
+          python3 -m venv "$RUNNER_TEMP/uv-venv"
+          "$RUNNER_TEMP/uv-venv"/bin/pip install --quiet uv
+          "$RUNNER_TEMP/uv-venv"/bin/uv run --script scripts/build_paper.py --check
+          "$RUNNER_TEMP/uv-venv"/bin/uv run --script gain55-preprint/scripts/build_paper.py --check
 
   render:
     runs-on: ubuntu-24.04

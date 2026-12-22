@@ -40,4 +40,4 @@ Hypothesis tested: Given `L(v) <= 1/n` (`n = k+1`, primitive `v in Z_{>0}^k`) an
 - Step 3 [coprime specialization]: On `V = {A} U V_odd` (`k >= 3`), `W_odd = W cap {m_A = 0}` gives direct sum `L_0 = Z e_A (+) L_odd` (`v_odd = U_odd c_odd`, `m_odd = k-1-rank(W_odd) <= k/2 + O(k/log k)`, `det(L_odd) <= T^r`). `OBJ_UNIT_ANCHOR_LAW` (`A = (c')^T v_odd`, `||c'||_2^2 < k + 7/2 + O(1/k)`) + Wave 9B `D_* | A` becomes `A = <U_odd^T c', c_odd> == 0 (mod D_*)`, adding at most `+1` to rank (factor `<= sqrt(k + 4.5)` in `det`) with no further collapse of `m_odd`. QED.
 
 ## 4. Phase-2 Files
-- `file:///home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-76b9272f/blueprint_phase2.md` | [delta_claims.jsonl](delta_claims.jsonl) | [delta_objects.yaml](delta_objects.yaml) | [reproduce.sh](reproduce.sh)
+- `blueprint_phase2.md` | [delta_claims.jsonl](delta_claims.jsonl) | [delta_objects.yaml](delta_objects.yaml) | [reproduce.sh](reproduce.sh)

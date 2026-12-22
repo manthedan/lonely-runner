@@ -1,0 +1,16 @@
+{
+  "wave_id": "wave62d",
+  "source_origin": "manthedan/lonely-runner@56955f58bf6214a206194790d5d5e6d0e726bd71",
+  "claim_ids": [
+    "THM_W62D_LOCAL_SUMS",
+    "BARRIER_W62D_SIGNED_DEGREE",
+    "OPEN_W62D_DEGREE_GAP"
+  ],
+  "files": {
+    "blueprint.md": "ed27f46cb594a0ac2eb623292bf6612bce91334d01095f32b1a96942eb16b492",
+    "delta_claims.jsonl": "db350940f7362b7e0570a8f473c2baaa063d1b4d6176d22fce39924da83d6876",
+    "delta_objects.yaml": "2f748539871c093cd900d4b5f8b767530f55c48da564dfdf3c8f5c3ce27c81ff",
+    "reproduce.sh": "04d4e3011c2353d5a363eca0692e88e02ae29842284251c650f002f8c10a7009",
+    "verify.py": "03af8df4b7003f045d8424b00ba7f3e294f76121d008e4aa292f4fad46a36606"
+  }
+}

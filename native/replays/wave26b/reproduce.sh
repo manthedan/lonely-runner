@@ -2,7 +2,7 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 TMPDIR="$PWD" PYTHONPATH="$PWD/base_native:$PWD/w24b"
-A=/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-13b18f56
+A=../wave24a
 sha256sum --check --status <<EOF
 560a0e428489c40bc90eb4b57f86f02ea90b78e3db848b5efeeeb9cb0bae11cc  $A/reproduce.sh
 00d81a77b9dcff472b3bcf67813664e0ad22c396543b1a7ecec307311da8f69c  w24b/verify.py

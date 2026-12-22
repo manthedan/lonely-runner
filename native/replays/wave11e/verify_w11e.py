@@ -11,7 +11,7 @@ from random import Random
 
 import oracle as o
 
-W11A = Path("/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-375b0ca0")
+W11A = Path(__file__).resolve().parents[1] / "wave11a"
 EX_W11A_SQRT15 = sorted({p * j for p in (2, 3, 5, 7) for j in range(1, 5)})
 rng = Random(1157)
 RANDOM = {f"RANDOM{k}": sorted(rng.sample(range(1, 3 * k + 2), k)) for k in (3, 5, 7)}

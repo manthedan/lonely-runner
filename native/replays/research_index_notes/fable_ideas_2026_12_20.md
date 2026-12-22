@@ -4,7 +4,7 @@ Scope: ideas only, no repo edits. I read `FRONTIER_INDEX.md` and the headings of
 
 Notation: `δ = 1/N`, arcs `A_v = {t : ‖vt‖ < δ}`, `X = Σ_v 1_{A_v}`, `p = meas{X = 0}`. `D(V)` is the set of all divisors of elements of `V`, and `v_q = min{v ∈ V : q | v}`.
 
-**What I actually checked** (exact arithmetic or brute force; the two throwaway scripts are `/private/tmp/claude-501/-Users-macthedan--t3-scratch-2026-12-15-can-you-examine-the-recent-89ae3468/f7809536-4b4f-4a88-a593-f11a0cc192cd/scratchpad/rad.py` and `/private/tmp/claude-501/-Users-macthedan--t3-scratch-2026-12-15-can-you-examine-the-recent-89ae3468/f7809536-4b4f-4a88-a593-f11a0cc192cd/scratchpad/chk.py`, in a session scratchpad that may be cleared):
+**What I actually checked** (exact arithmetic or brute force; the two throwaway scripts are `rad.py` and `chk.py`, in a session scratchpad that may be cleared):
 
 | Claim | Check | Result |
 | --- | --- | --- |

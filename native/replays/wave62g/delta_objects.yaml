@@ -1,0 +1,57 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W62G_DELETION",
+      "kind": "proto_definition",
+      "symbol": "p_j >= a_j(1-a_{j-1})",
+      "definition": "At successive deletion stages, a_j is the fraction lost relative to the current survivors. Budget p_j bounds the loss relative to the mass two stages back. Negative indices are zero.",
+      "invariants": [
+        "Extinction forces four consecutive budgets of sum at least one, at the first crossing a_i+a_{i+2}>=1.",
+        "Refining equal cells by Q at each speed band gives budgets proportional to band population, even with arbitrary starts from the third band onward."
+      ],
+      "status": "audited",
+      "source": "Wave 62G blueprint.md Steps 3-7 | Cross-provider audit by Codex gpt-6.2-sol xhigh + Claude Opus 5.6 high."
+    },
+    {
+      "id": "OBJ_W62G_LOG_GAPS",
+      "kind": "proto_definition",
+      "symbol": "L=(2k+1)/k",
+      "definition": "Measure positive-center forbidden intervals in multiplicative windows by integrating dx/x. After sliding to a first left endpoint j-d and dividing by j, keep the central 1-2d fraction of each of j equal subintervals of [1,2].",
+      "invariants": [
+        "Contracting gap centers toward 3/2 while preserving lengths bounds the good logarithmic measure from below.",
+        "At window ratio L the sharp forbidden budget is log((k+2)/k)."
+      ],
+      "status": "audited",
+      "source": "Wave 62G blueprint.md Steps 10-12 | Cross-provider audit by Codex gpt-6.2-sol xhigh + Claude Opus 5.6 high."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W62G_THREE",
+      "kind": "finite_tuple",
+      "definition": "Successive removal fractions (1,3,8,8,10)/10.",
+      "properties": [
+        "All mass is removed.",
+        "Minimal budgets are (10,27,56,16,20)/100, with maximum consecutive triple sum 99/100. This tests only the abstract implication."
+      ]
+    },
+    {
+      "id": "EX_W62G_SHIFTED",
+      "kind": "family",
+      "definition": "k>=5, m=floor((k+1)/2)+1. Take k-m widely separated unshifted speeds beginning at one and a distant group N+j/N with starts j/m for 0<=j<m.",
+      "properties": [
+        "For any fixed window ratio at least two, separations can ensure at most m speeds per window.",
+        "Through any prescribed H, some distance is at most 1/(2m)+(m-1)H/N, below 1/(k+1) for sufficiently large N."
+      ]
+    },
+    {
+      "id": "EX_W62G_REPEAT",
+      "kind": "family",
+      "definition": "In THM_W62G_OUTLIERS with B<U, take rational 1<z<R tending to R and m fast speeds (k+2)/z^i for i=1,...,m. Complete with k-m distinct rationals in [1,k/B] including one and clear denominators.",
+      "properties": [
+        "The first forbidden intervals cover [1,z^m) in scaled time Dt.",
+        "If L<B<U the second hit of speed (k+2)/z extends coverage past B for z close enough to R."
+      ]
+    }
+  ]
+}

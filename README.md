@@ -16,7 +16,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 - [`STATE.md`](STATE.md) — Honest <=5-page state of the project (Lean checks, transitive dependency caveats, and literature baselines).
 - [`native/Lean-claims.md`](native/Lean-claims.md) & [`native/reproduce_all.py`](native/reproduce_all.py) — Full 21-package Lean verification map and single master reproducibility runner (`--fast`, `--manifests-only`, `--wave`, `--from-scratch`).
-- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 166 folders through `wave61f/`.
+- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 175 folders through `wave62i/`.
 - [`native/PROTOCOL.md`](native/PROTOCOL.md) — Research workflow, review criteria and extended test instructions.
 - [`native/objects.yaml`](native/objects.yaml) — Canonical mathematical objects, new proto-definitions, and killer counterexamples (JSON-compatible YAML).
 - [`native/claims.jsonl`](native/claims.jsonl) — Machine-readable Implication & Obstruction DAG.
@@ -26,9 +26,11 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 ## Latest results
 
-[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1040 claims and 652 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
+[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1061 claims and 679 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
 
-The graph includes 527 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=810`, `conditional=84`, `conditional_audited=48`, `invalid=0`.
+The graph includes 544 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=827`, `conditional=84`, `conditional_audited=48`, `invalid=0`.
+
+**[Wave 62](STATE.md#wave-62)** proves clearance of at least $`1/7`$ for six distinct positive integer speeds when at most two starts are nonzero after a common time translation.
 
 **[Waves 60–61](STATE.md#waves-6061)** give an explicit uniform free-shift margin and a counterexample of degree at most 111 to the proposed sign-free degree bound at 226 coordinates. Six distinct positive integer speeds with four zero starts, one half start and one arbitrary start attain clearance at least $`1/7`$.
 

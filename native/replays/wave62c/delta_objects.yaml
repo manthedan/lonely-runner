@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W62C_COLLISION",
+      "kind": "proto_definition",
+      "symbol": "A, D, b, R_b(A)",
+      "definition": "At collisions of the extreme signed speeds of a group of equal slopes modulo 49, let D be their speed difference and H the heavy speed. Assume 0 < H < D and let b ≥ 2 be the reduced denominator of H/D. Reindex by a unit lifting the reduced numerator. R_b(A) consists of nonzero fractions modulo one whose progression admits a translate in the closed difference set A on all indices j with j mod b < floor(5b/7).",
+      "invariants": [
+        "In a failure the k−2 distinct reindexed interior speed fractions and all their positive pairwise differences must simultaneously belong to R_b(A) for the applicable set in Step 12.",
+        "Unless A contains a full translated grid of that order, the order is divisible by b. For the four sets of Step 12 the simultaneous constraints force b and all orders to be at most 62."
+      ],
+      "status": "audited",
+      "source": "Wave 62C blueprint.md Steps 12–19. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    }
+  ],
+  "counterexamples": []
+}

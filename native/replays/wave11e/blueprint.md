@@ -1,6 +1,6 @@
 # Wave 11E Cross-Audit Blueprint — Wave 11A (Phase 1 `blueprint.md`)
 
-Target: `/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-375b0ca0/blueprint.md` (Phase 1 only; `blueprint_phase2.md` / `phase2.py` ignored).
+Target: `../wave11a/blueprint.md` (Phase 1 only; `blueprint_phase2.md` / `phase2.py` ignored).
 Baseline: `main/native/` @ `24246bd` (`PROTOCOL.md`, `objects.yaml`: 38, `claims.jsonl`: 71, `oracle.py` with P0-fixed `exact_L` and `gen_sqrt_grids(4)` = 16-element `{5,7,11,13}*[1..4]`).
 Overall Verdict: **PASS-WITH-MINOR-FIX** — all 5 proof pillars survive ruthless adversarial audit; **1 genuine baseline mismatch found** (`THM_W11A_TABLE` certified the stale pre-`24246bd` 15-element `EX_SQRT_GRIDS_4x4 = {2,3,5,7}*[1..4]` rather than `24246bd`'s 16-element `{5,7,11,13}*[1..4]`), plus 3 minor wording tightenings. All 19 non-falsified/non-open Wave 11A cards upgraded `PROVED_UNAUDITED -> AUDITED` (plus 3 `FALSIFIED`, 1 `OPEN`; total 23 cards; first independent audit, not `DOUBLE_AUDITED`).
 

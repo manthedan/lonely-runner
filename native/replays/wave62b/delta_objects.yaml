@@ -1,0 +1,18 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W62B_REFLECTION",
+      "kind": "proto_definition",
+      "symbol": "D_b, F(2b)",
+      "definition": "For a consecutive block of cuts let Y be the union of V_b+b and w a weight in [0,1] on their intersection. At each prime P in [6k/5,19k/10] put T=F_P ∖ (Y mod P) and F=W*1_T for W the residue sums of w. D_b counts primes dividing no speed with fewer than k/100 strict 1/k numerators.",
+      "invariants": [
+        "At such a prime the holes reflected across b give at most one more ordered hole pair than the successful numerator count.",
+        "With |Y|≤1001k/1000 and weight deficit at most k/200, F(2b) exceeds its mean by at least k/100 for large k.",
+        "A prime and a cut residue index one slot. Two distinct cuts at M≤2k² share at most two slots."
+      ],
+      "status": "audited",
+      "source": "Wave 62B blueprint.md Steps 1–10. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    }
+  ],
+  "counterexamples": []
+}

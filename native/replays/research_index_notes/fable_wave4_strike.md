@@ -1,6 +1,6 @@
 # Wave 4B strike report (Claude Fable 5.2, 2026-12-20)
 
-Scope: complete proofs with exact constants, each checked by exact or brute-force computation. Nothing in the workspace was edited. All scripts ran in `/tmp/w4b` and are reproduced verbatim in the appendix, because `/tmp` may be cleared.
+Scope: complete proofs with exact constants, each checked by exact or brute-force computation. Nothing in the workspace was edited. All scripts ran in a temporary directory and are reproduced verbatim in the appendix.
 
 ## 0. Executive summary
 

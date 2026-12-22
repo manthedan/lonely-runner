@@ -1,0 +1,14 @@
+{
+  "wave_id": "wave62c",
+  "source_origin": "manthedan/lonely-runner@5868b12b94684459cc45cbe6de132f3d5ace82b6",
+  "claim_ids": [
+    "THM_W62C_TWO_SIX"
+  ],
+  "files": {
+    "blueprint.md": "bdeabdeca606452c1b16c26f528aaed7c01a34e2f0b22489542d2b05fd931194",
+    "delta_claims.jsonl": "19d847ec94bb1dfbea1745f460f2440a06a294dc84c4498cefd6b9a129edfb5b",
+    "delta_objects.yaml": "84131ff458d7571d3672eac2cfcb18a0aa780ebe20bddbd4bfa89b89579542b7",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "ecf06bd6efc2e780ab4f44f8bd8c5fa210154686a00343682025c66803c02474"
+  }
+}

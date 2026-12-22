@@ -14,7 +14,7 @@ T=\{s\in G^\times:\ \sum_{j\in\mathbb Z}F(x+2j,r+js)=1\ \text{a.e. in }(x,r)\}.
 
 If $`T\ne\varnothing`$, there is an integer $`1\le M\le C`$ such that $`|V_N\triangle M[1,N]|=o(N)`$ on this subsequence.
 
-This is a research proof for independent audit. It uses the shifted tests available for actual almost-covers, not a claim that arbitrary measurable solutions of just the unshifted inequalities are binary. The conductor is never computed or searched. The new steps are a multiplicative average that pays for **all** parallel blockers at once (§2), the doubling rule for cuts (§5), and two closure maps for the extreme endpoints (§6). The Fourier passage in §3 adapts Wave 8A §7 (`/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-f73908f2/report.md`) and Wave 7A-1 §6 (`/home/ddbb/.t3/scratch/2026-12-20-act-as-the-review-sub-a89d00f2/audit_report.md`). The starting references were the [frontier index](https://raw.githubusercontent.com/manthedan/lonely-runner/research-index/FRONTIER_INDEX.md) and those reports.
+This is a research proof for independent audit. It uses the shifted tests available for actual almost-covers, not a claim that arbitrary measurable solutions of just the unshifted inequalities are binary. The conductor is never computed or searched. The new steps are a multiplicative average that pays for **all** parallel blockers at once (§2), the doubling rule for cuts (§5), and two closure maps for the extreme endpoints (§6). The Fourier passage in §3 adapts Wave 8A §7 (`../wave8a/report.md`) and Wave 7A-1 §6 (`Wave 7A-1 a89d00f2, audit_report.md`). The starting references were the [frontier index](https://raw.githubusercontent.com/manthedan/lonely-runner/research-index/FRONTIER_INDEX.md) and those reports.
 
 ## 1. Testing rules
 

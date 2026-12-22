@@ -1,6 +1,6 @@
 # Wave 11E Phase 2 Cross-Audit Scorecard — Wave 11A (`blueprint_phase2.md`)
 
-Target: `/home/ddbb/.t3/scratch/2026-12-20-act-as-the-research-sub-375b0ca0/blueprint_phase2.md` + `phase2.py` (strictly read-only).
+Target: `../wave11a/blueprint_phase2.md` + `phase2.py` (strictly read-only).
 Baseline: `main/native/` @ `24246bd` (unified with Wave 11E Phase 1 delta in `delta_claims.jsonl` & `delta_objects.yaml`).
 Overall Verdict: **PASS** — all 5 Phase 2 pillars (11 cards + 4 objects + 4 counterexamples) survive ruthless mathematical and exact-integer verification with zero bugs.
 

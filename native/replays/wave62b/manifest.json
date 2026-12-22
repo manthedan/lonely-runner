@@ -1,0 +1,19 @@
+{
+  "wave_id": "wave62b",
+  "base_commit": "5868b12b94684459cc45cbe6de132f3d5ace82b6",
+  "source_origin": "manthedan/lonely-runner@5868b12b94684459cc45cbe6de132f3d5ace82b6",
+  "claim_ids": [
+    "THM_W62B_REFLECTION",
+    "BARRIER_W62B_CUTOFF"
+  ],
+  "object_ids": [
+    "OBJ_W62B_REFLECTION"
+  ],
+  "files": {
+    "blueprint.md": "0d052c002fb7fbf47a7de2d8eee653d1862a1818f5a015c189e2639869a935d2",
+    "delta_claims.jsonl": "ac8fc2431dff2c73d7c0b179353708195bd4f2ca8dd375d9992deb8dbee42e4b",
+    "delta_objects.yaml": "12fecf1341ddec3952eb4b2f7c91a3751e75ffbe7a8c02600f2e5c810b0cef8a",
+    "reproduce.sh": "70ba15c9e9f6db2024dee65cc06a05be00500473961a9ba5a9aa6f6b4860e461",
+    "verify.py": "8b0c0012162d1a0f70a296eea233c697bba513c53f81aeebbf381bf8fdf7871e"
+  }
+}

@@ -5021,6 +5021,223 @@
         "Above twice the cutoff, the shortest relation separates distinct displacement classes of a fixed orbit harmonic by at least lambda-2B in the first endpoint."
       ],
       "source": "Wave 60E blueprint.md Steps 2–3 and 11–14. | Wave 61E companion audit."
+    },
+    {
+      "id": "OBJ_W62A_ZERO_INSERTION",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "g_s",
+      "definition": "On total degree at most d in m-1 variables with m>d, assign a Fourier mode of support s the moment (-1)^s/binom(m-1,s).",
+      "invariants": [
+        "Inserting a uniformly positioned zero annihilates every nonconstant mode through degree d.",
+        "Positivity on nonnegative tests follows for m>=10^6 d (1+ceil(log_2 d))^2."
+      ],
+      "source": "Wave 62A blueprint.md Steps 2–8. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62A_MARKED_PAIRS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "A(w,C)",
+      "definition": "Given a retained core and optional single marked outside speed among t anchors w, count pairs (i,q) with i a fresh core position, 1<=q<=Ck and q v_i=c.w for integral c of height at most Ck.",
+      "invariants": [
+        "After the short-relation exclusion of Step 10, each divisor b>=k^a of q occurs at at most t distinct fresh positions for sufficiently large k.",
+        "Multiplicity at a fixed pair is bounded by one plus the nonzero relation count on the anchors at doubled height."
+      ],
+      "source": "Wave 62A blueprint.md Steps 10–13. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62B_REFLECTION",
+      "kind": "proto_definition",
+      "symbol": "D_b, F(2b)",
+      "definition": "For a consecutive block of cuts let Y be the union of V_b+b and w a weight in [0,1] on their intersection. At each prime P in [6k/5,19k/10] put T=F_P ∖ (Y mod P) and F=W*1_T for W the residue sums of w. D_b counts primes dividing no speed with fewer than k/100 strict 1/k numerators.",
+      "invariants": [
+        "At such a prime the holes reflected across b give at most one more ordered hole pair than the successful numerator count.",
+        "With |Y|≤1001k/1000 and weight deficit at most k/200, F(2b) exceeds its mean by at least k/100 for large k.",
+        "A prime and a cut residue index one slot. Two distinct cuts at M≤2k² share at most two slots."
+      ],
+      "status": "audited",
+      "source": "Wave 62B blueprint.md Steps 1–10. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62C_COLLISION",
+      "kind": "proto_definition",
+      "symbol": "A, D, b, R_b(A)",
+      "definition": "At collisions of the extreme signed speeds of a group of equal slopes modulo 49, let D be their speed difference and H the heavy speed. Assume 0 < H < D and let b ≥ 2 be the reduced denominator of H/D. Reindex by a unit lifting the reduced numerator. R_b(A) consists of nonzero fractions modulo one whose progression admits a translate in the closed difference set A on all indices j with j mod b < floor(5b/7).",
+      "invariants": [
+        "In a failure the k−2 distinct reindexed interior speed fractions and all their positive pairwise differences must simultaneously belong to R_b(A) for the applicable set in Step 12.",
+        "Unless A contains a full translated grid of that order, the order is divisible by b. For the four sets of Step 12 the simultaneous constraints force b and all orders to be at most 62."
+      ],
+      "status": "audited",
+      "source": "Wave 62C blueprint.md Steps 12–19. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62D_LOCAL_SUM_FRACTION",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "b_h(S)",
+      "definition": "For nonempty finite S, the largest fraction of S with unique unordered h-term sums allowing repetitions.",
+      "invariants": [
+        "Deleting pivot coordinates of all balanced relations of length at most 2h leaves sum uniqueness.",
+        "At a fixed avoidance deficit from exp(-2c), bounded pieces with arbitrarily small fixed local fraction occupy a positive proportion of the speed set at h=floor(k^epsilon)."
+      ],
+      "source": "Wave 62D blueprint.md Steps 1–13. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62D_PIN_INVERSE",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "I_n",
+      "definition": "On the n-torus assign every character of support size j the weight (-1)^j/binom(n,j), extending linearly.",
+      "invariants": [
+        "Recovers Haar mean before restriction of symmetric polynomials in n+1 coordinates of total degree at most n to one coordinate zero.",
+        "Admits a beta integral over signed products of a dyadic reproducing kernel perturbation."
+      ],
+      "source": "Wave 62D blueprint.md Steps 14–18. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62E_BAND",
+      "kind": "proto_definition",
+      "symbol": "J=(7/6−w,7/6+w)",
+      "definition": "0<b=C−2≤1/4, a=(1−b)/3, L=a+b. For 0<e≤min(b,1/100), 0<w≤1/24 fill the odds only on J and (2−a−e,2+e) above one. Below one allow deficits only on even marks below L. Test mass ≤1, exterior signs and (A) for every unit, pure doubling below (3−C)/2, all M on J, unit mean and THM_UNIT_PRESSURE (1) for some positive constant and (5) throughout the left strip.",
+      "invariants": [
+        "Sharp feasibility e+w≤(7b−1)/18.",
+        "The mixed frames near 39/32 are outside this relaxation."
+      ],
+      "status": "audited",
+      "source": "Wave 62E blueprint.md Steps 1–5 | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62E_MIDPOINT",
+      "kind": "proto_definition",
+      "symbol": "Z=1−O+r",
+      "definition": "For exterior Q=(C,s), normalized odd position u in (0,C−2), r is the mean of z(v)−N((Q−v)/2) over uniform profinite units s and independent odd marks of v at u. Z controls both odd midpoint means.",
+      "invariants": [
+        "Diagonal X and difference M use the same odd charge.",
+        "On even doubling pairs convolution by units away from two and three has centered norm at most 1/4."
+      ],
+      "status": "audited",
+      "source": "Wave 62E blueprint.md Steps 2–3, 6–9 | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62E_TRANSFER",
+      "kind": "proto_definition",
+      "symbol": "Y(q)",
+      "definition": "For uniform odd q with 0<q/n−2<b/2 avoiding primes through 2000, use disjoint pairs v,2v at scale c=a/L. Before sampling q choose v if present and 2v otherwise, ignoring pairs missing both. Y(q) counts successes of the two prime-loss tests at q−w/2 and q−w per n, without coprimality. M is scaled input length divided by four, W is the exterior test integral and S(q)=Σ_{p|q}1/p.",
+      "invariants": [
+        "E_q Y(q) ≥ cW−o(1).",
+        "E_q[(Y(q)−2cW−2M S(q))₊]=o(1) over the entire sample, by counting both endpoint choices.",
+        "E_q[1_{q∉V_n}(Y(q)−(q/n−2)/3−(3/8+M)S(q))₊]=o(1) by the coprime signed budget."
+      ],
+      "status": "audited",
+      "source": "Wave 62E blueprint.md Steps 10–16 | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62F_SITES",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "Λ, u_x, Π",
+      "definition": "Conditional intensity of a finite-rate stationary point process given its time-one Pinsker factor. In the full marked model Λ is a zero-entropy random atomic measure, with total mass u_x at each position x. Each mass is a probability of occupation.",
+      "invariants": [
+        "Under the moment and prime dilation hypotheses the pure atomicity conclusion holds even for finite unmarked entropy.",
+        "When full marks or all valuations are retained with finite entropy, the kernel has the dilation symmetries. Distinct positions are conditionally independent and mandatory positions alone cover whenever the process covers."
+      ],
+      "source": "native/replays/wave62f/blueprint.md Steps 1–12b | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62F_SUPPORT",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "C_j",
+      "definition": "C_j consists of all 144-cell total words realized with arbitrary allowed bin offsets and every real phase θ in units of 1/48 for which the label (oriented bin list, ⌊θ⌋ mod 576) survives j rounds. Each round removes a label if some translated 72-cell target has demands on intervals of up to six cells that no one surviving input label can meet after selection at two.",
+      "invariants": [
+        "Under translated joint R2 vector equality the probability outside C_(j+1) is at most 74 times the probability outside C_j."
+      ],
+      "source": "native/replays/wave62f/blueprint.md Steps 13–15 | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62G_DELETION",
+      "kind": "proto_definition",
+      "symbol": "p_j >= a_j(1-a_{j-1})",
+      "definition": "At successive deletion stages, a_j is the fraction lost relative to the current survivors. Budget p_j bounds the loss relative to the mass two stages back. Negative indices are zero.",
+      "invariants": [
+        "Extinction forces four consecutive budgets of sum at least one, at the first crossing a_i+a_{i+2}>=1.",
+        "Refining equal cells by Q at each speed band gives budgets proportional to band population, even with arbitrary starts from the third band onward."
+      ],
+      "status": "audited",
+      "source": "Wave 62G blueprint.md Steps 3-7 | Cross-provider audit by Codex gpt-6.2-sol xhigh + Claude Opus 5.6 high."
+    },
+    {
+      "id": "OBJ_W62G_LOG_GAPS",
+      "kind": "proto_definition",
+      "symbol": "L=(2k+1)/k",
+      "definition": "Measure positive-center forbidden intervals in multiplicative windows by integrating dx/x. After sliding to a first left endpoint j-d and dividing by j, keep the central 1-2d fraction of each of j equal subintervals of [1,2].",
+      "invariants": [
+        "Contracting gap centers toward 3/2 while preserving lengths bounds the good logarithmic measure from below.",
+        "At window ratio L the sharp forbidden budget is log((k+2)/k)."
+      ],
+      "status": "audited",
+      "source": "Wave 62G blueprint.md Steps 10-12 | Cross-provider audit by Codex gpt-6.2-sol xhigh + Claude Opus 5.6 high."
+    },
+    {
+      "id": "OBJ_W62H_PIVOT",
+      "kind": "proto_definition",
+      "symbol": "E, F, T",
+      "definition": "For even q ≥ 6 and positive integer speeds v_i ≡ i (mod q), 1 ≤ i ≤ q−1, let E be the real annihilator of the integer relations of sup norm ≤T=q(16q)^6. Partition the coordinate maps on E by proportionality. A large class F has size ≥q/2.",
+      "invariants": [
+        "Every point of E is approximated modulo one in sup norm within 1/(8q²) by tv.",
+        "Two coordinates in a common class have equal J_i/v_i for every J in E. A large class has primitive height at most (q−1)! T^(q−1)."
+      ],
+      "status": "audited",
+      "source": "Wave 62H blueprint.md Steps 2–6. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62H_CONTACT",
+      "kind": "proto_definition",
+      "symbol": "F₀, t_j, z′",
+      "definition": "For a bounded rational cell of slow periods and time offsets, F₀ is the closure face where all uncovered closed gaps shrink to points t_j. Use endpoint increments on the active constraints as new targets. For each remaining row share torus offsets across these targets according to the integral coefficient matrix of the affine locations t_j. Rational constants give residue branches at integer frequencies and one extra shared offset at free real frequencies.",
+      "invariants": [
+        "Strict coverage of the cell gaps at some parameters is equivalent to solvability of the resulting real problem when F₀ is nonempty and fewer than q/2 rows remain.",
+        "Between real stages either the number of remaining rows drops or a normalized target variable is eliminated."
+      ],
+      "status": "audited",
+      "source": "Wave 62H blueprint.md Steps 13–19. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62I_TAGGED",
+      "kind": "proto_definition",
+      "symbol": "C_Z(r)",
+      "definition": "Freeze a lift at b0 before subtracting the cut. Count pairs of a center z in Z and a list entry y with z−y=r modulo d. Smooth the original integer coordinates over W consecutive sites with a separate tag on each side of b0.",
+      "invariants": [
+        "At height at most (1+η)k² and k^(−1/8)<=η<=1/2, the centered sum of squares is O(k(η|Z|²+|Z|/η)) for d in I(k) and ordinary Sidon input.",
+        "Distinct doubled centers allow inclusion-exclusion of nonunit reflection steps by residue classes."
+      ],
+      "status": "audited",
+      "source": "Wave 62I blueprint.md Steps 7–10. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62I_WEIGHT",
+      "kind": "proto_definition",
+      "symbol": "D(v)",
+      "definition": "Sum 2^(−Ω(d)) over divisors d of v in [6Q/5,19Q/10], where Ω counts prime factors with multiplicity and Q=kR with 1<=R<=log k.",
+      "invariants": [
+        "Total denominator weight A_Q is comparable to Q/√(log Q).",
+        "Energy through M is O(M A_Q² (log k)^(1/4) log log k / Q²)."
+      ],
+      "status": "audited",
+      "source": "Wave 62I blueprint.md Steps 11–14. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62I_BINS",
+      "kind": "proto_definition",
+      "symbol": "ρ",
+      "definition": "For n equal disjoint subwindows of prime multiples use a three-point law for their total occupancy. Conditional on occupancy n, mix one point per bin with packed bins and randomize both bin labels and internal positions.",
+      "invariants": [
+        "The law matches every single and distinct pair inclusion probability of uniform k-subsets.",
+        "For n<=k in the stated range the probability of hitting all subwindows is asymptotic to the exact integer two-moment bound for total occupancy at least n."
+      ],
+      "status": "audited",
+      "source": "Wave 62I blueprint.md Steps 3–5. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
     }
   ],
   "counterexamples": [
@@ -7420,6 +7637,87 @@
       "properties": [
         "No weak clearance even for the first pair.",
         "Total radius tends down to 1/2 at fixed k."
+      ]
+    },
+    {
+      "id": "EX_W62D_THREE_COLORS",
+      "kind": "finite_family",
+      "definition": "For k divisible by three, h=floor(k^epsilon), 0<epsilon<=1 fixed, and integer R>h+3 take a R^i for 1<=a<=3, 0<=i<k/3.",
+      "properties": [
+        "Each multiplier class is B_h by digit uniqueness.",
+        "Each scale violates Sidon uniqueness via 1+3=2+2 after scaling.",
+        "Worst shifted clearance times k diverges by THM_W62D_LOCAL_SUMS."
+      ]
+    },
+    {
+      "id": "EX_W62E_BAND",
+      "kind": "profinite_function",
+      "definition": "In OBJ_W62E_BAND at b=1/4, e=w=1/512 start full below one and omit evens in (1/4,1/2) and (1/16,1/8). The extremal variant for general feasible parameters omits evens on (L/2,L) scaled by 4^(−j) for every integer j≥0.",
+      "properties": [
+        "Finite screen has mass 249/256 and (A) cost 49/512 for every unit.",
+        "The infinite variant attains the maximum missing mass L/3. Neither variant passes all mixed frames."
+      ]
+    },
+    {
+      "id": "EX_W62F_TEMPLATES",
+      "kind": "finite_family",
+      "definition": "All 99 EX_W58F_CIRCLE bin templates and reflected lists, with arbitrary common phase and arbitrary separate offsets inside their width-1/16 bins. The integer lists are included in native/replays/wave62f/verify.py.",
+      "properties": [
+        "This family contains the cap-five position witness of Wave 58F.",
+        "The entire family has empty support after six rounds of OBJ_W62F_SUPPORT, even with unrestricted dependence of marks and offsets."
+      ]
+    },
+    {
+      "id": "EX_W62G_THREE",
+      "kind": "finite_tuple",
+      "definition": "Successive removal fractions (1,3,8,8,10)/10.",
+      "properties": [
+        "All mass is removed.",
+        "Minimal budgets are (10,27,56,16,20)/100, with maximum consecutive triple sum 99/100. This tests only the abstract implication."
+      ]
+    },
+    {
+      "id": "EX_W62G_SHIFTED",
+      "kind": "family",
+      "definition": "k>=5, m=floor((k+1)/2)+1. Take k-m widely separated unshifted speeds beginning at one and a distant group N+j/N with starts j/m for 0<=j<m.",
+      "properties": [
+        "For any fixed window ratio at least two, separations can ensure at most m speeds per window.",
+        "Through any prescribed H, some distance is at most 1/(2m)+(m-1)H/N, below 1/(k+1) for sufficiently large N."
+      ]
+    },
+    {
+      "id": "EX_W62G_REPEAT",
+      "kind": "family",
+      "definition": "In THM_W62G_OUTLIERS with B<U, take rational 1<z<R tending to R and m fast speeds (k+2)/z^i for i=1,...,m. Complete with k-m distinct rationals in [1,k/B] including one and clear denominators.",
+      "properties": [
+        "The first forbidden intervals cover [1,z^m) in scaled time Dt.",
+        "If L<B<U the second hit of speed (k+2)/z extends coverage past B for z close enough to R."
+      ]
+    },
+    {
+      "id": "EX_W62H_JOINT",
+      "kind": "family",
+      "definition": "Wave 62H blueprint.md Steps 7–11. For prime d≥31 and positive signs in any E family, prescribe delay residues modulo q lcm(1,…,d−1), retain speed 1 and realize the two oriented layers by ranked shifts at that modulus.",
+      "properties": [
+        "For open exceptional boxes, combining grids of multiplier below d with every translate through closed radius (q−2)/(m−1) still fails.",
+        "The layer vector belongs to the short-relation space, every parallel class has size ≤m, and all starts have strict continuous clearance above 1/q."
+      ]
+    },
+    {
+      "id": "EX_W62I_FREE",
+      "kind": "finite_set",
+      "definition": "Wave 62I blueprint.md Steps 6 and 20. The order-five Singer lift {6,8,9,14,26,30} at denominator 31.",
+      "properties": [
+        "No speed is divisible by 31.",
+        "Every numerator gives minimum distance at most 5/31, strictly below 1/6."
+      ]
+    },
+    {
+      "id": "EX_W62I_INTERVAL",
+      "kind": "family",
+      "definition": "Wave 62I blueprint.md Step 6. For k a positive multiple of ten, take M=k² and the k consecutive integers starting at 6k/5.",
+      "properties": [
+        "At every nonnegative integer cut below k/4 each denominator in [6k/5,19k/10] occurs as a speed."
       ]
     }
   ]

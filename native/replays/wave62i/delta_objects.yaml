@@ -1,0 +1,59 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W62I_TAGGED",
+      "kind": "proto_definition",
+      "symbol": "C_Z(r)",
+      "definition": "Freeze a lift at b0 before subtracting the cut. Count pairs of a center z in Z and a list entry y with z−y=r modulo d. Smooth the original integer coordinates over W consecutive sites with a separate tag on each side of b0.",
+      "invariants": [
+        "At height at most (1+η)k² and k^(−1/8)<=η<=1/2, the centered sum of squares is O(k(η|Z|²+|Z|/η)) for d in I(k) and ordinary Sidon input.",
+        "Distinct doubled centers allow inclusion-exclusion of nonunit reflection steps by residue classes."
+      ],
+      "status": "audited",
+      "source": "Wave 62I blueprint.md Steps 7–10. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62I_WEIGHT",
+      "kind": "proto_definition",
+      "symbol": "D(v)",
+      "definition": "Sum 2^(−Ω(d)) over divisors d of v in [6Q/5,19Q/10], where Ω counts prime factors with multiplicity and Q=kR with 1<=R<=log k.",
+      "invariants": [
+        "Total denominator weight A_Q is comparable to Q/√(log Q).",
+        "Energy through M is O(M A_Q² (log k)^(1/4) log log k / Q²)."
+      ],
+      "status": "audited",
+      "source": "Wave 62I blueprint.md Steps 11–14. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62I_BINS",
+      "kind": "proto_definition",
+      "symbol": "ρ",
+      "definition": "For n equal disjoint subwindows of prime multiples use a three-point law for their total occupancy. Conditional on occupancy n, mix one point per bin with packed bins and randomize both bin labels and internal positions.",
+      "invariants": [
+        "The law matches every single and distinct pair inclusion probability of uniform k-subsets.",
+        "For n<=k in the stated range the probability of hitting all subwindows is asymptotic to the exact integer two-moment bound for total occupancy at least n."
+      ],
+      "status": "audited",
+      "source": "Wave 62I blueprint.md Steps 3–5. | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W62I_FREE",
+      "kind": "finite_set",
+      "definition": "Wave 62I blueprint.md Steps 6 and 20. The order-five Singer lift {6,8,9,14,26,30} at denominator 31.",
+      "properties": [
+        "No speed is divisible by 31.",
+        "Every numerator gives minimum distance at most 5/31, strictly below 1/6."
+      ]
+    },
+    {
+      "id": "EX_W62I_INTERVAL",
+      "kind": "family",
+      "definition": "Wave 62I blueprint.md Step 6. For k a positive multiple of ten, take M=k² and the k consecutive integers starting at 6k/5.",
+      "properties": [
+        "At every nonnegative integer cut below k/4 each denominator in [6k/5,19k/10] occurs as a speed."
+      ]
+    }
+  ]
+}

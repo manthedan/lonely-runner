@@ -1,0 +1,24 @@
+{
+  "wave_id": "wave62i",
+  "base_commit": "56955f58bf6214a206194790d5d5e6d0e726bd71",
+  "source_origin": "manthedan/lonely-runner@56955f58bf6214a206194790d5d5e6d0e726bd71",
+  "claim_ids": [
+    "BARRIER_W62I_DESIGN",
+    "THM_W62I_CUTS",
+    "OPEN_W62I_COMPATIBILITY"
+  ],
+  "object_ids": [
+    "OBJ_W62I_TAGGED",
+    "OBJ_W62I_WEIGHT",
+    "OBJ_W62I_BINS",
+    "EX_W62I_FREE",
+    "EX_W62I_INTERVAL"
+  ],
+  "files": {
+    "blueprint.md": "b2c67468f730c5b871f27d68f75591be9f5fb195338892ca6cafb080d777b808",
+    "delta_claims.jsonl": "ee4068d880ca0e5a4b1840557004ed65a287e589c242124c09de0a744a5a395a",
+    "delta_objects.yaml": "4a85d473d4f252204f770eb9464a0e2086849beaaa1e6db9ea5a495926a16ff7",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "107b0bd01b430f70ca911822cc32e4e0cbd2f18c569f2f32b088cb5aaf75eab9"
+  }
+}

@@ -1,0 +1,1045 @@
+# Literature ledger for the Lonely Runner project.
+# Order: newest first by year, then date; classical anchors therefore come last.
+# date = first arXiv submission for arXiv entries, otherwise publication date (null if unknown).
+# status: cited_as_input | known_background | supersedes_internal_target |
+#         outperformed_by_repo | complementary
+# outperformed_by_repo compares stated results; repo results are not human-refereed unless noted.
+# Scope: papers cited by claim cards, blueprints, replays (by id or link), project papers,
+# STATE.md and CATALOG.md, plus an arXiv search for "lonely runner". References that occur
+# only under archive/ and results named without a citation are not listed.
+updated_at: "2026-12-22"
+entries:
+  - id: "arxiv:2612.20846"
+    year: 2026
+    date: "2026-12-13"
+    authors:
+      - "Fei Peng"
+    title: "Relections and lonely runners"
+    venue_or_source: "arXiv:2612.20846v1"
+    checked_at: "2026-12-22"
+    status: supersedes_internal_target
+    repo_links:
+      - OPEN_CASE1_ALL_CN
+      - OPEN_W36B_SATURATED_WINDOW
+      - THM_W54E_UNIFORM_CONTACT
+      - THM_W62E_TRANSFER
+    summary: "Proves LRC for n distinct integer speeds of height at most (2+epsilon)n, n >= n0, with absolute epsilon and n0 (title typo is as posted). This covers the repo's qualitative stability targets just above 2n; the all-C case stays open."
+
+  - id: "uyar-2026"
+    year: 2026
+    date: "2026-12-05"
+    authors:
+      - "Ali Uyar"
+    title: "An Explicit Universal Lonely Runner Gap of 2^-117 and a Machine-Checked Proof in Lean 4"
+    venue_or_source: "https://aliuyar.dev/math/lonely-runner-universal-gap/; DOI 10.5281/zenodo.24852175"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - THM_GAIN55
+    summary: "Explicit, machine-checked universal gap following Hu-Jing. Its Lean modules are reused (MIT) by gain55, whose constant is far larger."
+
+  - id: "ren-2026"
+    year: 2026
+    date: "2026-12"
+    authors:
+      - "Jiaxuan Ren"
+    title: "Quantitative Bounds and Local Spectra for the Lonely Runner Problem"
+    venue_or_source: "Research report v1.1, https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/tree/1e0dd558a77ad718ff046ba786ff756b3c0e71a8"
+    checked_at: "2026-12-22"
+    status: outperformed_by_repo
+    repo_links:
+      - THM_GAIN55
+      - THM_GAIN71
+      - THM_GAIN713
+    summary: "States 0.504/n for every n >= 2 and 0.508/n for very large n, both below the repo's 0.5275/k. The repo has not audited Ren's proofs."
+
+  - id: "arxiv:2611.38398"
+    year: 2026
+    date: "2026-11-28"
+    authors:
+      - "Tanupat Trakulthongchai"
+    title: "Arithmetic structure of Lonely Runner spectra"
+    venue_or_source: "arXiv:2611.38398v1"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links: []
+    summary: "Shows that codimension-one relative spectra S_k(U) - D(U) are, up to a finite symmetric difference, finitely many reciprocal arithmetic progressions, extending Jain-Kravitz."
+
+  - id: "fang-2026"
+    year: 2026
+    date: "2026-11-27"
+    authors:
+      - "Chengyi Fang"
+    title: "Compatible local replacements for shifted lonely runners"
+    venue_or_source: "hexagon:2611.01188v1, https://hexagonmath.org/pdf/2611.01188v1"
+    checked_at: "2026-12-22"
+    status: outperformed_by_repo
+    repo_links:
+      - THM_W52B_LOCAL_PROFILE
+    summary: "Combines Poliakova's rules to get shifted-LRC excess E_n >= floor(n/125) with liminf E_n/n about 1/120. Wave 52B follows its Lemma 1 and states the stronger floor(n/111) and about 1/106."
+
+  - id: "arxiv:2611.24775"
+    year: 2026
+    date: "2026-11-18"
+    authors:
+      - "Weidong Gao"
+      - "Alfred Geroldinger"
+      - "Guoqing Wang"
+      - "Xiangneng Zeng"
+    title: "A disproof of the van Emde Boas--Kruyswijk conjecture on the Davenport constant"
+    venue_or_source: "arXiv:2611.24775v6"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - THM_ESCAPE_HEIGHT
+    summary: "Disproves the van Emde Boas-Kruyswijk conjecture on Davenport constants; its Lemma 4.3 (lattice trace) is used in the escape-height blueprint."
+
+  - id: "arxiv:2611.23559"
+    year: 2026
+    date: "2026-11-17"
+    authors:
+      - "Žarko Ranđelović"
+    title: "3-Cube-Free Sets in Cyclic Groups"
+    venue_or_source: "arXiv:2611.23559v1"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links: []
+    summary: "3-cube-free sets in cyclic groups; cited in odd-cubes as a related problem, not a runner result."
+
+  - id: "arxiv:2610.40694"
+    year: 2026
+    date: "2026-10-28"
+    authors:
+      - "Hyunjun Yi"
+      - "Karam Gill"
+      - "Rayoon Kim"
+      - "Bryan Bu"
+    title: "Barely lonely runners: four to seven speeds and short odd relations"
+    venue_or_source: "arXiv:2610.40694v3"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - THM_DUAL_SLICES
+      - THM_SEVEN_FIFTY
+      - THM_CONTACT_COMPRESSION
+      - THM_CODIMENSION_THREE_ACC
+      - THM_FIVE_FORMS
+      - THM_CODIMENSION_THREE
+      - INPUT_FOUR_SPEEDS
+      - THM_SIX_FORMS
+      - INPUT_SIX_SPEEDS
+      - INPUT_CODIM_TWO
+      - THM_ESCAPE_PSD
+      - THM_W44D_SIGNED
+      - THM_W54F_CLASSIFIED
+    summary: "Classifies primitive sets of four to seven speeds with ML < 1/n, reduces codimension-two subtori to three runners, and sharpens the Beck-Everett relations. Used as a repo input; it also has priority on several codimension-two statements and the signed certificate."
+
+  - id: "arxiv:2610.23790"
+    year: 2026
+    date: "2026-10-16"
+    authors:
+      - "Xiyu Hu"
+      - "Yifan Jing"
+    title: "Near optimal gap in the Lonely Runner Conjecture"
+    venue_or_source: "arXiv:2610.23790v1"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - THM_GAIN55
+      - THM_GAIN71
+      - THM_GAIN713
+    summary: "Proves ML(V) > (1+c)/(2n) for an absolute c > 0 and every n >= 2, the first constant-factor gain. The repo's gain55 line builds on its excess-dilation argument and states a larger explicit constant; priority for a constant gain is Hu-Jing's."
+
+  - id: "arxiv:2609.36220"
+    year: 2026
+    date: "2026-09-28"
+    authors:
+      - "Noga Alon"
+      - "Matija Bucić"
+      - "James Davies"
+    title: "Hadwiger--Nelson Problem for Typical Norms"
+    venue_or_source: "arXiv:2609.36220v1"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links: []
+    summary: "Uses a matrix generalization of LRC to bound typical-norm chromatic numbers by 2d, settling Schoenberg's view-obstruction conjecture and a Henze-Malikiosis covering-radius conjecture."
+
+  - id: "arxiv:2609.23952"
+    year: 2026
+    date: "2026-09-20"
+    authors:
+      - "Daria Poliakova"
+    title: "More (shifted) runners, less loneliness"
+    venue_or_source: "arXiv:2609.23952v1"
+    checked_at: "2026-12-22"
+    status: outperformed_by_repo
+    repo_links:
+      - THM_W52B_LOCAL_PROFILE
+      - OPEN_W31A_SHIFT_CONSTANT
+    summary: "Quantifies failure of the shifted LRC: loneliness infimum 1/(n+1+E_n) with E_n >= floor(n/287). THM_W52B_LOCAL_PROFILE states the stronger E_n >= floor(n/111)."
+
+  - id: "arxiv:2609.06259"
+    year: 2026
+    date: "2026-09-05"
+    authors:
+      - "Matthias Beck"
+      - "Samuel Everett"
+    title: "Lonely Runner Relations"
+    venue_or_source: "arXiv:2609.06259v3"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - THM_ESCAPE_PSD
+    summary: "Shows every counterexample or tight instance satisfies a short integer relation, via Fourier analysis and flatness. Its cosine windows are reused in THM_ESCAPE_PSD."
+
+  - id: "arxiv:2609.03444"
+    year: 2026
+    date: "2026-09-03"
+    authors:
+      - "Francesco Cordella"
+    title: "Odd denominators in the Lonely Runner spectrum for six speeds"
+    venue_or_source: "arXiv:2609.03444v2"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links:
+      - THM_NEAR_BRANCHES
+    summary: "Explains the six-speed spectrum below 1/6 as (P-1)/(6P) apart from finitely many tuples. THM_NEAR_BRANCHES compares its Question 6.6."
+
+  - id: "arxiv:2609.02604"
+    year: 2026
+    date: "2026-09-02"
+    authors:
+      - "Jaan Allikvere"
+    title: "Fourteen and fifteen lonely runners"
+    venue_or_source: "arXiv:2609.02604v2"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links: []
+    summary: "Computer-assisted proof of LRC for fourteen and fifteen runners, using a sharper speed-product bound for a primitive counterexample."
+
+  - id: "arxiv:2608.18818"
+    year: 2026
+    date: "2026-08-19"
+    authors:
+      - "Xiyu Hu"
+    title: "An Arithmetic-Geometric Dichotomy for Lonely runners in function fields"
+    venue_or_source: "arXiv:2608.18818v3"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links: []
+    summary: "Function-field analogue: second-order asymptotics and lower bounds for the Chow-Rimanic covering number C_k(q) by an arithmetic-geometric dichotomy."
+
+  - id: "arxiv:2608.13599"
+    year: 2026
+    date: "2026-08-01"
+    authors:
+      - "Yuhan Zhang"
+    title: "Tight instances of the Lonely Runner Conjecture: one-entry modifications and the growth of speeds"
+    venue_or_source: "arXiv:2608.13599v3"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links:
+      - THM_W20A_TOP_ACCELERATION
+    summary: "Classifies tight one-entry modifications of [n-1] (Goddyn-Wong type or two sporadic sets), bounds their largest speed by order n log n, and censuses two-entry modifications to n=140."
+
+  - id: "arxiv:2607.16082"
+    year: 2026
+    date: "2026-07-17"
+    authors:
+      - "Hyunwoo Lee"
+    title: "Lonely runners in real life: Sharp bounds for time-dependent velocities"
+    venue_or_source: "arXiv:2607.16082v2"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links: []
+    summary: "Time-dependent velocity variant: the slowest and fastest runners reach distance greater than 2^(1-n), which is optimal, while intermediate runners need not."
+
+  - id: "arxiv:2605.27941"
+    year: 2026
+    date: "2026-05-27"
+    authors:
+      - "Alathea Jensen"
+    title: "Mixed thresholds in the Lonely Runner Conjecture"
+    venue_or_source: "arXiv:2605.27941v1"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links: []
+    summary: "Studies LRC with runner-dependent distance thresholds, characterizing the two-speed case exactly and giving Fourier summation formulas."
+
+  - id: "arxiv:2604.23906"
+    year: 2026
+    date: "2026-04-26"
+    authors:
+      - "Touch Sungkawichai"
+      - "Tanupat Trakulthongchai"
+    title: "Eleven, twelve, and thirteen lonely runners"
+    venue_or_source: "arXiv:2604.23906v3"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - INPUT_TWELVE_SPEEDS
+      - THM_PRIME_DILATIONS
+    summary: "Computer-assisted proof of LRC for k = 10, 11, 12 moving speeds by sieving and a polynomial-method argument; the source of the repo's twelve-speed input."
+
+  - id: "arxiv:2603.24784"
+    year: 2026
+    date: "2026-03-25"
+    authors:
+      - "Mónica Blanco"
+      - "Francisco Criado"
+      - "Francisco Santos"
+    title: "Coloopless zonotopes and counterexamples to the Shifted Lonely Runner Conjecture"
+    venue_or_source: "arXiv:2603.24784v4; Discrete Comput. Geom. (online November 2026), per arXiv listing"
+    checked_at: "2026-12-22"
+    status: supersedes_internal_target
+    repo_links:
+      - BARRIER_W31A_SHIFT_INVARIANCE
+      - FALSE_W31A_SLRC_DISTINCT
+      - OPEN_W31A_SHIFT_CONSTANT
+    summary: "Disproves the shifted Lonely Runner Conjecture from n=5 and the Lonely Vector Property. It predates the repo's falsification, which replays its k=5 and k=6 shift witnesses."
+
+  - id: "arxiv:2512.01912"
+    year: 2025
+    date: "2025-12-01"
+    authors:
+      - "Matthieu Rosenfeld"
+    title: "The lonely runner conjecture holds for nine runners"
+    venue_or_source: "arXiv:2512.01912v2"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links: []
+    summary: "Computer-assisted proof of LRC for nine runners."
+
+  - id: "arxiv:2511.22427"
+    year: 2025
+    date: "2025-11-27"
+    authors:
+      - "Tanupat Trakulthongchai"
+    title: "Nine and ten lonely runners"
+    venue_or_source: "arXiv:2511.22427v2"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links: []
+    summary: "Refines Rosenfeld's method with a sieve to prove LRC for nine and ten runners."
+
+  - id: "arxiv:2511.16636"
+    year: 2025
+    date: "2025-11-20"
+    authors:
+      - "Benjamin Bedert"
+    title: "Riesz products and the Lonely Runner Conjecture: A wider gap of loneliness"
+    venue_or_source: "arXiv:2511.16636v1"
+    checked_at: "2026-12-22"
+    status: outperformed_by_repo
+    repo_links:
+      - THM_GAIN55
+      - THM_GAIN71
+      - THM_GAIN713
+    summary: "Improves the large-n gap to 1/(2n) + n^(-5/3-o(1)) with Riesz products. STATE.md's constant-factor bound 0.5275/k (Lean) is asymptotically stronger."
+
+  - id: "arxiv:2509.14111"
+    year: 2025
+    date: "2025-09-17"
+    authors:
+      - "Matthieu Rosenfeld"
+    title: "The lonely runner conjecture holds for eight runners"
+    venue_or_source: "arXiv:2509.14111v2"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links: []
+    summary: "Computer-assisted proof of LRC for eight runners, introducing the modular method refined by later verifications."
+
+  - id: "arxiv:2506.13379"
+    year: 2025
+    date: "2025-06-16"
+    authors:
+      - "David Alcántara"
+      - "Francisco Criado"
+      - "Francisco Santos"
+    title: "Covering radii of $3$-zonotopes and the shifted Lonely Runner Conjecture"
+    venue_or_source: "arXiv:2506.13379v1; Experimental Mathematics (prepublished 2026)"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links:
+      - THM_W48A_HALF_CLASSES
+      - OPEN_W31A_SHIFT_CONSTANT
+    summary: "Proves the shifted LRC for five runners (four speeds) and finds its three primitive tight instances. With Malikiosis-Santos-Schymura it gives prior art for part (c) of THM_W48A_HALF_CLASSES."
+
+  - id: "arxiv:2411.12684"
+    year: 2024
+    date: "2024-11-19"
+    authors:
+      - "Vanshika Jain"
+      - "Noah Kravitz"
+    title: "Relative Lonely Runner spectra"
+    venue_or_source: "arXiv:2411.12684v2"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links: []
+    summary: "Shows relative Lonely Runner spectra over two-dimensional subtori have rigid arithmetic structure computable by a finite calculation."
+
+  - id: "arxiv:2411.06903"
+    year: 2024
+    date: "2024-11-11"
+    authors:
+      - "Romanos Diogenes Malikiosis"
+      - "Francisco Santos"
+      - "Matthias Schymura"
+    title: "Linearly-exponential checking is enough for the Lonely Runner Conjecture and some of its variants"
+    venue_or_source: "arXiv:2411.06903v2; Forum Math. Sigma 13 (2025), e164"
+    checked_at: "2026-12-22"
+    status: outperformed_by_repo
+    repo_links:
+      - AUDIT_9D_THM5_CUTOFF
+      - THM_ESCAPE_HEIGHT
+      - THM_W48A_HALF_CLASSES
+    summary: "Reduces LRC and variants to finite checking with speeds at most n^(2n). The repo's Wave 9D and escape-height cutoffs have smaller exponents for ordinary LRC (AI-audited)."
+
+  - id: "arxiv:2410.06999"
+    year: 2024
+    date: "2024-10-09"
+    authors:
+      - "Sean Eberhard"
+      - "Connor Mellon"
+    title: "Normal covering numbers for $S_n$ and $A_n$ and additive combinatorics"
+    venue_or_source: "arXiv:2410.06999v2; Bull. London Math. Soc., DOI 10.1112/blms.70154"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links: []
+    summary: "Normal covering numbers and additive combinatorics. Legacy and odd-cubes entries address its open problems, not the runner conjecture."
+
+  - id: "arxiv:2409.20160"
+    year: 2024
+    date: "2024-09-30"
+    authors:
+      - "Guillem Perarnau"
+      - "Oriol Serra"
+    title: "The Lonely Runner Conjecture turns 60"
+    venue_or_source: "arXiv:2409.20160v3; Computer Science Review 58 (2025), 100798"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links:
+      - THM_W45D_DROP
+      - THM_W43C_WINDOWS
+      - THM_W44C_BOHR
+      - THM_W44C_LAPS
+      - THM_W42B_UNIFORM
+      - THM_W43D_POWER
+    summary: "Survey of LRC with an open-problems section; Waves 42B-46B target its Problems 4, 7, 8 and 10."
+
+  - id: "arxiv:2404.14628"
+    year: 2024
+    date: "2024-04-22"
+    authors:
+      - "Dimitris Koukoulopoulos"
+      - "James Maynard"
+      - "Daodao Yang"
+    title: "An almost sharp quantitative version of the Duffin-Schaeffer conjecture"
+    venue_or_source: "arXiv:2404.14628v2; Duke Math. J. 174 (2025), 2011-2065"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - INPUT_DISTINCT_UI
+      - THM_POLYNOMIAL_HEIGHT_MAJORITY
+    summary: "Sharp quantitative Duffin-Schaeffer theorem; its variance estimate (Theorem 2) is an input to the Wave 37B/38B audited chain."
+
+  - id: "arxiv:2311.12318"
+    year: 2023
+    date: "2023-11-21"
+    authors:
+      - "Yuchen Meng"
+    title: "A note on cube-free problems"
+    venue_or_source: "arXiv:2311.12318v2"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links: []
+    summary: "Note on cube-free problems; CATALOG.md cites its statement of the Eberhard-Pohoata conjecture for a legacy result."
+
+  - id: "arxiv:2306.10417"
+    year: 2023
+    date: "2023-06-17"
+    authors:
+      - "Ho Tin Fan"
+      - "Alec Sun"
+    title: "Amending the Lonely Runner Spectrum Conjecture"
+    venue_or_source: "arXiv:2306.10417v2; DOI 10.37236/13840"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links: []
+    summary: "Disproves Kravitz's loneliness spectrum conjecture for n=4, proposes an amended form and proves it in cases with a shared factor of at least 3."
+
+  - id: "arxiv:2304.01462"
+    year: 2023
+    date: "2023-04-04"
+    authors:
+      - "Vikram Giri"
+      - "Noah Kravitz"
+    title: "The structure of Lonely Runner spectra"
+    venue_or_source: "arXiv:2304.01462v4; DOI 10.1017/S0305004125101497"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - THM_CODIMENSION_SPECTRUM
+      - THM_SEVEN_FIFTY
+      - THM_CONTACT_COMPRESSION
+      - THM_CODIMENSION_THREE_ACC
+      - THM_CODIMENSION_THREE
+    summary: "Shows the accumulation points of the n-th spectrum are the (n-1)-th spectrum and poses higher-order spectrum problems. Its conventions and results are repo inputs, and several repo theorems answer its questions in ranges."
+
+  - id: "arxiv:2111.13688"
+    year: 2021
+    date: "2021-11-25"
+    authors:
+      - "Ludovic Rifford"
+    title: "On the time for a runner to get lonely"
+    venue_or_source: "arXiv:2111.13688v2; Acta Appl. Math. 180 (2022), Paper 15"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - THM_W44C_LAPS
+      - THM_W44C_PEAK
+    summary: "Studies how many laps are needed before a runner is lonely and recasts this as a covering problem. Its one-lap theorem for small dimensions is used in THM_W44C_LAPS."
+
+  - id: "arxiv:2012.02078"
+    year: 2020
+    date: "2020-12-03"
+    authors:
+      - "Ben Green"
+      - "Aled Walker"
+    title: "Extremal problems for GCDs"
+    venue_or_source: "arXiv:2012.02078v2; DOI 10.1017/S0963548321000092"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - INPUT_MARKED_PAIRS
+    summary: "Extremal bounds for large GCDs; Lemma 2.1 is an input to INPUT_MARKED_PAIRS, and the argument also underlies Hu-Jing."
+
+  - id: "arxiv:2006.00516"
+    year: 2020
+    date: "2020-05-31"
+    authors:
+      - "Arjun Ramachandra"
+      - "Karthik Natarajan"
+    title: "Tight Probability Bounds with Pairwise Independence"
+    venue_or_source: "arXiv:2006.00516v6"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - THM_SOLENOID_SECTIONS
+    summary: "Tight probability bounds under pairwise independence; Theorem 2.3 gives the finite formula used in the solenoid-sections blueprint."
+
+  - id: "arxiv:1912.06034"
+    year: 2019
+    date: "2019-12-12"
+    authors:
+      - "Noah Kravitz"
+    title: "Barely lonely runners and very lonely runners"
+    venue_or_source: "arXiv:1912.06034v1; Combinatorial Theory 1 (2021), Paper 17; https://escholarship.org/uc/item/3wx931fh"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - THM_RECORD_HEIGHT
+      - FALSE_FAST_PEAK_SIGNS
+    summary: "Introduces the loneliness spectrum conjecture and fast-runner analysis. The repo cites its results and records a sign error in the printed Lemma 6.9."
+
+  - id: "arxiv:1906.03534"
+    year: 2019
+    date: "2019-06-08"
+    authors:
+      - "M. Ram Murty"
+      - "Neha Prabhu"
+    title: "The error term in the Sato-Tate theorem of Birch"
+    venue_or_source: "arXiv:1906.03534v1; DOI 10.1017/S0004972718001648"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - THM_W41B_TRIPLES
+    summary: "Cited as a convenient statement of the Selberg interval trigonometric polynomials used in Wave 41B."
+
+  - id: "arxiv:1810.01225"
+    year: 2018
+    date: "2018-10-02"
+    authors:
+      - "Jason Long"
+      - "Adam Zsolt Wagner"
+    title: "The largest projective cube-free subsets of $\\mathbb{Z}_{2^n}$"
+    venue_or_source: "arXiv:1810.01225v1"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links: []
+    summary: "Projective cube-free subsets of Z_2^n; a legacy repo entry addresses its Conjecture 1.7, not the runner conjecture."
+
+  - id: "tao-2018"
+    year: 2018
+    date: null
+    authors:
+      - "Terence Tao"
+    title: "Some remarks on the lonely runner conjecture"
+    venue_or_source: "Contrib. Discrete Math. 13 (2018), no. 2; arXiv:1701.02048"
+    checked_at: "2026-12-22"
+    status: outperformed_by_repo
+    repo_links:
+      - THM_GAIN55
+      - THM_GAIN71
+      - THM_GAIN713
+    summary: "Improves 1/(2n) by order log n / (n^2 (log log n)^2) and reduces LRC to speeds of size n^(O(n^2)). The repo's constant-factor gap bound is stronger asymptotically."
+
+  - id: "bennett-et-al-2018"
+    year: 2018
+    date: "2018"
+    authors:
+      - "Michael A. Bennett"
+      - "Greg Martin"
+      - "Kevin O'Bryant"
+      - "Andrew Rechnitzer"
+    title: "Explicit bounds for primes in arithmetic progressions"
+    venue_or_source: "Illinois J. Math. 62 (2018), 427-532; DOI 10.1215/ijm/1552442669"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - THM_W54C_SQUARE
+    summary: "Explicit prime number theorem in progressions, used modulo 3."
+
+  - id: "henze-malikiosis-2017"
+    year: 2017
+    date: "2017-01"
+    authors:
+      - "Matthias Henze"
+      - "Romanos-Diogenes Malikiosis"
+    title: "On the covering radius of lattice zonotopes and its relation to view-obstructions and the lonely runner conjecture"
+    venue_or_source: "Aequationes Math. 91 (2017), 331-352; DOI 10.1007/s00010-016-0458-3"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links:
+      - BARRIER_W31A_SHIFT_INVARIANCE
+    summary: "Recasts LRC as a covering-radius problem for lattice zonotopes, the framework behind the shifted conjecture."
+
+  - id: "arxiv:1611.05979"
+    year: 2016
+    date: "2016-11-18"
+    authors:
+      - "Oded Regev"
+      - "Noah Stephens-Davidowitz"
+    title: "A Reverse Minkowski Theorem"
+    venue_or_source: "arXiv:1611.05979v6; Annals of Mathematics 199 (2024), 1-49"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - AUDIT_9D_THM3_DET
+      - AUDIT_9D_THM5_CUTOFF
+    summary: "Reverse Minkowski theorem (RSD17 in claim cards), used for determinant and cutoff bounds."
+
+  - id: "arxiv:1508.05573"
+    year: 2015
+    date: "2015-08-23"
+    authors:
+      - "Richard C. Brewster"
+      - "Sean McGuinness"
+      - "Benjamin Moore"
+      - "Jonathan A. Noel"
+    title: "A Dichotomy Theorem for Circular Colouring Reconfiguration"
+    venue_or_source: "arXiv:1508.05573v2"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links: []
+    summary: "Dichotomy for circular-colouring reconfiguration; Wave 11A cites it only to distinguish its continuous deformation problem."
+
+  - id: "arxiv:1407.3381"
+    year: 2014
+    date: "2014-07-12"
+    authors:
+      - "Guillem Perarnau"
+      - "Oriol Serra"
+    title: "Correlation among runners and some results on the Lonely Runner Conjecture"
+    venue_or_source: "arXiv:1407.3381v3; Electron. J. Combin. 23 (2016), DOI 10.37236/5123"
+    checked_at: "2026-12-22"
+    status: outperformed_by_repo
+    repo_links:
+      - THM_COPRIME_ANCHORS
+    summary: "Studies pairwise correlations among runners, giving the gap 1/(2k-2+o(1)) and invisible-runner results. The repo's gap bound is stronger; Proposition 22 is compared in THM_COPRIME_ANCHORS."
+
+  - id: "keating-rudnick-2014"
+    year: 2014
+    date: null
+    authors:
+      - "Jonathan P. Keating"
+      - "Zeev Rudnick"
+    title: "The variance of the number of prime polynomials in short intervals and in residue classes"
+    venue_or_source: "Int. Math. Res. Not. 2014, 259-288; DOI 10.1093/imrn/rns220"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - THM_W54C_SCALAR
+    summary: "Section 3 is cited for the Riemann-hypothesis bounds on polynomial Dirichlet characters."
+
+  - id: "alon-2013"
+    year: 2013
+    date: "2013-11"
+    authors:
+      - "Noga Alon"
+    title: "The chromatic number of random Cayley graphs"
+    venue_or_source: "European J. Combin. 34 (2013), 1232-1243; DOI 10.1016/j.ejc.2013.05.007"
+    checked_at: "2026-12-22"
+    status: outperformed_by_repo
+    repo_links:
+      - THM_W42D_PHASE
+      - THM_W42D_INTERVAL
+    summary: "Yields clearance 1/3 for random speed sets with k up to (1-epsilon) log_3 M. STATE.md reports recovering this constant within an exact phase transition."
+
+  - id: "arxiv:1303.3539"
+    year: 2013
+    date: "2013-03-14"
+    authors:
+      - "Matt DeVos"
+    title: "A short proof of Kneser's addition theorem for abelian groups"
+    venue_or_source: "arXiv:1303.3539v1"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links: []
+    summary: "Short proof of Kneser's addition theorem, followed by the odd-cubes Lean formalization."
+
+  - id: "arxiv:1102.4464"
+    year: 2011
+    date: "2011-02-22"
+    authors:
+      - "Sebastian Czerwiński"
+    title: "Random runners are very lonely"
+    venue_or_source: "arXiv:1102.4464v2; J. Combin. Theory Ser. A 119 (2012), 1194-1199"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links: []
+    summary: "Random speed sets have loneliness at least 1/2 - epsilon with probability tending to one."
+
+  - id: "arxiv:0710.4495"
+    year: 2007
+    date: "2007-10-24"
+    authors:
+      - "Javier Barajas"
+      - "Oriol Serra"
+    title: "The lonely runner with seven runners"
+    venue_or_source: "arXiv:0710.4495v1; Electron. J. Combin. 15 (2008), Research Paper 48"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links: []
+    summary: "Proves LRC for seven runners."
+
+  - id: "leibman-2007"
+    year: 2007
+    date: "2007"
+    authors:
+      - "Alexander Leibman"
+    title: "Orbits on a nilmanifold under the action of a polynomial sequence of translations"
+    venue_or_source: "Ergodic Theory Dynam. Systems 27 (2007), 1239-1252; https://people.math.osu.edu/leibman.1/papers/orb.pdf"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - LEM_NIL_PENCILS
+    summary: "Structure of polynomial orbit closures on nilmanifolds, used in the nil-pencil blueprint."
+
+  - id: "goddyn-wong-2006"
+    year: 2006
+    date: "2006-12-12"
+    authors:
+      - "Luis Goddyn"
+      - "Erick B. Wong"
+    title: "Tight instances of the lonely runner"
+    venue_or_source: "Integers 6 (2006), #A38; https://math.colgate.edu/~integers/g38/g38.pdf"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links:
+      - THM_W20A_TOP_ACCELERATION
+    summary: "Studies tight instances, including which single-entry accelerations of [n-1] stay tight; prior art for the top-acceleration criterion."
+
+  - id: "arxiv:math/0602037"
+    year: 2006
+    date: "2006-02-02"
+    authors:
+      - "Terence Tao"
+    title: "A correspondence principle between (hyper)graph theory and probability theory, and the (hyper)graph removal lemma"
+    venue_or_source: "arXiv:math/0602037v2; J. Anal. Math."
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - LEM_PRIME_PENCILS
+    summary: "Correspondence principle and hypergraph removal lemma; Theorem 8.1 is used in the prime-pencil blueprint."
+
+  - id: "barajas-serra-2005"
+    year: 2005
+    date: "2005"
+    authors:
+      - "Javier Barajas"
+      - "Oriol Serra"
+    title: "Distance graphs with maximum chromatic number"
+    venue_or_source: "DMTCS Proc. AE (EuroComb 2005), 171-174; https://dmtcs.episciences.org/articles/3391/download"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links:
+      - THM_AUGMENTED_CLIQUE
+    summary: "Studies distance graphs attaining maximum chromatic number; its Conjecture 2 is used only to state an implication."
+
+  - id: "host-kra-2005"
+    year: 2005
+    date: "2005"
+    authors:
+      - "Bernard Host"
+      - "Bryna Kra"
+    title: "Nonconventional ergodic averages and nilmanifolds"
+    venue_or_source: "Annals of Mathematics 161 (2005), 397-488; DOI 10.4007/annals.2005.161.397"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - THM_ALL_RAYS
+      - LEM_NIL_PENCILS
+    summary: "Characteristic factors and nilsystem structure theorem used in the all-rays and nil-pencil blueprints."
+
+  - id: "arxiv:math/0405251"
+    year: 2004
+    date: "2004-05-13"
+    authors:
+      - "Terence Tao"
+    title: "A quantitative ergodic theory proof of Szemerédi's theorem"
+    venue_or_source: "arXiv:math/0405251v2"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - INPUT_SZEMEREDI
+      - THM_PRIME_DILATIONS
+    summary: "Quantitative ergodic proof of Szemeredi's theorem, cited for the statement used in INPUT_SZEMEREDI."
+
+  - id: "arxiv:math/0310402"
+    year: 2003
+    date: "2003-10-25"
+    authors:
+      - "Dave Witte Morris"
+    title: "Ratner's Theorems on Unipotent Flows"
+    venue_or_source: "arXiv:math/0310402v5; book"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - LEM_CHART_JOININGS
+    summary: "Exposition of Ratner's theorems; the measure classification is used in the chart-joinings blueprint."
+
+  - id: "bohman-holzman-kleitman-2001"
+    year: 2001
+    date: "2001-02-06"
+    authors:
+      - "Tom Bohman"
+      - "Ron Holzman"
+      - "Daniel Kleitman"
+    title: "Six lonely runners"
+    venue_or_source: "Electron. J. Combin. 8 (2001), no. 2, #R3; DOI 10.37236/1602"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - INPUT_FIVE_SPEEDS
+    summary: "Proves LRC for six runners (five moving speeds)."
+
+  - id: "bienia-et-al-1998"
+    year: 1998
+    date: "1998-01"
+    authors:
+      - "Wojciech Bienia"
+      - "Luis Goddyn"
+      - "Pavol Gvozdjak"
+      - "András Sebő"
+      - "Michael Tarsi"
+    title: "Flows, view obstructions, and the lonely runner"
+    venue_or_source: "J. Combin. Theory Ser. B 72 (1998), 1-9; DOI 10.1006/jctb.1997.1770"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links: []
+    summary: "Connects LRC to nowhere-zero flows, gives a short proof of the five-runner case and introduces the lonely runner name."
+
+  - id: "lidl-niederreiter-1997"
+    year: 1997
+    date: null
+    authors:
+      - "Rudolf Lidl"
+      - "Harald Niederreiter"
+    title: "Finite Fields (2nd edition)"
+    venue_or_source: "Cambridge University Press (1997)"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links: []
+    summary: "Standard finite-field reference cited by the Sidon-triples preprint."
+
+  - id: "banaszczyk-1996"
+    year: 1996
+    date: "1996-03"
+    authors:
+      - "Wojciech Banaszczyk"
+    title: "Inequalities for convex bodies and polar reciprocal lattices in R^n II: Application of K-convexity"
+    venue_or_source: "Discrete Comput. Geom. 16 (1996), 305-311; DOI 10.1007/bf02711514"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - THM_W16C_VO_FLATNESS
+    summary: "Flatness bound O(n log n) for centrally symmetric convex bodies."
+
+  - id: "ruzsa-1993"
+    year: 1993
+    date: "1993"
+    authors:
+      - "Imre Z. Ruzsa"
+    title: "Solving a linear equation in a set of integers I"
+    venue_or_source: "Acta Arithmetica 65 (1993), 259-282; DOI 10.4064/aa-65-3-259-282"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links:
+      - THM_W48B_SUMSET
+      - THM_W48B_RESIDUES
+      - THM_W52C_ORBITS
+      - THM_W54C_SCALAR
+      - THM_W54C_RUZSA
+    summary: "Source of the Ruzsa Sidon-set construction tested in the Sidon waves."
+
+  - id: "chung-graham-1992"
+    year: 1992
+    date: "1992-09"
+    authors:
+      - "F. R. K. Chung"
+      - "R. L. Graham"
+    title: "Quasi-random subsets of Z_n"
+    venue_or_source: "J. Combin. Theory Ser. A 61 (1992), 64-86; DOI 10.1016/0097-3165(92)90053-w"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links: []
+    summary: "Equivalent quasirandomness properties of cyclic sets; background for the Sidon-triples preprint."
+
+  - id: "vaaler-1985"
+    year: 1985
+    date: "1985"
+    authors:
+      - "Jeffrey D. Vaaler"
+    title: "Some extremal functions in Fourier analysis"
+    venue_or_source: "Bull. Amer. Math. Soc. 12 (1985), 183-216; DOI 10.1090/s0273-0979-1985-15349-2"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - THM_STRUCT_DUAL_FREIMAN
+    summary: "Extremal trigonometric polynomials and cube-section inequality used as analytic inputs."
+
+  - id: "szemeredi-1975"
+    year: 1975
+    date: "1975"
+    authors:
+      - "Endre Szemerédi"
+    title: "On sets of integers containing no k elements in arithmetic progression"
+    venue_or_source: "Acta Arithmetica 27 (1975), 199-245; DOI 10.4064/aa-27-1-199-245"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - INPUT_SZEMEREDI
+    summary: "Positive-density sets contain long arithmetic progressions."
+
+  - id: "cusick-1974"
+    year: 1974
+    date: "1974-01"
+    authors:
+      - "T. W. Cusick"
+    title: "View-obstruction problems in n-dimensional geometry"
+    venue_or_source: "J. Combin. Theory Ser. A 16 (1974), 1-11; DOI 10.1016/0097-3165(74)90066-1"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links: []
+    summary: "Develops the view-obstruction formulation in higher dimensions."
+
+  - id: "cusick-1973"
+    year: 1973
+    date: "1973-06"
+    authors:
+      - "T. W. Cusick"
+    title: "View-obstruction problems"
+    venue_or_source: "Aequationes Math. 9 (1973), 165-170; DOI 10.1007/bf01832623"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links: []
+    summary: "Independent origin of the conjecture in view-obstruction form."
+
+  - id: "doignon-1973"
+    year: 1973
+    date: "1973-03"
+    authors:
+      - "Jean-Paul Doignon"
+    title: "Convexity in cristallographical lattices"
+    venue_or_source: "J. Geometry 3 (1973), 71-85; DOI 10.1007/bf01949705"
+    checked_at: "2026-12-22"
+    status: cited_as_input
+    repo_links:
+      - THM_W16C_VO_FLATNESS
+      - BARRIER_W16C_FLATNESS_SCARF
+    summary: "Integer Helly theorem (Doignon-Bell-Scarf) used for infeasibility certificates."
+
+  - id: "wills-1967"
+    year: 1967
+    date: "1967-06"
+    authors:
+      - "Jörg M. Wills"
+    title: "Zwei Sätze über inhomogene diophantische Approximation von Irrationalzahlen"
+    venue_or_source: "Monatsh. Math. 71 (1967), 263-269; DOI 10.1007/bf01298332"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links: []
+    summary: "Original source of the Lonely Runner Conjecture."
+
+  - id: "bose-chowla-1962"
+    year: 1962
+    date: "1962-12"
+    authors:
+      - "R. C. Bose"
+      - "S. Chowla"
+    title: "Theorems in the additive theory of numbers"
+    venue_or_source: "Comment. Math. Helv. 37 (1962/63), 141-147; DOI 10.1007/bf02566968"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links:
+      - THM_W48B_SUMSET
+      - THM_W48B_RESIDUES
+      - THM_W52C_ORBITS
+      - THM_W54C_SCALAR
+    summary: "Sidon and B_h set constructions tested in the Sidon waves."
+
+  - id: "mian-chowla-1944"
+    year: 1944
+    date: null
+    authors:
+      - "A. M. Mian"
+      - "S. Chowla"
+    title: "On the B_2-sequences of Sidon"
+    venue_or_source: "Proc. Nat. Acad. Sci. India Sect. A 14 (1944), 3-4"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links: []
+    summary: "Greedy Sidon sequences; background reference in the Sidon-triples preprint."
+
+  - id: "erdos-turan-1941"
+    year: 1941
+    date: null
+    authors:
+      - "Paul Erdős"
+      - "Pál Turán"
+    title: "On a problem of Sidon in additive number theory, and on some related problems"
+    venue_or_source: "J. London Math. Soc. 16 (1941), 212-215"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links:
+      - THM_W42B_DENSE
+    summary: "Upper bound of order sqrt(M) for Sidon subsets of [1,M]."
+
+  - id: "singer-1938"
+    year: 1938
+    date: "1938"
+    authors:
+      - "James Singer"
+    title: "A theorem in finite projective geometry and some applications to number theory"
+    venue_or_source: "Trans. Amer. Math. Soc. 43 (1938), 377-385; DOI 10.1090/s0002-9947-1938-1501951-4"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links:
+      - THM_W48B_SUMSET
+      - THM_W48B_RESIDUES
+      - THM_W52C_ORBITS
+      - THM_W54C_SCALAR
+      - OPEN_W48B_PRESCRIBED
+      - THM_W54C_SQUARE
+    summary: "Perfect difference sets, the main test family for the Sidon waves."

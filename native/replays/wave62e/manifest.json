@@ -1,0 +1,15 @@
+{
+  "wave_id": "wave62e",
+  "source_origin": "manthedan/lonely-runner@56955f58bf6214a206194790d5d5e6d0e726bd71",
+  "claim_ids": [
+    "BARRIER_W62E_BAND",
+    "THM_W62E_TRANSFER"
+  ],
+  "files": {
+    "blueprint.md": "fdcf9af86057126234d22fa1085686d09270eb402e7a32fb18d3a3ab7fbb16f3",
+    "delta_claims.jsonl": "19c8d12ad259d18a6ef8e605915ac5e03c79b577927f9e7c732ec31827d2bad6",
+    "delta_objects.yaml": "14e47bb8c60ccf6c3c17013bd47068787f9de575aa0a6943a1b28f7ff1554364",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "20ea6e0dd70f4c93f238cf1852f574b4660e7230a5adfa2b5ac891398c9f7b5d"
+  }
+}

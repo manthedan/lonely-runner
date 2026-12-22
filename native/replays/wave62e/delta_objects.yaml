@@ -1,0 +1,52 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W62E_BAND",
+      "kind": "proto_definition",
+      "symbol": "J=(7/6−w,7/6+w)",
+      "definition": "0<b=C−2≤1/4, a=(1−b)/3, L=a+b. For 0<e≤min(b,1/100), 0<w≤1/24 fill the odds only on J and (2−a−e,2+e) above one. Below one allow deficits only on even marks below L. Test mass ≤1, exterior signs and (A) for every unit, pure doubling below (3−C)/2, all M on J, unit mean and THM_UNIT_PRESSURE (1) for some positive constant and (5) throughout the left strip.",
+      "invariants": [
+        "Sharp feasibility e+w≤(7b−1)/18.",
+        "The mixed frames near 39/32 are outside this relaxation."
+      ],
+      "status": "audited",
+      "source": "Wave 62E blueprint.md Steps 1–5 | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62E_MIDPOINT",
+      "kind": "proto_definition",
+      "symbol": "Z=1−O+r",
+      "definition": "For exterior Q=(C,s), normalized odd position u in (0,C−2), r is the mean of z(v)−N((Q−v)/2) over uniform profinite units s and independent odd marks of v at u. Z controls both odd midpoint means.",
+      "invariants": [
+        "Diagonal X and difference M use the same odd charge.",
+        "On even doubling pairs convolution by units away from two and three has centered norm at most 1/4."
+      ],
+      "status": "audited",
+      "source": "Wave 62E blueprint.md Steps 2–3, 6–9 | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62E_TRANSFER",
+      "kind": "proto_definition",
+      "symbol": "Y(q)",
+      "definition": "For uniform odd q with 0<q/n−2<b/2 avoiding primes through 2000, use disjoint pairs v,2v at scale c=a/L. Before sampling q choose v if present and 2v otherwise, ignoring pairs missing both. Y(q) counts successes of the two prime-loss tests at q−w/2 and q−w per n, without coprimality. M is scaled input length divided by four, W is the exterior test integral and S(q)=Σ_{p|q}1/p.",
+      "invariants": [
+        "E_q Y(q) ≥ cW−o(1).",
+        "E_q[(Y(q)−2cW−2M S(q))₊]=o(1) over the entire sample, by counting both endpoint choices.",
+        "E_q[1_{q∉V_n}(Y(q)−(q/n−2)/3−(3/8+M)S(q))₊]=o(1) by the coprime signed budget."
+      ],
+      "status": "audited",
+      "source": "Wave 62E blueprint.md Steps 10–16 | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W62E_BAND",
+      "kind": "profinite_function",
+      "definition": "In OBJ_W62E_BAND at b=1/4, e=w=1/512 start full below one and omit evens in (1/4,1/2) and (1/16,1/8). The extremal variant for general feasible parameters omits evens on (L/2,L) scaled by 4^(−j) for every integer j≥0.",
+      "properties": [
+        "Finite screen has mass 249/256 and (A) cost 49/512 for every unit.",
+        "The infinite variant attains the maximum missing mass L/3. Neither variant passes all mixed frames."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "wave_id": "wave62f",
+  "base_commit": "56955f58bf6214a206194790d5d5e6d0e726bd71",
+  "claim_ids": [
+    "THM_W62F_SITES",
+    "BARRIER_W62F_SUPPORT",
+    "OPEN_W62F_WEIGHTED",
+    "OPEN_W62F_GRID"
+  ],
+  "object_ids": [
+    "OBJ_W62F_SITES",
+    "OBJ_W62F_SUPPORT",
+    "EX_W62F_TEMPLATES"
+  ],
+  "files": {
+    "blueprint.md": "165b487e906f870f358a4745076fcda008f4bf648a46edc9a4598d5da9de827a",
+    "delta_claims.jsonl": "e2f9ae1d1669a8ecda81af9d2adc645827aca0ddd74aea1db7f8d6c3a4ced7e9",
+    "delta_objects.yaml": "7fce97f244e73e390ab2a3904f00c1358a8e3568f02dbb5487c6a96203a9b13f",
+    "reproduce.sh": "04d4e3011c2353d5a363eca0692e88e02ae29842284251c650f002f8c10a7009",
+    "verify.py": "870c6c2d9ba80d3ccae6e866c5ed32970fcaa8269cf36bece3920f37362eb390"
+  }
+}

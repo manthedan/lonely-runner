@@ -1,0 +1,38 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W62F_SITES",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "Λ, u_x, Π",
+      "definition": "Conditional intensity of a finite-rate stationary point process given its time-one Pinsker factor. In the full marked model Λ is a zero-entropy random atomic measure, with total mass u_x at each position x. Each mass is a probability of occupation.",
+      "invariants": [
+        "Under the moment and prime dilation hypotheses the pure atomicity conclusion holds even for finite unmarked entropy.",
+        "When full marks or all valuations are retained with finite entropy, the kernel has the dilation symmetries. Distinct positions are conditionally independent and mandatory positions alone cover whenever the process covers."
+      ],
+      "source": "native/replays/wave62f/blueprint.md Steps 1–12b | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    },
+    {
+      "id": "OBJ_W62F_SUPPORT",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "C_j",
+      "definition": "C_j consists of all 144-cell total words realized with arbitrary allowed bin offsets and every real phase θ in units of 1/48 for which the label (oriented bin list, ⌊θ⌋ mod 576) survives j rounds. Each round removes a label if some translated 72-cell target has demands on intervals of up to six cells that no one surviving input label can meet after selection at two.",
+      "invariants": [
+        "Under translated joint R2 vector equality the probability outside C_(j+1) is at most 74 times the probability outside C_j."
+      ],
+      "source": "native/replays/wave62f/blueprint.md Steps 13–15 | Cross-provider audit by Codex gpt-6.2-sol xhigh + Gemini Helium high."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W62F_TEMPLATES",
+      "kind": "finite_family",
+      "definition": "All 99 EX_W58F_CIRCLE bin templates and reflected lists, with arbitrary common phase and arbitrary separate offsets inside their width-1/16 bins. The integer lists are included in native/replays/wave62f/verify.py.",
+      "properties": [
+        "This family contains the cap-five position witness of Wave 58F.",
+        "The entire family has empty support after six rounds of OBJ_W62F_SUPPORT, even with unrestricted dependence of marks and offsets."
+      ]
+    }
+  ]
+}

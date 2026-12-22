@@ -139,13 +139,15 @@ def profile(menu):
         return sum(1+(N-first)//p for p, first in periods)
 
     check(sum(108*2400//p for p, _ in periods) == 2410, "induction")
+    check(sum(112*2400//p for p, _ in periods) == 2458 >= 2400, "divisor 111 increment")
+    check(all(saving(112*h) >= h for h in range(2400)), "divisor 111 base cases")
     failures = []
     for h in range(2400):
         if saving(108*h) < h:
             for k in range(107*h, 107*(h+1)):
                 if saving(k+h) < h:
                     failures.append(k)
-                    check(saving(k+h-1) >= h-1 >= k//111, k)
+                    check(saving(k+h-1) >= h-1, k)
     expected = [*range(642, 666), *range(2675, 2735), *range(14124, 14148)]
     check(failures == expected and saving(666) == 5, "exceptions and sharpness")
     circles(menu, saving)

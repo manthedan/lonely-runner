@@ -23,8 +23,8 @@ This is the same normalization as Tao (2018) and Hu–Jing (2026): their $`n`$ i
 | Tier | What it means here | Cards |
 |---|---|---:|
 | `LEAN_VERIFIED` | A Lean 4 proof exists with no `sorry` and only the three standard axioms. Evidence strength differs by claim, see Section 8. | 10 |
-| `DOUBLE_AUDITED` | Two separate AI model passes read the proof and accepted it. **Not** human review. | 244 |
-| `AUDITED` | One AI cross-audit pass by a different model. | 530 |
+| `DOUBLE_AUDITED` | Two separate AI model passes read the proof and accepted it. **Not** human review. | 248 |
+| `AUDITED` | One AI cross-audit pass by a different model. | 526 |
 | `LITERATURE` | A published, peer-reviewed theorem from outside the project, cited by journal reference. The repository did not check its proof. It counts as a verified input. Internal drafts and preprints do not qualify. | 2 |
 | `PROVED_UNAUDITED` | A written proof exists, no cross-audit yet. | 14 |
 | `DRAFT_MAIN_REPO` | An older prose draft in the repository, never audited in this system. | 27 |
@@ -34,7 +34,7 @@ The other cards comprise 53 open questions and 86 falsified claims. The two `LIT
 
 Two cautions apply to every non-Lean tier.
 
-1. **A card's tier is local.** It does not account for what the proof uses. Following `depends_on` transitively, **26 of 244** `DOUBLE_AUDITED` cards and **49 of 530** `AUDITED` cards rest on at least one `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=711`, `conditional=117`, `conditional_audited=75`, `invalid=0`. Before Wave 51 these counts were `702`, `97`, `54` and `0`, with 19 and 35 conditional cards in the two tiers. The earlier unconditional count was too high because `THM_POLYNOMIAL_HEIGHT_MAJORITY` listed no dependencies, although its audit named several draft inputs. Restoring them moved 21 cards from `unconditional` to `conditional`. The top blockers by shortest-path count are `THM_SHORT_SPAN_INPUT` (22), `THM_LIFT_TAIL` (14), `THM_STRUCT_DUAL_FREIMAN` (8), `THM_GRID_INPUT` (6), `INPUT_TWELVE_SPEEDS` (5), `THM_GAIN71` (2), `THM_THETA_SIEVE_INPUT` (2), and `THM_DENSE_GRAPH_INPUT` (2).
+1. **A card's tier is local.** It does not account for what the proof uses. Following `depends_on` transitively, **26 of 248** `DOUBLE_AUDITED` cards and **49 of 526** `AUDITED` cards rest on at least one `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=711`, `conditional=117`, `conditional_audited=75`, `invalid=0`. Before Wave 51 these counts were `702`, `97`, `54` and `0`, with 19 and 35 conditional cards in the two tiers. The earlier unconditional count was too high because `THM_POLYNOMIAL_HEIGHT_MAJORITY` listed no dependencies, although its audit named several draft inputs. Restoring them moved 21 cards from `unconditional` to `conditional`. The top blockers by shortest-path count are `THM_SHORT_SPAN_INPUT` (22), `THM_LIFT_TAIL` (14), `THM_STRUCT_DUAL_FREIMAN` (8), `THM_GRID_INPUT` (6), `INPUT_TWELVE_SPEEDS` (5), `THM_GAIN71` (2), `THM_THETA_SIEVE_INPUT` (2), and `THM_DENSE_GRAPH_INPUT` (2).
 2. **Calibration is limited.** The Wave 52 Two-Sided Blind Calibration Benchmark (§9) reports 6/6 planted errors detected and 0/6 false alarms. The missed-error rate on new proofs remains unknown.
 
 A card with an empty `depends_on` list counts as unconditional in the graph only because nothing is listed. That is weaker than a checked dependency list. Since Wave 51 validation fails when a card's `source` says the proof uses another card that `depends_on` omits. It cannot find a dependency that the text never mentions.
@@ -253,7 +253,7 @@ None of the ten depends on another card. Only `THM_GAIN55` and `THM_COPRIME_3Q` 
 
 ### Waves 52–53
 
-The four independent offline Claude Opus 5.6 (`xhigh`) reviews requested minor revisions. Wave 53 records the corrections alongside the unchanged Wave 52 proofs. All 16 theorem and barrier cards now have unconditional graph assurance.
+The four independent offline Claude Opus 5.6 (`xhigh`) reviews requested minor revisions. Wave 53 records the corrections alongside the unchanged Wave 52 proofs. All 16 theorem and barrier cards have unconditional graph assurance. A second independent offline review by Claude Sonnet 5.6 (`xhigh`) brings the four Wave 52B cards to `DOUBLE_AUDITED`.
 
 - [52A/53A](native/replays/wave53a/blueprint.md) covers E1–E4 lifts at q = 6, 8 without a speed bound, a single half-defect under the stated modular restrictions, and arbitrary dilates of 4,673 primitive stationary cores with two unrestricted additional speeds.
 - [52B/53B](native/replays/wave53b/blueprint.md) gives the project's reported world record $`\limsup c_k\le 2888791/2916000`$, improving the cited Fang bound. Requiring $`q\mid 4v`$ repairs the local rule and preserves all 2,188 rows. At k = 4 the unique rank-two minimizer up to affine equivalence is {0,1,3,4}. The second-speed PSD test alone has asymptotic ceiling 1/2.

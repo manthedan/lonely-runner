@@ -28,7 +28,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 [Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 967 claims and 580 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
 
-Transitive assurance is `unconditional=711`, `conditional=117`, `conditional_audited=75`, `invalid=0`.
+The graph includes 526 `AUDITED` and 248 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=711`, `conditional=117`, `conditional_audited=75`, `invalid=0`.
 
 **Wave 50 · Rifford’s first-lap problem.** Let $`S_k`$ be the supremum of the first time all runners reach distance $`1/(k+1)`$ or more from the origin, measured in laps of the slowest runner.
 

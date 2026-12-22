@@ -1,12 +1,19 @@
 # Wave 53B · Companion audit of [Wave 52B](../wave52b/blueprint.md)
 
-The independent offline Claude Opus 5.6 (`xhigh`) review returned `MINOR_REVISION`.
+Offline Claude Opus 5.6 (`xhigh`) and offline Claude Sonnet 5.6 (`xhigh`) independently audited Wave 52B.
+Both identified the Step 12 repair `q | 4v`, with zero false alarms. Opus returned `MINOR_REVISION`.
+Sonnet also checked 435,082 residue classes, ran C++ full-circle sweeps through two recursions
+up to N = 38,880 and checked 4,296 four-sets through diameter 40. These are offline checks.
+The four proved cards are now `DOUBLE_AUDITED`.
 The following amendments govern the audited cards. The replay pins the original manifest and checks every file digest.
 
-1. **Steps 1–6.** The rank-two minimum for four offsets is 5/16, unique up to affine equivalence at
-   {0,1,3,4}. The consecutive-set claim stays falsified. For triples the Wave 31A formula gives
-   `a_3 = 9/8` since the diameter is at least twice the common difference gcd, with equality on progressions.
-   `OPEN_W52B_RANK_TWO` remains open for k at least five.
+1. **Steps 1–6 and 17.** Sonnet flagged two scope issues. `THM_W52B_TRANSLATION_GAMMA` includes
+   k = 1 separately (both values are 1/2). Only k >= 2 uses the gcd bound. For pairs the two free
+   parameters can place both points at 1/2, giving `a_2 = 1`. For triples let W = 2D/g, the primitive
+   relation's absolute coefficient sum. Since D >= 2g, Wave 31A gives `Gamma = 1/2 - 1/(2W) >= 3/8`,
+   with equality on progressions, so `a_3 = 9/8`. For four offsets the minimum is 5/16, unique up to
+   affine equivalence at {0,1,3,4}, so `a_4 = 5/4`. The consecutive-set claim stays falsified.
+   `OPEN_W52B_RANK_TWO` asks whether any k >= 5 gives a_k < 1.
 2. **Step 7.** Checked `THM_W27A_GCD_SUM_ELEMENTARY` part (b) in `native/claims.jsonl` against
    [Wave 27A phase 2, Steps 41–48](../wave27a_fable/blueprint_phase2.md).
    The bound is on G itself. For distinct positive distances F at a pivot, each distance has multiplicity
@@ -33,4 +40,10 @@ The following amendments govern the audited cards. The replay pins the original 
    and total savings for every N through 8,000, including the recursive factor five at 7,776.
 6. **Steps 13–16.** The corrected menu retains all 18 packets. The progression slope and finite
    exceptions are unchanged. The replay checks the induction increment and both integer divisors.
-   Four proved cards are audited. The asymptotic argument uses the corrected rule above.
+   The asymptotic argument uses the corrected rule above.
+7. **Step 16 completion (Sonnet).** Monotonicity of G alone cannot transfer `G(k+h) >= h` to
+   smaller h because the argument of G also decreases. Instead the replay checks `G(112h) >= h`
+   for every integer 0 <= h < 2400. Each progression of period mt contributes at least
+   `floor(112 * 2400 / (m t))` new terms when h increases by 2400. Summing over all progressions
+   gives 2458 >= 2400, so induction proves `G(112h) >= h` for all integers h >= 0.
+   For h = floor(k/111), k >= 111h, hence `G(k+h) >= G(112h) >= h`.

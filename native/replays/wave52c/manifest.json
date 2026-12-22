@@ -1,0 +1,26 @@
+{
+  "wave_id": "wave52c",
+  "base_commit": "64ce7340b39e733541ac392256f9ee201a2206c7",
+  "claim_ids": [
+    "THM_W52C_DIRECTED",
+    "THM_W52C_CUTS",
+    "BARRIER_W52C_SINGER",
+    "THM_W52C_ORBITS",
+    "BARRIER_W52C_PAIRED",
+    "FALSE_W52C_ONE",
+    "OPEN_W52C_TWO"
+  ],
+  "object_ids": [
+    "OBJ_W52C_MARGIN",
+    "OBJ_W52C_SHORT",
+    "OBJ_W52C_PAIR",
+    "EX_W52C_SINGER"
+  ],
+  "files": {
+    "blueprint.md": "c74c99142498a932125e355b2efa4ed24e93a2a9d5ca8d4a775d6bb9917603d8",
+    "delta_claims.jsonl": "2b93543d7fb1eaf50401a95cd9012090a612d07a5ac67d2345b8fc6c5225d45f",
+    "delta_objects.yaml": "d0ebd3c427158f1a6ded232e360ef08d4fe74104a247eb5e3ee9ff0d6a067805",
+    "reproduce.sh": "70ba15c9e9f6db2024dee65cc06a05be00500473961a9ba5a9aa6f6b4860e461",
+    "verify.py": "f3dc32ae0e95924db8eb942a7689ff36b882d97e8d08b0722fe861d492b95f3f"
+  }
+}

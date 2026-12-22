@@ -1,0 +1,37 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W52D_PREDICTION",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "A_d, Z_d, P",
+      "definition": "A_d signals a dK void on [−ad,0). Z_d is the centered dK count on [δd,bd), and P projects onto centered square-integrable functions of the marked past. Use the Gram of PZ_d across N≤d<2N and recurrent void events along dyadic levels. Assume the unit-length product-dominated factorial moment model of OBJ_W32A_DILATION.",
+      "invariants": [
+        "Under coverage suitable a,b,δ give positive covariance on every diagonal although disjoint raw counts have zero covariance.",
+        "The projection Gram is dominated by the unprojected count Gram in PSD order."
+      ],
+      "source": "native/replays/wave52d/blueprint.md Steps 1–7 | Wave 53D companion audit."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W52D_GRID",
+      "kind": "finite_family",
+      "definition": "The 84 weighted six-cell words in native/replays/wave52d/verify.py, randomized by the dihedral group. Each digit encodes one point by its two prime-divisibility bits. See native/replays/wave52d/blueprint.md Steps 9–11.",
+      "properties": [
+        "990 outcomes at m=19/10, cover and cap five for d=1,2,3,6 on all grid windows of length d.",
+        "Exact product count moments, equal single-count laws at equal normalized lengths and compatible simultaneous second-order dilation of counts and excesses.",
+        "The triple (4,1,5) occurs before selection at two and never after it."
+      ]
+    },
+    {
+      "id": "EX_W53D_MARKED_LATTICE",
+      "kind": "point_process",
+      "definition": "Marked points (n+theta,n+kappa) for integer n, independent uniform theta in [0,1) and profinite Haar kappa.",
+      "properties": [
+        "Stationary, intensity one and invariant under every principal dilation.",
+        "Var X_1([0,1))=0 differs from m=1. The off-diagonal factorial measure is not product-dominated."
+      ]
+    }
+  ]
+}

@@ -4300,6 +4300,111 @@
         "At least 1/(|V|+1)"
       ],
       "source": "Wave 50-Opus blueprint.md preamble | Independent cross-audit Steps 1-3."
+    },
+    {
+      "id": "OBJ_W52A_DIRECTION",
+      "kind": "proto_definition",
+      "symbol": "(C,h,e)",
+      "definition": "After unit normalization modulo even h, choose a signed integral representative C and unit anchor a. Normalize actual W to U=C_a W/W_a at all binary lifts. At the largest H=h*2^j with U=C mod H, put e=(U-C)/H mod 4.",
+      "invariants": [
+        "Either exact rational proportionality or e has an odd digit and e_a=0.",
+        "Clearance 1/q+|C_i|/(2h) at a common time with shifts alpha_i+l e_i/4 suffices after rounding to numerator l mod 4 over 4H."
+      ],
+      "status": "audited",
+      "source": "Wave 52A blueprint.md Steps 2-4. | Wave 53A companion audit."
+    },
+    {
+      "id": "OBJ_W52A_EROSION",
+      "kind": "proto_definition",
+      "symbol": "T minus endpoint margins",
+      "definition": "Trim d/v from both ends of every stationary-good interval and map the surviving closed intervals by u, where d=1/q and u<v.",
+      "invariants": [
+        "A nonempty image fitting no open arc of width 2d(1+u/v) certifies every second speed at least v."
+      ],
+      "status": "audited",
+      "source": "Wave 52A blueprint.md Steps 11-15. | Wave 53A companion audit."
+    },
+    {
+      "id": "OBJ_W52B_GAP_ACTIVE",
+      "kind": "proto_definition",
+      "symbol": "D(V)",
+      "definition": "Wave 52B Steps 2-4. Integer rows (b[3:k], +/-H) in the gauge alpha_1=alpha_2=0 for all primitive triple relations b with positive outer coefficients and negative middle coefficient -H. Here [3:k] includes both ends.",
+      "invariants": [
+        "At some optimum k-1 independent rows annihilate (alpha_3,...,alpha_k,2 Gamma) modulo one for k>=3."
+      ],
+      "status": "audited",
+      "source": "Wave 52B wave52b/blueprint.md | Wave 53B companion audit."
+    },
+    {
+      "id": "OBJ_W52B_BAND",
+      "kind": "proto_definition",
+      "symbol": "C_b",
+      "definition": "Wave 52B Steps 8-11. Least excess divided by width w consistent with PSD of the Fourier matrix indexed by 0 through the second smallest speed b, minimized over distinct positive integer speeds and phases.",
+      "invariants": [
+        "For 0<w<=1/100 it is the positive root of C(C-p+q)=2p^2 for p=sinc(pi w), q=sinc(2 pi w)."
+      ],
+      "status": "audited",
+      "source": "Wave 52B wave52b/blueprint.md | Wave 53B companion audit."
+    },
+    {
+      "id": "OBJ_W52B_LOCAL_PROFILE",
+      "kind": "proto_definition",
+      "symbol": "g(x)",
+      "definition": "Wave 52B Steps 12-17. Maximum saved runners on a single core at relative seed size x, allowing one of 17 terminal packets, nothing, or the nine-gain 5-free packet and the same choice recursively at x/5.",
+      "invariants": [
+        "Thresholds H once and B times all nonnegative powers of five. The resulting global saving has exact density 27209/2916000.",
+        "For j=1,3 require coverage of [-1,1] by |vz/q+h/4|<=1 using installed v with q dividing 4v and (4v/q)j+a=0 mod 4. All packet certificates restrict to v<=4q."
+      ],
+      "status": "audited",
+      "source": "Wave 52B wave52b/blueprint.md | Wave 53B companion audit."
+    },
+    {
+      "id": "OBJ_W52C_MARGIN",
+      "kind": "proto_definition",
+      "symbol": "r_v(a,q,H,c)",
+      "definition": "For N=k+1, q dividing a positive anchor H and D=NH, take the least nonnegative residue of av(D/q)+cv modulo D.",
+      "invariants": [
+        "Weak clearance at a/q+c/D requires and suffices that all residues lie in [H,D-H].",
+        "A positive nudge of 1/(2MD) for speeds <=M gives strict clearance exactly for residues in [H,D-H)."
+      ],
+      "status": "audited",
+      "source": "Wave 52C blueprint.md Steps 1–3 | Wave 53C companion audit."
+    },
+    {
+      "id": "OBJ_W52C_SHORT",
+      "kind": "proto_definition",
+      "symbol": "X_q^short(b)",
+      "definition": "For k speeds modulo M and 2<=q<=k/2 count j=1,...,floor(M/(k-q)) with b+jq in the set modulo M.",
+      "invariants": [
+        "A zero gives strict clearance above 1/k on the positive lift at cut b even if a later multiple occurs.",
+        "Its zero indicator changes at most 2k times over one step q across all cuts."
+      ],
+      "status": "audited",
+      "source": "Wave 52C blueprint.md Steps 3–8 | Wave 53C companion audit."
+    },
+    {
+      "id": "OBJ_W52C_PAIR",
+      "kind": "proto_definition",
+      "symbol": "(x,Tx)",
+      "definition": "For h>=2, k>=6, T=100h(k+1)k^(2h), insert pairs (x,Tx) for x in (T/4,T/3] divisible by the product of one or two grouped maximal denominators.",
+      "invariants": [
+        "At a/q+c/((k+1)x) with q dividing x the paired large speed has zero phase.",
+        "At 1/(T-1) the two phases coincide in [1/4,1/2]."
+      ],
+      "status": "audited",
+      "source": "Wave 52C blueprint.md Steps 17–18 | Wave 53C companion audit."
+    },
+    {
+      "id": "OBJ_W52D_PREDICTION",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "A_d, Z_d, P",
+      "definition": "A_d signals a dK void on [−ad,0). Z_d is the centered dK count on [δd,bd), and P projects onto centered square-integrable functions of the marked past. Use the Gram of PZ_d across N≤d<2N and recurrent void events along dyadic levels. Assume the unit-length product-dominated factorial moment model of OBJ_W32A_DILATION.",
+      "invariants": [
+        "Under coverage suitable a,b,δ give positive covariance on every diagonal although disjoint raw counts have zero covariance.",
+        "The projection Gram is dominated by the unprojected count Gram in PSD order."
+      ],
+      "source": "native/replays/wave52d/blueprint.md Steps 1–7 | Wave 53D companion audit."
     }
   ],
   "counterexamples": [
@@ -6443,6 +6548,86 @@
       "definition": "(2000, 4596, 5642, 6479, 8056, 10239, 12308, 15043, 18006)",
       "properties": [
         "tau=5050/3077"
+      ]
+    },
+    {
+      "id": "EX_W52A_TWO_WINDOWS",
+      "kind": "finite_tuple",
+      "definition": "E2 at q=8 with 5 lifted to 13 on [7], shifts 1/4 at 2 and 6.",
+      "properties": [
+        "z=4. Speed 13 blocks both windows 1/2 +/- [1,3/2]/32.",
+        "Time 1/5 works."
+      ]
+    },
+    {
+      "id": "EX_W52B_GAP_MIN",
+      "kind": "finite_family",
+      "definition": "Wave 52B Steps 4-6. Offsets (0,1,3,4) with phases (0,0,0,1/2), and (0,1,2,3) with phases (0,0,0,1/2).",
+      "properties": [
+        "Respective optimal Gamma values 5/16 and 1/3. The first set is the unique primitive minimizer at size four up to translation."
+      ]
+    },
+    {
+      "id": "EX_W52B_LOCAL_PACKETS",
+      "kind": "finite_family",
+      "definition": "Wave 52B Steps 12-17. Each JSON string encodes [threshold, gain, deleted speeds, groups]. Each group [a,h,V] installs phase (a+h*delta)/4 on every v in V. Last entry is the 5-free recursive packet.",
+      "properties": [
+        "[96,1,[8,32,36,108,192],[[0,4,[16,64]],[1,-1,[3,27]],[1,0,[9,81]],[2,-2,[12,24,48,96]]]]",
+        "[120,2,[8,32,36,40,144,180,192,240],[[0,-8,[216]],[0,-4,[16,80]],[0,4,[64]],[1,0,[3]],[1,1,[9,27]],[2,-2,[48,72,96]],[2,2,[12,24,60,108,120]],[3,0,[15]],[3,1,[45,135]]]]",
+        "[216,3,[4,16,20,36,40,64,72,240,360,384,432],[[0,-4,[8,128,144]],[0,4,[32,80]],[1,-1,[135]],[1,0,[15,27,45]],[1,1,[3,5,9,81]],[2,-2,[24,48,60,120,180]],[2,2,[12,96,108,192,216]]]]",
+        "[432,4,[4,8,32,40,60,72,80,108,128,144,480,540,768,864],[[0,-4,[16,288]],[0,4,[64,160,256]],[0,8,[360,648]],[1,-1,[15,45,405]],[1,0,[5]],[1,1,[135]],[2,-2,[20,36,48,96,120,180,192,240,324,384]],[2,2,[12,24,216,432]],[3,0,[81]],[3,1,[1,3,9,27]]]]",
+        "[480,5,[4,8,20,32,40,72,108,128,144,160,360,540,768,864,960],[[0,-4,[16,256,320]],[0,4,[64,80,288]],[0,8,[648]],[1,-1,[15,45,405]],[1,0,[5,135]],[2,-2,[48,60,96,120,180,216,324,432]],[2,2,[12,24,36,192,240,384,480]],[3,-1,[3,9]],[3,0,[1,27]],[3,1,[81]]]]",
+        "[720,6,[4,16,20,36,40,72,96,100,128,160,180,200,768,864,900,960,1200,1296,1440],[[0,-8,[576,1080]],[0,-4,[8,256,320,400]],[0,4,[32,80,144]],[1,-1,[225]],[1,0,[25]],[1,1,[75,675]],[2,-2,[24,48,60,108,120,216,360,648,720]],[2,2,[12,192,240,288,300,324,384,432,480,540,600]],[3,1,[3,5,9,15,27,45,81,135,243]]]]",
+        "[864,7,[4,16,20,36,40,64,72,100,160,180,200,256,288,324,360,900,960,1200,1536,1728],[[0,-4,[32,144,320,512,576]],[0,4,[8,80,128,400]],[0,8,[1080]],[1,-1,[675]],[1,0,[25,75]],[1,1,[225]],[2,-2,[12,60,96,120,192,300,540,600]],[2,2,[24,48,108,216,240,384,432,480,768,864]],[3,-1,[5,81]],[3,0,[3,15]],[3,1,[9,27,45,135,243]]]]",
+        "[1080,8,[4,8,20,32,36,72,80,100,128,180,200,288,320,324,360,1200,1296,1620,1728,1800,1920,2048,2160],[[0,-8,[1944]],[0,-4,[16,64,160,400,640,720]],[0,4,[40,144,256,576]],[0,8,[1536]],[1,-1,[25,225,405]],[1,0,[15,75,135,675]],[1,1,[45,1215]],[2,-2,[60,108,192,216,384,432,648,768,864,1024]],[2,2,[12,24,48,96,120,240,300,480,512,540,600,900,960,972,1080]],[3,1,[1,3,9,27,81,243]]]]",
+        "[1536,9,[8,20,32,36,72,80,100,128,180,200,288,320,324,360,512,648,1200,1620,1728,1920,2160,3072],[[0,-4,[64,144,160,256,400,576,640,720,1024]],[0,4,[16,40]],[0,8,[1944]],[1,-1,[25,45,1215]],[1,0,[225]],[1,1,[15,75,135,405]],[2,-2,[12,24,60,972]],[2,2,[48,96,108,120,192,216,240,300,384,432,480,540,600,768,864,960,1080,1536]],[3,-1,[3,243]],[3,1,[9,27,81]]]]",
+        "[2160,10,[4,16,20,36,40,72,96,100,128,160,180,324,400,512,540,640,648,720,900,1500,2000,2400,2700,3072,3456,3840,3888,4320],[[0,-8,[3240]],[0,-4,[8,32,80,200,320,800,1024,1280,1296,1440]],[0,4,[144,256,1152]],[0,8,[576]],[1,0,[45]],[1,1,[3,5,9,15,27,81,135,243,405,729]],[2,-2,[108,192,216,288,384,432,1728]],[2,2,[12,24,48,60,120,240,300,480,500,600,768,864,960,972,1000,1080,1200,1536,1620,1920,1944,2160]],[3,0,[375,1125]],[3,1,[75,125,225,675,2025]]]]",
+        "[2400,11,[4,16,20,36,40,72,100,128,160,180,200,288,324,512,540,640,648,720,800,900,2700,3072,3456,3840,3888,4320,4800],[[0,-8,[32]],[0,-4,[8,64,80,256,320,400,576,1152,1280]],[0,4,[144,1024,1296,1440,1600]],[0,8,[3240]],[1,-1,[225,2025]],[1,0,[25,75,675]],[2,-2,[108,216,768,972,1080,1200,1536,1620,1944,2160,2400]],[2,2,[12,24,48,60,96,120,192,240,300,384,432,480,600,864,960,1728,1920]],[3,-1,[135]],[3,0,[3,9,15,405]],[3,1,[5,27,45,81,243,729]]]]",
+        "[3000,12,[4,16,20,36,64,72,100,160,200,288,384,512,540,640,648,800,900,972,1000,3072,3240,3456,3600,3840,3888,4500,4800,4860,5760,6000],[[0,-8,[360,2160,2304]],[0,-4,[8,32,40,144,400,576,1280]],[0,4,[80,128,320,1024,1600,2000,2592]],[0,8,[5400,5832]],[1,-1,[3,81,3375]],[1,0,[375,729]],[1,1,[5,9,27,243,1125]],[2,-2,[96,120,192,240,324,480,768,1200,1500,1536,1944,2400,2700,2880,2916,3000]],[2,2,[12,24,48,108,180,216,300,432,600,720,864,960,1080,1152,1296,1440,1620,1728,1800,1920]],[3,-1,[3645]],[3,0,[75,135,405,675,1215]],[3,1,[25,225]]]]",
+        "[3240,13,[4,16,20,40,64,72,108,160,200,256,288,576,640,648,720,800,900,972,1000,1024,3456,3600,3840,3888,4320,4500,4800,4860,6000,6144,6480],[[0,-8,[432,2592]],[0,-4,[8,320,400,1152,1280,1440,1600,2048]],[0,4,[32,80,128,360,512,2000]],[0,8,[180,5400,5832]],[1,-1,[75,225,3645]],[1,0,[675]],[1,1,[135,405,1215]],[2,-2,[24,48,60,96,120,192,384,540,768,1500,1800,2700,2916,3000,3240]],[2,2,[12,36,144,216,240,300,324,480,600,864,960,1080,1200,1296,1536,1620,1728,1920,1944,2160,2400,3072]],[3,-1,[3375]],[3,0,[15]],[3,1,[3,5,9,27,81,243,375,729,1125]]]]",
+        "[3840,14,[4,16,20,36,40,64,72,100,160,180,200,256,288,324,360,480,648,800,900,1000,1024,1152,1280,1620,3888,4320,4500,4800,4860,5832,6000,6144,6912,7200,7680],[[0,-8,[2880]],[0,-4,[80,128,320,576,1600,2000,2304,2560]],[0,4,[8,32,144,400,512,640,720,1296,2048]],[0,8,[5400]],[1,-1,[3,5,9,27,45,81,3375,3645]],[1,0,[15,135,243,375,405,729,1125,1215,2187]],[2,-2,[12,24,48,108,216,300,384,540,600,768,960,972,1080,1536,1800,1944,2700,2916,3072,3600]],[2,2,[60,96,120,192,240,432,864,1200,1440,1500,1728,1920,2160,2400,3000,3456,3840]],[3,-1,[225]],[3,0,[25,75]],[3,1,[675]]]]",
+        "[4320,15,[4,16,20,36,64,72,80,100,180,200,256,288,320,324,360,800,900,972,1000,1024,1152,1280,1296,1440,1800,4500,4800,4860,6000,6144,6480,6912,7680,7776,8640],[[0,-8,[5400]],[0,-4,[144,160,400,640,720,1600,2000,2560,2592,2880]],[0,4,[32,40,128,512,576,2048,2304]],[0,8,[5832]],[1,-1,[25,3645]],[1,0,[15,135,405,675]],[1,1,[45,75,225,1215]],[2,-2,[24,48,60,96,192,384,432,768,864,1536,1728,2916,3072,3456]],[2,2,[12,108,120,216,240,300,480,540,600,960,1080,1200,1500,1620,1920,1944,2160,2400,2700,3000,3240,3840,3888,4320]],[3,-1,[3]],[3,0,[1125]],[3,1,[1,9,27,81,243,375,729,3375]]]]",
+        "[5400,16,[4,16,36,40,60,64,72,80,100,256,288,320,324,400,500,540,900,972,1000,1024,1152,1280,1296,1600,1800,5760,6000,6144,6480,6912,7680,7776,8100,9600,9720,10800],[[0,-8,[360,5832]],[0,-4,[8,128,144,200,512,640,800,2048,2560,2592,3200,3600]],[0,4,[32,160,576,1080,2000,2304]],[0,8,[4320]],[1,0,[9,243]],[1,1,[3,5,15,27,45,81,729]],[2,-2,[24,48,120,240,432,864,1500,1620,1728,2160,2880,3000,3240,3456,4860]],[2,2,[12,20,96,108,180,192,216,300,384,480,600,768,960,1200,1440,1536,1920,1944,2400,2700,2916,3072,3840,3888,4800,5400]],[3,-1,[405,675]],[3,0,[75,1125,1215,6075]],[3,1,[125,225,375,2025,3645]]]]",
+        "[6912,17,[4,16,20,36,40,64,72,100,160,180,256,288,324,360,400,648,864,900,960,1000,1024,1280,1500,1600,1620,1800,2000,2160,2304,2916,6144,7680,7776,8100,8748,9600,10800,12000,12960,13500,13824],[[0,-8,[5760,9720]],[0,-4,[8,80,144,320,512,800,1152,2048,2560,3200,3600,8640]],[0,4,[32,128,200,576,720,1296,4000,4608]],[0,8,[5184,9000]],[1,-1,[125,3375]],[1,0,[10125]],[1,1,[75,225,375,675,1125,2025,6075]],[2,-2,[24,48,96,192,300,432,540,972,1080,1944,2592,3000,3456,3888,4500,6000,6912]],[2,2,[12,60,108,120,216,240,384,480,500,600,768,1200,1536,1728,1920,2400,2700,2880,3072,3240,3840,4320,4800,4860,5400,6480]],[3,0,[15,45,405]],[3,1,[3,5,9,27,81,135,243,729,1215,2187,6561]]]]",
+        "[7776,9,[4,8,32,72,128,144,324,512,576,648,2048,2304,2592,2916,12288,13824,15552],[[0,-4,[64,256,288,1024,1152,4096]],[0,4,[16,1296,4608,5184]],[2,-2,[12,24,36,108,972,1944,3456,3888,6912,7776]],[2,2,[48,96,192,216,384,432,768,864,1536,1728,3072,6144]],[3,-1,[3]],[3,0,[81,243,729,2187]],[3,1,[1,9,27]]]]"
+      ]
+    },
+    {
+      "id": "EX_W53B_STEP12_GAP",
+      "kind": "finite_tuple",
+      "definition": "Even seed N=6, d=1/7. Delete q=12, install v=1,3 with a=3, h=0 (phase 3/4).",
+      "properties": [
+        "Both old signed rows pass, but j=3 accepts v=1 without q dividing 4v.",
+        "The interval (4/7,41/70) containing 7/12 is uncovered."
+      ]
+    },
+    {
+      "id": "EX_W52C_SINGER",
+      "kind": "finite_set",
+      "definition": "Wave 52C blueprint.md Step 14. Triple the Singer log set {0,1,29,18,22,6} and add five modulo 31 to get {5,8,9,23,28,30}.",
+      "properties": [
+        "All q from two through five occur as divisors.",
+        "The best c=1 shifted clearance is 1/9 at 43/63, below 1/7.",
+        "At c=3 the time 24/35 gives 6/35. The unrestricted optimum is 2/7 at 2/35."
+      ]
+    },
+    {
+      "id": "EX_W52D_GRID",
+      "kind": "finite_family",
+      "definition": "The 84 weighted six-cell words in native/replays/wave52d/verify.py, randomized by the dihedral group. Each digit encodes one point by its two prime-divisibility bits. See native/replays/wave52d/blueprint.md Steps 9–11.",
+      "properties": [
+        "990 outcomes at m=19/10, cover and cap five for d=1,2,3,6 on all grid windows of length d.",
+        "Exact product count moments, equal single-count laws at equal normalized lengths and compatible simultaneous second-order dilation of counts and excesses.",
+        "The triple (4,1,5) occurs before selection at two and never after it."
+      ]
+    },
+    {
+      "id": "EX_W53D_MARKED_LATTICE",
+      "kind": "point_process",
+      "definition": "Marked points (n+theta,n+kappa) for integer n, independent uniform theta in [0,1) and profinite Haar kappa.",
+      "properties": [
+        "Stationary, intensity one and invariant under every principal dilation.",
+        "Var X_1([0,1))=0 differs from m=1. The off-diagonal factorial measure is not product-dominated."
       ]
     }
   ]

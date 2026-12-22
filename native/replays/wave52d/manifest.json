@@ -1,0 +1,19 @@
+{
+  "wave_id": "wave52d",
+  "base_commit": "64ce7340b39e733541ac392256f9ee201a2206c7",
+  "claim_ids": [
+    "THM_W52D_VOID",
+    "BARRIER_W52D_GRID"
+  ],
+  "object_ids": [
+    "OBJ_W52D_PREDICTION",
+    "EX_W52D_GRID"
+  ],
+  "files": {
+    "blueprint.md": "518c762918011167475d2d6e51243634afcb1222f989831e75c82b82c91ed085",
+    "delta_claims.jsonl": "8cfdd3069d8ead3bce98dddf6e3b4e2453db9b9283938b1a4dcc505f498d6623",
+    "delta_objects.yaml": "b6cf95699e57876ce6ae6b52e3e483036dcd689729ec21ae60ae8fb8a91543d7",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "92e9c8068e1841b4f97e83d0cb07d5eab3c9d9b40be9927451bde228f45cf57c"
+  }
+}

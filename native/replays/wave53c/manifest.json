@@ -1,0 +1,20 @@
+{
+  "wave_id": "wave53c",
+  "source_origin": "manthedan/lonely-runner@64ce7340b39e733541ac392256f9ee201a2206c7",
+  "claim_ids": [
+    "THM_W52C_DIRECTED",
+    "THM_W52C_CUTS",
+    "BARRIER_W52C_SINGER",
+    "THM_W52C_ORBITS",
+    "BARRIER_W52C_PAIRED",
+    "FALSE_W52C_ONE",
+    "OPEN_W52C_TWO"
+  ],
+  "files": {
+    "blueprint.md": "1e503da90bc852fe99e54fbd5fa9aa6e904483d0ee28ea1f2ba019edcea573ae",
+    "delta_claims.jsonl": "1cf93ce37457d83cab27beed419485ebe55a6693255452e6d16af3859ac3e509",
+    "delta_objects.yaml": "4d1dadf4bbc1ea7d260ef160cc575417ebaf4bebcf77636ace8dc9fa680006db",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "aae670254c4d4b318f43de0a64d7048b2387a03fc895090c30d1564b369ea598"
+  }
+}

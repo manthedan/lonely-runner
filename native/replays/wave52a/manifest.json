@@ -1,0 +1,18 @@
+{
+  "wave_id": "wave52a",
+  "source_origin": "manthedan/lonely-runner@64ce7340b39e733541ac392256f9ee201a2206c7",
+  "claim_ids": [
+    "THM_W52A_LIFTS_6_8",
+    "THM_W52A_HALF_GRID",
+    "THM_W52A_STATIONARY",
+    "THM_W52A_WINDOWS",
+    "BARRIER_W52A_TWO_WINDOWS"
+  ],
+  "files": {
+    "blueprint.md": "08215b7c1745ab8a1f396e44acb50a5e1617183e93a5bed2eac65e8a82d22c24",
+    "delta_claims.jsonl": "2650b1dcc5ae98b94127446966e3e809fd17f4f59f667073d4fb2e4c99240a7f",
+    "delta_objects.yaml": "cc888189545e74ee9bb5bbfbcd8090bf9aac74685eff112440ad8e32d6fd9d31",
+    "reproduce.sh": "70ba15c9e9f6db2024dee65cc06a05be00500473961a9ba5a9aa6f6b4860e461",
+    "verify.py": "13106a2ce367e0cd8457f2cacb36a89e7f66c9a412b6931b6c607815c2a95f97"
+  }
+}

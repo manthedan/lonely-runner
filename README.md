@@ -16,7 +16,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 - [`STATE.md`](STATE.md) — Honest <=5-page state of the project (Lean checks, transitive dependency caveats, and literature baselines).
 - [`native/Lean-claims.md`](native/Lean-claims.md) & [`native/reproduce_all.py`](native/reproduce_all.py) — Full 21-package Lean verification map and single master reproducibility runner (`--fast`, `--manifests-only`, `--wave`, `--from-scratch`).
-- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 108 folders through `wave51_integrity/`.
+- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 116 folders through `wave53d/`.
 - [`native/PROTOCOL.md`](native/PROTOCOL.md) — Research workflow, review criteria and extended test instructions.
 - [`native/objects.yaml`](native/objects.yaml) — Canonical mathematical objects, new proto-definitions, and killer counterexamples (JSON-compatible YAML).
 - [`native/claims.jsonl`](native/claims.jsonl) — Machine-readable Implication & Obstruction DAG.
@@ -26,9 +26,9 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 ## Latest results
 
-[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 947 claims and 564 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
+[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 967 claims and 580 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
 
-Transitive assurance is `unconditional=695`, `conditional=117`, `conditional_audited=75`, `invalid=0`.
+Transitive assurance is `unconditional=711`, `conditional=117`, `conditional_audited=75`, `invalid=0`.
 
 **Wave 50 · Rifford’s first-lap problem.** Let $`S_k`$ be the supremum of the first time all runners reach distance $`1/(k+1)`$ or more from the origin, measured in laps of the slowest runner.
 
@@ -38,6 +38,8 @@ Transitive assurance is `unconditional=695`, `conditional=117`, `conditional_aud
 - **General case.** `THM_W50A_DECIDE` decides finiteness for each fixed $`k\ge 2`$. `THM_W50O_GAP` gives a residue test for earliest possible arrival and an upper bound for separated speeds. Fixed additive perturbations of dilated consecutive speeds eventually arrive in less than one lap (`BARRIER_W50O_CONSECUTIVE`). Growth with $`k`$ remains open.
 
 **Wave 51 · Integrity.** A 12-speed example gives $`k\bar L=6409391227/19884636200<32/99`$, refuting the proposed mean-window infimum (`FALSE_W51_MEAN_32_99`). Ten restored dependencies on six cards changed assurance. Validation now checks stated proof inputs against `depends_on`. The AST checker rejects inexact math and requires a visible `Fraction` operand for division in replays from Wave 51 onward.
+
+**[Waves 52–53](STATE.md#waves-5253)** add 16 AI-audited theorems and barriers on exceptional lifts, shifted covers, Sidon cuts and marked dilation models. The corrected local replacement rule gives $`\limsup c_k\le 2888791/2916000`$. The [frontier index](FRONTIER_INDEX.md) lists all verification tiers.
 
 ## Best Current Verified & Audited Bounds
 

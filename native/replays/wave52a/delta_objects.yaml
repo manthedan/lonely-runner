@@ -1,0 +1,38 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W52A_DIRECTION",
+      "kind": "proto_definition",
+      "symbol": "(C,h,e)",
+      "definition": "After unit normalization modulo even h, choose a signed integral representative C and unit anchor a. Normalize actual W to U=C_a W/W_a at all binary lifts. At the largest H=h*2^j with U=C mod H, put e=(U-C)/H mod 4.",
+      "invariants": [
+        "Either exact rational proportionality or e has an odd digit and e_a=0.",
+        "Clearance 1/q+|C_i|/(2h) at a common time with shifts alpha_i+l e_i/4 suffices after rounding to numerator l mod 4 over 4H."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 52A blueprint.md Steps 2-4."
+    },
+    {
+      "id": "OBJ_W52A_EROSION",
+      "kind": "proto_definition",
+      "symbol": "T minus endpoint margins",
+      "definition": "Trim d/v from both ends of every stationary-good interval and map the surviving closed intervals by u, where d=1/q and u<v.",
+      "invariants": [
+        "A nonempty image fitting no open arc of width 2d(1+u/v) certifies every second speed at least v."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 52A blueprint.md Steps 11-15."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W52A_TWO_WINDOWS",
+      "kind": "finite_tuple",
+      "definition": "E2 at q=8 with 5 lifted to 13 on [7], shifts 1/4 at 2 and 6.",
+      "properties": [
+        "z=4. Speed 13 blocks both windows 1/2 +/- [1,3/2]/32.",
+        "Time 1/5 works."
+      ]
+    }
+  ]
+}

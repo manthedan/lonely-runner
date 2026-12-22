@@ -320,6 +320,13 @@ def run_wave(wave_id, replays_dir=REPLAYS_DIR, timeout=120):
         with tempfile.TemporaryDirectory(prefix="lr_repro_") as tmp:
             work_wave = pathlib.Path(tmp) / wave_id
             shutil.copytree(wave_src, work_wave)
+            # Wave 53 checks the original digests and reads Wave 52 data directly.
+            if re.fullmatch(r"wave53[a-d]", wave_id):
+                original = wave_src.with_name("wave52" + wave_id[-1])
+                if original.is_symlink() or not original.is_dir():
+                    raise ValueError(f"missing or linked audit input: {original.name}")
+                _wave_files(original)
+                shutil.copytree(original, work_wave.with_name(original.name))
             shutil.copytree(NATIVE_DIR, pathlib.Path(tmp) / "native",
                             ignore=shutil.ignore_patterns("replays", "__pycache__"))
             script = work_wave / "reproduce.sh"

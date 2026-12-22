@@ -1,0 +1,19 @@
+{
+  "wave_id": "wave53b",
+  "source_origin": "manthedan/lonely-runner@64ce7340b39e733541ac392256f9ee201a2206c7",
+  "claim_ids": [
+    "THM_W52B_LOCAL_PROFILE",
+    "BARRIER_W52B_SECOND_SPEED_PSD",
+    "THM_W52B_TRANSLATION_GAMMA",
+    "THM_W52B_CLUSTER_EXCESS",
+    "FALSE_W52B_GAMMA_AP",
+    "OPEN_W52B_RANK_TWO"
+  ],
+  "files": {
+    "blueprint.md": "8b4eacf73ad08b22f5b1714c7005ed92fae59b919c45779d128e0d2c9f37bab7",
+    "delta_claims.jsonl": "d7fc9f88ca78483229b49388a356250eff10211b60771c6e4f797bff0ce0213d",
+    "delta_objects.yaml": "a350ef0dd90a6cc9c183850239efe1274050124ed1c14fe8c32bd9ad0d322c42",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "8185977f87130e23a10fbf423951f99e33e19192c2137dc9c39249e7bddd6ef6"
+  }
+}

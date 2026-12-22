@@ -1,0 +1,41 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W56C_RATIONAL_ARC",
+      "kind": "proto_definition",
+      "symbol": "H_c(x), I(c)",
+      "definition": "For c>0 and 0<=x<=1, H_c(x) is the distance from the interval [cx,(c+1)x] to Z. Its integral is I(c).",
+      "invariants": [
+        "For the block m,...,m+D near reduced a/q at offset +/-x/(qD), q<=D/2, the clearance times q is in [H_(m/D)(x), H_(m/D)(x)+q/D].",
+        "The integral tends to 1/12 as c tends to infinity and is asymptotic to c/2 at zero."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 56C blueprint.md Steps 6-11"
+    },
+    {
+      "id": "OBJ_W56C_PEAK_WINDOW",
+      "kind": "proto_definition",
+      "symbol": "P_h",
+      "definition": "Sum over ordered u!=v of (u+v)^2/(4k^2uv) times z sum over j>=1 of (h^2-(jz-1)^2)_+, where z=2k gcd(u,v)/(u+v), 0<h<=1/2.",
+      "invariants": [
+        "Bounds the negative weighted jump sum for the density of 2k times the ordinary clearance.",
+        "The mesh factor converges to 4h^3/3 at large reduced height relative to k."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 56C blueprint.md Steps 12-15"
+    },
+    {
+      "id": "OBJ_W56C_MARK_LAW",
+      "kind": "proto_definition",
+      "symbol": "Y(k)",
+      "definition": "Mark all k indices with probability 1/(k-1)^2 and otherwise one uniform index. Sample independent uniforms conditional on these marks in the lower marked or upper unmarked subinterval cut at 1/(k-1).",
+      "invariants": [
+        "All bivariate marginals are uniform products.",
+        "The normalized mean of half the minimum tends to 1/4."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 56C blueprint.md Steps 18-19"
+    }
+  ],
+  "counterexamples": []
+}

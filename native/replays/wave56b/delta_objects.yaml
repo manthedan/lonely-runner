@@ -1,0 +1,48 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W56B_THIN",
+      "kind": "proto_definition",
+      "status": "proved_unaudited",
+      "symbol": "E_vw(n)",
+      "definition": "Determinant prefix discrepancy at resolution n for the original frozen center selectors, tested by independent Bernoulli sampling of labels with probability n/N.",
+      "invariants": [
+        "Conditioning on inclusion of either one or two labels preserves high probability of a good sample.",
+        "For sqrt(N)<=n=o(N), total discrepancy is o(N^2) even for unbounded raw cardinality at bounded total retained mass."
+      ],
+      "source": "Wave 56B blueprint.md Steps 3\u201311."
+    },
+    {
+      "id": "OBJ_W56B_BLOCK",
+      "kind": "proto_definition",
+      "status": "proved_unaudited",
+      "symbol": "(sum_U v)(sum_WxW 1/l)",
+      "definition": "Product of old speed sum and reciprocal common-frequency sum over the current block, with zero contribution from irrational ratios.",
+      "invariants": [
+        "Scale invariant.",
+        "Controls the squared excess after relaxing old radii under a common shift."
+      ],
+      "source": "Wave 56B blueprint.md Steps 22\u201325."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W56B_SEVEN",
+      "kind": "finite_tuple",
+      "definition": "Values for indices -1 through 7 are 1, 1, 5/7, 3/7, 11/49, 5/49, 13/343, 3/343, 0.",
+      "properties": [
+        "Nonnegative and nonincreasing.",
+        "Equality recurrence through six. The last lower bound is -5/2401."
+      ]
+    },
+    {
+      "id": "EX_W56B_DIGITS",
+      "kind": "finite_family",
+      "definition": "First m powers of N starting at 1, N>=3, m>=1, common start. Wave 56B Step 18a.",
+      "properties": [
+        "Miss at 1/N equals (1-2/N)^m.",
+        "With m=floor(AN/2), dyadic mass tends uniformly to zero and miss tends to exp(-A)."
+      ]
+    }
+  ]
+}

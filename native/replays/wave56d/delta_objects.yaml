@@ -1,0 +1,39 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W56D_TRIANGLE",
+      "kind": "proto_definition",
+      "symbol": "Z(N), U,W,z",
+      "definition": "For the first two Korkine–Zolotarev rows with columns p_i and complementary projection P, take the sum of centered segments along p_i of radii 2/3−(1+isqrt(floor(2000000 P_ii)))/N, required nonnegative. Tile the doubled lattice with fundamental triangles of a unimodular pair U,W.",
+      "invariants": [
+        "Coverage follows if U,W,U−W and the differences of one interior or boundary point z from each triangle vertex belong to Z(N).",
+        "The reserved margins absorb both remaining evaluations whenever the third squared orthogonal length is at least N²/10⁶."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 56D blueprint.md Steps 2–8."
+    },
+    {
+      "id": "OBJ_W56D_POWERS",
+      "kind": "proto_definition",
+      "symbol": "T, x, n",
+      "definition": "Separate speeds divisible by 49. For a base time y and a fixed unit r mod 49, test ny+ir/49 on each light speed W with slope rW mod 49 and offset n(Wy+α)+(1−n)α. Encode the phases at y in closed cells.",
+      "invariants": [
+        "Translating y by r/49 preserves the heavy phases at all multiples and permutes the digit choices.",
+        "For equal signed slopes the base phase difference is unchanged by anchoring, constraining the original speed difference."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 56D blueprint.md Steps 17–20."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W56D_DELAY",
+      "kind": "finite_family",
+      "definition": "For each prime p≥5 and each of E1–E4, the complete residue lifts at q=4p² or 6p² in Wave 56D Steps 23–25. The phase centers are respectively (1/2,1/2), (1/4,1/4), (1/6,1/6), (1/3,−1/6).",
+      "properties": [
+        "Every grid with multiplier h<p fails for the whole open exceptional box.",
+        "Primitive representatives work at multiplier p and at the first dyadic multiplier greater than p."
+      ]
+    }
+  ]
+}

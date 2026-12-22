@@ -1,0 +1,39 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W56A_MULTIPLES",
+      "kind": "proto_definition",
+      "status": "proved_unaudited",
+      "symbol": "W(n,j)",
+      "definition": "In six times lap units, a train of parameter p has open intervals of radius p and period 6p. To test simultaneous coverage of 6(nm+j)+[1,5] for several pairs (n,j), translate each window by -6nm. In the resulting windows 6j+[1,5] give each train its own offset x in [0,6p), used as n*x in test (n,j). The actual choice is x = -6m mod 6p.",
+      "invariants": [
+        "Independent base offsets relax the common integer m but preserve multiplication of phases.",
+        "After boxing all but one train, every closed residual segment must fit in one interval of the last train. For a fixed interval index this imposes two strict linear restrictions on its offset and parameter."
+      ],
+      "source": "Wave 56A blueprint.md Steps 3\u20136."
+    },
+    {
+      "id": "OBJ_W56A_PROFILE",
+      "kind": "proto_definition",
+      "status": "proved_unaudited",
+      "symbol": "P(e)",
+      "definition": "At fixed fastest to slowest ratio e, P(e) is the supremum of six times the first arrival in slowest laps for five distinct positive real speeds at radius 1/6. A chain ending at u/v_i above five, with closed strict ratio bounds B and speed anchors v_0=1,v_4=e, contributes min(u B_0i, u B_4i/e) on (1/B_04,B_40).",
+      "invariants": [
+        "The chain contribution is attained if and only if its last speed is an anchor.",
+        "The integer version agrees at every rational ratio in the late interval (5,1235/187)."
+      ],
+      "source": "Wave 56A blueprint.md Steps 9\u201313."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W56A_BUMP",
+      "kind": "finite_tuple",
+      "definition": "Five positive speeds (79,228,300,396,518), radius 1/6.",
+      "properties": [
+        "Ratio 518/79 lies strictly between 85/13 and 361/55. The first arrival is 553/444 slowest laps, strictly above 7/6, attaining the fixed-ratio supremum.",
+        "Source in Wave 56A blueprint.md Step 13 and verify.py first_scaled."
+      ]
+    }
+  ]
+}

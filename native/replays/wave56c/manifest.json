@@ -1,0 +1,22 @@
+{
+  "wave_id": "wave56c",
+  "base_commit": "0ebe84cef3897f6202ba5f3b340fbb44b3e499e5",
+  "claim_ids": [
+    "THM_W56C_TRANSLATES",
+    "THM_W56C_PEAK_WINDOW",
+    "BARRIER_W56C_PAIR_LAWS",
+    "OPEN_W56C_DOMINANT_CHART"
+  ],
+  "object_ids": [
+    "OBJ_W56C_RATIONAL_ARC",
+    "OBJ_W56C_PEAK_WINDOW",
+    "OBJ_W56C_MARK_LAW"
+  ],
+  "files": {
+    "blueprint.md": "c7421f80a41a72d13f2b64bf48a125f26ca04600e0bcfceb23686037d1f70836",
+    "delta_claims.jsonl": "b049122cf6d6bb36f6fe70856a15b9caaa3fd6433630bafc83560a1664ffc271",
+    "delta_objects.yaml": "397bc7ff8545a5cadf88223b30ea4afc76e68ab8978ec7d78c8dfd552be1918e",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "09ad4c957ada187324fac756fa6c37fa75960a41c6eca9468b0cf2eadb8dd089"
+  }
+}

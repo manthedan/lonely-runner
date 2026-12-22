@@ -1,0 +1,27 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W56F_PALM",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "A_r, W, ξ, O, S",
+      "definition": "Sample by Campbell probability in one unit cell and forget position. Pull back the absolutely continuous component of candidate data and noisy exterior beyond r, relative to independent Haar data and observed exterior. Take the limsup over r. Weight by W, the number of candidate prime divisors in D through M divided by their reciprocal sum, and push each summand through its principal dilation after deleting the sampled point.",
+      "invariants": [
+        "W tends to one in Haar L² for divergent reciprocal sum.",
+        "The full marked two-sided criterion gives a deletion-stable coloring and a conditional Poisson component."
+      ],
+      "source": "native/replays/wave56f/blueprint.md Steps 1–11 | Wave 57F companion audit."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W56F_PHASE",
+      "kind": "point_process",
+      "definition": "Random-phase eighth-bin jitter and finite cluster repair with width-four parent cells, at most two parents per cell and degree-seven circle polynomial seeds as in native/replays/wave56f/blueprint.md Steps 13–14.",
+      "properties": [
+        "Exact marked product pairs, strict unit cover, m=945435/477184 and unit cap 99.",
+        "Zero KS entropy and a spatial eigenfunction detected by a count product. Selection at two fails."
+      ]
+    }
+  ]
+}

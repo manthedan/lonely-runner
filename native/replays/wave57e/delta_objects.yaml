@@ -1,0 +1,28 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W56E_FOREST",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "E_b, F(a)",
+      "definition": "In a window of length a<=b<1 lift points y_i in spatial order. For i before j expand to separation b by time (b-y_j+y_i)/(v_j-v_i). Join iff the resulting directed gap is empty with untied endpoints. F(a) is the expected positive part of occupancy minus one.",
+      "invariants": [
+        "Each edge uniquely maximizes (b-|y_j-y_i|)/|v_j-v_i| across a cut.",
+        "At almost every target b, expected edges equal a^2 g(b)/2 for gap counting density g."
+      ],
+      "source": "native/replays/wave56e/blueprint.md Steps 1–7. | Wave 57E companion audit."
+    },
+    {
+      "id": "OBJ_W56E_UNIT_WINDOW",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "J(d,x)",
+      "definition": "The signed integers coprime to d in [x,x+2d], endpoints both units and zero absent from the member set. An overloaded column uses a complete window, after reflection if necessary.",
+      "invariants": [
+        "For an eligible speed v all members are available exactly when L divides v, 4L divides dv and dv<=2N min |m|, with L the lcm of |m| in the window."
+      ],
+      "source": "native/replays/wave56e/blueprint.md Steps 13–16. | Wave 57E companion audit."
+    }
+  ],
+  "counterexamples": []
+}

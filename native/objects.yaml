@@ -4594,6 +4594,149 @@
       ],
       "status": "audited",
       "source": "Wave 54F wave54f/blueprint.md Steps 9,21. | Wave 55F companion audit."
+    },
+    {
+      "id": "OBJ_W56A_MULTIPLES",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "W(n,j)",
+      "definition": "In six times lap units, a train of parameter p has open intervals of radius p and period 6p. To test simultaneous coverage of 6(nm+j)+[1,5] for several pairs (n,j), translate each window by -6nm. In the resulting windows 6j+[1,5] give each train its own offset x in [0,6p), used as n*x in test (n,j). The actual choice is x = -6m mod 6p.",
+      "invariants": [
+        "Independent base offsets relax the common integer m but preserve multiplication of phases.",
+        "After boxing all but one train, every closed residual segment must fit in one interval of the last train. For a fixed interval index this imposes two strict linear restrictions on its offset and parameter."
+      ],
+      "source": "Wave 56A blueprint.md Steps 3–6. | Wave 57A companion audit."
+    },
+    {
+      "id": "OBJ_W56A_PROFILE",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "P(e)",
+      "definition": "At fixed fastest to slowest ratio e, P(e) is the supremum of six times the first arrival in slowest laps for five distinct positive real speeds at radius 1/6. A chain ending at u/v_i above five, with closed strict ratio bounds B and speed anchors v_0=1,v_4=e, contributes min(u B_0i, u B_4i/e) on (1/B_04,B_40).",
+      "invariants": [
+        "The chain contribution is attained if and only if its last speed is an anchor.",
+        "The integer version agrees at every rational ratio in the late interval (5,1235/187)."
+      ],
+      "source": "Wave 56A blueprint.md Steps 9–13. | Wave 57A companion audit."
+    },
+    {
+      "id": "OBJ_W56B_THIN",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "E_vw(n)",
+      "definition": "Determinant prefix discrepancy at resolution n for the original frozen center selectors, tested by independent Bernoulli sampling of labels with probability n/N.",
+      "invariants": [
+        "Conditioning on inclusion of either one or two labels preserves high probability of a good sample.",
+        "For sqrt(N)<=n=o(N), total discrepancy is o(N^2) even for unbounded raw cardinality at bounded total retained mass."
+      ],
+      "source": "Wave 56B blueprint.md Steps 3–11. | Wave 57B companion audit."
+    },
+    {
+      "id": "OBJ_W56B_BLOCK",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "(sum_U v)(sum_WxW 1/l)",
+      "definition": "Product of old speed sum and reciprocal common-frequency sum over the current block, with zero contribution from irrational ratios.",
+      "invariants": [
+        "Scale invariant.",
+        "Controls the squared excess after relaxing old radii under a common shift."
+      ],
+      "source": "Wave 56B blueprint.md Steps 22–25. | Wave 57B companion audit."
+    },
+    {
+      "id": "OBJ_W56C_RATIONAL_ARC",
+      "kind": "proto_definition",
+      "symbol": "H_c(x), I(c)",
+      "definition": "For c>0 and 0<=x<=1, H_c(x) is the distance from the interval [cx,(c+1)x] to Z. Its integral is I(c).",
+      "invariants": [
+        "For the block m,...,m+D with integers D >= 2, m >= 1 near reduced a/q at offset +/-x/(qD), q<=D/2, the clearance times q is in [H_(m/D)(x), H_(m/D)(x)+q/D].",
+        "The integral tends to 1/12 as c tends to infinity and is asymptotic to c/2 at zero."
+      ],
+      "status": "audited",
+      "source": "Wave 56C blueprint.md Steps 6-11 | Wave 57C companion audit."
+    },
+    {
+      "id": "OBJ_W56C_PEAK_WINDOW",
+      "kind": "proto_definition",
+      "symbol": "P_h",
+      "definition": "Sum over ordered u!=v in W, where W is a subset of V, of (u+v)^2/(4k^2uv) times z sum over j>=1 of (h^2-(jz-1)^2)_+, where z=2k gcd(u,v)/(u+v), 0<h<=1/2.",
+      "invariants": [
+        "Bounds the negative weighted jump sum for the density of 2k times the ordinary clearance.",
+        "The mesh factor converges to 4h^3/3 at large reduced height relative to k."
+      ],
+      "status": "audited",
+      "source": "Wave 56C blueprint.md Steps 12-15 | Wave 57C companion audit."
+    },
+    {
+      "id": "OBJ_W56C_MARK_LAW",
+      "kind": "proto_definition",
+      "symbol": "Y(k)",
+      "definition": "Mark all k indices with probability 1/(k-1)^2 and otherwise one uniform index. Sample independent uniforms conditional on these marks in the lower marked or upper unmarked subinterval cut at 1/(k-1).",
+      "invariants": [
+        "All bivariate marginals are uniform products.",
+        "The normalized mean of half the minimum tends to 1/4."
+      ],
+      "status": "audited",
+      "source": "Wave 56C blueprint.md Steps 18-19 | Wave 57C companion audit."
+    },
+    {
+      "id": "OBJ_W56D_TRIANGLE",
+      "kind": "proto_definition",
+      "symbol": "Z(N), U,W,z",
+      "definition": "For the first two Korkine–Zolotarev rows with columns p_i and complementary projection P, take the sum of centered segments along p_i of radii 2/3−(1+isqrt(floor(2000000 P_ii)))/N, required nonnegative. Tile the doubled lattice with fundamental triangles of a unimodular pair U,W.",
+      "invariants": [
+        "Coverage follows if U,W,U−W and the differences of one interior or boundary point z from each triangle vertex belong to Z(N).",
+        "The reserved margins absorb both remaining evaluations whenever the third squared orthogonal length is at least N²/10⁶."
+      ],
+      "status": "audited",
+      "source": "Wave 56D blueprint.md Steps 2–8. | Wave 57D companion audit."
+    },
+    {
+      "id": "OBJ_W56D_POWERS",
+      "kind": "proto_definition",
+      "symbol": "T, x, n",
+      "definition": "Separate speeds divisible by 49. For a base time y and a fixed unit r mod 49, test ny+ir/49 on each light speed W with slope rW mod 49 and offset n(Wy+α)+(1−n)α. Encode the phases at y in closed cells.",
+      "invariants": [
+        "Translating y by r/49 preserves the heavy phases at all multiples and permutes the digit choices.",
+        "For equal signed slopes the base phase difference is unchanged by anchoring, constraining the original speed difference."
+      ],
+      "status": "audited",
+      "source": "Wave 56D blueprint.md Steps 17–20. | Wave 57D companion audit."
+    },
+    {
+      "id": "OBJ_W56E_FOREST",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "E_b, F(a)",
+      "definition": "In a window of length a<=b<1 lift points y_i in spatial order. For i before j expand to separation b by time (b-y_j+y_i)/(v_j-v_i). Join iff the resulting directed gap is empty with untied endpoints. F(a) is the expected positive part of occupancy minus one.",
+      "invariants": [
+        "Each edge uniquely maximizes (b-|y_j-y_i|)/|v_j-v_i| across a cut.",
+        "At almost every target b, expected edges equal a^2 g(b)/2 for gap counting density g."
+      ],
+      "source": "native/replays/wave56e/blueprint.md Steps 1–7. | Wave 57E companion audit."
+    },
+    {
+      "id": "OBJ_W56E_UNIT_WINDOW",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "J(d,x)",
+      "definition": "The signed integers coprime to d in [x,x+2d], endpoints both units and zero absent from the member set. An overloaded column uses a complete window, after reflection if necessary.",
+      "invariants": [
+        "For an eligible speed v all members are available exactly when L divides v, 4L divides dv and dv<=2N min |m|, with L the lcm of |m| in the window."
+      ],
+      "source": "native/replays/wave56e/blueprint.md Steps 13–16. | Wave 57E companion audit."
+    },
+    {
+      "id": "OBJ_W56F_PALM",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "A_r, W, ξ, O, S",
+      "definition": "Sample by Campbell probability in one unit cell and forget position. Pull back the absolutely continuous component of candidate data and noisy exterior beyond r, relative to independent Haar data and observed exterior. Take the limsup over r. Weight by W, the number of candidate prime divisors in D through M divided by their reciprocal sum, and push each summand through its principal dilation after deleting the sampled point.",
+      "invariants": [
+        "W tends to one in Haar L² for divergent reciprocal sum.",
+        "The full marked two-sided criterion gives a deletion-stable coloring and a conditional Poisson component."
+      ],
+      "source": "native/replays/wave56f/blueprint.md Steps 1–11 | Wave 57F companion audit."
     }
   ],
   "counterexamples": [
@@ -6870,6 +7013,51 @@
       "properties": [
         "For every nonzero binary digit string of length k-1, x=Q sum_i b_i B^i yields a distinct positive failure a=x-1.",
         "Taking R=2k-1,m=4R gives eta=1/m and at least 2^(k-1)-1 failures."
+      ]
+    },
+    {
+      "id": "EX_W56A_BUMP",
+      "kind": "finite_tuple",
+      "definition": "Five positive speeds (79,228,300,396,518), radius 1/6.",
+      "properties": [
+        "Ratio 518/79 lies strictly between 85/13 and 361/55. The first arrival is 553/444 slowest laps, strictly above 7/6, attaining the fixed-ratio supremum.",
+        "Source in Wave 56A blueprint.md Step 13 and verify.py first_scaled."
+      ]
+    },
+    {
+      "id": "EX_W56B_SEVEN",
+      "kind": "finite_tuple",
+      "definition": "Values for indices -1 through 7 are 1, 1, 5/7, 3/7, 11/49, 5/49, 13/343, 3/343, 0.",
+      "properties": [
+        "Nonnegative and nonincreasing.",
+        "Equality recurrence through six. The last lower bound is -5/2401."
+      ]
+    },
+    {
+      "id": "EX_W56B_DIGITS",
+      "kind": "finite_family",
+      "definition": "First m powers of N starting at 1, N>=3, m>=1, common start. Wave 56B Step 18a.",
+      "properties": [
+        "Miss at 1/N equals (1-2/N)^m.",
+        "With m=floor(AN/2), dyadic mass tends uniformly to zero and miss tends to exp(-A)."
+      ]
+    },
+    {
+      "id": "EX_W56D_DELAY",
+      "kind": "finite_family",
+      "definition": "For each prime p≥5 and each of E1–E4, the complete residue lifts at q=4p² or 6p² in Wave 56D Steps 23–25. The phase centers are respectively (1/2,1/2), (1/4,1/4), (1/6,1/6), (1/3,−1/6).",
+      "properties": [
+        "Every grid with multiplier h<p fails for the whole open exceptional box.",
+        "Primitive representatives work at multiplier p and at the first dyadic multiplier greater than p."
+      ]
+    },
+    {
+      "id": "EX_W56F_PHASE",
+      "kind": "point_process",
+      "definition": "Random-phase eighth-bin jitter and finite cluster repair with width-four parent cells, at most two parents per cell and degree-seven circle polynomial seeds as in native/replays/wave56f/blueprint.md Steps 13–14.",
+      "properties": [
+        "Exact marked product pairs, strict unit cover, m=945435/477184 and unit cap 99.",
+        "Zero KS entropy and a spatial eigenfunction detected by a count product. Selection at two fails."
       ]
     }
   ]

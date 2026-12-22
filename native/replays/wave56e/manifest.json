@@ -1,0 +1,16 @@
+{
+  "wave_id": "wave56e",
+  "source_origin": "manthedan/lonely-runner@0ebe84cef3897f6202ba5f3b340fbb44b3e499e5",
+  "claim_ids": [
+    "THM_W56E_NO_CROSSING",
+    "THM_W56E_SIX",
+    "BARRIER_W56E_ALL_DENOMINATORS"
+  ],
+  "files": {
+    "blueprint.md": "0bf9f1fe9f4ae231743e712de18a2b3a17ba14ef458b73f4172adcefe10206bd",
+    "delta_claims.jsonl": "298e1a6033cd5a7b2a618152b34a81ce2e3d2618d65db63f669cb20d3a170b0b",
+    "delta_objects.yaml": "48809e4b8eff8e59df60e20ce2a1fcf87a066cb6018af16d267510e8d9197a22",
+    "reproduce.sh": "3cb3cd4aaf1186581b41e4bb346db40e94aa5a9766f2d4352a045274d0236efb",
+    "verify.py": "80e304b16f15d25b3ec18a5cf23876a77282a99d636452b7fb2a0f68039bcaac"
+  }
+}

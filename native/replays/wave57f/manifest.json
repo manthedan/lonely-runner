@@ -1,0 +1,15 @@
+{
+  "wave_id": "wave57f",
+  "source_origin": "manthedan/lonely-runner@615abfe8257a909bd9eb093e0aacbc2e3d9f994c",
+  "claim_ids": [
+    "THM_W56F_PALM",
+    "BARRIER_W56F_SPECTRUM"
+  ],
+  "files": {
+    "blueprint.md": "c3cfc8c4153ddde0d0b0a407fbffb51c344adaba851e38cc2e5cb7b1472499b5",
+    "delta_claims.jsonl": "c554491f67acb96af62a484386842981ff698bb2b279352044baaa548dff8e6d",
+    "delta_objects.yaml": "172cd0198864291fef2721d990df74356ef438f75b4c4d5857fae4e0c6979929",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "6aa24c81c5ab3ffed00ecbba6185fab920761c239dc0e099044c1f07016f4bf2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "wave_id": "wave56f",
+  "base_commit": "0ebe84cef3897f6202ba5f3b340fbb44b3e499e5",
+  "claim_ids": [
+    "THM_W56F_PALM",
+    "BARRIER_W56F_SPECTRUM"
+  ],
+  "object_ids": [
+    "OBJ_W56F_PALM",
+    "EX_W56F_PHASE"
+  ],
+  "files": {
+    "blueprint.md": "0515c9c5056b5b599242c9b2c5d66c5a1475c5db5d74ae9a8738375533c1b500",
+    "delta_claims.jsonl": "ae6c637ea1d58d99697d81c56e6240412377b74b946c16a17ee0c385cb8c8c4f",
+    "delta_objects.yaml": "0652c54852ae3a2e5de637ba296eb2186a2a200e9c5dd025d566443ca8a4bf79",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "b08859e005007ccebd62286adcb3639b03dc36f1ae7409fdb5e247da90dd0b88"
+  }
+}

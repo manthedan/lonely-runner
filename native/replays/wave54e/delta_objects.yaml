@@ -1,0 +1,50 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W54E_ADAPTIVE_PAIR",
+      "kind": "proto_definition",
+      "symbol": "w(v), (q−w/2,q−w)",
+      "definition": "For b=C−2, use v of even 2-valuation at least two with 2(b+1/64)<v/n<1/8. Choose w=v if present and 2v otherwise. For each fixed prime cutoff P sample uniformly over reduced words through P, with one free odd denominator q per word approaching the height from above with ρ→1 and J_q=o(n).",
+      "invariants": [
+        "The selector is injective by valuation parity. With o(n) exceptions w is present.",
+        "At each odd p≤P both reflected labels avoid p with probability one for p|v and 1−2/(p−1) otherwise, independent of which of the two slots was selected.",
+        "When both reflections are present the selected slot pays one positive signed remainder."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 54E blueprint.md Steps 4–9"
+    },
+    {
+      "id": "OBJ_W54E_LINES",
+      "kind": "proto_definition",
+      "symbol": "u(i,a)",
+      "definition": "Means on bins i of width 1/112 and marks a mod Q for Q=2,4,8,12. For all primitive (a,b) and i,j≥0 with i+j+min(i,j)≥252, i+j+2≤224 require u(i,a)+u(j,b)+(u(i+j,a+b)+u(i+j+1,a+b))/2≥1. Impose the unit box and total mass ≤1.",
+      "invariants": [
+        "Projection and constant lift preserve feasibility between parity and each stated refinement, preserving L¹ distance from EX_W45C_BITS.",
+        "6779 parity rows after input symmetry, with 397 empty and 218 half-covered by NEW."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 54E blueprint.md Steps 10–12 and verify.py PRIMAL, DUAL"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W54E_BITS",
+      "kind": "profinite_function",
+      "definition": "Use bit floor(224x) of MASK[e] for parity e in Wave 54E verify.py on [0,9/4), zero outside.",
+      "properties": [
+        "Mass 223/224. Both parities full in bins 164–169 and 340–447 force every strict O at height 9/4.",
+        "Filling even bins 449 and 450 also gives a mass-one variant with T empty.",
+        "Passes the numerical and pure tests in Wave 54E Step 14 at six heights. Fails mixed M on (2,252,254) and the right budget at 9/4."
+      ]
+    },
+    {
+      "id": "EX_W54E_SWITCH",
+      "kind": "profinite_function",
+      "definition": "Starting from EX_W54E_BITS fill odd bin 149. On odd bin 448 take the unit mask modulo 15 if the totient product over primes >5 exceeds 1−1/2048, otherwise its translate by +1. Wave 54E blueprint.md Step 15.",
+      "properties": [
+        "Mass 3349/3360. Same O and numerical successes, same mixed and right failures.",
+        "Omissions inside bin 448 have positive measure after avoiding any odd prime set with positive unit product, yet near-units are full."
+      ]
+    }
+  ]
+}

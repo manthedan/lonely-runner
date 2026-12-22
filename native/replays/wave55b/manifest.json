@@ -1,0 +1,18 @@
+{
+  "wave_id": "wave55b",
+  "source_origin": "manthedan/lonely-runner@0ebe84cef3897f6202ba5f3b340fbb44b3e499e5",
+  "claim_ids": [
+    "THM_W54B_LIFTS_12",
+    "THM_W54B_HALF_FIVE",
+    "THM_W54B_FOLD_FIVE",
+    "THM_W54B_MUTATIONS",
+    "OPEN_W31A_HALF_RANGE"
+  ],
+  "files": {
+    "blueprint.md": "6423ae258e46286773d7678b07c0a03eeb6448d47261578e821aa6836b5cf070",
+    "delta_claims.jsonl": "0265770d0f9c550b8298796f2d1840fb3cb3ad4bfee80855068a22b998400976",
+    "delta_objects.yaml": "4040576b14822d002e12058de37025f44a46b0faeccc0ca7edb0cd190944a174",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "d8a8676eff89aa1032c485f81d2aa1659c01b00fd510188c5c15f8c98e33d969"
+  }
+}

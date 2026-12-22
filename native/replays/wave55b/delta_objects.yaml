@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W54B_SECTION",
+      "kind": "proto_definition",
+      "symbol": "(delta,P,B)",
+      "definition": "In doubled phase coordinates, impose even evaluations on a prefix of a shortest-projection basis of the integer relation lattice by a correction delta to the half-start target. P projects off this prefix and B is the next squared orthogonal length.",
+      "invariants": [
+        "With |delta_i|<2/3, failure at 1/6 requires B<C_r max_i P_ii/(2/3-|delta_i|)^2, where r rows remain, C_r=sum_{j=0}^{r-1}(4/3)^j and C_2 may be replaced by 2.",
+        "For two fixed rows the minimum infinity norm of the correction for specified evaluations follows from the edge normals of a planar zonotope."
+      ],
+      "status": "audited",
+      "source": "Wave 54B blueprint.md Steps 6-12. | Wave 55B companion audit."
+    },
+    {
+      "id": "OBJ_W54B_PLANE",
+      "kind": "proto_definition",
+      "symbol": "D R^2",
+      "definition": "For a rational plane with integer lattice basis u,w, D is its squared covolume. Given a finite start family and a plane point for each start with positive clearance surplus over the threshold, R is the maximum reciprocal doubled surplus.",
+      "invariants": [
+        "All primitive failing directions in the plane have squared norm strictly below D R^2 by nearest parallel line rounding.",
+        "The finite plane test allows a different point for every start."
+      ],
+      "status": "audited",
+      "source": "Wave 54B blueprint.md Steps 13-15. | Wave 55B companion audit."
+    }
+  ],
+  "counterexamples": []
+}

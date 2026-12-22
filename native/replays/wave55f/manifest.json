@@ -1,0 +1,20 @@
+{
+  "wave_id": "wave55f",
+  "source_origin": "manthedan/lonely-runner@0ebe84cef3897f6202ba5f3b340fbb44b3e499e5",
+  "claim_ids": [
+    "THM_W54F_LIMIT",
+    "THM_W54F_STRIPS",
+    "BARRIER_W54F_RADIX",
+    "FALSE_W54F_JOINT_POLY",
+    "THM_W54F_PRIMITIVE",
+    "THM_W54F_CLASSIFIED",
+    "OPEN_W54F_RATIO"
+  ],
+  "files": {
+    "blueprint.md": "f2b19b9358b93bf833668f8c409ca9ae2b69b8a589b8b3ea15eeeaedc753bdf3",
+    "delta_claims.jsonl": "8395a1f355b6a29a17ab6b890f9b249cde36d905914a1a9602116d2c370bb25a",
+    "delta_objects.yaml": "bfde2670a01f7c9abf8e3924044a302b30ac2954214caa014e910d283edd7354",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "9d708f9c2d186216f088e4bf7ef6ce22da6f9aa22ef8c894bae05f1bb98d2967"
+  }
+}

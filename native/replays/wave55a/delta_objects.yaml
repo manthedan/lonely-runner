@@ -1,0 +1,55 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W54A_FOUR_SIGN",
+      "kind": "proto_definition",
+      "symbol": "M(t)",
+      "definition": "Median of 1-4||x_i+x_j-x_l-x_m|| over the three partitions of four moving points x_i=v_i t+alpha_i into pairs.",
+      "invariants": [
+        "Equals the common-shift average of the product of four semicircle signs. Its time average for distinct offsets is at least -1/3, and at least -2/9 without an equal pair sum."
+      ],
+      "status": "double_audited",
+      "source": "Wave 54A wave54a/blueprint.md Steps 2–4. | Wave 55A companion audit."
+    },
+    {
+      "id": "OBJ_W54A_GAP_LAW",
+      "kind": "proto_definition",
+      "symbol": "G",
+      "definition": "One of the r cyclic gaps chosen uniformly after sampling a uniform time for r >= 2 distinct integer offsets and fixed phases.",
+      "invariants": [
+        "Mean 1/r, density at most r-1, and dominates in convex order the saturated uniform law centered at 1/r."
+      ],
+      "status": "double_audited",
+      "source": "Wave 54A wave54a/blueprint.md Steps 7–9. | Wave 55A companion audit."
+    },
+    {
+      "id": "OBJ_W54A_ENDPOINT_PRICE",
+      "kind": "proto_definition",
+      "symbol": "B_N",
+      "definition": "Take all rows q through 2N divisible by four (standard) or two (broad), and columns v from these rows and all positive odds. Both j=1,3 for 4|q or j=0,1 otherwise require coverage of [-1,1] by |m z+h|<=4, m=4v/q integral, mj+a=0 mod 4. H(v) is the largest number of row endpoints (q,j,z=±1) hit by a single label (a,h). B_N=sum_v max(0,H(v)-4)/4.",
+      "invariants": [
+        "Exact independent column surcharges for weights 1/4. Steps 12–13 give their full support and values."
+      ],
+      "status": "double_audited",
+      "source": "Wave 54A wave54a/blueprint.md Steps 10–14. | Wave 55A companion audit."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W54A_THIRD_SPEED",
+      "kind": "family",
+      "definition": "Wave 54A Step 15. Speeds 1 through k, k>=4, zero phases and width 1/(k-3). Take the sum of hit indicators at speeds 1,2,3.",
+      "properties": [
+        "This integer-valued nonnegative completion matches the excess through absolute frequency 3 and kw/2 tends to 1/2."
+      ]
+    },
+    {
+      "id": "EX_W54A_FIVE",
+      "kind": "finite_tuple",
+      "definition": "Wave 54A Step 6. Offsets (0,1,2,3,4) with phases (0,0,0,1/2,0).",
+      "properties": [
+        "Maximum gap 1/2 with equality at zero time. Unique normalized optimum in the first-two-zero gauge."
+      ]
+    }
+  ]
+}

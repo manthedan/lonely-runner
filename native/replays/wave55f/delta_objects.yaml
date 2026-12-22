@@ -1,0 +1,51 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W54F_STRIPS",
+      "kind": "proto_definition",
+      "symbol": "S(t,s)",
+      "definition": "For a finite collection of exceptional integer shifts and 0<r<1/k-c, count the strips ||s-at||<=r containing (t,s) on the two-torus.",
+      "invariants": [
+        "Pairwise independent Bernoulli indicators of mean 2r.",
+        "S vanishes on the simultaneous rank-two strict clearance set at c+r."
+      ],
+      "status": "audited",
+      "source": "Wave 54F wave54f/blueprint.md Steps 5–6. | Wave 55F companion audit."
+    },
+    {
+      "id": "OBJ_W54F_MIXED",
+      "kind": "proto_definition",
+      "symbol": "m(W)",
+      "definition": "For a mixed-parity positive integer set W let m be the least sum of two speeds of opposite parity. The root lists here are distinct absolute values of the first k forms A,B,A+B,2A+B,3A+B,3A+2B at integral A,B for k=3,4,6.",
+      "invariants": [
+        "For any positive a<min W, 2L(W-a)<=1-1/(m-2a).",
+        "For primitive root lists of minimum >=2, kL(W)>=1-1/m."
+      ],
+      "status": "audited",
+      "source": "Wave 54F wave54f/blueprint.md Steps 9–11. | Wave 55F companion audit."
+    },
+    {
+      "id": "OBJ_W54F_CLASSIFIED",
+      "kind": "proto_definition",
+      "symbol": "E_k",
+      "definition": "For k=5 use (2,5,7,8,9), (2,3,5,8,19), (3,5,8,9,13), (3,5,8,11,13). For k=6 use (2,5,6,8,10,11), (2,3,5,6,8,11), (2,5,6,7,8,11). For k=7 use (2,6,7,8,10,13,14), (2,7,9,11,12,13,20), (2,7,9,11,13,20,54). Extracted from Yi et al. arXiv:2610.40694v3, Theorems 14.10–11 and Table C1.",
+      "invariants": [
+        "Exact oracle gives kL>=1-1/m and 1/(k+1)<L<1/k on these ten sets.",
+        "Completeness outside the root family is an external hypothesis."
+      ],
+      "status": "audited",
+      "source": "Wave 54F wave54f/blueprint.md Steps 9,21. | Wave 55F companion audit."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W54F_RADIX",
+      "kind": "family",
+      "definition": "Wave 54F wave54f/blueprint.md Step 8. k>=2, R>=2k-1 integral, B=R^2+1, Q=lcm(1,...,R), V=1+{0,Q,QB,...,QB^(k-2)}, c=(1-1/R)/2.",
+      "properties": [
+        "For every nonzero binary digit string of length k-1, x=Q sum_i b_i B^i yields a distinct positive failure a=x-1.",
+        "Taking R=2k-1,m=4R gives eta=1/m and at least 2^(k-1)-1 failures."
+      ]
+    }
+  ]
+}

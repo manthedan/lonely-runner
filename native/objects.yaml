@@ -4310,8 +4310,8 @@
         "Either exact rational proportionality or e has an odd digit and e_a=0.",
         "Clearance 1/q+|C_i|/(2h) at a common time with shifts alpha_i+l e_i/4 suffices after rounding to numerator l mod 4 over 4H."
       ],
-      "status": "audited",
-      "source": "Wave 52A blueprint.md Steps 2-4. | Wave 53A companion audit."
+      "status": "double_audited",
+      "source": "Wave 52A blueprint.md Steps 2-4. | Wave 53A companion audit. | Wave 55G companion audit."
     },
     {
       "id": "OBJ_W52A_EROSION",
@@ -4321,8 +4321,8 @@
       "invariants": [
         "A nonempty image fitting no open arc of width 2d(1+u/v) certifies every second speed at least v."
       ],
-      "status": "audited",
-      "source": "Wave 52A blueprint.md Steps 11-15. | Wave 53A companion audit."
+      "status": "double_audited",
+      "source": "Wave 52A blueprint.md Steps 11-15. | Wave 53A companion audit. | Wave 55G companion audit."
     },
     {
       "id": "OBJ_W52B_GAP_ACTIVE",
@@ -4405,6 +4405,195 @@
         "The projection Gram is dominated by the unprojected count Gram in PSD order."
       ],
       "source": "native/replays/wave52d/blueprint.md Steps 1–7 | Wave 53D companion audit."
+    },
+    {
+      "id": "OBJ_W54A_FOUR_SIGN",
+      "kind": "proto_definition",
+      "symbol": "M(t)",
+      "definition": "Median of 1-4||x_i+x_j-x_l-x_m|| over the three partitions of four moving points x_i=v_i t+alpha_i into pairs.",
+      "invariants": [
+        "Equals the common-shift average of the product of four semicircle signs. Its time average for distinct offsets is at least -1/3, and at least -2/9 without an equal pair sum."
+      ],
+      "status": "double_audited",
+      "source": "Wave 54A wave54a/blueprint.md Steps 2–4. | Wave 55A companion audit."
+    },
+    {
+      "id": "OBJ_W54A_GAP_LAW",
+      "kind": "proto_definition",
+      "symbol": "G",
+      "definition": "One of the r cyclic gaps chosen uniformly after sampling a uniform time for r >= 2 distinct integer offsets and fixed phases.",
+      "invariants": [
+        "Mean 1/r, density at most r-1, and dominates in convex order the saturated uniform law centered at 1/r."
+      ],
+      "status": "double_audited",
+      "source": "Wave 54A wave54a/blueprint.md Steps 7–9. | Wave 55A companion audit."
+    },
+    {
+      "id": "OBJ_W54A_ENDPOINT_PRICE",
+      "kind": "proto_definition",
+      "symbol": "B_N",
+      "definition": "Take all rows q through 2N divisible by four (standard) or two (broad), and columns v from these rows and all positive odds. Both j=1,3 for 4|q or j=0,1 otherwise require coverage of [-1,1] by |m z+h|<=4, m=4v/q integral, mj+a=0 mod 4. H(v) is the largest number of row endpoints (q,j,z=±1) hit by a single label (a,h). B_N=sum_v max(0,H(v)-4)/4.",
+      "invariants": [
+        "Exact independent column surcharges for weights 1/4. Steps 12–13 give their full support and values."
+      ],
+      "status": "double_audited",
+      "source": "Wave 54A wave54a/blueprint.md Steps 10–14. | Wave 55A companion audit."
+    },
+    {
+      "id": "OBJ_W54B_SECTION",
+      "kind": "proto_definition",
+      "symbol": "(delta,P,B)",
+      "definition": "In doubled phase coordinates, impose even evaluations on a prefix of a shortest-projection basis of the integer relation lattice by a correction delta to the half-start target. P projects off this prefix and B is the next squared orthogonal length.",
+      "invariants": [
+        "With |delta_i|<2/3, failure at 1/6 requires B<C_r max_i P_ii/(2/3-|delta_i|)^2, where r rows remain, C_r=sum_{j=0}^{r-1}(4/3)^j and C_2 may be replaced by 2.",
+        "For two fixed rows the minimum infinity norm of the correction for specified evaluations follows from the edge normals of a planar zonotope."
+      ],
+      "status": "audited",
+      "source": "Wave 54B blueprint.md Steps 6-12. | Wave 55B companion audit."
+    },
+    {
+      "id": "OBJ_W54B_PLANE",
+      "kind": "proto_definition",
+      "symbol": "D R^2",
+      "definition": "For a rational plane with integer lattice basis u,w, D is its squared covolume. Given a finite start family and a plane point for each start with positive clearance surplus over the threshold, R is the maximum reciprocal doubled surplus.",
+      "invariants": [
+        "All primitive failing directions in the plane have squared norm strictly below D R^2 by nearest parallel line rounding.",
+        "The finite plane test allows a different point for every start."
+      ],
+      "status": "audited",
+      "source": "Wave 54B blueprint.md Steps 13-15. | Wave 55B companion audit."
+    },
+    {
+      "id": "OBJ_W54C_SIGNED",
+      "kind": "proto_definition",
+      "symbol": "v_j(u)",
+      "definition": "For coprime n,d and u a unit mod n, take the speeds in class ju mod n, testing v≡j/n mod d for signed indices |j|≤ld.",
+      "invariants": [
+        "At a/n+1/d with adu≡1 mod n a match is equivalent to a hit at radius l/n when all these indices are tested."
+      ],
+      "status": "audited",
+      "source": "Wave 54C blueprint.md Step 5. | Wave 55C companion audit."
+    },
+    {
+      "id": "OBJ_W54C_SCALAR",
+      "kind": "proto_definition",
+      "symbol": "Z_G",
+      "definition": "For the Bose or square Singer scalar formula with binomial P^j−B Q^j and j=±p^a r, p not dividing r>0, group by (r,B^(±1/p^a)). Independently per group multiply the field representatives by Z_G^(p^a) with Z_G uniform nonzero in the scalar subfield.",
+      "invariants": [
+        "Each randomized lift is uniform within its class modulo n conditional on U.",
+        "The maximal r with a nontrivial combined restriction has a divisor unique among the nontrivial groups."
+      ],
+      "status": "audited",
+      "source": "Wave 54C blueprint.md Steps 7–8. | Wave 55C companion audit."
+    },
+    {
+      "id": "OBJ_W54C_SWITCH",
+      "kind": "proto_definition",
+      "symbol": "f_j(x,z)",
+      "definition": "For canonical Ruzsa use f_j=floor(z+log_g(j)/(p−1)−jx), x=u/p and z=log_g(u/A)/(p−1), with least nonnegative logs.",
+      "invariants": [
+        "Changing the floor for j=d moves one of the forbidden lines parallel to itself.",
+        "Coverage on both sides forces an intercept identity on the other lines."
+      ],
+      "status": "audited",
+      "source": "Wave 54C blueprint.md Steps 11–13. | Wave 55C companion audit."
+    },
+    {
+      "id": "OBJ_W54C_PROJECTIONS",
+      "kind": "proto_definition",
+      "symbol": "(n,h)",
+      "definition": "For square Singer order s² project exponents modulo n=s²−s+1 and h=s²+s+1. The former quotients by the scalar field action and the latter takes a projective norm.",
+      "invariants": [
+        "The first projection has one class with s+1 points and all other classes singleton.",
+        "When the heavy class is zero the second projection has at most two points per class, with emptiness detected by splitting of a binary quadratic into distinct base-field factors."
+      ],
+      "status": "audited",
+      "source": "Wave 54C blueprint.md Steps 4 and 14–15. | Wave 55C companion audit."
+    },
+    {
+      "id": "OBJ_W54D_TEST",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "T, S_N",
+      "definition": "Select a maximal empty dyadic past test from a finite list. Approximate the selection by conditional generating functions of noisy past counts, multiply by centered noisy future counts, average over disjoint scaled annuli, then average pullbacks over N≤d<2N.",
+      "invariants": [
+        "Under the joint observed law E(1−T)₊ can be made arbitrarily small.",
+        "Under the product law E S_N²=O((1+log N)/N) for each fixed T."
+      ],
+      "source": "native/replays/wave54d/blueprint.md Steps 4–10 | Wave 55D companion audit."
+    },
+    {
+      "id": "OBJ_W54D_SUBCOUNTS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "Y_{d,i}",
+      "definition": "Stationary integer subcounts of dK marks on unit cells with row strong mixing coefficient tending to zero at every positive fraction of d.",
+      "invariants": [
+        "Along d E Y_{d,0}→θ, the sum over d cells converges to Poisson(θ).",
+        "A finite cap forces θ=0."
+      ],
+      "source": "native/replays/wave54d/blueprint.md Steps 12–15 | Wave 55D companion audit."
+    },
+    {
+      "id": "OBJ_W54E_ADAPTIVE_PAIR",
+      "kind": "proto_definition",
+      "symbol": "w(v), (q−w/2,q−w)",
+      "definition": "For b=C−2, use v of even 2-valuation at least two with 2(b+1/64)<v/n<1/8. Choose w=v if present and 2v otherwise. For each fixed prime cutoff P sample uniformly over reduced words through P, with one free odd denominator q per word approaching the height from above with ρ→1 and J_q=o(n).",
+      "invariants": [
+        "The selector is injective by valuation parity. With o(n) exceptions w is present.",
+        "At each odd p≤P both reflected labels avoid p with probability one for p|v and 1−2/(p−1) otherwise, independent of which of the two slots was selected.",
+        "When both reflections are present the selected slot pays one positive signed remainder."
+      ],
+      "status": "audited",
+      "source": "Wave 54E blueprint.md Steps 4–9 | Wave 55E companion audit."
+    },
+    {
+      "id": "OBJ_W54E_LINES",
+      "kind": "proto_definition",
+      "symbol": "u(i,a)",
+      "definition": "Means on bins i (0 ≤ i < 252) of width 1/112 and marks a mod Q for Q=2,4,8,12. For all primitive (a,b) and i,j≥0 with i+j+min(i,j)≥252, i+j+2≤224 require u(i,a)+u(j,b)+(u(i+j,a+b)+u(i+j+1,a+b))/2≥1. Impose the unit box and total mass ≤1.",
+      "invariants": [
+        "Projection and constant lift preserve feasibility between parity and each stated refinement, preserving L¹ distance from EX_W45C_BITS.",
+        "6779 parity rows after input symmetry, with 397 empty and 218 half-covered by NEW."
+      ],
+      "status": "audited",
+      "source": "Wave 54E blueprint.md Steps 10–12 and verify.py PRIMAL, DUAL | Wave 55E companion audit."
+    },
+    {
+      "id": "OBJ_W54F_STRIPS",
+      "kind": "proto_definition",
+      "symbol": "S(t,s)",
+      "definition": "For a finite collection of exceptional integer shifts and 0<r<1/k-c, count the strips ||s-at||<=r containing (t,s) on the two-torus.",
+      "invariants": [
+        "Pairwise independent Bernoulli indicators of mean 2r.",
+        "S vanishes on the simultaneous rank-two strict clearance set at c+r."
+      ],
+      "status": "audited",
+      "source": "Wave 54F wave54f/blueprint.md Steps 5–6. | Wave 55F companion audit."
+    },
+    {
+      "id": "OBJ_W54F_MIXED",
+      "kind": "proto_definition",
+      "symbol": "m(W)",
+      "definition": "For a mixed-parity positive integer set W let m be the least sum of two speeds of opposite parity. The root lists here are distinct absolute values of the first k forms A,B,A+B,2A+B,3A+B,3A+2B at integral A,B for k=3,4,6.",
+      "invariants": [
+        "For any positive a<min W, 2L(W-a)<=1-1/(m-2a).",
+        "For primitive root lists of minimum >=2, kL(W)>=1-1/m."
+      ],
+      "status": "audited",
+      "source": "Wave 54F wave54f/blueprint.md Steps 9–11. | Wave 55F companion audit."
+    },
+    {
+      "id": "OBJ_W54F_CLASSIFIED",
+      "kind": "proto_definition",
+      "symbol": "E_k",
+      "definition": "For k=5 use (2,5,7,8,9), (2,3,5,8,19), (3,5,8,9,13), (3,5,8,11,13). For k=6 use (2,5,6,8,10,11), (2,3,5,6,8,11), (2,5,6,7,8,11). For k=7 use (2,6,7,8,10,13,14), (2,7,9,11,12,13,20), (2,7,9,11,13,20,54). Extracted from Yi et al. arXiv:2610.40694v3, Theorems 14.10–11 and Table C1.",
+      "invariants": [
+        "Exact oracle gives kL>=1-1/m and 1/(k+1)<L<1/k on these ten sets.",
+        "Completeness outside the root family is an external hypothesis."
+      ],
+      "status": "audited",
+      "source": "Wave 54F wave54f/blueprint.md Steps 9,21. | Wave 55F companion audit."
     }
   ],
   "counterexamples": [
@@ -6628,6 +6817,59 @@
       "properties": [
         "Stationary, intensity one and invariant under every principal dilation.",
         "Var X_1([0,1))=0 differs from m=1. The off-diagonal factorial measure is not product-dominated."
+      ]
+    },
+    {
+      "id": "EX_W54A_THIRD_SPEED",
+      "kind": "family",
+      "definition": "Wave 54A Step 15. Speeds 1 through k, k>=4, zero phases and width 1/(k-3). Take the sum of hit indicators at speeds 1,2,3.",
+      "properties": [
+        "This integer-valued nonnegative completion matches the excess through absolute frequency 3 and kw/2 tends to 1/2."
+      ]
+    },
+    {
+      "id": "EX_W54A_FIVE",
+      "kind": "finite_tuple",
+      "definition": "Wave 54A Step 6. Offsets (0,1,2,3,4) with phases (0,0,0,1/2,0).",
+      "properties": [
+        "Maximum gap 1/2 with equality at zero time. Unique normalized optimum in the first-two-zero gauge."
+      ]
+    },
+    {
+      "id": "EX_W54D_VECTOR",
+      "kind": "finite_family",
+      "definition": "The 480 weighted words of native/replays/wave54d/verify.py randomized by uniform dihedral symmetry as in native/replays/wave54d/blueprint.md Steps 1–3.",
+      "properties": [
+        "Exact six-cell marked vector laws at m=199/100 with cap five and product count moments.",
+        "The unit support is {1,2,4,5} and the oriented low-to-high crossing probability exceeds 1/6."
+      ]
+    },
+    {
+      "id": "EX_W54E_BITS",
+      "kind": "profinite_function",
+      "definition": "Use bit floor(224x) of MASK[e] for parity e in Wave 54E verify.py on [0,9/4), zero outside.",
+      "properties": [
+        "Mass 223/224. Both parities full in bins 164–169 and 340–447 force every strict O at height 9/4.",
+        "Filling even bins 449 and 450 also gives a mass-one variant with T empty.",
+        "Passes the numerical and pure tests in Wave 54E Step 14 at six heights. Fails mixed M on (2,252,254) and the right budget at 9/4."
+      ]
+    },
+    {
+      "id": "EX_W54E_SWITCH",
+      "kind": "profinite_function",
+      "definition": "Starting from EX_W54E_BITS fill odd bin 149. On odd bin 448 take the unit mask modulo 15 if the totient product over primes p>5 dividing the mark exceeds 1−1/2048, otherwise its translate by +1. Wave 54E blueprint.md Step 15.",
+      "properties": [
+        "Mass 3349/3360. Same O and numerical successes, same mixed and right failures.",
+        "Omissions inside bin 448 have positive measure after avoiding any odd prime set with positive unit product, yet near-units are full."
+      ]
+    },
+    {
+      "id": "EX_W54F_RADIX",
+      "kind": "family",
+      "definition": "Wave 54F wave54f/blueprint.md Step 8. k>=2, R>=2k-1 integral, B=R^2+1, Q=lcm(1,...,R), V=1+{0,Q,QB,...,QB^(k-2)}, c=(1-1/R)/2.",
+      "properties": [
+        "For every nonzero binary digit string of length k-1, x=Q sum_i b_i B^i yields a distinct positive failure a=x-1.",
+        "Taking R=2k-1,m=4R gives eta=1/m and at least 2^(k-1)-1 failures."
       ]
     }
   ]

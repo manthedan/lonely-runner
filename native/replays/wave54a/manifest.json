@@ -1,0 +1,19 @@
+{
+  "wave_id": "wave54a",
+  "source_origin": "manthedan/lonely-runner@9f09fe2eb1ee1ea8a359eddb580300e88c849beb",
+  "claim_ids": [
+    "THM_W54A_FIVE",
+    "THM_W54A_GAP_LAW",
+    "BARRIER_W54A_QUARTER_ENDPOINTS",
+    "BARRIER_W54A_PREFIX_COMPLETION",
+    "FALSE_W54A_THIRD_SPEED_GAIN",
+    "OPEN_W54A_CROSSING"
+  ],
+  "files": {
+    "blueprint.md": "90a8d5dbab56004cde8ecea9d0afb39486dd4562f534420ed27dfcfaaa8c7767",
+    "delta_claims.jsonl": "3e2f37cf33fdb318b24b1d15fa6a3f1d243d9187a6f1fa23342250eae9e206b5",
+    "delta_objects.yaml": "1a9c545dfec0f18edd6519bdc2dea547d3795abc5cca5b2c2d9d5f9b9a6da413",
+    "reproduce.sh": "34504c029372caced4dd1058360a733586dcc67e87437fb67e77f8229a3b5273",
+    "verify.py": "1fa24dd2151bb8b7b1a4e29e912815c7897dc6544a64098b76182d86f7ed755f"
+  }
+}

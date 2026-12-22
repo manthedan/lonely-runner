@@ -1,6 +1,6 @@
 # State of the Lonely Runner project
 
-*Draft, 21 December 2026. Audited against `manthedan/lonely-runner` @ `40c60fd2` and `manthedan/lonely-runner-formal` @ `d4190ee`; updated through Wave 53 (base `64ce7340b39e733541ac392256f9ee201a2206c7`). The graph contains 967 claim cards in `native/claims.jsonl` and 580 objects/counterexamples in `native/objects.yaml`. With Wave 53, `native/replays/` has 116 folders. Section 9 says what was and was not checked.*
+*Draft, 21 December 2026. Audited against `manthedan/lonely-runner` @ `40c60fd2` and `manthedan/lonely-runner-formal` @ `d4190ee`; updated through Wave 55 (base `0ebe84cef3897f6202ba5f3b340fbb44b3e499e5`). The graph contains 996 claim cards in `native/claims.jsonl` and 602 objects/counterexamples in `native/objects.yaml`. With Wave 55, `native/replays/` has 129 folders. Section 9 says what was and was not checked.*
 
 **Bottom line.** The Lonely Runner Conjecture is open and nothing here proves it. The project has one machine-checked theorem valid for every speed set (clearance $`>0.5275/k`$), an unconditional single-exponential asymptotic theorem for pairwise coprime speeds ($`k_0=\lceil e^{10^{10007}}\rceil`$, Wave 39A/41A), a complete unconditional $`(k,M)`$ random Lonely Runner phase diagram sharpened to the exact polynomial transition $`\max\{\frac{4}{3},\frac{\alpha+1}{2}\}\frac{\log k}{k}`$ at $`\alpha=5/3`$ and $`O_{\Pr}(1/k)`$ critical window (Waves 46C/46D), advances on four Perarnau–Serra (`arXiv:2409.20160v3` §11) open problems (4, 7, 8, and 10), deterministic short-relation strict LRC theorems, macroscopic Wall 2 ($`C=9/4`$) odd mod-4 strip closures plus the enriched $`223/224`$ binary survivor and $`33/224`$ $`L^1`$ repair bound, an unconditional Wall 3 burst-penalty bridge, and Wall 4 defect-1/2 residue survival and signed ternary Fourier theorems. No result has been reviewed by a human mathematician. AI systems produced the arguments, the audits and this summary.
 
@@ -23,18 +23,18 @@ This is the same normalization as Tao (2018) and Hu–Jing (2026): their $`n`$ i
 | Tier | What it means here | Cards |
 |---|---|---:|
 | `LEAN_VERIFIED` | A Lean 4 proof exists with no `sorry` and only the three standard axioms. Evidence strength differs by claim, see Section 8. | 10 |
-| `DOUBLE_AUDITED` | Two separate AI model passes read the proof and accepted it. **Not** human review. | 248 |
-| `AUDITED` | One AI cross-audit pass by a different model. | 526 |
+| `DOUBLE_AUDITED` | Two separate AI model passes read the proof and accepted it. **Not** human review. | 257 |
+| `AUDITED` | One AI cross-audit pass by a different model. | 543 |
 | `LITERATURE` | A published, peer-reviewed theorem from outside the project, cited by journal reference. The repository did not check its proof. It counts as a verified input. Internal drafts and preprints do not qualify. | 2 |
 | `PROVED_UNAUDITED` | A written proof exists, no cross-audit yet. | 14 |
-| `DRAFT_MAIN_REPO` | An older prose draft in the repository, never audited in this system. | 27 |
+| `DRAFT_MAIN_REPO` | An older prose draft in the repository, never audited in this system. | 23 |
 | `DRAFT_REPLAYED` | Draft whose finite computations were rerun, argument not audited. | 1 |
 
-The other cards comprise 53 open questions and 86 falsified claims. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
+The other cards comprise 57 open questions and 89 falsified claims. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
 
 Two cautions apply to every non-Lean tier.
 
-1. **A card's tier is local.** It does not account for what the proof uses. Following `depends_on` transitively, **26 of 248** `DOUBLE_AUDITED` cards and **49 of 526** `AUDITED` cards rest on at least one `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=711`, `conditional=117`, `conditional_audited=75`, `invalid=0`. Before Wave 51 these counts were `702`, `97`, `54` and `0`, with 19 and 35 conditional cards in the two tiers. The earlier unconditional count was too high because `THM_POLYNOMIAL_HEIGHT_MAJORITY` listed no dependencies, although its audit named several draft inputs. Restoring them moved 21 cards from `unconditional` to `conditional`. The top blockers by shortest-path count are `THM_SHORT_SPAN_INPUT` (22), `THM_LIFT_TAIL` (14), `THM_STRUCT_DUAL_FREIMAN` (8), `THM_GRID_INPUT` (6), `INPUT_TWELVE_SPEEDS` (5), `THM_GAIN71` (2), `THM_THETA_SIEVE_INPUT` (2), and `THM_DENSE_GRAPH_INPUT` (2).
+1. **A card's tier is local.** It does not account for what the proof uses. Following `depends_on` transitively, **17 of 257** `DOUBLE_AUDITED` cards and **35 of 543** `AUDITED` cards rest on at least one `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=760`, `conditional=90`, `conditional_audited=52`, `invalid=0`. Before Wave 51 these counts were `702`, `97`, `54` and `0`, with 19 and 35 conditional cards in the two tiers. The earlier unconditional count was too high because `THM_POLYNOMIAL_HEIGHT_MAJORITY` listed no dependencies, although its audit named several draft inputs. Restoring them moved 21 cards from `unconditional` to `conditional`. Wave 55G clears the four draft inputs on that route.
 2. **Calibration is limited.** The Wave 52 Two-Sided Blind Calibration Benchmark (§9) reports 6/6 planted errors detected and 0/6 false alarms. The missed-error rate on new proofs remains unknown.
 
 A card with an empty `depends_on` list counts as unconditional in the graph only because nothing is listed. That is weaker than a checked dependency list. Since Wave 51 validation fails when a card's `source` says the proof uses another card that `depends_on` omits. It cannot find a dependency that the text never mentions.
@@ -125,7 +125,7 @@ All remaining ancestors are `DOUBLE_AUDITED`, `AUDITED`, or Theorem A (`LEAN_VER
 
 **Other caveats.**
 - **Wave 39A/41A cutoff collapse (`THM_W39A_EFFECTIVE_COPRIME`, `THM_W39A_COPRIME_FINITE_REDUCTION`, `BARRIER_W39A_SINGLE_EXP_PIGEONHOLE`, all `AUDITED` & `unconditional`).** The full triple-exponential cutoff $`k_0\approx 2^{10^{1.2\times10^{100006}}}`$ above collapses to the single-exponential bound $`\lceil e^{10^{10007}}\rceil`$. Both cutoffs still say nothing about any $`k`$ that will ever be computed.
-- The older form with clearance $`(1+\eta)/k`$ on a set of measure at least $`k^{-B}`$ (`THM_COPRIME_SHELLS`, `THM_PRIME_FIBERS`) is `conditional`. It uses `THM_POLYNOMIAL_HEIGHT_MAJORITY`, which rests on the unaudited drafts `THM_SHORT_SPAN_INPUT`, `THM_TORUS_THIN`, `THM_TORUS_COMMON` and `THM_CUBIC_CONDITIONING`. Theorem B does not use it.
+- The older form with clearance $`(1+\eta)/k`$ on a set of measure at least $`k^{-B}`$ (`THM_COPRIME_SHELLS`, `THM_PRIME_FIBERS`) is now unconditional in the claim graph. Wave 55G audited the remaining local inputs to `THM_POLYNOMIAL_HEIGHT_MAJORITY`, including the scale-mass estimate used in packing. Theorem B has a separate proof.
 - The finite reduction has not been run and cannot be. It does not assert the conjecture for small $`k`$.
 - The bound $`1/k`$ cannot hold for all $`k`$: $`\{1,3,4,7\}`$ is pairwise coprime with $`L=1/5`$.
 
@@ -236,7 +236,7 @@ None of the ten depends on another card. Only `THM_GAIN55` and `THM_COPRIME_3Q` 
 
 ## 9. What this audit did and did not do
 
-**Did.** Read the Lean statement, solution and axiom checks for `gain55`. Scanned all Lean sources of `gain55` and of eight `formalize-*` branch tips for escape hatches. Confirmed CI results through the GitHub API. Read the cards for every result above and computed transitive dependency tiers over all 967 cards. Read the blueprint for Theorem B and located where the draft lemmas enter. Read the Hu–Jing abstract and introduction and the preprint's reference list.
+**Did.** Read the Lean statement, solution and axiom checks for `gain55`. Scanned all Lean sources of `gain55` and of eight `formalize-*` branch tips for escape hatches. Confirmed CI results through the GitHub API. Read the cards for every result above and computed transitive dependency tiers over all 996 cards. Read the blueprint for Theorem B and located where the draft lemmas enter. Read the Hu–Jing abstract and introduction and the preprint's reference list.
 
 **Did not.** Rebuild any Lean project. Check any non-Lean proof for correctness (outside the targeted AI cross-audits in Waves 36A/36C/37B/37C/38A/38B/38C below). Verify the value of Uyar's constant from the primary source. Conduct a full literature search. Paraphrases in Sections 6 and 7 compress technical hypotheses, and the cards are authoritative where they differ.
 
@@ -262,6 +262,18 @@ The four independent offline Claude Opus 5.6 (`xhigh`) reviews requested minor r
 
 **Wave 52 Two-Sided Blind Calibration Benchmark.** The project reports blind reviews of 12 anonymized C-foundation manuscripts by `gpt-6.3-astra` (`xhigh`) and offline `claude-opus-5-6` (`xhigh`). Six were pristine and six contained subtle planted errors spanning boundary or quantifier mistakes, constants or signs or scaling, and probabilistic, combinatorial or measure arguments. The reported result was **6/6 (100%) planted-error recall and 0/6 (0%) false alarms on valid theorems**. This finite exercise cannot guarantee detection of every error in novel asymptotic proofs. AI audits do not constitute human peer review.
 
+### Waves 54–55
+
+The [Wave 54 proofs](native/replays/) remain unchanged. Companion records document the independent AI reviews and the corrected statements.
+
+- [55A](native/replays/wave55a/blueprint.md) double-audits the five-offset minimum, gap law and two barriers. The quarter-row estimates bound savings for certified replacements only.
+- [55B](native/replays/wave55b/blueprint.md) settles part (ii) of `OPEN_W31A_HALF_RANGE`. All five-speed half starts survive at 1/6, including one arbitrary phase change by folding. Parts (i) and (iii) remain open.
+- [55C](native/replays/wave55c/blueprint.md) covers all sufficiently large Bose and Ruzsa lifts and all but the stated exceptional cuts for square Singer orders. The general Sidon question remains open.
+- [55D](native/replays/wave55d/blueprint.md) separates the cap-five grid witness already at refinement 1/11. The information theorem assumes a process whose existence is open.
+- [55E](native/replays/wave55e/blueprint.md) excludes Case 1 through height 2+1/2048. At 9/4 the full-line LP gives sharp repair cost 31/112 against the specified reference. Actual feasibility remains unresolved.
+- [55F](native/replays/wave55f/blueprint.md) gives finite ratio tests and radix barriers. The graph counts `THM_W54F_CLASSIFIED` as an audited implication. Its conclusion for five through seven speeds assumes the Yi et al. preprint classification.
+- [55G](native/replays/wave55g/blueprint.md) promotes four coprime inputs and adds `THM_W55G_SCALE_MASS` for §§1–3 only. Sonnet’s independent blind review brings all five Wave 52A cards to `DOUBLE_AUDITED`.
+
 ## 10. Recommended wording and next actions
 
 **Safe to say publicly.**
@@ -273,12 +285,12 @@ The four independent offline Claude Opus 5.6 (`xhigh`) reviews requested minor r
 - "First constant-factor improvement over Tao." Hu–Jing has priority.
 - "LRC proved for pairwise coprime speeds." It is asymptotic with an astronomical threshold, and AI-audited only (now `unconditional` in the graph after Wave 36A, not human-reviewed).
 - "$`0.5355/k`$" or "$`0.53565/k`$" as established.
-- "Stability past $`2N`$" without the qualifier that the height window collapses to 2.
-- Anything from Waves 33A–49B as human-reviewed (all are AI-audited; `THM_TIGHT_DILATIONS` and `THM_RATIONAL_DILATIONS` remain `conditional` on `INPUT_TWELVE_SPEEDS`).
-- "Clearance $`(1+\eta)/k`$ for large pairwise coprime sets" as unconditional. See the caveat in Section 5.
+- "Stability past $`2N`$" without specifying the proven height range and hypotheses.
+- Anything from Waves 33A–55G as human-reviewed (all are AI-audited; `THM_TIGHT_DILATIONS` and `THM_RATIONAL_DILATIONS` remain `conditional` on `INPUT_TWELVE_SPEEDS`).
+- "Clearance $`(1+\eta)/k`$ for large pairwise coprime sets" as formally verified. This result has AI audits only.
 
 **Actions, in order of value.**
-1. Audit the top remaining blockers (`THM_SHORT_SPAN_INPUT` with `THM_TORUS_THIN`, `THM_TORUS_COMMON` and `THM_CUBIC_CONDITIONING`, then `THM_LIFT_TAIL`, `THM_STRUCT_DUAL_FREIMAN`, `THM_GRID_INPUT`, `INPUT_TWELVE_SPEEDS`, `THM_THETA_SIEVE_INPUT`, and `THM_DENSE_GRAPH_INPUT`).
+1. Audit the top remaining blockers (`THM_LIFT_TAIL`, `THM_STRUCT_DUAL_FREIMAN`, `THM_GRID_INPUT`, `INPUT_TWELVE_SPEEDS`, `THM_THETA_SIEVE_INPUT`, and `THM_DENSE_GRAPH_INPUT`).
 2. Run CI for the eight merged packages, or downgrade nine cards to "Lean, unbuilt in CI".
 3. Send Theorem A, Result B and Result E to a human number theorist. Theorem A and Result E are short to state and have clean dependencies; Result B, `THM_CLOCK_REMOVAL`, and `THM_SPARSE_MEDIAN` are now `unconditional` in the graph.
 

@@ -1,0 +1,39 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W54D_TEST",
+      "kind": "proto_definition",
+      "status": "proved_unaudited",
+      "symbol": "T, S_N",
+      "definition": "Select a maximal empty dyadic past test from a finite list. Approximate the selection by conditional generating functions of noisy past counts, multiply by centered noisy future counts, average over disjoint scaled annuli, then average pullbacks over N≤d<2N.",
+      "invariants": [
+        "Under the joint observed law E(1−T)₊ can be made arbitrarily small.",
+        "Under the product law E S_N²=O((1+log N)/N) for each fixed T."
+      ],
+      "source": "native/replays/wave54d/blueprint.md Steps 4–10"
+    },
+    {
+      "id": "OBJ_W54D_SUBCOUNTS",
+      "kind": "proto_definition",
+      "status": "proved_unaudited",
+      "symbol": "Y_{d,i}",
+      "definition": "Stationary integer subcounts of dK marks on unit cells with row strong mixing coefficient tending to zero at every positive fraction of d.",
+      "invariants": [
+        "Along d E Y_{d,0}→θ, the sum over d cells converges to Poisson(θ).",
+        "A finite cap forces θ=0."
+      ],
+      "source": "native/replays/wave54d/blueprint.md Steps 12–15"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W54D_VECTOR",
+      "kind": "finite_family",
+      "definition": "The 480 weighted words of native/replays/wave54d/verify.py randomized by uniform dihedral symmetry as in native/replays/wave54d/blueprint.md Steps 1–3.",
+      "properties": [
+        "Exact six-cell marked vector laws at m=199/100 with cap five and product count moments.",
+        "The unit support is {1,2,4,5} and the oriented low-to-high crossing probability exceeds 1/6."
+      ]
+    }
+  ]
+}

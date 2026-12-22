@@ -1,0 +1,23 @@
+{
+  "wave_id": "wave55g",
+  "source_origin": "manthedan/lonely-runner@0ebe84cef3897f6202ba5f3b340fbb44b3e499e5",
+  "claim_ids": [
+    "THM_SHORT_SPAN_INPUT",
+    "THM_CUBIC_CONDITIONING",
+    "THM_TORUS_THIN",
+    "THM_W55G_SCALE_MASS",
+    "THM_TORUS_COMMON",
+    "THM_W52A_LIFTS_6_8",
+    "THM_W52A_HALF_GRID",
+    "THM_W52A_STATIONARY",
+    "THM_W52A_WINDOWS",
+    "BARRIER_W52A_TWO_WINDOWS"
+  ],
+  "files": {
+    "blueprint.md": "5f216ada8ca9aa33dba45e4acc724d5e69aadfaa804546b79dbfd8cac5d781d9",
+    "delta_claims.jsonl": "d123e124e45bca24fc0b5f39cd268ed2736e098f9d206ef7bdfe1e43f8728850",
+    "delta_objects.yaml": "0b8c61bb60d3a2bd70d2038afc8a9a8ad9c7baf92f6c75113737210b3b68a4e1",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "5959cc4a171b706c5660d4a7b3a8e51d8d2f2108a463a99047be02fff9e01b4e"
+  }
+}

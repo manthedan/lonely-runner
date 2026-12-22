@@ -1,0 +1,24 @@
+{
+  "wave_id": "wave54c",
+  "base_commit": "9f09fe2eb1ee1ea8a359eddb580300e88c849beb",
+  "claim_ids": [
+    "BARRIER_W54C_FLAT",
+    "THM_W54C_SCALAR",
+    "THM_W54C_RUZSA",
+    "THM_W54C_SQUARE",
+    "OPEN_W54C_RESIDUAL"
+  ],
+  "object_ids": [
+    "OBJ_W54C_SIGNED",
+    "OBJ_W54C_SCALAR",
+    "OBJ_W54C_SWITCH",
+    "OBJ_W54C_PROJECTIONS"
+  ],
+  "files": {
+    "blueprint.md": "a670d41d31a57833b3a9d32960471ba890e906eddd78eb5eeb6065e2532f32ea",
+    "delta_claims.jsonl": "78bfecd6876563dcfca8e6082568e6a0f46ee3ce8317c18d41e6c46a93962290",
+    "delta_objects.yaml": "4fca8d6a17dc6ae36923c84af1c4a65a4dd6e5cbf5e740c96259bc0eaecd2c51",
+    "reproduce.sh": "70ba15c9e9f6db2024dee65cc06a05be00500473961a9ba5a9aa6f6b4860e461",
+    "verify.py": "169fddab1b40103444233c83fae16c5c4562fb59133f6758fa5971280523c586"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "wave_id": "wave54d",
+  "base_commit": "9f09fe2eb1ee1ea8a359eddb580300e88c849beb",
+  "claim_ids": [
+    "BARRIER_W54D_VECTOR",
+    "FALSE_W54D_CAP",
+    "THM_W54D_INFORMATION",
+    "OPEN_W54D_REFINEMENT"
+  ],
+  "object_ids": [
+    "OBJ_W54D_TEST",
+    "OBJ_W54D_SUBCOUNTS",
+    "EX_W54D_VECTOR"
+  ],
+  "files": {
+    "blueprint.md": "992b3c8208adf2cf45d605cb7380895bf4160905b2bbacb5ad394414e0450692",
+    "delta_claims.jsonl": "651372e166b58a3bbb01f6119391c4a2c217f0ab176f3658101e8f7003f3fa28",
+    "delta_objects.yaml": "4d42713367ac268cab1f3cee7e1b6f2f8a790b453b2f879800390765d36bec38",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "2c1eda376ef8a4a2755a3c1acab49256e8ce615f153b752955d202d589cd85e7"
+  }
+}

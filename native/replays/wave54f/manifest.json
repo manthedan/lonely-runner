@@ -1,0 +1,20 @@
+{
+  "wave_id": "wave54f",
+  "base_commit": "9f09fe2eb1ee1ea8a359eddb580300e88c849beb",
+  "claim_ids": [
+    "THM_W54F_LIMIT",
+    "THM_W54F_STRIPS",
+    "BARRIER_W54F_RADIX",
+    "FALSE_W54F_JOINT_POLY",
+    "THM_W54F_PRIMITIVE",
+    "THM_W54F_CLASSIFIED",
+    "OPEN_W54F_RATIO"
+  ],
+  "files": {
+    "blueprint.md": "281a74d8ff133164ab9283b23ee3f206290450e4403f35e0af4ae8d0461a0e63",
+    "delta_claims.jsonl": "8a1d4a3f0e8986d77f7dfd6b2ebbb0f782bd997f03f51d9148b350ec59d5e88a",
+    "delta_objects.yaml": "96ea2b8a6bb86513c933a7765eba760d290324d1d94697367394c8d27dae8464",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "a20b3ccd9b1ccebf8f52ac6e8ce904720c14b24ac4af23e1b07cd51adb89b9dd"
+  }
+}

@@ -318,17 +318,28 @@ def run_wave(wave_id, replays_dir=REPLAYS_DIR, timeout=120):
     try:
         _wave_files(wave_src)
         with tempfile.TemporaryDirectory(prefix="lr_repro_") as tmp:
-            work_wave = pathlib.Path(tmp) / wave_id
+            native_copy = pathlib.Path(tmp) / "native"
+            shutil.copytree(NATIVE_DIR, native_copy,
+                            ignore=shutil.ignore_patterns("replays", "__pycache__"))
+            # These proofs locate oracle.py and objects.yaml two levels up.
+            root = pathlib.Path(tmp)
+            if re.fullmatch(r"wave(?:54[a-f]|55[a-g])", wave_id):
+                root = native_copy / "replays"
+            work_wave = root / wave_id
             shutil.copytree(wave_src, work_wave)
-            # Wave 53 checks the original digests and reads Wave 52 data directly.
+            companion = None
             if re.fullmatch(r"wave53[a-d]", wave_id):
-                original = wave_src.with_name("wave52" + wave_id[-1])
+                companion = "wave52" + wave_id[-1]
+            elif re.fullmatch(r"wave55[a-f]", wave_id):
+                companion = "wave54" + wave_id[-1]
+            elif wave_id == "wave55g":
+                companion = "wave52a"
+            if companion:
+                original = wave_src.with_name(companion)
                 if original.is_symlink() or not original.is_dir():
                     raise ValueError(f"missing or linked audit input: {original.name}")
                 _wave_files(original)
                 shutil.copytree(original, work_wave.with_name(original.name))
-            shutil.copytree(NATIVE_DIR, pathlib.Path(tmp) / "native",
-                            ignore=shutil.ignore_patterns("replays", "__pycache__"))
             script = work_wave / "reproduce.sh"
             stage = _run_stage(wave_id, [_choose_shell(script), str(script)], work_wave, timeout)
             ok, error = stage["ok"], stage["error"]

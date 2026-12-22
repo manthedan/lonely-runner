@@ -1,0 +1,52 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W54C_SIGNED",
+      "kind": "proto_definition",
+      "symbol": "v_j(u)",
+      "definition": "For coprime n,d and u a unit mod n, take the speeds in class ju mod n, testing v≡j/n mod d for signed indices |j|≤ld.",
+      "invariants": [
+        "At a/n+1/d with adu≡1 mod n a match is equivalent to a hit at radius l/n when all these indices are tested."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 54C blueprint.md Step 5."
+    },
+    {
+      "id": "OBJ_W54C_SCALAR",
+      "kind": "proto_definition",
+      "symbol": "Z_G",
+      "definition": "For the Bose or square Singer scalar formula with binomial P^j−B Q^j and j=±p^a r, p not dividing r>0, group by (r,B^(±1/p^a)). Independently per group multiply the field representatives by Z_G^(p^a) with Z_G uniform nonzero in the scalar subfield.",
+      "invariants": [
+        "Each randomized lift is uniform within its class modulo n conditional on U.",
+        "The maximal r with a nontrivial combined restriction has a divisor unique among the nontrivial groups."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 54C blueprint.md Steps 7–8."
+    },
+    {
+      "id": "OBJ_W54C_SWITCH",
+      "kind": "proto_definition",
+      "symbol": "f_j(x,z)",
+      "definition": "For canonical Ruzsa use f_j=floor(z+log_g(j)/(p−1)−jx), x=u/p and z=log_g(u/A)/(p−1), with least nonnegative logs.",
+      "invariants": [
+        "Changing the floor for j=d moves one of the forbidden lines parallel to itself.",
+        "Coverage on both sides forces an intercept identity on the other lines."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 54C blueprint.md Steps 11–13."
+    },
+    {
+      "id": "OBJ_W54C_PROJECTIONS",
+      "kind": "proto_definition",
+      "symbol": "(n,h)",
+      "definition": "For square Singer order s² project exponents modulo n=s²−s+1 and h=s²+s+1. The former quotients by the scalar field action and the latter takes a projective norm.",
+      "invariants": [
+        "The first projection has one class with s+1 points and all other classes singleton.",
+        "When the heavy class is zero the second projection has at most two points per class, with emptiness detected by splitting of a binary quadratic into distinct base-field factors."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 54C blueprint.md Steps 4 and 14–15."
+    }
+  ],
+  "counterexamples": []
+}

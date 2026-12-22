@@ -1,0 +1,16 @@
+{
+  "wave_id": "wave60c",
+  "source_origin": "manthedan/lonely-runner@fd0ab90527d99a827d2cf2e15550015677bc584b",
+  "claim_ids": [
+    "THM_W60C_EFFECTIVE_MARGIN",
+    "THM_W60C_SIX",
+    "BARRIER_W60C_UNALIGNED"
+  ],
+  "files": {
+    "blueprint.md": "7d6f9619c92fe9214a073fda70bc80e25b21f7e668dd914906771b154c27d310",
+    "delta_claims.jsonl": "29dfb4fd14fc7c0cd1609b32021707aad13a4784dd251852ed2fc412af77d68d",
+    "delta_objects.yaml": "60ccf3b07cdf9f29f6c0f795ab0f72c8fd48f435409b7ec70747c6fe4e206685",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "9ea47d740102c0553c5562ea8a967b0e12b13abe5db5d92d9099a331d270c6ff"
+  }
+}

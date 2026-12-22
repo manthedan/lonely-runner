@@ -1,0 +1,15 @@
+{
+  "wave_id": "wave60a",
+  "source_origin": "manthedan/lonely-runner@fd0ab90527d99a827d2cf2e15550015677bc584b",
+  "claim_ids": [
+    "THM_W60A_PRODUCTS",
+    "BARRIER_W60A_WINDOWS"
+  ],
+  "files": {
+    "blueprint.md": "d7d19ff23111144dbd7a1d14d3f9cd3288907c201b0a38d2f454fbad71871819",
+    "delta_claims.jsonl": "56d1e4bc6506e0868cf50014e12a7d3dbcb36c7ba3aac66628188fcafeede332",
+    "delta_objects.yaml": "4bd9b7ace3c50dc66cb30e4285d4be14176da0b3c9d5e32b8b4c89a56441ae09",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "0c1f94d28bfeef2a08415cf0e29cf2e879be9f237dbc3fe551eb8e48518fc404"
+  }
+}

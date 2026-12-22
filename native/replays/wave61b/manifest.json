@@ -1,0 +1,15 @@
+{
+  "wave_id": "wave61b",
+  "source_origin": "manthedan/lonely-runner@5868b12b94684459cc45cbe6de132f3d5ace82b6",
+  "claim_ids": [
+    "BARRIER_W60B_RANK",
+    "THM_W60B_NUMERATORS"
+  ],
+  "files": {
+    "blueprint.md": "1a5b22caa2fda2b3dabce313f1019880292b2eaa30c29a6ef50a5261e4318036",
+    "delta_claims.jsonl": "5e5d6dc7dab175ee375533b0f48f80602c852595cf3c3eac263c8ad3ceb08a21",
+    "delta_objects.yaml": "5fdb727d2946e6d55e8b1c7ad7d401779815e515e74092454aeadb6396f15e14",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "f82760c4638188db283f78603a7fa0a6926cca08829141d8052b48c5bc5f4e4d"
+  }
+}

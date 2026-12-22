@@ -1,0 +1,35 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_HARMONIC_TAPER",
+      "kind": "proto_definition",
+      "status": "proved_unaudited",
+      "symbol": "T_S(B)",
+      "definition": "Use coefficients a_0=1, a_{+j}=a_{-j}=-1/(2jH_D) for 1<=j<=D, zero elsewhere, with H_D the harmonic sum. Multiply the product Fourier coefficients on S by max(B-||n||_1,0).",
+      "invariants": [
+        "The squared coefficients before tapering normalize to a product law of expected coordinate length 1/(2H_D Z), Z=sum_j a_j^2.",
+        "Above twice the cutoff, the shortest relation separates distinct displacement classes of a fixed orbit harmonic by at least lambda-2B in the first endpoint."
+      ],
+      "source": "Wave 60E blueprint.md Steps 2–3 and 11–14."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_TAPER_226",
+      "kind": "finite_tuple",
+      "definition": "m=226, B=51, D=8, M=12, uniform radius 1/227 in Wave 60E Steps 2–6.",
+      "properties": [
+        "Mean-positive polynomial of total degree at most 113 nonpositive on all closed bad slabs, contradicting the proposed minimum 114 at radius zero."
+      ]
+    },
+    {
+      "id": "EX_WEIGHTED_PAIR_LIMIT",
+      "kind": "finite_family",
+      "definition": "For k>=2 take speeds 1 through k and zero phases, radii 1/2-s then 3s on each other coordinate, 0<s<1/6.",
+      "properties": [
+        "No weak clearance even for the first pair.",
+        "Total radius tends down to 1/2 at fixed k."
+      ]
+    }
+  ]
+}

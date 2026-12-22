@@ -1,0 +1,20 @@
+{
+  "wave_id": "wave60b",
+  "base_commit": "fd0ab90527d99a827d2cf2e15550015677bc584b",
+  "source_origin": "manthedan/lonely-runner@fd0ab90527d99a827d2cf2e15550015677bc584b",
+  "claim_ids": [
+    "BARRIER_W60B_RANK",
+    "THM_W60B_NUMERATORS"
+  ],
+  "object_ids": [
+    "OBJ_W60B_SUPPORT",
+    "OBJ_W60B_CENTERS"
+  ],
+  "files": {
+    "blueprint.md": "89a840e3adec9b4499f6b59edead0dc92d878529cb527f35ef66fa61ba52ff87",
+    "delta_claims.jsonl": "e8b906c4aa7aafd2a6079393aa7ffe55c92bd33ea80a56a47491e12a86cc94dc",
+    "delta_objects.yaml": "f0d6043c871212be74b8aec82424542a8c504f8d8a216b20cff198776c588fa7",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "ea0e1479e82ac322e2a801704c6e2988a5cd09425732dc5a7a0b59c6a5de696b"
+  }
+}

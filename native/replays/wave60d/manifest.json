@@ -1,0 +1,15 @@
+{
+  "wave_id": "wave60d",
+  "source_origin": "manthedan/lonely-runner@fd0ab90527d99a827d2cf2e15550015677bc584b",
+  "claim_ids": [
+    "THM_W60D_HALF_REAL_SIX",
+    "THM_W60D_WINDOWS"
+  ],
+  "files": {
+    "blueprint.md": "084a5afa15edd9f99ed4574e4b75e6d708caaebd371a2bbc17b56548c6d6894f",
+    "delta_claims.jsonl": "2e76c665f98cca5134eef95fe6812e8c0b3dcff86dbb9ec9a692771e267158f7",
+    "delta_objects.yaml": "e7c8c9786d858e24b628b029b4a1e51dd521ade98af9aafbc0995e6f15c382f9",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "16de0e1e43829912876d5a8623fb22c30c0795260b545ba491aaf49af1354d24"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W60B_SUPPORT",
+      "kind": "proto_definition",
+      "symbol": "H_J",
+      "definition": "In the restriction-of-scalars Singer torus over F_s for q=s^r split into r projective triples, intersect the geometric kernel of a base-field torus homomorphism with the subtorus supported on the blocks J.",
+      "invariants": [
+        "If the kernel has dimension h, the intersection has dimension at most h|J|/r by rotating a coordinate transcendence basis count.",
+        "A prescribed nonidentity ratio in one block admits at most one ordered pair of trace points.",
+        "On rational points the maximal cyclic quotient identifying s^j-Frobenius mates has order gcd(q²+q+1,s^j−1)."
+      ],
+      "status": "audited",
+      "source": "Wave 60B blueprint.md Steps 2–5 and 7a. | Wave 61B companion audit."
+    },
+    {
+      "id": "OBJ_W60B_CENTERS",
+      "kind": "proto_definition",
+      "symbol": "Z_i(P,a)",
+      "definition": "Group cuts by the number of wrapped entries divided by ceil(k/10), rounded down. In block i remove the union of the unshifted lists V_b+b modulo P from the residue field. Use as centers the residues whose entire progression of step 1/a and radius floor(19C/10) lies in this complement.",
+      "invariants": [
+        "For primes in [6k/5,19k/10] a cut in this block with residue in the center set clears C/k strictly at a/P.",
+        "Sampling a common direction in the product of all complements gives many centers in every block with one numerator."
+      ],
+      "status": "audited",
+      "source": "Wave 60B blueprint.md Steps 8–12. | Wave 61B companion audit."
+    }
+  ],
+  "counterexamples": []
+}

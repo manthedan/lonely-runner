@@ -1,0 +1,39 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W60C_RESAMPLING",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "d, y', P_j",
+      "definition": "At a local velocity maximum with left and right gaps x,y and oriented relative speeds p>=r>0, use d=y-(2-x)r/p. For d>0 give all right lengths in [d/4,d/2] on the same branch Lebesgue weight, with no normalization.",
+      "invariants": [
+        "Actual right-adjacency target mass is bounded by twice its sampling probability per orientation.",
+        "Good source and target gaps as in Steps 8–9 force a faster preceding label at the target."
+      ],
+      "source": "native/replays/wave60c/blueprint.md Steps 5–11. | Wave 61C companion audit."
+    },
+    {
+      "id": "OBJ_W60C_PAIR_COLORS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "Z",
+      "definition": "For a six-set with residue split 222 mod three, count the residue pairs whose two positions lie in the same third at a uniform time and common shift.",
+      "invariants": [
+        "Mean one. Each pair a,a+d contributes at common-shift frequency m only at time frequencies ma+nd, with m divisible by three."
+      ],
+      "source": "native/replays/wave60c/blueprint.md Steps 13–16. | Wave 61C companion audit."
+    },
+    {
+      "id": "OBJ_W60C_LISTS",
+      "kind": "proto_definition",
+      "status": "proved_unaudited",
+      "symbol": "L_q, epsilon",
+      "definition": "For each multiple-of-four seed row q assign a list L_q of columns tested at actual times (l+rz)/q without a rational phase constraint. Sample absolute displacement uniformly in [1-epsilon,1] with uniform sign and unit l.",
+      "invariants": [
+        "For total list size O(N^(2-eta)) take epsilon=N^(-eta/10). After discarding o(N) hit mass each remaining column uses one rational center."
+      ],
+      "source": "native/replays/wave60c/blueprint.md Steps 17–20."
+    }
+  ],
+  "counterexamples": []
+}

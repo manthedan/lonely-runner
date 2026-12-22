@@ -1,0 +1,15 @@
+{
+  "wave_id": "wave61e",
+  "source_origin": "manthedan/lonely-runner@5868b12b94684459cc45cbe6de132f3d5ace82b6",
+  "claim_ids": [
+    "THM_HARMONIC_TAPER",
+    "THM_WEIGHTED_SPARSE_EXTENSION"
+  ],
+  "files": {
+    "blueprint.md": "5097228552fc58db3603a3fb952adc10a7a566c710fcf623047ff3f5431ee405",
+    "delta_claims.jsonl": "eb5e25f492299e11867ec71e3b4fd7180c2fff7d8cb361a828daaf3d9323c6a3",
+    "delta_objects.yaml": "f4d5c9f9268e47ce5d6e1ca27b3f9e726d790cf194bba3048b9eaf990698db8a",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "7932b5023ec8496c494e5878e18881bc08d65a5f7ee6090504b3eed4acca27a4"
+  }
+}

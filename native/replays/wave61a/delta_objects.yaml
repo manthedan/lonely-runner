@@ -1,0 +1,39 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W60A_PRODUCTS",
+      "kind": "proto_definition",
+      "symbol": "R(v)=B(v)−N(h)",
+      "definition": "At exterior Q=(C,s) for a profinite unit s and 0<x<C/2, write v=(x,t), B(v)=f(v)f(Q−v), N(v)=(1−f(v))(1−f(Q−v)). The predecessor h is v/2 on even marks and (Q−v)/2 on odd marks.",
+      "invariants": [
+        "Each product is the limit of two distinct integer coordinates after averaging the exterior denominator in shrinking real intervals and increasing unit words.",
+        "The positive part on x>2(C−2) prices arbitrary retained sets."
+      ],
+      "status": "audited",
+      "source": "Wave 60A blueprint.md Steps 1–4 | Wave 61A companion audit."
+    },
+    {
+      "id": "OBJ_W60A_WINDOWS",
+      "kind": "proto_definition",
+      "symbol": "A=a+e, L=A+b",
+      "definition": "For 0<b=C−2≤1/4 set a=(1−b)/3 and 0<e≤min(b,1/100). Above one fill exactly odd units at three on (2−A,2+e) and odd multiples of three on a measurable position subset of (2−A,2). Below one allow any [0,1] profile. Test mass ≤1, the signs and (A) of Step 3 at every profinite unit, pure doubling below (3−C)/2, unit mean and THM_UNIT_PRESSURE (1) with some c>0 and (5) throughout (2−a,2).",
+      "invariants": [
+        "Top band (L/2,L) at binary valuation j contains the root of a path with j even nodes.",
+        "On the necessity range, optional upper filling at the reflected root controls permission for top deficits prime to three."
+      ],
+      "status": "audited",
+      "source": "Wave 60A blueprint.md Steps 9–12 | Wave 61A companion audit."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W60A_PATHS",
+      "kind": "profinite_function",
+      "definition": "For 11/95<b≤1/4 put l=a+b, p=max(0,2l−6b), g=min(l/2,9a/8−l/2)−p, e=g/100, P=p+g/2. In OBJ_W60A_WINDOWS take the extra class at C−z in (l/2,l/2+P). Below one start full. From every even root in (l/2,l) halve while even, omitting alternating even nodes starting at the root if divisible by three or in the first P of this band, otherwise at the second node.",
+      "properties": [
+        "At C=9/4 the mass is 3109/3200.",
+        "Passes Step 9. Fails the strict mixed frame in Step 15."
+      ]
+    }
+  ]
+}

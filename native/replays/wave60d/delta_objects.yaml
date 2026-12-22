@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W60D_SPLIT",
+      "kind": "proto_definition",
+      "symbol": "M, B, S",
+      "definition": "For a signed residue template with repeated entry, normalize the anchor at every power of seven. Maximize the last matching power M over the allowed row choices. For a further row matching a small coefficient only through B<M, test i/343+ℓ/(7M)+j/(7B) with centered digits. S is the set of indices passing the tracked rows with their reserved coordinate margins.",
+      "invariants": [
+        "The two perturbations together cost at most 24/(49B) times each tracked coefficient.",
+        "For a further coefficient 1, 2 or 6 and B at least 343, this row spoils at most three of seven j choices per i. The remaining stationary row can be charged separately per j."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 60D blueprint.md Steps 4–9."
+    },
+    {
+      "id": "OBJ_W60D_WINDOW",
+      "kind": "proto_definition",
+      "symbol": "X, H, A_a, D_b",
+      "definition": "For E1–E4 with q=md and least stationary d-multiple z, X is the least absolute x giving clearance at r/d+x/(qz) for some integer r, or infinity. In the profile of Step 19 let B=m−1, H=max_{1≤j<B}(m floor(jd/B)+1)/j, A_0=1, A_a=v_{1,a}/z and D_b=v_{B,b}/(Bz) on nonzero classes.",
+      "invariants": [
+        "On prime cofactors d≥31, the stationary comparisons needed below H join A_a to D_b with a+b equal to 1 or 0 modulo d. The underlying graph is a subgraph of a path.",
+        "The supremum of X for this profile tends to H as the allowed errors tend to zero. Sampling all translates and all real offsets up to a fixed radius cannot be uniformly sufficient."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 60D blueprint.md Steps 17–27."
+    }
+  ],
+  "counterexamples": []
+}

@@ -1,0 +1,41 @@
+{
+  "wave_id": "wave61f",
+  "source_origin": "manthedan/lonely-runner@5868b12b94684459cc45cbe6de132f3d5ace82b6",
+  "claim_ids": [
+    "THM_W41B_LINEAR",
+    "THM_W41B_HEIGHT",
+    "THM_W41B_TRIPLES",
+    "THM_W41B_SIEVE",
+    "BARRIER_W41B_MOMENTS",
+    "THM_W41B_ENERGY",
+    "THM_W45D_SPARSE",
+    "THM_W42B_UNIFORM",
+    "THM_W42B_DENSE",
+    "THM_W42B_COVER",
+    "THM_W42B_PRODUCT",
+    "BARRIER_W42B_GRID",
+    "THM_W41D_VOID",
+    "THM_W41D_EXCESS",
+    "THM_W41D_DIL_BOUND",
+    "THM_W32A_FIRST",
+    "THM_W32A_STRIP",
+    "THM_W32A_SPLIT",
+    "THM_W32A_BAND",
+    "THM_W32A_JITTER",
+    "BARRIER_W32A_MOMENTS",
+    "THM_W23B_MU_STAR_GT_3Q",
+    "THM_W29B_CE_EXACT_FORM",
+    "THM_W37A_CUBIC",
+    "THM_W37A_SHORT_TRIPLES",
+    "THM_W37A_QUADRATIC_FAMILY",
+    "THM_VOLUME_ANCHOR",
+    "THM_DISPLACEMENT"
+  ],
+  "files": {
+    "blueprint.md": "fcf4a36ec4d48f7461b8a446803301d09f24e4711cf711bfb38317afbbaa1809",
+    "delta_claims.jsonl": "1880de0bd9a5280c9b73ed44f196d5a0eafd8674b326b8d5f2c3d4a20ebaf21c",
+    "delta_objects.yaml": "89049671153e3cf97902b173a71f3a0127dc61663ff6343e24e7fe4aa1df8d69",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "7ae458c7e8f59969c79b65072e4e852528f63230b18c2c100b789f31335291a4"
+  }
+}

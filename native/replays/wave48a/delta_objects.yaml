@@ -1,0 +1,27 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W48A_EXCEPTIONAL_PAIRS",
+      "kind": "proto_definition",
+      "symbol": "E1,E2,E3,E4",
+      "definition": "q=k+1 even, speeds named by residues modulo q, two displaced runners u,w with starts a,b, x~c meaning ||x-c||<1/q, signs s,r,h,g in {1,-1}. E1 (4|q): u=q/2, w=+-q/4, a~1/2, b~1/2. E2 (4|q): u=q/4, w=3q/4, a~s/4, b~s/4. E3 (6|q): u=q/6, w=5q/6, a~s/6, b~s/6. E4 (6|q): u=hq/3, w=gq/6, a~rh/3, b~-rg/6.",
+      "invariants": [
+        "These are exactly the data, up to exchanging u and w, for which every time r/q fails.",
+        "Empty iff q=2 or 10 mod 12."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 48A blueprint section 2"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W48A_GRID_BLOCKED_K7",
+      "kind": "finite_family",
+      "definition": "V=[7] with runners 2 and 4 started at 1/2 and the others at 0, or any lift of these residues modulo 8.",
+      "properties": [
+        "Every time r/8 has a runner at the origin.",
+        "On [7] the time 25/48 is lonely at level 1/8, so this is a counterexample to the grid method and not to the bound."
+      ]
+    }
+  ]
+}

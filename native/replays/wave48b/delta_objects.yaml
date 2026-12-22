@@ -1,0 +1,27 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W48B_WINDOW",
+      "kind": "proto_definition",
+      "symbol": "X_q(c)",
+      "definition": "For a set S modulo M, count j from 1 through floor(M/q) with c+jq in S modulo M.",
+      "invariants": [
+        "X_q(c)=0 certifies L>1/k at 1/q for the lift of S-c when 2<=q<k.",
+        "The empty-window indicator changes at at most 2k cuts under shift by q."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 48B blueprint.md §6"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W48B_RECIPROCALS",
+      "kind": "finite_family",
+      "definition": "Singer {6,8,9,14,26,30} mod 31, Bose {2,11,15,16,18} mod 24, Ruzsa {3,14,16,17} mod 20.",
+      "properties": [
+        "Each has L>1/k but no reciprocal witness with 2<=q<k.",
+        "Counts of cuts failing all those tests are 18 of 31, 18 of 24 and 15 of 20 respectively."
+      ]
+    }
+  ]
+}

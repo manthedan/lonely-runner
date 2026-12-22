@@ -4252,6 +4252,30 @@
         "Uses the actual sampling fraction."
       ],
       "source": "Wave 46C blueprint.md THM_W46C_WINDOW (audited Wave 46D: native/replays/wave46d/blueprint.md Section 4)"
+    },
+    {
+      "id": "OBJ_W48A_EXCEPTIONAL_PAIRS",
+      "kind": "proto_definition",
+      "symbol": "E1,E2,E3,E4",
+      "definition": "q=k+1 even, V a complete set of nonzero residues modulo q with each speed named by its residue, all starts zero except two designated distinct runners u,w with starts a,b, x~c meaning ||x-c||<1/q, signs s,r,h,g in {1,-1}. E1 (4|q): u=q/2, w=+-q/4, a~1/2, b~1/2. E2 (4|q): u=q/4, w=3q/4, a~s/4, b~s/4. E3 (6|q): u=q/6, w=5q/6, a~s/6, b~s/6. E4 (6|q): u=hq/3, w=gq/6, a~rh/3, b~-rg/6.",
+      "invariants": [
+        "These are exactly the data, up to exchanging u and w, for which every time r/q fails.",
+        "Empty iff q=2 or 10 mod 12."
+      ],
+      "status": "audited",
+      "source": "Wave 48A blueprint section 2 | Wave 49A Steps 4-5. Includes q=4 and excludes any extra stationary residues or repeated representatives."
+    },
+    {
+      "id": "OBJ_W48B_WINDOW",
+      "kind": "proto_definition",
+      "symbol": "X_q(c)",
+      "definition": "For a set S modulo M, count j from 1 through floor(M/q) with c+jq in S modulo M.",
+      "invariants": [
+        "X_q(c)=0 certifies L>1/k at 1/q for the lift of S-c when 2<=q<k.",
+        "The empty-window indicator changes at at most 2k cuts under shift by q."
+      ],
+      "status": "audited",
+      "source": "Wave 48B blueprint.md §6; Wave 49B audit blueprint.md section 6"
     }
   ],
   "counterexamples": [
@@ -6280,6 +6304,69 @@
       "definition": "V={1,3}, positive even a.",
       "properties": [
         "All translated speeds odd so L(a+V)=1/2 identically; odd shifts a>=3 drop to L(a+V)=1/2-1/(2a+4)."
+      ]
+    },
+    {
+      "id": "EX_W48A_GRID_BLOCKED_K7",
+      "kind": "family",
+      "definition": "V=[7] with runners 2 and 4 started at 1/2 and the others at 0, or any lift of these residues modulo 8.",
+      "properties": [
+        "Every time r/8 has a runner at the origin.",
+        "On [7] the time 25/48 is lonely at level 1/8, so this is a counterexample to the grid method and not to the bound."
+      ]
+    },
+    {
+      "id": "EX_W49A_UNIFORM_E3",
+      "kind": "family",
+      "definition": "Wave 49A Step 5. Any full system of nonzero residues modulo 6, starts 1/4 at residues 1 and 5, zero elsewhere.",
+      "properties": [
+        "E3 blocks all r/6.",
+        "The same time 1/12 clears 1/6 for every lift. This refutes a universal requirement of lift-dependent times."
+      ]
+    },
+    {
+      "id": "EX_W49A_SHIFTED_R",
+      "kind": "finite_tuple",
+      "definition": "Wave 49A Step 6. V=[7], starts 2/5 at 4 and 1/2 at 6, all others zero, s=6.",
+      "properties": [
+        "The shifted distance of 4 at 1/6 is 1/15, below 1/8 and 1/s.",
+        "The unshifted bound in (R) remains valid. At -1/6 the shifted distance of 4 is 4/15 and all runners clear 1/8."
+      ]
+    },
+    {
+      "id": "EX_W49A_SPREAD_SIGN",
+      "kind": "finite_set",
+      "definition": "Wave 49A Step 7. V={19,...,35} with 21,24 replaced by 57,42. Starts 1/6 at 57 and 33, zero elsewhere.",
+      "properties": [
+        "E3 at q=18 with z=27 and max V=3 min V.",
+        "At 1/3-1/486 the distance of 57 is 4/81<1/18. At 1/3+1/486 every runner clears 1/18."
+      ]
+    },
+    {
+      "id": "EX_W48B_RECIPROCALS",
+      "kind": "finite_family",
+      "definition": "Singer {6,8,9,14,26,30} mod 31, Bose {2,11,15,16,18} mod 24, Ruzsa {3,14,16,17} mod 20.",
+      "properties": [
+        "Each has L>1/k but no reciprocal witness with 2<=q<k.",
+        "Counts of cuts failing all those tests are 18 of 31, 18 of 24 and 15 of 20 respectively."
+      ]
+    },
+    {
+      "id": "EX_W49B_SHIFTED_TIME",
+      "kind": "finite_family",
+      "definition": "N=4 with speeds {2,4,9}, M=9 and {1,4,6}, M=6, each missing only class 3 modulo 4.",
+      "properties": [
+        "The first violates only 2v_0>M and the second only v_(2r)<v_0 in THM_W48B_RESIDUES.",
+        "The time stated there, 91/288 and 61/192 respectively, has clearance below 1/4. Both sets still have L>1/4, so LRC is not affected."
+      ]
+    },
+    {
+      "id": "EX_W49B_DOUBLE_DIFFERENCE",
+      "kind": "finite_set",
+      "definition": "The ordinary Sidon set {1,2,5,7} in [1,7].",
+      "properties": [
+        "All twelve directed integer differences are distinct, but modulo 7 some directed difference occurs twice.",
+        "For q=2 the starts 5 and 7 both have gap length one, so the bound of two starts per gap length in THM_W48B_CUTS is attained."
       ]
     }
   ]

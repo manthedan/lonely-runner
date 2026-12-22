@@ -1,0 +1,45 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W48B_WINDOW",
+      "kind": "proto_definition",
+      "symbol": "X_q(c)",
+      "definition": "For a set S modulo M, count j from 1 through floor(M/q) with c+jq in S modulo M.",
+      "invariants": [
+        "X_q(c)=0 certifies L>1/k at 1/q for the lift of S-c when 2<=q<k.",
+        "The empty-window indicator changes at at most 2k cuts under shift by q."
+      ],
+      "status": "audited",
+      "source": "Wave 48B blueprint.md §6; Wave 49B audit blueprint.md section 6"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W48B_RECIPROCALS",
+      "kind": "finite_family",
+      "definition": "Singer {6,8,9,14,26,30} mod 31, Bose {2,11,15,16,18} mod 24, Ruzsa {3,14,16,17} mod 20.",
+      "properties": [
+        "Each has L>1/k but no reciprocal witness with 2<=q<k.",
+        "Counts of cuts failing all those tests are 18 of 31, 18 of 24 and 15 of 20 respectively."
+      ]
+    },
+    {
+      "id": "EX_W49B_SHIFTED_TIME",
+      "kind": "finite_family",
+      "definition": "N=4 with speeds {2,4,9}, M=9 and {1,4,6}, M=6, each missing only class 3 modulo 4.",
+      "properties": [
+        "The first violates only 2v_0>M and the second only v_(2r)<v_0 in THM_W48B_RESIDUES.",
+        "The time stated there, 91/288 and 61/192 respectively, has clearance below 1/4. Both sets still have L>1/4, so LRC is not affected."
+      ]
+    },
+    {
+      "id": "EX_W49B_DOUBLE_DIFFERENCE",
+      "kind": "finite_set",
+      "definition": "The ordinary Sidon set {1,2,5,7} in [1,7].",
+      "properties": [
+        "All twelve directed integer differences are distinct, but modulo 7 some directed difference occurs twice.",
+        "For q=2 the starts 5 and 7 both have gap length one, so the bound of two starts per gap length in THM_W48B_CUTS is attained."
+      ]
+    }
+  ]
+}

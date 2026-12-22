@@ -1,0 +1,21 @@
+{
+  "wave_id": "wave48a",
+  "source_origin": "manthedan/lonely-runner@f0b26af777c6ecf874c8c5b620e8175220c8ca49",
+  "claim_ids": [
+    "THM_W48A_HALF_CONSECUTIVE",
+    "THM_W48A_HALF_PLUS_ONE",
+    "THM_W48A_EVEN_RESIDUE_TWO",
+    "BARRIER_W48A_GRID_TIMES",
+    "THM_W48A_CONSECUTIVE_TWO",
+    "THM_W48A_SPREAD_TWO",
+    "THM_W48A_HALF_CLASSES",
+    "OPEN_W48A_EXCEPTIONAL_LIFTS"
+  ],
+  "files": {
+    "blueprint.md": "3da8e329012c1d1e9b0989ef424f57a7196192f81d378cccacdb41b79059a96b",
+    "delta_claims.jsonl": "7a0bd08482fb5b023fb85499ecc6539a89328fba9de402093d8ac842d15dd8de",
+    "delta_objects.yaml": "347e5e03f5fe412c97ec171d7d21c776c9f78058c7c05e5572ab885bb0d7d6f5",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "6ee64345eb1218496178902e5ed566fc7bdeb5a29879a54b229ae6e2b50b1e86"
+  }
+}

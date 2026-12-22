@@ -1,0 +1,28 @@
+{
+  "wave_id": "wave49b",
+  "base_commit": "f0b26af777c6ecf874c8c5b620e8175220c8ca49",
+  "claim_ids": [
+    "THM_W48B_WALK",
+    "THM_W48B_RELATIONS",
+    "THM_W48B_AVOID",
+    "THM_W48B_SUMSET",
+    "THM_W48B_RESIDUES",
+    "THM_W48B_CUTS",
+    "BARRIER_W48B_TRIPLES",
+    "BARRIER_W48B_RECIPROCALS",
+    "OPEN_W48B_PRESCRIBED"
+  ],
+  "object_ids": [
+    "OBJ_W48B_WINDOW",
+    "EX_W48B_RECIPROCALS",
+    "EX_W49B_SHIFTED_TIME",
+    "EX_W49B_DOUBLE_DIFFERENCE"
+  ],
+  "files": {
+    "blueprint.md": "d79a2a44316986c46edb922cc4c6efccfc3e7589adb9dd57bfc2bc982ddc5cf8",
+    "delta_claims.jsonl": "c633e44afa621e84af54b5da7d62fe30ce4023ba1540c1d871512cf6b637231e",
+    "delta_objects.yaml": "1b06dc0433f29e6b32a56596fd777d57c7c93b65d018116138e912d554584e31",
+    "reproduce.sh": "70ba15c9e9f6db2024dee65cc06a05be00500473961a9ba5a9aa6f6b4860e461",
+    "verify.py": "29dce9f21a39f0c6e92fb0e302f7727404a9b8d6b18229b04505ee9b03f4edb8"
+  }
+}

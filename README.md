@@ -16,7 +16,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 - [`STATE.md`](STATE.md) — Honest <=5-page state of the project (Lean checks, transitive dependency caveats, and literature baselines).
 - [`native/Lean-claims.md`](native/Lean-claims.md) & [`native/reproduce_all.py`](native/reproduce_all.py) — Full 21-package Lean verification map and single master reproducibility runner (`--fast`, `--manifests-only`, `--wave`, `--from-scratch`).
-- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory of all rescued Lever 1 proofs, SHA256 manifests, and exact verifiers (99 folders through `wave46d/`).
+- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 103 folders through `wave49b/`.
 - [`native/PROTOCOL.md`](native/PROTOCOL.md) — Research workflow, review criteria and extended test instructions.
 - [`native/objects.yaml`](native/objects.yaml) — Canonical mathematical objects, new proto-definitions, and killer counterexamples (JSON-compatible YAML).
 - [`native/claims.jsonl`](native/claims.jsonl) — Machine-readable Implication & Obstruction DAG.
@@ -77,7 +77,7 @@ The baseline 2% Lean 4.34.0 verification guide remains in [`CATALOG.md`](CATALOG
 
 These AI-assisted papers await independent human review. `AUDITED` denotes an AI cross-audit. The finite checks leave the asymptotic proofs for human refereeing.
 
-Palomar has registered gain55 as [PALOMAR-2026-12-21-000093](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000093&version=1) alongside rank-three (`PALOMAR-2026-12-19-000264`). Uniform-count is in automated review.
+Palomar has registered gain55 as [PALOMAR-2026-12-21-000093](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000093&version=1) alongside rank-three (`PALOMAR-2026-12-19-000264`). `defect-shifts` was submitted to Palomar (`a8muobu1oo4l`). `uniform-count` passed mechanical verification and automated review with zero blocking issues.
 
 ## Credit and License
 

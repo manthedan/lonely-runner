@@ -5,7 +5,8 @@ Enforces:
   1. README.md stays <= 160 lines (executive dashboard; historical table lives in CATALOG.md).
   2. No unauthorized new top-level directories beyond legacy_dirs.txt + approved root dirs.
   3. native/claims.jsonl + native/objects.yaml pass DAG validation (0 dangling edges, 0 cycles).
-  4. native/oracle.py passes all exact-arithmetic adversarial checks.
+  4. Every script in native/replays passes the exact-arithmetic AST check.
+  5. native/oracle.py passes all exact-arithmetic adversarial checks.
 """
 import hashlib
 import json
@@ -164,6 +165,7 @@ def main():
     readme_lines = check_readme(errors)
     n_dirs = check_top_level_dirs(errors)
     check_subcommand("query_graph.py", ["--validate"], errors)
+    check_subcommand("check_verifier_ast.py", ["--replays"], errors)
     if not errors:
         check_research_layout(errors)
         check_subcommand("generate_indexes.py", ["--check"], errors)

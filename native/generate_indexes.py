@@ -27,7 +27,7 @@ def render(claims):
             lines.append(f"- `{cid}`{label} — {shorten(card['conclusion'], 150, placeholder='…')}")
 
     section("Flagship questions", [c for c in cards if c.get("open_tier") == "flagship"])
-    for status in ("LEAN_VERIFIED", "DOUBLE_AUDITED", "AUDITED"):
+    for status in ("LEAN_VERIFIED", "DOUBLE_AUDITED", "AUDITED", "LITERATURE"):
         section(status, [c for c in cards if c["status"] == status
                          and c.get("lifecycle", "active") == "active"][:3])
     queue = [c for c in cards if c["status"] == "PROVED_UNAUDITED"]

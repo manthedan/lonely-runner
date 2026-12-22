@@ -1,0 +1,15 @@
+{
+  "objects": [],
+  "counterexamples": [
+    {
+      "id": "EX_W51_MEAN_BELOW_32_99",
+      "kind": "finite_set",
+      "definition": "V={1,6,7,10,11,13,16,17,19,23,27,29} (k=12). Wave 51 wave51_integrity/blueprint.md Steps 1-4.",
+      "properties": [
+        "k*L_bar=6409391227/19884636200 < 32/99, by 161693357/178961725800. Smallest k*L_bar found.",
+        "L=4/43 at t=11/43. Caps any universal mean constant, so the mean route gives at most (6409391227/9942318100)/k.",
+        "k*L_bar > 0.26775, so the target of OPEN_W22B_MEAN_FLOOR is not refuted. Minimality among 12-sets was not checked."
+      ]
+    }
+  ]
+}

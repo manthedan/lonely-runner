@@ -1,0 +1,20 @@
+{
+  "wave_id": "wave51_integrity",
+  "base_commit": "1b7a178d13410a979d1fc69bc22875cd33802ce0",
+  "claim_ids": [
+    "FALSE_W51_MEAN_32_99",
+    "BARRIER_W22B_MEAN_ROUTE",
+    "OPEN_W22B_MEAN_FLOOR",
+    "OPEN_W22B_MEAN_WINDOW"
+  ],
+  "object_ids": [
+    "EX_W51_MEAN_BELOW_32_99"
+  ],
+  "files": {
+    "blueprint.md": "2ed8111039d068277e91f50dc6e29bb62c3b993ccd297a99853f48c478faa066",
+    "delta_claims.jsonl": "eeb4067ab07caa11d9fe27f65691ef38719382d65183002eff407dd69437b50b",
+    "delta_objects.yaml": "99f7ce1daf22e928be30a719f0a82c374211bbfedbf0b11bd69206f02d8568ea",
+    "reproduce.sh": "70ba15c9e9f6db2024dee65cc06a05be00500473961a9ba5a9aa6f6b4860e461",
+    "verify.py": "42d50553be231edf379faad20581cc05d798d162c1124b65c531f00c04915488"
+  }
+}

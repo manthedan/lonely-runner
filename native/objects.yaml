@@ -5263,7 +5263,7 @@
       "definition": "{1,3,4,5,7} (k=5). Wave 22B blueprint.md Steps 23, 25, ledger B1.",
       "properties": [
         "L=2/11, L_bar=32/495, k*L_bar=32/99, R=45/16.",
-        "Smallest k*L_bar found. Caps any universal mean constant at 32/99."
+        "Smallest k*L_bar found before Wave 51. EX_W51_MEAN_BELOW_32_99 is smaller."
       ]
     },
     {
@@ -5314,7 +5314,7 @@
       "kind": "finite_set",
       "definition": "{1,5,6,7,8,11,13,19} (k=8), best annealed 8-set for the mean. Wave 22B blueprint_phase2.md Step 21.",
       "properties": [
-        "L=3/25, L_bar=168821/4176900, k*L_bar=337642/1044225 > 32/99. The k=5 record stands."
+        "L=3/25, L_bar=168821/4176900, k*L_bar=337642/1044225 > 32/99."
       ]
     },
     {
@@ -6367,6 +6367,16 @@
       "properties": [
         "All twelve directed integer differences are distinct, but modulo 7 some directed difference occurs twice.",
         "For q=2 the starts 5 and 7 both have gap length one, so the bound of two starts per gap length in THM_W48B_CUTS is attained."
+      ]
+    },
+    {
+      "id": "EX_W51_MEAN_BELOW_32_99",
+      "kind": "finite_set",
+      "definition": "V={1,6,7,10,11,13,16,17,19,23,27,29} (k=12). Wave 51 wave51_integrity/blueprint.md Steps 1-4.",
+      "properties": [
+        "k*L_bar=6409391227/19884636200 < 32/99, by 161693357/178961725800. Smallest k*L_bar found.",
+        "L=4/43 at t=11/43. Caps any universal mean constant, so the mean route gives at most (6409391227/9942318100)/k.",
+        "k*L_bar > 0.26775, so the target of OPEN_W22B_MEAN_FLOOR is not refuted. Minimality among 12-sets was not checked."
       ]
     }
   ]

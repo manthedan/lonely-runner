@@ -13,7 +13,7 @@ DIR = pathlib.Path(__file__).resolve().parent
 
 CLAIM_STATUSES = {
     "theorem": {"LEAN_VERIFIED", "DRAFT_REPLAYED", "DRAFT_MAIN_REPO",
-                "AUDITED", "DOUBLE_AUDITED", "PROVED_UNAUDITED"},
+                "AUDITED", "DOUBLE_AUDITED", "PROVED_UNAUDITED", "LITERATURE"},
     "barrier": {"AUDITED", "DOUBLE_AUDITED", "PROVED_UNAUDITED"},
     "falsified": {"FALSIFIED"},
     "open_bridge": {"OPEN"},
@@ -25,6 +25,34 @@ OBJECT_STATUSES = {
 }
 EXAMPLE_KINDS = {"finite_set", "finite_tuple", "finite_family", "family",
                  "point_process", "profinite_function"}
+
+# LITERATURE needs a bibliographic reference, either "(year), first-last page" or a DOI.
+# A preprint link alone is not one. Internal drafts, waves and replays never qualify.
+PUBLISHED_REF = re.compile(r"\((?:1[6-9]|20)\d\d\),? (?:no\. ?\d+, )?(?:pp\. ?)?\d+[-\u2013]\d+"
+                           r"|\bdoi(?:\.org/|: ?)10\.\d{4,}/\S")
+INTERNAL_REF = re.compile(r"(?<![\w/])(?:native|archive|breakthroughs|gain55-preprint|odd-cubes|paper)/"
+                          r"|\b[\w-]+\.(?:md|py|sh|lean|jsonl)\b|\bREADME\b|\bWave ?\d|\bblueprint"
+                          r"|\blonely-runner\b", re.I)
+
+# Dependency cues in a card's source. A cue governs the claim IDs after it, up to the
+# next cue, a semicolon, "|" or sentence end. A parenthesis inherits the cue and
+# restores it on closing. File names and URLs never count as citations.
+_USES = (r"(?:\b(?:re)?us(?:es?|ing)|\bassum(?:es?|ing)|\bdepend(?:s|ing|ent)?[ _]on"
+         r"|\brest(?:s|ing)?\ on|\brel(?:y|ies|ying)\ on|\bvia)\b")
+SOURCE_TOKEN = re.compile(rf"""
+    (?P<path>https?://\S+|(?:[\w.-]+/)*[\w.-]+\.(?:md|py|sh|lean|jsonl?|yaml|tex|pdf|out)\b)
+  | (?P<skip>\b(?:not(?!\ only)|never|without|removed|pruned|dropped|spurious)\s+(?:\w+\s+)?{_USES}
+      |\bno\s+(?:longer\s+)?{_USES}
+      |\binterfac(?:es?|ed|ing)\ with\b|\bcontrast(?:s|ed|ing)?\ with\b
+      |\b(?:refin|supersed|replac|compar|improv|generaliz|resolv)(?:es?|ed|ing)\b
+      |\b(?:extend|strengthen|sharpen)(?:s|ed|ing)?\b|\bpartial\b|\binstead\ of\b|\brather\ than\b
+      |\bsee\b|\bcf\b|\b(?:in)?compatible\ with\b|\baudit(?:s|ed)?\ (?=(?-i:[A-Z][A-Z0-9]*_)))
+  | (?P<use>{_USES}(?:\ (?:the|only|now))*(?:\ (?:double-)?audited)?)
+  | (?P<id>\b[A-Za-z][A-Za-z0-9]*_\w+)
+  | (?P<open>\()
+  | (?P<close>\))
+  | (?P<end>[;|]|(?<!\be\.g)(?<!\bi\.e)(?<!\bcf)(?<!\bvs)(?<!\bal)(?<!\bThm)(?<!\bProp)(?<!\bSec)[.!?](?=\s))
+""", re.X | re.I)
 
 
 def unique_mapping(pairs):
@@ -92,6 +120,34 @@ def check_claim(card):
             raise ValueError(f"Invalid evidence path {path!r}")
     if card["status"] not in CLAIM_STATUSES.get(card["kind"], set()):
         raise ValueError(f"{card['id']}: invalid kind/status")
+    if card["status"] == "LITERATURE":
+        if card.get("novelty") != "literature":
+            raise ValueError("LITERATURE requires novelty=literature")
+        if card["depends_on"] or card.get("evidence_paths"):
+            raise ValueError("LITERATURE is an external input, with no depends_on or evidence_paths")
+        if INTERNAL_REF.search(card["source"] + " " + card.get("citation", "")):
+            raise ValueError("LITERATURE cannot cite an internal draft or replay")
+        if not PUBLISHED_REF.search(card.get("citation", "")):
+            raise ValueError("LITERATURE citation needs a published reference: "
+                             "journal volume (year), pages, or a DOI")
+
+
+def source_dependencies(card, claims):
+    """Claim IDs that the source text says the proof uses, in order of appearance."""
+    found, governed, outer = [], False, []
+    for match in SOURCE_TOKEN.finditer(card["source"]):
+        kind = match.lastgroup
+        if kind == "id":
+            cid = match.group()
+            if governed and cid in claims and cid != card["id"] and cid not in found:
+                found.append(cid)
+        elif kind == "open":
+            outer.append(governed)
+        elif kind == "close":
+            governed = outer.pop() if outer else False
+        elif kind != "path":
+            governed = kind == "use"
+    return found
 
 
 def load_claims():
@@ -157,6 +213,9 @@ def validate(claims, obj_ids):
         for dep in c.get("depends_on", []):
             if dep not in claims:
                 errors.append(f"{cid}: dangling depends_on '{dep}'")
+        for dep in source_dependencies(c, claims):
+            if dep not in c["depends_on"]:
+                errors.append(f"{cid}: source says the proof uses {dep}, missing from depends_on")
         for killer in c.get("killed_by", []):
             if killer not in obj_ids and killer not in claims:
                 errors.append(f"{cid}: dangling killed_by '{killer}'")
@@ -171,7 +230,8 @@ def validate(claims, obj_ids):
     return errors
 
 
-VERIFIED = {"LEAN_VERIFIED", "DOUBLE_AUDITED", "AUDITED"}
+# LITERATURE is a published external theorem. The repository cites it and did not audit it.
+VERIFIED = {"LEAN_VERIFIED", "DOUBLE_AUDITED", "AUDITED", "LITERATURE"}
 
 
 def compute_transitive_assurance(claims):

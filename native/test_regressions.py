@@ -16,6 +16,7 @@ from fractions import Fraction
 from unittest.mock import patch
 
 import check_state_sync
+import check_verifier_ast
 import oracle
 import query_graph
 import reproduce_all
@@ -82,6 +83,78 @@ class Regressions(unittest.TestCase):
             broken = dict(card, **{field: "MISSING"}, depends_on=[], killed_by=[])
             self.assertTrue(query_graph.validate({card["id"]: broken}, set()))
 
+    def test_source_dependencies(self):
+        base = dict(next(iter(query_graph.load_claims().values())), killed_by=[], depends_on=[])
+        base.pop("superseded_by", None)
+        base.pop("parent_wall", None)
+        others = {i: dict(base, id=i, source="Self-contained.") for i in ("THM_A", "THM_B", "LEM_C")}
+
+        def errors(source, deps=()):
+            card = dict(base, id="THM_X", source=source, depends_on=list(deps))
+            return query_graph.validate(dict(others, THM_X=card), set())
+
+        for source, cited in [
+            ("x.md Theorem 1 (interfaces with THM_B and LEM_C verified; uses THM_A).", ["THM_A"]),
+            ("Uses THM_A, Conditioning.lean, THM_B, and Smith 2024 Thm 2.", ["THM_A", "THM_B"]),
+            ("Step 5 reuses the proof of THM_A.", ["THM_A"]),
+            ("Bound assuming THM_A/THM_B.", ["THM_A", "THM_B"]),
+            ("This depends on THM_A and rests on LEM_C.", ["THM_A", "LEM_C"]),
+            ("Repair via THM_A (audited Wave 9; see THM_B), LEM_C.", ["THM_A", "LEM_C"]),
+            ("Using the audited THM_A, e.g. THM_B.", ["THM_A", "THM_B"]),
+            ("Not only uses THM_A.", ["THM_A"]),
+            ("THM_X relies on THM_A | Wave 9 audited THM_B.", ["THM_A"]),
+        ]:
+            with self.subTest(source=source):
+                found = errors(source)
+                self.assertEqual(len(found), len(cited), found)
+                for cid, error in zip(cited, found):
+                    self.assertIn(f"THM_X: source says the proof uses {cid},", error)
+                self.assertEqual(errors(source, cited), [])
+        for source in [
+            "Interface with THM_A Step 6 verified.", "Uses only Fourier series; interfaces with THM_A.",
+            "Refines THM_A.", "Supersedes THM_A.", "Contrasts with THM_A.", "Audited THM_A.",
+            "Uses Fejer kernels, replaces THM_A.", "Uses Bessel (see THM_A).", "Extends THM_A.",
+            "Removed spurious depends_on THM_A.", "No longer uses THM_A.", "Proved without using THM_A.",
+            "native/blueprints/THM_A.md via native/blueprints/THM_B.md Step 2.", "Uses THM_UNKNOWN and THM_X.",
+            "Uses compactness. THM_A gives a corollary.",
+        ]:
+            with self.subTest(source=source):
+                self.assertEqual(errors(source), [])
+
+        # Dropping an edge that a live source states must fail validation.
+        claims, objects = query_graph.load_claims(), query_graph.load_object_ids()
+        cid = "THM_POLYNOMIAL_HEIGHT_MAJORITY"
+        for dep in ("THM_SHORT_SPAN_INPUT", "THM_TORUS_THIN", "THM_DISPLACEMENT"):
+            deps = [d for d in claims[cid]["depends_on"] if d != dep]
+            found = query_graph.validate(dict(claims, **{cid: dict(claims[cid], depends_on=deps)}), objects)
+            self.assertEqual(found, [f"{cid}: source says the proof uses {dep}, missing from depends_on"])
+
+    def test_literature(self):
+        claims = query_graph.load_claims()
+        card = claims["INPUT_SZEMEREDI"]
+        query_graph.check_claim(card)
+        self.assertEqual([i for i, c in claims.items() if c["status"] == "LITERATURE"], ["INPUT_SZEMEREDI"])
+        reference = card["citation"]
+        for change in [
+            {"novelty": "new"}, {"depends_on": ["THM_GAIN55"]}, {"evidence_paths": ["STATE.md"]},
+            {"kind": "barrier"}, {"citation": "https://arxiv.org/pdf/2604.23906#page=2"},
+            {"citation": "Some preprint (2026), Theorem 1.3"}, {"source": "fixed-height/README.md Theorem 2"},
+            {"source": "native/blueprints/x"}, {"source": f"Wave 9 audit. {reference}"},
+            {"citation": f"{reference}, archive/legacy/grid-span"},
+        ]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                query_graph.check_claim(dict(card, **change))
+        for missing in ("novelty", "citation"):
+            with self.assertRaises(ValueError):
+                query_graph.check_claim({k: v for k, v in card.items() if k != missing})
+        query_graph.check_claim(dict(card, citation="A. Author, Title, https://doi.org/10.1000/xyz123"))
+        # A preprint input stays a blocker, and a literature input does not.
+        user = dict(card, id="THM_X", status="AUDITED", depends_on=["INPUT_SZEMEREDI"])
+        cards = {"INPUT_SZEMEREDI": card, "THM_X": user}
+        self.assertEqual(query_graph.compute_transitive_assurance(cards)["THM_X"], ("unconditional", []))
+        cards["INPUT_SZEMEREDI"] = dict(card, status="PROVED_UNAUDITED")
+        self.assertEqual(query_graph.compute_transitive_assurance(cards)["THM_X"][0], "conditional")
+
     def test_objects_json(self):
         import yaml
         raw = (query_graph.DIR / "objects.yaml").read_text(encoding="utf-8")
@@ -102,6 +175,52 @@ class Regressions(unittest.TestCase):
             self.assertNotEqual(proc.returncode, 0)
             for line in range(1, 6):
                 self.assertIn(f"{path}:{line}:", proc.stdout)
+
+    def test_ast_division(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            def reasons(code, strict=False, wave="wave50a"):
+                target = Path(tmp) / wave / "verify.py"
+                target.parent.mkdir(exist_ok=True)
+                target.write_text("from fractions import Fraction as F\n" + code)
+                return [reason for _, reason in check_verifier_ast.violations(target, strict)]
+
+            for code in ["1 / 2", "-1 / 2", "(1 + 2) / 3", "len(x) / 2", "x = 3\nint(x) / len(y)",
+                         "from math import gcd\ngcd(4, 6) / 2", "x.numerator / x.denominator", "2 ** -3",
+                         "import math\nmath.sqrt(2)", "import math as m\nm.log(2)", "from math import exp",
+                         "import math\nf = math.sin", "from math import cos as c", "import math\nmath.pi",
+                         "from math import *", "import oracle\noracle.math.sqrt(2)", "import numpy as np",
+                         "from scipy.optimize import linprog", "import statistics", "from statistics import mean",
+                         "import cmath", "x = 1j"]:
+                with self.subTest(code=code):
+                    self.assertEqual(len(reasons(code)), 1, reasons(code))
+            for code in ["F(1, 2) / F(3, 4)", "F(1, 2) / 3", "3 / F(1, 2)", "x = F(1)\ny = x / 2\nz = y / x",
+                         "def f(x: F, n) -> F:\n    return x / n\nf(F(1), 2) / 3", "x = F(1)\nx /= 2\nx / 5",
+                         "7 // 2", "2 ** 3", "import math\nmath.isqrt(9) + math.gcd(4, 6) + math.comb(4, 2)",
+                         "from pathlib import Path\nPath('a') / 'b'"]:
+                with self.subTest(code=code):
+                    self.assertEqual(reasons(code), [])
+                    self.assertEqual(reasons(code, strict=True), [])
+            # Unknown operands pass in old replays and fail in strict ones.
+            for code in ["a / b", "x = g()\nx / 2", "x = F(1)\nx = g()\nx / 2", "for x in y:\n    x / 2",
+                         "x = 3\nx /= 2", "def f(x):\n    return x / 2\nx = F(1)"]:
+                with self.subTest(code=code):
+                    self.assertEqual(reasons(code), [])
+                    self.assertEqual(len(reasons(code, strict=True)), 1)
+                    self.assertEqual(len(reasons(code, wave="wave51x")), 1)
+
+    def test_ast_replays(self):
+        cmd = [sys.executable, "-OB", str(query_graph.DIR / "check_verifier_ast.py"), "--replays"]
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("AST PASS:", proc.stdout)
+        # Each exemption is still needed, and only the three original rules have any.
+        checker = check_verifier_ast
+        self.assertEqual(set(checker.LEGACY), {checker.ASSERT, checker.FLOAT_LITERAL, checker.FLOAT_CALL})
+        for reason, entries in checker.LEGACY.items():
+            for entry in entries:
+                target = checker.REPLAYS / entry
+                files = target.rglob("*.py") if target.is_dir() else [target]
+                self.assertTrue(any(r == reason for f in files for _, r in checker.violations(f)), entry)
 
     def test_corrupted_dual(self):
         verify = oracle.verify_lp_dual_exact

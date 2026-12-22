@@ -20,7 +20,8 @@ python3 oracle.py
    `native/replays/<wave>/` in the same PR as the cards. No card-only pushes.
    List supporting repository-relative files in `evidence_paths`. Lint checks each path.
 2. **Transitive assurance.** Run `python3 -OB native/query_graph.py --validate --assurance`.
-   Only a Lean-verified or audited result with verified support throughout is unconditional.
+   Only a Lean-verified or audited result, or a `LITERATURE` input, with verified support
+   throughout is unconditional.
    Report a conditional result with its shortest blocking path. An unverified card
    can itself be the blocker. A falsified dependency at any depth invalidates the
    result and blocks publication. Historical conditional results remain queryable.
@@ -28,6 +29,8 @@ python3 oracle.py
 3. **Verbatim cards.** Copy exact card IDs and lemma statements into briefs,
    including hypotheses. Never paraphrase a lemma. Use `parent_wall` for triage
    and `depends_on` only for proof dependencies. Cite literature and replays.
+   List every proof dependency, including drafts and unaudited cards. Never leave one
+   out to avoid a blocker.
 4. **Audit first.** Allow at most two active unaudited results per wall. At the limit,
    stop adding results and obtain independent review. Review the queue within 24 hours
    of submission. At expiry pause new work on that wall until the overdue item is
@@ -37,6 +40,11 @@ python3 oracle.py
    fallback and regression comparison use PyYAML. Run the following from the repository
    root, substituting the actual wave directory. Use explicit exceptions for failed
    checks because optimized Python drops assertions. Avoid binary floats and dynamic code.
+   The AST check rejects `int / int`, `math` names that return floats (`sqrt`, `log`,
+   `exp`, `sin`, `cos`, `pi` and others), `statistics`, `cmath`, `numpy` and `scipy`.
+   From Wave 51 on, each `/` also needs a visible `Fraction` operand: write
+   `Fraction(a, b)` or annotate the name. Lint runs it on every replay script, and the
+   `LEGACY` table in the checker lists the exempt older files.
 
 ```bash
 python3 -OB native/check_verifier_ast.py native/replays/<wave>/verify.py
@@ -86,5 +94,9 @@ card changes. Lint runs the generator in `--check` mode.
 ## Card conventions
 
 Use the fields and kind/status pairs enforced by `query_graph.py`. Every object requires a source. Every claim requires both reference lists. An empty `killed_by` means no separate witness card is registered. Use `depends_on` for supporting claims and record motivation in the source or hypotheses.
+
+Validation reads each `source`. After `uses`, `using`, `reuses`, `assuming`, `depends on`, `rests on`, `relies on` or `via`, every claim ID up to the next semicolon, sentence end or closing parenthesis must be in `depends_on`. Words such as `interfaces with`, `refines`, `extends`, `supersedes`, `replaces`, `contrasts with`, `compared`, `audited` before an ID, and `see` end that list, and so does a negated form such as `no longer uses`. Separate a new topic with a semicolon.
+
+Use status `LITERATURE` only for a published, peer-reviewed theorem from outside the project. The card needs `novelty: literature`, a `citation` with journal, year and pages or a DOI, an empty `depends_on`, and no internal file or wave in its source. Validation checks this form. A reviewer confirms that the publication exists and states the card's conclusion. A preprint stays `PROVED_UNAUDITED`, and a draft in this repository is never `LITERATURE`.
 
 The linter checks that breakthrough subdirectories use a theorem card ID. Reviewers verify which open bridge the theorem closes. For the extended regression tests install `markdown-it-py==3.0.0` alongside PyYAML and run `python3 -OB native/test_regressions.py`.

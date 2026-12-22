@@ -1,0 +1,40 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W58A_CHAINS",
+      "kind": "proto_definition",
+      "symbol": "U, W₀",
+      "definition": "For l=1/320≤b≤H=1/300 and L=(1−H)/3+l, price the pure doubling edges separately on even labels through 2bn and multiples of four in (2Hn,Ln). The first block has price one through bn and single-reflection bin prices thereafter. The second assigns equal two-reflection bin prices to both endpoints of each Step 6 pair, zero otherwise. Use Steps 4–8 for threshold, law and rounding.",
+      "invariants": [
+        "Choosing either endpoint leaves the same divisibility law for the two reflections given the prime divisors of the lower endpoint.",
+        "A disjoint matching and a cover attain the same limiting weight in each block.",
+        "Only the real interval positions and the low selection bits enter the choice before sampling a free denominator."
+      ],
+      "status": "audited",
+      "source": "Wave 58A blueprint.md Steps 3–9 and verify.py contact | Wave 59A companion audit."
+    },
+    {
+      "id": "OBJ_W58A_TRIPLES",
+      "kind": "proto_definition",
+      "symbol": "LINE, STEP",
+      "definition": "At 9/4 with 252 bins of width 1/112, parity index 2i+e and 28 excess variables, impose box, unit mass cap, Step 2 contact, pure, O/M/X, D2 and integrated rows in verify.py rows. LINE uses restrictions to affine lines and subgroup density bounds. STEP uses parity step functions with pointwise cell tests and raw numerical Q/D/L.",
+      "invariants": [
+        "LINE is necessary for arbitrary actual profiles. STEP tests a separate restricted model.",
+        "Relative to NEW the integral distance is (223+Σ(1−2 NEW_i)u_i)/224 on both systems."
+      ],
+      "status": "audited",
+      "source": "Wave 58A blueprint.md Steps 10–16 and verify.py rows | Wave 59A companion audit."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W58A_WINDOW",
+      "kind": "profinite_function",
+      "definition": "Let U mean avoidance of odd primes through 23. Set f=1/2 on (0,2) except on odd marks in (1,2) where f=1/4+3·1_U/4. On (2,2+(C−2)/32) take the indicator of odd U, and zero elsewhere. Wave 58A Steps 17–18.",
+      "properties": [
+        "For 2<C≤9/4 the total mass is less than one. All individual strict frame sum inequalities and the empty-W parity budget hold.",
+        "The Wave 36B cylinder is full and a two-sided near-unit neighborhood exists. This is only a linear survivor."
+      ]
+    }
+  ]
+}

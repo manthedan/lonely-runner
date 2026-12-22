@@ -1,0 +1,44 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W58D_PERSISTENCE",
+      "kind": "proto_definition",
+      "symbol": "I(x)",
+      "definition": "Adjacency of an ordered pair on an inverse displacement branch at distance x in circumference k. Weight each branch by 1/(k² |v_j-v_i|).",
+      "invariants": [
+        "Along a hypothetical sequence with maximum gap at most 2+o(1), the weighted integral of |I(x)-I(b)| on (0,2)^2 tends to zero. Even the maximal missing fraction around a sampled gap vanishes in probability."
+      ],
+      "status": "double_audited",
+      "source": "Wave 58D wave58d/blueprint.md Steps 1–6. | Wave 59D companion audit."
+    },
+    {
+      "id": "OBJ_W58D_COLLISION",
+      "kind": "proto_definition",
+      "symbol": "(U,T,D)",
+      "definition": "In the putative limiting line configuration, the middle line meets its left neighbor at U and right neighbor at T. D is the middle minus left displacement at T after orientation with D>2.",
+      "invariants": [
+        "There is a successor triple with the same T, new distance in (2,D], remaining time multiplied by (D-2)/D and middle velocity increasing by two divided by that new remaining time."
+      ],
+      "status": "double_audited",
+      "source": "Wave 58D wave58d/blueprint.md Steps 8–13. | Wave 59D companion audit."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W58D_UNALIGNED",
+      "kind": "finite_family",
+      "definition": "For N=4,...,12 keep the even speeds through 2N at zero phase except 4 and 8. Replace both by one odd v<4N, v positive, with phase p/(N+1) for 0<=p<=N integral. Use radius 1/(N+1).",
+      "properties": [
+        "Minimum uncovered measures in increasing N are 1/6, 2/15, 142/1155, 157/1680, 1291/19656, 239/5040, 5/88, 7639/161568, 13/264."
+      ]
+    },
+    {
+      "id": "EX_W58D_GRID",
+      "kind": "finite_family",
+      "definition": "Two-by-n grid for n=2,...,6 with all binary half phases. Sample common longitudinal times j/24 and optimize the independent row translations.",
+      "properties": [
+        "Minimum over these phases of the maximum sampled gap times 24 equals 18,12,12,12,12 respectively."
+      ]
+    }
+  ]
+}

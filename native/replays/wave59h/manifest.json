@@ -1,0 +1,43 @@
+{
+  "wave_id": "wave59h",
+  "source_origin": "manthedan/lonely-runner@fd0ab90527d99a827d2cf2e15550015677bc584b",
+  "claim_ids": [
+    "THM_W56A_TAIL",
+    "THM_W56A_FIVE",
+    "THM_W56B_BANDS",
+    "THM_W56B_SHIFTED",
+    "THM_W56E_NO_CROSSING",
+    "THM_W45D_WINDOW",
+    "THM_W45D_PHASE",
+    "THM_W45D_ALL",
+    "THM_W45D_DROP",
+    "THM_W46C_RATIONAL",
+    "THM_W46C_UPPER",
+    "THM_W46C_REGULAR",
+    "THM_W46C_WINDOW",
+    "THM_W44C_PEAK",
+    "THM_W44C_LAPS",
+    "THM_W44C_BOHR",
+    "THM_W44C_ONE",
+    "THM_W44C_SAMPLE",
+    "THM_W44C_TRIPLE",
+    "THM_W42D_FLOOR",
+    "THM_W42D_NET",
+    "THM_W42D_SHIFT",
+    "THM_W42D_PAIR",
+    "THM_W42D_BRIDGE",
+    "THM_W42D_INTERVAL",
+    "THM_W42D_PHASE",
+    "THM_W43C_DELAY",
+    "THM_W43C_WINDOWS",
+    "THM_W43C_MIXED",
+    "BARRIER_W43C_PACK"
+  ],
+  "files": {
+    "blueprint.md": "d73b71b5b0860cb1c7085047078a137a2e5a9979079f2b55e110839f9718a230",
+    "delta_claims.jsonl": "ad62e7ab3d9e37800f70ce1616b6290c3a4733674dddf4643920f5c645d4d418",
+    "delta_objects.yaml": "89049671153e3cf97902b173a71f3a0127dc61663ff6343e24e7fe4aa1df8d69",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "eaab7af2afaf72dcdab9a4a3eb18fe427d5feb5fda27ef3c6a7ba2294182e755"
+  }
+}

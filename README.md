@@ -16,7 +16,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 - [`STATE.md`](STATE.md) — Honest <=5-page state of the project (Lean checks, transitive dependency caveats, and literature baselines).
 - [`native/Lean-claims.md`](native/Lean-claims.md) & [`native/reproduce_all.py`](native/reproduce_all.py) — Full 21-package Lean verification map and single master reproducibility runner (`--fast`, `--manifests-only`, `--wave`, `--from-scratch`).
-- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 141 folders through `wave57f/`.
+- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 155 folders through `wave59h/`.
 - [`native/PROTOCOL.md`](native/PROTOCOL.md) — Research workflow, review criteria and extended test instructions.
 - [`native/objects.yaml`](native/objects.yaml) — Canonical mathematical objects, new proto-definitions, and killer counterexamples (JSON-compatible YAML).
 - [`native/claims.jsonl`](native/claims.jsonl) — Machine-readable Implication & Obstruction DAG.
@@ -26,19 +26,21 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 ## Latest results
 
-[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1015 claims and 619 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
+[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1029 claims and 639 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
 
-The graph includes 561 `AUDITED` and 257 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=778`, `conditional=90`, `conditional_audited=52`, `invalid=0`.
+The graph includes 545 `AUDITED` and 291 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=800`, `conditional=83`, `conditional_audited=48`, `invalid=0`.
+
+**[Waves 58–59](STATE.md#waves-5859)** prove a uniform gap $`\inf_{k\ge3}a_k>1`$ for the free-shift problem and settle all sufficiently large square-order Singer lifts. Seven distinct positive integer speeds with at most one arbitrary start after translation attain clearance at least $`1/8`$.
 
 **[Waves 56–57](STATE.md#waves-5657)** settle the five-speed first-arrival supremum and rule out rank-two crossing below one. After a time translation, five speeds with at most two nonzero starts attain clearance at least $`1/6`$, and six speeds with at most one attain at least $`1/7`$.
 
 **[Waves 54–55](STATE.md#waves-5455)** add 22 AI-audited theorems and barriers. Five speeds attain clearance at least $`1/6`$ for every half start, even with one arbitrary phase change. The [coprime audit](native/replays/wave55g/blueprint.md) clears the remaining local draft inputs to the polynomial-height majority theorem.
 
-**Waves 50 and 56 · Rifford’s first-lap problem.** Let $`S_k`$ be the supremum of the first time all runners reach distance $`1/(k+1)`$ or more from the origin, measured in laps of the slowest runner.
+**Waves 50, 56 and 58 · Rifford’s first-lap problem.** Let $`S_k`$ be the supremum of the first time all runners reach distance $`1/(k+1)`$ or more from the origin, measured in laps of the slowest runner.
 
 - **Four speeds.** The supremum $`S_4=31/45`$ is unattained. The strict bound for real speeds in `THM_W50A_FOUR` resolves `OPEN_W50O_FOURTAIL`.
 - **Five speeds.** The unrestricted supremum $`S_5=95/66`$ is unattained for both real and integer speeds (`THM_W56A_FIVE`).
-- **Six speeds.** Both $`S_6<2^{34695}`$ (`THM_W50A_BOUND`) and $`S_6\le 2^{1320}`$ (`THM_W50A_BOUND_DIRECT`) are unconditional in the graph. The sharper argument uses the published five-speed theorem.
+- **Six speeds.** The supremum $`S_6=55/42`$ is unattained for both real and integer speeds. Three open intervals of fastest-to-slowest ratios permit arrival after $`6/7`$ (`THM_W58C_SIX`).
 - **Nine speeds.** An explicit nine-speed set gives $`S_9\ge 5050/3077`$ (`THM_W50O_LOWER`).
 - **General case.** `THM_W50A_DECIDE` decides finiteness for each fixed $`k\ge 2`$. `THM_W50O_GAP` gives a residue test for earliest possible arrival and an upper bound for separated speeds. Fixed additive perturbations of dilated consecutive speeds eventually arrive in less than one lap (`BARRIER_W50O_CONSECUTIVE`). Growth with $`k`$ remains open.
 

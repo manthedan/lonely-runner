@@ -1,0 +1,28 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W58E_REFLECTION",
+      "kind": "proto_definition",
+      "symbol": "R_b(y)",
+      "definition": "For signed light speeds W, starts in {0,1/2}, odd r and T=rW mod 16, use the reflection R_b(y)=br/64-y for b=1,2. Labels z name closed phase cells [z,z+1]/64 at y. Lift the normalizing odd r so rW₀ ≡ 1 mod 64.",
+      "invariants": [
+        "The reflected labels may be chosen congruent to bT-1-z modulo 16b.",
+        "With first slope 1, R_2 exchanges anchor cells 0 and 1, and R_1 preserves anchor cell 0."
+      ],
+      "status": "audited",
+      "source": "Wave 58E blueprint.md Steps 4-13. | Wave 59E companion audit."
+    },
+    {
+      "id": "OBJ_W58E_GROUPS",
+      "kind": "proto_definition",
+      "symbol": "G(d,z)",
+      "definition": "For q=md and z the least stationary speed divisible by d, discard nonmultiples v with 2v<=(m-1)z. Group remaining stationary nonmultiples by equal residue modulo d into sets of diameter at most z/8. G is the sum of 1/phi(e) over groups of additive order e.",
+      "invariants": [
+        "For m=4 or 6, testing r/d+x/(qz) with r a uniform unit and x uniform in [1,2] independently, the probability of a failure among stationary nonmultiples is at most 9G/10."
+      ],
+      "status": "audited",
+      "source": "Wave 58E blueprint.md Steps 15-17. | Wave 59E companion audit."
+    }
+  ],
+  "counterexamples": []
+}

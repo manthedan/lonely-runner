@@ -1,0 +1,15 @@
+{
+  "wave_id": "wave58c",
+  "source_origin": "manthedan/lonely-runner@0ebe84cef3897f6202ba5f3b340fbb44b3e499e5",
+  "claim_ids": [
+    "THM_W58C_SIX",
+    "BARRIER_W58C_AP"
+  ],
+  "files": {
+    "blueprint.md": "8c1af813dce18c6f58f362f87fe06669d0c19d77291869945d367b87000413f5",
+    "delta_claims.jsonl": "99436013cf8b6956d40fb10a26871fb4b95c25cf7c1e822b54b91f7240afeb75",
+    "delta_objects.yaml": "1041923585c2e658c6b16bc81c9f934b27afc3ecc6876c2168d626758009119a",
+    "reproduce.sh": "c6b67b4d77d5faf5813f020232fd81528db8986fbcc64292b93e19f860087d6d",
+    "verify.py": "ce69aabb9ec31b5abec37b84bfca83cc58a8720948f74819302b48c689499fe9"
+  }
+}

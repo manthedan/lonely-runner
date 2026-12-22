@@ -1,0 +1,18 @@
+{
+  "wave_id": "wave59b",
+  "source_origin": "manthedan/lonely-runner@fd0ab90527d99a827d2cf2e15550015677bc584b",
+  "claim_ids": [
+    "THM_W58B_FLIP",
+    "THM_W58B_SQUARE",
+    "BARRIER_W58B_HEAVY",
+    "THM_W58B_PACKING",
+    "OPEN_W54C_RESIDUAL"
+  ],
+  "files": {
+    "blueprint.md": "b4ef1a1c869512005ac1d27bf69611051ec80c1408275160f75fca4f7aae4e8b",
+    "delta_claims.jsonl": "0d598bb9aa4f120e41732db1053052bbab59d694696bf497b9f2dae39e621756",
+    "delta_objects.yaml": "ad159d469df25dfaf85081003589a78723a87acc2914e0260812925f52c8b889",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "c6f4c25298031ae017cd57abd531e9ded7b4ba8fbfb9c3e0ac16c64923ee7410"
+  }
+}

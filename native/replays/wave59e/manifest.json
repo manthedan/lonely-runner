@@ -1,0 +1,16 @@
+{
+  "wave_id": "wave59e",
+  "source_origin": "manthedan/lonely-runner@fd0ab90527d99a827d2cf2e15550015677bc584b",
+  "claim_ids": [
+    "THM_W58E_ONE_SEVEN",
+    "THM_W58E_GROUPS_DELAY",
+    "OPEN_W39B_DEFECT_NUMBER"
+  ],
+  "files": {
+    "blueprint.md": "177fdf8d1aa9f3f23607dc0f3995676e41184d3fc2cf6d00b36698746f50dc16",
+    "delta_claims.jsonl": "39e7975a19c3a840cb48fcbbb531698efea738d1176b1813902a24e85ff86cb8",
+    "delta_objects.yaml": "f2d867e724cfb04c3a1dd2db37d3dab4299692e29e6adbd7ff0c8a839c15f976",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "4122715f2b7130a7837c4012c8a8182831226f066fe69b9c3c20399e752d5290"
+  }
+}

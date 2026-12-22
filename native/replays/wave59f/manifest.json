@@ -1,0 +1,15 @@
+{
+  "wave_id": "wave59f",
+  "source_origin": "manthedan/lonely-runner@fd0ab90527d99a827d2cf2e15550015677bc584b",
+  "claim_ids": [
+    "THM_W58F_LOCATION",
+    "BARRIER_W58F_CROSSING"
+  ],
+  "files": {
+    "blueprint.md": "9c92171dbc1e1b53b33e5e3f215afe13f694173401b6bd98890b1d9825f12064",
+    "delta_claims.jsonl": "60e08fe97acbb8262ed3cd237374fa3b6452135fab28c3ef3a47e7436dd5e27f",
+    "delta_objects.yaml": "73d08cac8357b97b558e379595e37e28abc89da8693ee85a1e1f8fb0206ce490",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "04a366e2260b1136c308eddede168e0d47b4d9dfd396d1e9afd1e209aff6b905"
+  }
+}

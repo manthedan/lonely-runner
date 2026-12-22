@@ -1,0 +1,20 @@
+{
+  "wave_id": "wave58f",
+  "base_commit": "615abfe8257a909bd9eb093e0aacbc2e3d9f994c",
+  "claim_ids": [
+    "THM_W58F_LOCATION",
+    "BARRIER_W58F_CROSSING"
+  ],
+  "object_ids": [
+    "OBJ_W58F_LOCATION",
+    "OBJ_W58F_CROSSING",
+    "EX_W58F_CIRCLE"
+  ],
+  "files": {
+    "blueprint.md": "11c19168f56ab27cf0a21859dba4a2c6042722eacf87a15acfb31998b3feb386",
+    "delta_claims.jsonl": "e2ab5932c8e2ff4b755ec8ed23357d7458d9111b92b2526a5629e2004db6790d",
+    "delta_objects.yaml": "fe61c50b8ffa0fbafbf1b2de5cb92828fbda3ef5a20a9b811e96b94ca20a3e2f",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "20b675bf84b904de18087530b2e7c183ada16a484308b288aec55533817b1ded"
+  }
+}

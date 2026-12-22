@@ -1,0 +1,15 @@
+{
+  "wave_id": "wave59a",
+  "source_origin": "manthedan/lonely-runner@fd0ab90527d99a827d2cf2e15550015677bc584b",
+  "claim_ids": [
+    "THM_W58A_CONTACT",
+    "BARRIER_W58A_TRIPLES"
+  ],
+  "files": {
+    "blueprint.md": "b44ddd3155648ddaefbec3d006b1eac4e04791486856f27cc70b1e7a20c8ee05",
+    "delta_claims.jsonl": "287f6e129a6caf3cdc5b760757bf7b3611f9a995da6362bbfb21dfde73b1d619",
+    "delta_objects.yaml": "9b4bff84bac51d3ab382d68ade0394aa705765f6a30687685744015e1e652e90",
+    "reproduce.sh": "659c82497791dea336d653855b23e02c6d720b26ae4c6b01d2620046f44ddc94",
+    "verify.py": "7bd7b269887bf49b960fec10df6d2a7281f60f7b03002f9b10ae9f5c0cc54669"
+  }
+}

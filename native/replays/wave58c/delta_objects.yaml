@@ -1,0 +1,48 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W58C_SIGNED_GAPS",
+      "kind": "proto_definition",
+      "symbol": "G(n,m,sign)",
+      "definition": "In the reference speed coordinate at radius 1/7, choose the full good gap immediately to the right or left of center 7nm. After translation and optional reflection each test is [1,6] with faster train phases multiplied by the signed n.",
+      "invariants": [
+        "Three faster trains cannot cover a signed triple at n=1,2,3 for any common positive integer m.",
+        "A common reflection changes all phase signs. Finite center indices impose a common congruence test on each phase and parameter box."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 58C blueprint.md Steps 1-10"
+    },
+    {
+      "id": "OBJ_W58C_GRID_ADJUSTMENT",
+      "kind": "proto_definition",
+      "symbol": "x=m/q",
+      "definition": "At time t=lambda x the faster progression (alpha+j)/lambda occupies a translate of the grid of denominator q. Move x away from the nearest contact by the deficit divided by alpha.",
+      "invariants": [
+        "The change in slowest laps costs at most d when alpha>lambda.",
+        "The adjustment clears the progression if d(1+(k-2)/alpha)<=1/q-d."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 58C blueprint.md Steps 16-20"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W58C_SIX",
+      "kind": "family",
+      "definition": "n(3509,8580,11310,14520,19140,21054)+(0,1,1,1,1,1) for integer n>=1.",
+      "properties": [
+        "The first lonely time at radius 1/7 in slowest laps is at least 50*3509*n/(7*(19140*n+1)).",
+        "The times converge to 55/42 from below."
+      ]
+    },
+    {
+      "id": "EX_W58C_MISSING_TWO",
+      "kind": "family",
+      "definition": "For k>=10 take 1 and all integers from 3 to k+1.",
+      "properties": [
+        "The first arrival in minimum-speed laps is strictly later than k/(2(k+1)).",
+        "The first arrivals tend to 1/2."
+      ]
+    }
+  ]
+}

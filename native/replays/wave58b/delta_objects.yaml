@@ -1,0 +1,53 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W58B_FLIP",
+      "kind": "proto_definition",
+      "symbol": "τ, π",
+      "definition": "On the trace line of F_(s⁶) modulo F_(s²)* use τ induced by s³ conjugation and π the norm to F_(s³) modulo F_s*. Put h=s²+s+1, n=s²−s+1.",
+      "invariants": [
+        "π records logs modulo h. Each fiber has at most two points exchanged by τ.",
+        "On the kernel of π the map 1−τ doubles exponents and is invertible because n is odd."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 58B blueprint.md Steps 2–3,12."
+    },
+    {
+      "id": "OBJ_W58B_GROUP",
+      "kind": "proto_definition",
+      "symbol": "G(r,c)",
+      "definition": "For a square Singer cut b and a signed test index j=p^e r with p not dividing r, group by r and c=b p^(−e) mod h. For the pair above c+ru mod h randomize by opposite shifts ±hZ for a uniform Z mod n.",
+      "invariants": [
+        "Each randomized member is marginally uniform in its class before the residue test.",
+        "A Fourier term with different restrictions of its two characters to the kernel vanishes after randomization."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 58B blueprint.md Steps 4–5,12–14."
+    },
+    {
+      "id": "OBJ_W58B_MOMENT",
+      "kind": "proto_definition",
+      "symbol": "X_i(d)",
+      "definition": "At cut ni of a trace-zero square Singer lift, count speeds simultaneously divisible by n and d.",
+      "invariants": [
+        "The compressed heavy speeds are a translate of a perfect difference set modulo h.",
+        "The first two factorial moments over i are determined by s and floor(h gcd(n,d)/d)."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 58B blueprint.md Steps 2,15a."
+    },
+    {
+      "id": "OBJ_W58B_PACKING",
+      "kind": "proto_definition",
+      "symbol": "y_b(s)",
+      "definition": "For S in [1,M] and a cut 0≤b<M, set y_b(s)=s+M·1_{s≤b}. Track missing classes of these entries modulo primes P near k.",
+      "invariants": [
+        "For b<b′ only entries of S in (b,b′] move by M.",
+        "If both lists almost cover the residue classes, moving entries match one another across the cuts apart from missing classes and excess entries."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 58B blueprint.md Steps 16–22."
+    }
+  ],
+  "counterexamples": []
+}

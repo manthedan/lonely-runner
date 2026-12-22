@@ -1,0 +1,38 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W58F_LOCATION",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "J_j, Z, W",
+      "definition": "For unmarked positions and the observed positions after independent thinning and Poisson noise, J_j is their mutual information rate per unit length on dyadic bins of width 2^(−j). For a unique point in one bin, Z indexes its refined subbin. W expands that bin by a prime dividing a Campbell candidate's mark.",
+      "invariants": [
+        "The rate increment controls the conditional subbin entropy given the noisy unmarked exterior on the selected scale.",
+        "Zero lower ratio J_j/j implies exact position recovery from the candidate flags and the remote noisy prime rows under full principal dilation and exact ordered product pairs."
+      ],
+      "source": "native/replays/wave58f/blueprint.md Steps 1–9 | Wave 59F companion audit."
+    },
+    {
+      "id": "OBJ_W58F_CROSSING",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "c_r, Q",
+      "definition": "For adjacent length-d counts i,j of marks in dK, c_r is half the indicator of strict straddling of r plus twice the number of endpoints equal to r. Q=dq is the number of mesh strips in that length.",
+      "invariants": [
+        "Under cap five, cover and exact product pairs below intensity two, E c_r is at least m²/64 at every interior threshold."
+      ],
+      "source": "native/replays/wave58f/blueprint.md Steps 15–16 | Wave 59F companion audit."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W58F_CIRCLE",
+      "kind": "point_process",
+      "definition": "The 99 integer-weighted words in native/replays/wave58f/verify.py with uniform rotation, independent jitter and independent Haar marks as in native/replays/wave58f/blueprint.md Step 17.",
+      "properties": [
+        "On a circle of length twelve at m=199/100 the ordered second factorial measure is exactly μ⊗μ, unit windows have counts in [1,5], and all rational meshes have compatible rational laws.",
+        "Fails selection at two. No infinite-line or joint dilation extension is claimed."
+      ]
+    }
+  ]
+}

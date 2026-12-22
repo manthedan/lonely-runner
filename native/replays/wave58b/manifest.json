@@ -1,0 +1,23 @@
+{
+  "wave_id": "wave58b",
+  "base_commit": "0ebe84cef3897f6202ba5f3b340fbb44b3e499e5",
+  "claim_ids": [
+    "THM_W58B_FLIP",
+    "THM_W58B_SQUARE",
+    "BARRIER_W58B_HEAVY",
+    "THM_W58B_PACKING"
+  ],
+  "object_ids": [
+    "OBJ_W58B_FLIP",
+    "OBJ_W58B_GROUP",
+    "OBJ_W58B_MOMENT",
+    "OBJ_W58B_PACKING"
+  ],
+  "files": {
+    "blueprint.md": "28f8c9d1a14fa314e80ff781df7a1e2fbadd6bd6ac85893084e8800065e22c14",
+    "delta_claims.jsonl": "01ea36cecb7a6a2696f1c3bbad3f81a696ea6e703d6e6a3429d903fd446ec78e",
+    "delta_objects.yaml": "0bfdb44c3d52ab5e730546c3c98d577e57c69c842ba89de9b41bd589657cb652",
+    "reproduce.sh": "70ba15c9e9f6db2024dee65cc06a05be00500473961a9ba5a9aa6f6b4860e461",
+    "verify.py": "e9d290fe8eed895c35bfe62d96122a6abb0c3adc6b4d58eebcc3233a0aadfd13"
+  }
+}

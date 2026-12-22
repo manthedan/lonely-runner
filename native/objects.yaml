@@ -4737,6 +4737,171 @@
         "The full marked two-sided criterion gives a deletion-stable coloring and a conditional Poisson component."
       ],
       "source": "native/replays/wave56f/blueprint.md Steps 1–11 | Wave 57F companion audit."
+    },
+    {
+      "id": "OBJ_W58A_CHAINS",
+      "kind": "proto_definition",
+      "symbol": "U, W₀",
+      "definition": "For l=1/320≤b≤H=1/300 and L=(1−H)/3+l, price the pure doubling edges separately on even labels through 2bn and multiples of four in (2Hn,Ln). The first block has price one through bn and single-reflection bin prices thereafter. The second assigns equal two-reflection bin prices to both endpoints of each Step 6 pair, zero otherwise. Use Steps 4–8 for threshold, law and rounding.",
+      "invariants": [
+        "Choosing either endpoint leaves the same divisibility law for the two reflections given the prime divisors of the lower endpoint.",
+        "A disjoint matching and a cover attain the same limiting weight in each block.",
+        "Only the real interval positions and the low selection bits enter the choice before sampling a free denominator."
+      ],
+      "status": "audited",
+      "source": "Wave 58A blueprint.md Steps 3–9 and verify.py contact | Wave 59A companion audit."
+    },
+    {
+      "id": "OBJ_W58A_TRIPLES",
+      "kind": "proto_definition",
+      "symbol": "LINE, STEP",
+      "definition": "At 9/4 with 252 bins of width 1/112, parity index 2i+e and 28 excess variables, impose box, unit mass cap, Step 2 contact, pure, O/M/X, D2 and integrated rows in verify.py rows. LINE uses restrictions to affine lines and subgroup density bounds. STEP uses parity step functions with pointwise cell tests and raw numerical Q/D/L.",
+      "invariants": [
+        "LINE is necessary for arbitrary actual profiles. STEP tests a separate restricted model.",
+        "Relative to NEW the integral distance is (223+Σ(1−2 NEW_i)u_i)/224 on both systems."
+      ],
+      "status": "audited",
+      "source": "Wave 58A blueprint.md Steps 10–16 and verify.py rows | Wave 59A companion audit."
+    },
+    {
+      "id": "OBJ_W58B_FLIP",
+      "kind": "proto_definition",
+      "symbol": "τ, π",
+      "definition": "On the trace line of F_(s⁶) modulo F_(s²)* use τ induced by s³ conjugation and π the norm to F_(s³) modulo F_s*. Put h=s²+s+1, n=s²−s+1.",
+      "invariants": [
+        "π records logs modulo h. Each fiber has at most two points exchanged by τ.",
+        "On the kernel of π the map 1−τ doubles exponents and is invertible because n is odd."
+      ],
+      "status": "audited",
+      "source": "Wave 58B blueprint.md Steps 2–3,12. | Wave 59B companion audit."
+    },
+    {
+      "id": "OBJ_W58B_GROUP",
+      "kind": "proto_definition",
+      "symbol": "G(r,c)",
+      "definition": "For a square Singer cut b and a signed test index j=p^e r with p not dividing r, group by r and c=b p^(−e) mod h. For the pair above c+ru mod h randomize by opposite shifts ±hZ for a uniform Z mod n.",
+      "invariants": [
+        "Each randomized member is marginally uniform in its class before the residue test.",
+        "A Fourier term with different restrictions of its two characters to the kernel vanishes after randomization."
+      ],
+      "status": "audited",
+      "source": "Wave 58B blueprint.md Steps 4–5,12–14. | Wave 59B companion audit."
+    },
+    {
+      "id": "OBJ_W58B_MOMENT",
+      "kind": "proto_definition",
+      "symbol": "X_i(d)",
+      "definition": "At cut ni of a trace-zero square Singer lift, count speeds simultaneously divisible by n and d.",
+      "invariants": [
+        "The compressed heavy speeds are a translate of a perfect difference set modulo h.",
+        "The first two factorial moments over i are determined by s and floor(h gcd(n,d)/d)."
+      ],
+      "status": "audited",
+      "source": "Wave 58B blueprint.md Steps 2,15a. | Wave 59B companion audit."
+    },
+    {
+      "id": "OBJ_W58B_PACKING",
+      "kind": "proto_definition",
+      "symbol": "y_b(s)",
+      "definition": "For S in [1,M] and a cut 0≤b<M, set y_b(s)=s+M·1_{s≤b}. Track missing classes of these entries modulo primes P near k.",
+      "invariants": [
+        "For b<b′ only entries of S in (b,b′] move by M.",
+        "If both lists almost cover the residue classes, moving entries match one another across the cuts apart from missing classes and excess entries."
+      ],
+      "status": "audited",
+      "source": "Wave 58B blueprint.md Steps 16–22. | Wave 59B companion audit."
+    },
+    {
+      "id": "OBJ_W58C_SIGNED_GAPS",
+      "kind": "proto_definition",
+      "symbol": "G(n,m,sign)",
+      "definition": "In the reference speed coordinate at radius 1/7, choose the full good gap immediately to the right or left of center 7nm. After translation and optional reflection each test is [1,6] with faster train phases multiplied by the signed n.",
+      "invariants": [
+        "Three faster zero-phase trains cannot cover a signed triple at n=1,2,3 for any common positive integer m.",
+        "A common reflection changes all phase signs. Finite center indices impose a common congruence test on each phase and parameter box."
+      ],
+      "status": "double_audited",
+      "source": "Wave 58C blueprint.md Steps 1-10 | Wave 59C companion audit."
+    },
+    {
+      "id": "OBJ_W58C_GRID_ADJUSTMENT",
+      "kind": "proto_definition",
+      "symbol": "x=m/q",
+      "definition": "At time t=lambda x the faster progression (alpha+j)/lambda occupies a translate of the grid of denominator q. Move x away from the nearest contact by the deficit divided by alpha.",
+      "invariants": [
+        "The change in slowest laps costs at most d when alpha>lambda.",
+        "The adjustment clears the progression if d(1+(k-2)/alpha)<=1/q-d."
+      ],
+      "status": "double_audited",
+      "source": "Wave 58C blueprint.md Steps 16-20 | Wave 59C companion audit."
+    },
+    {
+      "id": "OBJ_W58D_PERSISTENCE",
+      "kind": "proto_definition",
+      "symbol": "I(x)",
+      "definition": "Adjacency of an ordered pair on an inverse displacement branch at distance x in circumference k. Weight each branch by 1/(k² |v_j-v_i|).",
+      "invariants": [
+        "Along a hypothetical sequence with maximum gap at most 2+o(1), the weighted integral of |I(x)-I(b)| on (0,2)^2 tends to zero. Even the maximal missing fraction around a sampled gap vanishes in probability."
+      ],
+      "status": "double_audited",
+      "source": "Wave 58D wave58d/blueprint.md Steps 1–6. | Wave 59D companion audit."
+    },
+    {
+      "id": "OBJ_W58D_COLLISION",
+      "kind": "proto_definition",
+      "symbol": "(U,T,D)",
+      "definition": "In the putative limiting line configuration, the middle line meets its left neighbor at U and right neighbor at T. D is the middle minus left displacement at T after orientation with D>2.",
+      "invariants": [
+        "There is a successor triple with the same T, new distance in (2,D], remaining time multiplied by (D-2)/D and middle velocity increasing by two divided by that new remaining time."
+      ],
+      "status": "double_audited",
+      "source": "Wave 58D wave58d/blueprint.md Steps 8–13. | Wave 59D companion audit."
+    },
+    {
+      "id": "OBJ_W58E_REFLECTION",
+      "kind": "proto_definition",
+      "symbol": "R_b(y)",
+      "definition": "For signed light speeds W, starts in {0,1/2}, odd r and T=rW mod 16, use the reflection R_b(y)=br/64-y for b=1,2. Labels z name closed phase cells [z,z+1]/64 at y. Lift the normalizing odd r so rW₀ ≡ 1 mod 64.",
+      "invariants": [
+        "The reflected labels may be chosen congruent to bT-1-z modulo 16b.",
+        "With first slope 1, R_2 exchanges anchor cells 0 and 1, and R_1 preserves anchor cell 0."
+      ],
+      "status": "audited",
+      "source": "Wave 58E blueprint.md Steps 4-13. | Wave 59E companion audit."
+    },
+    {
+      "id": "OBJ_W58E_GROUPS",
+      "kind": "proto_definition",
+      "symbol": "G(d,z)",
+      "definition": "For q=md and z the least stationary speed divisible by d, discard nonmultiples v with 2v<=(m-1)z. Group remaining stationary nonmultiples by equal residue modulo d into sets of diameter at most z/8. G is the sum of 1/phi(e) over groups of additive order e.",
+      "invariants": [
+        "For m=4 or 6, testing r/d+x/(qz) with r a uniform unit and x uniform in [1,2] independently, the probability of a failure among stationary nonmultiples is at most 9G/10."
+      ],
+      "status": "audited",
+      "source": "Wave 58E blueprint.md Steps 15-17. | Wave 59E companion audit."
+    },
+    {
+      "id": "OBJ_W58F_LOCATION",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "J_j, Z, W",
+      "definition": "For unmarked positions and the observed positions after independent thinning and Poisson noise, J_j is their mutual information rate per unit length on dyadic bins of width 2^(−j). For a unique point in one bin, Z indexes its refined subbin. W expands that bin by a prime dividing a Campbell candidate's mark.",
+      "invariants": [
+        "The rate increment controls the conditional subbin entropy given the noisy unmarked exterior on the selected scale.",
+        "Zero lower ratio J_j/j implies exact position recovery from the candidate flags and the remote noisy prime rows under full principal dilation and exact ordered product pairs."
+      ],
+      "source": "native/replays/wave58f/blueprint.md Steps 1–9 | Wave 59F companion audit."
+    },
+    {
+      "id": "OBJ_W58F_CROSSING",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "c_r, Q",
+      "definition": "For adjacent length-d counts i,j of marks in dK, c_r is half the indicator of strict straddling of r plus twice the number of endpoints equal to r. Q=dq is the number of mesh strips in that length.",
+      "invariants": [
+        "Under cap five, cover and exact product pairs below intensity two, E c_r is at least m²/64 at every interior threshold."
+      ],
+      "source": "native/replays/wave58f/blueprint.md Steps 15–16 | Wave 59F companion audit."
     }
   ],
   "counterexamples": [
@@ -7058,6 +7223,58 @@
       "properties": [
         "Exact marked product pairs, strict unit cover, m=945435/477184 and unit cap 99.",
         "Zero KS entropy and a spatial eigenfunction detected by a count product. Selection at two fails."
+      ]
+    },
+    {
+      "id": "EX_W58A_WINDOW",
+      "kind": "profinite_function",
+      "definition": "Let U mean avoidance of odd primes through 23. Set f=1/2 on (0,2) except on odd marks in (1,2) where f=1/4+3·1_U/4. On (2,2+(C−2)/32) take the indicator of odd U, and zero elsewhere. Wave 58A Steps 17–18.",
+      "properties": [
+        "For 2<C≤9/4 the total mass is less than one. All individual strict frame sum inequalities and the empty-W parity budget hold.",
+        "The Wave 36B cylinder is full and a two-sided near-unit neighborhood exists. This is only a linear survivor."
+      ]
+    },
+    {
+      "id": "EX_W58C_SIX",
+      "kind": "family",
+      "definition": "n(3509,8580,11310,14520,19140,21054)+(0,1,1,1,1,1) for integer n>=1.",
+      "properties": [
+        "The first lonely time at radius 1/7 in slowest laps is at least 50*3509*n/(7*(19140*n+1)).",
+        "The times converge to 55/42 from below."
+      ]
+    },
+    {
+      "id": "EX_W58C_MISSING_TWO",
+      "kind": "family",
+      "definition": "For k>=10 take 1 and all integers from 3 to k+1.",
+      "properties": [
+        "The first arrival in minimum-speed laps is strictly later than k/(2(k+1)).",
+        "The first arrivals tend to 1/2."
+      ]
+    },
+    {
+      "id": "EX_W58D_UNALIGNED",
+      "kind": "finite_family",
+      "definition": "For N=4,...,12 keep the even speeds through 2N at zero phase except 4 and 8. Replace both by one odd v<4N, v positive, with phase p/(N+1) for 0<=p<=N integral. Use radius 1/(N+1).",
+      "properties": [
+        "Minimum uncovered measures in increasing N are 1/6, 2/15, 142/1155, 157/1680, 1291/19656, 239/5040, 5/88, 7639/161568, 13/264."
+      ]
+    },
+    {
+      "id": "EX_W58D_GRID",
+      "kind": "finite_family",
+      "definition": "Two-by-n grid for n=2,...,6 with all binary half phases. Sample common longitudinal times j/24 and optimize the independent row translations.",
+      "properties": [
+        "Minimum over these phases of the maximum sampled gap times 24 equals 18,12,12,12,12 respectively."
+      ]
+    },
+    {
+      "id": "EX_W58F_CIRCLE",
+      "kind": "point_process",
+      "definition": "The 99 integer-weighted words in native/replays/wave58f/verify.py with uniform rotation, independent jitter and independent Haar marks as in native/replays/wave58f/blueprint.md Step 17.",
+      "properties": [
+        "On a circle of length twelve at m=199/100 the ordered second factorial measure is exactly μ⊗μ, unit windows have counts in [1,5], and all rational meshes have compatible rational laws.",
+        "Fails selection at two. No infinite-line or joint dilation extension is claimed."
       ]
     }
   ]

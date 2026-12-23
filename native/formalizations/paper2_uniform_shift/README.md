@@ -1,8 +1,8 @@
 # Paper 2: uniform separation for runners with a free common shift
 
 Lean 4 package for the main results of
-[`manuscript.tex`](../../../paper/uniform-free-shift-separation/manuscript.tex): Theorem 1.1, Theorem 1.2
-and Theorem 1.4 completely, and parts of Theorem 1.3.
+[`manuscript.tex`](../../../paper/uniform-free-shift-separation/manuscript.tex): the statements of
+Theorems 1.1, 1.2, 1.3 and 1.4 completely.
 Sources are in [`lean/`](lean). Toolchain `leanprover/lean4:v4.37.0`, Mathlib `v4.37.0`
 (`b19a33db`), as in the sibling packages.
 
@@ -40,10 +40,20 @@ integers, `GammaRank V` is the version for `V ⊂ ℤʳ`, `aConst k` is `a_k = i
 | Thm 1.2 (ii) | `shifted_lower_bound` | `k max_t min_i ‖α_i + v_i t‖ ≥ a_k - kD/(4m)` for distinct positive integers with midpoint `m` and diameter `D`, all phases |
 | Thm 1.2 (iii) | `grid_lower` | `2n Γ({0,1} × {0,…,n-1}) ≥ 1 + n/(4(n-1))` for every `n ≥ 2` |
 | Thm 1.2 (iii), `n = 2` | `grid22`, `grid_lower_sharp` | `4 Γ({0,1}²) = 3/2`, equality in the grid bound |
-| Thm 1.3, upper bound | `grid23_upper` | `6 Γ({0,1} × {0,1,2}) ≤ 3/2` |
-| Thm 1.3, `k = 3` | `noncollinear_three` | `3 Γ(V) = 3/2` for three vectors not on a line |
+| Thm 1.3 | `aConst_six_eq` | `a_6 = 48/35` |
+| Thm 1.3, vectors | `six_le_rank`, `six_eq_iff_rank` | `6 Γ(V) ≥ 48/35` for six distinct vectors in `ℤʳ`, any `r`, with equality exactly for `{a, a+d, …, a+5d}`, `d ≠ 0` |
+| Thm 1.3, real speeds | `six_le_real`, `six_eq_iff_real` | the same for six distinct real speeds with real time |
+| Thm 1.3, integers | `six_le`, `six_eq_iff` | the same for `V ⊂ ℤ` |
+| Thm 1.3, the list | `six_lt_iff`, `Gamma_image` | for `V ⊂ ℤ`, `\|V\| = 6`: `6 Γ(V) < 24/17` exactly if `V` is `012345`, `012456`, `012346` or `012347` up to translation and nonzero dilation, which do not change `Γ` |
+| Thm 1.3, the values | `six_012345`, `six_012456`, `six_012346`, `six_012347` | `6 Γ = 48/35, 18/13, 7/5, 7/5` |
+| Thm 1.3, the boundary | `six_012567` | `6 Γ({0,1,2,5,6,7}) = 24/17` |
+| Thm 1.3, not on a line | `isLeast_noncollinear_three`, `…_four`, `…_five`, `…_six` | the minimum of `k Γ(V)` over non-collinear `V ⊂ ℤʳ`, any `r`, is `3/2, 3/2, 25/16, 3/2` for `k = 3, 4, 5, 6` |
+| Thm 1.3, the grid | `grid23` | `6 Γ({0,1} × {0,1,2}) = 3/2` |
+| Thm 1.3, `k = 3` | `noncollinear_three` | `3 Γ(V) = 3/2` for every three vectors not on a line |
+| after Thm 1.3 | `shifted_six` | `max_t min_i ‖α_i + v_i t‖ ≥ 8/35 - D/(4m)` for six distinct positive integer speeds, all phases |
 | (new) | `GammaRank_eq_half` | `Γ(V) = 1/2` for affinely independent vectors |
-| Thm 1.3, upper bound | `six_witness`, `six_upper`, `aConst_six` | the phases `(0,2,5,19,9,0)/35` give `6 Γ({0,…,5}) ≤ 48/35`, so `1 ≤ a_6 ≤ 48/35` |
+| §4, `012345` | `six_witness`, `six_upper` | the phases `(0,2,5,19,9,0)/35` give `6 Γ({0,…,5}) ≤ 48/35` |
+| §4, classification | `classify` | six runners with distinct integer speeds are at some time within `9/34` of one point, for all starting points, unless the speeds are an affine image of one of the four lists |
 
 **The baseline needs `k ≥ 2`.** For one runner `k Γ(V) = 1/2` (`Gamma_singleton`), so `k Γ(V) ≥ 1` is
 false for `k = 1`; the manuscript also states it for `k ≥ 2`.
@@ -85,14 +95,50 @@ For `k ≤ 10²⁰` step 3 with the single fastest runner is already contradicto
    `I` since `J` did (`behind`). Together with the same fact for the reversed motion this forces two
    different runners to have the same speed (`not_covered`).
 
+## The proof of Theorem 1.3
+
+**From arcs to `Γ`.** If at some time all runners lie within `ρ` of one point, then its antipode has
+distance at least `1/2 - ρ` from all of them. So lower bounds for `Γ` are statements that runners can be
+gathered on a short arc (`Gathers`). The upper bounds are explicit phases, checked with closed chains.
+
+**Sets off a line** (`Planar.lean`, `Noncollinear.lean`). As in the manuscript, two vectors of the set
+are made to coincide by one linear form. The classes of that form are gathered with one time and moved
+against each other with a second one. This reduces the bounds to three, four and five integer speeds,
+which are gathered within `1/8`, `3/16` and `1/4` of a point by splitting them into parity classes
+(`GatherSmall.lean`, `GatherFive.lean`).
+
+**Six integers** (`classify`). The scheme is the manuscript's; the finite check is a different one.
+
+1. If the speeds have at most two residues modulo 17, gather each class and align them
+   (`gathers_two_residues`). Otherwise a unit-affine map and a permutation take the residues to one of
+   282 patterns (`linked_patterns`).
+2. A certificate for a pattern modulo `M` starts at a meeting of two, three or four runners. It is a
+   decision tree: each node names a time `n/M` and the runner at the start of the arc, and the starting
+   points for which this fails are cut by difference bounds. `chk` checks a certificate and `chk_sound`
+   proves that it is sound. A table of 36 bounds is packed in one natural number (`Packed.lean`), so
+   that the kernel can run the checker with its built-in arithmetic.
+3. 260 patterns are excluded modulo 17. The others are lifted to the moduli 34, 68, 136 and 272
+   (`Data/`).
+4. Six patterns remain at every modulus: the four lists, `000112` and `011223`. For them 90
+   certificates that do not depend on the modulus exclude all other lifts from `272 · 2ʰ` to
+   `272 · 2ʰ⁺¹` (`Tail.lean`). So the speeds agree with the pattern modulo all powers of two, up to an
+   affine map, and hence are an affine image of it. The two patterns with a repeated entry would give
+   two equal speeds.
+
+The certificates in `Data/` and `SixRunners.lean` were found by a randomised search outside Lean. That
+program is not part of the package and nothing depends on it: Lean's kernel evaluates `chk` on every
+certificate (`decide +kernel`, not `native_decide`).
+
+**Vectors and real speeds.** Collinear vectors reduce to one coordinate, which keeps the equality case
+(`collinear_six`). Real speeds are written in an integral basis, and Kronecker's theorem replaces real
+time by the torus (`exists_GammaRank_le_real`).
+
 ## What is not proved here
 
-- From Theorem 1.3: the lower bound `6 Γ(V) ≥ a_6 = 48/35`, its equality case (six-term arithmetic
-  progressions) and the list of integer sets below `24/17`. The manuscript obtains them from a finite
-  exact computation. Only `a_6 ≤ 48/35` is formalized.
-- From Theorem 1.3: the non-collinear minima `3/2`, `25/16`, `3/2` for `k = 4, 5, 6`. For `k = 4` and
-  `k = 6` the upper bounds are `grid22_upper` and `grid23_upper`.
-- That the largest gap for the phases `(0,2,5,19,9,0)/35` is equal to `16/35`; only `≤` is proved.
+- The table of minima of `6 Γ` by residue class modulo three (end of Section 4), which is not part of
+  Theorem 1.3.
+- The margin `1/288` in Lemma 4.1 for five integers that do not form an arithmetic progression, and the
+  manuscript's collision test with its stability argument.
 - The manuscript's own proof of Theorem 1.1 (the limiting line system, the infinite descent, and the
   effective argument in Appendix A).
 

@@ -65,7 +65,97 @@ example (n : ℕ) (hn : 2 ≤ n) (V : Finset (Fin 2 → ℤ))
     ext u; rw [hV]; simp [grid, Fintype.mem_piFinset, Fin.forall_fin_two]
   exact grid_lower hn
 
-/-! ### Theorem 1.3, non-collinear triples -/
+/-! ### Theorem 1.3: six runners -/
+
+-- `a_6 = 48/35`.
+example : (⨅ V : {V : Finset ℤ // V.card = 6}, ((6 : ℕ) : ℝ) *
+    ⨅ α : V.1 → 𝕋, ⨆ p : 𝕋 × 𝕋, ⨅ v : V.1, ‖p.1 + α v + v.1 • p.2‖) = 48 / 35 := aConst_six_eq
+
+-- Six distinct integer vectors of any length, with equality exactly for the progressions
+-- `a, a + d, …, a + 5 d`, `d ≠ 0`.
+example (r : ℕ) (V : Finset (Fin r → ℤ)) (hV : V.card = 6) :
+    48 / 35 ≤ 6 * ⨅ α : V → 𝕋, ⨆ p : 𝕋 × (Fin r → 𝕋), ⨅ v : V,
+      ‖p.1 + α v + ∑ j, v.1 j • p.2 j‖ := six_le_rank hV
+example (r : ℕ) (V : Finset (Fin r → ℤ)) (hV : V.card = 6) :
+    6 * (⨅ α : V → 𝕋, ⨆ p : 𝕋 × (Fin r → 𝕋), ⨅ v : V, ‖p.1 + α v + ∑ j, v.1 j • p.2 j‖) = 48 / 35 ↔
+      ∃ a d : Fin r → ℤ, d ≠ 0 ∧ V = ({0, 1, 2, 3, 4, 5} : Finset ℤ).image fun i => a + i • d :=
+  six_eq_iff_rank hV
+
+-- Six distinct real speeds, with the supremum over real time.
+example (v : Fin 6 → ℝ) (hv : Function.Injective v) :
+    48 / 35 ≤ 6 * ⨅ α : Fin 6 → 𝕋, ⨆ p : 𝕋 × ℝ, ⨅ i, ‖p.1 + α i + ((v i * p.2 : ℝ) : 𝕋)‖ :=
+  six_le_real hv
+example (v : Fin 6 → ℝ) (hv : Function.Injective v) :
+    6 * (⨅ α : Fin 6 → 𝕋, ⨆ p : 𝕋 × ℝ, ⨅ i, ‖p.1 + α i + ((v i * p.2 : ℝ) : 𝕋)‖) = 48 / 35 ↔
+      ∃ a d : ℝ, d ≠ 0 ∧
+        Finset.univ.image v = ({0, 1, 2, 3, 4, 5} : Finset ℤ).image fun i : ℤ => a + i * d :=
+  six_eq_iff_real hv
+
+-- The complete list of six-element sets of integers below `24/17`, up to translation and nonzero
+-- dilation.
+example (V : Finset ℤ) (hV : V.card = 6) :
+    6 * (⨅ α : V → 𝕋, ⨆ p : 𝕋 × 𝕋, ⨅ v : V, ‖p.1 + α v + v.1 • p.2‖) < 24 / 17 ↔
+      (∃ a b : ℤ, b ≠ 0 ∧ V = ({0, 1, 2, 3, 4, 5} : Finset ℤ).image fun x => a + b * x) ∨
+      (∃ a b : ℤ, b ≠ 0 ∧ V = ({0, 1, 2, 4, 5, 6} : Finset ℤ).image fun x => a + b * x) ∨
+      (∃ a b : ℤ, b ≠ 0 ∧ V = ({0, 1, 2, 3, 4, 6} : Finset ℤ).image fun x => a + b * x) ∨
+      (∃ a b : ℤ, b ≠ 0 ∧ V = ({0, 1, 2, 3, 4, 7} : Finset ℤ).image fun x => a + b * x) :=
+  six_lt_iff hV
+
+-- The values of the list, invariance under translation and dilation, and the boundary example.
+example (V : Finset ℤ) (a b : ℤ) (hb : b ≠ 0) :
+    (⨅ α : (V.image fun x => a + b * x) → 𝕋, ⨆ p : 𝕋 × 𝕋, ⨅ v : (V.image fun x => a + b * x),
+      ‖p.1 + α v + v.1 • p.2‖) = ⨅ α : V → 𝕋, ⨆ p : 𝕋 × 𝕋, ⨅ v : V, ‖p.1 + α v + v.1 • p.2‖ :=
+  Gamma_image V a hb
+example : 6 * (⨅ α : ({0, 1, 2, 3, 4, 5} : Finset ℤ) → 𝕋, ⨆ p : 𝕋 × 𝕋,
+    ⨅ v : ({0, 1, 2, 3, 4, 5} : Finset ℤ), ‖p.1 + α v + v.1 • p.2‖) = 48 / 35 := six_012345
+example : 6 * (⨅ α : ({0, 1, 2, 4, 5, 6} : Finset ℤ) → 𝕋, ⨆ p : 𝕋 × 𝕋,
+    ⨅ v : ({0, 1, 2, 4, 5, 6} : Finset ℤ), ‖p.1 + α v + v.1 • p.2‖) = 18 / 13 := six_012456
+example : 6 * (⨅ α : ({0, 1, 2, 3, 4, 6} : Finset ℤ) → 𝕋, ⨆ p : 𝕋 × 𝕋,
+    ⨅ v : ({0, 1, 2, 3, 4, 6} : Finset ℤ), ‖p.1 + α v + v.1 • p.2‖) = 7 / 5 := six_012346
+example : 6 * (⨅ α : ({0, 1, 2, 3, 4, 7} : Finset ℤ) → 𝕋, ⨆ p : 𝕋 × 𝕋,
+    ⨅ v : ({0, 1, 2, 3, 4, 7} : Finset ℤ), ‖p.1 + α v + v.1 • p.2‖) = 7 / 5 := six_012347
+example : 6 * (⨅ α : ({0, 1, 2, 5, 6, 7} : Finset ℤ) → 𝕋, ⨆ p : 𝕋 × 𝕋,
+    ⨅ v : ({0, 1, 2, 5, 6, 7} : Finset ℤ), ‖p.1 + α v + v.1 • p.2‖) = 24 / 17 := six_012567
+
+-- Without infima and suprema: six runners with distinct integer speeds and any starting points are
+-- at some time all within `9/34` of one point, unless the speeds are, in some order, an affine image
+-- of one of the four lists.
+example (v : Fin 6 → ℤ) (hv : Function.Injective v) :
+    (∀ α : Fin 6 → 𝕋, ∃ t c : 𝕋, ∀ i, ‖α i + v i • t - c‖ ≤ 9 / 34) ∨
+      ∃ P ∈ ({![0, 1, 2, 3, 4, 5], ![0, 1, 2, 4, 5, 6], ![0, 1, 2, 3, 4, 6], ![0, 1, 2, 3, 4, 7]} :
+        Set (Fin 6 → ℤ)), ∃ σ : Equiv.Perm (Fin 6), ∃ a b : ℤ, ∀ i, v (σ i) = a + b * P i := by
+  refine (classify hv).imp id ?_
+  rintro ⟨P, hP, σ, a, b, h⟩
+  refine ⟨fun i => nth P i, ?_, σ, a, b, h⟩
+  simp only [specials, List.mem_cons, List.not_mem_nil, or_false] at hP
+  simp only [mem_insert_iff, mem_singleton_iff]
+  rcases hP with rfl | rfl | rfl | rfl
+  · left; decide
+  · right; left; decide
+  · right; right; left; decide
+  · right; right; right; decide
+
+/-! ### Theorem 1.3: non-collinear sets -/
+
+-- The minima of `k Γ` over the non-collinear sets of `k` integer vectors of any length.
+example : IsLeast {x : ℝ | ∃ (r : ℕ) (V : Finset (Fin r → ℤ)), V.card = 3 ∧
+    ¬Collinear ℝ ((fun (u : Fin r → ℤ) j => (u j : ℝ)) '' (V : Set (Fin r → ℤ))) ∧
+    x = ((3 : ℕ) : ℝ) * ⨅ α : V → 𝕋, ⨆ p : 𝕋 × (Fin r → 𝕋), ⨅ v : V,
+      ‖p.1 + α v + ∑ j, v.1 j • p.2 j‖} (3 / 2) := isLeast_noncollinear_three
+example : IsLeast {x : ℝ | ∃ (r : ℕ) (V : Finset (Fin r → ℤ)), V.card = 4 ∧
+    ¬Collinear ℝ ((fun (u : Fin r → ℤ) j => (u j : ℝ)) '' (V : Set (Fin r → ℤ))) ∧
+    x = ((4 : ℕ) : ℝ) * ⨅ α : V → 𝕋, ⨆ p : 𝕋 × (Fin r → 𝕋), ⨅ v : V,
+      ‖p.1 + α v + ∑ j, v.1 j • p.2 j‖} (3 / 2) := isLeast_noncollinear_four
+example : IsLeast {x : ℝ | ∃ (r : ℕ) (V : Finset (Fin r → ℤ)), V.card = 5 ∧
+    ¬Collinear ℝ ((fun (u : Fin r → ℤ) j => (u j : ℝ)) '' (V : Set (Fin r → ℤ))) ∧
+    x = ((5 : ℕ) : ℝ) * ⨅ α : V → 𝕋, ⨆ p : 𝕋 × (Fin r → 𝕋), ⨅ v : V,
+      ‖p.1 + α v + ∑ j, v.1 j • p.2 j‖} (25 / 16) := isLeast_noncollinear_five
+example : IsLeast {x : ℝ | ∃ (r : ℕ) (V : Finset (Fin r → ℤ)), V.card = 6 ∧
+    ¬Collinear ℝ ((fun (u : Fin r → ℤ) j => (u j : ℝ)) '' (V : Set (Fin r → ℤ))) ∧
+    x = ((6 : ℕ) : ℝ) * ⨅ α : V → 𝕋, ⨆ p : 𝕋 × (Fin r → 𝕋), ⨅ v : V,
+      ‖p.1 + α v + ∑ j, v.1 j • p.2 j‖} (3 / 2) := isLeast_noncollinear_six
+
+-- Every non-collinear triple has the value `3/2`.
 
 example (r : ℕ) (V : Finset (Fin r → ℤ)) (hV : V.card = 3)
     (h : ¬Collinear ℝ ((fun (u : Fin r → ℤ) j => (u j : ℝ)) '' (V : Set (Fin r → ℤ)))) :
@@ -173,7 +263,7 @@ example (k : ℕ) (v : Fin k → ℤ) (hv : Function.Injective v) (α : Fin k �
   rw [← h2]
   exact (Finset.card_le_card h1).trans h
 
-/-! ### Explicit upper bounds -/
+/-! ### Explicit phases and grids -/
 
 -- `Γ({0,…,5}) ≤ 8/35`, by the phases `(0, 2, 5, 19, 9, 0)/35`.
 example (s t : 𝕋) : ∃ i : Fin 6,
@@ -188,9 +278,6 @@ example (s t : 𝕋) : ∃ i : Fin 6,
   · exact ⟨4, by simpa [phase6, ← natCast_zsmul] using h⟩
   · exact ⟨5, by simpa [phase6, ← natCast_zsmul] using h⟩
 
-example : 6 * (⨅ α : ({0, 1, 2, 3, 4, 5} : Finset ℤ) → 𝕋, ⨆ p : 𝕋 × 𝕋,
-    ⨅ v : ({0, 1, 2, 3, 4, 5} : Finset ℤ), ‖p.1 + α v + v.1 • p.2‖) ≤ 48 / 35 := six_upper
-
 -- The grids `{0,1}²` and `{0,1} × {0,1,2}`.
 example : 4 * (⨅ α : ({![0, 0], ![0, 1], ![1, 0], ![1, 1]} : Finset (Fin 2 → ℤ)) → 𝕋,
     ⨆ p : 𝕋 × (Fin 2 → 𝕋), ⨅ v : ({![0, 0], ![0, 1], ![1, 0], ![1, 1]} : Finset (Fin 2 → ℤ)),
@@ -202,7 +289,7 @@ example : 6 * (⨅ α : ({![0, 0], ![0, 1], ![0, 2], ![1, 0], ![1, 1], ![1, 2]} 
       Finset (Fin 2 → ℤ)) → 𝕋,
     ⨆ p : 𝕋 × (Fin 2 → 𝕋),
       ⨅ v : ({![0, 0], ![0, 1], ![0, 2], ![1, 0], ![1, 1], ![1, 2]} : Finset (Fin 2 → ℤ)),
-        ‖p.1 + α v + ∑ j, v.1 j • p.2 j‖) ≤ 3 / 2 := by
-  have h := grid23_upper
+        ‖p.1 + α v + ∑ j, v.1 j • p.2 j‖) = 3 / 2 := by
+  have h := grid23
   rw [grid_three_eq] at h
   exact h

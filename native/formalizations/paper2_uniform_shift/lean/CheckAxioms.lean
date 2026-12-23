@@ -69,6 +69,33 @@ import Lean.Util.CollectAxioms
 #print axioms Paper2.grid_lower_sharp
 #print axioms Paper2.GammaRank_eq_half
 #print axioms Paper2.noncollinear_three
+-- non-collinear sets
+#print axioms Paper2.noncollinear_four
+#print axioms Paper2.noncollinear_five
+#print axioms Paper2.noncollinear_six
+#print axioms Paper2.isLeast_noncollinear_three
+#print axioms Paper2.isLeast_noncollinear_four
+#print axioms Paper2.isLeast_noncollinear_five
+#print axioms Paper2.isLeast_noncollinear_six
+#print axioms Paper2.grid23
+-- six runners
+#print axioms Paper2.chk_sound
+#print axioms Paper2.classify
+#print axioms Paper2.Gamma_image
+#print axioms Paper2.six_012345
+#print axioms Paper2.six_012456
+#print axioms Paper2.six_012346
+#print axioms Paper2.six_012347
+#print axioms Paper2.six_012567
+#print axioms Paper2.six_le
+#print axioms Paper2.six_eq_iff
+#print axioms Paper2.six_lt_iff
+#print axioms Paper2.aConst_six_eq
+#print axioms Paper2.shifted_six
+#print axioms Paper2.six_le_rank
+#print axioms Paper2.six_eq_iff_rank
+#print axioms Paper2.six_le_real
+#print axioms Paper2.six_eq_iff_real
 
 /-! Fail unless every declaration of the library uses only the three standard axioms. -/
 open Lean Elab Command in

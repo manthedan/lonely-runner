@@ -6,8 +6,10 @@ project:
     inf_{k >= 3} a_k > 1 with the explicit bound a_k >= 1 + 10^(-600) / 2,
     the equality of the infima over real and integer speeds, the higher-rank
     reduction and grid bound, the sharp sqrt(2) - 1 bound on the first unit
-    window, the forest lemma and window inequality, and explicit witnesses
-    including a_6 <= 48/35.
+    window, the forest lemma and window inequality, the exact value
+    a_6 = 48/35 with its equality case and the list of six-element sets below
+    24/17, and the exact minima of k Gamma over non-collinear sets of
+    k = 3, 4, 5, 6 integer vectors.
   authors: ["Daniel Dubats"]
   responsible_maintainers: ["Daniel Dubats"]
   license: MIT
@@ -19,14 +21,16 @@ classification:
 sources:
   - title: "Uniform separation for runners with a free common shift"
     type: manuscript
-    location: "Theorems 1.1, 1.2 and 1.4, Lemma 2.2, Proposition 2.3, and from Theorem 1.3 the upper bound for a_6 and the non-collinear case k = 3"
+    location: "Theorems 1.1, 1.2, 1.3 and 1.4, Lemma 2.2 and Proposition 2.3"
     id: ../../../../paper/uniform-free-shift-separation/manuscript.tex
     relationship: formalizes
     note: Coverage and omissions are listed in ../README.md.
 related_formalizations: []
 status:
   scope: >-
-    A partial formalization. No exported result assumes an unproved statement.
+    The statements of Theorems 1.1 to 1.4 are formalized. Several proofs differ
+    from the manuscript's, see fidelity. No exported result assumes an
+    unproved statement.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -263,6 +267,106 @@ status:
       file: Paper2UniformShift/Independent.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.noncollinear_four
+      file: Paper2UniformShift/Noncollinear.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.noncollinear_five
+      file: Paper2UniformShift/Noncollinear.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.noncollinear_six
+      file: Paper2UniformShift/Noncollinear.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.isLeast_noncollinear_three
+      file: Paper2UniformShift/Noncollinear.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.isLeast_noncollinear_four
+      file: Paper2UniformShift/Noncollinear.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.isLeast_noncollinear_five
+      file: Paper2UniformShift/Noncollinear.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.isLeast_noncollinear_six
+      file: Paper2UniformShift/Noncollinear.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.grid23
+      file: Paper2UniformShift/Noncollinear.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.chk_sound
+      file: Paper2UniformShift/Certificate.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.classify
+      file: Paper2UniformShift/Classify.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.Gamma_image
+      file: Paper2UniformShift/SixRunners.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.six_012345
+      file: Paper2UniformShift/SixRunners.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.six_012456
+      file: Paper2UniformShift/SixRunners.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.six_012346
+      file: Paper2UniformShift/SixRunners.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.six_012347
+      file: Paper2UniformShift/SixRunners.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.six_012567
+      file: Paper2UniformShift/SixRunners.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.six_le
+      file: Paper2UniformShift/SixRunners.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.six_eq_iff
+      file: Paper2UniformShift/SixRunners.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.six_lt_iff
+      file: Paper2UniformShift/SixRunners.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.aConst_six_eq
+      file: Paper2UniformShift/SixRunners.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.shifted_six
+      file: Paper2UniformShift/SixRunners.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.six_le_rank
+      file: Paper2UniformShift/SixRunners.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.six_eq_iff_rank
+      file: Paper2UniformShift/SixRunners.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.six_le_real
+      file: Paper2UniformShift/SixRunners.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.six_eq_iff_real
+      file: Paper2UniformShift/SixRunners.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
 automation:
   methods:
     - method: agent
@@ -278,9 +382,17 @@ fidelity:
     inequality as there, but the line system, the levels and the resampling
     are replaced by two steps to faster runners and a frozen pair. The strict
     inequality for each set V also keeps its own direct proof. The baseline
-    needs k >= 2. Not formalized: the lower bound a_6 >= 48/35 of Theorem 1.3,
-    its equality case and its list of six-element sets, and the non-collinear
-    minima for k = 4, 5, 6.
+    needs k >= 2. The classification in Theorem 1.3 keeps the manuscript's
+    scheme (282 residue patterns modulo 17, then lifts by powers of two) but
+    not its collision test: each excluded pattern has a decision tree that
+    names a time and an arc containing all six runners, found by a randomised
+    search outside Lean and checked by the Lean kernel with decide +kernel.
+    The search program is not part of the package. All higher powers of two
+    are handled by certificates independent of the modulus instead of the
+    stability argument for the collision test. The non-collinear minima are
+    reduced to at most five integer speeds as in the manuscript, with a
+    different choice of the direction; the bounds for four and five speeds
+    are proved from their parity classes, without the margin 1/288.
 review:
   status: self-assessed
   notes: >-

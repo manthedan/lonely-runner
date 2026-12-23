@@ -208,7 +208,7 @@ theorem tau_lt_of_outliers {v : Fin k → ℝ} (hv : IsSpeeds v) (hm : 1 ≤ m) 
 
 /-- The speeds that delay the arrival: a slow block in `[1, k / B)` and the outliers
 `(k + 2) / z ^ m < … < (k + 2) / z`. -/
-def outlierSpeeds (k m : ℕ) (z : ℚ) (i : Fin k) : ℚ :=
+@[expose] def outlierSpeeds (k m : ℕ) (z : ℚ) (i : Fin k) : ℚ :=
   if (i : ℕ) < k - m then 1 + (k / (1 + 2 / k) ^ m - 1) * (i / k) else (k + 2) / z ^ (k - i)
 
 theorem outlierSpeeds_zero (hmk : m < k) (z : ℚ) : outlierSpeeds k m z 0 = 1 := by
@@ -216,26 +216,21 @@ theorem outlierSpeeds_zero (hmk : m < k) (z : ℚ) : outlierSpeeds k m z 0 = 1 :
   simp
 
 section
-variable {z : ℚ} (hk : 3 ≤ k) (hmk : m < k) (hB : (1 + 2 / (k : ℚ)) ^ m ≤ 2 + 1 / k)
-include hk hB
+variable {z : ℚ} (hmk : m < k) (hB : (1 + 2 / (k : ℚ)) ^ m < k)
+include hB
 
 omit [NeZero k] in
 private theorem one_lt_slow_ratio : 1 < k / (1 + 2 / (k : ℚ)) ^ m := by
-  have hk3 : (3 : ℚ) ≤ k := by exact_mod_cast hk
-  have hk0 : (0 : ℚ) < k := by linarith
-  rw [one_lt_div (by positivity)]
-  refine hB.trans_lt ?_
-  have : 1 / (k : ℚ) < 1 := by rw [div_lt_one hk0]; linarith
-  linarith
+  rwa [one_lt_div (by positivity)]
 
 omit [NeZero k] in
 private theorem slow_lt (i : Fin k) :
     1 + (k / (1 + 2 / (k : ℚ)) ^ m - 1) * (i / k) < k / (1 + 2 / (k : ℚ)) ^ m := by
-  have hk0 : (0 : ℚ) < k := by exact_mod_cast (by omega : 0 < k)
+  have hk0 : (0 : ℚ) < k := by exact_mod_cast i.pos
   have h1 : ((i : ℕ) : ℚ) / k < 1 := by
     rw [div_lt_one hk0]
     exact_mod_cast i.2
-  nlinarith [one_lt_slow_ratio hk hB]
+  nlinarith [one_lt_slow_ratio hB]
 
 include hmk
 
@@ -251,10 +246,10 @@ theorem strictMono_outlierSpeeds (hz : 1 < z) (hzR : z < 1 + 2 / k) :
   split_ifs with h1 h2 h2
   · have h3 : ((i : ℕ) : ℚ) / k < (j : ℕ) / k := by
       gcongr
-    have := one_lt_slow_ratio hk hB
+    have := one_lt_slow_ratio hB
     have := mul_lt_mul_of_pos_left h3 (sub_pos.mpr this)
     linarith
-  · refine (slow_lt hk hB i).trans ?_
+  · refine (slow_lt hB i).trans ?_
     have h3 : z ^ (k - (j : ℕ)) ≤ (1 + 2 / (k : ℚ)) ^ m :=
       (pow_le_pow_right₀ hz.le (by omega)).trans (pow_le_pow_left₀ hz0.le hzR.le m)
     calc (k : ℚ) / (1 + 2 / (k : ℚ)) ^ m ≤ k / z ^ (k - (j : ℕ)) := by gcongr
@@ -265,7 +260,7 @@ theorem strictMono_outlierSpeeds (hz : 1 < z) (hzR : z < 1 + 2 / k) :
 
 theorem isSpeeds_outlierSpeeds (hz : 1 < z) (hzR : z < 1 + 2 / k) :
     IsSpeeds fun i => (outlierSpeeds k m z i : ℝ) := by
-  refine ⟨?_, fun i j h => Rat.cast_lt.mpr (strictMono_outlierSpeeds hk hmk hB hz hzR h)⟩
+  refine ⟨?_, fun i j h => Rat.cast_lt.mpr (strictMono_outlierSpeeds hmk hB hz hzR h)⟩
   beta_reduce
   rw [outlierSpeeds_zero hmk, Rat.cast_one]
   exact one_pos
@@ -273,7 +268,7 @@ theorem isSpeeds_outlierSpeeds (hz : 1 < z) (hzR : z < 1 + 2 / k) :
 theorem outlierSpeeds_slow :
     (outlierSpeeds k m z ⟨k - m - 1, by omega⟩ : ℝ) ≤
       k / (1 + 2 / (k : ℝ)) ^ m * outlierSpeeds k m z 0 := by
-  have h := (slow_lt hk hB (⟨k - m - 1, by omega⟩ : Fin k)).le
+  have h := (slow_lt hB (⟨k - m - 1, by omega⟩ : Fin k)).le
   rw [outlierSpeeds_zero hmk, outlierSpeeds, ite_eq_left (by simp only; omega), Rat.cast_one,
     mul_one]
   have h := Rat.cast_le (K := ℝ) |>.mpr h
@@ -340,20 +335,6 @@ theorem le_of_mem_arrivals_outlierSpeeds (hmk : m < k) {z : ℚ} (hz : 1 < z)
     calc ((k : ℝ) + 2) * x * (k + 1) = (k + 2) * (x * (k + 1)) := by ring
       _ < _ := by gcongr
 
-/-- `τ` does not change when all speeds are multiplied by the same factor. -/
-theorem arrivals_const_mul {c : ℝ} (hc : 0 < c) (v : Fin k → ℝ) :
-    arrivals (fun i => c * v i) = arrivals v := by
-  ext x
-  constructor
-  · rintro ⟨t, ⟨ht, h⟩, rfl⟩
-    refine ⟨c * t, ⟨by positivity, fun i => ?_⟩, by ring⟩
-    have := h i
-    rwa [show c * v i * t = v i * (c * t) by ring] at this
-  · rintro ⟨t, ⟨ht, h⟩, rfl⟩
-    refine ⟨t / c, ⟨by positivity, fun i => ?_⟩, by field_simp⟩
-    rw [show c * v i * (t / c) = v i * t by field_simp]
-    exact h i
-
 omit [NeZero k] in
 /-- Positive rational speeds are proportional to integer speeds. -/
 theorem exists_nat_speeds (v : Fin k → ℚ) (hv : ∀ i, 0 < v i) :
@@ -368,17 +349,43 @@ theorem exists_nat_speeds (v : Fin k → ℚ) (hv : ∀ i, 0 < v i) :
   rw [h1, Rat.cast_def (v i)]
   field_simp
 
+/-- Integer speeds proportional to `outlierSpeeds k m z`. -/
+theorem exists_nat_outliers (hmk : m < k) (hB : (1 + 2 / (k : ℝ)) ^ m < k) {z : ℚ} (hz : 1 < z)
+    (hzR : z < 1 + 2 / k) : ∃ v : Fin k → ℕ, IsSpeeds (fun i => (v i : ℝ)) ∧
+      (v ⟨k - m - 1, by omega⟩ : ℝ) ≤ k / (1 + 2 / (k : ℝ)) ^ m * v 0 ∧
+      arrivals (fun i => (v i : ℝ)) = arrivals fun i => (outlierSpeeds k m z i : ℝ) := by
+  have hBq : (1 + 2 / (k : ℚ)) ^ m < k := by
+    rw [← Rat.cast_lt (K := ℝ)]
+    push_cast
+    exact hB
+  have hmono := strictMono_outlierSpeeds hmk hBq hz hzR
+  have hpos : ∀ i, 0 < outlierSpeeds k m z i := fun i =>
+    (show 0 < outlierSpeeds k m z 0 by rw [outlierSpeeds_zero hmk]; exact one_pos).trans_le
+      (hmono.monotone (Fin.zero_le i))
+  obtain ⟨N, u, hN, hu⟩ := exists_nat_speeds _ hpos
+  have hN' : (0 : ℝ) < N := by exact_mod_cast hN
+  have hsp := isSpeeds_outlierSpeeds hmk hBq hz hzR
+  refine ⟨u, ⟨?_, fun i j hij => ?_⟩, ?_, ?_⟩
+  · simp only [hu]
+    exact mul_pos hN' hsp.1
+  · simp only [hu]
+    exact mul_lt_mul_of_pos_left (hsp.2 hij) hN'
+  · rw [hu, hu, mul_left_comm]
+    exact mul_le_mul_of_nonneg_left (outlierSpeeds_slow hmk hBq) hN'.le
+  · simp only [hu]
+    exact arrivals_const_mul hN' _
+
 /-- For every number below `B / (k + 1)` there are admissible integer speeds that arrive later. -/
 theorem exists_outliers (hk : 3 ≤ k) (hmk : m < k) (hB : (1 + 2 / (k : ℝ)) ^ m ≤ 2 + 1 / k)
     {c : ℝ} (hc : c < (1 + 2 / (k : ℝ)) ^ m / (k + 1)) :
     ∃ v : Fin k → ℕ, IsSpeeds (fun i => (v i : ℝ)) ∧
       (v ⟨k - m - 1, by omega⟩ : ℝ) ≤ k / (1 + 2 / (k : ℝ)) ^ m * v 0 ∧
       (c : EReal) < tau fun i => (v i : ℝ) := by
-  have hk0 : (0 : ℝ) < k := by exact_mod_cast (by omega : 0 < k)
-  have hBq : (1 + 2 / (k : ℚ)) ^ m ≤ 2 + 1 / k := by
-    rw [← Rat.cast_le (K := ℝ)]
-    push_cast
-    exact hB
+  have hk3 : (3 : ℝ) ≤ k := by exact_mod_cast hk
+  have hk0 : (0 : ℝ) < k := by linarith
+  have hBk : (1 + 2 / (k : ℝ)) ^ m < k := by
+    have : 1 / (k : ℝ) < 1 := by rw [div_lt_one hk0]; linarith
+    linarith
   have hcont : Continuous fun z : ℝ => z ^ m / (k + 1) := by fun_prop
   obtain ⟨l, hl, hl'⟩ := exists_Ioc_subset_of_mem_nhds
     ((isOpen_Ioi.preimage hcont).mem_nhds hc) ⟨_, sub_one_lt (1 + 2 / (k : ℝ))⟩
@@ -391,24 +398,10 @@ theorem exists_outliers (hk : 3 ≤ k) (hmk : m < k) (hB : (1 + 2 / (k : ℝ)) ^
     rw [← Rat.cast_lt (K := ℝ)]
     push_cast
     exact hzR
-  have hmono := strictMono_outlierSpeeds hk hmk hBq hz1 hzR
-  have hpos : ∀ i, 0 < outlierSpeeds k m z i := fun i =>
-    (show 0 < outlierSpeeds k m z 0 by rw [outlierSpeeds_zero hmk]; exact one_pos).trans_le
-      (hmono.monotone (Fin.zero_le i))
-  obtain ⟨N, u, hN, hu⟩ := exists_nat_speeds _ hpos
-  have hN' : (0 : ℝ) < N := by exact_mod_cast hN
-  have hsp := isSpeeds_outlierSpeeds hk hmk hBq hz1 hzR
-  refine ⟨u, ⟨?_, fun i j hij => ?_⟩, ?_, ?_⟩
-  · simp only [hu]
-    exact mul_pos hN' hsp.1
-  · simp only [hu]
-    exact mul_lt_mul_of_pos_left (hsp.2 hij) hN'
-  · rw [hu, hu, mul_left_comm]
-    exact mul_le_mul_of_nonneg_left (outlierSpeeds_slow hk hmk hBq) hN'.le
-  · refine (EReal.coe_lt_coe_iff.mpr hcz).trans_le (le_tau fun x hx => ?_)
-    simp only [hu] at hx
-    rw [arrivals_const_mul hN'] at hx
-    exact le_of_mem_arrivals_outlierSpeeds hmk hz1 hzR hx
+  obtain ⟨v, hv, hs, ha⟩ := exists_nat_outliers hmk hBk hz1 hzR
+  refine ⟨v, hv, hs, (EReal.coe_lt_coe_iff.mpr hcz).trans_le (le_tau fun x hx => ?_)⟩
+  rw [ha] at hx
+  exact le_of_mem_arrivals_outlierSpeeds hmk hz1 hzR hx
 
 /-! ### Theorem 1.8 -/
 

@@ -208,3 +208,119 @@ example {v : Fin k → ℝ} (hv : 0 < v 0 ∧ StrictMono v)
     ∃ x ∈ goodLaps k v, x < (1 + 2 / (k : ℝ)) ^ m / (k + 1) :=
   tau_lt_iff.mp (tau_lt_of_outliers hv hm hmk hB hs)
 end
+
+/-! ### Theorem 1.4 -/
+
+-- `v₂, …, v_k` is an arithmetic progression.
+example {k : ℕ} [NeZero k] (v : Fin k → ℝ) :
+    IsProgression v ↔ ∃ a d : ℝ, ∀ i : Fin k, i ≠ 0 → v i = a + i * d := Iff.rfl
+
+-- If `k ≥ 10`, there is a good time within `min (k / (k + 1)) (1 / 2 + 5 / k)` laps.
+example {k : ℕ} [NeZero k] {v : Fin k → ℝ} (hk : 10 ≤ k) (hv : 0 < v 0 ∧ StrictMono v)
+    (hp : ∃ a d : ℝ, ∀ i : Fin k, i ≠ 0 → v i = a + i * d) :
+    tau v ≤ ((min ((k : ℝ) / (k + 1)) (1 / 2 + 5 / k) : ℝ) : EReal) := ap_barrier hk hv hp
+example {k : ℕ} [NeZero k] {v : Fin k → ℝ} (hk : 10 ≤ k) (hv : 0 < v 0 ∧ StrictMono v)
+    (hp : ∃ a d : ℝ, ∀ i : Fin k, i ≠ 0 → v i = a + i * d) :
+    ∃ x ∈ goodLaps k v, x ≤ k / (k + 1) ∧ x ≤ 1 / 2 + 5 / k := by
+  have h := ap_barrier hk hv hp
+  have hne : (arrivals v).Nonempty := by
+    by_contra he
+    simp [tau, Set.not_nonempty_iff_eq_empty.mp he] at h
+  rw [tau_eq_sInf hv.1 hne, EReal.coe_le_coe_iff] at h
+  exact ⟨_, arrivals_unfold v ▸ (isLeast_arrivals hv.1 hne).1, le_min_iff.mp h⟩
+
+-- The supremum `P_k` over this class, for real and for integer speeds.
+example (k : ℕ) [NeZero k] : P k = ⨆ (v : Fin k → ℝ) (_ : 0 < v 0 ∧ StrictMono v)
+    (_ : ∃ a d : ℝ, ∀ i : Fin k, i ≠ 0 → v i = a + i * d), tau v := rfl
+example (k : ℕ) [NeZero k] : PInt k =
+    ⨆ (v : Fin k → ℕ) (_ : 0 < (v 0 : ℝ) ∧ StrictMono fun i => (v i : ℝ))
+      (_ : ∃ a d : ℝ, ∀ i : Fin k, i ≠ 0 → (v i : ℝ) = a + i * d), tau fun i => (v i : ℝ) := rfl
+example (k : ℕ) [NeZero k] : (((k : ℝ) / (2 * (k + 1)) : ℝ) : EReal) < P k := lt_P k
+example (k : ℕ) [NeZero k] : (((k : ℝ) / (2 * (k + 1)) : ℝ) : EReal) < PInt k := lt_PInt k
+example : Filter.Tendsto (fun n : ℕ => P (n + 1)) Filter.atTop (nhds ((1 / 2 : ℝ) : EReal)) :=
+  tendsto_P
+example : Filter.Tendsto (fun n : ℕ => PInt (n + 1)) Filter.atTop (nhds ((1 / 2 : ℝ) : EReal)) :=
+  tendsto_PInt
+
+/-! ### Lemma 4.7, Theorem 4.8 and Proposition 4.9 -/
+
+example {a p : ℤ → ℝ} (ha : ∀ j, 0 ≤ a j ∧ a j ≤ 1) (h0 : ∀ j < 0, a j = 0)
+    (hp : ∀ j, a j * (1 - a (j - 1)) ≤ p j) {J : ℤ} (hJ : a J = 1) :
+    ∃ i, 1 ≤ p i + p (i + 1) + p (i + 2) + p (i + 3) :=
+  four_budget (fun j => (ha j).1) (fun j => (ha j).2) h0 hp hJ
+
+-- The statement of the manuscript, in which `β i = 0` for all `v i < Q²`.
+example {k M : ℕ} [NeZero k] {v β : Fin k → ℝ} (hk : 3 ≤ k) (_ : 1 ≤ M) (hM : M ≤ k / 2) :
+    let D : ℝ := k + 1
+    let h : ℝ := D - 2 * M
+    let r : ℕ := ⌈6 * k / h⌉₊
+    let Q : ℝ := 2 * D * r ^ 2
+    let Θ : ℝ := 2 / (h + 3)
+    v 0 = 1 → StrictMono v → (∀ i, v i < Q ^ 2 → β i = 0) →
+    (∀ b : ℝ, 1 ≤ b → (Finset.univ.filter fun i => b ≤ v i ∧ v i ≤ Q ^ 4 * b).card ≤ M) →
+    ∃ t : ℝ, 0 < t ∧ t < Θ ∧ ∀ i, 1 / D ≤ dist₁ (v i * t + β i) := by
+  intro D h r Q Θ hv0 hv hβ hwin
+  have hQ : ((2 * (k + 1) * r ^ 2 : ℕ) : ℝ) = Q := by simp only [Q, D]; push_cast; ring
+  simp only [← UnitAddCircle.norm_eq]
+  refine shifted_dispersion hk hM rfl rfl rfl rfl hv hv0 (fun i hi => hβ i ?_) (by rwa [hQ])
+  rw [hQ] at hi
+  rcases Nat.eq_zero_or_pos r with h0 | h0
+  · have : (1 : ℝ) ≤ v i := hv0 ▸ hv.monotone (Fin.zero_le i)
+    simp only [Q, h0] at hi
+    norm_num at hi
+    linarith
+  · have h1 : (1 : ℝ) ≤ Q := by
+      rw [← hQ]
+      exact_mod_cast Nat.mul_pos (by omega) (Nat.pow_pos h0)
+    exact hi.trans_le (le_self_pow₀ h1 two_ne_zero)
+
+example {k : ℕ} [NeZero k] {v : Fin k → ℝ} (hk : 3 ≤ k) (hv : 0 < v 0 ∧ StrictMono v)
+    (h : ∀ x ∈ goodLaps k v, 1 / 2 ≤ x) :
+    ∃ b : ℝ, 0 < b ∧ k < 2 * (Finset.univ.filter fun i =>
+      b ≤ v i ∧ v i ≤ (72 * ((k : ℝ) + 1) * k ^ 2) ^ 4 * b).card :=
+  half_lap_majority hk hv (le_tau fun x hx => h x (arrivals_unfold v ▸ hx))
+
+example {k : ℕ} [NeZero k] (hk : 5 ≤ k) {B H V : ℝ} (_ : 2 ≤ B) (_ : 0 < H) (_ : 0 < V) :
+    ∃ v β : Fin k → ℚ, v 0 = 1 ∧ StrictMono v ∧ (∀ i, (v i : ℝ) < V → β i = 0) ∧
+      (∀ b : ℝ, 0 < b → (Finset.univ.filter fun i => b ≤ (v i : ℝ) ∧ (v i : ℝ) ≤ B * b).card ≤
+        (k + 1) / 2 + 1) ∧
+      ¬ ∃ t ∈ Set.Icc 0 H, ∀ i, 1 / ((k : ℝ) + 1) ≤ dist₁ (v i * t + β i) := by
+  obtain ⟨v, β, h0, hv, hβ, hwin, h⟩ := half_sharp hk B H V
+  refine ⟨v, β, h0, hv, hβ, hwin, ?_⟩
+  rintro ⟨t, ⟨ht0, htH⟩, ht⟩
+  obtain ⟨i, hi⟩ := h t ht0 htH
+  rw [UnitAddCircle.norm_eq] at hi
+  exact absurd (ht i) (not_le.mpr hi)
+example : Filter.Tendsto (fun k : ℕ => (((k + 1) / 2 + 1 : ℕ) : ℝ) / k) Filter.atTop
+    (nhds (1 / 2)) := tendsto_half_sharp
+
+/-! ### Proposition 4.11 -/
+
+-- There are infinitely many such pairs, and in every such case the supremum under the hypothesis on
+-- the slow runners is larger than `B / (k + 1)`.
+example (N : ℕ) : ∃ k m : ℕ, N < k ∧ m < k ∧
+    2 + 1 / (k : ℝ) < (1 + 2 / (k : ℝ)) ^ m ∧ (1 + 2 / (k : ℝ)) ^ m < 2 + 3 / k := by
+  obtain ⟨k, m, _, hmk, hN, h1, h2, -⟩ := infinite_overruns N
+  exact ⟨k, m, hN, hmk, h1, h2⟩
+example {k m : ℕ} [NeZero k] (hmk : m < k) (hL : 2 + 1 / (k : ℝ) < (1 + 2 / (k : ℝ)) ^ m)
+    (hU : (1 + 2 / (k : ℝ)) ^ m < 2 + 3 / k) : (((1 + 2 / (k : ℝ)) ^ m / (k + 1) : ℝ) : EReal) <
+    ⨆ (v : Fin k → ℝ) (_ : 0 < v 0 ∧ StrictMono v)
+      (_ : v ⟨k - m - 1, by omega⟩ ≤ k / (1 + 2 / (k : ℝ)) ^ m * v 0), tau v :=
+  lt_iSup_tau_overrun hmk hL hU
+example {k m : ℕ} [NeZero k] (hmk : m < k) (hL : 2 + 1 / (k : ℝ) < (1 + 2 / (k : ℝ)) ^ m)
+    (hU : (1 + 2 / (k : ℝ)) ^ m < 2 + 3 / k) :
+    ∃ v : Fin k → ℕ, (0 < (v 0 : ℝ) ∧ StrictMono fun i => (v i : ℝ)) ∧
+      (v ⟨k - m - 1, by omega⟩ : ℝ) ≤ k / (1 + 2 / (k : ℝ)) ^ m * v 0 ∧
+      ∀ x ∈ goodLaps k (fun i => (v i : ℝ)), (1 + 2 / (k : ℝ)) ^ m / (k + 1) < x := by
+  obtain ⟨v, hv, hs, h⟩ := exists_overrun hmk hL hU
+  refine ⟨v, hv, hs, fun x hx => EReal.coe_lt_coe_iff.mp (h.trans_le ?_)⟩
+  exact iInf₂_le x (arrivals_unfold (fun i => (v i : ℝ)) ▸ hx)
+
+/-! ### Proposition 5.2 -/
+
+-- `v ⟨k - 1, _⟩` is `v_k`.
+example {k : ℕ} [NeZero k] [NeZero (k - 1)] {v : Fin k → ℝ} (hv : 0 < v 0 ∧ StrictMono v)
+    (hratio : ((k : ℝ) * (k + 1) / 2) ^ (k - 1) ≤
+      v ⟨k - 1, Nat.sub_one_lt (NeZero.ne k)⟩ / v 0) :
+    tau v ≤ S (k - 1) + ((1 / ((k : ℝ) * (k + 1)) : ℝ) : EReal) :=
+  merging hv ((le_div_iff₀ hv.1).mp hratio)

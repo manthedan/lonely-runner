@@ -18,3 +18,8 @@ public import Paper3RiffordArrival.Cut
 public import Paper3RiffordArrival.Dispersion
 public import Paper3RiffordArrival.LogLength
 public import Paper3RiffordArrival.Outliers
+public import Paper3RiffordArrival.Progression
+public import Paper3RiffordArrival.Refinement
+public import Paper3RiffordArrival.Shifts
+public import Paper3RiffordArrival.Overrun
+public import Paper3RiffordArrival.Merging

@@ -70,6 +70,31 @@ import Lean.Util.CollectAxioms
 #print axioms Paper3.exists_outliers
 #print axioms Paper3.iSup_tau_outliers
 #print axioms Paper3.iSup_tau_outliers_nat
+#print axioms Paper3.clear_grid
+#print axioms Paper3.ap_barrier
+#print axioms Paper3.P_le
+#print axioms Paper3.lt_tau_apSpeeds
+#print axioms Paper3.lt_PInt
+#print axioms Paper3.lt_P
+#print axioms Paper3.tendsto_P
+#print axioms Paper3.tendsto_PInt
+#print axioms Paper3.four_budget
+#print axioms Paper3.mass_pos
+#print axioms Paper3.volume_near_le
+#print axioms Paper3.volume_hits_le
+#print axioms Paper3.exists_survivor
+#print axioms Paper3.shifted_dispersion
+#print axioms Paper3.half_lap_majority
+#print axioms Paper3.half_sharp
+#print axioms Paper3.tendsto_half_sharp
+#print axioms Paper3.exists_overrun
+#print axioms Paper3.lt_iSup_tau_overrun
+#print axioms Paper3.lt_iSup_tau_overrun_nat
+#print axioms Paper3.exists_overrun_pair
+#print axioms Paper3.first_violation
+#print axioms Paper3.infinite_overruns
+#print axioms Paper3.exists_merged
+#print axioms Paper3.merging
 
 /-! Fail unless every declaration of the library uses only the three standard axioms. -/
 open Lean Elab Command in

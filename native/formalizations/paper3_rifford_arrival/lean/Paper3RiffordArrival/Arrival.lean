@@ -34,6 +34,18 @@ theorem le_norm_coe {x δ : ℝ} (n : ℤ) (h : n + δ ≤ x) (h' : x ≤ n + 1 
   · have : (n : ℝ) + 1 ≤ round x := by exact_mod_cast hm
     exact le_abs.mpr (Or.inr (by linarith))
 
+theorem le_norm_of_forall {x δ : ℝ} (h : ∀ n : ℤ, δ ≤ |x - n|) : δ ≤ ‖(x : UnitAddCircle)‖ := by
+  rw [UnitAddCircle.norm_eq]
+  exact h _
+
+theorem norm_le_abs_sub (x : ℝ) (n : ℤ) : ‖(x : UnitAddCircle)‖ ≤ |x - n| := by
+  rw [UnitAddCircle.norm_eq]
+  exact round_le x n
+
+theorem coe_intCast_eq_zero (n : ℤ) : ((n : ℝ) : UnitAddCircle) = 0 := by
+  rw [AddCircle.coe_eq_zero_iff]
+  exact ⟨n, by simp⟩
+
 /-! ### `τ` as a minimum -/
 
 variable {k : ℕ} [NeZero k] {v : Fin k → ℝ}
@@ -92,6 +104,27 @@ theorem tau_eq_mul_sInf (hv : 0 < v 0) (h : ∃ t, IsGood v t) :
     simp only [arrivals, Set.mem_smul_set, Set.mem_ofPred_eq, smul_eq_mul, eq_comm]
   obtain ⟨t, ht⟩ := h
   rw [tau_eq_sInf hv ⟨_, t, ht, rfl⟩, e, Real.sInf_smul_of_nonneg hv.le, smul_eq_mul]
+
+/-- A strict lower bound for every good time is a strict lower bound for `τ(v)`. -/
+theorem lt_tau (hv : 0 < v 0) {c : ℝ} (h : ∀ x ∈ arrivals v, c < x) : (c : EReal) < tau v := by
+  rcases (arrivals v).eq_empty_or_nonempty with he | hne
+  · simp [tau, he]
+  · rw [tau_eq_sInf hv hne]
+    exact EReal.coe_lt_coe_iff.mpr (h _ (isLeast_arrivals hv hne).1)
+
+/-- `τ` does not change when all speeds are multiplied by the same factor. -/
+theorem arrivals_const_mul {c : ℝ} (hc : 0 < c) (v : Fin k → ℝ) :
+    arrivals (fun i => c * v i) = arrivals v := by
+  ext x
+  constructor
+  · rintro ⟨t, ⟨ht, h⟩, rfl⟩
+    refine ⟨c * t, ⟨by positivity, fun i => ?_⟩, by ring⟩
+    have := h i
+    rwa [show c * v i * t = v i * (c * t) by ring] at this
+  · rintro ⟨t, ⟨ht, h⟩, rfl⟩
+    refine ⟨t / c, ⟨by positivity, fun i => ?_⟩, by field_simp⟩
+    rw [show c * v i * (t / c) = v i * t by field_simp]
+    exact h i
 
 /-! ### Suprema -/
 

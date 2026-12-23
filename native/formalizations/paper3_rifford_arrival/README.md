@@ -1,7 +1,8 @@
-# Paper 3: exact first-arrival witnesses, dispersion and outliers
+# Paper 3: exact first-arrival witnesses, progressions, dispersion and outliers
 
 Lean 4 package for [`manuscript.tex`](../../../paper/rifford-first-arrival/manuscript.tex): the exact
-lower bounds for `S₅`, `S₆`, `S₇`, `S₉`, and Theorems 1.5, 1.7 and 1.8, which hold for general `k`.
+lower bounds for `S₅`, `S₆`, `S₇`, `S₉`, and the results for general `k`: Theorems 1.4, 1.5, 1.7, 1.8 and
+4.8, and Propositions 4.9, 4.11 and 5.2. What is left out rests on computer searches or is listed below.
 Sources are in [`lean/`](lean). Toolchain `leanprover/lean4:v4.37.0`, Mathlib `v4.37.0`
 (`b19a33db`), as in [`paper1_fourier_certificates`](../paper1_fourier_certificates).
 
@@ -51,6 +52,16 @@ time and no earlier time is good. Runners are numbered from `0`.
 | Lemma 4.10 | `log_length_le` | in `[a, Ba]`, `B ≤ (2-δ)/(1-δ)`, the returns of one runner have logarithmic length at most `log((1+δ)/(1-δ))` |
 | Thm. 1.8 | `tau_lt_of_outliers` | if `B = (1+2/k)^m ≤ 2+1/k` and `v_{k-m} ≤ (k/B)v₁`, then `τ(v) < B/(k+1)` |
 | Thm. 1.8 | `iSup_tau_outliers`, `iSup_tau_outliers_nat` | the supremum of `τ` over these speeds is exactly `B/(k+1)`, for real and for integer speeds; by `tau_lt_of_outliers` it is not attained |
+| Thm. 1.4 | `ap_barrier` | if `k ≥ 10` and `v₂, …, v_k` is an arithmetic progression, then `τ(v) ≤ min(k/(k+1), 1/2 + 5/k)` |
+| Thm. 1.4 | `lt_P`, `tendsto_P`, `lt_PInt`, `tendsto_PInt` | the supremum `P_k` over this class exceeds `k/(2(k+1))` and tends to `1/2`, for real and for integer speeds |
+| Lemma 2.6 | `clear_grid` | clearing a grid: under (2.11) there is a good time close to `M/q`, where all fast phases lie in one translate of `ℤ/q` |
+| Lemma 4.7 | `four_budget`, `mass_pos` | if a mass is removed completely in stages, four consecutive budgets have sum at least `1` |
+| Thm. 4.8 | `shifted_dispersion` | runners with starts `βᵢ`, equal to `0` for the slow ones: if every window of ratio `Q⁴` holds at most `M ≤ ⌊k/2⌋` speeds, there is a good time `0 < t < 2/(h+3)`, `h = k+1-2M`; `k ≥ 3` |
+| after Thm. 4.8 | `half_lap_majority` | common start, `k ≥ 3`: if `τ(v) ≥ 1/2`, more than `k/2` of the speeds lie in one window of ratio `(72(k+1)k²)⁴` |
+| Prop. 4.9 | `half_sharp`, `tendsto_half_sharp` | for `k ≥ 5` and all `B`, `H`, `V` there are rational speeds and starts, with at most `m = ⌊(k+1)/2⌋+1` speeds in every window `[b, Bb]`, common start below `V`, and no good time in `[0, H]`; `m/k → 1/2` |
+| Prop. 4.11 | `exists_overrun`, `lt_iSup_tau_overrun`, `lt_iSup_tau_overrun_nat` | if `2+1/k < B < 2+3/k`, the supremum of Theorem 1.8 is larger than `B/(k+1)`, already over integer speeds |
+| Prop. 4.11 | `exists_overrun_pair`, `infinite_overruns` | there are infinitely many such `k`; `m` is then the first exponent beyond the range of Theorem 1.8 (`first_violation`) |
+| Prop. 5.2 | `merging` | if `k ≥ 2` and `v_k ≥ (k(k+1)/2)^(k-1) v₁`, then `τ(v) ≤ S_{k-1} + 1/(k(k+1))` |
 
 The manuscript gives the exact first arrival of Bonfioli's family only for `j = 1`; the formula for all
 `j` is an addition.
@@ -61,7 +72,7 @@ or `8`. These coefficients are nonnegative too. `defect1_eq` and `defect2_eq` id
 with the finite sums, and `cert1A_eq`, …, `cert2C_eq` prove the expansions, so the generated
 coefficients are not trusted.
 
-The proofs of the three general theorems follow the manuscript, with these changes.
+The proofs of the general theorems follow the manuscript, with these changes.
 
 - Lemma 4.2 is replaced by a bound for the total rise of the surviving density (`Rise`): removing an
   interval increases the total rise by at most the mean of the density over that interval. The
@@ -72,6 +83,13 @@ The proofs of the three general theorems follow the manuscript, with these chang
   manuscript contracts the gaps and uses convexity.
 - The hypotheses `m ≥ 1` in Theorem 1.5 and `k ≥ 1/c` in Corollary 1.6(ii) are not needed. The upper
   bound of Theorem 1.8 does not need `k ≥ 3`.
+- Theorem 4.8 is proved with `βᵢ = 0` only for `vᵢ < Q`. The manuscript assumes it for `vᵢ < Q²`. The
+  hypothesis `M ≥ 1` follows from the window at `b = 1`.
+- In Proposition 4.9 the conditions `B ≥ 2`, `H > 0` and `V > 0` are not needed.
+- Proposition 5.2 is stated without `S_{k-1} < ∞`. It is trivial if `S_{k-1} = ∞`.
+
+[`CheckStatements.lean`](lean/CheckStatements.lean) derives the main statements in the form of the
+manuscript, with the package definitions unfolded.
 
 ## What is not proved here
 
@@ -79,9 +97,9 @@ The proofs of the three general theorems follow the manuscript, with these chang
   the bound of Theorem 1.3 for bounded ratio. These rest on the manuscript's finite searches. The
   package therefore proves `S₅ ≥ 95/66` and `S₆ ≥ 55/42`, not equality, and not `S₅ > S₆ < S₇`.
 - The ranges of `v_k/v₁` and the profile `Φ` in Theorems 1.1 and 1.2.
-- Theorem 1.4 (arithmetic progressions), Theorem 4.8 and Proposition 4.9 (arbitrary starting positions),
-  and Proposition 4.11 (the outlier formula fails beyond `B = 2 + 1/k`).
-- Proposition 5.2, and the rows of the table in Section 6 other than `k = 9`.
+- The rows of the table in Section 6 other than `k = 9`.
+- Remarks and examples in the text, such as Remark 2.11, the fractions after Lemma 4.7 that rule out
+  three budgets, and the consequence of Theorem 4.8 for geometric growth.
 
 ## Check
 

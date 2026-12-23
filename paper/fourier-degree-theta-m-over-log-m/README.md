@@ -149,7 +149,7 @@ v0.4 schema).
 **Before submission.**
 
 - [ ] Insert author data (placeholder in `\author`).
-- [ ] Build the PDF with a TeX installation and read the log. This has not been done.
+- [x] Build the PDF with TeX and read the log (29 pages in both `tectonic 0.15.0` and `pdfTeX`, zero warnings or overfull boxes).
 - [x] Bibliography checked entry by entry on 2026-12-22 against arXiv, Crossref,
       zbMATH and `native/literature.yaml`.
 - [x] Ancillary script runs from an isolated copy (2026-12-22).

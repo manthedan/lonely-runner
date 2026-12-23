@@ -47,11 +47,12 @@ exclusion, shifted witness and first-window bounds.
 ## Lean 4 verification
 
 The [Lean 4 package](../../native/formalizations/paper2_uniform_shift/README.md)
-formalizes Theorems 1.1, 1.2 and 1.4 and parts of Theorem 1.3, with Lean and
-Mathlib v4.37.0. It has 532 declarations, no `sorry` and no `native_decide`,
-and uses only the standard axioms `propext`, `Classical.choice` and
-`Quot.sound`. It is replayed by `leanchecker`; its 58 listed main results and
-their dependencies (53,223 declarations) are also checked by Nanoda.
+proves every main theorem of the manuscript (Theorems 1.1, 1.2, 1.3 and 1.4),
+with Lean and Mathlib v4.37.0. It has 1,117 declarations in 54 modules, no
+`sorry` and no `native_decide`, and uses only the standard axioms `propext`,
+`Classical.choice` and `Quot.sound`. It is replayed by `leanchecker`; its 83
+audited main results and their dependencies (55,433 declarations) are also
+checked by Nanoda.
 
 ### What is machine-checked
 
@@ -65,13 +66,24 @@ Names are in the `Paper2` namespace.
 | Theorem 1.2 (i) | `aConst_le_rank`, `isGLB_rank` | Same infimum a_k in every rank |
 | Theorem 1.2 (ii) | `shifted_lower_bound` | Lower bound for the ordinary shifted problem |
 | Theorem 1.2 (iii) | `grid_lower`, `grid_lower_sharp` | 2×n grid lower bound, sharp at n = 2 |
-| Theorem 1.3, k = 3 | `noncollinear_three` | 3Γ = 3/2 for non-collinear triples |
-| Theorem 1.3, upper bounds | `grid22`, `grid23_upper`, `aConst_six` | 4Γ of the 2×2 grid is 3/2; 6Γ of the 2×3 grid is at most 3/2; a₆ ≤ 48/35 |
+| Theorem 1.3, value | `aConst_six_eq` | a₆ = 48/35 |
+| Theorem 1.3, equality | `six_eq_iff`, `six_eq_iff_rank`, `six_eq_iff_real` | Only six-term arithmetic progressions attain 48/35: integers, any rank, real speeds |
+| Theorem 1.3, classification | `six_lt_iff`, `classify`, `six_012345`, `six_012456`, `six_012346`, `six_012347` | The four integer sets with 6Γ < 24/17 and their values |
+| Theorem 1.3, boundary | `six_012567` | 6Γ = 24/17 at 012567 |
+| Theorem 1.3, not on a line | `isLeast_noncollinear_three`, `…_four`, `…_five`, `…_six` | Exact minima 3/2, 3/2, 25/16, 3/2 of kΓ for k = 3, 4, 5, 6 |
+| Theorem 1.3, grid | `grid23` | 6Γ of the 2×3 grid is 3/2 |
+| After Theorem 1.3 | `shifted_six` | The bound 8/35 − D/(4m) without the shift |
 | Theorem 1.4 (i) | `sInf_real_eq_sInf_nat` | Real and integer speed infima coincide for all fixed phases |
 | Theorem 1.4 (i), free shift | `isGLB_real` | a_k is also the infimum over distinct real speeds |
 | Theorem 1.4 (ii), lower bound | `window_lower_bound`, `window_exists` | k·L₁ ≥ √2 − 1 on the first unit window, even with repeated speeds |
 | Theorem 1.4 (ii), sharpness | `window_sharp_even`, `window_odd`, `window_odd_tendsto` | Equality of the infimum for even k; convergence along odd k |
 | Lemma 2.2, Proposition 2.3 | `forest_lemma`, `one_le_aConst` | Forest lemma; a_k ≥ 1 for k ≥ 2 |
+
+The statements of Theorem 1.3 are checked, but its finite steps are not the
+printed ones. In place of the collision test and its stability argument, the
+Lean kernel evaluates a checker, proved sound in Lean, on certificates that name
+times and arcs (`decide +kernel`). The certificates were found by a randomised
+search outside Lean; the proof does not depend on that program.
 
 ### Appendix A is the checked proof of Theorem 1.1
 
@@ -97,22 +109,22 @@ package still contains that weaker bound as `uniform_separation_paper`.
 
 ### What is not yet in Lean
 
+None of these is part of Theorems 1.1–1.4.
+
 - Section 3: the soft proof of inf a_k > 1 (limiting line system and infinite
   descent).
-- Theorem 1.3: the lower bound a₆ ≥ 48/35.
-- Theorem 1.3: that only six-term arithmetic progressions attain it.
-- Theorem 1.3: the classification of the four integer six-element sets with
-  6Γ < 24/17, and the boundary value 24/17 at 012567.
-- Theorem 1.3: the sharp non-collinear minima for k = 4, 5, 6. Only the upper
-  bounds from the 2×2 grid (k = 4) and the 2×3 grid (k = 6) are formalized.
+- Section 4: the table of minima by residue class modulo three, and the Fourier
+  comparison that follows it.
+- Lemma 4.2: the values w₃, w₄, w₅ as stated, and the bound ½ + 1/288 for five
+  integers not in arithmetic progression. Lean proves the three lower bounds
+  (`gathers_three`, `gathers_four`, `gathers_five`), but of the matching upper
+  bounds only that for w₄ (`four_witness`).
+- Remark 4.1.
 - After Theorem 1.4: that the infimum of L₁ is zero without v_i ≥ 1.
-- Remark 4.1; Lemma 4.2 apart from w₂ = 1 (so not w₃, w₄, w₅ or the bound for
-  five integers); Proposition 4.3 apart from its k = 3 consequence.
-- Section 4: the results by residue class modulo three.
 
-For the finite computations these rely on the manuscript text and
-[`ancillary/verify_paper2.py`](ancillary/verify_paper2.py), an exact computer
-check that is not a formal proof.
+For the finite computations in the printed proofs these rely on the manuscript
+text and [`ancillary/verify_paper2.py`](ancillary/verify_paper2.py), an exact
+computer check that is not a formal proof.
 
 **The statements have not been independently reviewed.** The package metadata
 records it as self-assessed, with no line-by-line human review. There is no
@@ -165,7 +177,8 @@ native/replays/wave60c, and its prose has had no independent review.
 - [ ] Add the AI-assistance disclosure (`formalization.yaml` records that an AI
       agent produced the Lean code): `[disclosure]`.
 - [ ] Have someone independent compare the Lean statements with the manuscript.
-- [ ] Run `pdflatex manuscript.tex` twice and inspect the PDF. The bibliography is inline.
+- [x] Build the PDF with TeX (36 A4 pages in `tectonic 0.15.0`). The bibliography is inline.
+- [ ] Inspect the final PDF.
 - [x] Bibliography checked on 2026-12-22 against arXiv, Crossref, zbMATH and native/literature.yaml.
 - [x] Standalone ancillary script tested in isolation under Python optimization.
 

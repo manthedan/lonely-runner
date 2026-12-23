@@ -376,13 +376,12 @@ automation:
   spend_usd: not tracked
 fidelity:
   divergences: >-
-    Theorem 1.1 is proved with the constant 10^(-600) / 2, which implies the
-    manuscript's 10^(-300000000) / 2. Its proof differs from the
-    manuscript's: the persistence of adjacency is taken from the window
-    inequality as there, but the line system, the levels and the resampling
-    are replaced by two steps to faster runners and a frozen pair. The strict
-    inequality for each set V also keeps its own direct proof. The baseline
-    needs k >= 2. The classification in Theorem 1.3 keeps the manuscript's
+    Theorem 1.1 is proved with the manuscript's constant 10^(-600) / 2 by the
+    argument written out in its Appendix A. The soft proof in Section 3 (the
+    limiting line system and infinite descent) is not formalized. The package
+    also keeps the weaker bound 10^(-300000000) / 2 of an earlier draft. The
+    strict inequality for each set V also keeps its own direct proof. The
+    baseline needs k >= 2. The classification in Theorem 1.3 keeps the manuscript's
     scheme (282 residue patterns modulo 17, then lifts by powers of two) but
     not its collision test: each excluded pattern has a decision tree that
     names a time and an arc containing all six runners, found by a randomised

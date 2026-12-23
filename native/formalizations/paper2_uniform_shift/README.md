@@ -17,7 +17,7 @@ integers, `GammaRank V` is the version for `V ⊂ ℤʳ`, `aConst k` is `a_k = i
 | Manuscript | Lean (`Paper2.`) | Statement |
 |---|---|---|
 | Thm 1.1 | `uniform_separation` | `a_k ≥ 1 + 10⁻⁶⁰⁰/2` for every `k ≥ 3` |
-| Thm 1.1 | `uniform_separation_paper`, `one_lt_iInf_aConst` | the two statements of the manuscript, `a_k ≥ 1 + 10⁻³⁰⁰⁰⁰⁰⁰⁰⁰/2` and `inf_{k≥3} a_k > 1` |
+| Thm 1.1 | `one_lt_iInf_aConst`, `uniform_separation_paper` | `inf_{k≥3} a_k > 1`; and the weaker bound `a_k ≥ 1 + 10⁻³⁰⁰⁰⁰⁰⁰⁰⁰/2` printed in an earlier draft of the manuscript |
 | Thm 1.1 | `exists_large_gap`, `separation` | for distinct integer speeds and all starting points, some arc between consecutive runners is longer than `(2 + 10⁻⁶⁰⁰)/k` at some time; `k Γ(V) ≥ 1 + 10⁻⁶⁰⁰/2` |
 | Thm 1.1 | `uniform_separation_rank`, `uniform_separation_real` | the same bound for `V ⊂ ℤʳ`, and for distinct real speeds with real time |
 | Thm 1.4 (i) | `sInf_real_eq_sInf_nat` | for all fixed phases the infimum of `L(v; α)` over distinct positive real speeds equals the infimum over distinct positive integer speeds |
@@ -60,9 +60,10 @@ false for `k = 1`; the manuscript also states it for `k ≥ 2`.
 
 ## The proof of Theorem 1.1
 
-The first part follows the manuscript, the second does not. The manuscript's effective proof (its
-Appendix A) goes through levels of speeds and resampling, and gives `10⁻³⁰⁰⁰⁰⁰⁰⁰⁰/2`. Here two steps
-suffice, and the margin is `10⁻⁶⁰⁰/2`. No attempt was made to optimise it. Distances are multiplied by
+Appendix A of the manuscript writes out this proof lemma by lemma, with the same constants and the same
+margin `10⁻⁶⁰⁰/2`, and lists the Lean declaration behind each lemma. The first step is shared with the
+soft proof in Section 3 of the manuscript, the rest is not. No attempt was made to optimise the margin.
+Distances are multiplied by
 `k`, so the mean gap is `1`. Assume that all gaps are at most `2 + ρ` at all times, with `ρ = 10⁻⁶⁰⁰`.
 
 1. The window inequality is nearly an equality on average over the window length (`window_ineq`,
@@ -137,10 +138,14 @@ time by the torus (`exists_GammaRank_le_real`).
 
 - The table of minima of `6 Γ` by residue class modulo three (end of Section 4), which is not part of
   Theorem 1.3.
-- The margin `1/288` in Lemma 4.1 for five integers that do not form an arithmetic progression, and the
-  manuscript's collision test with its stability argument.
-- The manuscript's own proof of Theorem 1.1 (the limiting line system, the infinite descent, and the
-  effective argument in Appendix A).
+- In Lemma 4.2: the values `w₃, w₄, w₅` as stated (the lower bounds are `gathers_three`, `gathers_four`
+  and `gathers_five`, but of the matching upper bounds only that for `w₄`, `four_witness`, is proved),
+  and the margin `1/288` for five integers that do not form an arithmetic progression.
+- The manuscript's collision test with its stability argument (Theorem 1.3 is proved with other
+  certificates, see above), and the Fourier comparison at the end of Section 4.
+- Remark 4.1, and the statement after Theorem 1.4 that the infimum of `L₁` is zero without `v_i ≥ 1`.
+- The soft proof of `inf_{k≥3} a_k > 1` in Section 3 (limiting line system and infinite descent).
+  Theorem 1.1 does not depend on it.
 
 ## Check
 

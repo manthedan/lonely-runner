@@ -205,12 +205,13 @@ is gained or lost on the whole half-line by restricting to integers.
 
 \begin{sloppypar}
 \paragraph{Formal verification.}
-A companion development in Lean~4 with Mathlib v4.37.0, comprising $532$
-declarations, formalizes a large part of this paper. It contains no
-\texttt{sorry} and uses no axioms beyond the three standard ones
+A companion development in Lean~4 with Mathlib v4.37.0, comprising $1{,}117$
+declarations in $54$ modules, proves every main theorem of this paper:
+Theorems~\ref{thm:main}, \ref{thm:rank}, \ref{thm:six} and~\ref{thm:time}. It
+contains no \texttt{sorry} and uses no axioms beyond the three standard ones
 (\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}). Its
-modules are replayed by \texttt{leanchecker}, and its main results, together
-with their dependencies ($53{,}223$ declarations), are checked again by
+modules are replayed by \texttt{leanchecker}, and its $83$ audited main results,
+together with their dependencies ($55{,}433$ declarations), are checked again by
 Nanoda, an independent type checker for Lean. The following are
 machine-checked:
 \begin{itemize}
@@ -219,11 +220,18 @@ machine-checked:
  (\texttt{one\_lt\_iInf\_aConst});
 \item Theorem~\ref{thm:rank}, including the shifted lower bound~(ii) and the
  $2\times n$ grid bound~(iii) with equality at $n=2$;
-\item from Theorem~\ref{thm:six}, the non-collinear value $3/2$ for $k=3$
- (\texttt{noncollinear\_three}) and the upper bounds
- $4\Gamma(\{0,1\}\times\{0,1\})\le3/2$ (\texttt{grid22}, which proves
- equality), $6\Gamma(\{0,1\}\times\{0,1,2\})\le3/2$
- (\texttt{grid23\_upper}) and $a_6\le48/35$ (\texttt{aConst\_six});
+\item Theorem~\ref{thm:six}: $a_6=48/35$ (\texttt{aConst\_six\_eq}), attained
+ only by six-term arithmetic progressions, for integers, for integer vectors of
+ any rank and for real speeds (\texttt{six\_eq\_iff},
+ \texttt{six\_eq\_iff\_rank}, \texttt{six\_eq\_iff\_real}); the list of the four
+ integer sets with $6\Gamma<24/17$, with their values (\texttt{six\_lt\_iff},
+ \texttt{classify}), and the boundary value $24/17$ at $\{0,1,2,5,6,7\}$
+ (\texttt{six\_012567}); the sharp non-collinear minima for $k=3,4,5,6$
+ (\texttt{isLeast\_noncollinear\_three} to
+ \texttt{isLeast\_noncollinear\_six}); and
+ $6\Gamma(\{0,1\}\times\{0,1,2\})=3/2$ (\texttt{grid23});
+\item the guarantee $8/35-D/(4m)$ for six positive integer speeds without the
+ shift (\texttt{shifted\_six});
 \item Theorem~\ref{thm:time}(i), that real and integer speeds have the same
  infimum (\texttt{sInf\_real\_eq\_sInf\_nat}), with its analogue for the free
  shift (\texttt{isGLB\_real});
@@ -233,27 +241,28 @@ machine-checked:
 \end{itemize}
 Appendix~\ref{app:effective} writes out the machine-checked proof of
 Theorem~\ref{thm:main}, lemma by lemma and with the same constants;
-\S\ref{ssec:lean} lists the corresponding declarations. The other proof of
-$\inf_{k\ge3}a_k>1$, in Section~\ref{sec:main}, which passes to a limiting line
-system and uses an infinite descent, is not formalized. The theorem does not
-depend on it.
+\S\ref{ssec:lean} lists the corresponding declarations. For
+Theorem~\ref{thm:six} the Lean proof and Section~\ref{sec:rank} differ in the
+finite steps. In place of the collision test and its stability argument, the
+Lean kernel evaluates a checker, proved sound in Lean, on certificates which
+name times and arcs (\texttt{decide +kernel}, not \texttt{native\_decide}). The
+certificates were found by a randomised search outside Lean, on which the proof
+does not depend.
 
-The following are \emph{not} formalized: the lower bound $a_6\ge48/35$ in
-Theorem~\ref{thm:six}; the assertion that only six-term arithmetic
-progressions attain it; the classification of the four integer six-element
-sets with $6\Gamma<24/17$, and the boundary value $24/17$ at
-$\{0,1,2,5,6,7\}$; the sharp non-collinear minima for $k=4,5,6$ (in
-particular, of the equality $6\Gamma(\{0,1\}\times\{0,1,2\})=3/2$ only the
-upper bound is checked); the statement after Theorem~\ref{thm:time} that the
-infimum of $L_1$ is zero without the normalisation $v_i\ge1$;
-Remark~\ref{rem:ordinary}; Lemma~\ref{lem:small}, apart from $w_2=1$, so
-neither the values $w_3,w_4,w_5$ nor the bound for five integers;
-Proposition~\ref{prop:offline}, apart from its consequence for $k=3$ stated
-above; and the results modulo three in Section~\ref{sec:rank}. For the finite
-computations among these we rely on the text and on exact computations in the
-ancillary script \texttt{verify\_paper2.py}, which are a computer check but not
-a formal proof. The correspondence between the Lean statements and those
-printed here has not been independently reviewed.
+The following are \emph{not} formalized. The other proof of
+$\inf_{k\ge3}a_k>1$, in Section~\ref{sec:main}, passes to a limiting line system
+and uses an infinite descent; Theorem~\ref{thm:main} does not depend on it. Also
+omitted are the table of minima by residue class modulo three at the end of
+Section~\ref{sec:rank} and the Fourier comparison which follows it; in
+Lemma~\ref{lem:small}, the values $w_3,w_4,w_5$ as stated (Lean proves the three
+lower bounds, but of the matching upper bounds only that for $w_4$) and the
+bound $w(V)\ge\frac12+\frac1{288}$; Remark~\ref{rem:ordinary}; and the statement
+after Theorem~\ref{thm:time} that the infimum of $L_1$ is zero without the
+normalisation $v_i\ge1$. For the finite computations in the printed proofs we
+rely on the text and on exact computations in the ancillary script
+\texttt{verify\_paper2.py}, which are a computer check but not a formal proof.
+The correspondence between the Lean statements and those printed here has not
+been independently reviewed.
 \end{sloppypar}
 
 \subsection{Outline of the proof of uniform separation}

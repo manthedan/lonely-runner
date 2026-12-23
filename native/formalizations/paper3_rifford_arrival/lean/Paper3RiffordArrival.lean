@@ -1,0 +1,11 @@
+module
+
+public import Paper3RiffordArrival.Defs
+public import Paper3RiffordArrival.Arrival
+public import Paper3RiffordArrival.Chain
+public import Paper3RiffordArrival.Families
+public import Paper3RiffordArrival.Bonfioli
+public import Paper3RiffordArrival.Polynomials
+public import Paper3RiffordArrival.Certificates1
+public import Paper3RiffordArrival.Certificates2
+public import Paper3RiffordArrival.Quadrature

@@ -1,0 +1,67 @@
+module
+
+import Paper3RiffordArrival
+import Lean.Elab.Command
+import Lean.Util.CollectAxioms
+
+#print axioms Paper3.tau_eq_sInf
+#print axioms Paper3.tau_eq_mul_sInf
+#print axioms Paper3.isLeast_arrivals
+#print axioms Paper3.SInt_le_S
+#print axioms Paper3.chain_le
+#print axioms Paper3.isLeast_of_chain
+#print axioms Paper3.AffineJump.jump
+#print axioms Paper3.isLeast_fam
+#print axioms Paper3.le_SInt_of_fam
+#print axioms Paper3.isLeast_fam5
+#print axioms Paper3.tau_fam5
+#print axioms Paper3.five_le_SInt
+#print axioms Paper3.S_five_ge
+#print axioms Paper3.isLeast_fam6
+#print axioms Paper3.tau_fam6
+#print axioms Paper3.six_le_SInt
+#print axioms Paper3.S_six_ge
+#print axioms Paper3.isLeast_fam7
+#print axioms Paper3.tau_fam7
+#print axioms Paper3.seven_le_SInt
+#print axioms Paper3.S_seven_ge
+#print axioms Paper3.tau_exceptional5
+#print axioms Paper3.isLeast_witness9
+#print axioms Paper3.tau_witness9
+#print axioms Paper3.nine_le_SInt
+#print axioms Paper3.S_nine_ge
+#print axioms Paper3.slow7_first_lap
+#print axioms Paper3.bonfioli_late
+#print axioms Paper3.isLeast_bonfioli
+#print axioms Paper3.tau_bonfioli
+#print axioms Paper3.tau_bonfioli_one
+#print axioms Paper3.bonfioliTime_bounds
+#print axioms Paper3.tendsto_bonfioli_ratio
+#print axioms Paper3.no_ratio_cutoff_eight
+#print axioms Paper3.defect1_eq
+#print axioms Paper3.defect2_eq
+#print axioms Paper3.cert1A
+#print axioms Paper3.cert1B
+#print axioms Paper3.cert1C
+#print axioms Paper3.cert2A
+#print axioms Paper3.cert2B
+#print axioms Paper3.cert2C
+#print axioms Paper3.quadrature_upper
+#print axioms Paper3.quadrature_lower
+#print axioms Paper3.integral_phi
+#print axioms Paper3.integral_sq_psi
+
+/-! Fail unless every declaration of the library uses only the three standard axioms. -/
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let mut n : Nat := 0
+  for (mod, i) in env.header.moduleNames.zipIdx do
+    if (`Paper3RiffordArrival).isPrefixOf mod then
+      for name in env.header.moduleData[i]!.constNames do
+        let bad := (← collectAxioms name).filter fun a =>
+          !(#[``propext, ``Classical.choice, ``Quot.sound].contains a)
+        unless bad.isEmpty do throwError "{name} depends on {bad}"
+        n := n + 1
+  if n < 100 then throwError "only {n} declarations inspected"
+  logInfo m!"{n} declarations, only standard axioms"

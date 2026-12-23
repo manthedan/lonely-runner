@@ -131,3 +131,80 @@ example {x y : ℝ} (hx : 0 ≤ x) (hx' : x ≤ 1 / 8) (hy : 8 ≤ y) :
       ∑' j : ℕ, (j + 1 + -x) ^ 2 * psi ((j + 1 + -x) / y)) := quadrature_lower hx hx' hy
 example : ∫ u in (0 : ℝ)..1, phi u = 1 := integral_phi
 example : ∫ u in (0 : ℝ)..1, u ^ 2 * psi u = 4 / 105 := integral_sq_psi
+
+/-! ### Theorem 1.7 -/
+
+-- The time that a runner of speed `y` spends on return visits, if the time has density `g`.
+example (δ : ℝ) (g : ℝ → ℝ) (y : ℝ) : J δ g y = 1 / (2 * δ) *
+    ∫ u in Set.Icc 0 1 ∩ {u : ℝ | ∃ j : ℤ, 1 ≤ j ∧ |y * u - j| < δ}, g u := rfl
+
+example {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1 / 8) : (∀ y, 0 < y → J δ phi y ≤ 1) ∧
+    ∫ u in (0 : ℝ)..δ / (10 * δ ^ 2) ^ (1 / 3 : ℝ), phi u ≤ 2 * δ := barrier_attained hδ hδ'
+example {δ Θ : ℝ} (hδ : 0 < δ) (hδ' : δ < 1 / 2560) (hΘ : 0 < Θ) {g : ℝ → ℝ}
+    (hg : ∀ u ∈ Set.Icc (0 : ℝ) 1, 0 ≤ g u) (hgi : MeasureTheory.IntegrableOn g (Set.Icc 0 1))
+    (hg1 : ∫ u in (0 : ℝ)..1, g u = 1) (hJ : ∀ y, 0 < y → J δ g y ≤ 1)
+    (hinit : ∫ u in (0 : ℝ)..min 1 (δ / Θ), g u ≤ 2 * δ) : (δ ^ 2 / 320) ^ (1 / 3 : ℝ) < Θ :=
+  barrier_converse hδ hδ' hΘ hg hgi hg1 hJ hinit
+
+/-! ### Theorem 1.5 and Corollary 1.6 -/
+
+/-- `τ(v) < x` means that there is a good time before `x`. -/
+theorem tau_lt_iff {k : ℕ} [NeZero k] {v : Fin k → ℝ} {x : ℝ} :
+    tau v < (x : EReal) ↔ ∃ y ∈ goodLaps k v, y < x := by
+  simp only [tau, arrivals_unfold, iInf_lt_iff, EReal.coe_lt_coe_iff, exists_prop]
+
+example {k m : ℕ} [NeZero k] {v : Fin k → ℝ} (hk : 7 ≤ k) (hv : 0 < v 0 ∧ StrictMono v)
+    (hm : m ≤ k / 2) :
+    let δ : ℝ := 1 / ((k : ℝ) + 1)
+    let η : ℝ := 1 - 2 * m * δ
+    let H : ℝ := 10 / δ
+    let R : ℝ := 8 * H ^ 2 / max δ (η ^ 2 / 16)
+    let Θ : ℝ := min ((40 * δ ^ 2) ^ (1 / 3 : ℝ)) (32 * δ / η)
+    (∀ a : ℝ, 0 < a → (Finset.univ.filter fun i =>
+      (1 - δ) * v 0 / Θ < v i ∧ a ≤ v i ∧ v i ≤ R ^ 2 * a).card ≤ m) →
+    ∃ x ∈ goodLaps k v, x < Θ := by
+  intro δ η H R Θ h
+  exact tau_lt_iff.mp (dispersion hk hv hm rfl rfl rfl rfl h)
+
+-- If there is no good time before `(40 / (k + 1)²)^(1/3)`, more than half of the speeds are large and
+-- lie in one window of ratio `640000 (k + 1)⁶`.
+example {k : ℕ} [NeZero k] {v : Fin k → ℝ} (hk : 7 ≤ k) (hv : 0 < v 0 ∧ StrictMono v)
+    (h : ∀ x ∈ goodLaps k v, (40 / ((k : ℝ) + 1) ^ 2) ^ (1 / 3 : ℝ) ≤ x) :
+    ∃ a : ℝ, 0 < a ∧ k < 2 * (Finset.univ.filter fun i =>
+      (1 - 1 / ((k : ℝ) + 1)) * v 0 / (40 / ((k : ℝ) + 1) ^ 2) ^ (1 / 3 : ℝ) < v i ∧
+        a ≤ v i ∧ v i ≤ 640000 * ((k : ℝ) + 1) ^ 6 * a).card :=
+  late_majority hk hv (le_tau fun x hx => h x (arrivals_unfold v ▸ hx))
+
+example {k : ℕ} [NeZero k] {v : Fin k → ℝ} {c : ℝ} (hc : 0 < c) (hc' : c < 1 / 2) (hk : 7 ≤ k)
+    (hv : 0 < v 0 ∧ StrictMono v) (h : ∀ a : ℝ, 0 < a → ((Finset.univ.filter fun i =>
+      a ≤ v i ∧ v i ≤ 12800 ^ 2 / (1 - 2 * c) ^ 4 * ((k : ℝ) + 1) ^ 4 * a).card : ℝ) ≤ c * k) :
+    ∃ x ∈ goodLaps k v, x < 32 / ((1 - 2 * c) * ((k : ℝ) + 1)) :=
+  tau_lt_iff.mp (early_of_dispersed hc hc' hk hv h)
+
+/-! ### Lemma 4.10 and Theorem 1.8 -/
+
+example {δ y a B : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1 / 2) (hy : 0 < y) (ha : 0 < a) (hB : 1 ≤ B)
+    (hB' : B ≤ (2 - δ) / (1 - δ)) :
+    ∫ s in a..B * a, {s : ℝ | ∃ j : ℤ, 1 ≤ j ∧ |y * s - j| < δ}.indicator (fun s => s⁻¹) s ≤
+      Real.log ((1 + δ) / (1 - δ)) := log_length_le hδ hδ' hy ha hB hB'
+
+section
+variable {k m : ℕ} [NeZero k] (hk : 3 ≤ k) (hm : 1 ≤ m) (hmk : m < k)
+  (hB : (1 + 2 / (k : ℝ)) ^ m ≤ 2 + 1 / k)
+include hk hm hmk hB
+
+-- `v ⟨k - m - 1, _⟩` is `v_{k-m}`. The supremum over real speeds, over integer speeds, and that it is
+-- not attained.
+example : ⨆ (v : Fin k → ℝ) (_ : 0 < v 0 ∧ StrictMono v)
+    (_ : v ⟨k - m - 1, by omega⟩ ≤ k / (1 + 2 / (k : ℝ)) ^ m * v 0), tau v =
+      (((1 + 2 / (k : ℝ)) ^ m / (k + 1) : ℝ) : EReal) := iSup_tau_outliers hk hm hmk hB
+example : ⨆ (v : Fin k → ℕ) (_ : 0 < (v 0 : ℝ) ∧ StrictMono fun i => (v i : ℝ))
+    (_ : (v ⟨k - m - 1, by omega⟩ : ℝ) ≤ k / (1 + 2 / (k : ℝ)) ^ m * v 0),
+      tau (fun i => (v i : ℝ)) =
+      (((1 + 2 / (k : ℝ)) ^ m / (k + 1) : ℝ) : EReal) := iSup_tau_outliers_nat hk hm hmk hB
+omit hk in
+example {v : Fin k → ℝ} (hv : 0 < v 0 ∧ StrictMono v)
+    (hs : v ⟨k - m - 1, by omega⟩ ≤ k / (1 + 2 / (k : ℝ)) ^ m * v 0) :
+    ∃ x ∈ goodLaps k v, x < (1 + 2 / (k : ℝ)) ^ m / (k + 1) :=
+  tau_lt_iff.mp (tau_lt_of_outliers hv hm hmk hB hs)
+end

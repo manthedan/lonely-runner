@@ -50,6 +50,26 @@ import Lean.Util.CollectAxioms
 #print axioms Paper3.quadrature_lower
 #print axioms Paper3.integral_phi
 #print axioms Paper3.integral_sq_psi
+#print axioms Paper3.setIntegral_hits_eq
+#print axioms Paper3.barrier_attained
+#print axioms Paper3.barrier_zbound
+#print axioms Paper3.barrier_converse
+#print axioms Paper3.barrier
+#print axioms Paper3.isGreatest_phi
+#print axioms Paper3.loss_pair
+#print axioms Paper3.side_P
+#print axioms Paper3.side_Y
+#print axioms Paper3.cut_bound
+#print axioms Paper3.loss_bound
+#print axioms Paper3.dispersion_mass
+#print axioms Paper3.dispersion
+#print axioms Paper3.late_majority
+#print axioms Paper3.early_of_dispersed
+#print axioms Paper3.log_length_le
+#print axioms Paper3.tau_lt_of_outliers
+#print axioms Paper3.exists_outliers
+#print axioms Paper3.iSup_tau_outliers
+#print axioms Paper3.iSup_tau_outliers_nat
 
 /-! Fail unless every declaration of the library uses only the three standard axioms. -/
 open Lean Elab Command in

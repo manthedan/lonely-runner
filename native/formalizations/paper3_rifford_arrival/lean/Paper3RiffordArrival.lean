@@ -9,3 +9,12 @@ public import Paper3RiffordArrival.Polynomials
 public import Paper3RiffordArrival.Certificates1
 public import Paper3RiffordArrival.Certificates2
 public import Paper3RiffordArrival.Quadrature
+public import Paper3RiffordArrival.Hits
+public import Paper3RiffordArrival.Barrier
+public import Paper3RiffordArrival.Fragment
+public import Paper3RiffordArrival.Losses
+public import Paper3RiffordArrival.Budget
+public import Paper3RiffordArrival.Cut
+public import Paper3RiffordArrival.Dispersion
+public import Paper3RiffordArrival.LogLength
+public import Paper3RiffordArrival.Outliers

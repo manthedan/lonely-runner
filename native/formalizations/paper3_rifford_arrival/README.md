@@ -1,7 +1,7 @@
-# Paper 3: exact first-arrival witnesses and quadrature certificates
+# Paper 3: exact first-arrival witnesses, dispersion and outliers
 
-Lean 4 package for the finite, exact part of
-[`manuscript.tex`](../../../paper/rifford-first-arrival/manuscript.tex).
+Lean 4 package for [`manuscript.tex`](../../../paper/rifford-first-arrival/manuscript.tex): the exact
+lower bounds for `S₅`, `S₆`, `S₇`, `S₉`, and Theorems 1.5, 1.7 and 1.8, which hold for general `k`.
 Sources are in [`lean/`](lean). Toolchain `leanprover/lean4:v4.37.0`, Mathlib `v4.37.0`
 (`b19a33db`), as in [`paper1_fourier_certificates`](../paper1_fourier_certificates).
 
@@ -36,6 +36,21 @@ time and no earlier time is good. Runners are numbered from `0`.
 | (4.5) | `cert1A`, `cert1B`, `cert1C` | the three certificates for (4.2): `2y⁵Δ ≥ 0` on the regions (4.4), for real `N ≥ 0` and `q, σ ∈ [0,1]` |
 | (4.5) | `cert2A`, `cert2B`, `cert2C` | the three certificates for (4.3) |
 | Lemma 4.1 | `quadrature_upper`, `quadrature_lower` | the inequalities (4.2) and (4.3), for the infinite sums over `j ≥ 1` and both signs `e = ±x` |
+| (4.1) | `isGreatest_phi` | `max φ = 1296/625` |
+| Thm. 1.7(i) | `barrier_attained` | for `0 < δ ≤ 1/8`: `J_δ(φ; y) ≤ 1` for every `y > 0`, and the initial departure costs at most `2δ` at `Θ = (10δ²)^(1/3)` |
+| Thm. 1.7(ii) | `barrier_converse` | for `0 < δ < 1/2560`: every density on `[0,1]` within these budgets at a horizon `Θ` has `Θ > (δ²/320)^(1/3)` |
+| Thm. 1.7 | `barrier` | both parts for one predicate `Feasible δ Θ`: the smallest horizon has order `δ^(2/3)` |
+| (4.8) | `barrier_zbound` | `z³ < 8(512·I·∫₀ᶻg + δ²)` for `0 < z ≤ 1/2` |
+| Thm. 1.5 | `dispersion` | if every window of ratio `R²` holds at most `m ≤ ⌊k/2⌋` of the speeds above `(1-δ)v₁/Θ`, then `τ(v) < Θ`; `k ≥ 7`, constants as in (1.6) |
+| (4.10) | `dispersion_mass` | under the density `φ(x/Θ)/Θ` the good times in `[0,Θ]` have mass at least `η³/2000` |
+| Cor. 1.6(i) | `late_majority` | if `τ(v) ≥ (40/(k+1)²)^(1/3)`, more than `k/2` of the speeds lie in one window `[a, 640000(k+1)⁶a]` and exceed `(1-δ)(40δ²)^(-1/3)v₁` |
+| Cor. 1.6(ii) | `early_of_dispersed` | if every window `[a, C(k+1)⁴a]` holds at most `ck` speeds, `c < 1/2`, then `τ(v) < 32/((1-2c)(k+1))`; here `C = 12800²/(1-2c)⁴` |
+| Lemma 4.3 | `loss_pair` | the pair inequality (4.15) |
+| Lemmas 4.4–4.6 | `cut_bound`, `side_P`, `side_Y` | the median cut, solved with the reverse recurrence (4.17), and the two bounds for one side |
+| Steps 3–5 | `loss_bound` | for finite sequences of real numbers: the total loss is at most `1 - η³/864` |
+| Lemma 4.10 | `log_length_le` | in `[a, Ba]`, `B ≤ (2-δ)/(1-δ)`, the returns of one runner have logarithmic length at most `log((1+δ)/(1-δ))` |
+| Thm. 1.8 | `tau_lt_of_outliers` | if `B = (1+2/k)^m ≤ 2+1/k` and `v_{k-m} ≤ (k/B)v₁`, then `τ(v) < B/(k+1)` |
+| Thm. 1.8 | `iSup_tau_outliers`, `iSup_tau_outliers_nat` | the supremum of `τ` over these speeds is exactly `B/(k+1)`, for real and for integer speeds; by `tau_lt_of_outliers` it is not attained |
 
 The manuscript gives the exact first arrival of Bonfioli's family only for `j = 1`; the formula for all
 `j` is an addition.
@@ -46,17 +61,27 @@ or `8`. These coefficients are nonnegative too. `defect1_eq` and `defect2_eq` id
 with the finite sums, and `cert1A_eq`, …, `cert2C_eq` prove the expansions, so the generated
 coefficients are not trusted.
 
+The proofs of the three general theorems follow the manuscript, with these changes.
+
+- Lemma 4.2 is replaced by a bound for the total rise of the surviving density (`Rise`): removing an
+  interval increases the total rise by at most the mean of the density over that interval. The
+  manuscript counts components in layers of the density. The resulting terms are the same.
+- The median cut does not split a row into two copies. The row at the cut belongs to both sides, with
+  weights that add up to `1`.
+- In Lemma 4.10 the product of the ratios of the visits `j, …, 2j-1` is shown to decrease in `j`. The
+  manuscript contracts the gaps and uses convexity.
+- The hypotheses `m ≥ 1` in Theorem 1.5 and `k ≥ 1/c` in Corollary 1.6(ii) are not needed. The upper
+  bound of Theorem 1.8 does not need `k ≥ 3`.
+
 ## What is not proved here
 
 - The upper bounds in Theorems 1.1 and 1.2 (`S₅ ≤ 95/66`, `S₆ ≤ 55/42`), that they are not attained, and
   the bound of Theorem 1.3 for bounded ratio. These rest on the manuscript's finite searches. The
   package therefore proves `S₅ ≥ 95/66` and `S₆ ≥ 55/42`, not equality, and not `S₅ > S₆ < S₇`.
 - The ranges of `v_k/v₁` and the profile `Φ` in Theorems 1.1 and 1.2.
-- Theorem 1.5 (dispersion) and Theorem 1.7 (the barrier for individual runners). Lemma 4.1, their
-  computational input, is proved; the deductions are not.
-- The results on arithmetic progressions and outliers, and the rows of the table in Section 6 other
-  than `k = 9`.
-- The value `max φ = 1296/625` in (4.1).
+- Theorem 1.4 (arithmetic progressions), Theorem 4.8 and Proposition 4.9 (arbitrary starting positions),
+  and Proposition 4.11 (the outlier formula fails beyond `B = 2 + 1/k`).
+- Proposition 5.2, and the rows of the table in Section 6 other than `k = 9`.
 
 ## Check
 

@@ -371,17 +371,49 @@ def window_pell():
 
 
 # --------------------------------------------------------------- Appendix A
-def effective_exponents():
-    """Powers of ten in the effective margin, handled as integer exponents."""
-    K, R = 100000, 10 ** 8
-    require(3000000 * 100 == 300000000, "rho = epsilon^100")
-    require(all(10 ** (3 + 6 * n) >= 8000 * 10 ** (6 * n - 1) for n in range(1, 40))
-            and 10 * 10 ** 3 >= 8000, "growth factor")
-    total = sum(6 * n - 1 for n in range(K))
-    require(total == 29999600000, "sum of the exponents")
-    require(17 * (2 * R + 1) + len(str(2 * R)) <= 4 * 10 ** 9, "Theta")
-    require(total - 4 * 10 ** 9 > (3 + 6 * K) + 3, "contradiction with the cap 800/P_K")
-    return f"sum_(n<100000) (6n-1) = {total}"
+def explicit_margin():
+    """The numerical inequalities of Appendix A, at the extreme values allowed there."""
+    kappa, eps = F(1, 10 ** 100), F(1, 10 ** 40)
+    h, rho = kappa ** 2, kappa ** 6
+    M = 2 * (rho + F(230) * kappa / eps)
+    require(rho == F(1, 10 ** 600) and M < F(1, 10 ** 57), "constants")
+    for P in (F(1, 10 ** 25), F(1, 10 ** 20)):      # monotone in P
+        require(eps <= P * F(1, 10 ** 7) and M <= P ** 2 * F(1, 10 ** 6), "eps and M against P")
+
+    # Turnover: coefficients of xi and constant terms, then the average over b.
+    require(1 + h + 1 <= 3 and 1 + 2 <= 3, "bound for kappa U")
+    require(3 + F(6) / kappa <= F(9) / kappa and 5 * h + 8 * kappa <= 13 * kappa, "turnover")
+    require(rho * (1 + rho) <= 2 * rho, "integral of (b-1)g above 2")
+    require(h + F(9) * rho / (kappa ** 3 * h) + 13 * kappa <= 23 * kappa, "mean turnover")
+    require(F(10) / eps * 23 * kappa == F(230) * kappa / eps, "persistence")
+
+    # Overtaking, arrival from behind (R >= 100 eps, u < r/R), and frozen pairs.
+    require(1 - (1 - 2 * eps) ** 2 <= 4 * eps and 16 - 2 * 4 > 0, "overtaking")
+    require(F(2) / (1 - 2 * eps) <= 4 and 2 * 4 < F(100, 4), "going back: f > 0")
+    require((F(2) + 4 * eps) / (1 - 2 * eps) <= 5 and 4 + 2 * 5 < 16, "going back: y <= 2")
+    require(1 + F(4, 100) + 10 * eps < 2, "arrival")
+
+    # Crowding, sources, and the lemma on slow neighbours.
+    require(150 ** 2 == 22500 and 2 * 100 ** 2 <= 150 ** 2, "crowding")
+    require(F(1, 4) - F(2, 100) >= F(1, 5), "transported measure")
+    require(F(1, 10 ** 6) + F(4 + 2, 100) + F(2, 20) < F(9, 10), "slow neighbours")
+
+    # The step: sources of small and of large reach, and a single fastest runner.
+    small = 1000 * (F(1 + 4, 10 ** 6) + F(2, 10 ** 5))
+    large = F(1, 100) * (F(1 + 4, 10 ** 6) + 2)
+    require(small == F(1, 40) and large <= F(1, 40), "the step")
+    require(1000 * F(1 + 4, 10 ** 6) == F(1, 200), "few runners")
+
+    # The runner that passes between two neighbours, and the conclusion.
+    require(F(6, 1000) + F(1, 10 ** 6) + F(4, 1000) + F(1, 100) < F(1, 10), "exceptional events")
+    P, P1 = F(2, 10 ** 20), F(1, 10 ** 25)           # largest P, smallest P1
+    require(P <= F(1, 1000) and 6 * P <= F(1, 10) and 2000 * P <= 1, "size of P")
+    require(45000 * 10 ** 5 + 2 * P <= 46 * 10 ** 8, "Lambda + 2")
+    first = 4 * 46 * 10 ** 8 * 10 ** 9 * P
+    second = F(4) * eps * 46 * 10 ** 8 / P1
+    require(first == F(368, 1000) and second == F(184, 10 ** 7) and second <= F(1, 1000),
+            "hypotheses of the last lemma")
+    return "margin 10^-600/2 from kappa = 10^-100, eps = 10^-40"
 
 
 PAIRS = tuple(combinations(range(6), 2))
@@ -908,7 +940,7 @@ CHECKS = (
     ("Unit window, lower bound", window_floor),
     ("Unit window, sharpness", window_sharp),
     ("Unit window, Pell approximants", window_pell),
-    ("Appendix A exponents", effective_exponents),
+    ("Appendix A constants", explicit_margin),
 )
 
 if __name__ == "__main__":

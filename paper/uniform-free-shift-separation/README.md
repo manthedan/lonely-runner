@@ -6,7 +6,7 @@ for arbitrary phases. Its worst-case length is `2a_k/k`, where
 
 | Result | Statement |
 | --- | --- |
-| Theorem 1.1 | a_k ≥ 1 + ½·10^-300000000 for every k ≥ 3 |
+| Theorem 1.1 | a_k ≥ 1 + ½·10^-600 for every k ≥ 3 |
 | Theorem 1.2 | Same infimum in every rank, ordinary-shift transfer with cost kD/(4m), and a 2×n grid bound |
 | Theorem 1.3 | a₆ = 48/35 without a diameter restriction. Only six-term arithmetic progressions attain equality for real offsets or integer vectors. |
 | Theorem 1.4 | Equal full-time shifted infima for real and integer speeds, and the sharp √2 − 1 floor on the first unit window |
@@ -40,9 +40,9 @@ six-set evaluations, and the residue trees for 6/13, 8/17 and 1/2.
 It compares 28 collision tests with exhaustive search, reconstructs 60
 rational phase vectors and tests 32 small sets directly. The manuscript
 proves why the finite lift tests suffice at all larger diameters.
-The original checks of the coarse progression grid, colour estimates,
-Fourier exclusion, shifted witness, first-window bounds and effective
-exponents are retained.
+It also checks the numerical inequalities of Appendix A, and retains the
+original checks of the coarse progression grid, colour estimates, Fourier
+exclusion, shifted witness and first-window bounds.
 
 ## Lean 4 verification
 
@@ -59,8 +59,7 @@ Names are in the `Paper2` namespace.
 
 | Manuscript | Lean declaration | Statement |
 | --- | --- | --- |
-| Theorem 1.1 | `uniform_separation` | a_k ≥ 1 + ½·10^-600 for every k ≥ 3 |
-| Theorem 1.1 | `uniform_separation_paper` | a_k ≥ 1 + ½·10^-300,000,000, as printed |
+| Theorem 1.1 | `uniform_separation` | a_k ≥ 1 + ½·10^-600 for every k ≥ 3, as printed |
 | Theorem 1.1 | `one_lt_iInf_aConst` | inf over k ≥ 3 of a_k is greater than 1 |
 | Theorem 1.1, other forms | `uniform_separation_rank`, `uniform_separation_real` | The 10^-600 margin for integer vectors of any rank and for distinct real speeds |
 | Theorem 1.2 (i) | `aConst_le_rank`, `isGLB_rank` | Same infimum a_k in every rank |
@@ -74,19 +73,32 @@ Names are in the `Paper2` namespace.
 | Theorem 1.4 (ii), sharpness | `window_sharp_even`, `window_odd`, `window_odd_tendsto` | Equality of the infimum for even k; convergence along odd k |
 | Lemma 2.2, Proposition 2.3 | `forest_lemma`, `one_le_aConst` | Forest lemma; a_k ≥ 1 for k ≥ 2 |
 
-### The checked proof of Theorem 1.1 is different
+### Appendix A is the checked proof of Theorem 1.1
 
-It follows the manuscript up to the persistence of adjacency, obtained from
-the window inequality. It then replaces the line system, levels and resampling
-(including the effective argument of Appendix A) by a shorter two-step
-faster-runner contradiction: two successive steps produce many much faster
-runners, and one of them must pass a pair of neighbours whose gap hardly
-changes. This gives the margin ½·10^-600. The manuscript's own proofs of
-Theorem 1.1 are not machine-checked, and the sharper argument is written out
-only in the Lean sources and the package README.
+Appendix A writes out the Lean proof of `uniform_separation` lemma by lemma,
+with the same constants. Its last subsection lists the Lean declaration behind
+each lemma. It uses only Section 2 of the manuscript:
+
+1. If all gaps are at most 2 + 10^-600, a window inequality with a small gain
+   shows that adjacency of typical neighbours persists (A.2–A.4).
+2. Persistence forces still faster runners to arrive from behind a runner that
+   is faster than both its neighbours (A.5). Counting them gives the step from
+   a set of fastest runners to many much faster ones (A.6–A.8).
+3. Two steps produce a runner that must pass between two neighbours whose gap
+   hardly changes, a contradiction (A.9).
+
+The text shortens a few elementary arguments and treats null sets and
+measurability briefly. Section 3 keeps a second, soft proof of inf a_k > 1
+through a limiting line system. That proof is not machine-checked, and
+Theorem 1.1 does not depend on it.
+
+An earlier draft printed the margin ½·10^-300,000,000 with another proof. The
+package still contains that weaker bound as `uniform_separation_paper`.
 
 ### What is not yet in Lean
 
+- Section 3: the soft proof of inf a_k > 1 (limiting line system and infinite
+  descent).
 - Theorem 1.3: the lower bound a₆ ≥ 48/35.
 - Theorem 1.3: that only six-term arithmetic progressions attain it.
 - Theorem 1.3: the classification of the four integer six-element sets with
@@ -136,13 +148,14 @@ root:
 | §4, small sets | native/replays/wave52b and wave54a, with a direct collision test for the 52 small four-sets |
 | §4, six runners | native/replays/wave65d, with a Fourier comparison from wave60c |
 | §5 | native/replays/wave64b, Steps 13–15 |
-| Appendix A | native/replays/wave60c |
+| Appendix A | The Lean modules `Deficit`, `Turnover`, `Maximal`, `Persistence`, `Blocking`, `Local`, `Crowd`, `Transport`, `Step` and `Separation` of native/formalizations/paper2_uniform_shift |
 
 The six-runner results correspond to the audited claims THM_W65D_SIX_EXACT,
 THM_W65D_NONCOLLINEAR and THM_W65D_COLOUR_TYPES. The earlier referee
 review covered the previous draft. Section 3 reorganises its source using
 a neighbouring-slopes lemma, a different limit construction and new
-Borel–Cantelli events.
+Borel–Cantelli events. Appendix A is new: it replaces the argument of
+native/replays/wave60c, and its prose has had no independent review.
 
 ## Before submission
 

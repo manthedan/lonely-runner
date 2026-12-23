@@ -40,8 +40,9 @@ case. A forest argument gives $a_k\ge 1$. We prove that the inequality is
 uniformly strict: $\inf_{k\ge3}a_k>1$. The proof passes from an extremising
 sequence to a locally finite system of moving points on the line in which
 adjacency persists, and derives an impossible infinite sequence of collisions
-at one point and one time. A quantitative argument gives the explicit, very
-small margin $a_k\ge 1+\frac12\cdot10^{-300000000}$. For six runners we give a
+at one point and one time. A second, quantitative argument, which has been
+checked in Lean~4, gives the explicit margin
+$a_k\ge 1+\frac12\cdot10^{-600}$. For six runners we give a
 computer-assisted proof that $a_6=48/35$, without a diameter restriction, and
 that exactly the six-term arithmetic progressions attain this value.
 We classify all integer sets with $6\Gamma<24/17$ by testing collisions
@@ -106,17 +107,17 @@ result is that for $k\ge3$ this is never close to sharp.
 \begin{theorem}[uniform separation]\label{thm:main}
 We have $\inf_{k\ge3}a_k>1$. More precisely, for every $k\ge3$,
 \[
- a_k\ge 1+\tfrac12\cdot 10^{-300000000}.
+ a_k\ge 1+\tfrac12\cdot 10^{-600}.
 \]
 \end{theorem}
 Equivalently, there is a universal $c>0$ such that at some moment some arc of
 length at least $(2+c)/k$, more than twice the average spacing, contains no
-runner. We give a soft proof of $\inf_{k\ge3}a_k>1$ in
-Section~\ref{sec:main}, and the effective bound in
-Appendix~\ref{app:effective}. No attempt has been made to optimise constants.
-The much sharper bound $a_k\ge1+\frac12\cdot10^{-600}$ has a machine-checked
-proof by a different argument, which is not written out here; see
-\emph{Formal verification} below.
+runner. We give two proofs. Section~\ref{sec:main} contains a soft proof of
+$\inf_{k\ge3}a_k>1$ by passage to a limit. Appendix~\ref{app:effective} proves
+the explicit bound, and hence the whole theorem, by a separate argument which
+uses only Section~\ref{sec:prelim}; this is the proof that has been
+machine-checked (see \emph{Formal verification} below). No attempt has been made
+to optimise the constant.
 
 For distinct vectors $v_1,\dots,v_k\in\Z^r$ define
 \[
@@ -213,11 +214,9 @@ with their dependencies ($53{,}223$ declarations), are checked again by
 Nanoda, an independent type checker for Lean. The following are
 machine-checked:
 \begin{itemize}
-\item Theorem~\ref{thm:main}, in the stronger form
- $a_k\ge1+\frac12\cdot10^{-600}$ for all $k\ge3$
- (\texttt{uniform\_separation}); it implies both the displayed bound
- $1+\frac12\cdot10^{-300000000}$ (\texttt{uniform\_separation\_paper})
- and $\inf_{k\ge3}a_k>1$ (\texttt{one\_lt\_iInf\_aConst});
+\item Theorem~\ref{thm:main}, as stated: $a_k\ge1+\frac12\cdot10^{-600}$ for
+ all $k\ge3$ (\texttt{uniform\_separation}) and $\inf_{k\ge3}a_k>1$
+ (\texttt{one\_lt\_iInf\_aConst});
 \item Theorem~\ref{thm:rank}, including the shifted lower bound~(ii) and the
  $2\times n$ grid bound~(iii) with equality at $n=2$;
 \item from Theorem~\ref{thm:six}, the non-collinear value $3/2$ for $k=3$
@@ -232,15 +231,12 @@ machine-checked:
  first unit window and its sharpness;
 \item Lemma~\ref{lem:forest} and Proposition~\ref{prop:baseline}.
 \end{itemize}
-The checked proof of Theorem~\ref{thm:main} differs from the written ones.
-As in Section~\ref{sec:main}, it deduces from the window inequality that
-adjacency persists. It then replaces both the limiting line system with its
-infinite descent and the effective argument of Appendix~\ref{app:effective}
-(levels and resampling) by a shorter contradiction: two successive steps to
-faster runners give many much faster runners, one of which must pass a pair of
-neighbours whose gap hardly changes. Thus the statement of
-Theorem~\ref{thm:main} is verified, but the proofs written in
-Section~\ref{sec:main} and Appendix~\ref{app:effective} are not.
+Appendix~\ref{app:effective} writes out the machine-checked proof of
+Theorem~\ref{thm:main}, lemma by lemma and with the same constants;
+\S\ref{ssec:lean} lists the corresponding declarations. The other proof of
+$\inf_{k\ge3}a_k>1$, in Section~\ref{sec:main}, which passes to a limiting line
+system and uses an infinite descent, is not formalized. The theorem does not
+depend on it.
 
 The following are \emph{not} formalized: the lower bound $a_6\ge48/35$ in
 Theorem~\ref{thm:six}; the assertion that only six-term arithmetic
@@ -273,6 +269,12 @@ consecutive lines remain consecutive while their distance stays below $2$.
 Starting from a middle line faster than both its neighbours, persistence
 produces faster and faster lines through one space-time point. A
 Borel--Cantelli estimate shows that almost surely this cannot happen.
+
+The explicit bound is proved in Appendix~\ref{app:effective} without a limit.
+Persistence, now with explicit constants, shows that a set of fastest runners
+has many still faster runners arriving from behind. Two steps of this kind
+produce runners that are much faster than some pair of neighbours whose gap
+hardly changes, and one of them must pass between the two.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -413,9 +415,9 @@ is impossible for a random variable with a density.
 \section{Uniform separation}\label{sec:main}
 
 Throughout this section $k\ge3$ and $W\le2+\rho$ with $0\le\rho\le1/4$ (recall
-$W\ge2$ by Proposition~\ref{prop:baseline}). The
-estimates of \S\S\ref{ssec:deficit}--\ref{ssec:slopes} are quantitative; they
-are used again in Appendix~\ref{app:effective}. We let $b$ be uniform on
+$W\ge2$ by Proposition~\ref{prop:baseline}). We
+prove that $\inf_{k\ge3}a_k>1$. The explicit bound of Theorem~\ref{thm:main} is
+proved independently in Appendix~\ref{app:effective}. We let $b$ be uniform on
 $(1,2)$, independent of everything else, and write $\E_b$ for the average
 over $b$.
 
@@ -1497,237 +1499,894 @@ full-time infimum $\inf k\,L$ as $k\to\infty$.
 
 \appendix
 
-\section{An effective margin}\label{app:effective}
+\section{Proof of the explicit bound}\label{app:effective}
 
-We prove $a_k\ge1+\frac12\cdot10^{-300000000}$ for all $k\ge3$, using the
-quantitative estimates of
-\S\S\ref{ssec:deficit}--\ref{ssec:slopes} but no limiting argument. (The
-formal verification described in the introduction reaches the sharper constant
-$\frac12\cdot10^{-600}$ by a different route.) Put
-\[
- \epsilon=10^{-3000000},\qquad\rho=\epsilon^{100},
-\]
-and suppose some configuration has $W\le2+\rho$. All estimates of
-\S\ref{sec:main} hold with this $\rho$ (which may be taken as an upper bound
-for $W-2$).
+We prove that $a_k\ge1+\frac12\cdot10^{-600}$ for every $k\ge3$, which is
+Theorem~\ref{thm:main}. The proof uses Section~\ref{sec:prelim} and nothing
+from Section~\ref{sec:main}. It is the machine-checked proof written out in
+words, lemma by lemma and with the same constants; \S\ref{ssec:lean} lists the
+corresponding Lean declarations.
 
-\subsection{Adjacency estimates}
-By \eqref{eq:Dbar}, $\bar D\le\frac32\epsilon^{50}$. Apply
-Proposition~\ref{prop:outdeg} with $e=\epsilon^{20}$ and $d=\epsilon^{6}$
-($1/d$ is an integer):
-$\eta\le3\epsilon^{30}+4\epsilon^{20}+\sqrt8\,\epsilon^{7}+\epsilon^6
-\le2\epsilon^6$. Proposition~\ref{prop:const} with $\kappa=\epsilon^3$ gives
-$c\le13\epsilon^3$, so $\Lambda\le26\epsilon^3$ by Lemma~\ref{lem:round}.
-Lemma~\ref{lem:good} then shows:
-\begin{equation} \Prob(\text{sampled gap not $\epsilon$-good})\le\mathsf M:=200\,\epsilon^2 .
+\paragraph{Plan.}
+Suppose that all gaps are at most $2+10^{-600}$ at all times. The window
+inequality, used with a small gain, shows that the relation ``$j$ is the
+successor of $i$'' hardly changes while the distance of a typical pair runs
+through $(0,2)$ (\S\S\ref{ssec:gain}--\ref{ssec:persist}). Such persistent
+pairs restrict the motion of three or four runners (\S\ref{ssec:local}). If a
+runner is faster than both its neighbours, the two gaps next to it add up to
+almost $2$ or more; and if they add up to definitely more than $2$, a still
+faster runner arrives from behind. Counting these arrivals gives the main step
+(\S\ref{ssec:step}). Let $S$ be a set of fastest runners, a small proportion
+$P$ of all, and suppose that the neighbours of runners of $S$ are mostly slower
+by at least $\lambda$. Then at least $Pk/10^5$ runners are faster than some
+member of $S$ by $\lambda/(1000P)$. As $P$ is very small, this is a large
+multiple of $\lambda$. Two such steps produce many runners that are much faster
+than some pair of neighbours whose relative velocity is small. One of them soon
+passes through the pair while the gap of the pair hardly changes, and this
+contradicts persistence (\S\ref{ssec:end}).
+
+\subsection{Conventions and constants}\label{ssec:conv}
+Let $k\ge3$, and fix $V$ and $\alpha$. For labels $i,j$ let $d_{ij}(t)\in[0,k)$
+be the forward distance from $X_i(t)$ to $X_j(t)$, and let
+$s_{ij}=k(v_j-v_i)$ be the velocity of $j$ relative to $i$. Then
+\begin{equation}\label{eq:cocycle}
+ s_{ij}+s_{jm}=s_{im},\qquad s_{ji}=-s_{ij},\qquad |s_{ij}|\ge k\quad(i\ne j).
 \end{equation}
-In this appendix \emph{good} means $\epsilon$-good, and \emph{good in
-$[\alpha,\beta]$} means good with length in $[\alpha,\beta]$.
 
-\subsection{Levels}
-Normalise velocities, $\nu_i=(v_i-v_-)/(v_+-v_-)$, with $v_-$ and $v_+$ of
-ranks $1+\lfloor k/100\rfloor$ and $k-\lfloor k/100\rfloor$. At most a
-proportion $0.02$ of labels have $\nu\notin[0,1]$. Only ratios of slopes enter
-the argument.
+We often fix a time $t$, lift the points to $\R$ and follow them along straight
+lines. Every line obtained from runner $m$ is called a \emph{lift} of $m$; two
+lifts of the same runner differ by a multiple of $k$. If $d_{ij}(t)=x\in(0,k)$,
+then at time $t+\sigma$ the lift of $j$ which was $x$ ahead of $i$ is
+$x+s_{ij}\sigma$ ahead of $i$. While this number stays in $(0,k)$ it equals
+$d_{ij}(t+\sigma)$, and $t+\sigma$ runs through the branch of $(i,j)$ through
+$(t,x)$. If during this motion a lift of some runner lies strictly between the
+two lifts, then $j$ is not the successor of $i$ at that moment.
 
-Set $\mathsf K=100000$ and for $0\le n\le\mathsf K$ let $P_n=10^{-3-6n}$. Let
-$S_n$ consist of $\lceil kP_n\rceil$ labels of largest $\nu$, let $P=|S_n|/k\ge
-P_n$ be its actual proportion, and $A_n=\min_{S_n}\nu$. Since
-$\lceil k/1000\rceil\le\lfloor k/100\rfloor+1$, we have $A_n\ge1$. Put
-$\delta=P/100$ and $\tau=P/10^6$. Note
-$\epsilon,\mathsf M,\rho$ are negligible compared with any fixed power of
-$P$ of exponent at most $2$.
+As in Section~\ref{sec:prelim} we disregard the finitely many times at which
+two points coincide, and the finitely many $b$ for which a third point
+coincides with $i$ or $j$ at a time $t_\beta(b)$. They do not affect any
+integral. \emph{Neighbours} of $i$ are its predecessor and its successor. They
+are different from $i$, and different from each other, because $k\ge3$.
 
-Sample $(I,t)$, let $J,L$ be the predecessor and successor of $I$, and $x,y$
-the gaps $J\to I$, $I\to L$. Say $(I,t)$ is a \emph{source} at level $n$ if
-$I\in S_n$; $\nu_J,\nu_L\in[0,1]$; $x,y$ are good in $[1/100,2-1/100]$; and
-$|x+y-2|\ge\delta$.
+\emph{Reversal} means replacing $\alpha$ by $-\alpha$ and $t$ by $-t$. This
+reflects the circle, since $k(-\alpha_i-v_it)=-X_i(t)$. It keeps all velocities
+$v_i$, and hence all $s_{ij}$; it replaces $d_{ij}$ by $d_{ji}$, exchanges
+predecessor and successor, and keeps the number $W$. Every lemma below may
+therefore be applied to the reversed configuration.
 
-\begin{lemma}\label{lem:source}
-A sample is a source with probability at least $0.7P$.
-\end{lemma}
-\begin{proof}
-From $\Prob(I\in S_n)=P$ subtract: a neighbour with $\nu\notin[0,1]$, at most
-$2P(0.02)W$; a gap outside $[1/100,2-1/100]$ jointly with $I\in S_n$, at most
-$2P(0.02+\rho)$ (Lemma~\ref{lem:unif}(b)); a bad gap, at most $2\mathsf M$;
-and $|x+y-2|<\delta$, at most $2\delta$ (apply Lemma~\ref{lem:unif}(b) to $J$
-and its second successor). The total is less than $0.3P$.
-\end{proof}
-
-\begin{lemma}\label{lem:cap}
-$A_n\le1+800/P$.
-\end{lemma}
-\begin{proof}
-With positive probability $I\in S_n$, its successor $J'$ and the next point
-$L'$ have $\nu\in[0,1]$, and the gap $J'\to L'$ is good in
-$[\delta,2-\delta]$: the excluded events have total probability at most
-$12(0.02)P+2\delta+\rho+\mathsf M<P$. By Lemma~\ref{lem:slopes} with
-$a=\delta$, $|\nu_{J'}-\nu_I|\le(8/\delta)|\nu_{L'}-\nu_{J'}|\le800/P$, and
-$A_n\le\nu_I\le\nu_{J'}+800/P$.
-\end{proof}
-
-\begin{lemma}\label{lem:zero}
-Let $\Theta=10^{-4000000000}$. At level $0$, with probability at least $P/2$
-a sample is a source with
-$|\nu_I-\nu_J|,|\nu_L-\nu_I|\ge\Theta$.
-\end{lemma}
-\begin{proof}
-Take a window of length $R=\min(k,10^8)$ with random origin. Call it
-\emph{successful} if it contains a point with $\nu\le0$, at most $2R$ points,
-and all its internal gaps are good in $[10^{-16},2-10^{-16}]$. It fails with
-probability less than $10^{-5}$: the first two requirements fail with
-probability at most $100/R$ and $1/R$ by Lemma~\ref{lem:unif}(a) (and never
-if $R=k$, the window then being the whole circle cut at one point), and the
-expected number of offending gaps is at most
-$R(\mathsf M+2\cdot10^{-16}+\rho)$.
-
-The expected number of level-$0$ sources in the window is at least $0.7PR$.
-The expected number of points of $S_0$ in failed windows is at most $PR/100$:
-if $k>10^8$, then $PR\ge10^5$, the count has second moment at most $2(PR)^2$,
-and one applies Cauchy--Schwarz; if $k\le10^8$, the count is the constant
-$PR$. So successful windows contain on average at least $0.69PR$ sources.
-
-In a successful window, follow consecutive points from such a source $I$ to a
-point with $\nu\le0$. As $\nu_I\ge A_0\ge1$ and there are at most $2R$ steps,
-some step changes $\nu$ by at least $1/(2R)$. Applying
-Lemma~\ref{lem:slopes} with $a=10^{-16}$ successively to adjacent gaps back
-towards $I$, the slope of the first gap of the path is at least
-$(10^{-17})^{2R}/(2R)$. The other gap adjacent to $I$ loses at most one
-further such factor, since the gaps at $I$ are good with length in
-$[1/100,2-1/100]$. Both slopes at $I$ therefore exceed
-$(10^{-17})^{2R+1}/(2R)\ge\Theta$. Thus all these sources have the required
-property, and dividing $0.69PR$ by $R$ gives the claim.
-\end{proof}
-
-\subsection{Resampling}
-Define $b_0=\Theta$ and $b_n=A_n-1$ for $n\ge1$. Consider a source at level
-$n$ (at level $0$, one as in Lemma~\ref{lem:zero}). Since
-$\nu_J,\nu_L\le1\le\nu_I$ and velocities are distinct, $I$ is strictly faster
-than $J$ and $L$. We may reverse space and time together, which preserves
-velocities, adjacency and goodness and exchanges $J$ and $L$. So assume
+We use the constants
 \[
- p=\nu_I-\nu_J\ \ge\ r=\nu_I-\nu_L>0 .
+ \kappa=10^{-100},\quad h=\kappa^2,\quad \rho=\kappa^6=10^{-600},\quad
+ \epsilon=10^{-40},\quad
+ \mathsf M=2\Bigl(\kappa^6+\frac{230\kappa}{\epsilon}\Bigr).
 \]
-In local time $\sigma$, $x(\sigma)=x+p\sigma$ and $y(\sigma)=y-r\sigma$,
-followed linearly whether or not adjacency persists. Note $r\ge b_n$ (assume
-inductively $b_n>0$), and $p\le800r$ by Lemma~\ref{lem:slopes} with
-$a=1/100$.
+Here $\mathsf M=2\cdot10^{-600}+4.6\cdot10^{-58}<10^{-57}$. Consequently
+\begin{equation}\label{eq:small}
+ \epsilon\le\frac P{10^7},\qquad \mathsf M\le\frac{P^2}{10^6}
+ \qquad\text{for every }P\ge10^{-25},
+\end{equation}
+because $10^{-40}\le10^{-32}$ and $10^{-57}\le10^{-56}$. Until the end of the
+proof we suppose that
+\begin{equation}\label{eq:tight}
+ W\le2+\rho,
+\end{equation}
+and we derive a contradiction.
 
-We have $x+y\ge2+\delta$. Otherwise $x+y\le2-\delta$; go backwards until
-$x(\sigma)=-\delta/2$. The right gap stays in $(0,2)$ and $J$ lies strictly
-between $I$ and $L$ while $x(\sigma)\in(-\delta/2,0)$, a proportion at least
-$\delta/6>\epsilon$ of the motion, contradicting goodness of $y$. Hence when
-$x(\sigma)=2$ the right length is
-$d:=y-(2-x)r/p\ge y-(2-x)\ge\delta$.
+\subsection{The window inequality with a gain}\label{ssec:gain}
+Let $0<c<b<k$. We call $(i,j)$, $i\ne j$, a \emph{join} at time $t$ (for the
+lengths $c$ and $b$) if $0<d_{ij}(t)<c$ and $\chi_\beta(b)=1$ for the branch
+$\beta$ of $(i,j)$ through $(t,d_{ij}(t))$. For $c=1$ and $b<2$ these are the
+joins of Section~\ref{sec:prelim}. For $0\le e\le c$ we say that $j$ is
+\emph{loose} at time $t$ if its predecessor is at distance less than $c-e$, its
+successor is at distance at least $e$, and no join $(i,j)$ ends at $j$.
 
-For each $y'\in[d/4,d/2]$ \emph{resample}: go to the time $\sigma'$ at which
-$y(\sigma')=y'$.
-
-\begin{lemma}\label{lem:resample}
-Suppose at time $\sigma'$ the points $I,L$ are adjacent and this gap is good,
-and the gap $z$ from the predecessor $H$ of $I$ to $I$ is good in
-$[\tau,2-\tau]$. Then $\nu_H-\nu_I\ge r/(4d)$.
+\begin{lemma}\label{lem:gain}
+Let $0<c<b<k$ and $0\le e\le c$. For all but finitely many such $b$, with $j$ a
+uniform label,
+\begin{equation}\label{eq:gain}
+ \frac{c^2}2\,g(b)+e\,\Prob(j\text{ is loose})
+ \le c-1+\int_0^kg(x)(x-c)_+\,dx .
+\end{equation}
 \end{lemma}
 \begin{proof}
-First we find an earlier time $\sigma_1$ with
-$x(\sigma_1)\in[2-\tau/2,2-\tau/4]$ at which both original gaps are actual
-gaps. By goodness of $x$, adjacency of $(J,I)$ fails on a set of measure at
-most $2\epsilon$ in $x$-values between $x$ and $2-\tau/4$. By goodness of
-$y$, that of $(I,L)$ fails on a set of measure at most $2\epsilon$ in
-$y$-values, which is at most $1600\epsilon$ in $x$-values. Since
-$\tau/4>1602\epsilon$, such a $\sigma_1$ exists (and may be chosen without
-coincident points). Here $y_1:=y(\sigma_1)\in[d,d+\tau/2]$.
+Fix $t$. For $z\in C_k$ let $n$ be the number of points in the window
+$(z-c,z]$, and let $N$ be the number of joins $(i,j)$ for which the arc from
+$X_i$ to $X_j$ lies in the window. The proof of Lemma~\ref{lem:forest} uses only
+that two points of the window differ by less than $b$ at time $t$ and that
+$b<k$, so it applies to these joins. They form a forest, and so do those among
+any set of points of the window. Hence $N\le(n-1)_+$.
 
-Lift so that $H$ is at distance $z$ behind $I$ at time $\sigma'$; here $H$, like
-$J$ and $L$, denotes one particular lift to $\R$, and it may be another copy of
-the label of $J$. Note that
-$\sigma'>\sigma_1$. At time $\sigma_1$, $H$ is not between $J$ and $I$ or
-between $I$ and $L$. Suppose it is at or beyond $L$. Going backwards from
-$\sigma'$, $H$ travels $z$ relative to $I$ to reach $I$, and then a further
-distance $y'$, during which it lies strictly between $I$ and $L$ (the gap
-$y(\sigma)$ being at least $y'$). All this happens before reaching
-$\sigma_1$. So on the right branch, between $y'$ and a value at most $y_1$,
-adjacency fails on a proportion at least $y'/(z+y')>\epsilon$, contradicting
-goodness at $y'$. Hence at $\sigma_1$, $H$ is at or behind $J$. Thus
-$I-H\ge x(\sigma_1)\ge2-\tau/2$ at $\sigma_1$, while $I-H=z\le2-\tau$ at
-$\sigma'$; so $\nu_H>\nu_I$.
+Suppose that some loose $j$ is at a distance less than $e$ behind $z$. As its
+successor is at distance at least $e$, there is no point between $X_j$ and $z$;
+thus $j$ is the foremost point of the window, and only one $j$ has this
+property. Its predecessor is less than $(c-e)+e=c$ behind $z$ and so lies in the
+window, whence $n\ge2$. No join ends at $j$, and no join in the window starts at
+$j$. All joins in the window are therefore joins among the other $n-1\ge1$
+points, and $N\le n-2=(n-1)_+-1$. Writing $\ell(z)\in\{0,1\}$ for the number of
+loose $j$ at distance less than $e$ behind $z$, we have in all cases
+\[
+ N+\ell(z)\le(n-1)_+=n-1+\one[n=0].
+\]
 
-If $z<1$, then $I-H$ has decreased by more than $1-\tau/2$ during a time at
-most $(y_1-y')/r\le(d+\tau)/r$. Since $\tau\le10^{-4}d$, this gives
-$\nu_H-\nu_I\ge r/(4d)$. If $z\ge1$ and $\nu_H-\nu_I<r/(4d)$, continue
-forwards from $\sigma'$ until $y(\sigma)=-d/8$. This takes at most $5d/(8r)$,
-so $I-H$ stays above $1-5/32$. While $y(\sigma)<0$, the point $L$ lies
-strictly between $H$ and $I$, and this is at least a fifth of the time. This
-contradicts goodness of $z$.
+Integrate over $z\in C_k$. A join at distance $x$ is counted by $N$ for a set of
+$z$ of measure $c-x$. The integral of $\ell$ is $e$ times the number of loose
+$j$. The integral of $n$ is $kc$, and the window is empty on a set of measure
+$\sum_i(G_i-c)_+$. Dividing by $k$ and averaging over $t$, and using
+\eqref{eq:branch} for the joins, we get
+\[
+ \sum_\beta\mu_\beta\chi_\beta(b)\int_0^c(c-x)\,dx
+ +e\,\Prob(j\text{ is loose})\le c-1+\E(G-c)_+ .
+\]
+The first term is $\frac{c^2}2g(b)$, and $\E(G-c)_+=\int_0^kg(x)(x-c)_+dx$.
 \end{proof}
 
-\subsection{Counting faster neighbours}
+For $c=1$ and $e=0$ this is \eqref{eq:D}.
 
-\begin{proposition}\label{prop:faster}
-At each level $n<\mathsf K$ with $b_n>0$, at least a proportion $P/13200$ of
-all labels have $\nu\ge A_n+b_n/(4000P)$.
+\subsection{Turnover}\label{ssec:turnover}
+For $b\in(1,2)$ put
+\[
+ \Phi(b)=\sum_\beta\mu_\beta\int_0^1|\chi_\beta(x)-\chi_\beta(b)|\,dx .
+\]
+This is the average number, per runner $i$, of runners $j$ at distance less
+than $1$ ahead of $i$ whose adjacency to $i$ is not the same now as at
+displacement $b$. Recall $F$ from \eqref{eq:F} and
+$D(b)=F-\frac12g(b)\ge0$ from \eqref{eq:D}.
+
+\begin{lemma}\label{lem:turnover}
+For all but finitely many $b\in(1+h,2)$,
+\[
+ \Phi(b)\le\frac9{\kappa^3}D(b)+13\kappa .
+\]
+\end{lemma}
+\begin{proof}
+Fix $b$, write $g$ for the number $g(b)$ and $D$ for $D(b)$, and put
+\[
+ p=\int_0^1g(x)\,dx,\qquad \ell=\int_0^1xg(x)\,dx,\qquad
+ F_h=\int_0^kg(x)(x-1-h)_+\,dx .
+\]
+By \eqref{eq:F}, $F=\int_0^kg(x)(x-1)_+dx=p-\ell$. In this proof joins are taken
+for the lengths $1$ and $b$, except in (1). Let $j$ be a uniform label, let $i$
+be its predecessor, and consider three events.
+\begin{itemize}
+\item $\mathcal L$: $j$ is loose for $c=1$ and $e=h$.
+\item $\mathcal Y$: $d_{ij}<1$, but no join ends at $j$.
+\item $\mathcal U$: $d_{ij}<1$ and $(i,j)$ is not a join, but some other join
+$(m,j)$ ends at $j$, and the gap preceding $i$ is at least $\kappa$.
+\end{itemize}
+Let $L,Y,U$ be their probabilities. We prove seven relations.
+
+(1) $\frac12g(1+h)^2\le h+F_h$. This is Lemma~\ref{lem:gain} for $c=1+h$ and
+$e=0$.
+
+(2) $hL\le D$. This is Lemma~\ref{lem:gain} for $c=1$ and $e=h$.
+
+(3) $F_h+h\le F+h(p+h)$. For every $x\ge0$ we have
+\[
+ (x-1-h)_++h\le(x-1)_++h\,\one[x<1]+h\,\one[1\le x\le1+h],
+\]
+as one sees separately for $x<1$, for $1\le x\le1+h$ and for $x>1+h$. Multiply
+by $g(x)$ and integrate, using $\int g=1$ and $g(x)\le1$.
+
+(4) $g-p\le D/h+h$. By (1) and (3),
+$\frac12g+hg\le\frac12g(1+h)^2\le h+F_h\le F+hp+h^2$, so that
+$h(g-p)\le D+h^2$.
+
+(5) $\ell+\kappa U\le\frac12g+Y$. We claim that at every time and for every $j$,
+\[
+ d_{ij}\one[d_{ij}<1]+\kappa\one[\mathcal U]
+ \le\sum_{(m,j)\text{ a join}}d_{mj}+\one[\mathcal Y].
+\]
+If $d_{ij}\ge1$, the left side is $0$. Let $d_{ij}<1$. If $(i,j)$ is a join,
+$\mathcal U$ fails and the sum is at least $d_{ij}$. If $(i,j)$ is not a join but
+some $(m,j)$ is, then $d_{mj}=d_{mi}+d_{ij}$, and $d_{mi}$ is at least the gap
+preceding $i$, which is at least $\kappa$ if $\mathcal U$ holds. If no join ends
+at $j$, then $\mathcal U$ fails, $\mathcal Y$ holds and $d_{ij}<1$. This proves
+the claim. Now average. The gap preceding a uniform label has density $g(x)$,
+so the first term has mean $\ell$. By \eqref{eq:branch} the sum has mean
+$\sum_\beta\mu_\beta\chi_\beta(b)\int_0^1x\,dx=\frac12g$.
+
+(6) $Y\le L+2h$. If $\mathcal Y$ holds but $\mathcal L$ does not, then the
+predecessor of $j$ is at a distance in $[1-h,1)$ or its successor is at a
+distance in $[0,h)$. Each has probability at most $h$, because $g(x)\le1$.
+
+(7) $\Phi(b)+p\le g+2(Y+U+\kappa)$. For $\chi,\chi'\in\{0,1\}$ we have
+$|\chi-\chi'|+\chi=\chi'+2\chi(1-\chi')$. Take $\chi=\chi_\beta(x)$ and
+$\chi'=\chi_\beta(b)$, integrate over $x\in(0,1)$ and sum over $\beta$ with
+weights $\mu_\beta$. This gives $\Phi(b)+p=g+2Q$, where $Q$ is the probability
+that $d_{ij}<1$ and $(i,j)$ is not a join. In that event $\mathcal Y$ holds, or
+$\mathcal U$ holds, or the gap preceding $i$ is less than $\kappa$. The last has
+probability at most $\kappa$, because $i$ is also a uniform label.
+
+Put $\xi=D/h$. By (2), $0\le L\le\xi$, and by (6), $Y\le\xi+2h$. As
+$F=p-\ell$, relation (5) reads $\kappa U\le(g-p)+D+Y$, so by (4)
+\[
+ \kappa U\le(\xi+h)+h\xi+(\xi+2h)\le3\xi+3h,\qquad
+ U\le\frac{3\xi}\kappa+3\kappa .
+\]
+By (7) and (4),
+\begin{align*}
+ \Phi(b)&\le(\xi+h)+2(\xi+2h)+2\Bigl(\frac{3\xi}\kappa+3\kappa\Bigr)+2\kappa\\
+ &=3\xi+\frac{6\xi}\kappa+5h+8\kappa\le\frac{9\xi}\kappa+13\kappa ,
+\end{align*}
+since $\kappa\le1$ and $h=\kappa^2\le\kappa$. Finally
+$\xi/\kappa=D/\kappa^3$.
+\end{proof}
+
+\begin{lemma}\label{lem:meanturn}
+$\displaystyle\int_1^2\Phi(b)\,db\le23\kappa$.
+\end{lemma}
+\begin{proof}
+As $\int_1^22(b-1)\,db=1$, we get from \eqref{eq:F} and \eqref{eq:tight}
+\[
+ \int_1^22(b-1)D(b)\,db=F-\int_1^2(b-1)g(b)\,db=\int_2^W(b-1)g(b)\,db
+ \le\rho(1+\rho)\le2\rho .
+\]
+Thus $\int_1^2(b-1)D(b)\,db\le\rho$. For $b\le1+h$ use
+$\Phi(b)\le\sum_\beta\mu_\beta\le1$. For $b>1+h$ we have
+$D(b)\le(b-1)D(b)/h$. By Lemma~\ref{lem:turnover},
+\[
+ \int_1^2\Phi(b)\,db\le h+\frac{9}{\kappa^3h}\,\rho+13\kappa
+ =\kappa^2+9\kappa+13\kappa\le23\kappa .\qedhere
+\]
+\end{proof}
+
+\subsection{Persistence}\label{ssec:persist}
+For a branch $\beta$ let $E_\beta=\{x\in(0,2):\chi_\beta(x)=0\}$; this is a
+finite union of intervals, up to finitely many points. Let $i\ne j$ and
+$x=d_{ij}(t)\in(0,2)$, and let $\beta$ be the branch of $(i,j)$ through
+$(t,x)$. We say that the pair $(i,j)$ is \emph{persistent} at time $t$ if
+\[
+ |J\cap E_\beta|\le\epsilon|J|\qquad
+ \text{for every interval $J\subset(0,2)$ containing }x .
+\]
+In particular $|E_\beta|\le2\epsilon$. We do not require that $j$ is the
+successor of $i$ at time $t$. Reversal turns a persistent pair $(i,j)$ into a
+persistent pair $(j,i)$. A runner $i$ is \emph{fine} at time $t$ if its
+predecessor $J$ and its successor $L$ are at distance less than $2$ and both
+$(J,i)$ and $(i,L)$ are persistent.
+
+\begin{lemma}\label{lem:cover}
+Let $E\subset(0,2)$ be a finite union of intervals.
+\begin{enumerate}
+\item[(a)] The set $E^*$ of all $x\in(0,2)$ contained in some interval
+$J\subset(0,2)$ with $|J\cap E|>\epsilon|J|$ has measure at most
+$\frac5\epsilon|E|$.
+\item[(b)] Let $\chi=1$ on $(0,2)\setminus E$ and $\chi=0$ on $E$. Then
+\[
+ \min(|E|,2-|E|)\le2\int_1^2\!\int_0^1|\chi(x)-\chi(b)|\,dx\,db .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By the Vitali covering lemma there are disjoint intervals $J_1,J_2,\dots$
+of this kind with $|E^*|\le5\sum_n|J_n|$, and
+$\epsilon\sum_n|J_n|\le\sum_n|J_n\cap E|\le|E|$.
+
+(b) Let $a=|E\cap(0,1)|$, $a'=|E\cap(1,2)|$ and $s=a+a'=|E|$. The double
+integral is $a(1-a')+a'(1-a)=s-2aa'\ge s-\frac12s^2=\frac12s(2-s)$. As
+$\max(s,2-s)\ge1$, this is at least $\frac12\min(s,2-s)$.
+\end{proof}
+
+\begin{proposition}\label{prop:persist}
+Let $i$ be a uniform label and $j$ its successor. Then
+\[
+ \Prob\bigl(d_{ij}\ge2\text{ or }(i,j)\text{ is not persistent}\bigr)
+ \le\kappa^6+\frac{230\kappa}\epsilon .
+\]
+Consequently $\Prob(i\text{ is not fine})\le\mathsf M$.
 \end{proposition}
 \begin{proof}
-Give each source all its resamples, with the measure $dy'$ on
-$[d/4,d/2]$, not normalised. We first note a transport bound: if $\mathcal F$
-is a set of pairs (label, time) of probability at most $Q$ in each
-orientation, then the total weight of resamples $(I,\sigma')$ lying in
-$\mathcal F$ \emph{and having $I,L$ adjacent} is at most $4Q$. Indeed, on a
-right branch $\beta$ the source samples have density at most $\mu_\beta$ in
-$y\in(0,2)$, and the targets are on the same branch, so for one orientation
-the weight is at most
-$\sum_\beta\int_0^2dy\int \mu_\beta\chi_\beta(y')\one_{\mathcal F}\,dy'\le
-2\Prob(\mathcal F)$; an adjacent pair $(I,\sigma')$ determines its branch.
-Two orientations give $4Q$.
-
-Resamples fall into three kinds.
-
-(a) $I,L$ not adjacent: by goodness of the source's $y$ on $[d/4,y]$, the
-weight per source is at most $2\epsilon$, so at most $2\epsilon P$ in all.
-
-(b) Adjacent, but the right gap is bad, or $z$ is not good in
-$[\tau,2-\tau]$: here $I\in S_n$, and $Q\le2\mathsf M+P(2\tau+\rho)$, so the
-weight is at most $4(2\mathsf M+P(2\tau+\rho))$.
-
-(c) All other, \emph{successful}, resamples: by Lemma~\ref{lem:resample} the
-predecessor $H$ of $I$ is faster than $I$, hence $H\in S_n$. The probability
-of ``$I\in S_n$ and $H\in S_n$'' is at most $P^2W\le3P^2$, so the weight is
-at most $12P^2$.
-
-A source with $d>1000P$ carries weight $d/4\ge250P$. The total weight is at
-most $13P^2$, so such sources have probability at most $13P/250<P/10$. By
-Lemmas~\ref{lem:source} and~\ref{lem:zero} there remain sources of
-probability at least $0.4P$, each of weight $d/4\ge\delta/4$ and with
-$d\le1000P$. Their total weight is at least $P^2/1000$; subtracting (a) and
-(b), which amount to less than $10^{-5}P^2$, leaves successful weight at least
-$P^2/1100$ coming from them. For these,
-$\nu_H\ge\nu_I+r/(4d)\ge A_n+b_n/(4000P)$. If $f$ is the proportion of labels
-with $\nu\ge A_n+b_n/(4000P)$, the transport bound with $Q\le P f W\le3Pf$
-shows that their weight is at most $12Pf$. Hence
-$f\ge P/13200$.
+By \eqref{eq:tight}, $\Prob(G\ge2)=\int_2^Wg\le\rho=\kappa^6$. On a branch
+$\beta$, the points $x\in(0,2)$ with $\chi_\beta(x)=1$ at which the pair is not
+persistent lie in $(0,2)\setminus E_\beta$ and in $E_\beta^*$. By
+Lemma~\ref{lem:cover} and $5/\epsilon\ge1$, their measure is at most
+\[
+ \min\Bigl(\frac5\epsilon|E_\beta|,\,2-|E_\beta|\Bigr)
+ \le\frac5\epsilon\min(|E_\beta|,2-|E_\beta|)
+ \le\frac{10}\epsilon\int_1^2\!\int_0^1|\chi_\beta(x)-\chi_\beta(b)|\,dx\,db .
+\]
+Multiply by $\mu_\beta$ and sum over $\beta$. By \eqref{eq:branch} and
+Lemma~\ref{lem:meanturn}, the probability that $d_{ij}<2$ and $(i,j)$ is not
+persistent is at most
+$\frac{10}\epsilon\int_1^2\Phi(b)\,db\le\frac{230\kappa}\epsilon$. The
+predecessor of a uniform label is a uniform label, so the same bound holds for
+the pair formed by the predecessor of $i$ and $i$. Adding the two bounds gives
+$\mathsf M$.
 \end{proof}
 
-\subsection{Conclusion}
-\begin{proof}[Proof of the effective bound]
-Let $n<\mathsf K$ and $b_n>0$. By Proposition~\ref{prop:faster} the faster
-class is non-empty, and its members have $\nu>A_n=\min_{S_n}\nu$. Hence
-$|S_n|\ge2$: if $S_n$ were a single label, it would have the largest $\nu$
-of all, and the class would be empty. Therefore $kP_n>1$ and $P\le2P_n$. Also
-$P/13200\ge P_n/13200>P_{n+1}$, so $S_{n+1}$ is contained in the faster
-class. Consequently
+\subsection{Three and four runners}\label{ssec:local}
+The lemmas of this subsection concern a fixed configuration and contain no
+probability. The last three follow from the first.
+
+\begin{lemma}[no blocking]\label{lem:block}
+Let $(I,K)$ be persistent at time $t$, and put
+$y(\sigma)=d_{IK}(t)+s_{IK}\sigma$. Take a lift of a runner $m$, and let
+$f(\sigma)$ be its distance behind $K$ at time $t+\sigma$, so that it is at
+distance $y(\sigma)-f(\sigma)$ ahead of $I$; the function $f$ is affine. Let
+$T\ne0$ be a real number with
+\begin{equation}\label{eq:block}
+ 0\le f(\sigma)\le y(\sigma)\le2\qquad\text{for both }
+ \sigma=(1-2\epsilon)T\text{ and }\sigma=T .
+\end{equation}
+Then $f=0$ at both these $\sigma$, or $f=y$ at both.
+\end{lemma}
+\begin{proof}
+Suppose that \eqref{eq:block} holds but neither alternative does. The
+functions $f$, $y-f$ and $2-y$ are affine and non-negative at both ends of the
+interval between $(1-2\epsilon)T$ and $T$, and none of them vanishes at both
+ends; for $2-y$ this holds because $s_{IK}\ne0$. So strictly inside this interval
 \[
- A_{n+1}\ge A_n+\frac{b_n}{4000P}\ge A_n+\frac{b_n}{8000P_n},
- \qquad b_{n+1}\ge\frac{b_n}{8000P_n}\ge b_n\,10^{6n-1}>0 ,
+ 0<f(\sigma)<y(\sigma)<2<k .
 \]
-using $A_n\ge1$. By induction,
-\[
- A_{\mathsf K}-1\ge\Theta\cdot10^{\sum_{n=0}^{\mathsf K-1}(6n-1)}
- =10^{-4\cdot10^{9}+29999600000}>800/P_{\mathsf K},
-\]
-which contradicts Lemma~\ref{lem:cap}, as $P\ge P_{\mathsf K}$. Hence every
-configuration has $W>2+\rho$, and by \eqref{eq:akW}
-$a_k\ge1+\rho/2=1+\frac12\cdot10^{-300000000}$.
+There the lift of $m$ lies strictly between $I$ and $K$, and $K$ is not the
+successor of $I$. Let $J$ be the interval with end points $y(0)$ and $y(T)$,
+including the first and excluding the second. Since $y(0)\in(0,2)$ and
+$y(T)\in[0,2]$, we have $J\subset(0,2)$, and $J$ contains $y(0)=d_{IK}(t)$. Its
+length is $|s_{IK}T|$, and $E_\beta$ contains a part of it of length
+$2\epsilon|s_{IK}T|$ (up to finitely many points), where $\beta$ is the branch
+of $(I,K)$ through $(t,y(0))$. Hence
+$|J\cap E_\beta|\ge2\epsilon|J|>\epsilon|J|$, contrary to persistence.
 \end{proof}
+
+\begin{lemma}[overtaking]\label{lem:overtake}
+At time $t$ let $(J,I)$ and $(I,L)$ be persistent, at distances $x=d_{JI}(t)$
+and $y=d_{IL}(t)$ in $[16\epsilon,2)$. Suppose that $I$ is faster than $J$ and
+$L$. Then $x+y>2-8\epsilon$.
+\end{lemma}
+\begin{proof}
+Let $p=s_{JI}>0$ and $r=s_{LI}>0$. We first prove
+\begin{equation}\label{eq:over}
+ r(1-2\epsilon)(2-x)<p\,y .
+\end{equation}
+Suppose that this fails. We follow the pair $(J,I)$, whose distance is
+$y_*(\sigma)=x+p\sigma$, together with $L$, which is at distance
+$f(\sigma)=r\sigma-y$ behind $I$, and we find $T>0$ which contradicts
+Lemma~\ref{lem:block}.
+
+\emph{Case $r(2-x)\le p(2+y)$.} Let $T=(2-x)/p$ and $A=rT=r(2-x)/p\le2+y$. At
+$\sigma=T$ we have $y_*=2$ and $f=A-y\le2$. At $\sigma=(1-2\epsilon)T$ we have
+\[
+ y_*=2-2\epsilon(2-x),\qquad f=(1-2\epsilon)A-y\ge0,
+\]
+the inequality being the failure of \eqref{eq:over}. As $f$ increases, $f\ge0$
+at $T$ too. It remains to check $f\le y_*$ at $(1-2\epsilon)T$. If $r\ge p$, then
+$A\ge2-x$ and $f=(A-y)-2\epsilon A\le2-2\epsilon(2-x)$. If $r<p$, then
+$f\le A\le2-x\le2-16\epsilon\le2-2\epsilon(2-x)$. So \eqref{eq:block} holds.
+Since $r>0$, $f$ does not vanish at both $\sigma$. If $f=y_*$ at both, the two
+affine functions agree at $\sigma=0$ too, and $-y=x$, which is false.
+
+\emph{Case $r(2-x)>p(2+y)$.} Then $r>p$, and $L$ falls back to $J$ at
+$\sigma=T=(x+y)/(r-p)$. Let $A=pT$. The assumption of this case can be written
+$p(x+y)<(r-p)(2-x)$, so $A<2-x$. At $\sigma=T$ we have $f=y_*=x+A\le2$. At
+$\sigma=(1-2\epsilon)T$ we have $y_*=x+(1-2\epsilon)A\le2$, and, since
+$rT=A+x+y$,
+\[
+ f=(1-2\epsilon)(A+x+y)-y=y_*-2\epsilon(x+y)<y_* .
+\]
+Also $f\ge x-2\epsilon(x+y)\ge16\epsilon-8\epsilon>0$, and $f$ increases. So
+\eqref{eq:block} holds and neither alternative does. This proves \eqref{eq:over}.
+
+Reversal exchanges $(J,x,p)$ and $(L,y,r)$. Hence
+$p(1-2\epsilon)(2-y)<r\,x$ as well. Multiply this by \eqref{eq:over} and divide
+by $pr$:
+\[
+ (1-2\epsilon)^2(2-x)(2-y)<xy .
+\]
+Since $1-(1-2\epsilon)^2\le4\epsilon$ and $(2-x)(2-y)\le4$, it follows that
+$4-2(x+y)+xy=(2-x)(2-y)<xy+16\epsilon$, that is, $x+y>2-8\epsilon$.
+\end{proof}
+
+\begin{lemma}[arrival from behind]\label{lem:arrival}
+At time $t$ let $(J,I)$ be persistent at distance $x=d_{JI}(t)\in(0,2)$, let
+$y=d_{IL}(t)\le2-16\epsilon$, and suppose that $p=s_{JI}$ and $r=s_{LI}$ satisfy
+$0<r\le p$. Put
+\[
+ R=y-(2-x)\frac rp,
+\]
+and suppose $R\ge100\epsilon$. Let $R/4<y'<R/2$, and let $t'=t+T'$, where
+$rT'=y-y'$, so that $d_{IL}(t')=y'$. Suppose that at time $t'$ the pair
+$(I,L)$ is persistent, and that some $H\ne I$ is at distance
+$z=d_{HI}(t')\in[4\epsilon,2-4\epsilon]$ behind $I$ with $(H,I)$ persistent. Then
+$H$ is faster than $I$, and $s_{IH}\ge r/R$.
+\end{lemma}
+\begin{proof}
+Here $R$ is the distance from $I$ to $L$ at the time $t+T_0$,
+$T_0=(2-x)/p$, at which $I$ is $2$ ahead of $J$. We have $R\le y<2$ and
+\begin{equation}\label{eq:T0}
+ pT_0=2-x\le2,\qquad rT_0=y-R\le2,\qquad r(T'-T_0)=R-y'>0 .
+\end{equation}
+So $0<T_0<T'$. Let $u=s_{IH}\ne0$. The lift of $H$ which is $z$ behind $I$ at
+time $t'$ is at distance $z+u(T'-\sigma)$ behind $I$ at time $t+\sigma$.
+
+\emph{First part: $u>0$.} Suppose that $u=-w$ with $w>0$. We claim that
+\begin{equation}\label{eq:arr1}
+ z<w(T'-T_0)+2\epsilon wT_0 .
+\end{equation}
+Otherwise apply Lemma~\ref{lem:block} at time $t$ to the pair $(J,I)$, with the
+distance $y_*(\sigma)=x+p\sigma$, with $T=T_0$ and with
+$f(\sigma)=z-w(T'-\sigma)$, the distance of $H$ behind $I$. At $\sigma=T_0$ we have
+$y_*=2$ and $f=z-w(T'-T_0)\ge2\epsilon wT_0$. At $\sigma=(1-2\epsilon)T_0$ we have
+$f\ge2\epsilon wT_0-2\epsilon wT_0=0$ and
+$y_*=2-2\epsilon(2-x)\ge2-4\epsilon$. At both, $f\le z\le2-4\epsilon\le y_*$. As
+$f>0$ and $f<y_*$ at $\sigma=T_0$, neither alternative holds, a contradiction.
+
+Now go back in time from $t'$. After going back by $\tau\ge0$, the pair $(I,L)$
+is at distance $y'+r\tau$, and $H$ is $z-w\tau$ behind $I$, that is,
+$y'+r\tau-(w\tau-z)$ behind $L$. Let $T>0$ be given by $(1-2\epsilon)wT=z$ and
+apply Lemma~\ref{lem:block} at time $t'$ to $(I,L)$ with $-T$ in the place of
+$T$. At $\tau=(1-2\epsilon)T$ the runner $H$ is at $I$, so there
+$f=y_*=y'+(1-2\epsilon)rT>0$. At $\tau=T$ we have
+\[
+ y_*=y'+rT,\qquad f=y_*-(wT-z)=y'+rT-2\epsilon wT<y_* .
+\]
+Since $wT=z/(1-2\epsilon)\le4$, we have
+$2\epsilon wT\le8\epsilon<25\epsilon\le R/4<y'$, so $f>0$. It remains to see
+that $y_*\le2$. Divide \eqref{eq:arr1} by $w$ and multiply it by $r$; by
+\eqref{eq:T0},
+\[
+ (1-2\epsilon)rT<r(T'-T_0)+2\epsilon rT_0\le R-y'+4\epsilon .
+\]
+In particular $rT\le(2+4\epsilon)/(1-2\epsilon)\le5$. Hence
+$y'+rT<R+4\epsilon+10\epsilon\le y+14\epsilon<2$, because
+$y\le2-16\epsilon$. This contradicts Lemma~\ref{lem:block}, and so $u>0$.
+
+\emph{Second part: $Ru\ge r$.} Suppose $Ru<r$. We claim that
+\begin{equation}\label{eq:arr2}
+ rz-uy'<2\epsilon r(z+y') .
+\end{equation}
+Otherwise go forward from $t'$. At time $t'+\sigma$ the pair $(H,I)$ is at
+distance $y_*=z-u\sigma$, and $L$ is $f=r\sigma-y'$ behind $I$. The runner $L$
+falls back to $H$ at $\sigma=T=(z+y')/(r+u)$, where $f=y_*=rT-y'$. At
+$\sigma=(1-2\epsilon)T$,
+\[
+ f=rT-y'-2\epsilon rT
+ =\frac{rz-uy'-2\epsilon r(z+y')}{r+u}\ge0,\qquad
+ y_*=rT-y'+2\epsilon uT>f .
+\]
+Since $f$ increases, $f>0$ at $T$. As $y_*\le z<2$, all conditions of
+Lemma~\ref{lem:block} hold for $(H,I)$ at time $t'$, but neither alternative
+does, a contradiction. Next we claim that
+\begin{equation}\label{eq:arr3}
+ z+u(T'-T_0)>2-2\epsilon(p+u)T_0 .
+\end{equation}
+Otherwise apply Lemma~\ref{lem:block} at time $t$ to $(J,I)$ with
+$y_*(\sigma)=x+p\sigma$, $T=T_0$ and $f(\sigma)=z+u(T'-\sigma)$. At
+$\sigma=T_0$ we have $0<f\le2-2\epsilon(p+u)T_0<2=y_*$. At
+$\sigma=(1-2\epsilon)T_0$ we have
+\[
+ 0<f=z+u(T'-T_0)+2\epsilon uT_0\le2-2\epsilon pT_0=2-2\epsilon(2-x)=y_* ,
+\]
+again a contradiction.
+
+Multiply \eqref{eq:arr3} by $r$ and insert $r(T'-T_0)=R-y'$ and \eqref{eq:arr2}:
+\begin{align*}
+ 2r&<rz+u(R-y')+2\epsilon r(p+u)T_0\\
+ &<uR+2\epsilon r(z+y')+2\epsilon r(pT_0)+2\epsilon u(rT_0)
+ \le uR+6\epsilon r+4\epsilon r+4\epsilon u ,
+\end{align*}
+where we used $z+y'\le3$ and \eqref{eq:T0}. Now $uR<r$. From
+$R\ge100\epsilon$ we get $4\epsilon u<4\epsilon r/R\le r/25$, and
+$10\epsilon r\le r/10$. So $2r<r+r/25+r/10$, which is false.
+\end{proof}
+
+\begin{lemma}[frozen pair]\label{lem:frozen}
+Let $0<a\le1$, and let $(I,L)$ be persistent at time $t$ with
+$d_{IL}(t)\in[a,2-a]$. Suppose that a lift of a runner $H$ is at distance $c>0$
+behind $L$ at time $t$ and that $u=s_{LH}>0$. Let $B\ge c$ and
+$\varsigma\ge|s_{IL}|$. Then the two inequalities $2\varsigma B\le au$ and
+$4\epsilon B\le a$ cannot both hold.
+\end{lemma}
+\begin{proof}
+Suppose that they hold. Let $T=c/u$ be the time after which $H$ reaches $L$. For
+$0\le\sigma\le T$ the distance $y(\sigma)$ of the pair changes by at most
+$\varsigma B/u\le a/2$, so $y(\sigma)\in[a/2,2-a/2]$. The distance of $H$ behind
+$L$ is $f(\sigma)=c-u\sigma$. At $\sigma=T$ it is $0<y(T)$, and at
+$\sigma=(1-2\epsilon)T$ it is $2\epsilon c$, where
+$0<2\epsilon c\le2\epsilon B\le a/2\le y(\sigma)$. So \eqref{eq:block} holds and
+neither alternative does, contrary to Lemma~\ref{lem:block}.
+\end{proof}
+
+\subsection{Elementary probability bounds}\label{ssec:prob}
+As before, $i$ is a uniform label, $t$ is a uniform time, and $J$, $L$ denote
+the predecessor and the successor of $i$ at time $t$.
+
+\begin{lemma}\label{lem:elem}
+Let $S,S'$ be sets of labels, of proportions $P=|S|/k$ and $P'=|S'|/k$.
+\begin{enumerate}
+\item[(a)] For an interval $E\subset[0,k)$, the probability that $i\in S$ and
+$d_{im}\in E$ for some $m\in S'\setminus\{i\}$ is at most $PP'|E|$. The same holds
+with $d_{mi}$ in the place of $d_{im}$.
+\item[(b)] Let $0<a\le1$. The probability that $i\in S$ and that, for some
+$m\ne i$, one of $d_{im}$, $d_{mi}$ lies in $[0,a]\cup[2-a,2]$ is at most $4Pa$.
+\item[(c)] For $0<\delta<1$, the probability that
+$|d_{Ji}+d_{iL}-2|\le\delta$ is at most $2\delta$.
+\item[(d)] The probability that $i\in S$ and that $J$ or $L$ is in $S'$ is at
+most $6PP'$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Part (a) is Lemma~\ref{lem:unif}(b), together with its reversal. Part (b)
+follows from (a) with $S'$ the set of all labels, applied to four intervals of
+length $a$. In (c), the label $J$ is uniform. Since $J,i,L$ are distinct and
+consecutive, $d_{Ji}+d_{iL}=d_{JL}$, and (a) applies to the uniform label $J$
+and an interval of length $2\delta$. In (d), both gaps are at most
+$2+\rho<3\le k$, and (a) applies with $E=[0,3)$ to $d_{iL}$ and to $d_{Ji}$.
+\end{proof}
+
+\begin{lemma}\label{lem:crowd}
+Let $S,U$ be sets of labels with $0<|U|\le|S|$, and let
+$\Lambda=45000\,k/|U|$. The probability that $i\in S$ and $d_{mi}(t)>\Lambda$ for
+all $m\in U$ is at most $\frac1{100}|S|/k$. (Here $d_{ii}=0$.)
+\end{lemma}
+\begin{proof}
+If $\Lambda\ge k$, the event is empty. Let $\Lambda<k$ and put
+$\omega=\Lambda/2=22500\,k/|U|$. Let $z\in C_k$ be uniform and independent of $t$.
+Let $N_S$ be the number of $i\in S$ whose point is at a distance in $[0,\omega)$
+behind $z$, and $N_U$ the number of $m\in U$ whose point is at a distance in
+$[\omega,2\omega)$ behind $z$.
+
+By Lemma~\ref{lem:unif}(a), $N_U$ has mean $|U|\omega/k=22500$ and variance at
+most $22500$. By Chebyshev's inequality,
+$\Prob(N_U=0)\le1/22500=150^{-2}$. Also $N_S$ has mean
+$\nu=|S|\omega/k\ge|U|\omega/k\ge1$ and second moment at most
+$\nu+\nu^2\le2\nu^2$.
+
+If $i$ is counted by $N_S$ and $m$ by $N_U$, then $d_{mi}<2\omega=\Lambda$. So if
+$N_U\ne0$, no $i$ counted by $N_S$ has $d_{mi}>\Lambda$ for all $m\in U$. Let
+$q$ be the probability in the lemma. A label $i\in S$ is counted by $N_S$ with
+probability $\omega/k$ for every fixed $t$, so the mean number of $i$ which are
+counted by $N_S$ and satisfy $d_{mi}>\Lambda$ for all $m\in U$ is $\omega q$. By
+the Cauchy--Schwarz inequality,
+\[
+ \omega q\le\E\bigl(N_S\one[N_U=0]\bigr)
+ \le\bigl(2\nu^2\bigr)^{1/2}\cdot\frac1{150}\le\frac\nu{100}
+ =\frac{\omega|S|}{100\,k},
+\]
+because $2\cdot100^2\le150^2$.
+\end{proof}
+
+\subsection{Transport and sources}\label{ssec:source}
+
+\begin{lemma}[transport]\label{lem:transport}
+Let $\mathcal S$ and $\mathcal F$ be events depending on $(i,t)$, and let
+$\eta>0$. Suppose that whenever $\mathcal S$ holds at $(i,t)$, the successor $L$
+of $i$ is at distance less than $2$, and that on the branch $\beta$ of $(i,L)$
+through $(t,d_{iL}(t))$ the set
+\[
+ K_\beta=\{y'\in(0,2):\chi_\beta(y')=1
+ \text{ and $\mathcal F$ holds at }(i,t_\beta(y'))\}
+\]
+has measure at least $\eta$. Then
+$\Prob(\mathcal S)\le\frac2\eta\,\Prob(\mathcal F)$.
+\end{lemma}
+\begin{proof}
+Only branches with $|K_\beta|\ge\eta$ contribute to $\Prob(\mathcal S)$, and each
+contributes at most $\int_0^2\mu_\beta\chi_\beta\le2\mu_\beta$. By
+\eqref{eq:branch},
+\[
+ \Prob(\mathcal S)\le\sum_{|K_\beta|\ge\eta}2\mu_\beta
+ \le\frac2\eta\sum_\beta\mu_\beta|K_\beta|\le\frac2\eta\,\Prob(\mathcal F) .
+ \qedhere
+\]
+\end{proof}
+
+Let $a>0$ and $\lambda>0$. We say that $i$ is an $(a,\lambda)$-\emph{source} at
+time $t$ if $(J,i)$ and $(i,L)$ are persistent, $x=d_{Ji}(t)$ and
+$y=d_{iL}(t)$ are in $[a,2-a]$, and the velocities $p=s_{Ji}$ and $r=s_{Li}$ of
+$i$ relative to its neighbours satisfy
+\[
+ \lambda\le r\le p .
+\]
+Its \emph{reach} is $R=y-(2-x)r/p$. Clearly $R\le y\le2$, and
+$R\ge y-(2-x)=x+y-2$.
+
+\begin{lemma}\label{lem:source}
+Let $S$ be a set of labels of proportion $P$, let $a\ge16\epsilon$,
+$\lambda>0$, $\Delta>0$, $100\epsilon\le e\le1$ and $4\epsilon\le\tau\le1$. Let
+$U$ be a set of labels which contains every $m$ such that
+$s_{im}\ge\lambda/\Delta$ for some $i\in S$. Then the probability that $i\in S$ is
+an $(a,\lambda)$-source with reach $R\in[e,\Delta]$ is at most
+\[
+ \frac{10}e\Bigl(\mathsf M+4P\tau+2P\,\frac{|U|}k\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $\mathcal S$ be the event in question. Let $\mathcal F$ be the event that
+$i\in S$ and that one of the following holds:
+\begin{itemize}
+\item $i$ is not fine;
+\item for some $m\ne i$, one of $d_{im}$, $d_{mi}$ lies in
+$[0,\tau]\cup[2-\tau,2]$;
+\item $d_{mi}\in[0,2]$ for some $m\in U\setminus\{i\}$.
+\end{itemize}
+By Proposition~\ref{prop:persist} and Lemma~\ref{lem:elem}(a),(b),
+$\Prob(\mathcal F)\le\mathsf M+4P\tau+2P|U|/k$. We verify the hypothesis of
+Lemma~\ref{lem:transport} with $\eta=e/5$.
+
+Let $\mathcal S$ hold at $(i,t)$, let $\beta$ be the branch of $(i,L)$, and let
+$R/4<y'<R/2$; this interval is contained in $(0,1)$. By persistence,
+$\chi_\beta=0$ on a set of measure at most $2\epsilon$ in $(0,2)$. Suppose that
+$\chi_\beta(y')=1$, and put $t'=t_\beta(y')$. As $d_{iL}$ decreases at the rate
+$r$, we have $t'=t+T'$ with $rT'=y-y'$. We claim that $\mathcal F$ holds at
+$(i,t')$. If not, then $i$ is fine at time $t'$, its successor $L$ forms a
+persistent pair with it, and so does its predecessor $H$, at a distance
+$z\in(\tau,2-\tau)$. Since $R\ge e\ge100\epsilon$, Lemma~\ref{lem:arrival}
+applies with $I=i$ and gives
+$s_{iH}\ge r/R\ge\lambda/\Delta$. Thus $H\in U$, and $d_{Hi}(t')=z\in[0,2]$, so
+that $\mathcal F$ does hold.
+
+Hence $|K_\beta|\ge R/4-2\epsilon\ge e/4-e/50\ge e/5$, and
+Lemma~\ref{lem:transport} gives
+$\Prob(\mathcal S)\le\frac{10}e\Prob(\mathcal F)$.
+\end{proof}
+
+For a set $S$ of labels and $\lambda>0$ let $\mathrm{Slow}(S,\lambda)$ be the
+event that $i\in S$ and that some neighbour $m$ of $i$ has $s_{mi}<\lambda$. Its
+complement in $\{i\in S\}$ means that $i$ is faster than both neighbours by at
+least $\lambda$. The event is unchanged under reversal, and it grows with
+$\lambda$.
+
+\begin{lemma}\label{lem:slow}
+Let $S$ have proportion $P>0$ with $\epsilon\le P/10^7$ and
+$\mathsf M\le P^2/10^6$, and let $\lambda>0$. Suppose that, both for the given
+configuration and for the reversed one, the probability that $i\in S$ is a
+$(\frac1{100},\lambda)$-source with $d_{Ji}+d_{iL}\ge2+\frac P{100}$ is at most
+$P/20$. Then $\Prob(\mathrm{Slow}(S,\lambda))>P/10$.
+\end{lemma}
+\begin{proof}
+Let $i\in S$, and exclude the following events:
+\begin{itemize}
+\item $\mathrm{Slow}(S,\lambda)$;
+\item $i$ is not fine: probability at most $\mathsf M\le P/10^6$;
+\item one of $x=d_{Ji}$, $y=d_{iL}$ lies in
+$[0,\frac1{100}]\cup[2-\frac1{100},2]$: probability at most $4P/100$, by
+Lemma~\ref{lem:elem}(b);
+\item $|x+y-2|\le P/100$: probability at most $2P/100$, by
+Lemma~\ref{lem:elem}(c).
+\end{itemize}
+Then $x,y\in[\frac1{100},2-\frac1{100}]$, both pairs are persistent, and
+$p=s_{Ji}$, $r=s_{Li}$ are at least $\lambda$. By Lemma~\ref{lem:overtake},
+$x+y>2-8\epsilon\ge2-P/100$, and therefore $x+y>2+P/100$. If $r\le p$, then $i$ is
+a $(\frac1{100},\lambda)$-source; if $p\le r$, it is one in the reversed
+configuration. Each has probability at most $P/20$ by assumption. Altogether
+\[
+ P\le\Prob(\mathrm{Slow}(S,\lambda))
+ +P\Bigl(\frac1{10^6}+\frac4{100}+\frac2{100}+\frac1{20}+\frac1{20}\Bigr),
+\]
+and the bracket is less than $\frac9{10}$.
+\end{proof}
+
+\subsection{The step to faster runners}\label{ssec:step}
+A set $S$ of labels is \emph{upward closed} if $i\in S$ and $v_m>v_i$ imply
+$m\in S$.
+
+\begin{proposition}\label{prop:step}
+Let $S$ be upward closed and of proportion $P$, where $0<P\le\frac1{1000}$,
+$\epsilon\le P/10^7$ and $\mathsf M\le P^2/10^6$. Let $\lambda>0$ satisfy
+$\Prob(\mathrm{Slow}(S,\lambda))\le P/10$, and let $U$ contain every $m$ such
+that $s_{im}\ge\lambda/(1000P)$ for some $i\in S$. Then $|U|/k\ge P/10^5$.
+\end{proposition}
+\begin{proof}
+Suppose that $|U|/k<P/10^5$. Let $\tau=P/10^6$, so that $\tau\ge10\epsilon$. A
+$(\frac1{100},\lambda)$-source with $x+y\ge2+P/100$ has reach
+$R\in[P/100,2]$. We apply Lemma~\ref{lem:source} with $a=\frac1{100}$ twice.
+
+For $R\in[P/100,1000P]$ take $e=P/100\ge100\epsilon$, $\Delta=1000P$ and the
+given set $U$. The probability is at most
+\[
+ \frac{1000}P\Bigl(\frac{P^2}{10^6}+\frac{4P^2}{10^6}+\frac{2P^2}{10^5}\Bigr)
+ =\frac{1000\,(1+4+20)}{10^6}\,P=\frac P{40}.
+\]
+
+For $R\in[1000P,2]$ take $e=1000P\le1$ and $\Delta=2$. Every $m$ with
+$s_{im}\ge\lambda/2>0$ for some $i\in S$ belongs to $S$, because $S$ is upward
+closed. So we may take $S$ itself in the place of $U$. The probability is at most
+\[
+ \frac1{100P}\Bigl(\frac{P^2}{10^6}+\frac{4P^2}{10^6}+2P^2\Bigr)
+ =\frac{P}{100}\Bigl(2+\frac5{10^6}\Bigr)\le\frac P{40}.
+\]
+
+Together these give at most $P/20$. The assumptions on $S$ and $U$ involve only
+velocities, so the same bound holds for the reversed configuration.
+Lemma~\ref{lem:slow} gives $\Prob(\mathrm{Slow}(S,\lambda))>P/10$, a
+contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:few}
+Assumption \eqref{eq:tight} is false if $3\le k\le10^{20}$.
+\end{lemma}
+\begin{proof}
+Let $S=\{i_0\}$ consist of the fastest runner, so that
+$P=1/k\ge10^{-20}$, and let $\lambda=k$. By \eqref{eq:small} the conditions on
+$\epsilon$ and $\mathsf M$ in Lemma~\ref{lem:slow} hold. For $m\ne i_0$ we have
+$s_{i_0m}<0$, so Lemma~\ref{lem:source} applies with $U=\emptyset$. With
+$a=\frac1{100}$, $e=P/100$, $\Delta=2$ and $\tau=P/10^6$ it shows that
+$i\in S$ is a $(\frac1{100},\lambda)$-source with $x+y\ge2+P/100$ with
+probability at most
+\[
+ \frac{1000}P\Bigl(\frac{P^2}{10^6}+\frac{4P^2}{10^6}\Bigr)=\frac P{200}
+ \le\frac P{20}.
+\]
+The same holds after reversal. By Lemma~\ref{lem:slow},
+$\Prob(\mathrm{Slow}(S,k))>P/10>0$. But every $m\ne i_0$ has
+$s_{mi_0}=k(v_{i_0}-v_m)\ge k$, so that $\mathrm{Slow}(S,k)$ is empty, a
+contradiction.
+\end{proof}
+
+\subsection{Conclusion}\label{ssec:end}
+
+\begin{lemma}\label{lem:pass}
+Let $S$ be upward closed and of proportion $P$, where $0<P\le\frac1{1000}$ and
+$\mathsf M\le P^2/10^6$. Let $\lambda_0,\lambda_1,\lambda_2>0$ with
+$2\lambda_0\le\lambda_1$, and let
+\[
+ U_1=\{m:s_{im}\ge\lambda_1\text{ for some }i\in S\}.
+\]
+Let $U_2\subset U_1$ satisfy $0<|U_2|\le|S|$, and suppose that every $m\in U_2$
+has $s_{im}\ge\lambda_2$ for some $i\in U_1$. Put $\Lambda=45000\,k/|U_2|$. If
+\begin{equation}\label{eq:pass}
+ 4\lambda_0(\Lambda+2)\le\frac{\lambda_2}{1000}\qquad\text{and}\qquad
+ 4\epsilon(\Lambda+2)\le\frac1{1000},
+\end{equation}
+then $\Prob(\mathrm{Slow}(S,2\lambda_0))\le P/10$.
+\end{lemma}
+\begin{proof}
+Let $i\in S$, and exclude the following events:
+\begin{itemize}
+\item a neighbour of $i$ is in $S$: probability at most
+$6P^2\le6P/1000$, by Lemma~\ref{lem:elem}(d);
+\item $i$ is not fine: probability at most $\mathsf M\le P/10^6$;
+\item $d_{Ji}$ or $d_{iL}$ lies in
+$[0,\frac1{1000}]\cup[2-\frac1{1000},2]$: probability at most $4P/1000$, by
+Lemma~\ref{lem:elem}(b);
+\item $d_{hi}>\Lambda$ for all $h\in U_2$: probability at most $P/100$, by
+Lemma~\ref{lem:crowd}.
+\end{itemize}
+Their total probability is less than $P/10$. We show that
+$\mathrm{Slow}(S,2\lambda_0)$ does not hold otherwise.
+
+Suppose that it does. Let $m$ be a neighbour of $i$ with $s_{mi}<2\lambda_0$. As
+$m\notin S$ and $S$ is upward closed, $m$ is slower than $i$, and so
+\[
+ 0<s_{mi}<2\lambda_0 .
+\]
+Next, $i\notin U_1$. Otherwise some $j\in S$ has
+$s_{ji}\ge\lambda_1\ge2\lambda_0$. Then $s_{jm}=s_{ji}-s_{mi}>0$, and
+$m\in S$ because $S$ is upward closed, a contradiction.
+
+Choose $h\in U_2$ with $d_{hi}\le\Lambda$, and $j\in U_1$ with
+$s_{jh}\ge\lambda_2$. The set $U_1$ is upward closed, by its definition. As
+$j\in U_1$ and $i\notin U_1$, this gives $v_j>v_i$, that is, $s_{ij}>0$. Hence
+\[
+ s_{ih}=s_{ij}+s_{jh}>\lambda_2,\qquad s_{mh}=s_{mi}+s_{ih}>\lambda_2 .
+\]
+In particular $h\ne i$ and $h\neq m$. We apply Lemma~\ref{lem:frozen} to the pair
+formed by $i$ and $m$, with $a=\frac1{1000}$, $\varsigma=2\lambda_0$ and
+$B=\Lambda+2$. The pair is persistent and its distance is in $[a,2-a]$, because
+$i$ is fine and by the third exclusion. If $m$ is the successor of $i$, the pair
+is $(i,m)$; a lift of $h$ is at distance $c=d_{hi}+d_{im}\in(0,\Lambda+2]$ behind
+$m$, and $u=s_{mh}>\lambda_2$. If $m$ is the predecessor of $i$, the pair is
+$(m,i)$; a lift of $h$ is at distance $c=d_{hi}\in(0,\Lambda]$ behind $i$, and
+$u=s_{ih}>\lambda_2$. In both cases \eqref{eq:pass} gives
+\[
+ 2\varsigma B=4\lambda_0(\Lambda+2)\le\frac{\lambda_2}{1000}\le au,\qquad
+ 4\epsilon B\le\frac1{1000}=a ,
+\]
+which Lemma~\ref{lem:frozen} excludes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $k\ge3$, and suppose that some configuration of $k$ runners satisfies
+\eqref{eq:tight}. By Lemma~\ref{lem:few}, $k>10^{20}$. Let $S$ consist of the
+$\lceil k/10^{20}\rceil$ fastest runners and let $P=|S|/k$. Then $S$ is upward
+closed and
+\[
+ 10^{-20}\le P\le10^{-20}+\frac1k\le2\cdot10^{-20}.
+\]
+
+\emph{Choice of $\lambda_0$.} If $m$ is a neighbour of $i\in S$ with
+$s_{mi}<k$, then $v_i-v_m<1$, so $v_m>v_i$ and $m\in S$. By
+Lemma~\ref{lem:elem}(d),
+$\Prob(\mathrm{Slow}(S,k))\le6P^2\le P/10$. On the other hand
+$\Prob(\mathrm{Slow}(S,\lambda))=P$ when $\lambda$ exceeds all $s_{mi}$. Let
+$n\ge0$ be the least integer with
+$\Prob(\mathrm{Slow}(S,2^{n+1}k))>P/10$, and put $\lambda_0=2^nk$. Then
+\begin{equation}\label{eq:choice}
+ \Prob(\mathrm{Slow}(S,\lambda_0))\le\frac P{10}
+ <\Prob(\mathrm{Slow}(S,2\lambda_0)).
+\end{equation}
+
+\emph{First step.} Let
+\[
+ \lambda_1=\frac{\lambda_0}{1000P},\qquad
+ U_1=\{m:s_{im}\ge\lambda_1\text{ for some }i\in S\},\qquad P_1=\frac{|U_1|}k .
+\]
+By \eqref{eq:small}, Proposition~\ref{prop:step} applies to $S$ and $\lambda_0$
+and gives $P_1\ge P/10^5\ge10^{-25}$. The set $U_1$ is upward closed. It is
+contained in $S$, because $S$ is upward closed and $\lambda_1>0$; so $P_1\le P$.
+
+\emph{Second step.} We claim that
+$\Prob(\mathrm{Slow}(U_1,\lambda_1))\le P_1/10$. Let $i\in U_1$ have a neighbour
+$m$ with $s_{mi}<\lambda_1$, and choose $j\in S$ with $s_{ji}\ge\lambda_1$. Then
+$s_{jm}=s_{ji}-s_{mi}>0$, so $m\in S$. By Lemma~\ref{lem:elem}(d), the
+probability is at most $6P_1P\le P_1/10$. Let
+\[
+ \lambda_2=\frac{\lambda_1}{1000P_1},\qquad
+ U_2=\{m:s_{im}\ge\lambda_2\text{ for some }i\in U_1\},\qquad
+ P_2=\frac{|U_2|}k .
+\]
+Since $10^{-25}\le P_1\le P$, Proposition~\ref{prop:step} applies to $U_1$ and
+$\lambda_1$, and $P_2\ge P_1/10^5>0$. As $U_1$ is upward closed,
+$U_2\subset U_1\subset S$.
+
+\emph{Contradiction.} We check the hypotheses of Lemma~\ref{lem:pass}. First,
+$2\lambda_0\le\lambda_1$, because $2000P\le1$. Next,
+$\Lambda=45000/P_2\le4.5\cdot10^9/P_1$, whence
+$\Lambda+2\le4.6\cdot10^9/P_1$. As
+$\lambda_2=\lambda_0/(10^6PP_1)$, the first inequality in \eqref{eq:pass} holds
+if
+\[
+ 4\cdot\frac{4.6\cdot10^9}{P_1}\,\lambda_0\le\frac{\lambda_0}{10^9PP_1},
+ \qquad\text{that is,}\qquad 1.84\cdot10^{19}\,P\le1,
+\]
+and $1.84\cdot10^{19}P\le0.368$. For the second,
+\[
+ 4\epsilon(\Lambda+2)\le\frac{1.84\cdot10^{10}\cdot10^{-40}}{P_1}
+ \le1.84\cdot10^{-30}\cdot10^{25}=1.84\cdot10^{-5}\le\frac1{1000}.
+\]
+Lemma~\ref{lem:pass} gives
+$\Prob(\mathrm{Slow}(S,2\lambda_0))\le P/10$, which contradicts
+\eqref{eq:choice}.
+
+Hence $W>2+\rho=2+10^{-600}$ for every configuration of $k\ge3$ runners. By
+\eqref{eq:akW}, $a_k\ge1+\frac12\cdot10^{-600}$.
+\end{proof}
+
+\subsection{Correspondence with the Lean proof}\label{ssec:lean}
+The statements above correspond to the following declarations, all in the
+namespace \texttt{Paper2}. The last column names the module.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{lll}
+\hline
+Here & Lean declaration & Module\\ \hline
+Lemma~\ref{lem:gain} & \texttt{window\_ineq} & \texttt{Deficit}\\
+Lemma~\ref{lem:turnover} & \texttt{turnover\_le}, \texttt{turnover\_arith}
+ & \texttt{Turnover}\\
+Lemma~\ref{lem:meanturn} & \texttt{lintegral\_turnover\_le}
+ & \texttt{Persistence}\\
+Lemma~\ref{lem:cover} & \texttt{volume\_heavy\_le}, \texttt{min\_volume\_le}
+ & \texttt{Maximal}\\
+Proposition~\ref{prop:persist} & \texttt{prob\_bad\_le}
+ & \texttt{Persistence}\\
+ & \texttt{prob\_not\_fine\_le} & \texttt{Transport}\\
+Lemma~\ref{lem:block} & \texttt{not\_blocked}, \texttt{not\_blocked'}
+ & \texttt{Blocking}\\
+Lemma~\ref{lem:overtake} & \texttt{overtake\_aux}, \texttt{two\_sub\_lt\_add}
+ & \texttt{Local}\\
+Lemma~\ref{lem:arrival} & \texttt{arrival} & \texttt{Local}\\
+Lemma~\ref{lem:frozen} & \texttt{frozen\_pair} & \texttt{Local}\\
+Lemma~\ref{lem:elem}(a) & \texttt{prob\_near\_le} & \texttt{Prob}\\
+Lemma~\ref{lem:elem}(b),(c) & \texttt{prob\_edge\_le},
+ \texttt{prob\_sum\_near\_le} & \texttt{Transport}\\
+Lemma~\ref{lem:elem}(d) & \texttt{prob\_neighbour\_le} & \texttt{Separation}\\
+Lemma~\ref{lem:crowd} & \texttt{prob\_far\_le} & \texttt{Crowd}\\
+Lemma~\ref{lem:transport} & \texttt{prob\_transport} & \texttt{Transport}\\
+Lemma~\ref{lem:source} & \texttt{prob\_srcD\_le} & \texttt{Step}\\
+Lemma~\ref{lem:slow} & \texttt{slow\_of\_src} & \texttt{Step}\\
+Proposition~\ref{prop:step} & \texttt{step} & \texttt{Step}\\
+Lemma~\ref{lem:few} & \texttt{step\_one} & \texttt{Step}\\
+Lemma~\ref{lem:pass} & \texttt{prob\_slow\_le} & \texttt{Separation}\\
+Theorem~\ref{thm:main} & \texttt{not\_tight}, \texttt{uniform\_separation}
+ & \texttt{Separation}\\ \hline
+\end{tabular}
+\end{center}
+The constants are the same in both versions. The text treats null sets and
+measurability more briefly, and it shortens a few elementary arguments. For
+example, it uses the Chebyshev and Cauchy--Schwarz inequalities in
+Lemma~\ref{lem:crowd}, where the Lean proof uses quadratic inequalities to the
+same effect.
 
 \section{Exact verification for six runners}\label{app:code}
 Run \texttt{python3 -OB verify\_paper2.py} on the ancillary file.

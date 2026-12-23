@@ -860,6 +860,21 @@ theorem T_sq_le_Q (hD : 1 ≤ D) (hB : 1 ≤ B) (hM : 1 ≤ M) (hr : ∀ i, 0 < 
   rw [Q, le_div_iff₀ (hr i), mul_comm]
   exact mul_le_mul (slabMinR_le_W hM hx) (T_sq_le_R hD hB hx) (sq_nonneg _) (W_nonneg M _)
 
+/-- `∫ Qᵢ ≤ 𝔠ᵢ² Ωᵐ⁻¹ / (M ϖᵢ)`. -/
+theorem integral_Q_le (hB : 1 ≤ B) (hM : 1 ≤ M) (hr : ∀ i, 0 < slabMinR M (r i)) (i : Fin m) :
+    ∫ x, Q D B M r i x ∂haar m ≤
+      slabCR D B (r i) ^ 2 / (M * slabMinR M (r i)) * ((Omega D : ℝ) ^ m / Omega D) := by
+  have hO : (0 : ℝ) < Omega D := by exact_mod_cast Omega_pos D
+  have hM0 : (0 : ℝ) < M := by exact_mod_cast hM
+  simp only [Q]
+  rw [integral_div, integral_W_mul_R hM, div_le_iff₀ (hr i)]
+  have hm : (Omega D : ℝ) ^ m / Omega D = (Omega D : ℝ) ^ (m - 1) := by
+    rw [div_eq_iff hO.ne', ← pow_succ, Nat.sub_add_cancel i.pos]
+  rw [hm]
+  refine (mul_le_mul_of_nonneg_left (integral_R D hB (r i) i) (by positivity)).trans (le_of_eq ?_)
+  have := (hr i).ne'
+  field_simp
+
 /-- `∫ P > 0` under condition (5.6). -/
 theorem integral_test_pos (hD : 1 ≤ D) (hB : 1 ≤ B) (hM : 1 ≤ M) (hG : 0 < Gam m D B)
     (hr : ∀ i, 0 < slabMinR M (r i))
@@ -872,17 +887,7 @@ theorem integral_test_pos (hD : 1 ≤ D) (hB : 1 ≤ B) (hM : 1 ≤ M) (hG : 0 <
     (integrable_finsetSum _ fun i _ => (Q_trig hB hM i).integrable),
     integral_finsetSum _ fun i _ => (Q_trig hB hM i).integrable, sub_pos]
   refine lt_of_lt_of_le ?_ (integral_T_sq hD hG)
-  have hQ (i : Fin m) : ∫ x, Q D B M r i x ∂haar m ≤
-      slabCR D B (r i) ^ 2 / (M * slabMinR M (r i)) * ((Omega D : ℝ) ^ m / Omega D) := by
-    simp only [Q]
-    rw [integral_div, integral_W_mul_R hM, div_le_iff₀ (hr i)]
-    have hm : (Omega D : ℝ) ^ m / Omega D = (Omega D : ℝ) ^ (m - 1) := by
-      rw [div_eq_iff hO.ne', ← pow_succ, Nat.sub_add_cancel i.pos]
-    rw [hm]
-    refine (mul_le_mul_of_nonneg_left (integral_R D hB (r i) i) (by positivity)).trans (le_of_eq ?_)
-    have := (hr i).ne'
-    field_simp
-  refine (Finset.sum_le_sum fun i _ => hQ i).trans_lt ?_
+  refine (Finset.sum_le_sum fun i _ => integral_Q_le hB hM hr i).trans_lt ?_
   rw [← Finset.sum_mul]
   refine (mul_lt_mul_of_pos_right hc (by positivity)).trans_le (le_of_eq ?_)
   field_simp

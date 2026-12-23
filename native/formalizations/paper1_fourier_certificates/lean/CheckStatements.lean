@@ -3,8 +3,9 @@ module
 import Paper1FourierCertificates
 
 /-! The main results restated with the package definitions unfolded, so that they can be compared
-with the manuscript without reading the library. `Paper1.dStar`, `Paper1.sqm`, `Paper1.Lam` and the
-certificate functions do not occur below, except where a value of them is the statement. -/
+with the manuscript without reading the library. `Paper1.dStar`, `Paper1.sqm`, `Paper1.Lam`,
+`Paper1.lambda1` and the certificate functions do not occur below, except where a value of them is the
+statement. -/
 
 open MeasureTheory UnitAddTorus Paper1
 
@@ -193,6 +194,61 @@ example (ε : ℝ) (hε : 0 < ε) : ∃ m₁ : ℕ, ∀ m : ℕ, m₁ ≤ m → 
 example (ε : ℝ) (hε : 0 < ε) : ∃ m₁ : ℕ, ∀ m : ℕ, m₁ ≤ m →
     (((1 - ε) * (m / Real.log m) : ℝ) : EReal) ≤ ((sqm m fun _ => 0 : ENNReal) : EReal) :=
   sqm_zero_lower_asymptotic hε
+
+-- Transfer lemma of Section 1.1: a test `P` of degree at most `d` for the radii `r`, and real speeds
+-- `v` with no integer relation `n · v = 0`, `0 < |n|₁ ≤ d`, give for every shift `α` a time `t` with
+-- `‖vᵢ t - αᵢ‖ > rᵢ` for all `i`.
+example (m d : ℕ) (r : Fin m → ℝ) (P : UnitAddTorus (Fin m) → ℝ)
+    (hP : (fun x => (P x : ℂ)) ∈ Submodule.span ℂ
+      ((fun n : Fin m → ℤ => ⇑(mFourier n)) '' {n | ∑ i, (n i).natAbs ≤ d}))
+    (h0 : 0 < ∫ x, P x ∂(μ m)) (h1 : ∀ x, (∃ i, ‖x i‖ ≤ r i) → P x ≤ 0) (v : Fin m → ℝ)
+    (hv : ∀ n : Fin m → ℤ, n ≠ 0 → ∑ i, (n i).natAbs ≤ d → ∑ i, n i * v i ≠ 0) (α : Fin m → ℝ) :
+    ∃ t : ℝ, ∀ i, r i < ‖((v i * t - α i : ℝ) : UnitAddCircle)‖ :=
+  IsTest.exists_clear_sub ⟨h0, h1⟩ hP hv α
+
+-- The transfer lemma composed with Theorem 1.1 (ii), for real speeds.
+example (C ε : ℝ) (hε : 0 < ε) : ∃ m₀ : ℕ, 2 * C < m₀ ∧ ∀ m : ℕ, m₀ ≤ m →
+    ∀ r : Fin m → ℝ, (∀ i, 0 ≤ r i ∧ r i ≤ C / m) → ∀ v : Fin m → ℝ,
+      (∀ n : Fin m → ℤ, n ≠ 0 → ((∑ i, (n i).natAbs : ℕ) : ℝ) ≤ (1 + ε) * (m / Real.log m) →
+        ∑ i, n i * v i ≠ 0) →
+      ∀ φ : Fin m → ℝ, ∃ t : ℝ, ∀ i, r i < ‖((v i * t + φ i : ℝ) : UnitAddCircle)‖ :=
+  exists_clear_asymptotic C hε
+
+-- Equation (1.2): `λ₁(v)` is the least length of a nonzero relation, and `λ₁(v) > y` says that every
+-- nonzero relation is longer than `y`.
+example (m : ℕ) (v : Fin m → ℤ) : lambda1 v =
+    ⨅ (w : Fin m → ℤ) (_ : w ≠ 0 ∧ ∑ i, w i * v i = 0), ((∑ i, (w i).natAbs : ℕ) : ℕ∞) := rfl
+example (m : ℕ) (v : Fin m → ℤ) (y : ℝ) : (y : EReal) < ((lambda1 v : ENNReal) : EReal) ↔
+    ∀ w : Fin m → ℤ, w ≠ 0 → ∑ i, w i * v i = 0 → y < (∑ i, (w i).natAbs : ℕ) := lt_lambda1_real_iff
+
+-- Theorem 5.5.
+example (C ε ς : ℝ) (_ : 0 < C) (hε : 0 < ε) (hς : 0 < ς) (hς' : ς < 1 / 2) :
+    ∃ m₃ : ℕ, 2 * C < m₃ ∧ ∀ m : ℕ, m₃ ≤ m → ∀ v : Fin m → ℤ, (∀ i, 0 < v i) →
+      (∀ w : Fin m → ℤ, w ≠ 0 → ∑ i, w i * v i = 0 →
+        (1 + ε) * (m / Real.log m) < (∑ i, (w i).natAbs : ℕ)) →
+      ∀ r : Fin m → ℝ, (∀ i, 0 ≤ r i ∧ r i ≤ C / m) → ∀ φ : Fin m → ℝ,
+      ∀ m' : ℕ, (m' : ℝ) ≤ C * m → ∀ u : Fin m' → ℤ, (∀ a, 0 < u a) →
+      ∀ r' : Fin m' → ℝ, (∀ a, 0 ≤ r' a) → ∑ a, r' a ≤ 1 / 2 - ς → ∀ φ' : Fin m' → ℝ,
+      ∃ t : ℝ, (∀ i, r i < ‖((v i * t + φ i : ℝ) : UnitAddCircle)‖) ∧
+        ∀ a, r' a < ‖((u a * t + φ' a : ℝ) : UnitAddCircle)‖ := by
+  obtain ⟨m₃, h₀, h⟩ := exists_clear_extension C hε hς hς'
+  exact ⟨m₃, h₀, fun m hm v _ hv => h m hm v (lt_lambda1_real_iff.mpr hv)⟩
+
+-- Corollary 1.4 (i) and (ii), with one `k₀(ξ)`.
+example (ξ : ℝ) (hξ : 0 < ξ) (hξ' : ξ < 1 / 2) :
+    ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ v : Fin k → ℤ, (∀ i, 0 < v i) →
+      ((∀ w : Fin k → ℤ, w ≠ 0 → ∑ i, w i * v i = 0 →
+          (1 / 2 + ξ) * (k / Real.log k) < (∑ i, (w i).natAbs : ℕ)) →
+        ∀ φ : Fin k → ℝ, ∃ t : ℝ, ∀ i,
+          1 / ((k : ℝ) + 1) < ‖((v i * t + φ i : ℝ) : UnitAddCircle)‖) ∧
+      ((∃ φ : Fin k → ℝ, ¬ ∃ t : ℝ, ∀ i,
+          1 / ((k : ℝ) + 1) < ‖((v i * t + φ i : ℝ) : UnitAddCircle)‖) →
+        ∃ (N : ℕ) (w : Fin N → Fin k → ℤ), (1 / 2 - ξ) * k ≤ N ∧ LinearIndependent ℤ w ∧
+          ∀ j, ∑ i, w j i * v i = 0 ∧
+            ((∑ i, (w j i).natAbs : ℕ) : ℝ) ≤ (1 / 2 + ξ) * (k / Real.log k)) := by
+  obtain ⟨k₀, h⟩ := shifted_lonely_runners hξ hξ'
+  exact ⟨k₀, fun k hk v hv => ⟨fun hl => (h k hk v hv).1 (lt_lambda1_real_iff.mpr hl),
+    (h k hk v hv).2⟩⟩
 
 -- The five shifted runners: speeds `1, …, 5` and shifts `(0, 46, 38, 47, 72) / 94`, with the
 -- distance to the nearest integer written as `|y - round y|`.

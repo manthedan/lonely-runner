@@ -7,6 +7,10 @@ project:
     m = 226 with radius 1/227, the shifted five-runner counterexample, and the
     asymptotic square-minus-majorant threshold: d*(m,r) <= sqm(m,r) <=
     (1+eps) m/log m for radii at most c/m, and sqm(m,r) >= (1-eps) m/log m.
+    Also the transfer from tests to clear times, the extension by further
+    sparse speeds (Theorem 5.5), and Corollary 1.4: shifted lonely runners for
+    speeds without a relation of length at most (1/2+xi) k/log k, and at least
+    (1/2-xi) k independent short relations in every large counterexample.
   authors: ["Daniel Dubats"]
   responsible_maintainers: ["Daniel Dubats"]
   license: MIT
@@ -18,7 +22,7 @@ classification:
 sources:
   - title: "The Fourier degree of slab-avoiding tests on the torus and shifted lonely runners"
     type: manuscript
-    location: "Theorem 1.1 (ii), Theorem 1.3, Proposition 2.2, Lemmas 5.1 and 5.2, Propositions 5.3 and 5.4, Sections 5.2 and 5.3"
+    location: "Theorem 1.1 (ii), Theorem 1.3, Corollary 1.4, Proposition 2.2, Lemmas 5.1 and 5.2, Propositions 5.3 and 5.4, Theorem 5.5, Lemmas 5.8 to 5.11, Sections 5.2, 5.3, 5.5 and 5.6"
     id: ../../../../paper/fourier-degree-theta-m-over-log-m/manuscript.tex
     relationship: formalizes
     note: Coverage and omissions are listed in ../README.md.
@@ -250,6 +254,114 @@ status:
       file: Paper1FourierCertificates/LowerSqm.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.tendsto_orbit_mean
+      file: Paper1FourierCertificates/Transfer.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.IsTest.exists_clear
+      file: Paper1FourierCertificates/Transfer.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.IsTest.exists_clear_sub
+      file: Paper1FourierCertificates/Transfer.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.exists_clear_of_dStar
+      file: Paper1FourierCertificates/Transfer.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.exists_clear_of_dStar_lt
+      file: Paper1FourierCertificates/Transfer.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.lt_lambda1_real_iff
+      file: Paper1FourierCertificates/Transfer.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.orbit_mean
+      file: Paper1FourierCertificates/Transfer.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.exists_clear_asymptotic
+      file: Paper1FourierCertificates/Transfer.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.exists_pivots
+      file: Paper1FourierCertificates/Completions.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.exists_independent
+      file: Paper1FourierCertificates/Completions.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.separated_le
+      file: Paper1FourierCertificates/Concentration.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.Taper.pair_sum_le
+      file: Paper1FourierCertificates/OrbitCoef.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.Taper.norm_orb_coef_le
+      file: Paper1FourierCertificates/OrbitCoef.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.Taper.norm_orb_coef_zero_le
+      file: Paper1FourierCertificates/OrbitCoef.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.Taper.one_le_slabMaj
+      file: Paper1FourierCertificates/ExtraSlab.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.Taper.integral_slabMaj_mul_le
+      file: Paper1FourierCertificates/ExtraSlab.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.Taper.symb_le
+      file: Paper1FourierCertificates/ExtraMass.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.Taper.Core.integral_trigSum_le
+      file: Paper1FourierCertificates/ExtraMass.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.Taper.Core.integral_T_sq_le
+      file: Paper1FourierCertificates/ExtraMass.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.Taper.Core.exists_clear
+      file: Paper1FourierCertificates/SparseExtension.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.Taper.ExtLarge.exists_clear
+      file: Paper1FourierCertificates/SparseExtension.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.Taper.eventually_extLarge
+      file: Paper1FourierCertificates/SparseExtension.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.exists_clear_extension
+      file: Paper1FourierCertificates/SparseExtension.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.relation_length_le
+      file: Paper1FourierCertificates/ShortRelations.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.lonely_of_lambda1
+      file: Paper1FourierCertificates/ShortRelations.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.short_relations_of_not_lonely
+      file: Paper1FourierCertificates/ShortRelations.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.shifted_lonely_runners
+      file: Paper1FourierCertificates/ShortRelations.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
     - declaration: Paper1.shifted_five_counterexample
       file: Paper1FourierCertificates/Shifted.lean
       sorry_count: 0
@@ -283,10 +395,16 @@ fidelity:
     explicit inequalities under lower bounds on log m. In Section 5.3 the
     restriction to x_i = 0 is a function on the m-torus that does not depend
     on x_i. The least costs are extended natural numbers, and the asymptotic
-    bounds compare them with real numbers in the extended reals. Not
-    formalized here: Theorem 1.1 (i) and (iii), Theorem 1.2, Corollary 1.4,
-    the Beta integral formula of Lemma 2.1, and the converse directions of
-    Proposition 2.2.
+    bounds compare them with real numbers in the extended reals. In Theorem
+    5.5 the auxiliary functions live on the m-torus with frequencies that
+    vanish on K. The set K of Lemma 5.8 is chosen greedily, not from the
+    columns of a matrix, and so are the independent relations of Corollary 1.4
+    (ii). Lemma 5.11 bounds the square sum of the coefficients that vanish on K
+    by the integral of T^2 instead of computing a variance. The asymptotic
+    estimates of Sections 5.5 and 5.6 are explicit inequalities for large m.
+    The shortest relation length lambda_1 is an extended natural number. Not
+    formalized here: Theorem 1.1 (i) and (iii), Theorem 1.2, the Beta integral
+    formula of Lemma 2.1, and the converse directions of Proposition 2.2.
 review:
   status: self-assessed
   notes: >-

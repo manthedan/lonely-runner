@@ -14,3 +14,11 @@ public import Paper1FourierCertificates.HarmonicTaper
 public import Paper1FourierCertificates.UpperAsymptotic
 public import Paper1FourierCertificates.LowerSqm
 public import Paper1FourierCertificates.Shifted
+public import Paper1FourierCertificates.Transfer
+public import Paper1FourierCertificates.Concentration
+public import Paper1FourierCertificates.Completions
+public import Paper1FourierCertificates.OrbitCoef
+public import Paper1FourierCertificates.ExtraSlab
+public import Paper1FourierCertificates.ExtraMass
+public import Paper1FourierCertificates.SparseExtension
+public import Paper1FourierCertificates.ShortRelations

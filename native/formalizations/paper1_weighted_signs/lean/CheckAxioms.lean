@@ -76,6 +76,27 @@ import Lean.Util.CollectAxioms
 #print axioms Paper1Signs.degree_gt_of_isTest
 #print axioms Paper1Signs.hyperplane_cubature_finite
 #print axioms Paper1Signs.hyperplane_cubature
+#print axioms Paper1Signs.measure_of_cubature
+#print axioms Paper1Signs.lt_dStar_iff
+#print axioms Paper1Signs.dStar_mono_radii
+#print axioms Paper1Signs.dStar_zero_le_succ
+#print axioms Paper1Signs.dStar_zero_le_self
+#print axioms Paper1Signs.dStar_lt_top
+#print axioms Paper1Signs.exists_isTest_dStar
+#print axioms Paper1Signs.supportFunctional_eq_integral
+#print axioms Paper1Signs.deleted_char
+#print axioms Paper1Signs.factorial_mul_supportFunctional
+#print axioms Paper1Signs.positivity_of_measure
+#print axioms Paper1Signs.criterion
+#print axioms Paper1Signs.criterion_supplement
+#print axioms Paper1Signs.gridWeight_nonneg
+#print axioms Paper1Signs.sum_gridWeight_mul_choose
+#print axioms Paper1Signs.sum_gridWeight
+#print axioms Paper1Signs.gridLaw_support
+#print axioms Paper1Signs.gridLaw_moment
+#print axioms Paper1Signs.gridLaw_cubature
+#print axioms Paper1Signs.succ_le_dStar_of_grid
+#print axioms Paper1Signs.sqrt_le_dStar
 
 /-! Fail unless every declaration of the library uses only the three standard axioms. This file is
 not a `module`, so that the private declarations are inspected too. -/

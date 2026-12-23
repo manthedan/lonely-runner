@@ -16,6 +16,7 @@ import Mathlib.Tactic
   polynomials of degree at most `d ≤ m - 1` on `𝕋^(m-1)`, then a polynomial of degree at most `d`
   on `𝕋ᵐ` that is nonpositive on the hyperplanes `xᵢ = 0` has nonpositive mean.
 * `exists_cubature`: Proposition 2.2, (c) ⇒ (b), by strict separation in finite dimension.
+* `measure_of_cubature`: the measure in (b) that belongs to a finite cubature formula.
 * `dStar_lower_bound`: **Theorem 1.1 (i)** with `c₀ = 10⁻¹⁸`, for all `m ≥ 2` and all radii.
 * `hyperplane_cubature`: **Theorem 1.1 (iii)** with the same constant.
 -/
@@ -397,14 +398,12 @@ theorem hyperplane_cubature_finite {m : ℕ} (hm : 2 ≤ m) (hd : 1 ≤ d)
       ∀ n : Fin m → ℤ, n ≠ 0 → l1 n ≤ d → ∑ i, (w i : ℂ) * mFourier n (x i) = 0 :=
   exists_cubature (succ_le_dStar hm hd h fun _ => le_rfl)
 
-/-- **Theorem 1.1 (iii)**: for `m ≥ 2` and `1 ≤ d ≤ c₀ m / log m` there is a Borel probability
-measure on `𝕋ᵐ`, carried by the hyperplanes `xᵢ = 0`, all of whose Fourier coefficients of length
-`1, …, d` vanish. -/
-theorem hyperplane_cubature {m : ℕ} (hm : 2 ≤ m) (hd : 1 ≤ d)
-    (h : (d : ℝ) ≤ c₀ * m / Real.log m) :
+/-- The probability measure `∑ᵢ wᵢ δ_{xᵢ}` of a positive cubature formula on the hyperplanes. -/
+theorem measure_of_cubature {m N : ℕ} {x : Fin N → UnitAddTorus (Fin m)} {w : Fin N → ℝ}
+    (hw : ∀ i, 0 < w i) (hw1 : ∑ i, w i = 1) (hx : ∀ i, ∃ j, x i j = 0)
+    (hn : ∀ n : Fin m → ℤ, n ≠ 0 → l1 n ≤ d → ∑ i, (w i : ℂ) * mFourier n (x i) = 0) :
     ∃ μ : Measure (UnitAddTorus (Fin m)), IsProbabilityMeasure μ ∧ μ {x | ∃ i, x i = 0} = 1 ∧
       ∀ n : Fin m → ℤ, n ≠ 0 → l1 n ≤ d → ∫ x, mFourier n x ∂μ = 0 := by
-  obtain ⟨N, x, w, hw, hw1, hx, hn⟩ := hyperplane_cubature_finite hm hd h
   let μ : Measure (UnitAddTorus (Fin m)) := ∑ i, ENNReal.ofReal (w i) • Measure.dirac (x i)
   have h1 : ∑ i, ENNReal.ofReal (w i) = 1 := by
     rw [← ENNReal.ofReal_sum_of_nonneg fun i _ => (hw i).le, hw1, ENNReal.ofReal_one]
@@ -420,5 +419,15 @@ theorem hyperplane_cubature {m : ℕ} (hm : 2 ≤ m) (hd : 1 ≤ d)
     rw [integral_finsetSum_measure fun i _ => hint i, ← hn n hn0 hl]
     refine sum_congr rfl fun i _ => ?_
     rw [integral_smul_measure, integral_dirac, ENNReal.toReal_ofReal (hw i).le, Complex.real_smul]
+
+/-- **Theorem 1.1 (iii)**: for `m ≥ 2` and `1 ≤ d ≤ c₀ m / log m` there is a Borel probability
+measure on `𝕋ᵐ`, carried by the hyperplanes `xᵢ = 0`, all of whose Fourier coefficients of length
+`1, …, d` vanish. -/
+theorem hyperplane_cubature {m : ℕ} (hm : 2 ≤ m) (hd : 1 ≤ d)
+    (h : (d : ℝ) ≤ c₀ * m / Real.log m) :
+    ∃ μ : Measure (UnitAddTorus (Fin m)), IsProbabilityMeasure μ ∧ μ {x | ∃ i, x i = 0} = 1 ∧
+      ∀ n : Fin m → ℤ, n ≠ 0 → l1 n ≤ d → ∫ x, mFourier n x ∂μ = 0 := by
+  obtain ⟨N, x, w, hw, hw1, hx, hn⟩ := hyperplane_cubature_finite hm hd h
+  exact measure_of_cubature hw hw1 hx hn
 
 end Paper1Signs

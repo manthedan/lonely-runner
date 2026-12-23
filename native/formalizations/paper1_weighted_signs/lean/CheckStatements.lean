@@ -87,6 +87,115 @@ example (m d : ℕ) (h : ∀ P : UnitAddTorus (Fin m) → ℝ,
   exists_cubature <| succ_le_dStar_iff.mpr fun ⟨P, hP, ht⟩ =>
     absurd ht.mean_pos <| not_lt.mpr <| h P hP fun x ⟨i, hi⟩ => ht.nonpos x ⟨i, by simp [hi]⟩
 
+/-! ### The degree `d*(m, r)` and the reduction to positivity (Section 2) -/
+
+set_option quotPrecheck false in
+/-- `P` is a trigonometric polynomial on `𝕋ᵐ` of total degree at most `d`. -/
+local notation "trig" m:max d:max P:max => (fun x => (P x : ℂ)) ∈ Submodule.span ℂ
+  ((fun n : Fin m → ℤ => ⇑(mFourier n)) '' {n | ∑ i, Int.natAbs (n i) ≤ d})
+
+/-- `|supp n|`. -/
+local notation "supp#" n:max => Finset.card (Finset.filter (fun i => n i ≠ 0) Finset.univ)
+
+-- For radii `r < 1/2`, `d*(m, r)` is a natural number `d`: there is a test of degree at most `d`, and
+-- none of smaller degree.
+example (m : ℕ) (r : Fin m → ℝ) (hr : ∀ i, r i < 1 / 2) : ∃ d : ℕ, dStar m r = d ∧
+    (∃ P : UnitAddTorus (Fin m) → ℝ, trig m d P ∧
+      0 < ∫ x, P x ∂(μ m) ∧ ∀ x, (∃ i, ‖x i‖ ≤ r i) → P x ≤ 0) ∧
+    ∀ e < d, ¬ ∃ P : UnitAddTorus (Fin m) → ℝ, trig m e P ∧
+      0 < ∫ x, P x ∂(μ m) ∧ ∀ x, (∃ i, ‖x i‖ ≤ r i) → P x ≤ 0 := by
+  obtain ⟨d, P, hd, hP, ht⟩ := exists_isTest_dStar hr
+  refine ⟨d, hd, ⟨P, hP, ht.mean_pos, ht.nonpos⟩, fun e he ⟨Q, hQ, h1, h2⟩ => ?_⟩
+  exact lt_dStar_iff.mp (hd ▸ Nat.cast_lt.mpr he) ⟨Q, hQ, h1, h2⟩
+
+-- `d*(m, 0) ≤ m`, `d*(m, 0) ≤ d*(m, r)` and `d*(m, 0) ≤ d*(m + 1, 0)`.
+example (m : ℕ) (r : Fin m → ℝ) (hr : ∀ i, 0 ≤ r i) :
+    dStar m 0 ≤ m ∧ dStar m 0 ≤ dStar m r ∧ dStar m 0 ≤ dStar (m + 1) 0 :=
+  ⟨dStar_zero_le_self m, dStar_mono_radii hr, dStar_zero_le_succ m⟩
+
+-- Lemma 2.1: `γ_s = m ∫₀^∞ (-t)^s (1+t)^{-m-1} dt` and `(m - s) γ_s + s γ_{s-1} = 0`.
+example (m s : ℕ) (h : s < m) : ((-1) ^ s / ((m - 1).choose s : ℝ) =
+      m * ∫ t in Set.Ioi (0 : ℝ), (-t) ^ s * ((1 + t) ^ (m + 1))⁻¹) ∧
+    (1 ≤ s → ((m : ℝ) - s) * ((-1) ^ s / ((m - 1).choose s : ℝ)) +
+      s * ((-1) ^ (s - 1) / ((m - 1).choose (s - 1) : ℝ)) = 0) :=
+  ⟨gam_eq_integral h, fun hs => gam_averaging hs h⟩
+
+-- Lemma 2.1: `Λ_m(f) = m ∫₀^∞ Ψ_f(t) (1+t)^{-m-1} dt`, `m = k + 1`.
+example (k d : ℕ) (f : UnitAddTorus (Fin k) → ℝ) (hf : trig k d f) :
+    (∑' n : Fin k → ℤ, (∫ x, mFourier (-n) x * (f x : ℂ) ∂(μ k)) *
+        (((-1) ^ (supp# n) / (k.choose (supp# n) : ℝ) : ℝ) : ℂ)).re =
+      (k + 1 : ℕ) * ∫ t in Set.Ioi (0 : ℝ),
+        (∑' n : Fin k → ℤ, (∫ x, mFourier (-n) x * (f x : ℂ) ∂(μ k)) *
+          (((-t) ^ (supp# n) : ℝ) : ℂ)).re * ((1 + t) ^ (k + 1 + 1))⁻¹ :=
+  supportFunctional_eq_integral hf
+
+-- Proposition 2.2 with `m = k + 1` and `d < m`: (a) ⇔ (b) and (b) ⇔ (c), where (c) says that no
+-- polynomial of degree at most `d` is a test for `r = 0`.
+example (k d : ℕ) (hd : d < k + 1) :
+    ((∀ f : UnitAddTorus (Fin k) → ℝ, trig k d f → (∀ x, 0 ≤ f x) →
+        0 ≤ (∑' n : Fin k → ℤ, (∫ x, mFourier (-n) x * (f x : ℂ) ∂(μ k)) *
+          (((-1) ^ (supp# n) / (k.choose (supp# n) : ℝ) : ℝ) : ℂ)).re) ↔
+      ∃ ν : Measure (UnitAddTorus (Fin (k + 1))), IsProbabilityMeasure ν ∧
+        ν {x | ∃ i, x i = 0} = 1 ∧ ∀ n : Fin (k + 1) → ℤ, n ≠ 0 → ∑ i, (n i).natAbs ≤ d →
+          ∫ x, mFourier n x ∂ν = 0) ∧
+    ((∃ ν : Measure (UnitAddTorus (Fin (k + 1))), IsProbabilityMeasure ν ∧
+        ν {x | ∃ i, x i = 0} = 1 ∧ ∀ n : Fin (k + 1) → ℤ, n ≠ 0 → ∑ i, (n i).natAbs ≤ d →
+          ∫ x, mFourier n x ∂ν = 0) ↔
+      ¬ ∃ P : UnitAddTorus (Fin (k + 1)) → ℝ, trig (k + 1) d P ∧
+        0 < ∫ x, P x ∂(μ (k + 1)) ∧ ∀ x, (∃ i, x i = 0) → P x ≤ 0) := by
+  have h12 := (criterion (Nat.lt_succ_iff.mp hd)).out 1 2
+  have h23 := (criterion (Nat.lt_succ_iff.mp hd)).out 2 3
+  refine ⟨h12, h23.trans (lt_dStar_iff.trans (not_congr (exists_congr fun P => ?_)))⟩
+  refine and_congr_right fun _ => ⟨fun ht => ⟨ht.mean_pos, fun x ⟨i, hi⟩ =>
+    ht.nonpos x ⟨i, by simp [hi]⟩⟩, fun ht => ⟨ht.1, fun x ⟨i, hi⟩ =>
+    ht.2 x ⟨i, norm_le_zero_iff.mp hi⟩⟩⟩
+
+-- The same with (c) in the form `d*(m, 0) > d`.
+example (k d : ℕ) (hd : d < k + 1) :
+    (∀ f : UnitAddTorus (Fin k) → ℝ, trig k d f → (∀ x, 0 ≤ f x) →
+        0 ≤ (∑' n : Fin k → ℤ, (∫ x, mFourier (-n) x * (f x : ℂ) ∂(μ k)) *
+          (((-1) ^ (supp# n) / (k.choose (supp# n) : ℝ) : ℝ) : ℂ)).re) ↔
+      (d : ℕ∞) < dStar (k + 1) 0 := by
+  have h := (criterion (Nat.lt_succ_iff.mp hd)).out 1 3
+  exact h
+
+-- The additional assertions of Proposition 2.2: all radii, and a finitely supported measure.
+example (m d : ℕ) (h : (d : ℕ∞) < dStar m 0) :
+    (∀ r : Fin m → ℝ, (∀ i, 0 ≤ r i) → (d : ℕ∞) < dStar m r) ∧
+      ∃ (N : ℕ) (x : Fin N → UnitAddTorus (Fin m)) (w : Fin N → ℝ), (∀ i, 0 < w i) ∧
+        ∑ i, w i = 1 ∧ (∀ i, ∃ j, x i j = 0) ∧
+        ∀ n : Fin m → ℤ, n ≠ 0 → ∑ j, (n j).natAbs ≤ d →
+          ∑ i, (w i : ℂ) * mFourier n (x i) = 0 := criterion_supplement h
+
+/-! ### An elementary cubature formula (Proposition 2.3) -/
+
+/-- The weight `w_j`. -/
+local notation "gw" d:max m:max j:max => (1 / ((d : ℝ) + 1) ^ m *
+  ((Nat.choose m j : ℝ) * (d : ℝ) ^ (m - j) - (-1) ^ j * (Nat.choose (d + 1) j : ℝ) * (d : ℝ) ^ m))
+
+-- `j` has probability `w_j`; the set `S` of zero coordinates is uniform among the `j`-element sets; the
+-- other coordinates are independent and uniform on `{1/(d+1), …, d/(d+1)}`.
+example (d m : ℕ) (hd : 1 ≤ d) (hdm : d + 1 ≤ m) (hm : d ^ 3 * (d + 1) ≤ m * (m - 1)) :
+    ((∀ j ≤ m, 0 ≤ gw d m j) ∧ gw d m 0 = 0 ∧ ∑ j ∈ Finset.range (m + 1), gw d m j = 1) ∧
+    let ν : Measure (UnitAddTorus (Fin m)) :=
+      ∑ j ∈ Finset.range (m + 1), ENNReal.ofReal (gw d m j) •
+        ∑ S ∈ Finset.powersetCard j (Finset.univ : Finset (Fin m)),
+          ENNReal.ofReal (1 / (m.choose j : ℝ)) •
+            Measure.pi fun i => if i ∈ S then Measure.dirac (0 : UnitAddCircle) else
+              ∑ a ∈ Finset.range d, ENNReal.ofReal (1 / (d : ℝ)) •
+                Measure.dirac ((((a + 1 : ℕ) : ℝ) / ((d + 1 : ℕ) : ℝ) : ℝ) : UnitAddCircle)
+    IsProbabilityMeasure ν ∧ ν {x | ∃ i, x i = 0} = 1 ∧
+      ∀ n : Fin m → ℤ, n ≠ 0 → ∑ i, (n i).natAbs ≤ d → ∫ x, mFourier n x ∂ν = 0 :=
+  gridLaw_cubature hd hdm hm
+
+-- `d*(m, r) ≥ d + 1` under the same hypotheses, and `d*(m, r) ≥ ⌊√m⌋`.
+example (d m : ℕ) (hd : 1 ≤ d) (hdm : d + 1 ≤ m) (hm : d ^ 3 * (d + 1) ≤ m * (m - 1))
+    (r : Fin m → ℝ) (hr : ∀ i, 0 ≤ r i) : ((d + 1 : ℕ) : ℕ∞) ≤ dStar m r :=
+  succ_le_dStar_of_grid hd hdm hm hr
+
+example (m : ℕ) (hm : 1 ≤ m) (r : Fin m → ℝ) (hr : ∀ i, 0 ≤ r i) :
+    ((Nat.sqrt m : ℕ) : ℕ∞) ≤ dStar m r := sqrt_le_dStar hm hr
+
 /-! ### Quantitative positivity of the support functional (Proposition 4.7) -/
 
 -- `k = m - 1`, `δ = 5 · 10⁻¹⁸`, and `Nat.clog 2 d + 1 = 1 + log₂ J` for the least power of two `J ≥ d`.

@@ -18,3 +18,6 @@ public import Paper1WeightedSigns.Continuation
 public import Paper1WeightedSigns.BetaIntegral
 public import Paper1WeightedSigns.SupportFunctional
 public import Paper1WeightedSigns.LowerBound
+public import Paper1WeightedSigns.TestDegree
+public import Paper1WeightedSigns.Criterion
+public import Paper1WeightedSigns.GridCubature

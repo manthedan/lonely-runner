@@ -1,7 +1,7 @@
 # Paper 1: the weighted sign inequality and the lower bound `d*(m, r) ≥ c₀ m / log m`
 
-Lean 4 package for Theorem 1.1 (i) and (iii), Theorem 1.2, Sections 3 and 4, and Proposition 5.4 (ii) of
-[`manuscript.tex`](../../../paper/fourier-degree-theta-m-over-log-m/manuscript.tex).
+Lean 4 package for Theorem 1.1 (i) and (iii), Theorem 1.2, Sections 2, 3 and 4 without the remarks, and
+Proposition 5.4 (ii) of [`manuscript.tex`](../../../paper/fourier-degree-theta-m-over-log-m/manuscript.tex).
 Sources are in [`lean/`](lean). Toolchain `leanprover/lean4:v4.37.0`, Mathlib `v4.37.0`
 (`b19a33db`), as in the sibling package
 [`paper1_fourier_certificates`](../paper1_fourier_certificates). Neither package depends on the other.
@@ -10,6 +10,34 @@ Sources are in [`lean/`](lean). Toolchain `leanprover/lean4:v4.37.0`, Mathlib `v
 
 All names are in the namespace `Paper1Signs`. The cube is `(Σ j, Fin (n j)) → ℤˣ`: group `j` has `n j`
 signs, `S n j` is their sum, and `𝔼 σ` is the uniform average.
+
+### Section 2: the reduction to positivity (`TestDegree.lean`, `Criterion.lean`, `GridCubature.lean`)
+
+| Manuscript | Lean | Statement |
+|---|---|---|
+| Prop. 2.2 | `criterion` | (a) ⇔ (b) ⇔ (c) for `d < m`, `m = k + 1`: `Λ_m ≥ 0` on nonnegative polynomials of degree `≤ d` on `𝕋^(m-1)`; a Borel probability measure on `⋃ᵢ {xᵢ = 0}` whose Fourier coefficients with `0 < \|n\|₁ ≤ d` vanish; `d*(m, 0) > d` |
+| Prop. 2.2, last assertions | `criterion_supplement` | if `d*(m, 0) > d`, then `d*(m, r) > d` for all `r ≥ 0`, and the measure can be taken finitely supported |
+| Prop. 2.2, (b) ⇒ (a) | `positivity_of_measure`, `deleted_char`, `factorial_mul_supportFunctional` | deleting a random zero coordinate gives moments `γ_{\|supp n\|}`, and `Λ_m(f)` is an average of values of `f` |
+| Lemma 2.1 | `supportFunctional_eq_integral` | `Λ_m(f) = m ∫₀^∞ Ψ_f(t) (1+t)^{-m-1} dt` for `Λ_m` and `Ψ_f` as defined in (2.3) |
+| Prop. 2.3, the weights | `gridWeight_nonneg`, `gridWeight_zero`, `sum_gridWeight` | `w_j ≥ 0`, `w_0 = 0`, `∑ⱼ w_j = 1` if `d ≥ 1`, `m ≥ d + 1`, `m(m-1) ≥ d³(d+1)` |
+| Prop. 2.3 | `gridLaw`, `gridLaw_cubature` | the law of `x` as described in the manuscript, and property (b) for it |
+| Prop. 2.3, last assertion | `succ_le_dStar_of_grid` | `d*(m, r) ≥ d + 1` for all `r ≥ 0` |
+| Section 2.3 | `sqrt_le_dStar` | `d*(m, r) ≥ ⌊√m⌋` for all `m ≥ 1`, `r ≥ 0` |
+| Section 2.1 | `dStar_mono_radii`, `dStar_zero_le_succ` | `d*(m, 0) ≤ d*(m, r)` and `d*(m, 0) ≤ d*(m + 1, 0)` |
+| Section 1.1 | `lt_dStar_iff`, `dStar_lt_top`, `exists_isTest_dStar`, `dStar_zero_le_self` | `d*(m, r) > d` iff no test of degree `≤ d` exists; for `r < 1/2` tests exist and the least degree is attained; `d*(m, 0) ≤ m` |
+
+The proofs differ from the manuscript in form.
+
+- For (b) ⇒ (a) no conditional law is formed. `pick j x` is the probability that the zero coordinate `j` of `x`
+  is drawn, and `deleted μ g` is the sum over all orders `π` of the coordinates of
+  `∫ pick (π 0) x · g(x_{π 1}, …, x_{π k}) dμ`, which is `k!` times the manuscript's `∫ g dμ'`. The induction
+  on `|supp n|` is the same.
+- The manuscript compares the joint laws of any `d` coordinates of `x` and of a uniform point of the grid. Here
+  `sum_gridWeight_mul_choose` gives the probability `(d+1)^{-u}` that `u ≤ d` given coordinates all vanish, and
+  `gridLaw_moment` follows by inclusion-exclusion over the support of `n`.
+- The three hypotheses of Proposition 2.3 are inequalities between natural numbers.
+
+`sqrt_le_dStar` is stronger than `dStar_lower_bound` for `m` below about `8 · 10³⁹`, because `c₀` is small.
 
 ### The lower bound for all radii (`LowerBound.lean`)
 
@@ -43,7 +71,7 @@ manuscript is `2ʲ` with `j : Fin (a + 1)` in Lean.
 | Lemma 4.4 | `natDegree_genPoly_le`, `gen_eq_psi`, `gen_bounds` | degree `≤ 2d` of `𝒢_f((z_j cos jθ)_j)` in `cos θ`; `𝒢_f((-jt)_j) = Ψ_f(t)`; `\|log 𝒢_f(z)/𝒢_f(0)\| ≤ C₃ t κ` for `\|z_j\| ≤ min(η, jt)`, as two inequalities |
 | Lemma 4.5 | `growth` | `\|Q(cosh u)\| ≤ e^{Du} max_{[-1,1]} \|Q\|` for `deg Q ≤ D` |
 | Lemma 4.6 | `abs_psi_le`, `le_psi`, `abs_eval_le_pow` | (4.12) to (4.14) with `C₄ = 44316202`; the first uses `z_j = -jt / cosh(ju)`, `u = 100 t` |
-| Lemma 2.1 | `integral_beta`, `gam_eq_integral`, `sum_gam_eq_integral`, `gam_averaging` | the Beta moments, `Λ_m(f) = m ∫₀^∞ Ψ_f(t) (1+t)^{-m-1} dt`, and (2.4) |
+| Lemma 2.1 | `integral_beta`, `gam_eq_integral`, `sum_gam_eq_integral`, `gam_averaging` | the Beta moments, the integral formula for finite sums `∑ₙ c_n γ_{\|supp n\|}`, and (2.4) |
 | Prop. 4.7 | `two_fifths_le`, `supportFunctional_ge` | the regions of integration; `Λ_m(f) ≥ (2/5) ∫ f` for `f ≥ 0` of degree `≤ d` if `d L ≤ δ m`, `δ = 5 · 10⁻¹⁸` |
 
 The proof follows the manuscript with these changes.
@@ -173,9 +201,16 @@ recurrence `(6 - s) γ_s + s γ_{s-1} = 0` as in the manuscript.
 
 ## What is not proved here
 
-- Theorem 1.1 (ii), the upper bound `(1 + ε) m / log m`, and with it `d*(m, r) = Θ(m / log m)`.
-- Theorem 1.3 and Corollary 1.4.
-- Proposition 2.2, (b) ⇒ (a), and Proposition 2.3.
+In the sibling package [`paper1_fourier_certificates`](../paper1_fourier_certificates), not here:
+
+- Theorem 1.1 (ii), the upper bound `(1 + ε) m / log m`. Together with Theorem 1.1 (i) it gives
+  `d*(m, r) = Θ(m / log m)`; no single Lean theorem combines the two.
+- Theorem 1.3 and Sections 5.1 to 5.4, including the other parts of Proposition 5.4.
+
+In neither package:
+
+- Corollary 1.4 on shifted lonely runners.
+- Theorem 5.5 (adding speeds without structure) and its Lemmas 5.6 to 5.11.
 - The remarks: sharpness of Theorem 1.2, one scale at a time, and the cubature that dominates `2/5` of the
   Haar measures of the hyperplanes.
 
@@ -187,7 +222,7 @@ lake exe cache get          # skip if .lake/packages already holds a built Mathl
 lake build
 lake env lean CheckStatements.lean   # main results with the definitions unfolded
 lake env lean CheckAxioms.lean       # fails on any axiom beyond the three standard ones
-lake env leanchecker Paper1WeightedSigns   # replays the package in the kernel
+LEAN_NUM_THREADS=2 lake env leanchecker -v Paper1WeightedSigns   # replays the package in the kernel
 ```
 
 There is no `sorry`, `axiom` or `native_decide` in any file. The one finite check, `draw_table`, uses

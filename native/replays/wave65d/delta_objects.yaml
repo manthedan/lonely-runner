@@ -1,0 +1,56 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W65D_LINE_COORDINATES",
+      "kind": "proto_definition",
+      "symbol": "(W,U;s,t)",
+      "definition": "For planar integer offsets and a primitive direction, integer coordinates (W,U) with W constant on the lines parallel to the direction. Points sit at phi+sW+tU. A class consists of the points with equal W, and the type of the direction lists the class sizes.",
+      "invariants": [
+        "Time t moves the points of one class with distinct speeds U, time s moves whole classes rigidly with distinct integer speeds W.",
+        "For k<=6 points not on a line some direction joining two of them lets the class bounds and the bound for k-1 points combine to w>=w_{k-1}. The only exception by type alone, five points with all types (2,2,1), is an affine regular pentagon and not rational."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 65D blueprint.md Steps 4-7"
+    },
+    {
+      "id": "OBJ_W65D_RESIDUE_TREE",
+      "kind": "proto_definition",
+      "symbol": "x mod Q 2^h",
+      "definition": "Tree of multisets of six residues modulo Q 2^h up to units and translations, h=0,1,.... A pattern is dead for the threshold T/Q if for one pair of its points no phases that let the pair meet keep all gaps below T/Q at a chosen list of times counted from the meeting in units 1/(Q 2^h). A limit is an integer pattern P whose residues stay alive for all h.",
+      "invariants": [
+        "w(V)>=T/Q for every integer set V whose residues form a dead pattern.",
+        "For the sparse schedules of Steps 15 and 20, a nontrivial lift certified dead at an anchor H above 10 diam(P) for Q=13,17 or 30 diam(P) for Q=6 stays dead at higher levels with the same lift bits. Cycle signs persist and the phase boxes for the anchor pair and order do not expand.",
+        "For Q=6 the exceptional pattern E requires a separate certificate for each descendant one level later, using the Step 20 schedule with |r|<=2 and denominator 4H. These certificates also transfer above 30 diam(P).",
+        "After the finite checks and anchor transfers of Steps 14-15 and 20, each primitive V below the relevant threshold in the tested families is an affine image of a listed limit with six distinct entries."
+      ],
+      "status": "proved_unaudited",
+      "source": "Wave 65D blueprint.md Steps 11-15 and 20"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W65D_SIX",
+      "kind": "finite_family",
+      "definition": "Eight sets of six offsets with rational phases, listed as offsets, phases: largest cyclic gap over all times. Wave 65D blueprint.md Steps 16 and 18.",
+      "properties": [
+        "{0,1,2,3,4,5}, (0,2,5,19,9,0)/35: 16/35, exact minimum over phases.",
+        "{0,1,2,4,5,6}, (0,4,6,20,9,0)/26: 6/13, exact minimum over phases.",
+        "{0,1,2,3,4,6}, (0,2,3,13,7,0)/15: 7/15, exact minimum over phases.",
+        "{0,1,2,3,4,7}, (0,14,25,24,23,0)/30: 7/15, exact minimum over phases.",
+        "{0,1,2,5,6,7}, (0,4,9,9,4,0)/17: 8/17, exact minimum over phases.",
+        "{0,1,3,4,6,7}, (0,114,93,143,14,0)/175: 86/175, exact minimum over phases.",
+        "{0,1,3,4,6,9}, (0,10,222,67,135,0)/261: 15/29, upper bound for w only.",
+        "{0,1,2,3,6,9}, (0,34,370,9,462,0)/909: 157/303, upper bound for w only."
+      ]
+    },
+    {
+      "id": "EX_W65D_FIXED_GRID",
+      "kind": "family",
+      "definition": "Offsets {0,M,2M,3M,4M,1} for M>=2 with phases l/5 on lM, l=0,...,4, and any phase on 1. Wave 65D blueprint.md Step 23.",
+      "properties": [
+        "All cyclic gaps are at most 1/5 at every time in (1/M)Z.",
+        "A finite list of rational times fixed in advance for all V proves at most 6 Gamma>=3/5."
+      ]
+    }
+  ]
+}

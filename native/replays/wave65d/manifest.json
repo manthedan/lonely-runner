@@ -1,0 +1,20 @@
+{
+  "wave_id": "wave65d",
+  "source_origin": "manthedan/lonely-runner@1e86041ef051a9ce9c27e2a96e9ddf9311f5a1ee",
+  "claim_ids": [
+    "THM_W65D_NONCOLLINEAR",
+    "THM_W65D_SIX_EXACT",
+    "THM_W65D_COLOUR_TYPES",
+    "OPEN_W65D_COLOUR_MINIMA",
+    "OPEN_W65D_NONCOLLINEAR_SEVEN"
+  ],
+  "files": {
+    "audit_report.md": "b38437ec3a501707874a74e7e811a981e3357ed08f9af318d6b054f55b558c4c",
+    "blueprint.md": "1ad676d94bf59dc2063615d86ab8a47ebb2c068d5780a875d2d9b0f3076d778f",
+    "delta_claims.jsonl": "af2eb2442dae25c42dfb187160d192b3caa3c8f312030c0e25e4982abadac6ea",
+    "delta_objects.yaml": "5fdc7460f33f7df43597e42abeb2881121bf4e26272dc60136ab3bcfdb38da1a",
+    "postfix.diff": "1a74556ce17078e4f0cdb5a264f5028f247814a50251532e2e6b86a85f3dc571",
+    "reproduce.sh": "c6b67b4d77d5faf5813f020232fd81528db8986fbcc64292b93e19f860087d6d",
+    "verify.py": "3779dfd7b4869c1abde4110683979f982d4860935141a25a113cc14116d8df29"
+  }
+}

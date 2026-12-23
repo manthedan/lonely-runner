@@ -426,7 +426,7 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--fast", action="store_true", help="Manifests + fast checks (default)")
     mode.add_argument("--manifests-only", action="store_true", help="Verify SHA256 manifests only")
-    mode.add_argument("--wave", metavar="WAVE_ID", help="Replay one wave in an isolated temp dir")
+    mode.add_argument("--wave", metavar="WAVE_ID", help="Replay a discovered bundle in isolation (e.g. --wave wave65d)")
     mode.add_argument("--from-scratch", action="store_true", help="Replay all waves in parallel")
     parser.add_argument("--timeout", type=int, default=None, help="Per-wave/stage timeout seconds")
     parser.add_argument("--jobs", type=int, default=2, help="Parallel workers for --from-scratch")

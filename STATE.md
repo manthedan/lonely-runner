@@ -1,6 +1,6 @@
 # State of the Lonely Runner project
 
-*Draft, 22 December 2026, through Wave 64. There are 1069 claim cards in `native/claims.jsonl`, 691 objects/counterexamples in `native/objects.yaml` and 178 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
+*Draft, 22 December 2026, through Wave 65D. There are 1074 claim cards in `native/claims.jsonl`, 695 objects/counterexamples in `native/objects.yaml` and 179 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
 
 **Bottom line.** The Lonely Runner Conjecture (LRC) is open and nothing here proves it. The strongest universal result is machine-checked: clearance $`>0.5275/k`$ for every speed set. No result has been reviewed by a human mathematician. AI systems produced the arguments, the audits and this summary. The cards are authoritative where this summary paraphrases.
 
@@ -20,20 +20,20 @@ LRC says $`L(V)\ge1/(k+1)`$, with equality at $`V=\{1,\dots,k\}`$. The trivial b
 |---|---|---:|
 | `LEAN_VERIFIED` | Lean 4 proof, no `sorry`, three standard axioms. Build evidence differs, see Section 8. | 10 |
 | `DOUBLE_AUDITED` | Promoted after a second AI review (definition below). **Not** human review. | 319 |
-| `AUDITED` | AI cross-audit, not promoted further. | 551 |
+| `AUDITED` | AI cross-audit, not promoted further. | 554 |
 | `LITERATURE` | Published peer-reviewed external theorem (`INPUT_SZEMEREDI`, `INPUT_FIVE_SPEEDS`). Proof not checked here. | 2 |
 | `PROVED_UNAUDITED` | Written proof, no cross-audit. | 15 |
 | `DRAFT_MAIN_REPO` | Older prose draft, never audited in this system. | 20 |
 | `DRAFT_REPLAYED` | Finite computations rerun, argument not audited. | 1 |
 
-The other cards are 61 open questions and 90 falsified claims.
+The other cards are 63 open questions and 90 falsified claims.
 
 **What `DOUBLE_AUDITED` records.** A card's audit record promoted it after a second AI review. In the companion bundles checked for this definition (Waves 53B, 55A, 55G, 59C, 59D, 59H, 61F), two AI reviewer runs accepted the result, usually from two different models, with amendments recorded there. Waves 59H and 61F say the original second-review text was not preserved. Two limits apply.
 
 - The tier is not a count of reviewers. Many Wave 61–64 results accepted by two cross-provider reviewers are recorded as `AUDITED` (for example `THM_W60C_EFFECTIVE_MARGIN` and `THM_W64A_UNRESTRICTED`).
 - On older cards the record is often not on the card: 241 of the 319 `source` fields do not mention an audit. Those histories were not re-verified for this document.
 
-**A tier is local.** Following `depends_on` transitively over all 1069 cards, **17 of 319** `DOUBLE_AUDITED` and **31 of 551** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=834`, `conditional=84`, `conditional_audited=48`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
+**A tier is local.** Following `depends_on` transitively over all 1074 cards, **17 of 319** `DOUBLE_AUDITED` and **31 of 554** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=837`, `conditional=84`, `conditional_audited=48`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
 
 **Calibration is limited.** The Wave 52 blind benchmark reports 6/6 planted errors found and 0/6 false alarms on 12 manuscripts (`gpt-6.3-astra` and `claude-opus-5-6`). The missed-error rate on new proofs is unknown.
 
@@ -150,6 +150,12 @@ Explicit free-shift margin (Result J) and $`101/100\le a_6\le48/35`$. Singer num
 ### Wave 64
 
 7 audited results with clean dependencies and one new question. Weighted signs give positive hyperplane cubature, closing the logarithmic degree gap (`THM_W64A_WEIGHTED_SIGNS`, Result K; `OPEN_W62D_DEGREE_GAP` now asks for the leading constant). Vanishing uncovered density forces contact concentration (`THM_W64B_CONTACT_CHAINS`), while time-domain reductions have limits (`BARRIER_W64B_TIME_DOMAIN`). Dispersion forces early arrival (`THM_W64C_DISPERSION`, `BARRIER_W64C_DENSITY`). For seven speeds with ratio $`\le32`$ the first-arrival supremum is $`26433/17672`$ (`THM_W64C_SEVEN`; `OPEN_W64C_TAIL`).
+
+### Wave 65D
+
+For six distinct offsets the global free-shift minimum is $`a_6=48/35`$, attained exactly by arithmetic progressions (`THM_W65D_SIX_EXACT`). The [proof](native/replays/wave65d/blueprint.md) uses collision times and a residue tree to classify every integer set with $`6\Gamma<24/17`$ without a diameter cutoff. For $`3\le k\le6`$, the least largest-gap value off a line equals $`w_{k-1}`$ (`THM_W65D_NONCOLLINEAR`).
+
+`THM_W65D_COLOUR_TYPES` proves attainment for all six residue types modulo 3 and determines four minima. The values for (4,2) and (4,1,1) remain open (`OPEN_W65D_COLOUR_MINIMA`), as does the noncollinear bound for $`k\ge7`$ (`OPEN_W65D_NONCOLLINEAR_SEVEN`). The [audit report](native/replays/wave65d/audit_report.md) records the three revisions. Run `python3 native/reproduce_all.py --wave wave65d` for the isolated replay.
 
 ## 8. All ten Lean-verified claims
 

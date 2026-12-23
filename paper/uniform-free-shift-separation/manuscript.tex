@@ -40,10 +40,14 @@ uniformly strict: $\inf_{k\ge3}a_k>1$. The proof passes from an extremising
 sequence to a locally finite system of moving points on the line in which
 adjacency persists, and derives an impossible infinite sequence of collisions
 at one point and one time. A quantitative argument gives the explicit, very
-small margin $a_k\ge 1+\frac12 10^{-300000000}$. We further show that the same
-constants govern systems of runners driven by several independent times, with
-a $\frac{5}{4}$--type bound for $2\times n$ grids; that
-$101/100\le a_6\le 48/35$; and, for the problem without the common shift, that
+small margin $a_k\ge 1+\frac12 10^{-300000000}$. For six runners we prove
+$a_6=48/35$ without a diameter restriction. Exactly the six-term arithmetic
+progressions attain this value.
+We classify all integer sets with $6\Gamma<24/17$ by testing collisions
+modulo increasing powers of two. The same constants $a_k$ govern systems
+with several independent times. We determine the sharp non-collinear
+bounds for $3\le k\le6$, including $6\Gamma=3/2$ for the $2\times3$ grid.
+For the problem without the common shift,
 real and integer speeds have the same full-time infimum, whereas on the first
 unit time window, for speeds at least 1, the sharp universal constant is
 $\sqrt2-1$.
@@ -127,12 +131,35 @@ Equality holds for $n=2$.
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[six runners]\label{thm:six}
-$\displaystyle \frac{101}{100}\le a_6\le\frac{48}{35}$.
+\begin{theorem}[six runners and non-collinear sets]\label{thm:six}
+For six distinct real numbers (with the supremum over real time) or six
+distinct integer vectors of any rank,
+\[
+ 6\Gamma(V)\ge a_6=\frac{48}{35},
+\]
+with equality precisely for six-term arithmetic progressions, without any
+restriction on diameter. For integers the complete list below $24/17$, up to
+translation and nonzero dilation, is
+\[
+\begin{array}{c|cccc}
+ V & 012345 & 012456 & 012346 & 012347\\ \hline
+ 6\Gamma(V)&48/35&18/13&7/5&7/5
+\end{array}
+\]
+where each digit denotes one offset. The boundary $24/17$ occurs at $012567$.
+
+Among non-collinear integer vectors the sharp minima of $k\Gamma$ for
+$k=3,4,5,6$ are respectively $3/2,3/2,25/16,3/2$. In particular,
+\[
+ 6\Gamma(\{0,1\}\times\{0,1,2\})=3/2 .
+\]
 \end{theorem}
-The lower bound uses a finite verification in exact arithmetic for the single
-speed set $\{0,1,2,3,4,5\}$, and the upper bound is a single explicit
-evaluation; see Appendix~\ref{app:code}.
+The proof in Section~\ref{sec:rank} starts a finite set of observations at a
+meeting of two runners. This allows an exact search over residue classes of
+speeds. A stability argument for strict inequalities handles all higher
+powers of two. Appendix~\ref{app:code} gives the data for reproducing the
+finite steps. Part (ii) of Theorem~\ref{thm:rank} now gives the guarantee
+$8/35-D/(4m)$ for the ordinary shifted problem with six positive integer speeds.
 
 Finally we remove the shift altogether. For distinct positive real numbers
 $v_1,\dots,v_k$ and $\alpha\in\T^k$ let
@@ -158,6 +185,14 @@ Without the normalisation $v_i\ge1$ the infimum of $L_1$ is zero. Thus a
 bound uniform over all real speeds on a fixed time window has a different
 constant and nature from the full-time problem, even though by (i) nothing
 is gained or lost on the whole half-line by restricting to integers.
+
+\begin{remark}[Formal verification]
+A companion Lean~4 development verifies the first-window result
+$\sqrt2-1$ in Theorem~\ref{thm:time}(ii), Lemma~\ref{lem:forest}, the baseline
+$a_k\ge1$ for $k\ge2$, the square identity $4\Gamma(\{0,1\}^2)=3/2$
+and the witness giving $a_6\le48/35$. The matching six-runner lower
+bound, classification and uniform margin are outside this formalisation.
+\end{remark}
 
 \subsection{Outline of the proof of uniform separation}
 Rescale the circle to length $k$, so that the average gap is $1$. In a window
@@ -813,7 +848,7 @@ $E_2(S)$ occurs.
 
 This contradiction completes the proof that $\inf_{k\ge3}a_k>1$. \qed
 
-\section{Higher rank and six runners}
+\section{Higher rank and six runners}\label{sec:rank}
 
 \subsection{Proof of Theorem~\ref{thm:rank}}
 (i) Let $v_1,\dots,v_k\in\Z^r$ be distinct and $e=(1,N,\dots,N^{r-1})$. For
@@ -866,201 +901,457 @@ transfers them only to speed sets that are clustered far from the origin,
 with $kD/m$ small.
 \end{remark}
 
-\subsection{Six runners: the upper bound}
-For $V=\{0,1,2,3,4,5\}$ and the phases
-$\frac1{35}(0,2,5,19,9,0)$, the largest gap over all times equals $16/35$
-(Appendix~\ref{app:code}). Hence $6\Gamma(V)\le 6\cdot 8/35=48/35$.
+\subsection{The small sets used in the proof}
+Return to the unit circle and write $w(V)=2\Gamma(V)$ and $w_k=2a_k/k$.
+Thus $w(V)\ge b$ means that for every choice of phases the points fit at
+some time in a closed arc of length $1-b$ (for integer offsets).
+Translating the offsets amounts to a rotation and scaling them by a nonzero
+integer reparametrises time. We call a set primitive if its differences have
+gcd one. For given phases, the largest gap reaches its maximum at a meeting
+of two points, since between meetings all gaps are affine with nonzero slope.
 
-\subsection{Six runners: colours}
-Translating all speeds (absorbed by $s$) and dividing by their greatest
-common divisor (a change of time variable) preserves $\Gamma$. So assume
-$\min V=0$ and $\gcd V=1$. Suppose $6\Gamma(V)<101/100$. Then some phases
-have all gaps at most $w_0=1/3+e$, $e=1/300$, at all times. Let $(s,t)$ be
-uniform on $\T^2$ and $\theta_v=s+\alpha_v+vt$. Give $v$ the \emph{base
-colour} $c\in\Z/3$ if $\theta_v\in[c/3,(c+1)/3)$, and \emph{additionally} the
-colour $c-1$ if $\theta_v\in[c/3,c/3+e)$. So $v$ carries colour $c$ exactly
-when $\theta_v\in[c/3,c/3+w_0)$. Almost surely every colour is therefore
-carried by some point. By Lemma~\ref{lem:unif} (on the unit circle) any two
-points are independent and uniform; in particular two base colours agree with
-probability $1/3$, and a given point has an extra colour with probability
-$3e$.
-
-Split $V$ into the classes $V_0,V_1,V_2$ modulo $3$ and let $\mathcal C_r$ be
-the set of colours carried by $V_r$. A class is \emph{full} if
-$\mathcal C_r=\Z/3$.
-
-\begin{lemma}\label{lem:colour}
-Almost surely, some class is full or $|\mathcal C_0|+|\mathcal C_1|+|\mathcal C_2|\ge5$.
+\begin{lemma}\label{lem:small}
+We have $(w_2,w_3,w_4,w_5)=(1,3/4,5/8,1/2)$. For five integers that do
+not form an arithmetic progression, $w(V)\ge1/2+1/288$.
 \end{lemma}
 \begin{proof}
-Advancing $t$ by $m/3$ changes $\mathcal C_r$ into $\mathcal C_r+mr$ and
-preserves sizes. Since every colour is carried at each $(s,t+m/3)$, it suffices to find
-$m,c$ with $c\notin \mathcal C_r+mr$ for $r=0,1,2$, under the assumption that
-no class is full and the sizes sum to at most $4$. The complements
-$E_r$ are then non-empty with sizes summing to at least $5$. We need
-$x_r\in E_r$ with $x_r=c-mr$, which holds for suitable $c,m$
-precisely when $x_0+x_1+x_2=0$ in $\Z/3$. Either some $E_r$ is all of
-$\Z/3$, or two of them have two elements, and two $2$-element subsets of
-$\Z/3$ have sumset $\Z/3$. In both cases such $x_r$ exist.
+Two points meet. In a triple, divide the differences by their gcd $g$.
+Exactly one pair has even normalised difference. At a meeting of this
+\emph{even pair}, advancing by $1/(2g)$ keeps them together and moves the
+third point to its relative antipode. One choice puts it within $1/4$.
+For the matching upper bounds for three, four and five points use respectively
+\[
+ (012,(0,1,0)/4),\quad (0134,(0,1,3,0)/8),\quad
+ (01234,(0,0,0,1,0)/2)
+\]
+and evaluate at meetings.
+
+\emph{Four points.} Normalise to a primitive set of diameter $n$.
+For $n\le8$ the following finite test suffices. For each of the 52 sets
+with minimum zero, some pair and some $N\in\{8,16\}$ force a gap at least
+$5/8$ among the $N$ times spaced $1/N$ apart starting at a meeting of
+that pair. Rotate the meeting to zero. In units of $1/N$ enumerate the two
+free phases as $r+1/3,s+2/3$ and $r+2/3,s+1/3$ for $0\le r,s<N$ integral.
+Indeed, the strict failure of the bound is open, and for generic phases
+only the order of the fractional parts matters since $5N/8$ is integral.
+The ancillary function \texttt{four\_small} performs this test.
+
+For $n>8$ let $b$ be a shortest nonzero integer relation orthogonal to
+both $\mathbf 1$ and $V$ in the $\ell^1$ norm. Its length $W$ is even and
+at least four. It is primitive, so extend it to a basis $b,c$ of this
+saturated relation lattice. Put $U=\min_{r\in\R}\|c-rb\|_1$.
+Rounding the minimiser gives $U\ge W/2$. Also $n\le WU/4$.
+Indeed the two-column minors of the rows $b,c$ are up to signs the
+complementary differences of $V$: the two exterior products are dual up
+to scale by orthogonality, and primitive by saturation and the gcd condition.
+Replacing $c$ by $c-rb$ preserves the minors. Each zero-sum row splits
+by matching positive and negative mass into coordinate differences with
+total weight half its norm, and two coordinate differences have minors
+of absolute value at most one.
+
+Starting at $\tfrac12\mathbf1-\alpha$, correct the scalar product with
+$b$ to an integer at sup norm cost at most $1/(2W)$ using the signs of
+$b$. Within $\ker b$ correct the product with $c$ at cost at most
+$1/(2U)$, since the dual norm of the restriction is the distance $U$
+to $\R b$. The resulting point is on the orbit of $\mathbf1,V$ modulo
+one, as $b,c$ extend to an integral basis. Now $1/W+1/U<3/8$, using
+$U\ge4n/W$ for $W=4,6,8$ and $U\ge W/2$ otherwise. Thus
+$\Gamma(V)>1/2-3/16=5/16$.
+
+\emph{Five points.} Let $f$ be $+1$ on $[0,1/2)$ and $-1$ elsewhere,
+and put $T(x)=1-4\nrm{x}$. For four positions $x_i$ the average over $s$
+of $\prod_i f(s+x_i)$ is the median of the three values
+$T(x_i+x_j-x_l-x_m)$ for the pair partitions. Moving any point by $1/2$
+negates both sides. Thus order the four in $[0,1/2)$ with successive
+spacings $a,b,c$. The product is negative for length $a+c$ per half-period,
+and the three distances have median $a+c$ since the arguments up to sign
+are $a-c,a+c,a+2b+c$ and the last lies in $[a+c,1-a-c]$.
+
+For $x=mt+p,y=nt+q$ with nonzero integer frequencies of distinct absolute
+values, $X=T(x),Y=T(y)$ satisfy
+\[
+ \E_t\min(X,Y)=-1/3,\qquad \Prob_t(|X-Y|\le h)\le h\quad(0\le h\le1).
+\]
+Indeed, writing $B(x)=\{x\}(1-\{x\})$, expansion on centred representatives
+gives $\min(\nrm{x},\nrm{y})=B(x)+B(y)-(B(x+y)+B(x-y))/2$.
+Each term $B$ averages $1/6$, giving the claim by taking complementary
+maxima. Also $|X-Y|=4\min(\nrm{x+y},\nrm{x-y})$, so use a union bound.
+For offsets $A<B<C<D$ the absolute frequencies are
+$D+C-B-A>D+B-C-A>|D+A-B-C|$. The median therefore averages at least
+$-1/3$. Unless $A+D=B+C$, all three vary. Ordering their values $L\le M\le H$,
+summing pair minima gives $\E(2L+M)=-1$, while
+$\E(M-L)\ge\int_0^{1/3}(1-3h)\,dh=1/6$. Hence $\E M\ge-2/9$.
+
+For the five signs at $s+\alpha_i+v_it$ let $P$ be the probability of
+unanimity over $s,t$. Expansion and pairwise independence give $16P$ equal
+to one plus the sum of the five four-sign averages. Sliding the semicircle
+also gives $P=2\E_t(G(t)-1/2)_+$ for largest gap $G(t)$.
+Quartets of odd offset sum average zero by advancing $t$ by $1/2$.
+In primitive form a parity split $1+4$ leaves one quartet and a split
+$2+3$ leaves three, each containing the minority pair $u<v$. Thus
+$P\ge1/144$ unless all three are parallelograms. In that case each
+majority pair has sum $u+v$ or difference $v-u$. At most one has that sum,
+so the majority points are equally spaced by $v-u$ and their extremes
+sum to $u+v$. The five form a progression. On $01234$, if $P=0$ all
+three surviving medians must average $-1/3$. The constant wave must then
+be $-1$ in each, since otherwise the smaller varying wave falls below it
+on an interval and the two varying waves tie only finitely often.
+Subtracting an affine function of the speeds gives phases $(0,0,x,y,z)$,
+so $y-x=z-x-y=z-y=1/2$ modulo one. This gives $x=z=0,y=1/2$,
+with gap $1/2$ at zero. This proves the lemma.
 \end{proof}
 
-The class sizes form one of $(6)$, $(5,1)$, $(4,2)$, $(4,1,1)$, $(3,3)$,
-$(3,2,1)$, $(2,2,2)$. The first is impossible as $0\in V$ and $\gcd V=1$.
+\subsection{Points off a line}
+Two arcs of lengths $a,b$ with centres at distance $d$ fit in an arc of
+length $\max(a,b,(a+b)/2+d)$, by lifting along the shorter centre separation.
+Also two open subsets of $\T$ of individual measure below one and total
+measure at most one cannot cover it. Otherwise connectedness forces
+positive overlap.
 
-\emph{Type $(5,1)$.} If a class is empty, Lemma~\ref{lem:colour} forces a full
-class, here necessarily the class of five (one point carries at most two
-colours). So almost surely the five points carry all colours, for all $s$ and
-$t$; that is, their gaps never exceed $w_0$. But
-Proposition~\ref{prop:baseline} gives a gap of at least $2/5>w_0$.
-
-\emph{Types $(4,2)$ and $(4,1,1)$.} If no point has an extra colour, the class
-of four must be full: otherwise no class is full and the sizes sum to at most
-$4$. Then exactly one of its six pairs has matching base colours. The
-number $N_4$ of matching pairs has mean $2$, is $1$ when there is no extra
-colour, and is at most $6$ always; the probability of some extra colour is at
-most $18e$. So $2=\E N_4\le1+5\cdot18e<2$, a contradiction.
-
-For the next two types we use the following.
-
-\begin{lemma}\label{lem:triple}
-Let three points of distinct integer speeds be given, with any phases. Then
-their base colours are pairwise different with probability at most $1/3$.
-\end{lemma}
+\begin{proposition}\label{prop:offline}
+For $3\le k\le6$ the least $w(V)$ off a line is $w_{k-1}$.
+\end{proposition}
 \begin{proof}
-Normalise the speeds to $0,h,H$ with $0<h<H$ coprime. The number of matching
-pairs takes the values $0,1,3$ and has mean $1$; hence
-$\Prob(0)=2\Prob(3)$. Given $\theta_0$ and $\theta_H$, the possible values of
-$\theta_h$ form a coset of $\frac1H\Z/\Z$, each equally likely, because
-$\gcd(h,H)=1$. An arc of length $1/3$ contains at most $\lceil H/3\rceil$ of
-them. Hence $\Prob(3)\le\frac13\cdot\lceil H/3\rceil/H\le\frac16$.
+A generic integral projection to two coordinates preserves distinctness
+and a non-collinear triple (avoid finitely many polynomial zero sets).
+It only restricts the available times. Choose a direction joining two
+points and unimodular coordinates $(W,U)$ with $W$ constant along it.
+In $\alpha+sW+tU$, time $t$ moves members of each class of equal $W$
+at distinct speeds, while $s$ translates the classes rigidly. A pair
+in one class can be merged by choosing $t$. Two class centres can then
+be aligned by choosing $s$. List the class sizes in decreasing order.
+
+We seek containing arcs of lengths $0,1/4,3/8,1/2$, respectively.
+With one pair and all remaining classes singletons, merge the pair and
+apply Lemma~\ref{lem:small} to the $k-1$ classes (for two classes align
+them). With sizes $(k-1,1)$ fit the larger class first and align.
+For $(2,2)$ both distances can be made at most $1/4$ simultaneously:
+each bad set is open of measure $1/2$. Then align. For $(3,1,1)$
+or $(3,1,1,1)$ put the triple in a quarter circle and use the lemma on
+its centre and the singletons. The resulting arc has length at most
+$1/4$ or $3/8$. Including the triple adds at most $1/8$ in total
+(the arc may be taken of the stated length).
+
+For $(3,2)$ the even pair in the triple has distance $\sigma\le1/4$
+on a set of measure $1/2$ invariant under the antipodal step $1/(2g)$
+of Lemma~\ref{lem:small}. The third point completes an arc of length
+$3/8$ if it lies in a closed interval of length $3/4-\sigma\ge1/2$,
+so one of the two times works. Thus the triple fits on a closed set
+of measure at least $1/4$. The other pair fails to fit on an open set of
+measure $1/4$, so some time works for both. Align their centres.
+
+The only case left for five points is when every joining direction
+has sizes $(2,2,1)$. The ten edges then split into five pairs of disjoint
+edges. Up to relabelling the direction of $ij$ is indexed by $i+j\bmod5$:
+recursively pairing the first unused edge with every disjoint unused
+edge gives exactly the six relabellings of this partition.
+By a rational affine map put $p_0=(0,0),p_1=(1,0),p_4=(0,1)$.
+Then $01\parallel24$ and $04\parallel13$ give $p_2=(x,1),p_3=(1,y)$.
+Now $14\parallel23$ gives $x=y$, and $02\parallel34$ gives $x^2=x+1$,
+impossible over $\Q$.
+
+For six points some direction accounts for an odd number of the 15 edges.
+The only partitions with odd sum of $\binom{n_i}2$ and at least two
+parts are $(4,2),(3,1,1,1),(2,2,2),(2,1,1,1,1)$.
+For $(4,2)$ fit the four in $3/8$ and align with the pair in a semicircle.
+For $(2,2,2)$ identify the even pair among the three class speeds $W$.
+Merge the two points in the remaining class using $t$. Using $s$, make
+the other two short-arc midpoints coincide with the merged point within
+$1/4$ of their common position, by the triple argument. This gives a
+semicircle. The other cases were handled above.
+
+Adjoining a point off the line to a minimiser for $k-1$ cannot increase
+$w$, proving sharpness. For the $2\times3$ grid take phases $ab/2$ at
+$(a,b)$. The two row gaps are $\max(x,1-2x)$ with $x=\nrm{t_2}$ and
+$x=1/2-\nrm{t_2}$ respectively. At least one $x$ lies in $[1/4,1/2]$,
+so one gap is at most $1/2$. This proves the grid equality.
 \end{proof}
 
-\emph{Type $(3,3)$.} A class is full. Without extra colours this means that
-one of the two triples has pairwise different base colours. By
-Lemma~\ref{lem:triple} the total probability is at most $2/3+18e<1$, a
-contradiction.
+\subsection{Six integers and the collision test}
+For the global classification take $(Q,T)=(13,6)$ or $(17,8)$.
+We classify primitive sets with $w(V)<T/Q$. A single residue modulo $Q$
+is impossible. With two residues, shifts by $m/Q$ align the two class
+centres to within $1/(2Q)$. For $(5,1)$ and $(4,2)$ use arcs of lengths
+$(1/2,0)$ and $(3/8,1/2)$ respectively. For $(3,3)$ each triple fails to
+fit in a semicircle on an open set of measure at most $1/2$. Indeed failure
+requires the antipode of the third point strictly inside the short arc
+of the even pair, impossible at both antipodal choices of time.
+Thus both fit simultaneously. In all cases the union fits in
+$1/2+1/(2Q)=1-T/Q$, excluding two residues.
 
-\emph{Type $(3,2,1)$.} Call the arcs $[c/3+e,(c+1)/3)$, of length
-$b=1/3-e$, the \emph{cores}. If the three points of $V_r$, $|V_r|=3$,
-lie in one common core, they carry a single colour; unless one of the other
-three points has an extra colour, the sizes then sum to at most $4$ and no
-class is full. Hence the probability $p$ that the triple lies in a common core
-is at most $9e=3/100$. We show $p>9e$. Normalise the triple's speeds to
-$0,h,H$ as above. With probability $3b^2$ the points $0$ and $H$ lie in a
-common core; measure their positions $x_0,x_H$ from its left end, so that
-they are independent uniform on $[0,b]$. Then
+\paragraph{A finite decision.}
+More generally let $M=QH$ and suppose $V\equiv ux+c\pmod M$ entrywise,
+where $u$ is a unit. Start at a meeting of $i,j$ and rotate it to zero.
+At time $nu^{-1}/M$ later the positions up to rotation are
+$\phi_l+nx_l/M$, with $\phi_i=\phi_j=0$. Test
+$n=r+Hm$, $0\le m<Q$, for a symmetric list of residues $r\bmod H$.
+If no permitted phases keep all gaps strictly below $T/Q$ at these
+times, the whole residue pattern is excluded.
+
+Write each free phase as $(a_l+\epsilon_l)/Q$ with integral cell
+$0\le a_l<Q$ and $0<\epsilon_l<1$. Strict success is open, so the
+four free phases may be taken generic, avoiding also all comparison
+ties. The meeting pair shares a single node with cell and remainder zero.
+At each sample every point must have another strictly ahead by less
+than $T/Q$ modulo one. For a proposed successor $l$ of $k$, write
+$r(x_l-x_k)=Hv+f$, $0\le f<H$. In units of $1/Q$ its displacement is
 \[
- \theta_h\equiv \text{const}+\Big(1-\frac hH\Big)x_0+\frac hH x_H+\frac jH
- \pmod1 ,
+ a_l-a_k+v+m(x_l-x_k)+f/H+\epsilon_l-\epsilon_k .
 \]
-with $j$ uniform modulo $H$. We bound the conditional probability that
-$\theta_h$ lies in the same core.
-\begin{itemize}
-\item $H\ge4$: the core contains at least $\lfloor bH\rfloor$ of the $H$
-points, and $\lfloor bH\rfloor/H\ge1/7$. So $p\ge 3b^2/7>9e$.
-\item $H=3$: exactly one of the three grid points falls in the core unless the
-weighted average $x=(1-h/3)x_0+(h/3)x_H$ lies, modulo $1/3$, in a certain
-set of length $e$. The term with weight $2/3$ is uniform on an interval of
-length $2b/3$, so $x$ has density at most $3/(2b)$; thus the exceptional
-probability is at most $3e/(2b)$, and the conditional probability is at least
-$\frac13(1-\frac{3e}{2b})$. So $p\ge b^2(1-\frac{3e}{2b})>9e$.
-\item $H=2$: at most one of the two grid points is in the core, and one is
-unless the midpoint $(x_0+x_2)/2$ lies, modulo $1/2$, in a set of length
-$1/2-b$. The midpoint has a symmetric triangular law on $[0,b]$, so this has
-probability at most that of the central interval of length $\ell=1/2-b<b$,
-namely $1-(1-\ell/b)^2$. So the conditional probability is at least
-$\frac12(2b-\frac12)^2/b^2$, and $p\ge\frac32(2b-\frac12)^2>9e$.
-\end{itemize}
-This is the required contradiction.
+Thus compare $\epsilon_l-\epsilon_k$ with $-f/H,1-f/H$, evaluating
+the shared node directly. The three intervals determine bit masks of
+the allowed $m$. Enumerate cells, discarding a tuple only if even the
+union of possible masks misses a required bit. Branch on undecided
+comparisons until every required bit is guaranteed or impossible.
+A system of strict differences $e_u-e_v<d_{uv}$ is feasible precisely
+when all directed cycles have positive weight. Necessity follows by
+addition. For sufficiency decrease every edge by a common small amount
+and use shortest-path potentials. The code maintains shortest bounds
+in units of $1/H$ and rejects any new nonpositive cycle.
 
-\subsection{Six runners: type $(2,2,2)$}
-Write $V_r=\{a_r,a_r+d_r\}$ with $d_r>0$, $3\mid d_r$, and
-let $Z$ be the number of $r$ whose two base colours agree. Then $\E Z=1$.
-By Lemma~\ref{lem:colour} the sizes $|\mathcal C_r|$ always sum to at least $5$
-(a full class has size $3$ and the other two have size at least $1$). Without
-extra colours the sum is $6-Z$, so the total number of colours gained from
-extras is at least $Z-1$. By independence within pairs, colour $c$ lies in
-$\mathcal C_r$ with probability $1-(1-w_0)^2$, so the expected gain is
+\paragraph{Reducing the cells.}
+Let $e=\gcd(x_i-x_j,M)$. Time shifts by $1/e$ preserve the meeting.
+Relative to it, point $l$ moves by $(x_l-x_i)/e$ up to a common unit.
+If this has order $q$, the shifts and simultaneous reflection of phases
+(which reverses the symmetric samples) put it in $[0,1/(2q)]$.
+Retain multiples of $q$ steps, and put the next point in $[0,1/q']$
+using its remaining order $q'$, continuing in any fixed order.
+Only cell indices are restricted, rounding outwards. At endpoints one
+can perturb into an allowed adjacent cell by strictness of the gap test.
+For an individual set with $x=V$ we may use $e=|V_j-V_i|$.
+
+If exactly three entries coincide modulo $M$, assign their actual
+even pair to the two meeting slots by permuting within the residue.
+At a suitable meeting the third is within $1/4$ and the shifts preserve
+this. Use both sides of zero for its cells. If four coincide modulo
+$Q$ and $H=1$, maximise their largest gap. They fit in $3/8$ with a
+meeting at one endpoint, since otherwise the gap could increase locally.
+Reflect to start there and shift by multiples of $1/Q$ to place an
+outside point in $[0,1/Q]$. This supplies another sufficient exclusion.
+
+\subsection{Lifting the patterns}\label{sec:lifts}
+A pattern is a multiset modulo $M$ up to unit multiplication and translation.
+Start with all multisets containing zero and at least three residues modulo
+$Q$. Identify equivalent patterns by minimising first the largest entry and
+then the sorted list, over unit multiples translated to put one entry at
+zero. At each stage discard patterns excluded above and lift the others
+from $M$ to $2M$ as $x+Mz$, $z\in\{0,1\}^6$, omitting constant parity.
+Every equivalence downstairs lifts because units lift. Complementing $z$
+amounts to translation, and for even $M$ adding $x\bmod2$ amounts to
+multiplication by $1+M$.
+
+For $H=2^h$ retain without testing the reductions of the following lists
+$P$, allowing repetitions:
 \[
- 9\,(2w_0-w_0^2)-5=12e-9e^2 .
+\begin{array}{c|l}
+ Q& P\\ \hline
+ 13&012345,\ 000112,\ 011223\\
+ 17&012345,\ 000112,\ 011223,\ 012346,\ 012347,\ 012456 .
+\end{array}
 \]
-Hence $\E|Z-1|=2\,\E(Z-1)_+\le24e-18e^2<2/25$. Therefore every Fourier
-coefficient of $Z$, as a function of $(s,t)\in\T^2$, at a non-zero frequency
-has modulus less than $2/25$.
-
-Let $\sigma(n)$ be the modulus of the $n$th Fourier coefficient of
-$\one_{[0,1/3)}$: $\sigma(0)=1/3$, $\sigma(n)=|\sin(\pi n/3)|/(\pi|n|)$.
-Expanding
-$\sum_{c}\one_{[c/3,(c+1)/3)}(\theta_{a})\one_{[c/3,(c+1)/3)}(\theta_{a+d})$
-shows that the pair $(a,a+d)$ contributes to the coefficient at the frequency
-$(m,ma+nd)$ (dual to $(s,t)$) a term of modulus $3\,\sigma(n)\sigma(m-n)$
-when $3\mid m$, and contributes nothing to any frequency not of this form.
-
-\emph{Step 1: the three differences are equal.} Consider $m=0$, where the term
-is $3\sigma(n)^2$. If the smallest difference is attained once, at the
-frequency $(0,d_{\min})$ only that pair contributes, giving modulus
-$3\sigma(1)^2=9/(4\pi^2)>2/25$. If the smallest is attained twice and the
-largest difference $d_{\max}$ once, look at $(0,d_{\max})$: the leading term
-is $9/(4\pi^2)$ and each of the other two is at most
-$3\sigma(2)^2$, one quarter of it. So the coefficient has modulus at least
-$9/(8\pi^2)>2/25$. Hence $d_0=d_1=d_2=d$.
-
-\emph{Step 2: $d=3$.} Take $m=3$. A pair with start $a'$ contributes to the
-frequency $(3,N)$ only if $N\equiv 3a'\pmod d$. If one of the residues
-$3a_r\bmod d$ is attained once, then at $(3,3a_r+d)$ only that pair
-contributes, with modulus $3\sigma(1)\sigma(2)=9/(8\pi^2)>2/25$. Hence all
-three residues coincide. Then $d/3$ divides all the differences
-$a_r-a_{r'}$ and $d$, hence all elements of $V$; so $d=3$.
-
-\emph{Step 3: reduction to one set.} Now the three starts $a_r$ lie in
-different classes mod $3$; list them as $a_1<a_2<a_3$, with $a_1=0$, and set
-$g_1=a_2-a_1$, $g_2=a_3-a_2$. At the frequency $(3,3(a+n))$ the pair with
-start $a'$ contributes $3\sigma(n')\sigma(3-n')$, where $n'=n+a-a'$. Note
-$\sigma(n')\sigma(3-n')=0$ if $3\mid n'$, and otherwise equals
-$3/(4\pi^2|n'(3-n')|)$. Take first $a=a_1$, $n=1$, or $a=a_3$, $n=2$. The
-leading term is $9/(8\pi^2)$. In either case it suffices that the other two
-terms sum to less than a quarter of it, since
-$\frac34\cdot\frac{9}{8\pi^2}>\frac2{25}$.
-\begin{itemize}
-\item If $g_1\ge5$, take $a=a_1$: both other $n'$ are $\le-4$, so each term is
-at most $1/14$ of the leading one. Similarly if $g_2\ge5$ with $a=a_3$, since
-both $n'\ge7$.
-\item Otherwise $g_1,g_2\in\{1,2,4\}$ with $3\nmid g_1+g_2$, so
-$(g_1,g_2)$ is one of $(1,1)$, $(2,2)$, $(4,4)$, $(1,4)$, $(4,1)$. For $(4,4)$ with
-$a=a_1$ the other $n'$ are $-3$ (zero term) and $-7$ (relative size $1/35$).
-For $(1,4)$ with $a=a_1$ they are $0$ (zero) and $-4$ (relative size
-$1/14$). For $(4,1)$ with $a=a_3$ they are $3$ (zero) and $7$ (relative size
-$1/14$).
-\end{itemize}
-Thus only $(g_1,g_2)=(1,1)$ and $(2,2)$ remain. For $(2,2)$ take $a=a_3=4$ and
-$n=1$, that is, the frequency $(3,15)$. The leading term is again
-$9/(8\pi^2)$. The other $n'$ are $3$ (zero term) and $5$, the latter of
-relative size $2/(5\cdot2)=1/5<1/4$. So the coefficient has modulus at least
-$\frac45\cdot\frac{9}{8\pi^2}=\frac{9}{10\pi^2}>\frac2{25}$, which excludes
-$(2,2)$. Hence $(g_1,g_2)=(1,1)$, that is,
+For all other patterns try the collision test first with $r=0,\pm1$,
+then with all $r$ if needed. Here are the numbers examined and retained,
+including the reserved lists:
 \[
- V=\{0,1,2,3,4,5\}.
+\begin{array}{c|ccccc}
+ Q\backslash h&0&1&2&3&4\\ \hline
+ 13&126\to13&243\to5&56\to4&40\to3&\\
+ 17&282\to22&558\to9&110\to7&84\to7&84\to6
+\end{array}
+\]
+At the last displayed level only reductions of the lists remain.
+For each list separately, at each subsequent $H$ through the first
+$H>10\operatorname{diam}P$, test every lift $x=P+(M/2)z$ of its
+preceding reduction, except the lift equivalent by the above operations
+to $P$ itself. All are excluded, using just $r=0,\pm1$ at the final test.
+
+\paragraph{Why the final test persists.}
+Fix $P,z$, the meeting slots and the order used to restrict cells at
+the final test. The displacements modulo one are
+\[
+ mP_l/Q+rz_l/2+rP_l/M .
+\]
+For a fixed cell tuple one may choose a successor and an integer wrap
+for each comparison, and impose the corresponding strict inequalities
+in the original phase units. Include the open cell boundaries as edges
+to the zero node. The same choices of integer wraps can be considered
+at every level, without reducing the displayed displacements first.
+Each simple cycle then has weight
+\[
+ A+B/M,\qquad A\in(2Q)^{-1}\Z,\qquad |B|\le5\operatorname{diam}P ,
+\]
+since the meeting leaves only five nodes. Its sign is fixed above the
+cutoff, since a nonzero $A$ dominates the error and otherwise $B$
+determines the sign. This applies also to loops at the shared
+node. Hence feasibility for each cell tuple is unchanged.
+
+It remains to check that no additional cells become necessary. Write
+$o_l=e/\gcd(e,x_l-x_i)$. After treating a set $S$ of free points,
+the remaining shifts are multiples of $L=\operatorname{lcm}_{a\in S}o_a$
+(initially one). The next order $q=o_l/\gcd(o_l,L)$ has fixed odd part,
+and writing $b_a=\min(h,\nu_2(x_a-x_i))$ with $\nu_2(0)=\infty$ gives
+\[
+ \nu_2(q)=\max\{0,\min_{a\in S\cup\{j\}}b_a-b_l\}.
+\]
+Unequal entries of $P$ give fixed valuations below $h-1$, while equal
+ones give $h-1$ or $h$. Thus no order decreases. Equality modulo $M$
+also stays fixed, so the special triple restriction persists.
+The same order of points remains valid even if another order would now
+give fewer cells. This proves exclusion at every higher level.
+
+Consequently a set below threshold agrees, up to affine equivalence,
+with a listed $P$ modulo arbitrarily large powers of two. Pass to a
+subsequence fixing $P$ and the permutation. Then
+\[
+ (V_i-V_j)(P_a-P_b)=(V_a-V_b)(P_i-P_j)
+\]
+modulo unbounded powers of two, hence in $\Z$. As $P$ is nonconstant
+this forces an affine image and rules out repeated entries.
+Appendix~\ref{app:code} gives matching upper and lower evaluations of
+all surviving sets and the boundary example. Since $16/35<6/13$ and
+$6\Gamma=3w$, this proves the integer assertions of Theorem~\ref{thm:six}.
+
+Collinear integer vectors reduce to integers along a primitive direction.
+For real offsets write their differences from the first in a $\Z$-basis
+of the additive group they generate. Kronecker's theorem makes the time
+orbit dense in the torus parametrised by this basis, so the supremum is
+the maximum for the resulting integer vectors. They span the full rank
+since the differences generate the group. Rank one gives the integer
+case up to scaling, and higher rank gives $6\Gamma\ge3/2$ by
+Proposition~\ref{prop:offline}. This completes Theorem~\ref{thm:six}.
+
+\subsection{Minima by residue class modulo three}
+The type of a primitive set is the decreasing list of nonempty class
+sizes modulo three. The following table gives the minimum of $6\Gamma$
+or a closed interval containing it. Sets are specified up to affine
+equivalence.
+\[
+\begin{array}{c|c|l}
+ \text{type}&\text{minimum or bounds}&\text{minimisers or upper examples}\\ \hline
+ (2,2,2)&48/35&012345\ \text{only}\\
+ (3,2,1)&7/5&012346,\ 012347\ \text{only}\\
+ (3,3)&258/175&013467\ \text{only}\\
+ (5,1)&3/2&\text{exactly when the five form a progression}\\
+ (4,2)&[3/2,45/29]&013469\ \text{(upper bound)}\\
+ (4,1,1)&[3/2,157/101]&012369\ \text{(upper bound)}
+\end{array}
 \]
 
-\subsection{Six runners: the finite verification}
-For a set $V$ with $\min V=0$, $\max V=V_{\max}$ and phases $\phi\in\T^V$,
-let $\mathcal G(\phi)$ be the largest gap of $\{\phi_v+vt\}$ over all $t$. We
-have:
+First, every type has a minimiser. Translate the first speed to zero in
+an infimising sequence. Pass to a Hausdorff limit $H_*$ of its compact
+connected orbit subgroups $H_n\subset\T^5$ by compactness. The limit is
+a connected subgroup. Uniform continuity of the largest gap gives
+convergence of the maxima uniformly in the phases and thus of their
+minima to $w(H_*)$, defined using the limit orbit. The quotient torus
+$\T^5/H_*$ has an identity neighbourhood containing no nontrivial
+subgroup (use coordinates in $(-1/4,1/4)$). The images of $H_n$ eventually
+lie there, so $H_n\subseteq H_*$. Thus $w(H_n)\le w(H_*)$ and the
+original sets eventually attain the infimum.
+
+Theorem~\ref{thm:six} settles the first two rows. For $(5,1)$ fit the
+five $F$ in an arc of length $1-w(F)\le1/2$. Shifts by thirds place the
+sixth within $1/6$ of its centre. The two-arc estimate gives
+$\min(w(F),7/12)\le w(V)\le w(F)$. Lemma~\ref{lem:small} gives the claimed
+criterion and $6\Gamma\ge3/2+1/96$ otherwise.
+
+\paragraph{Three remaining types.}
+Use $Q=6,T=3,H=2^h,M=6H$, keeping both parities and the three types
+$(3,3),(4,2),(4,1,1)$. We use two additional sufficient tests for a
+semicircle, applied only when the indicated modulus divides $M$.
 \begin{itemize}
-\item replacing $\phi_v$ by $\phi_v+c+v\tau$ does not change $\mathcal G$, so
-we may take $\phi_0=\phi_{V_{\max}}=0$;
-\item $|\mathcal G(\phi)-\mathcal G(\phi')|\le2\max_v\nrm{\phi_v-\phi'_v}$;
-\item between consecutive collision times the cyclic order is fixed and every
-gap is affine in $t$, so $\mathcal G(\phi)$ is attained at a collision time.
+\item Four equal residues modulo 12 fit in an arc of length $3/8$ at
+some time. Shifts by $n/12$ keep this arc rigid and move the two
+singletons relative to it by $n$ times their residue differences divided
+by 12.
+\item With three pairs of equal residues modulo 24, choose one pair to
+occupy a semicircle. The other two simultaneously fit in quarter circles
+by the open-set argument. Shifts by $n/24$ preserve all three arcs and
+move their centres according to their residues. Try each choice of the
+first pair.
 \end{itemize}
-Cover the torus of the four remaining phases by $n^4$ cubes of side $1/n$
-with centres in $\{(2j+1)/(2n):0\le j<n\}^4$. If
-$\mathcal G(\text{centre})\ge\frac{101}{300}+\frac1n$ at every centre, then
-$\mathcal G\ge101/300=w_0$ everywhere. For $V=\{0,1,2,3,4,5\}$ and $n=8$ the
-test is passed in exact rational arithmetic: the minimum of $\mathcal G$ over the centres is $15/32$, and
-$15/32\ge101/300+1/8$. Hence for this set
-$6\Gamma(V)=3\min\mathcal G\ge101/100$. This completes the proof of
-Theorem~\ref{thm:six}. \qed
+For each test discard the pattern only if for every pair of relative
+centres $y,z$ some shift puts all three arcs into a semicircle.
+For a fixed shift this is a closed condition obtained by lifting centres
+and checking that the largest right endpoint minus the smallest left
+endpoint is at most $1/2$. Its boundaries lie on
+$y,z,y-z\in\frac1{48}\Z$ (each equation separately), by the half-lengths
+and shift denominators. Thus check the two triangle interiors per mesh
+square at fractional coordinates $(1/3,2/3),(2/3,1/3)$. Closedness covers
+the boundaries.
+
+Use the lists in Appendix~\ref{app:code}, taking each entry $p$ modulo
+$2H$ and its specified colour modulo three. These coordinates transform
+independently by the Chinese remainder theorem. The counts for $h=0,1,2,3$
+are
+\[
+ 19\to17,\quad111\to42,\quad310\to29,\quad219\to18 .
+\]
+The last level contains the 17 listed patterns and one more, with
+two-adic entries
+\[
+ E_H=(-1,-1,H-1\mid0,0,H)
+\]
+over $P=(-1,-1,-1\mid0,0,0)$. All lifts of this extra pattern are
+excluded at the next level. Continue testing lifts of the lists as in
+Section~\ref{sec:lifts}, through the first $H>30\operatorname{diam}P$
+for each list. The only additional patterns requiring a further level
+are equivalent to $E_H$, and all their children are excluded.
+
+Here the small sample set consists of times
+$m/6+j/4+r/(2H)$, $j=0,1$, $r=0,\pm1$, in the normalised coordinates.
+Before the final level all multiples of $1/M$ may also be tried.
+For a lift write its entry as $p+2Hd+3Hz$ with $d$ fixing colour and
+$z$ binary. The $m/6$ term depends only on colour and parity.
+For $4\mid H$ the remaining displacement is constant modulo one apart
+from $pr/(2H)$, with constant in $\frac14\Z$. Thus the cycle constant
+is in $\frac1{12}\Z$ and the perturbation is bounded by
+$5\operatorname{diam}P/(2H)<1/12$ above the cutoff.
+
+For children of $E_H$ use $m/6+j/4+r/(4H)$ with $|r|\le2$.
+Their entries can be written $p+4Hd+3Hz+6Hz'$, where $z$ selects the
+two exceptional positions and $z'$ the next lift. The $4Hd$ term
+contributes $d(Hj+r)$ beyond the $m/6$ part, and both lift terms
+contribute multiples of $1/4$. The cycle error is now at most
+$10\operatorname{diam}P/(4H)$, again below $1/12$. For both tests the
+cell-order argument of Section~\ref{sec:lifts} applies with valuations
+capped at $\nu_2(M)$ for the modulus being tested. Equal $p$ entries
+give valuations growing in step with $h$ (at most two below the cap),
+and unequal ones have smaller fixed valuations. The odd parts depend
+only on colour. This justifies both infinite continuations.
+
+Only $(-4,-1,2\mid-3,0,3)$ has distinct entries. The cross-product
+argument therefore leaves just $013467$ below $3/2$ in these types.
+Its value and the last two upper examples are verified in
+Appendix~\ref{app:code}. In particular every other $(3,3)$ set has
+$6\Gamma\ge3/2$. This is sharp even as a limit: the sets
+$\{0,3n,6n\}+\{0,1\}$ approach the grid value, since the time curves
+$(t,3nt)$ become dense to within $1/(6n)$ in $\T^2$.
+
+\begin{remark}[A Fourier comparison]
+For type $(2,2,2)$ suppose all gaps are at most $b=1/3+\epsilon$,
+$0<\epsilon<1/3$. With uniform common shift and time let $Z$ count pairs
+in the same third. Then $\E Z=1$. Enlarge each third to length $b$
+at its right end. The sum of the numbers of enlarged thirds met by
+each pair is at least five almost surely. Indeed, advancing by $m/3$
+translates the indices met by class $r$ by $mr$ modulo three. If the
+sum were at most four, the three complements would be nonempty with
+total size at least five. They admit representatives summing to zero
+(one complement is full or two have size at least two), hence of the
+form $c-mr$, contradicting coverage at the advanced time.
+The original sum is $6-Z$, so pairwise independence gives
+\[
+ \E|Z-1|=2\E(Z-1)_+\le 2[9(2b-b^2)-5]=24\epsilon-18\epsilon^2 .
+\]
+This bounds every nonconstant Fourier coefficient of $Z$. For example,
+for $023457$ the pairs start at $0,2,4$ with difference three.
+At frequency $(3,15)$ their contributions have moduli
+$3\sigma(n)\sigma(3-n)$ for $n=5,3,1$, by expanding the three translated
+third indicators, where $\sigma(n)=|\sin(\pi n/3)|/(\pi|n|)$ and
+$\sigma(0)=1/3$. The reverse triangle inequality gives at least
+$9/(10\pi^2)>2/25$, excluding $\epsilon=1/300$. At the sharp threshold
+$b=16/35$ the expectation bound already exceeds two, so this comparison
+cannot give the sharp result.
+\end{remark}
 
 \section{The time domain}
 
@@ -1128,8 +1419,10 @@ Finally, without the condition $v_i\ge1$: with $\alpha_1=0$ and $v_1\to0$ we
 have $L_1\le v_1\to0$.
 
 \subsection{Some open questions}
-What is the true value of $\inf_{k\ge3}a_k$? What is $a_6$? What is the
-optimal constant for $2\times n$ grids when $n\ge3$? Theorem~\ref{thm:time}(ii)
+What is the true value of $\inf_{k\ge3}a_k$? Are the upper bounds for
+types $(4,2)$ and $(4,1,1)$ sharp? Does the minimum off a line remain
+$w_{k-1}$ for $k\ge7$? What is the optimal constant for $2\times n$
+grids when $n\ge4$? Theorem~\ref{thm:time}(ii)
 concerns a finite window and says nothing about the behaviour of the
 full-time infimum $\inf k\,L$ as $k\to\infty$.
 
@@ -1367,43 +1660,53 @@ $a_k\ge1+\rho/2=1+\frac12\cdot10^{-300000000}$.
 \end{proof}
 
 \section{Exact verification for six runners}\label{app:code}
-The following program uses integer and rational arithmetic only. It verifies
-the upper-bound evaluation and the finite check used in the proof of
-Theorem~\ref{thm:six}; it runs in a few seconds. The ancillary file
-\texttt{verify\_paper2.py} contains these two checks and exact checks of other finite
-computations in the paper.
-{\small
-\begin{verbatim}
-from fractions import Fraction as F
-from itertools import combinations, product
+Run \texttt{python3 -OB verify\_paper2.py} on the ancillary file.
+It needs only the Python standard library. All comparisons use integers
+or rational arithmetic. Here are the input data for the individual
+evaluations. The last column specifies meeting \emph{offsets}, not indices.
+\[
+\begin{array}{c|c|c|c|c}
+ V&\alpha&T/Q&H&\text{pair}\\ \hline
+ 012345&(0,2,5,19,9,0)/35&16/35&1&0,1\\
+ 012456&(0,4,6,20,9,0)/26&6/13&2&0,2\\
+ 012346&(0,2,3,13,7,0)/15&7/15&2&0,6\\
+ 012347&(0,14,25,24,23,0)/30&7/15&12&3,7\\
+ 012567&(0,4,9,9,4,0)/17&8/17&2&0,1\\
+ 013467&(0,114,93,143,14,0)/175&86/175&3&0,7\\ \hline
+ 013469&(0,10,222,67,135,0)/261&15/29&-&-\\
+ 012369&(0,34,370,9,462,0)/909&157/303&-&-
+\end{array}
+\]
+For phases $A/N$ and $d=V_j-V_i>0$ evaluate the gaps at
+$(A_i-A_j+nN)/(Nd)$, $0\le n<d$, for every pair. The maximum is the
+displayed $T/Q$ in every row. In the first six rows the collision test
+with all $QH$ samples from the indicated meeting excludes a smaller
+maximum for any phases. Thus these rows give $w(V)$ exactly, while
+the last two give upper bounds. Multiply by three for $6\Gamma$.
 
-def gap(V, A, Q):
-    """Largest gap over all times of {A[i]/Q + V[i]*t} on R/Z."""
-    M = 420 * Q                      # 420 = lcm(1,...,7)
-    a = [420 * x for x in A]
-    times = set()
-    for i, j in combinations(range(len(V)), 2):
-        d = V[i] - V[j]
-        for q in range(abs(d)):
-            num = a[j] - a[i] + q * M
-            assert num % d == 0
-            times.add((num // d) % M)
-    best = 0
-    for t in times:                  # all collision times
-        p = sorted((x + v * t) % M for x, v in zip(a, V))
-        g = max([y - x for x, y in zip(p, p[1:])] + [M - p[-1] + p[0]])
-        best = max(best, g)
-    return F(best, M)
-
-assert gap([0,1,2,3,4,5], [0,2,5,19,9,0], 35) == F(16, 35)
-
-V, n = [0,1,2,3,4,5], 8
-low = min(gap(V, [0] + [2*j + 1 for j in c] + [0], 2*n)
-          for c in product(range(n), repeat=4))
-assert low == F(15, 32) and low >= F(101, 300) + F(1, n)
-print("verified")
-\end{verbatim}
-}
+For the modulo-three calculation the following are the 17 lists $P$.
+Bars separate classes $0,1,2$ in order, omitting empty classes.
+\[
+\begin{array}{rr}
+ (-1,-1,-1\mid0,0,0)&(-1,-1,-1\mid0,0,3)\\
+ (-1,-1,0\mid-1,0,0)&(-1,0,0\mid-1,0,0)\\
+ (-1,0,0\mid0,0,1)&(-2,-1,0\mid-1,0,1)\\
+ (-2,1,1\mid0,0,0)&(-3,0,0\mid-1,-1,2)\\
+ (-3,0,0\mid-2,-2,1)&(-4,-1,2\mid-3,0,3)\\
+ (0,0,0\mid-1,0,0)&(-1,-1,0,0\mid-1,0)\\
+ (-1,0,0,0\mid0,0)&(-1,0,0,1\mid0,0)\\
+ (-2,1,1,1\mid0,0)&(-1,-1,0,0\mid-1\mid0)\\
+ (-2,-2,1,1\mid-1\mid0)&
+\end{array}
+\]
+The functions \texttt{trees} and \texttt{residue\_tree} reproduce the
+counts and final lift exclusions. As cross-checks, \texttt{controls}
+compares the collision test with 28 exhaustive searches, reconstructs
+rational phases for 60 feasible systems and tests 32 primitive six-sets
+of diameter at most eight up to reflection. For the exhaustive searches
+one can use phases on the $1/(5QH)$ mesh: in units of $1/(QH)$ only the
+order of the four generic fractional parts matters, so assign them
+$1/5,\ldots,4/5$ in that order.
 
 \begin{thebibliography}{9}
 

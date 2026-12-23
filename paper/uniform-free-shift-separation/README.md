@@ -1,72 +1,80 @@
-# Uniform free-shift separation (Paper 2 draft)
+# Uniform separation for runners with a free common shift (Paper 2)
 
-`manuscript.tex` is a self-contained draft on the lonely runner problem with a
-freely chosen shift. It normalises the best guarantee to `a_k = inf k·Γ(V)`,
-so `a_k = 1` is the trivial value.
+The [manuscript](manuscript.tex) studies the largest empty arc guaranteed
+for arbitrary phases. Its worst-case length is `2a_k/k`, where
+`a_k = inf k·Γ(V)` over sets of k distinct integer offsets.
 
 | Result | Statement |
 | --- | --- |
-| Theorem 1.1 | `a_k ≥ 1 + ½·10^-300000000` for every `k ≥ 3` |
-| Theorem 1.2 | The same floor in every rank; ordinary-shift transfer with cost `kD/(4m)`; `2×n` grid bound |
-| Theorem 1.3 | `101/100 ≤ a_6 ≤ 48/35` |
-| Theorem 1.4 | Real and integer full-time shifted infima agree; sharp `√2 − 1` floor on the first unit window |
+| Theorem 1.1 | a_k ≥ 1 + ½·10^-300000000 for every k ≥ 3 |
+| Theorem 1.2 | Same infimum in every rank, ordinary-shift transfer with cost kD/(4m), and a 2×n grid bound |
+| Theorem 1.3 | a₆ = 48/35 without a diameter restriction. Only six-term arithmetic progressions attain equality for real offsets or integer vectors. |
+| Theorem 1.4 | Equal full-time shifted infima for real and integer speeds, and the sharp √2 − 1 floor on the first unit window |
 
-None of these proves ordinary shifted or unshifted LRC.
+Up to affine equivalence, the integer sets with 6Γ below 24/17 are
+{0,1,2,3,4,5} at 48/35, {0,1,2,4,5,6} at 18/13, and {0,1,2,3,4,6}
+and {0,1,2,3,4,7} at 7/5. The set {0,1,2,5,6,7} attains 24/17.
 
-## Review status
-
-- The paper passed an Opus 5.6 `xhigh` referee review. The requested fixes are
-  applied in this copy.
-- `THM_W60C_EFFECTIVE_MARGIN` (effective margin) and `THM_W60C_SIX` (six
-  runners) are `AUDITED` in `native/claims.jsonl`.
-
-## Build
-
-Run `pdflatex manuscript.tex` twice. The bibliography is inline. Appendix B
-holds a standard-library Python program that checks the six-offset upper bound
-and the one finite case, `{0,…,5}`, left in the lower bound. It prints
-`verified`. It uses `assert`, so run it without `-O`; the ancillary script does
-not have this restriction.
+For non-collinear sets the sharp minima of kΓ for k = 3, 4, 5, 6 are
+3/2, 3/2, 25/16, 3/2 respectively. The 2×3 grid attains 3/2.
+Section 4 also settles four of the six primitive residue types modulo 3.
+The minima for (4,2) and (4,1,1) remain in [3/2, 45/29] and
+[3/2, 157/101], respectively. These results do not settle ordinary LRC.
 
 ## Reproduce the finite checks
 
-From this directory, with Python 3.9 or later (tested on 3.11 and 3.12) and nothing else (the file also
-runs when copied elsewhere on its own):
+Run the [standalone verifier](ancillary/verify_paper2.py) with Python 3.9+
+from this directory. It needs only the standard library and also runs when
+copied elsewhere on its own.
 
-```bash
-python3 -OB ancillary/verify_paper2.py
-```
+    python3 -OB ancillary/verify_paper2.py
 
-It takes about a second, prints `All 12 checks passed.` and exits with status 0.
-It covers both checks of Appendix B, the exclusion at frequency `(3, 15)`, the
-colour margins, the `2×2` grid, the shifted witness `15/94 < 1/6`, the exact
-fibre sums and Pell approximants for `√2 − 1`, and the exponent in Appendix A.
-The general arguments are proved by hand in the manuscript. For arXiv, upload
-the contents of `ancillary/` as `anc/`.
+Allow about 45 seconds on the test machine. Success exits with status 0
+and ends with the following line.
 
-## Sources
+    PASS: all checks passed. a_6 = 48/35, attained only by six-term progressions.
+
+Appendix B supplies the witness and residue data. The script checks the
+small four-sets, non-collinear case splits and planar witnesses, exact
+six-set evaluations, and the residue trees for 6/13, 8/17 and 1/2.
+It compares 28 collision tests with exhaustive search, reconstructs 60
+rational phase vectors and tests 32 small sets directly. The manuscript
+proves why the finite lift tests suffice at all larger diameters.
+The original checks of the coarse progression grid, colour estimates,
+Fourier exclusion, shifted witness, first-window bounds and effective
+exponents are retained.
+
+## Lean 4 scope
+
+The [Lean 4 package](../../native/formalizations/paper2_uniform_shift/README.md)
+machine-checks the first-window √2 − 1 result, forest lemma, a_k ≥ 1
+for k ≥ 2, the exact 2×2 grid value 4Γ = 3/2 and the witness giving
+a₆ ≤ 48/35. It also checks the 2×3 grid upper bound. The sharp six-runner
+lower bound, classification, non-collinear theorem and uniform margin
+are outside that formalisation. The package README gives build and
+axiom-checking commands.
+
+## Sources and review
 
 | Manuscript | Repository source |
 | --- | --- |
-| §3 | `native/replays/wave58d`, with the `wave59d` audit repairs |
-| §4 | `native/replays/wave58d`, `native/replays/wave60c` |
-| §5 | `native/replays/wave64b`, Steps 13–15 |
-| Appendix A | `native/replays/wave60c` |
+| §3 | native/replays/wave58d with the wave59d audit repairs |
+| §4, small sets | native/replays/wave52b and wave54a, with a direct collision test for the 52 small four-sets |
+| §4, six runners | native/replays/wave65d, with a Fourier comparison from wave60c |
+| §5 | native/replays/wave64b, Steps 13–15 |
+| Appendix A | native/replays/wave60c |
 
-## Differences from the repository proofs
-
-- §3 is reorganised relative to the audited proof: one neighbouring-slopes
-  lemma, a different limit construction and new Borel–Cantelli events.
-- The six-offset lower bound uses a Fourier reduction to the single set
-  `{0,…,5}` in place of the source's exhaustive search. The set `{0,2,3,4,5,7}`
-  is excluded analytically at frequency `(3, 15)`.
-- The baseline bound `a_k ≥ 1` and the triple-colour estimate are proved in the
-  text.
+The six-runner results correspond to the audited claims THM_W65D_SIX_EXACT,
+THM_W65D_NONCOLLINEAR and THM_W65D_COLOUR_TYPES. The earlier referee
+review covered the previous draft. Section 3 reorganises its source using
+a neighbouring-slopes lemma, a different limit construction and new
+Borel–Cantelli events.
 
 ## Before submission
 
 - [ ] Fill in the author line.
-- [ ] Compile with a full TeX installation. No PDF has been built yet.
-- [x] Bibliography checked entry by entry on 2026-12-22 against arXiv, Crossref,
-      zbMATH and `native/literature.yaml`.
-- [x] Ancillary script runs from an isolated copy (2026-12-22).
+- [ ] Run `pdflatex manuscript.tex` twice and inspect the PDF. The bibliography is inline.
+- [x] Bibliography checked on 2026-12-22 against arXiv, Crossref, zbMATH and native/literature.yaml.
+- [x] Standalone ancillary script tested in isolation under Python optimization.
+
+For arXiv, upload the contents of `ancillary/` as `anc/`.

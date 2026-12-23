@@ -1,14 +1,18 @@
 version: v0.4
 project:
-  name: "Exact first-arrival witnesses, dispersion, progressions and outliers"
+  name: "Exact first arrivals for few runners, dispersion, progressions and outliers"
   description: >-
-    The part of the Paper 3 manuscript that does not rest on a computer
-    search. Exact first arrivals for infinite families give S_5 >= 95/66,
-    S_6 >= 55/42 and S_7 >= 26433/17672; S_9 >= 5050/3077 and Bonfioli's
-    eight-runner family are also proved. For general k: the arithmetic
-    progression barrier, the dispersion theorem and its barrier, the version
-    with arbitrary starting positions, the outlier theorem and its failure
-    beyond the stated range, and the merging bound.
+    The part of the Paper 3 manuscript that does not rest on a large
+    computer search. The exact suprema S_1 = 1/2, S_2 = 2/3, S_3 = 3/4 and
+    S_4 = 31/45 are proved with both bounds. Exact first arrivals for
+    infinite families give S_5 >= 95/66, S_6 >= 55/42 and
+    S_7 >= 26433/17672; the table of Section 6 and Bonfioli's eight-runner
+    family are also proved. The lemmas of Section 2 on trains, chains,
+    bound matrices, the chain search and components are included. For
+    general k: the arithmetic progression barrier, the dispersion theorem
+    and its barrier, the version with arbitrary starting positions, the
+    outlier theorem and its failure beyond the stated range, and the
+    merging bound.
   authors: ["Daniel Dubats"]
   responsible_maintainers: ["Daniel Dubats"]
   license: MIT
@@ -20,7 +24,7 @@ classification:
 sources:
   - title: "How late can the first lonely time be? Exact small cases, arithmetic progressions, and dispersion"
     type: manuscript
-    location: "Equation (1.1), lower bounds of Theorems 1.1 to 1.3, Theorems 1.4, 1.5, 1.7, 1.8 and 4.8, Corollary 1.6, Propositions 4.9, 4.11 and 5.2, Section 6"
+    location: "Equation (1.1), the values of S_1 to S_4 in Section 1, lower bounds of Theorems 1.1 to 1.3, Theorems 1.4, 1.5, 1.7, 1.8 and 4.8, Corollary 1.6, Section 2, Propositions 4.9, 4.11 and 5.2, Section 6"
     id: ../../../../paper/rifford-first-arrival/manuscript.tex
     relationship: formalizes
     note: Coverage and omissions are listed in ../README.md.
@@ -396,6 +400,306 @@ status:
       file: Paper3RiffordArrival/Merging.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.norm_lt_iff_mem_train
+      file: Paper3RiffordArrival/Trains.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.clear_iff
+      file: Paper3RiffordArrival/Trains.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.lt_tau_iff_cover
+      file: Paper3RiffordArrival/Trains.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.le_tau_iff_cover
+      file: Paper3RiffordArrival/Trains.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.late_iff_cover
+      file: Paper3RiffordArrival/Trains.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.component_two
+      file: Paper3RiffordArrival/Trains.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.component_three
+      file: Paper3RiffordArrival/Trains.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.of_cover_three
+      file: Paper3RiffordArrival/Trains.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.chainEnd_value_le
+      file: Paper3RiffordArrival/RealChain.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.exists_jump
+      file: Paper3RiffordArrival/RealChain.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.exists_chain_isLeast
+      file: Paper3RiffordArrival/RealChain.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.exists_chain_tau_eq
+      file: Paper3RiffordArrival/RealChain.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.exists_shortest_chain
+      file: Paper3RiffordArrival/RealChain.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.lt_tau_iff_chain
+      file: Paper3RiffordArrival/RealChain.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.extension_iff
+      file: Paper3RiffordArrival/RatioBounds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.extension_nonempty
+      file: Paper3RiffordArrival/RatioBounds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.exists_extension
+      file: Paper3RiffordArrival/RatioBounds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.exists_ratioBounds
+      file: Paper3RiffordArrival/RatioBounds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.update_unsolvable
+      file: Paper3RiffordArrival/RatioBounds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.ratioBounds_update_iff
+      file: Paper3RiffordArrival/RatioBounds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.IsClosedBounds.update
+      file: Paper3RiffordArrival/RatioBounds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.searchPath_spec
+      file: Paper3RiffordArrival/RatioBounds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.exists_searchPath
+      file: Paper3RiffordArrival/RatioBounds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.searchPath_realized
+      file: Paper3RiffordArrival/RatioBounds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.tau_eq_of_finite_search
+      file: Paper3RiffordArrival/RatioBounds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.exists_free_of_chainSearch
+      file: Paper3RiffordArrival/ChainSearch.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.Cover.not_covered_of_check
+      file: Paper3RiffordArrival/Cover.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.isLeast_one
+      file: Paper3RiffordArrival/SmallCases.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.tau_one
+      file: Paper3RiffordArrival/SmallCases.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.S_one
+      file: Paper3RiffordArrival/SmallCases.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.SInt_one
+      file: Paper3RiffordArrival/SmallCases.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.isLeast_fam2
+      file: Paper3RiffordArrival/SmallCases.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.two_le_SInt
+      file: Paper3RiffordArrival/SmallCases.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.tau_two_lt
+      file: Paper3RiffordArrival/SmallCases.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.S_two
+      file: Paper3RiffordArrival/SmallCases.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.SInt_two
+      file: Paper3RiffordArrival/SmallCases.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.isLeast_fam3
+      file: Paper3RiffordArrival/SmallCases.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.three_le_SInt
+      file: Paper3RiffordArrival/SmallCases.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.tau_three_lt
+      file: Paper3RiffordArrival/SmallCases.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.S_three
+      file: Paper3RiffordArrival/SmallCases.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.SInt_three
+      file: Paper3RiffordArrival/SmallCases.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.isLeast_fam4
+      file: Paper3RiffordArrival/FourSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.four_le_SInt
+      file: Paper3RiffordArrival/FourSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.check_cert4
+      file: Paper3RiffordArrival/FourSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice]
+    - declaration: Paper3.not_cover_four
+      file: Paper3RiffordArrival/FourSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.tau_four_lt
+      file: Paper3RiffordArrival/FourSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.S_four
+      file: Paper3RiffordArrival/FourSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.SInt_four
+      file: Paper3RiffordArrival/FourSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.isLeast_witness8
+      file: Paper3RiffordArrival/Table.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.eight_le_SInt
+      file: Paper3RiffordArrival/Table.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.S_eight_ge
+      file: Paper3RiffordArrival/Table.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.isLeast_witness10
+      file: Paper3RiffordArrival/Table.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.ten_le_SInt
+      file: Paper3RiffordArrival/Table.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.S_ten_ge
+      file: Paper3RiffordArrival/Table.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.isLeast_witness11
+      file: Paper3RiffordArrival/Table.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.eleven_le_SInt
+      file: Paper3RiffordArrival/Table.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.S_eleven_ge
+      file: Paper3RiffordArrival/Table.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.isLeast_witness12
+      file: Paper3RiffordArrival/Table.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.twelve_le_SInt
+      file: Paper3RiffordArrival/Table.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.S_twelve_ge
+      file: Paper3RiffordArrival/Table.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.isLeast_witness14
+      file: Paper3RiffordArrival/Table.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.fourteen_le_SInt
+      file: Paper3RiffordArrival/Table.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.S_fourteen_ge
+      file: Paper3RiffordArrival/Table.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.isLeast_witness16
+      file: Paper3RiffordArrival/Table.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.sixteen_le_SInt
+      file: Paper3RiffordArrival/Table.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.S_sixteen_ge
+      file: Paper3RiffordArrival/Table.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.isLeast_of_ratio_le
+      file: Paper3RiffordArrival/Remarks.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.not_late_of_le_four
+      file: Paper3RiffordArrival/Remarks.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.exists_isGood_of_le_four
+      file: Paper3RiffordArrival/Remarks.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.S_four_lt_S_three
+      file: Paper3RiffordArrival/Remarks.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.S_four_lt_S_five
+      file: Paper3RiffordArrival/Remarks.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.shifted_progression
+      file: Paper3RiffordArrival/Remarks.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.first_intervals
+      file: Paper3RiffordArrival/Remarks.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.three_budgets_fail
+      file: Paper3RiffordArrival/Remarks.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.geometric_growth
+      file: Paper3RiffordArrival/Remarks.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
 automation:
   methods:
     - method: agent
@@ -406,15 +710,18 @@ automation:
 fidelity:
   divergences: >-
     Only lower bounds for S_5, S_6 and S_7 are proved, not the matching
-    upper bounds, which rest on computer searches. The first arrival of
-    Bonfioli's family is given for every j, which is more than the
-    manuscript states. The certificates use the Bernstein basis of natural
-    degree. Some hypotheses are weaker than in the manuscript: Theorem 4.8
-    needs a common start only for speeds below Q, Proposition 4.9 allows
-    all real B, H and V, and Proposition 5.2 does not assume that S_(k-1)
-    is finite. Not formalized: the ranges of v_k/v_1 and the profile Phi in
-    Theorems 1.1 and 1.2, the bounded-ratio bound of Theorem 1.3, and the
-    rows of the table in Section 6 other than k = 9.
+    upper bounds, which rest on large computer searches. The manuscript
+    quotes S_4 <= 31/45 from a separate computation; here it is proved by a
+    certificate and chain searches that the kernel evaluates. The first
+    arrival of Bonfioli's family is given for every j, which is more than
+    the manuscript states. The certificates use the Bernstein basis of
+    natural degree. Some hypotheses are weaker than in the manuscript:
+    Theorem 4.8 needs a common start only for speeds below Q, Proposition
+    4.9 allows all real B, H and V, and Proposition 5.2 does not assume that
+    S_(k-1) is finite. The consequence of Theorem 4.8 for geometric growth
+    is derived from Corollary 1.6(ii). Not formalized: the ranges of v_k/v_1
+    and the profile Phi in Theorems 1.1 and 1.2, and the bounded-ratio bound
+    of Theorem 1.3.
 review:
   status: self-assessed
   notes: >-

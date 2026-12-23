@@ -324,3 +324,255 @@ example {k : ℕ} [NeZero k] [NeZero (k - 1)] {v : Fin k → ℝ} (hv : 0 < v 0 
       v ⟨k - 1, Nat.sub_one_lt (NeZero.ne k)⟩ / v 0) :
     tau v ≤ S (k - 1) + ((1 / ((k : ℝ) * (k + 1)) : ℝ) : EReal) :=
   merging hv ((le_div_iff₀ hv.1).mp hratio)
+
+/-! ### Exact values of `S₁`, `S₂`, `S₃` and `S₄` -/
+
+example : ⨆ (v : Fin 1 → ℝ) (_ : 0 < v 0 ∧ StrictMono v), tau v = ((1 / 2 : ℝ) : EReal) := S_one
+example : ⨆ (v : Fin 2 → ℝ) (_ : 0 < v 0 ∧ StrictMono v), tau v = ((2 / 3 : ℝ) : EReal) := S_two
+example : ⨆ (v : Fin 3 → ℝ) (_ : 0 < v 0 ∧ StrictMono v), tau v = ((3 / 4 : ℝ) : EReal) := S_three
+example : ⨆ (v : Fin 4 → ℝ) (_ : 0 < v 0 ∧ StrictMono v), tau v = ((31 / 45 : ℝ) : EReal) := S_four
+
+-- The same suprema over integer speeds.
+example (k : ℕ) [NeZero k] : SInt k =
+    ⨆ (v : Fin k → ℕ) (_ : 0 < (v 0 : ℝ) ∧ StrictMono fun i => (v i : ℝ)), tau fun i => (v i : ℝ) :=
+  rfl
+example : SInt 1 = ((1 / 2 : ℝ) : EReal) ∧ SInt 2 = ((2 / 3 : ℝ) : EReal) ∧
+    SInt 3 = ((3 / 4 : ℝ) : EReal) ∧ SInt 4 = ((31 / 45 : ℝ) : EReal) :=
+  ⟨SInt_one, SInt_two, SInt_three, SInt_four⟩
+
+-- One speed has its first good time after half a lap. For two, three and four speeds the supremum is
+-- not attained: there is a good time strictly before it.
+example {v : Fin 1 → ℝ} (hv : 0 < v 0) : IsLeast (goodLaps 1 v) (1 / 2) :=
+  unfold_isLeast (isLeast_one hv)
+example {v : Fin 2 → ℝ} (hv : 0 < v 0 ∧ StrictMono v) : ∃ x ∈ goodLaps 2 v, x < 2 / 3 :=
+  tau_lt_iff.mp (tau_two_lt hv)
+example {v : Fin 3 → ℝ} (hv : 0 < v 0 ∧ StrictMono v) : ∃ x ∈ goodLaps 3 v, x < 3 / 4 :=
+  tau_lt_iff.mp (tau_three_lt hv)
+example {v : Fin 4 → ℝ} (hv : 0 < v 0 ∧ StrictMono v) : ∃ x ∈ goodLaps 4 v, x < 31 / 45 :=
+  tau_lt_iff.mp (tau_four_lt hv)
+
+-- The families that approach the suprema: `(n, 2n + 1)`, `(m, 2m, 3m + 1)` with `m = n + 3`, and
+-- `(11m, 24m + 1, 36m + 1, 99m + 1)` with `m = n + 1`.
+example (n : ℕ) : fam ![1, 2] ![0, 1] n = ![n, 2 * n + 1] := by
+  funext i; fin_cases i <;> simp [fam, mul_comm]
+example (n : ℕ) : fam ![1, 2, 3] ![3, 6, 10] n = ![n + 3, 2 * (n + 3), 3 * (n + 3) + 1] := by
+  funext i; fin_cases i <;> simp [fam] <;> ring
+example (n : ℕ) : fam ![11, 24, 36, 99] ![11, 25, 37, 100] n =
+    ![11 * (n + 1), 24 * (n + 1) + 1, 36 * (n + 1) + 1, 99 * (n + 1) + 1] := by
+  funext i; fin_cases i <;> simp [fam] <;> ring
+example {n : ℕ} (hn : 1 ≤ n) :
+    IsLeast (goodLaps 2 (fun i => (fam ![1, 2] ![0, 1] n i : ℝ))) (4 * n / (3 * (2 * n + 1))) :=
+  unfold_isLeast (isLeast_fam2 hn)
+example {n : ℕ} (hn : 1 ≤ n) : IsLeast (goodLaps 3 (fun i => (fam ![1, 2, 3] ![3, 6, 10] n i : ℝ)))
+    (9 * (n + 3) / (4 * (3 * (n + 3) + 1))) := unfold_isLeast (isLeast_fam3 hn)
+example {n : ℕ} (hn : 1 ≤ n) :
+    IsLeast (goodLaps 4 (fun i => (fam ![11, 24, 36, 99] ![11, 25, 37, 100] n i : ℝ)))
+      (341 * (n + 1) / (5 * (99 * (n + 1) + 1))) := unfold_isLeast (isLeast_fam4 hn)
+
+-- Up to four speeds there is a good time, and one within `k / (k + 1)` laps.
+example {k : ℕ} [NeZero k] (hk : k ≤ 4) {v : Fin k → ℝ} (hv : 0 < v 0 ∧ StrictMono v) :
+    ∃ t : ℝ, 0 < t ∧ v 0 * t ≤ k / (k + 1) ∧ ∀ i, 1 / ((k : ℝ) + 1) ≤ dist₁ (v i * t) := by
+  have h := not_late_of_le_four hk hv
+  have hne : (arrivals v).Nonempty := by
+    obtain ⟨t, ht⟩ := exists_isGood_of_le_four hk hv
+    exact ⟨_, t, ht, rfl⟩
+  rw [tau_eq_sInf hv.1 hne, EReal.coe_le_coe_iff] at h
+  obtain ⟨t, ⟨ht, hc⟩, hx⟩ := (isLeast_arrivals hv.1 hne).1
+  refine ⟨t, ht, hx ▸ h, fun i => ?_⟩
+  rw [← UnitAddCircle.norm_eq]
+  exact hc i
+
+example : S 4 < S 3 := S_four_lt_S_three
+example : S 4 < S 5 := S_four_lt_S_five
+
+/-! ### Section 2: trains -/
+
+-- The train of parameter `p` and offset `ω`.
+example (D : ℕ) (p ω : ℝ) : train D p ω =
+    ⋃ j : ℤ, Set.Ioo (ω + p * (D * j - 1)) (ω + p * (D * j + 1)) := by
+  ext s; simp [train]
+example {D : ℕ} (hD : 0 < D) {v : ℝ} (hv : 0 < v) (s : ℝ) :
+    dist₁ (v * (s / D)) < 1 / (D : ℝ) ↔ s ∈ train D (1 / v) 0 := by
+  rw [← UnitAddCircle.norm_eq]; exact norm_lt_iff_mem_train hD hv s
+
+-- With `v₁ = 1`: `τ(v) > X / (k + 1)` means that the trains cover `[1, X]`, and `v` is late when the
+-- trains of the other runners cover `[1, k]`.
+example {k : ℕ} [NeZero k] {v : Fin k → ℝ} (hv : 0 < v 0 ∧ StrictMono v) (h0 : v 0 = 1) (X : ℝ) :
+    ((X / (k + 1) : ℝ) : EReal) < tau v ↔ ∀ s, 1 ≤ s → s ≤ X → ∃ i, s ∈ train (k + 1) (1 / v i) 0 := by
+  rw [lt_tau_iff_cover hv h0]
+  exact ⟨fun h s h1 h2 => Set.mem_iUnion.mp (h ⟨h1, h2⟩),
+    fun h s hs => Set.mem_iUnion.mpr (h s hs.1 hs.2)⟩
+example {k : ℕ} [NeZero k] {v : Fin k → ℝ} (hv : 0 < v 0 ∧ StrictMono v) (h0 : v 0 = 1) :
+    ((k / (k + 1) : ℝ) : EReal) < tau v ↔
+      ∀ s : ℝ, 1 ≤ s → s ≤ k → ∃ i, i ≠ 0 ∧ s ∈ train (k + 1) (1 / v i) 0 := by
+  rw [late_iff_cover hv h0]
+  refine ⟨fun h s h1 h2 => ?_, fun h s hs => ?_⟩
+  · simpa using h ⟨h1, h2⟩
+  · simpa using h s hs.1 hs.2
+
+/-! ### Lemma 2.1 for real speeds -/
+
+-- The good values of `s = (k + 1) t`; `T(v)` is the least of them.
+example {k : ℕ} (v : Fin k → ℝ) : goodValues v = {s | 0 < s ∧ ∀ i, s ∉ train (k + 1) (1 / v i) 0} :=
+  rfl
+-- A chain is a list of endpoints `(i, u)` that starts at `(1, 1)`, with jumps (2.3).
+example {k : ℕ} [NeZero k] (v : Fin k → ℝ) (l : List (Fin k × ℕ)) : IsRealChain v l ↔
+    List.IsChain (fun p q : Fin k × ℕ => q.1 ≠ p.1 ∧ (∃ n : ℕ, 1 ≤ n ∧ q.2 = (k + 1) * n + 1) ∧
+      ((q.2 : ℝ) - 2) / v q.1 < p.2 / v p.1 ∧ (p.2 : ℝ) / v p.1 < q.2 / v q.1) ((0, 1) :: l) := Iff.rfl
+
+section
+variable {k : ℕ} [NeZero k] {v : Fin k → ℝ}
+
+-- (a)
+example {l : List (Fin k × ℕ)} (h : IsRealChain v l) {s : ℝ} (hs : s ∈ goodValues v) :
+    ((chainEnd l).2 : ℝ) / v (chainEnd l).1 ≤ s := chainEnd_value_le h hs
+-- (b)
+example (hv : 0 < v 0 ∧ StrictMono v) (h0 : v 0 = 1) {i : Fin k} {n : ℕ}
+    (h1 : 1 ≤ (((k + 1) * n + 1 : ℕ) : ℝ) / v i)
+    (hb : (((k + 1) * n + 1 : ℕ) : ℝ) / v i ∉ goodValues v) :
+    ∃ q, RealJump v (i, (k + 1) * n + 1) q := exists_jump hv h0 ⟨n, rfl⟩ h1 hb
+-- (c)
+example (hv : 0 < v 0 ∧ StrictMono v) (h0 : v 0 = 1) {N : ℕ}
+    (hN : ∀ l, IsRealChain v l → l.length ≤ N) : ∃ l, IsRealChain v l ∧
+      IsLeast (goodValues v) ((chainEnd l).2 / v (chainEnd l).1) ∧
+      ∀ l', IsRealChain v l' →
+        ((chainEnd l').2 : ℝ) / v (chainEnd l').1 ≤ (chainEnd l).2 / v (chainEnd l).1 :=
+  exists_chain_isLeast hv h0 hN
+-- (d)
+example (hv : 0 < v 0 ∧ StrictMono v) (h0 : v 0 = 1) {X : ℝ} (hX : ∀ s ∈ goodValues v, X < s) :
+    ∃ l, IsRealChain v l ∧ X < (chainEnd l).2 / v (chainEnd l).1 ∧
+      (∀ l', IsRealChain v l' → X < (chainEnd l').2 / v (chainEnd l').1 → l.length ≤ l'.length) ∧
+      ∀ (l₁ l₂ : List (Fin k × ℕ)) (g i j : Fin k) (z u w : ℕ),
+        (0, 1) :: l = l₁ ++ (g, z) :: (i, u) :: (j, w) :: l₂ → (z : ℝ) / v g ≤ (w - 2) / v j := by
+  obtain ⟨l, h1, h2, h3, h4⟩ := exists_shortest_chain hv h0 hX
+  exact ⟨l, h1, h2, h3, fun l₁ l₂ g i j z u w => h4 l₁ l₂ (g, z) (i, u) (j, w)⟩
+-- The first arrival is later than `X / (k + 1)` exactly when some chain passes `X`.
+example (hv : 0 < v 0 ∧ StrictMono v) (h0 : v 0 = 1) (X : ℝ) : ((X / (k + 1) : ℝ) : EReal) < tau v ↔
+    ∃ l, IsRealChain v l ∧ X < (chainEnd l).2 / v (chainEnd l).1 := lt_tau_iff_chain hv h0 X
+end
+
+/-! ### Lemma 2.2 and Definition 2.3 -/
+
+section
+variable {k : ℕ} {A : Fin k → Fin k → ℚ}
+
+-- Condition (2.6).
+example : IsClosedBounds A ↔ (∀ i j, 0 < A i j) ∧ (∀ i, A i i = 1) ∧
+    (∀ i j l, A i l ≤ A i j * A j l) ∧ ∀ i j, i ≠ j → 1 < A i j * A j i :=
+  ⟨fun h => ⟨h.pos, h.diag, h.tri, h.cyc⟩, fun ⟨h1, h2, h3, h4⟩ => ⟨h1, h2, h3, h4⟩⟩
+
+-- (a) The admissible values of `v j`, given `v i` for `i ∈ K`, form the nonempty interval (2.7), and
+-- partial solutions extend.
+example (hA : IsClosedBounds A) {K : Finset (Fin k)} (hK : K.Nonempty) {v : Fin k → ℚ}
+    (hv : ∀ i ∈ K, 0 < v i) (h : ∀ i ∈ K, ∀ l ∈ K, i ≠ l → v i / v l < A i l) {j : Fin k} (hj : j ∉ K) :
+    K.sup' hK (fun i => v i / A i j) < K.inf' hK (fun l => A j l * v l) ∧
+    (∀ x : ℚ, (0 < x ∧ ∀ i ∈ K, v i / x < A i j ∧ x / v i < A j i) ↔
+      x ∈ Set.Ioo (K.sup' hK fun i => v i / A i j) (K.inf' hK fun l => A j l * v l)) ∧
+    ∃ w : Fin k → ℚ, (∀ i ∈ K, w i = v i) ∧ (∀ i, 0 < w i) ∧ ∀ i j, i ≠ j → w i / w j < A i j :=
+  ⟨extension_nonempty hA hK hv h hj, extension_iff hA hK hv, exists_extension hA hK hv h⟩
+
+-- (b) One more constraint `v i / v j < Q`.
+example (hA : IsClosedBounds A) {i j : Fin k} (hij : i ≠ j) {Q : ℚ} (hQ0 : 0 < Q) :
+    (Q * A j i ≤ 1 → ¬ ∃ v : Fin k → ℚ, (∀ l, 0 < v l) ∧ (∀ l m, l ≠ m → v l / v m < A l m) ∧
+      v i / v j < Q) ∧
+    (1 < Q * A j i → IsClosedBounds (fun l m => min (A l m) (A l i * Q * A j m)) ∧
+      ∀ v : Fin k → ℚ, (∀ l, 0 < v l) →
+        ((∀ l m, l ≠ m → v l / v m < min (A l m) (A l i * Q * A j m)) ↔
+          (∀ l m, l ≠ m → v l / v m < A l m) ∧ v i / v j < Q)) :=
+  ⟨fun hQ ⟨_, hv, h, h'⟩ => update_unsolvable hij hQ hv h h',
+    fun hQ => ⟨hA.update hQ0 hQ, fun _ hv => ratioBounds_update_iff hA hij hv hQ0⟩⟩
+end
+
+-- One step of the search.
+example {k : ℕ} (i j : Fin k) (u w : ℕ) (A A' : Fin k → Fin k → ℚ) :
+    SearchStep ((i, u), A) ((j, w), A') ↔ j ≠ i ∧ (∃ n : ℕ, 1 ≤ n ∧ w = (k + 1) * n + 1) ∧
+      (w : ℚ) - 2 < u * A j i ∧ (u : ℚ) < w * A i j ∧
+      A' = updateBounds (updateBounds A j i (w / u)) i j (u / (w - 2)) := Iff.rfl
+
+section
+variable {k : ℕ} [NeZero k] {Λ : ℚ}
+
+-- Every chain of every `v` with `v_k < Λ v₁` appears, every node is realized by a rational vector, and
+-- a finite search gives the first arrival.
+example (hΛ : 1 < Λ) {v : Fin k → ℝ} (hv : 0 < v 0 ∧ StrictMono v) (hr : ∀ i, v i < Λ * v 0)
+    {l : List (Fin k × ℕ)} (h : IsRealChain v l) : ∃ L, IsSearchPath Λ L ∧ L.map Prod.fst = l :=
+  exists_searchPath hΛ hv hr h
+example (hΛ : 1 < Λ) {L : List (SearchNode k)} (h : IsSearchPath Λ L) : ∃ v : Fin k → ℚ, v 0 = 1 ∧
+    StrictMono v ∧ (∀ i, v i < Λ) ∧ IsRealChain (fun i => (v i : ℝ)) (L.map Prod.fst) :=
+  searchPath_realized hΛ h
+example (hΛ : 1 < Λ) {N : ℕ} (hN : ∀ L : List (SearchNode k), IsSearchPath Λ L → L.length ≤ N)
+    {v : Fin k → ℝ} (hv : 0 < v 0 ∧ StrictMono v) (h0 : v 0 = 1) (hr : ∀ i, v i < Λ) :
+    ∃ L, IsSearchPath Λ L ∧ tau v =
+      ((((pathEnd Λ L).1.2 : ℝ) / v (pathEnd Λ L).1.1 / (k + 1) : ℝ) : EReal) :=
+  tau_eq_of_finite_search hΛ hN hv h0 hr
+end
+
+/-! ### Lemma 2.5 -/
+
+section
+variable {D : ℕ} {p q r ω ω' ω'' : ℝ} (hD : 6 ≤ D)
+include hD
+
+example (hq : 0 < q) (hqp : q < p) {x : ℝ} (hx : x ∈ train D p ω ∪ train D q ω') :
+    ∃ c d, connectedComponentIn (train D p ω ∪ train D q ω') x = Set.Ioo c d ∧ d - c < 4 * p :=
+  component_two hD hq hqp hx
+example (hr : 0 < r) (hrq : r < q) (hqp : q < p) {x : ℝ}
+    (hx : x ∈ train D p ω ∪ (train D q ω' ∪ train D r ω'')) :
+    ∃ c d, connectedComponentIn (train D p ω ∪ (train D q ω' ∪ train D r ω'')) x = Set.Ioo c d ∧
+      d - c < 2 * p + 8 * q ∧ d - c < 10 * p := component_three hD hr hrq hqp hx
+example (hr : 0 < r) (hrq : r < q) (hqp : q < p) (hp1 : p < 1) {c : ℝ}
+    (h : Set.Icc c (c + (D - 2)) ⊆ train D p ω ∪ (train D q ω' ∪ train D r ω'')) :
+    ((D : ℝ) - 2) / 10 < p ∧ ((D : ℝ) - 4) / 8 < q ∧
+      (∃ s ∈ Set.Icc c (c + (D - 2)), s ∈ train D p ω) ∧
+      (∃ s ∈ Set.Icc c (c + (D - 2)), s ∈ train D q ω') ∧
+      ∃ s ∈ Set.Icc c (c + (D - 2)), s ∈ train D r ω'' := of_cover_three hD hr hrq hqp hp1 h
+end
+
+/-! ### Remark 2.11 -/
+
+example {k : ℕ} (hk : 2 ≤ k) {N R t : ℝ} (hN : 0 < N) (hR : 2 * k * (k + 1) * R < N) (ht : 0 ≤ t)
+    (ht' : N * t ≤ R) : ∃ j : Fin k, dist₁ ((N + j) * t + j / k) < 1 / ((k : ℝ) + 1) := by
+  simp only [← UnitAddCircle.norm_eq]
+  exact shifted_progression hk hN hR ht ht'
+example {k : ℕ} [NeZero k] (hk : 6 ≤ k) {v : Fin k → ℝ} (hv : 0 < v 0 ∧ StrictMono v) (h0 : v 0 = 1)
+    {l : List (Fin k × ℕ)} (hl : IsRealChain v l) (hu : ∀ q ∈ l, q.2 = k + 2) :
+    ((chainEnd l).2 : ℝ) / v (chainEnd l).1 < k := first_intervals hk hv h0 hl hu
+
+/-! ### Remarks in Sections 1, 4 and 6 -/
+
+example {k : ℕ} [NeZero k] {v : Fin k → ℝ} (hv : 0 < v 0 ∧ StrictMono v) (h : ∀ i, v i ≤ k * v 0) :
+    IsLeast (goodLaps k v) (1 / (k + 1)) := unfold_isLeast (isLeast_of_ratio_le hv h)
+
+-- Lemma 4.7 fails for three budgets.
+example : ¬ ∀ a p : ℤ → ℝ, (∀ j, 0 ≤ a j ∧ a j ≤ 1) → (∀ j < 0, a j = 0) →
+    (∀ j, a j * (1 - a (j - 1)) ≤ p j) → (∃ J, a J = 1) → ∃ i, 1 ≤ p i + p (i + 1) + p (i + 2) := by
+  intro H
+  obtain ⟨a, p, h1, h2, h3, h4, h5, h6⟩ := three_budgets_fail
+  obtain ⟨i, hi⟩ := H a p (fun j => ⟨h1 j, h2 j⟩) h3 h4 h5
+  exact absurd hi (not_le.mpr (h6 i))
+
+-- If the speeds grow geometrically, `τ(v) = O_ε(1 / k)`.
+example {ε : ℝ} (hε : 0 < ε) : ∃ C : ℝ, ∃ K : ℕ, ∀ (k : ℕ) [NeZero k], K ≤ k →
+    ∀ v : Fin k → ℝ, 0 < v 0 ∧ StrictMono v →
+      (∀ i j : Fin k, (j : ℕ) = i + 1 → (k : ℝ) ^ ((8 + ε) / k) ≤ v j / v i) →
+      ∃ x ∈ goodLaps k v, x < C / k := by
+  obtain ⟨C, K, h⟩ := geometric_growth hε
+  refine ⟨C, K, fun k _ hk v hv hr => tau_lt_iff.mp (h k hk v hv fun i j hij => ?_)⟩
+  exact (le_div_iff₀ (IsSpeeds.pos hv i)).mp (hr i j hij)
+
+-- The other rows of the table in Section 6.
+example : IsLeast (goodLaps 8 fun i => ((![5000, 6308, 17164, 22899, 28603, 31513, 37144,
+    40001] : Fin 8 → ℕ) i : ℝ)) (56875 / 41787) := unfold_isLeast isLeast_witness8
+example : IsLeast (goodLaps 10 fun i => ((![10000, 16498, 26651, 37606, 44104, 57295, 61948, 71070,
+    84070, 100269] : Fin 10 → ℕ) i : ℝ)) (277500 / 170357) := unfold_isLeast isLeast_witness10
+example : IsLeast (goodLaps 11 fun i => ((![10000, 26925, 32128, 43240, 50070, 60320, 70209, 76685,
+    90235, 102923, 111548] : Fin 11 → ℕ) i : ℝ)) (10625 / 6486) := unfold_isLeast isLeast_witness11
+example : IsLeast (goodLaps 12 fun i => ((![10000, 36003, 44184, 50556, 56903, 62185, 69308, 79032,
+    91042, 97546, 108360, 120009] : Fin 12 → ℕ) i : ℝ)) (236000 / 161681) :=
+  unfold_isLeast isLeast_witness12
+example : IsLeast (goodLaps 14 fun i => ((![1000, 4525, 5013, 5532, 5826, 6507, 7170, 7947, 8502,
+    9406, 10315, 11287, 12253, 14002] : Fin 14 → ℕ) i : ℝ)) (728 / 543) :=
+  unfold_isLeast isLeast_witness14
+example : IsLeast (goodLaps 16 fun i => ((![10000, 15327, 35536, 42635, 49885, 55276, 65159, 78851,
+    88705, 94315, 103945, 115275, 121827, 136365, 144626, 160027] : Fin 16 → ℕ) i : ℝ))
+    (410000 / 301597) := unfold_isLeast isLeast_witness16

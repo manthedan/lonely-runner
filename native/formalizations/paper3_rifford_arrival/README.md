@@ -1,8 +1,10 @@
-# Paper 3: exact first-arrival witnesses, progressions, dispersion and outliers
+# Paper 3: exact small cases, first-arrival witnesses, progressions, dispersion and outliers
 
 Lean 4 package for [`manuscript.tex`](../../../paper/rifford-first-arrival/manuscript.tex): the exact
-lower bounds for `S₅`, `S₆`, `S₇`, `S₉`, and the results for general `k`: Theorems 1.4, 1.5, 1.7, 1.8 and
-4.8, and Propositions 4.9, 4.11 and 5.2. What is left out rests on computer searches or is listed below.
+values `S₁ = 1/2`, `S₂ = 2/3`, `S₃ = 3/4`, `S₄ = 31/45` with both bounds, the lower bounds for `S₅`, `S₆`,
+`S₇` and the table of Section 6, all lemmas of Section 2 on trains, chains, bound matrices and components,
+and the results for general `k`: Theorems 1.4, 1.5, 1.7, 1.8 and 4.8, and Propositions 4.9, 4.11 and 5.2.
+What is left out rests on large computer searches and is listed below.
 Sources are in [`lean/`](lean). Toolchain `leanprover/lean4:v4.37.0`, Mathlib `v4.37.0`
 (`b19a33db`), as in [`paper1_fourier_certificates`](../paper1_fourier_certificates).
 
@@ -18,8 +20,28 @@ time and no earlier time is good. Runners are numbered from `0`.
 | Manuscript | Lean (`Paper3.`) | Statement |
 |---|---|---|
 | (1.1) | `tau_eq_mul_sInf`, `isLeast_arrivals` | if `v` has a good time, `τ(v)` is the real number `v₁ · inf {…}` and the infimum is a minimum |
-| Lemma 2.1(a) | `chain_le`, `isLeast_of_chain` | a chain of forbidden intervals is a lower bound for every good time; if its last endpoint is good, it is the first arrival |
-| Lemma 2.4 | `AffineJump.jump`, `isLeast_fam` | the same for a whole family `v = nA + B`, `n ≥ 1`, from finitely many integer inequalities |
+| §1 | `isLeast_of_ratio_le`, `le_of_mem_arrivals` | `τ(v) ≥ 1/(k+1)` always, with equality if `v_k ≤ k v₁` |
+| §1 | `S_one`, `tau_one` | **`S₁ = 1/2`**, attained by every speed |
+| §1 | `S_two`, `tau_two_lt`, `isLeast_fam2` | **`S₂ = 2/3`**; `τ(v) < 2/3` for every pair, and `τ(n, 2n+1) = 4n/(3(2n+1))` |
+| §1 | `S_three`, `tau_three_lt`, `isLeast_fam3` | **`S₃ = 3/4`**; `τ(v) < 3/4` for every triple, and `τ(n, 2n, 3n+1) = 9n/(4(3n+1))` for `n ≥ 4` |
+| §1 | `S_four`, `tau_four_lt`, `isLeast_fam4` | **`S₄ = 31/45`**; `τ(v) < 31/45` for all four speeds, and `τ(11n, 24n+1, 36n+1, 99n+1) = 341n/(5(99n+1))` for `n ≥ 2` |
+| §1 | `SInt_one`, `SInt_two`, `SInt_three`, `SInt_four` | the same four values over integer speeds |
+| §1 | `S_four_lt_S_three`, `S_four_lt_S_five` | `S₃ > S₄ < S₅` |
+| §1, Rifford | `not_late_of_le_four`, `exists_isGood_of_le_four` | for `k ≤ 4` there is a good time, and `τ(v) ≤ k/(k+1)`: no vector is late |
+| (2.1), (2.2) | `norm_lt_iff_mem_train`, `lt_tau_iff_cover`, `late_iff_cover` | with `v₁ = 1`: `τ(v) > X/(k+1)` exactly when the trains cover `[1, X]`; `v` is late exactly when the trains of `v₂, …, v_k` cover `[1, k]` |
+| Lemma 2.1(a) | `chain_le`, `isLeast_of_chain` | integer speeds: a chain of forbidden intervals is a lower bound for every good time; if its last endpoint is good, it is the first arrival |
+| Lemma 2.1(a), (b) | `chainEnd_value_le`, `exists_jump` | real speeds: endpoints of chains are at most `T(v)`; an endpoint that is not good admits a jump |
+| Lemma 2.1(c) | `exists_chain_isLeast`, `exists_chain_tau_eq` | if chains have bounded length, `T(v)` is finite and is the largest endpoint value of a chain |
+| Lemma 2.1(d) | `exists_shortest_chain` | if `T(v) > X`, some chain passes `X`, and a shortest one satisfies (2.4) |
+| Lemma 2.1 | `lt_tau_iff_chain` | `τ(v) > X/(k+1)` exactly when some chain passes `X` |
+| Lemma 2.2(a) | `extension_iff`, `extension_nonempty`, `exists_extension`, `exists_ratioBounds` | for a matrix with (2.6), the admissible values of one more speed form the nonempty interval (2.7), and partial solutions extend, over any ordered field |
+| Lemma 2.2(b) | `update_unsolvable`, `ratioBounds_update_iff`, `IsClosedBounds.update` | one more constraint contradicts the system or gives the matrix (2.8), which again has (2.6) |
+| Def. 2.3 | `searchPath_spec`, `exists_searchPath`, `searchPath_realized`, `tau_eq_of_finite_search` | the chain search: every chain with `v_k < Λv₁` appears, every node is realized by rational speeds, and a finite search gives `τ(v)` |
+| Lemma 2.4 | `AffineJump.jump`, `isLeast_fam` | a chain and the first arrival for a whole family `v = nA + B`, `n ≥ 1`, from finitely many integer inequalities |
+| Lemma 2.5 | `component_two`, `component_three`, `of_cover_three` | components of the union of two or three trains, `D ≥ 6`: length less than `4p`, less than `2p+8q`; the bounds (c) for a covered interval of length `D-2` |
+| Lemma 2.6 | `clear_grid` | clearing a grid: under (2.11) there is a good time close to `M/q`, where all fast phases lie in one translate of `ℤ/q` |
+| Rem. 2.11(i) | `shifted_progression` | speeds `N+j` with starts `j/k`: no good time during the first `R` laps if `N > 2k(k+1)R` |
+| Rem. 2.11(ii) | `first_intervals` | for `k ≥ 6` a chain that uses only first intervals stays below `k` |
 | Thm. 1.1, Rem. 3.4, (3.5) | `isLeast_fam5`, `tau_fam5` | `τ = 475n / (3(110n+1))` for `v = n(38,90,110,145,190) + (0,0,1,1,1)`, every `n ≥ 1` |
 | Thm. 1.1 | `S_five_ge`, `five_le_SInt` | `S₅ ≥ 95/66`, already over integer speeds |
 | Rem. 3.4 | `tau_exceptional5` | `τ(79,228,300,396,518) = 553/444` |
@@ -29,6 +51,8 @@ time and no earlier time is good. Runners are numbered from `0`.
 | Thm. 1.3 | `S_seven_ge`, `seven_le_SInt` | `S₇ ≥ 26433/17672`, already over integer speeds |
 | §6, table, `k = 9` | `isLeast_witness9`, `tau_witness9` | `τ(2000,4596,5642,6479,8056,10239,12308,15043,18006) = 5050/3077` |
 | §6 | `S_nine_ge`, `nine_le_SInt` | `S₉ ≥ 5050/3077` |
+| §6, table, the other rows | `isLeast_witness8`, `isLeast_witness10`, `…11`, `…12`, `…14`, `…16` | the exact first arrivals `56875/41787`, `277500/170357`, `10625/6486`, `236000/161681`, `728/543`, `410000/301597` |
+| §6 | `S_eight_ge`, `S_ten_ge`, `S_eleven_ge`, `S_twelve_ge`, `S_fourteen_ge`, `S_sixteen_ge` | these numbers are lower bounds for `S₈`, `S₁₀`, `S₁₁`, `S₁₂`, `S₁₄`, `S₁₆`, already over integer speeds |
 | §6, Bonfioli's family | `slow7_first_lap` | up to `8/9` of a lap the first seven runners are clear exactly at `n/289251`, `n ∈ {40000,50000,140000,175000}` |
 | §6, Bonfioli's family | `bonfioli_late` | `τ(v(j)) ≥ 328000/289251 > 1.13` for every `j`, although `v₈/v₁ → ∞` (`tendsto_bonfioli_ratio`) |
 | §6, Bonfioli's family | `isLeast_bonfioli`, `tau_bonfioli` | the exact value for every `j ≥ 1`: `328000/289251` if `5 ∤ j`, and `1000(2952j+5)/(2603259j)` if `5 ∣ j` |
@@ -54,10 +78,11 @@ time and no earlier time is good. Runners are numbered from `0`.
 | Thm. 1.8 | `iSup_tau_outliers`, `iSup_tau_outliers_nat` | the supremum of `τ` over these speeds is exactly `B/(k+1)`, for real and for integer speeds; by `tau_lt_of_outliers` it is not attained |
 | Thm. 1.4 | `ap_barrier` | if `k ≥ 10` and `v₂, …, v_k` is an arithmetic progression, then `τ(v) ≤ min(k/(k+1), 1/2 + 5/k)` |
 | Thm. 1.4 | `lt_P`, `tendsto_P`, `lt_PInt`, `tendsto_PInt` | the supremum `P_k` over this class exceeds `k/(2(k+1))` and tends to `1/2`, for real and for integer speeds |
-| Lemma 2.6 | `clear_grid` | clearing a grid: under (2.11) there is a good time close to `M/q`, where all fast phases lie in one translate of `ℤ/q` |
 | Lemma 4.7 | `four_budget`, `mass_pos` | if a mass is removed completely in stages, four consecutive budgets have sum at least `1` |
+| after Lemma 4.7 | `three_budgets_fail` | the fractions `(1,3,8,8,10)/10` show that three budgets do not suffice |
 | Thm. 4.8 | `shifted_dispersion` | runners with starts `βᵢ`, equal to `0` for the slow ones: if every window of ratio `Q⁴` holds at most `M ≤ ⌊k/2⌋` speeds, there is a good time `0 < t < 2/(h+3)`, `h = k+1-2M`; `k ≥ 3` |
 | after Thm. 4.8 | `half_lap_majority` | common start, `k ≥ 3`: if `τ(v) ≥ 1/2`, more than `k/2` of the speeds lie in one window of ratio `(72(k+1)k²)⁴` |
+| after Thm. 4.8 | `geometric_growth` | for every `ε > 0` there are `C`, `K` such that `τ(v) < C/k` whenever `k ≥ K` and all consecutive ratios are at least `k^((8+ε)/k)` |
 | Prop. 4.9 | `half_sharp`, `tendsto_half_sharp` | for `k ≥ 5` and all `B`, `H`, `V` there are rational speeds and starts, with at most `m = ⌊(k+1)/2⌋+1` speeds in every window `[b, Bb]`, common start below `V`, and no good time in `[0, H]`; `m/k → 1/2` |
 | Prop. 4.11 | `exists_overrun`, `lt_iSup_tau_overrun`, `lt_iSup_tau_overrun_nat` | if `2+1/k < B < 2+3/k`, the supremum of Theorem 1.8 is larger than `B/(k+1)`, already over integer speeds |
 | Prop. 4.11 | `exists_overrun_pair`, `infinite_overruns` | there are infinitely many such `k`; `m` is then the first exponent beyond the range of Theorem 1.8 (`first_violation`) |
@@ -66,7 +91,20 @@ time and no earlier time is good. Runners are numbered from `0`.
 The manuscript gives the exact first arrival of Bonfioli's family only for `j = 1`; the formula for all
 `j` is an addition.
 
-The certificates differ from the manuscript in one respect. The coefficient of each power of `N` is
+The manuscript quotes `S₄ ≤ 31/45` from a separate computation that it does not reproduce. Here it is a
+theorem. Let `1 < a < b < c` be the speeds and suppose that the trains cover `[1, 31/9)`.
+
+- If `a > 6`, three gaps of the train of `a` lie in this range. A certificate with 46 inner nodes
+  (`cert4`) shows that the trains of `b` and `c` cannot cover all three. The checker (`Cover`) decides
+  linear inequalities with given integer multipliers and is proved sound in `not_covered_of_check`.
+- If `a ≤ 6`, the speeds have bounded ratios and a chain search (Definition 2.3) ends below `31/9`. The
+  search runs on matrices of fractions (`ChainSearch`) and is proved sound in
+  `exists_free_of_chainSearch`. It is run for `81/31 < a ≤ 6` and for `a ≤ 81/31`. In the second case a
+  short search with other margins first bounds `c/b`.
+
+The kernel evaluates both the certificate and the searches; no computation outside Lean is trusted.
+
+The certificates of Lemma 4.1 differ from the manuscript in one respect. The coefficient of each power of `N` is
 expanded in the Bernstein basis of its natural degree in `q` and `σ`, not of the uniform degree `ν = 6`
 or `8`. These coefficients are nonnegative too. `defect1_eq` and `defect2_eq` identify the polynomials
 with the finite sums, and `cert1A_eq`, …, `cert2C_eq` prove the expansions, so the generated
@@ -81,6 +119,13 @@ The proofs of the general theorems follow the manuscript, with these changes.
   weights that add up to `1`.
 - In Lemma 4.10 the product of the ratios of the visits `j, …, 2j-1` is shown to decrease in `j`. The
   manuscript contracts the gaps and uses convexity.
+- Lemma 2.1 is proved twice: `chain_le` for integer speeds, with inequalities between integers for
+  `decide`, and `chainEnd_value_le` for real speeds with `v₁ = 1`.
+- In Definition 2.3 the ratio bound `Λ` is rational, so that all matrices are rational.
+- Lemma 2.5 is proved for every open interval inside the union of the trains. The connected components
+  are then such intervals.
+- The consequence of Theorem 4.8 for geometric growth is derived from Corollary 1.6(ii), which gives the
+  same order.
 - The hypotheses `m ≥ 1` in Theorem 1.5 and `k ≥ 1/c` in Corollary 1.6(ii) are not needed. The upper
   bound of Theorem 1.8 does not need `k ≥ 3`.
 - Theorem 4.8 is proved with `βᵢ = 0` only for `vᵢ < Q`. The manuscript assumes it for `vᵢ < Q²`. The
@@ -94,12 +139,13 @@ manuscript, with the package definitions unfolded.
 ## What is not proved here
 
 - The upper bounds in Theorems 1.1 and 1.2 (`S₅ ≤ 95/66`, `S₆ ≤ 55/42`), that they are not attained, and
-  the bound of Theorem 1.3 for bounded ratio. These rest on the manuscript's finite searches. The
-  package therefore proves `S₅ ≥ 95/66` and `S₆ ≥ 55/42`, not equality, and not `S₅ > S₆ < S₇`.
-- The ranges of `v_k/v₁` and the profile `Φ` in Theorems 1.1 and 1.2.
-- The rows of the table in Section 6 other than `k = 9`.
-- Remarks and examples in the text, such as Remark 2.11, the fractions after Lemma 4.7 that rule out
-  three budgets, and the consequence of Theorem 4.8 for geometric growth.
+  the bound of Theorem 1.3 for bounded ratio. These rest on the manuscript's finite searches, which are
+  much larger than the ones for four speeds. The package therefore proves `S₅ ≥ 95/66` and
+  `S₆ ≥ 55/42`, not equality, and not `S₅ > S₆ < S₇`.
+- The ranges of `v_k/v₁` and the profile `Φ` in Theorems 1.1 and 1.2, and the propositions of Sections 3
+  and 5 that belong to these searches.
+- What the text cites from other papers or draws from these theorems, such as `τ(v) ≤ 223/168` for
+  `v₇ ≥ 28⁶v₁`.
 
 ## Check
 
@@ -113,4 +159,4 @@ lake env leanchecker Paper3RiffordArrival   # replays the declarations in the ke
 ```
 
 There is no `sorry`, `axiom` or `native_decide` in any file. The finite checks of chains use
-`decide +kernel`, which adds no axiom.
+`decide +kernel`, which adds no axiom, and so do the certificate and the searches for four speeds.

@@ -43,6 +43,11 @@ jobs:
           - native/formalizations/two-grids/lean
           - native/formalizations/window-forcing/lean
           - archive/legacy/poisson-gaps/lean
+          # Manuscript packages (no comparator.json).
+          - native/formalizations/paper1_fourier_certificates/lean
+          - native/formalizations/paper1_weighted_signs/lean
+          - native/formalizations/paper2_uniform_shift/lean
+          - native/formalizations/paper3_rifford_arrival/lean
           # Other merged packages.
           - archive/legacy/bounded-height/lean
           - archive/legacy/coprime-odd/lean

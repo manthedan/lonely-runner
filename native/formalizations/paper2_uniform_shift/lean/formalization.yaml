@@ -1,0 +1,190 @@
+version: v0.4
+project:
+  name: "Free-shift separation: baseline, explicit witnesses and the first unit window"
+  description: >-
+    The elementary part of the Paper 2 manuscript: the sharp sqrt(2) - 1
+    bound on the first unit window, the forest lemma and window inequality,
+    the baseline k Gamma(V) >= 1 and its strict form for k >= 3, lattice
+    reductions, and explicit witnesses including a_6 <= 48/35.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11J71, 11B25, 52C17]
+sources:
+  - title: "Uniform separation for runners with a free common shift"
+    type: manuscript
+    location: "Theorem 1.4 (ii), Lemma 2.2, Proposition 2.3, Theorem 1.2 (i), upper bound of Theorem 1.3"
+    id: ../../../../paper/uniform-free-shift-separation/manuscript.tex
+    relationship: formalizes
+    note: Coverage and omissions are listed in ../README.md.
+related_formalizations: []
+status:
+  scope: >-
+    A partial formalization. No exported result assumes an unproved statement.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Paper2.integral_weight
+      file: Paper2UniformShift/Window.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.tangency
+      file: Paper2UniformShift/Window.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.fibre_sum
+      file: Paper2UniformShift/Window.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.window_lower_bound
+      file: Paper2UniformShift/Window.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.window_exists
+      file: Paper2UniformShift/Window.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.window_attained
+      file: Paper2UniformShift/WindowSharp.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.window_sharp_even
+      file: Paper2UniformShift/WindowSharp.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.window_odd
+      file: Paper2UniformShift/WindowSharp.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.window_odd_tendsto
+      file: Paper2UniformShift/WindowSharp.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.forest_card
+      file: Paper2UniformShift/Forest.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.forest_lemma
+      file: Paper2UniformShift/Forest.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.joins_card_le
+      file: Paper2UniformShift/Joins.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.branch_formula
+      file: Paper2UniformShift/Branch.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.lintegral_joins_total
+      file: Paper2UniformShift/Equality.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.lintegral_win_total
+      file: Paper2UniformShift/Equality.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.ae_joins_eq
+      file: Paper2UniformShift/Equality.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.persist
+      file: Paper2UniformShift/Persist.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.behind
+      file: Paper2UniformShift/Geometry.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.not_covered
+      file: Paper2UniformShift/Geometry.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.one_le_card_mul_Gamma
+      file: Paper2UniformShift/Baseline.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.one_lt_card_mul_Gamma
+      file: Paper2UniformShift/Baseline.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.one_le_card_mul_GammaRank
+      file: Paper2UniformShift/Baseline.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.one_lt_card_mul_GammaRank
+      file: Paper2UniformShift/Baseline.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.Gamma_singleton
+      file: Paper2UniformShift/Baseline.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.one_le_aConst
+      file: Paper2UniformShift/Baseline.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.aConst_two
+      file: Paper2UniformShift/Baseline.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.aConst_le_rank
+      file: Paper2UniformShift/Baseline.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.isGLB_rank
+      file: Paper2UniformShift/Baseline.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.six_witness
+      file: Paper2UniformShift/Upper.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.six_upper
+      file: Paper2UniformShift/Upper.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.grid22_upper
+      file: Paper2UniformShift/Upper.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.grid23_upper
+      file: Paper2UniformShift/Upper.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.grid22
+      file: Paper2UniformShift/Upper.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.aConst_six
+      file: Paper2UniformShift/Baseline.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [claude-opus-5-6]
+      framework: Claude Code
+      tool_setup: Lean 4.37.0 and Mathlib v4.37.0.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The strict inequality k Gamma(V) > 1 for k >= 3 has a different proof
+    from the manuscript's. The baseline needs k >= 2. Not formalized: the
+    uniform margin of Theorem 1.1, Theorem 1.2 (ii) and the lower bound of
+    (iii) for n >= 3, the lower bound on a_6, and Theorem 1.4 (i).
+review:
+  status: self-assessed
+  notes: >-
+    CheckStatements.lean restates the main results with package definitions
+    unfolded. CheckAxioms.lean prints the axioms of each main result and
+    fails if any declaration of the library uses an axiom beyond the three
+    standard ones. There is no Challenge/Solution pair, so no Comparator
+    run. No line-by-line human review is recorded.
+alignment:
+  namespace: Paper2

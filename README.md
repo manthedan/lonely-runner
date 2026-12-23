@@ -15,7 +15,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 ```
 
 - [`STATE.md`](STATE.md) — Honest <=5-page state of the project (Lean checks, transitive dependency caveats, and literature baselines).
-- [`native/Lean-claims.md`](native/Lean-claims.md) & [`native/reproduce_all.py`](native/reproduce_all.py) — Full 21-package Lean verification map and single master reproducibility runner (`--fast`, `--manifests-only`, `--wave`, `--from-scratch`).
+- [`native/Lean-claims.md`](native/Lean-claims.md) & [`native/reproduce_all.py`](native/reproduce_all.py) — Full 25-package Lean verification map and single master reproducibility runner (`--fast`, `--manifests-only`, `--wave`, `--from-scratch`).
 - [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 179 folders through `wave65d/`.
 - [`native/PROTOCOL.md`](native/PROTOCOL.md) — Research workflow, review criteria and extended test instructions.
 - [`native/objects.yaml`](native/objects.yaml) — Canonical mathematical objects, new proto-definitions, and killer counterexamples (JSON-compatible YAML).
@@ -92,7 +92,7 @@ The graph includes 554 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assu
 
 ## Lean 4 verification
 
-Of 21 Lean packages, the root package, local Gain55 (both Lean 4.34) and OddCubes (Lean 4.37) have green CI runs. The other 18, including the seven in [native/formalizations](native/formalizations/), passed local checks on 22 December 2026 and are configured in [`lean-packages.yml`](.github/workflows/lean-packages.yml), which has not yet run on GitHub. For the ten claims in [STATE §8](STATE.md), Fable confirmed a GitHub CI build for Gain55 in [lonely-runner-formal](https://github.com/manthedan/lonely-runner-formal) ([Zenodo](https://doi.org/10.5281/zenodo.25406094)). Routine formalization remains paused.
+Of 25 Lean packages, the root package, local Gain55 (both Lean 4.34) and OddCubes (Lean 4.37) have green CI runs. The other 22, including the eleven in [native/formalizations](native/formalizations/) (four of them cover parts of the Paper 1–3 manuscripts), passed local checks on 22 or 23 December 2026 and are configured in [`lean-packages.yml`](.github/workflows/lean-packages.yml), which has not yet run on GitHub. For the ten claims in [STATE §8](STATE.md), Fable confirmed a GitHub CI build for Gain55 in [lonely-runner-formal](https://github.com/manthedan/lonely-runner-formal) ([Zenodo](https://doi.org/10.5281/zenodo.25406094)). Routine formalization remains paused.
 
 ### A two-percent gain in the Lonely Runner problem
 

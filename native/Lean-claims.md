@@ -1,6 +1,6 @@
 # Lean Verification Map & Explicit Inputs
 
-*Inventory based on `manthedan/lonely-runner` `main` @ `1a964885` (21 Lean 4 packages total: 9 covering the 10 `LEAN_VERIFIED` claim cards in [`native/claims.jsonl`](claims.jsonl), plus 12 additional merged packages). Inspired by `gbdl/ds-frontier`’s `Lean-equations.md` and explicit-input audit.*
+*Inventory based on `manthedan/lonely-runner` `main` @ `1a964885`, plus the four manuscript packages present at `00e736e` (25 Lean 4 packages total: 9 covering the 10 `LEAN_VERIFIED` claim cards in [`native/claims.jsonl`](claims.jsonl), plus 16 additional packages). Inspired by `gbdl/ds-frontier`’s `Lean-equations.md` and explicit-input audit.*
 
 **Lockstep invariant.** [`native/check_state_sync.py`](check_state_sync.py) verifies that the exact set of claim IDs in Table 1 equals `{c["id"] for c in claims if c["status"] == "LEAN_VERIFIED"}` and that linked package locations exist in the checkout or sparse index.
 
@@ -11,6 +11,8 @@
 - `CI-configured`: The package is in the matrix of [`lean-packages.yml`](../.github/workflows/lean-packages.yml) and passed the same script locally. **That workflow has not yet run on GitHub.** Change the label to `CI-built` only after a green run.
 
 **Local check.** On 22 December 2026 all 18 `CI-configured` packages passed [`scripts/verify_lean_package.py`](../scripts/verify_lean_package.py) on a copy of commit `1e86041` (Linux, Lean 4.37.0, Mathlib `b19a33db`, prebuilt Mathlib reused offline, missing modules built from source). The script runs `lake build`, then either the package's `verify.py` or the signature, axiom and metadata checks. Both paths replay the comparator targets in Nanoda. The root package and Gain55 (Lean 4.34.0, not installed locally) and OddCubes were not rebuilt locally. The five packages with the highest resident memory (`coprime-odd`, `coprime-thirds`, `even-cubes`, `interval-cubes`, `odd-normal-coverings`) also passed when limited to 4 cores and 14 GB without swap.
+
+On 23 December 2026 the four `Paper*` packages passed the same script on a copy of the `00e736e` sources with this metadata (`--skip-cache`, Mathlib `b19a33db` reused, package modules rebuilt from source, 4 cores, 14 GB without swap, PyYAML 6.0.3, jsonschema 4.25.1). For them the script checks the metadata schema, `CheckStatements.lean` and `CheckAxioms.lean`, then replays the `main_results` declarations in Nanoda. Peak resident memory was about 4 GB.
 
 ## 1. All 10 `LEAN_VERIFIED` Claims in `native/claims.jsonl`
 
@@ -31,7 +33,7 @@ None of the 10 `LEAN_VERIFIED` claims has any `depends_on` edge in [`native/clai
 
 ## 2. Additional Merged Lean 4 Packages on `main`
 
-These 12 Lean 4 packages are also present on `main` @ `1a964885` and are not tied to one of the 10 `LEAN_VERIFIED` cards in Table 1:
+These 16 Lean 4 packages are not tied to one of the 10 `LEAN_VERIFIED` cards in Table 1. Twelve were present on `main` @ `1a964885`; the four `Paper*` packages were added later:
 
 | Package | Exact Lean Path on `main` | Toolchain | Files / Lines | Check Files | Build / CI Evidence |
 | --- | --- | --- | ---: | --- | --- |
@@ -47,6 +49,12 @@ These 12 Lean 4 packages are also present on `main` @ `1a964885` and are not tie
 | `RankThree` | [`archive/legacy/rank-three/lean/`](../archive/legacy/rank-three/lean/) | `v4.37.0` | 117 / 9,653 | `CheckSignatures.lean`, `CheckAxioms.lean` | `CI-configured` (`lean-packages.yml`); local generic-check pass |
 | `TwoGroups` | [`archive/legacy/two-groups/lean/`](../archive/legacy/two-groups/lean/) | `v4.37.0` | 20 / 1,655 | `CheckStatements.lean`, `CheckSignatures.lean`, `CheckAxioms.lean` | `CI-configured` (`lean-packages.yml`); local `verify.py` pass |
 | `UniformCount` | [`archive/legacy/uniform-count/lean/`](../archive/legacy/uniform-count/lean/) | `v4.37.0` | 263 / 29,639 | `CheckStatements.lean`, `CheckSignatures.lean`, `CheckAxioms.lean` | `CI-configured` (`lean-packages.yml`); local generic-check pass |
+| `Paper1FourierCertificates` | [`native/formalizations/paper1_fourier_certificates/lean/`](formalizations/paper1_fourier_certificates/lean/) | `v4.37.0` | 15 / 2,922 | `CheckStatements.lean`, `CheckAxioms.lean` | `CI-configured` (`lean-packages.yml`); local generic-check pass (23 December) |
+| `Paper1WeightedSigns` | [`native/formalizations/paper1_weighted_signs/lean/`](formalizations/paper1_weighted_signs/lean/) | `v4.37.0` | 9 / 1,853 | `CheckStatements.lean`, `CheckAxioms.lean` | `CI-configured` (`lean-packages.yml`); local generic-check pass (23 December) |
+| `Paper2UniformShift` | [`native/formalizations/paper2_uniform_shift/lean/`](formalizations/paper2_uniform_shift/lean/) | `v4.37.0` | 16 / 3,070 | `CheckStatements.lean`, `CheckAxioms.lean` | `CI-configured` (`lean-packages.yml`); local generic-check pass (23 December) |
+| `Paper3RiffordArrival` | [`native/formalizations/paper3_rifford_arrival/lean/`](formalizations/paper3_rifford_arrival/lean/) | `v4.37.0` | 12 / 2,488 | `CheckStatements.lean`, `CheckAxioms.lean` | `CI-configured` (`lean-packages.yml`); local generic-check pass (23 December) |
+
+The four `Paper*` packages formalize finite or elementary parts of the manuscripts under [`paper/`](../paper), not their asymptotic theorems; each README lists what is left out: [Paper 1 certificates](formalizations/paper1_fourier_certificates/README.md), [Paper 1 weighted signs](formalizations/paper1_weighted_signs/README.md), [Paper 2](formalizations/paper2_uniform_shift/README.md), [Paper 3](formalizations/paper3_rifford_arrival/README.md). They have no `Challenge.lean`/`comparator.json` pair and so no Comparator run. They add no `LEAN_VERIFIED` claim card.
 
 ## 3. Verification Commands
 

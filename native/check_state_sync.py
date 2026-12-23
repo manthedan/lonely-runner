@@ -373,7 +373,7 @@ def _check_structure(repo_root, docs, lean_count, errors):
         "STATE.md": [(2, "Tier", 3, len(REQUIRED_TIERS)), (3, "#", 6, 8),
                      (4, "Source", 3, 8), (6, "Statement", 3, 4), (8, "Card", 4, lean_count)],
         "README.md": [(2, "Problem", 3, 17)],
-        "native/Lean-claims.md": [(1, "Claim ID", 7, lean_count), (2, "Package", 6, 12)],
+        "native/Lean-claims.md": [(1, "Claim ID", 7, lean_count), (2, "Package", 6, 16)],
     }
     for doc, headings in sections.items():
         lines = (docs[doc] or "").splitlines()
@@ -415,8 +415,8 @@ def _check_structure(repo_root, docs, lean_count, errors):
                     if toolchain is not None and toolchain.strip() != "leanprover/lean4:" + version:
                         errors.append(f"{doc}:{n}: wrong toolchain for {package}")
     lean = docs["native/Lean-claims.md"] or ""
-    if len(packages) != 21 or "21 Lean 4 packages total" not in lean or "21-package" not in (docs["README.md"] or ""):
-        errors.append("native/Lean-claims.md:1: expected 21 distinct Lean packages")
+    if len(packages) != 25 or "25 Lean 4 packages total" not in lean or "25-package" not in (docs["README.md"] or ""):
+        errors.append("native/Lean-claims.md:1: expected 25 distinct Lean packages")
     counts = re.findall(r"\b(\d+) `LEAN_VERIFIED`", lean)
     if (not counts or any(value != str(lean_count) for value in counts)
             or f"## 1. All {lean_count} `LEAN_VERIFIED`" not in lean):

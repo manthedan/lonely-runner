@@ -1,0 +1,152 @@
+version: v0.4
+project:
+  name: "Weighted sign inequality for squares, binomial weights and a six-coordinate cubature"
+  description: >-
+    Exact building blocks of Section 3 and Proposition 5.4 (ii) of the Paper
+    1 manuscript: the weighted sign inequality for squares and sums of
+    squares, the binomial kernel and its moments, and an explicit cubature
+    on the coordinate hyperplanes of the six-torus giving d*(6,r) >= 4.
+  authors: ["Daniel Dubats"]
+  responsible_maintainers: ["Daniel Dubats"]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.NT, math.CO, math.CA]
+  msc2020: [11J71, 42A05, 06E30]
+sources:
+  - title: "The Fourier degree of slab-avoiding tests on the torus and shifted lonely runners"
+    type: manuscript
+    location: "Theorem 1.2 (square case), equation (3.7), Lemmas 3.4 and 3.5, Propositions 2.2 and 5.4 (ii)"
+    id: ../../../../paper/fourier-degree-theta-m-over-log-m/manuscript.tex
+    relationship: formalizes
+    note: Coverage and omissions are listed in ../README.md.
+related_formalizations: []
+status:
+  scope: >-
+    A partial formalization. No exported result assumes an unproved statement.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Paper1Signs.sum_sq_mul_le
+      file: Paper1WeightedSigns/Cube.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.sq_le_influences
+      file: Paper1WeightedSigns/SquareCase.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.weighted_sq_le
+      file: Paper1WeightedSigns/SquareCase.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.weighted_sq_le_polynomial
+      file: Paper1WeightedSigns/SquareCase.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.weighted_sign_inequality_sq
+      file: Paper1WeightedSigns/SquareCase.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.weighted_sign_inequality_sos
+      file: Paper1WeightedSigns/SquareCase.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.weighted_sq_le_consecutive
+      file: Paper1WeightedSigns/SquareCase.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.consecutive_scales_counterexample
+      file: Paper1WeightedSigns/SquareCase.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.b_eq_fourier
+      file: Paper1WeightedSigns/Kernel.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.b_recursion
+      file: Paper1WeightedSigns/Kernel.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.b_at_zero
+      file: Paper1WeightedSigns/Kernel.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.hasProd_bbar
+      file: Paper1WeightedSigns/Kernel.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.b_pos
+      file: Paper1WeightedSigns/Kernel.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.b_log_drop'
+      file: Paper1WeightedSigns/Kernel.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.b_int
+      file: Paper1WeightedSigns/Moments.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.moment_matching
+      file: Paper1WeightedSigns/Moments.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.moment_matching_signs
+      file: Paper1WeightedSigns/Moments.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.lt_dStar_of_measure
+      file: Paper1WeightedSigns/Torus.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.free_moment
+      file: Paper1WeightedSigns/Quarter.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.quarterLaw_support
+      file: Paper1WeightedSigns/Quarter.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.quarterLaw_moment
+      file: Paper1WeightedSigns/Quarter.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.quarterLaw_integral
+      file: Paper1WeightedSigns/Quarter.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.four_le_dStar_six
+      file: Paper1WeightedSigns/Quarter.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.four_le_dStar_six_zero
+      file: Paper1WeightedSigns/Quarter.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [claude-opus-5-6]
+      framework: Claude Code
+      tool_setup: Lean 4.37.0 and Mathlib v4.37.0.
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    Theorem 1.2 is proved only for F a square or a sum of squares, by a
+    different argument. The constant 2D + 4J - 2 is for dyadic scales; for
+    consecutive scales it is shown to be false. Moment matching is stated to
+    one degree more than in the manuscript. Not formalized: general
+    nonnegative F, Lemmas 3.1, 3.2 and 3.6, Proposition 3.3, the explicit
+    constant in (3.8), Theorems 1.1 and 1.3 and Corollary 1.4.
+review:
+  status: self-assessed
+  notes: >-
+    CheckStatements.lean restates the main results with package definitions
+    unfolded. CheckAxioms.lean prints the axioms of each main result and
+    fails if any declaration of the library uses an axiom beyond the three
+    standard ones. There is no Challenge/Solution pair, so no Comparator
+    run. No line-by-line human review is recorded.
+alignment:
+  namespace: Paper1Signs

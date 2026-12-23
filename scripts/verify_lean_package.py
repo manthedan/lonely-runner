@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Build and check one standalone Lean package (a directory with comparator.json).
+"""Build and check one standalone Lean package.
 
 Usage: verify_lean_package.py PACKAGE_DIR SCHEMA_JSON [--skip-cache]
 
 SCHEMA_JSON is a local copy of the formalization.yaml v0.4 schema. A package
-with its own verify.py is checked by that file. Otherwise this script checks
-the metadata schema, statements, signatures and axiom lists, then replays the
-comparator targets in Nanoda. Stdlib-only apart from the generic schema check.
+with its own verify.py is checked by that file. A package with comparator.json
+has its metadata schema, statements, signatures and axiom lists checked, then
+its comparator targets replayed in Nanoda. A package without one has no
+Challenge/Solution pair: its targets are the main_results of formalization.yaml,
+which are checked for schema, statements and axioms and replayed from the
+library named in lakefile.toml. Stdlib-only apart from the metadata checks.
 """
 import argparse
 import json
@@ -52,11 +55,11 @@ def check_axioms(package, targets):
                f"Unexpected axioms for {name}: {match[1]}")
 
 
-def replay(package, targets):
+def replay(package, targets, module="Solution"):
     lake_dir = package / ".lake"
     export = lake_dir / "exports.jsonl"
     with export.open("wb") as dest:
-        run(package, "lake", "env", "leanexport", "Solution", "--", *targets, stdout=dest)
+        run(package, "lake", "env", "leanexport", module, "--", *targets, stdout=dest)
     config = lake_dir / "nanoda.json"
     config.write_text(json.dumps(dict(
         export_file_path=str(export), num_threads=4, stack_size_bytes=268435456,
@@ -64,6 +67,24 @@ def replay(package, targets):
         unpermitted_axiom_hard_error=True, print_success_message=True, pp_to_stdout=True,
     )))
     run(package, "lake", "env", "nanoda_bin", str(config))
+
+
+def check_without_comparator(package, schema):
+    import tomllib
+    import yaml
+
+    ensure(not (package / "Challenge.lean").exists(), "Challenge.lean without comparator.json")
+    check_schema(package, schema)
+    status = yaml.safe_load((package / "formalization.yaml").read_text())["status"]
+    results = status["main_results"]
+    targets = [r["declaration"] for r in results]
+    ensure(targets and len(set(targets)) == len(targets), "Duplicate or missing main result")
+    ensure(all(e["sorry_count"] == 0 and set(e["axioms"]) <= AXIOMS for e in [status, *results]),
+           "Metadata sorry count or axioms")
+    library = tomllib.loads((package / "lakefile.toml").read_text())["defaultTargets"][0]
+    run(package, "lake", "env", "lean", "CheckStatements.lean")
+    check_axioms(package, set(targets))
+    replay(package, targets, library)
 
 
 def main():
@@ -81,6 +102,10 @@ def main():
 
     if (package / "verify.py").is_file():
         run(package, sys.executable, "verify.py", str(schema))
+        return
+
+    if not (package / "comparator.json").is_file():
+        check_without_comparator(package, schema)
         return
 
     config = json.loads((package / "comparator.json").read_text())

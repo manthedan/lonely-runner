@@ -159,7 +159,7 @@ For six distinct offsets the global free-shift minimum is $`a_6=48/35`$, attaine
 
 ## 8. All ten Lean-verified claims
 
-"Static scan" means no `sorry`, `admit`, `axiom`, `native_decide` or `unsafe` outside the statement file, with a `CheckAxioms.lean`. **Only Gain55 has a build confirmed from CI.** The other nine live in eight packages that passed a local build, axiom check and Nanoda replay on 22 December 2026. [`lean-packages.yml`](.github/workflows/lean-packages.yml) now covers them but has not yet run on GitHub. Except for `THM_COPRIME_3Q`, they were not compared line by line with their card text. See [`native/Lean-claims.md`](native/Lean-claims.md) for the 21-package map. The same workflow covers 18 of the 21; the other three have their own.
+"Static scan" means no `sorry`, `admit`, `axiom`, `native_decide` or `unsafe` outside the statement file, with a `CheckAxioms.lean`. **Only Gain55 has a build confirmed from CI.** The other nine live in eight packages that passed a local build, axiom check and Nanoda replay on 22 December 2026. [`lean-packages.yml`](.github/workflows/lean-packages.yml) now covers them but has not yet run on GitHub. Except for `THM_COPRIME_3Q`, they were not compared line by line with their card text. See [`native/Lean-claims.md`](native/Lean-claims.md) for the 25-package map. The same workflow covers 22 of the 25; the other three have their own. Four of the 22 cover parts of the Paper 1–3 manuscripts and add no claim card.
 
 | Card | Statement | Location | Evidence |
 |---|---|---|---|

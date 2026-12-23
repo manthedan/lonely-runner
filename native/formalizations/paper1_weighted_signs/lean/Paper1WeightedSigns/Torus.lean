@@ -30,6 +30,23 @@ abbrev haar (m : ℕ) : Measure (UnitAddTorus (Fin m)) :=
 /-- The length `|n|₁ = ∑ |nᵢ|` of a frequency. -/
 def l1 {m : ℕ} (n : Fin m → ℤ) : ℕ := ∑ i, (n i).natAbs
 
+/-- The number `|supp n|` of nonzero entries of a frequency. -/
+def suppCard {ι : Type*} [Fintype ι] (n : ι → ℤ) : ℕ :=
+  (Finset.univ.filter fun i => n i ≠ 0).card
+
+theorem suppCard_le {ι : Type*} [Fintype ι] (n : ι → ℤ) : suppCard n ≤ ∑ i, (n i).natAbs := by
+  rw [suppCard, Finset.card_filter]
+  refine Finset.sum_le_sum fun i _ => ?_
+  split_ifs with h
+  · exact Int.natAbs_pos.mpr h
+  · exact Nat.zero_le _
+
+theorem suppCard_removeNth {k : ℕ} (i : Fin (k + 1)) (n : Fin (k + 1) → ℤ) :
+    suppCard n = (if n i ≠ 0 then 1 else 0) + suppCard (i.removeNth n) := by
+  simp only [suppCard, Finset.card_filter]
+  rw [Fin.sum_univ_succAbove _ i]
+  rfl
+
 /-- Complex linear combinations of the characters `e(n · x)` with `|n|₁ ≤ d`. -/
 def trigSpan (m d : ℕ) : Submodule ℂ (UnitAddTorus (Fin m) → ℂ) :=
   Submodule.span ℂ ((fun n : Fin m → ℤ => ⇑(mFourier n)) '' {n | l1 n ≤ d})

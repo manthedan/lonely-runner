@@ -118,9 +118,6 @@ def prob : Fin 3 → ℝ := ![2 / 3, 1 / 6, 1 / 6]
 def freePt (t : Fin 3) (π : Equiv.Perm (Fin 5)) (s : Fin 5 → Bool) : UnitAddTorus (Fin 5) :=
   fun j => pt (classes t (π j)) (s j)
 
-/-- The size `|supp n|` of the support of a frequency. -/
-def suppCard {m : ℕ} (n : Fin m → ℤ) : ℕ := (univ.filter fun i => n i ≠ 0).card
-
 /-- `γ_s = (-1)ˢ / C(5, s)`: equation (2.2) for `m = 6`. -/
 def gammaSix (s : ℕ) : ℝ := (-1) ^ s / (Nat.choose 5 s : ℝ)
 
@@ -190,12 +187,7 @@ theorem order_table (k : Fin 5 → Fin 3) (hk : ∑ j, (k j).val ≤ 3) :
 theorem l1_le {m : ℕ} (n : Fin m → ℤ) (i : Fin m) : (n i).natAbs ≤ l1 n :=
   Finset.single_le_sum (f := fun i => (n i).natAbs) (fun _ _ => Nat.zero_le _) (mem_univ i)
 
-theorem suppCard_le_l1 {m : ℕ} (n : Fin m → ℤ) : suppCard n ≤ l1 n := by
-  rw [suppCard, Finset.card_filter]
-  refine Finset.sum_le_sum fun i _ => ?_
-  split_ifs with h
-  · exact Int.natAbs_pos.mpr h
-  · exact Nat.zero_le _
+theorem suppCard_le_l1 {m : ℕ} (n : Fin m → ℤ) : suppCard n ≤ l1 n := suppCard_le n
 
 /-- Equation (2.5) for `m = 6`, `d = 3`: the five free entries have moments `γ_{|supp n|}`. -/
 theorem free_moment (n : Fin 5 → ℤ) (hl : l1 n ≤ 3) :
@@ -245,11 +237,6 @@ theorem char_insertNth (i : Fin 6) (n : Fin 6 → ℤ) (y : UnitAddTorus (Fin 5)
     ∏ j, AddCircle.fourier (n (i.succAbove j)) (y j)
   rw [Fin.prod_univ_succAbove _ i]
   simp
-
-theorem suppCard_removeNth (i : Fin 6) (n : Fin 6 → ℤ) :
-    suppCard n = (if n i ≠ 0 then 1 else 0) + suppCard (i.removeNth n) := by
-  rw [suppCard, suppCard, Finset.card_filter, Finset.card_filter]
-  exact Fin.sum_univ_succAbove (fun j => if n j ≠ 0 then 1 else 0) i
 
 theorem l1_removeNth (i : Fin 6) (n : Fin 6 → ℤ) : l1 (i.removeNth n) ≤ l1 n := by
   rw [l1, l1, Fin.sum_univ_succAbove _ i]

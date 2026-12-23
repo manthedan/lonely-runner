@@ -1,6 +1,6 @@
-# Paper 1: the weighted sign inequality and the six-coordinate cubature
+# Paper 1: the weighted sign inequality and the lower bound `d*(m, r) ≥ c₀ m / log m`
 
-Lean 4 package for Theorem 1.2, all lemmas of Section 3, and Proposition 5.4 (ii) of
+Lean 4 package for Theorem 1.1 (i) and (iii), Theorem 1.2, Sections 3 and 4, and Proposition 5.4 (ii) of
 [`manuscript.tex`](../../../paper/fourier-degree-theta-m-over-log-m/manuscript.tex).
 Sources are in [`lean/`](lean). Toolchain `leanprover/lean4:v4.37.0`, Mathlib `v4.37.0`
 (`b19a33db`), as in the sibling package
@@ -10,6 +10,54 @@ Sources are in [`lean/`](lean). Toolchain `leanprover/lean4:v4.37.0`, Mathlib `v
 
 All names are in the namespace `Paper1Signs`. The cube is `(Σ j, Fin (n j)) → ℤˣ`: group `j` has `n j`
 signs, `S n j` is their sum, and `𝔼 σ` is the uniform average.
+
+### The lower bound for all radii (`LowerBound.lean`)
+
+| Manuscript | Lean | Statement |
+|---|---|---|
+| Thm. 1.1 (i) | `dStar_lower_bound` | `d*(m, r) ≥ c₀ m / log m` with `c₀ = 10⁻¹⁸`, for every `m ≥ 2` and all radii `r ≥ 0` |
+| Thm. 1.1 (i) | `dStar_lower_bound_floor`, `degree_gt_of_isTest` | `d*(m, r) ≥ ⌊c₀ m / log m⌋ + 1`; every test has degree `> c₀ m / log m` |
+| Thm. 1.1 (iii) | `hyperplane_cubature`, `hyperplane_cubature_finite` | for `1 ≤ d ≤ c₀ m / log m`, a probability measure on `⋃ᵢ {xᵢ = 0}` whose Fourier coefficients with `0 < \|n\|₁ ≤ d` vanish; it can be taken finitely supported |
+| Prop. 2.2, (a) ⇒ (c) | `integral_nonpos_of_positivity` | if `Λ_m ≥ 0` on nonnegative polynomials of degree `≤ d < m`, no test of degree `≤ d` exists |
+| Prop. 2.2, (c) ⇒ (b) | `exists_cubature` | if `d*(m, 0) > d`, the cubature exists; for any `m` and `d` |
+| Section 4.5 | `degree_mul_scales_le` | `d ≤ c₀ m / log m` implies `d < m` and `d L ≤ 5 c₀ m` |
+
+The constant is what the proof gives. The bound says more than `d* ≥ 1` only when `m / log m ≥ 10¹⁸`,
+that is for `m` above about `4.5 · 10¹⁹`.
+
+`exists_cubature` separates `0` from the convex hull of the points `(e(n · x))_{0 < |n|₁ ≤ d}`, `x` on the
+hyperplanes, by Hahn–Banach. The hull is compact by Carathéodory's theorem (`isCompact_convexHull`).
+Theorem 1.1 (i) does not use it: the slices of a test and the identity `(m - s) γ_s + s γ_{s-1} = 0` give
+(a) ⇒ (c) directly.
+
+### Section 4: from the sign inequality to positivity
+
+`J = 2ᵃ` is the least power of two with `J ≥ d`, `L = a + 1`, `κ = √(m d L)`. The scale `j ∈ {1, 2, …, J}` of the
+manuscript is `2ʲ` with `j : Fin (a + 1)` in Lean.
+
+| Manuscript | Lean | Statement |
+|---|---|---|
+| Lemma 4.1 | `sum_ec_mul_dyK`, `sum_mul_gker`, `sum_ec_mul_gker`, `sum_abs_gker_grid`, `sum_abs_gker_le` | `K_J` reproduces degree `≤ J`; `∑ⱼ j g_j = K_J - 1`; `g_j` has no frequency below `j/2`; `∫\|g_j\| ≤ 18/j`; `∑ⱼ \|g_j\| ≤ C₁ = 49` |
+| Lemma 4.2 | `sign_tilt`, `randomization`, `GridTrig.weight_le`, `tilt_bound` | the conditional sign expansion, Theorem 1.2 applied to it, the weighted degree `≤ 2d`, and (4.7) with `C₂² = 44316000` |
+| Lemma 4.3 | `GridTrig.reproduce`, `tilt_bound_bootstrap` | the bootstrap `∑ᵢ max fᵢ ≤ (4 + C₂²) m Z` and the bound `C₃ Z κ`, `C₃² = 44316000 · 44316004` |
+| Lemma 4.4 | `natDegree_genPoly_le`, `gen_eq_psi`, `gen_bounds` | degree `≤ 2d` of `𝒢_f((z_j cos jθ)_j)` in `cos θ`; `𝒢_f((-jt)_j) = Ψ_f(t)`; `\|log 𝒢_f(z)/𝒢_f(0)\| ≤ C₃ t κ` for `\|z_j\| ≤ min(η, jt)`, as two inequalities |
+| Lemma 4.5 | `growth` | `\|Q(cosh u)\| ≤ e^{Du} max_{[-1,1]} \|Q\|` for `deg Q ≤ D` |
+| Lemma 4.6 | `abs_psi_le`, `le_psi`, `abs_eval_le_pow` | (4.12) to (4.14) with `C₄ = 44316202`; the first uses `z_j = -jt / cosh(ju)`, `u = 100 t` |
+| Lemma 2.1 | `integral_beta`, `gam_eq_integral`, `sum_gam_eq_integral`, `gam_averaging` | the Beta moments, `Λ_m(f) = m ∫₀^∞ Ψ_f(t) (1+t)^{-m-1} dt`, and (2.4) |
+| Prop. 4.7 | `two_fifths_le`, `supportFunctional_ge` | the regions of integration; `Λ_m(f) ≥ (2/5) ∫ f` for `f ≥ 0` of degree `≤ d` if `d L ≤ δ m`, `δ = 5 · 10⁻¹⁸` |
+
+The proof follows the manuscript with these changes.
+
+- **Integrals over `𝕋^(m-1)` in Sections 4.1 to 4.3 are averages over the grid `{0, 1/N, …, (N-1)/N}^(m-1)`,
+  `N = 8J`.** The characters that occur have entries smaller than `N`, so orthogonality is exact there.
+  `GridTrig d T c f` says that `f` is the restriction to the grid of `∑_{n ∈ T} c_n e(n · x)` with
+  `|n|₁ ≤ d`. Lemmas 4.1 to 4.4 are stated for the grid. Lemma 2.1, Proposition 4.7 and everything in
+  `LowerBound.lean` are about the torus with Haar measure.
+- In Lemma 4.2 the coefficients `α_{ij}` are absorbed into the increments instead of being reduced to `±1` by
+  convexity.
+- Lemma 4.5 is stated for polynomials in `cos θ`, which is all that Lemma 4.6 needs, and follows from the
+  extremality of the Chebyshev polynomials in Mathlib instead of the maximum principle.
+- `η = 1/100` instead of `1/(4 C₁)`, so the densities in Lemma 4.4 are at least `51/100`; Lemma 4.3 needs `1/2`.
 
 ### The weighted sign inequality for every `F ≥ 0` (`SignInequality.lean`)
 
@@ -125,8 +173,11 @@ recurrence `(6 - s) γ_s + s γ_{s-1} = 0` as in the manuscript.
 
 ## What is not proved here
 
-- The two remarks after the proof of Theorem 1.2 (sharpness, one scale at a time).
-- Theorems 1.1 and 1.3, and Corollary 1.4.
+- Theorem 1.1 (ii), the upper bound `(1 + ε) m / log m`, and with it `d*(m, r) = Θ(m / log m)`.
+- Theorem 1.3 and Corollary 1.4.
+- Proposition 2.2, (b) ⇒ (a), and Proposition 2.3.
+- The remarks: sharpness of Theorem 1.2, one scale at a time, and the cubature that dominates `2/5` of the
+  Haar measures of the hyperplanes.
 
 ## Check
 

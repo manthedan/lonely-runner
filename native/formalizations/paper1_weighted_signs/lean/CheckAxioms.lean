@@ -42,6 +42,40 @@ import Lean.Util.CollectAxioms
 #print axioms Paper1Signs.quarterLaw_integral
 #print axioms Paper1Signs.four_le_dStar_six
 #print axioms Paper1Signs.four_le_dStar_six_zero
+#print axioms Paper1Signs.sum_mul_gker
+#print axioms Paper1Signs.sum_abs_gker_le
+#print axioms Paper1Signs.sum_ec_mul_dyK
+#print axioms Paper1Signs.sum_ec_mul_gker
+#print axioms Paper1Signs.sum_abs_gker_grid
+#print axioms Paper1Signs.sign_tilt
+#print axioms Paper1Signs.randomization
+#print axioms Paper1Signs.GridTrig.weight_le
+#print axioms Paper1Signs.GridTrig.reproduce
+#print axioms Paper1Signs.tilt_bound
+#print axioms Paper1Signs.tilt_bound_bootstrap
+#print axioms Paper1Signs.growth
+#print axioms Paper1Signs.natDegree_genPoly_le
+#print axioms Paper1Signs.gen_eq_psi
+#print axioms Paper1Signs.gen_bounds
+#print axioms Paper1Signs.abs_psi_le
+#print axioms Paper1Signs.le_psi
+#print axioms Paper1Signs.abs_eval_le_pow
+#print axioms Paper1Signs.integral_beta
+#print axioms Paper1Signs.two_fifths_le
+#print axioms Paper1Signs.gam_averaging
+#print axioms Paper1Signs.gam_eq_integral
+#print axioms Paper1Signs.supportFunctional_im
+#print axioms Paper1Signs.supportFunctional_ge
+#print axioms Paper1Signs.integral_nonpos_of_positivity
+#print axioms Paper1Signs.exists_cubature
+#print axioms Paper1Signs.isCompact_convexHull
+#print axioms Paper1Signs.degree_mul_scales_le
+#print axioms Paper1Signs.succ_le_dStar
+#print axioms Paper1Signs.dStar_lower_bound_floor
+#print axioms Paper1Signs.dStar_lower_bound
+#print axioms Paper1Signs.degree_gt_of_isTest
+#print axioms Paper1Signs.hyperplane_cubature_finite
+#print axioms Paper1Signs.hyperplane_cubature
 
 /-! Fail unless every declaration of the library uses only the three standard axioms. This file is
 not a `module`, so that the private declarations are inspected too. -/

@@ -1,11 +1,13 @@
 version: v0.4
 project:
-  name: "Weighted sign inequality for squares, binomial weights and a six-coordinate cubature"
+  name: "Weighted sign inequality and the m / log m lower bound for slab-avoiding tests"
   description: >-
-    Exact building blocks of Section 3 and Proposition 5.4 (ii) of the Paper
-    1 manuscript: the weighted sign inequality for squares and sums of
-    squares, the binomial kernel and its moments, and an explicit cubature
-    on the coordinate hyperplanes of the six-torus giving d*(6,r) >= 4.
+    Sections 3 and 4 of the Paper 1 manuscript: the weighted sign inequality
+    (Theorem 1.2) for every nonnegative function on the cube, the lower
+    bound d*(m,r) >= c0 m / log m of Theorem 1.1 (i) with c0 = 10^-18 for
+    all m >= 2 and all radii r >= 0, and the positive cubature on the
+    coordinate hyperplanes of Theorem 1.1 (iii). Also an explicit cubature
+    on the six-torus giving d*(6,r) >= 4 (Proposition 5.4 (ii)).
   authors: ["Daniel Dubats"]
   responsible_maintainers: ["Daniel Dubats"]
   license: MIT
@@ -17,7 +19,7 @@ classification:
 sources:
   - title: "The Fourier degree of slab-avoiding tests on the torus and shifted lonely runners"
     type: manuscript
-    location: "Theorem 1.2 (square case), equation (3.7), Lemmas 3.4 and 3.5, Propositions 2.2 and 5.4 (ii)"
+    location: "Theorems 1.1 (i), 1.1 (iii) and 1.2, Lemma 2.1, Proposition 2.2 without (b) => (a), Sections 3 and 4, Proposition 5.4 (ii)"
     id: ../../../../paper/fourier-degree-theta-m-over-log-m/manuscript.tex
     relationship: formalizes
     note: Coverage and omissions are listed in ../README.md.
@@ -97,6 +99,70 @@ status:
       file: Paper1WeightedSigns/Moments.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.log_drop
+      file: Paper1WeightedSigns/Circle.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.tendsto_divided_poisson
+      file: Paper1WeightedSigns/Circle.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.integral_sin_sq_div
+      file: Paper1WeightedSigns/Circle.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.integral_log_cos_div
+      file: Paper1WeightedSigns/Circle.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.dilation
+      file: Paper1WeightedSigns/Dilation.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.dilation_proposition
+      file: Paper1WeightedSigns/Dilation.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.abs_b_le_moment
+      file: Paper1WeightedSigns/Decay.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.pattern_conditional
+      file: Paper1WeightedSigns/Pattern.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.patternPoly_pos
+      file: Paper1WeightedSigns/Pattern.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.patternPoly_tail
+      file: Paper1WeightedSigns/Pattern.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.patternPoly_truncated
+      file: Paper1WeightedSigns/Pattern.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.weightedTotalDegree_interp_le
+      file: Paper1WeightedSigns/SignInequality.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.integral_density_interp
+      file: Paper1WeightedSigns/SignInequality.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.weighted_sign_inequality_explicit
+      file: Paper1WeightedSigns/SignInequality.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.weighted_sign_inequality
+      file: Paper1WeightedSigns/SignInequality.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.weighted_sign_inequality_polynomial
+      file: Paper1WeightedSigns/SignInequality.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
     - declaration: Paper1Signs.lt_dStar_of_measure
       file: Paper1WeightedSigns/Torus.lean
       sorry_count: 0
@@ -125,6 +191,142 @@ status:
       file: Paper1WeightedSigns/Quarter.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.sum_mul_gker
+      file: Paper1WeightedSigns/DyadicKernels.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.sum_abs_gker_le
+      file: Paper1WeightedSigns/DyadicKernels.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.sum_ec_mul_dyK
+      file: Paper1WeightedSigns/DyadicKernels.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.sum_ec_mul_gker
+      file: Paper1WeightedSigns/DyadicKernels.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.sum_abs_gker_grid
+      file: Paper1WeightedSigns/DyadicKernels.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.sign_tilt
+      file: Paper1WeightedSigns/SignTilts.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.randomization
+      file: Paper1WeightedSigns/SignTilts.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.GridTrig.weight_le
+      file: Paper1WeightedSigns/ProductDensity.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.GridTrig.reproduce
+      file: Paper1WeightedSigns/ProductDensity.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.tilt_bound
+      file: Paper1WeightedSigns/ProductDensity.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.tilt_bound_bootstrap
+      file: Paper1WeightedSigns/ProductDensity.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.growth
+      file: Paper1WeightedSigns/Continuation.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.natDegree_genPoly_le
+      file: Paper1WeightedSigns/Continuation.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.gen_eq_psi
+      file: Paper1WeightedSigns/Continuation.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.gen_bounds
+      file: Paper1WeightedSigns/Continuation.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.abs_psi_le
+      file: Paper1WeightedSigns/Continuation.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.le_psi
+      file: Paper1WeightedSigns/Continuation.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.abs_eval_le_pow
+      file: Paper1WeightedSigns/Continuation.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.integral_beta
+      file: Paper1WeightedSigns/BetaIntegral.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.two_fifths_le
+      file: Paper1WeightedSigns/BetaIntegral.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.gam_averaging
+      file: Paper1WeightedSigns/SupportFunctional.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.gam_eq_integral
+      file: Paper1WeightedSigns/SupportFunctional.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.supportFunctional_im
+      file: Paper1WeightedSigns/SupportFunctional.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.supportFunctional_ge
+      file: Paper1WeightedSigns/SupportFunctional.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.integral_nonpos_of_positivity
+      file: Paper1WeightedSigns/LowerBound.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.exists_cubature
+      file: Paper1WeightedSigns/LowerBound.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.isCompact_convexHull
+      file: Paper1WeightedSigns/LowerBound.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.degree_mul_scales_le
+      file: Paper1WeightedSigns/LowerBound.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.succ_le_dStar
+      file: Paper1WeightedSigns/LowerBound.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.dStar_lower_bound_floor
+      file: Paper1WeightedSigns/LowerBound.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.dStar_lower_bound
+      file: Paper1WeightedSigns/LowerBound.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.degree_gt_of_isTest
+      file: Paper1WeightedSigns/LowerBound.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.hyperplane_cubature_finite
+      file: Paper1WeightedSigns/LowerBound.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1Signs.hyperplane_cubature
+      file: Paper1WeightedSigns/LowerBound.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
 automation:
   methods:
     - method: agent
@@ -134,12 +336,18 @@ automation:
   spend_usd: not tracked
 fidelity:
   divergences: >-
-    Theorem 1.2 is proved only for F a square or a sum of squares, by a
-    different argument. The constant 2D + 4J - 2 is for dyadic scales; for
-    consecutive scales it is shown to be false. Moment matching is stated to
-    one degree more than in the manuscript. Not formalized: general
-    nonnegative F, Lemmas 3.1, 3.2 and 3.6, Proposition 3.3, the explicit
-    constant in (3.8), Theorems 1.1 and 1.3 and Corollary 1.4.
+    Theorem 1.1 (i) and (iii) are proved with the explicit constant
+    c0 = 10^-18, where the manuscript has an unspecified absolute constant;
+    radii are any r >= 0, not only r < 1/2. In Section 4 integrals over the
+    torus are replaced by averages over a finite grid on which they are
+    exact, Lemma 4.5 is proved from the extremality of Chebyshev polynomials
+    instead of the maximum principle, and eta = 1/100, C1 = 49. Proposition
+    2.2 is proved as (a) => (c) and (b) <=> (c); (b) => (a) is omitted.
+    Theorem 1.2 keeps the small groups that the manuscript averages out. The
+    constant 2D + 4J - 2 for squares is for dyadic scales; for consecutive
+    scales it is shown to be false. Moment matching is stated to one degree
+    more than in the manuscript. Not formalized: Theorem 1.1 (ii), Theorem
+    1.3, Corollary 1.4, Proposition 2.3, and the remarks.
 review:
   status: self-assessed
   notes: >-

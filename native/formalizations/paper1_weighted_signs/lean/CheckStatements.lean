@@ -46,6 +46,63 @@ example (a : ℕ) (n : Fin (a + 1) → ℕ) (D : ℕ) (p : MvPolynomial (Σ j, F
       2 ^ 17 * (D + 2 ^ a) * 𝔼 σ : (Σ j, Fin (n j)) → ℤˣ, p.eval (fun x => ε σ x) :=
   weighted_sign_inequality_polynomial a n D p hp hnn
 
+/-! ### The lower bound for all radii (Theorem 1.1 (i) and (iii)), with `c₀ = 10⁻¹⁸` -/
+
+-- Theorem 1.1 (i): for all `m ≥ 2` and `r ≥ 0`, a trigonometric polynomial of degree at most `d` with
+-- positive mean that is nonpositive on every slab `‖xᵢ‖ ≤ rᵢ` has `d > c₀ m / log m`.
+example (m : ℕ) (hm : 2 ≤ m) (r : Fin m → ℝ) (hr : ∀ i, 0 ≤ r i) (d : ℕ)
+    (P : UnitAddTorus (Fin m) → ℝ)
+    (hP : (fun x => (P x : ℂ)) ∈ Submodule.span ℂ
+      ((fun n : Fin m → ℤ => ⇑(mFourier n)) '' {n | ∑ i, (n i).natAbs ≤ d}))
+    (hmean : 0 < ∫ x, P x ∂(μ m)) (hneg : ∀ x, (∃ i, ‖x i‖ ≤ r i) → P x ≤ 0) :
+    1 / 10 ^ 18 * m / Real.log m < d :=
+  degree_gt_of_isTest hm hr hP ⟨hmean, hneg⟩
+
+-- The same for `d*(m, r)`, the infimum of the degrees of such polynomials in `[0, ∞]`.
+-- `IsTest r P` is the pair of conditions `hmean` and `hneg` of the preceding statement.
+example (m : ℕ) (hm : 2 ≤ m) (r : Fin m → ℝ) (hr : ∀ i, 0 ≤ r i) :
+    ENNReal.ofReal (1 / 10 ^ 18 * m / Real.log m) ≤
+      ((⨅ (d : ℕ) (_ : ∃ P : UnitAddTorus (Fin m) → ℝ,
+        (fun x => (P x : ℂ)) ∈ Submodule.span ℂ
+          ((fun n : Fin m → ℤ => ⇑(mFourier n)) '' {n | ∑ i, (n i).natAbs ≤ d}) ∧ IsTest r P),
+        (d : ℕ∞) : ℕ∞) : ENNReal) :=
+  dStar_lower_bound hm hr
+
+-- Theorem 1.1 (iii).
+example (m : ℕ) (hm : 2 ≤ m) (d : ℕ) (hd : 1 ≤ d) (h : (d : ℝ) ≤ 1 / 10 ^ 18 * m / Real.log m) :
+    ∃ ν : Measure (UnitAddTorus (Fin m)), IsProbabilityMeasure ν ∧ ν {x | ∃ i, x i = 0} = 1 ∧
+      ∀ n : Fin m → ℤ, n ≠ 0 → ∑ i, (n i).natAbs ≤ d → ∫ x, mFourier n x ∂ν = 0 :=
+  hyperplane_cubature hm hd h
+
+-- Proposition 2.2, (c) ⇒ (b): if every polynomial of degree at most `d` that is nonpositive on the
+-- hyperplanes has nonpositive mean, there is a finite positive cubature formula on them.
+example (m d : ℕ) (h : ∀ P : UnitAddTorus (Fin m) → ℝ,
+      (fun x => (P x : ℂ)) ∈ Submodule.span ℂ
+        ((fun n : Fin m → ℤ => ⇑(mFourier n)) '' {n | ∑ i, (n i).natAbs ≤ d}) →
+      (∀ x, (∃ i, x i = 0) → P x ≤ 0) → ∫ x, P x ∂(μ m) ≤ 0) :
+    ∃ (N : ℕ) (x : Fin N → UnitAddTorus (Fin m)) (w : Fin N → ℝ), (∀ i, 0 < w i) ∧
+      ∑ i, w i = 1 ∧ (∀ i, ∃ j, x i j = 0) ∧
+      ∀ n : Fin m → ℤ, n ≠ 0 → ∑ j, (n j).natAbs ≤ d →
+        ∑ i, (w i : ℂ) * mFourier n (x i) = 0 :=
+  exists_cubature <| succ_le_dStar_iff.mpr fun ⟨P, hP, ht⟩ =>
+    absurd ht.mean_pos <| not_lt.mpr <| h P hP fun x ⟨i, hi⟩ => ht.nonpos x ⟨i, by simp [hi]⟩
+
+/-! ### Quantitative positivity of the support functional (Proposition 4.7) -/
+
+-- `k = m - 1`, `δ = 5 · 10⁻¹⁸`, and `Nat.clog 2 d + 1 = 1 + log₂ J` for the least power of two `J ≥ d`.
+-- The left side of the conclusion is `(2/5) ∫ f`, the right side is
+-- `Λ_m(f) = ∑ₙ f̂(n) (-1)^s / C(m - 1, s)` with `s = |supp n|`.
+example (k d : ℕ) (hd : 1 ≤ d) (hdL : (d : ℝ) * (Nat.clog 2 d + 1) ≤ 5 / 10 ^ 18 * (k + 1))
+    (f : UnitAddTorus (Fin k) → ℝ)
+    (hf : (fun x => (f x : ℂ)) ∈ Submodule.span ℂ
+      ((fun n : Fin k → ℤ => ⇑(mFourier n)) '' {n | ∑ i, (n i).natAbs ≤ d}))
+    (hnn : ∀ x, 0 ≤ f x) :
+    2 / 5 * ∫ x, f x ∂(μ k) ≤
+      (∑' n : Fin k → ℤ, (∫ x, mFourier (-n) x * (f x : ℂ) ∂(μ k)) *
+        (((-1) ^ (Finset.univ.filter fun i => n i ≠ 0).card /
+          (k.choose (Finset.univ.filter fun i => n i ≠ 0).card : ℝ) : ℝ) : ℂ)).re :=
+  supportFunctional_ge hd hdL hf hnn
+
 /-! ### Two facts on the circle (Lemmas 3.1 and 3.2) -/
 
 -- Lemma 3.1.

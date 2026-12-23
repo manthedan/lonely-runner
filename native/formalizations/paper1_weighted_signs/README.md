@@ -1,6 +1,6 @@
-# Paper 1: weighted sign inequality for squares, binomial weights, and the six-coordinate cubature
+# Paper 1: the weighted sign inequality and the six-coordinate cubature
 
-Lean 4 package for the exact building blocks of Section 3 and Proposition 5.4 (ii) of
+Lean 4 package for Theorem 1.2, all lemmas of Section 3, and Proposition 5.4 (ii) of
 [`manuscript.tex`](../../../paper/fourier-degree-theta-m-over-log-m/manuscript.tex).
 Sources are in [`lean/`](lean). Toolchain `leanprover/lean4:v4.37.0`, Mathlib `v4.37.0`
 (`b19a33db`), as in the sibling package
@@ -10,6 +10,60 @@ Sources are in [`lean/`](lean). Toolchain `leanprover/lean4:v4.37.0`, Mathlib `v
 
 All names are in the namespace `Paper1Signs`. The cube is `(Σ j, Fin (n j)) → ℤˣ`: group `j` has `n j`
 signs, `S n j` is their sum, and `𝔼 σ` is the uniform average.
+
+### The weighted sign inequality for every `F ≥ 0` (`SignInequality.lean`)
+
+| Manuscript | Lean | Statement |
+|---|---|---|
+| Thm. 1.2 | `weighted_sign_inequality` | scales `1, 2, 4, …, J = 2ᵃ`, any `F ≥ 0` on the cube with `wdeg F ≤ Δ`, `Δ` real: `E[F ∑ⱼ j Sⱼ²/nⱼ] ≤ 2^17 (Δ + J) E[F]` |
+| Thm. 1.2 | `weighted_sign_inequality_explicit` | the same with `4102 Δ + 8208 J`, the constants that the proof gives |
+| Thm. 1.2 | `weighted_sign_inequality_polynomial` | the same for a polynomial in the signs that is nonnegative on the cube |
+| Step 2, (3.11) | `interp`, `weightedTotalDegree_interp_le` | the interpolating polynomial `G` has weighted degree at most that of `F` |
+| Step 3 | `integral_density_interp`, `prod_mass_near_one`, `second_moment_ge` | the integrals of `Gb` and `xⱼ² Gb` over the box, and the bounds behind (3.12) |
+
+`WeightedDegLE n w r F` says that every nonzero multilinear coefficient of `F` belongs to a monomial
+`∏_{(j,i) ∈ I} σ_{j,i}` with `∑_{(j,i) ∈ I} wⱼ ≤ r`. Terms with `nⱼ = 0` are `0` in Lean, as in the sum over
+`h_j > 0`. The proof follows the manuscript with these changes.
+
+- The manuscript first removes the groups with `nⱼ < 1 + log₂(J/j)` by averaging. Here they stay in and
+  are interpolated with `Nⱼ = 1024 Hⱼ`, `Hⱼ = max(nⱼ, 1 + log₂(J/j))`. Lemma 3.6 is therefore proved for
+  `N = 1024 H` with any `H ≥ max(h, 1)`; `H = h` is the manuscript's statement.
+- The degree of `G` is bounded by summing out the signs outside `I` one at a time
+  (`fallPair_add`, `natDegree_sum_char_le`), not by comparing polynomials on a grid.
+- `b_log_drop` has `N + 1` where (3.4) has `2N`, which gives the smaller constants.
+
+### Two facts on the circle (`Circle.lean`)
+
+| Manuscript | Lean | Statement |
+|---|---|---|
+| Lemma 3.1 | `log_drop` | `ρ(θ) = ∑_{\|l\| ≤ D} c_l e^{ilθ}` even and positive: `∫ (log ρ(0) - log ρ(θ))/(1 - cos θ) dν ≤ D`, with absolute convergence |
+| | `log_drop_polynomial` | the same for `ρ(θ) = P(cos θ)`, `P > 0` on `[-1, 1]`, with `deg P` on the right |
+| Lemma 3.1, proof | `tendsto_divided_poisson` | `∫ f(θ) (1 + y)/(1 - 2y cos θ + y²) dθ → ∫ f(θ)/(1 - cos θ) dθ` as `y ↑ 1` if the limit integral converges absolutely |
+| Lemma 3.2 | `integral_sin_sq_div` | `∫ sin²(jθ)/(1 - cos θ) dν = j` |
+| Lemma 3.2 | `integral_log_cos_div`, `intervalIntegrable_log_cos` | `∫ -log\|cos jθ\|/(1 - cos θ) dν = j` for `j ≥ 1`, with absolute convergence |
+
+`dν = dθ/2π` on `[-π, π]`. `log_drop` is proved by factoring `P` over `ℂ` and bounding the contribution
+of each root by a power series. `tendsto_divided_poisson` is a separate theorem and `log_drop` does not
+use it.
+
+### Simultaneous dilation (`Dilation.lean`)
+
+| Manuscript | Lean | Statement |
+|---|---|---|
+| Prop. 3.3 | `dilation_proposition` | as in the manuscript, for any finite index set and integer weights `wⱼ ≥ 1`; `Nⱼ ≥ 1` and `G ≢ 0` are not assumed |
+| | `dilation` | boxes `[-Rⱼ, Rⱼ]` and constants `cⱼ` in the drop hypothesis, not tied to each other |
+
+### Pattern polynomials (`Decay.lean`, `Pattern.lean`)
+
+| Manuscript | Lean | Statement |
+|---|---|---|
+| (3.8) | `abs_b_le_moment` | `\|b_N(x)\| ≤ E X_N^s/\|x\|^s ≤ (√(Ns)/\|x\|)^s` for even `2 ≤ s ≤ 2N`, `x ≠ 0` |
+| (3.9) | `patternPoly`, `eval_patternPoly` | `Θ_{h,a}` as a polynomial and as the quotient of falling factorials |
+| Lemma 3.6 (i) | `pattern_conditional` | the conditional probability of a pattern given the half-sum, as an identity between numbers of sign vectors |
+| Lemma 3.6 (ii) | `patternPoly_pos` | `Θ_{h,a} > 0` on `[-N/2, N/2]` |
+| Lemma 3.6 (iii) | `patternPoly_tail` | `∫_{\|x\| > N/2} \|b_N Θ_{h,a}\| (1 + x²) dx ≤ 2^{-25H}` |
+| Lemma 3.6 (iv) | `patternPoly_truncated` | `\|∫_{-N/2}^{N/2} b_N Θ_{h,a} - 1\| ≤ 2^{-25H}` and `∫_{-N/2}^{N/2} x² b_N Θ_{h,a} ≥ S²/4` |
+| Step 2 | `natDegree_charPattern_le` | `∑_σ χ_I(σ) Θ_{h,a(σ)}` has degree at most `\|I\|` |
 
 ### Squares in the weighted sign inequality (`Cube.lean`, `SquareCase.lean`)
 
@@ -27,7 +81,12 @@ manuscript's scales `1, 2, 4, …, J`. If `∑_{j=1}^J` is read as a sum over al
 inequality fails: with `f = 1`, `D = 0` and one sign in each group the left side is `J(J+1)/2`, which
 exceeds `4J - 2` from `J = 7` on (`28 > 26`).
 
-The proof is not the manuscript's. For a set `G` of signs with sum `S`, and `Lᵢ f` the part of `f` that
+For squares the constant is much smaller than in the general theorem, and the proof is not the
+manuscript's. A nonnegative function of weighted degree `D` need not be a sum of squares of functions of
+weighted degree `D/2`, so this case does not give the general one: `S² - 1` for three signs of weight 1 is
+nonnegative and vanishes at the six points with `S = ±1`, where no nonzero affine function vanishes.
+
+For a set `G` of signs with sum `S`, and `Lᵢ f` the part of `f` that
 depends on `σᵢ`, flipping signs gives `E[S² f²] ≤ 2|G| E[f²] + 4(|G| - 1) ∑_{i ∈ G} E[(Lᵢ f)²]`
 (`sum_sq_mul_le`), and Parseval bounds `∑ⱼ wⱼ ∑ᵢ E[(L_{j,i} f)²]` by the weighted degree.
 
@@ -66,14 +125,7 @@ recurrence `(6 - s) γ_s + s γ_{s-1} = 0` as in the manuscript.
 
 ## What is not proved here
 
-- Theorem 1.2 for general `F ≥ 0`. A nonnegative function of weighted degree `D` need not be a sum of
-  squares of functions of weighted degree `D/2`, so the square case does not give it. For example
-  `S² - 1` for three signs of weight 1 is nonnegative and vanishes at the six points with `S = ±1`,
-  where no nonzero affine function vanishes.
-- Lemmas 3.1 and 3.2 (the logarithmic drop and its integrals), Proposition 3.3 (dilation) and
-  Lemma 3.6 (pattern polynomials). `b_log_drop'` verifies the hypothesis (3.4) for `b_N` only.
-- The decay bound (3.8) with its explicit constant. `b_decay` gives `b_N(x) = O_N(|x|^{-2N-1})` with an
-  unspecified constant.
+- The two remarks after the proof of Theorem 1.2 (sharpness, one scale at a time).
 - Theorems 1.1 and 1.3, and Corollary 1.4.
 
 ## Check

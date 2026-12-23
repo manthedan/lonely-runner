@@ -18,6 +18,77 @@ local notation "bw" N:max x:max =>
 local notation "μ" m:max =>
   Measure.pi fun _ : Fin m => (AddCircle.haarAddCircle : Measure UnitAddCircle)
 
+/-! ### The weighted sign inequality for every nonnegative function (Theorem 1.2) -/
+
+-- Scales `1, 2, 4, …, J = 2ᵃ` and `C₀ = 2^17`. `F` is any nonnegative function on the cube whose
+-- nonzero multilinear coefficients `c I` belong to monomials of weight `∑_{(j,i) ∈ I} 2ʲ ≤ Δ`.
+example (a : ℕ) (n : Fin (a + 1) → ℕ) (Δ : ℝ) (c : Finset (Σ j, Fin (n j)) → ℝ)
+    (hc : ∀ I, c I ≠ 0 → ∑ x ∈ I, (2 : ℝ) ^ (x.1 : ℕ) ≤ Δ) (F : ((Σ j, Fin (n j)) → ℤˣ) → ℝ)
+    (hF : ∀ σ, F σ = ∑ I, c I * ∏ x ∈ I, ε σ x) (hnn : ∀ σ, 0 ≤ F σ) :
+    𝔼 σ, F σ * ∑ j : Fin (a + 1), 2 ^ (j : ℕ) * (∑ i : Fin (n j), ε σ ⟨j, i⟩) ^ 2 / n j ≤
+      2 ^ 17 * (Δ + 2 ^ a) * 𝔼 σ, F σ :=
+  weighted_sign_inequality a n ⟨c, hc, hF⟩ hnn
+
+-- The constants that the proof gives.
+example (a : ℕ) (n : Fin (a + 1) → ℕ) (Δ : ℝ) (c : Finset (Σ j, Fin (n j)) → ℝ)
+    (hc : ∀ I, c I ≠ 0 → ∑ x ∈ I, (2 : ℝ) ^ (x.1 : ℕ) ≤ Δ) (F : ((Σ j, Fin (n j)) → ℤˣ) → ℝ)
+    (hF : ∀ σ, F σ = ∑ I, c I * ∏ x ∈ I, ε σ x) (hnn : ∀ σ, 0 ≤ F σ) :
+    𝔼 σ, F σ * ∑ j : Fin (a + 1), 2 ^ (j : ℕ) * (∑ i : Fin (n j), ε σ ⟨j, i⟩) ^ 2 / n j ≤
+      (4102 * Δ + 8208 * 2 ^ a) * 𝔼 σ, F σ :=
+  weighted_sign_inequality_explicit a n ⟨c, hc, hF⟩ hnn
+
+-- `F` given by a polynomial in the signs that is nonnegative on the cube.
+example (a : ℕ) (n : Fin (a + 1) → ℕ) (D : ℕ) (p : MvPolynomial (Σ j, Fin (n j)) ℝ)
+    (hp : p.weightedTotalDegree (fun x => 2 ^ (x.1 : ℕ)) ≤ D)
+    (hnn : ∀ σ : (Σ j, Fin (n j)) → ℤˣ, 0 ≤ p.eval (fun x => ε σ x)) :
+    𝔼 σ : (Σ j, Fin (n j)) → ℤˣ, p.eval (fun x => ε σ x) *
+        ∑ j : Fin (a + 1), 2 ^ (j : ℕ) * (∑ i : Fin (n j), ε σ ⟨j, i⟩) ^ 2 / n j ≤
+      2 ^ 17 * (D + 2 ^ a) * 𝔼 σ : (Σ j, Fin (n j)) → ℤˣ, p.eval (fun x => ε σ x) :=
+  weighted_sign_inequality_polynomial a n D p hp hnn
+
+/-! ### Two facts on the circle (Lemmas 3.1 and 3.2) -/
+
+-- Lemma 3.1.
+example {D : ℕ} {c : ℤ → ℂ} {ρ : ℝ → ℝ}
+    (hρ : ∀ θ : ℝ, (ρ θ : ℂ) =
+      ∑ l ∈ Finset.Icc (-(D : ℤ)) D, c l * Complex.exp (l * θ * Complex.I))
+    (heven : ∀ θ, ρ (-θ) = ρ θ) (hpos : ∀ θ, 0 < ρ θ) :
+    IntervalIntegrable (fun θ : ℝ => (Real.log (ρ 0) - Real.log (ρ θ)) / (1 - Real.cos θ))
+        volume (-Real.pi) Real.pi ∧
+      (2 * Real.pi)⁻¹ * ∫ θ in (-Real.pi)..Real.pi,
+        (Real.log (ρ 0) - Real.log (ρ θ)) / (1 - Real.cos θ) ≤ D := log_drop hρ heven hpos
+
+-- The limit of the divided Poisson kernel under the integral sign.
+example {f : ℝ → ℝ} (hf : Measurable f) (hint : IntervalIntegrable
+      (fun θ : ℝ => f θ / (1 - Real.cos θ)) volume (-Real.pi) Real.pi) :
+    Filter.Tendsto (fun y : ℝ => ∫ θ in (-Real.pi)..Real.pi,
+        f θ * ((1 + y) / (1 - 2 * y * Real.cos θ + y ^ 2)))
+      (nhdsWithin 1 (Set.Iio 1))
+      (nhds (∫ θ in (-Real.pi)..Real.pi, f θ / (1 - Real.cos θ))) := tendsto_divided_poisson hf hint
+
+-- Lemma 3.2.
+example {j : ℕ} (hj : j ≠ 0) :
+    (2 * Real.pi)⁻¹ * ∫ θ in (-Real.pi)..Real.pi,
+        Real.sin (j * θ) ^ 2 / (1 - Real.cos θ) = j ∧
+      (2 * Real.pi)⁻¹ * ∫ θ in (-Real.pi)..Real.pi,
+        -Real.log |Real.cos (j * θ)| / (1 - Real.cos θ) = j :=
+  ⟨integral_sin_sq_div j, integral_log_cos_div hj⟩
+
+/-! ### Simultaneous dilation (Proposition 3.3) -/
+
+-- `κ` is the finite index set, `w j ≥ 1` the integer attached to the coordinate `j`.
+example {κ : Type*} [Fintype κ] {w : κ → ℕ} (hw : ∀ j, 1 ≤ w j) {N : κ → ℝ} {β : κ → ℝ → ℝ}
+    {G : MvPolynomial κ ℝ} {D : ℕ} (hG : G.weightedTotalDegree w ≤ D)
+    (hβ : ∀ j, ContinuousOn (β j) (Set.Icc (-(N j / 2)) (N j / 2)))
+    (hβ0 : ∀ j x, |x| ≤ N j / 2 → 0 < β j x)
+    (hlog : ∀ j x y, |x| ≤ N j / 2 → |y| ≤ 1 →
+      (1 - y ^ 2) * x ^ 2 / (2 * N j) ≤ Real.log (β j (y * x)) - Real.log (β j x))
+    (hnn : ∀ x : κ → ℝ, (∀ j, |x j| ≤ N j / 2) → 0 ≤ MvPolynomial.eval x G) :
+    ∫ x in Set.pi Set.univ fun j => Set.Icc (-(N j / 2)) (N j / 2),
+        MvPolynomial.eval x G * (∏ j, β j (x j)) * ∑ j, w j * x j ^ 2 / (2 * N j) ≤
+      (D + ∑ j, (w j : ℝ)) * ∫ x in Set.pi Set.univ fun j => Set.Icc (-(N j / 2)) (N j / 2),
+        MvPolynomial.eval x G * ∏ j, β j (x j) := dilation_proposition hw hG hβ hβ0 hlog hnn
+
 /-! ### The square case of the weighted sign inequality (Theorem 1.2) -/
 
 -- Scales `1, 2, 4, …, J = 2ᵃ`; `p` is a polynomial in the signs with `2 wdeg p ≤ D`.
@@ -78,6 +149,55 @@ example {N : ℕ} {q : Polynomial ℝ} (hq : q.natDegree < 2 * N) :
       ∫ x : ℝ, (bw N x) * q.eval x =
         ∑ k ∈ Finset.range (2 * N + 1), ((2 * N).choose k : ℝ) / 4 ^ N * q.eval ((k : ℝ) - N) :=
   moment_matching hq
+
+-- The decay bound (3.8), for the even exponents `s = 2k` with `2 ≤ s ≤ 2N`.
+example {N k : ℕ} (hk : 1 ≤ k) (hkN : 2 * k ≤ 2 * N) {x : ℝ} (hx : x ≠ 0) :
+    |bw N x| ≤ (∑ i ∈ Finset.range (2 * N + 1),
+        ((2 * N).choose i : ℝ) / 4 ^ N * ((i : ℝ) - N) ^ (2 * k)) / |x| ^ (2 * k) ∧
+      (∑ i ∈ Finset.range (2 * N + 1),
+        ((2 * N).choose i : ℝ) / 4 ^ N * ((i : ℝ) - N) ^ (2 * k)) / |x| ^ (2 * k) ≤
+          (√(N * (2 * k : ℕ)) / |x|) ^ (2 * k) := abs_b_le_moment hk hkN hx
+
+/-! ### Pattern polynomials (Lemma 3.6) -/
+
+/-- `Θ_{h,a}(x)` of equation (3.9). -/
+local notation "Θ" N:max h:max a:max x:max =>
+  (2 : ℝ) ^ h * (∏ i ∈ Finset.range a, (((N : ℕ) : ℝ) + x - i)) *
+    (∏ i ∈ Finset.range (h - a), (((N : ℕ) : ℝ) - x - i)) / (Nat.descFactorial (2 * N) h : ℝ)
+
+-- (i) Among the sign vectors of length `2N` with half-sum `x`, the proportion that has the pattern
+-- `s` on the set `I` is `2^{-|I|} Θ`.
+example {N : ℕ} (I : Finset (Fin (2 * N))) (s : Fin (2 * N) → ℤˣ) {x : ℤ} (hx : |x| ≤ N) :
+    ((Finset.univ.filter fun σ : Fin (2 * N) → ℤˣ =>
+        (∀ i ∈ I, σ i = s i) ∧ (∑ i, ε σ i) / 2 = (x : ℝ)).card : ℝ) =
+      (1 / 2) ^ I.card * (Θ N (I.card) ((I.filter fun i => s i = 1).card) (x : ℝ)) *
+        (Finset.univ.filter fun σ : Fin (2 * N) → ℤˣ => (∑ i, ε σ i) / 2 = (x : ℝ)).card := by
+  have h := pattern_conditional (Fintype.card_fin (2 * N)) I s hx
+  rw [eval_patternPoly (Finset.card_le_card (Finset.filter_subset _ _))] at h
+  convert h <;> rfl
+
+-- (ii) to (iv), for `N = 1024 H` and `H ≥ max(h, 1)`; the manuscript has `H = h`.
+example {H h a : ℕ} (hH : 1 ≤ H) (hh : h ≤ H) (ha : a ≤ h) {x : ℝ}
+    (hx : |x| ≤ ((1024 * H : ℕ) : ℝ) / 2) : 0 < Θ (1024 * H) h a x := by
+  rw [← eval_patternPoly ha]
+  exact patternPoly_pos hH hh ha hx
+
+example {H h a : ℕ} (hH : 1 ≤ H) (hh : h ≤ H) (ha : a ≤ h) :
+    IntegrableOn (fun x : ℝ => |(bw (1024 * H) x) * (Θ (1024 * H) h a x)| * (1 + x ^ 2))
+        {x | ((1024 * H : ℕ) : ℝ) / 2 < |x|} ∧
+      ∫ x in {x : ℝ | ((1024 * H : ℕ) : ℝ) / 2 < |x|},
+        |(bw (1024 * H) x) * (Θ (1024 * H) h a x)| * (1 + x ^ 2) ≤ (1 / 2) ^ (25 * H) := by
+  simp only [← eval_patternPoly ha]
+  exact patternPoly_tail hH hh ha
+
+example {H h a : ℕ} (hH : 1 ≤ H) (hh : h ≤ H) (ha : a ≤ h) :
+    |(∫ x in Set.Icc (-(((1024 * H : ℕ) : ℝ) / 2)) (((1024 * H : ℕ) : ℝ) / 2),
+        (bw (1024 * H) x) * (Θ (1024 * H) h a x)) - 1| ≤ (1 / 2) ^ (25 * H) ∧
+      (2 * a - h : ℝ) ^ 2 / 4 ≤
+        ∫ x in Set.Icc (-(((1024 * H : ℕ) : ℝ) / 2)) (((1024 * H : ℕ) : ℝ) / 2),
+          x ^ 2 * ((bw (1024 * H) x) * (Θ (1024 * H) h a x)) := by
+  simp only [← eval_patternPoly ha]
+  exact patternPoly_truncated hH hh ha
 
 /-! ### The cubature on `𝕋⁶` (Proposition 5.4 (ii)) -/
 

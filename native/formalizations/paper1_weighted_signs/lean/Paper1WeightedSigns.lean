@@ -4,5 +4,10 @@ public import Paper1WeightedSigns.Cube
 public import Paper1WeightedSigns.SquareCase
 public import Paper1WeightedSigns.Kernel
 public import Paper1WeightedSigns.Moments
+public import Paper1WeightedSigns.Circle
+public import Paper1WeightedSigns.Decay
+public import Paper1WeightedSigns.Dilation
+public import Paper1WeightedSigns.Pattern
+public import Paper1WeightedSigns.SignInequality
 public import Paper1WeightedSigns.Torus
 public import Paper1WeightedSigns.Quarter

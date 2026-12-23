@@ -2,8 +2,8 @@ module
 
 import Paper1WeightedSigns
 
-/-! The main results restated with the package definitions unfolded, so that they can be compared
-with the manuscript without reading the library. Only Mathlib notions occur in the statements. -/
+/-! The main results restated with most package definitions unfolded, so that they can be compared
+with the manuscript without reading the library (keeping `IsTest`, `dStar`, and `quarterLaw` where noted). -/
 
 open MeasureTheory UnitAddTorus Paper1Signs
 open scoped BigOperators

@@ -101,8 +101,9 @@ on each of them one runner stays within `15/94` of one integer.
 ## What is not proved here
 
 - Theorem 1.1 (i) and (iii) and Theorem 1.2. The lower bound proved here is for `sqm`,
-  not for `d*`. The sibling package [`paper1_weighted_signs`](../paper1_weighted_signs) treats
-  Theorem 1.2.
+  not for `d*`. The sibling package [`paper1_weighted_signs`](../paper1_weighted_signs) proves
+  Theorem 1.1 (i) and (iii), Theorem 1.2, Lemma 2.1, the full Proposition 2.2, Proposition 2.3,
+  and Proposition 4.7.
 - The Beta integral formula for `γ_s` in Lemma 2.1.
 - The existence of a cubature measure in Proposition 2.2 ((a) ⇒ (b) and (c) ⇒ (b)), and (b) ⇒ (c) for
   measures that are not finitely supported.

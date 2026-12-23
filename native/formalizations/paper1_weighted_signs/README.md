@@ -205,12 +205,10 @@ In the sibling package [`paper1_fourier_certificates`](../paper1_fourier_certifi
 
 - Theorem 1.1 (ii), the upper bound `(1 + ε) m / log m`. Together with Theorem 1.1 (i) it gives
   `d*(m, r) = Θ(m / log m)`; no single Lean theorem combines the two.
-- Theorem 1.3 and Sections 5.1 to 5.4, including the other parts of Proposition 5.4.
+- Theorem 1.3, Theorem 5.5 (with Lemmas 5.6–5.7 absorbed into its proof), Corollary 1.4 on shifted lonely runners, and Sections 5.1 to 5.5, including the other parts of Proposition 5.4.
 
 In neither package:
 
-- Corollary 1.4 on shifted lonely runners.
-- Theorem 5.5 (adding speeds without structure) and its Lemmas 5.6 to 5.11.
 - The remarks: sharpness of Theorem 1.2, one scale at a time, and the cubature that dominates `2/5` of the
   Haar measures of the hyperplanes.
 

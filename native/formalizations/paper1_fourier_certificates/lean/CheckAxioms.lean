@@ -91,7 +91,7 @@ import Lean.Util.CollectAxioms
 #print axioms Paper1.shifted_five_max
 #print axioms Paper1.shifted_five_not_lonely
 
-/-! Fail unless every declaration of the library uses only the three standard axioms. -/
+/-! Fail unless every exported declaration of the library uses only the three standard axioms. -/
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv

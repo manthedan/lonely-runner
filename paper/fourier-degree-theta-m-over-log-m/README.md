@@ -60,7 +60,7 @@ formalized verbatim, and the remarks and open problems are not formalized (see
 | [`paper1_weighted_signs`](../../native/formalizations/paper1_weighted_signs) | `Paper1Signs` | 1,040 | 95 |
 | [`paper1_fourier_certificates`](../../native/formalizations/paper1_fourier_certificates) | `Paper1` | 626 | 86 |
 
-`CheckAxioms.lean` audits every declaration of its library; "main results" are those
+`CheckAxioms.lean` audits every declaration in `paper1_weighted_signs` and every exported declaration in `paper1_fourier_certificates` (using `module` mode); "main results" are those
 listed in `formalization.yaml`. Each package README maps the manuscript to Lean
 names in detail.
 

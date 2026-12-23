@@ -3,8 +3,8 @@ module
 import Paper1FourierCertificates
 
 /-! The main results restated with the package definitions unfolded, so that they can be compared
-with the manuscript without reading the library. `Paper1.dStar`, `Paper1.Lam` and the certificate
-functions do not occur below, except where a value of them is the statement. -/
+with the manuscript without reading the library. `Paper1.dStar`, `Paper1.sqm`, `Paper1.Lam` and the
+certificate functions do not occur below, except where a value of them is the statement. -/
 
 open MeasureTheory UnitAddTorus Paper1
 
@@ -78,3 +78,63 @@ example : (226 : ℚ) * (2520 / 7129 * (9 + 45000 / 51529)) ^ 2 / (14 * (50749 /
   have h := Taper.lhs_bounds.2.trans (by norm_num : (1996516 / 10000 : ℚ) < 2016050 / 10000)
     |>.trans Taper.rhs_bounds.1
   rwa [Taper.slabC_val, Taper.slabMin_val, Taper.Gam, Taper.Omega_nine, Taper.H_nine] at h
+
+-- `d*(226, 1/227) ≤ 111`: a test of degree at most `111` exists on `𝕋²²⁶` for the radius `1/227`.
+example : ∃ P : UnitAddTorus (Fin 226) → ℝ,
+    (fun x => (P x : ℂ)) ∈ Submodule.span ℂ
+      ((fun n : Fin 226 → ℤ => ⇑(mFourier n)) '' {n | ∑ i, (n i).natAbs ≤ 111}) ∧
+    0 < ∫ x, P x ∂(μ 226) ∧ ∀ x, (∃ i, ‖x i‖ ≤ 1 / 227) → P x ≤ 0 := by
+  obtain ⟨P, h, ht⟩ := dStar_le_iff.mp dStar_226_le_111
+  exact ⟨P, h, ht.mean_pos, fun x ⟨i, hi⟩ => ht.nonpos x ⟨i, by simpa using hi⟩⟩
+
+-- Theorem 1.3 (iii): this test may be taken of the form `|A|² - ∑ᵢ Qᵢ` with `2 deg A ≤ 111`,
+-- `deg Qᵢ ≤ 111`, `∫ |A|² = 1`, `Qᵢ ≥ 0` everywhere and `Qᵢ ≥ |A|²` on the `i`th slab.
+example : ∃ (A : UnitAddTorus (Fin 226) → ℂ) (Q : Fin 226 → UnitAddTorus (Fin 226) → ℝ),
+    (∃ e, 2 * e ≤ 111 ∧ A ∈ Submodule.span ℂ
+      ((fun n : Fin 226 → ℤ => ⇑(mFourier n)) '' {n | ∑ i, (n i).natAbs ≤ e})) ∧
+    (∀ i, (fun x => (Q i x : ℂ)) ∈ Submodule.span ℂ
+      ((fun n : Fin 226 → ℤ => ⇑(mFourier n)) '' {n | ∑ i, (n i).natAbs ≤ 111})) ∧
+    ∫ x, ‖A x‖ ^ 2 ∂(μ 226) = 1 ∧ (∀ i x, 0 ≤ Q i x) ∧
+    (∀ i x, ‖x i‖ ≤ 1 / 227 → ‖A x‖ ^ 2 ≤ Q i x) ∧
+    0 < ∫ x, (‖A x‖ ^ 2 - ∑ i, Q i x) ∂(μ 226) := by
+  obtain ⟨A, Q, h⟩ := sqm_le_iff.mp Taper.sqm_226_le_111
+  exact ⟨A, Q, h.trig_square, h.trig_majorant, h.normalized, h.nonneg,
+    fun i x hx => h.majorant i x (by simpa using hx), h.gap⟩
+
+-- The taper (5.2) with `ω₀ = 1` and `ω_{±j} = -1 / (2 j H_D)`, and the polynomial `P` of
+-- Proposition 5.3 for equal radii `r`.
+example (m D B : ℕ) (x : UnitAddTorus (Fin m)) : Taper.T D B x =
+    ∑ n ∈ Fintype.piFinset fun _ : Fin m => Finset.Icc (-(D : ℤ)) D,
+      (max ((B : ℝ) - (∑ i, (n i).natAbs : ℕ)) 0 *
+        ∏ i, if n i = 0 then (1 : ℝ) else -((1 / ((n i).natAbs * Taper.H D) : ℚ) : ℝ) / 2) *
+      (mFourier n x).re := rfl
+example (m D B M : ℕ) (r : Fin m → ℝ) (x : UnitAddTorus (Fin m)) : Taper.test D B M r x =
+    Taper.T D B x ^ 2 - ∑ i, (‖∑ a ∈ Finset.range M, AddCircle.fourier (a : ℤ) (x i)‖ ^ 2 / M ^ 2) *
+      Taper.R D B (r i) i x / (1 - 4 * ((M : ℝ) ^ 2 - 1) * r i ^ 2) := rfl
+
+-- Proposition 5.3 for arbitrary real radii.
+example (m D B M : ℕ) (r : Fin m → ℝ) (hD : 1 ≤ D) (hB : 1 ≤ B) (hM : 1 ≤ M)
+    (hG : 0 < Taper.Gam m D B) (hr : ∀ i, 0 < 1 - 4 * ((M : ℝ) ^ 2 - 1) * r i ^ 2)
+    (hc : ∑ i, (∑ j ∈ Finset.Icc 1 D, (Taper.p D j : ℝ) * (j + B * (20 * j ^ 2 * r i ^ 2))) ^ 2 /
+      (M * (1 - 4 * ((M : ℝ) ^ 2 - 1) * r i ^ 2)) < Taper.Omega D * (Taper.Gam m D B : ℝ) ^ 2) :
+    IsTrigPoly (2 * B + M - 3) (Taper.test D B M r) ∧ 0 < ∫ x, Taper.test D B M r x ∂(μ m) ∧
+      ∀ x, (∃ i, ‖x i‖ ≤ r i) → Taper.test D B M r x ≤ 0 :=
+  have h := Taper.test_isTest hD hB hM hG hr hc
+  ⟨h.1, h.2.mean_pos, h.2.nonpos⟩
+
+-- The five shifted runners: speeds `1, …, 5` and shifts `(0, 46, 38, 47, 72) / 94`, with the
+-- distance to the nearest integer written as `|y - round y|`.
+example (t : ℝ) : |1 * t + 0 / 94 - round (1 * t + 0 / 94)| ≤ 15 / 94 ∨
+    |2 * t + 46 / 94 - round (2 * t + 46 / 94)| ≤ 15 / 94 ∨
+    |3 * t + 38 / 94 - round (3 * t + 38 / 94)| ≤ 15 / 94 ∨
+    |4 * t + 47 / 94 - round (4 * t + 47 / 94)| ≤ 15 / 94 ∨
+    |5 * t + 72 / 94 - round (5 * t + 72 / 94)| ≤ 15 / 94 := by
+  obtain ⟨i, hi⟩ := shifted_five_counterexample.1 t
+  rw [UnitAddCircle.norm_eq] at hi
+  fin_cases i
+  exacts [.inl hi, .inr (.inl hi), .inr (.inr (.inl hi)), .inr (.inr (.inr (.inl hi))),
+    .inr (.inr (.inr (.inr hi)))]
+example : (15 / 94 : ℝ) < 1 / 6 := shifted_five_counterexample.2
+example : IsGreatest (Set.range fun t : ℝ => ⨅ i : Fin 5,
+    ‖((![1, 2, 3, 4, 5] i * t + ![0 / 94, 46 / 94, 38 / 94, 47 / 94, 72 / 94] i : ℝ) :
+      UnitAddCircle)‖) (15 / 94) := shifted_five_max

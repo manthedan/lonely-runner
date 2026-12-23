@@ -10,7 +10,7 @@ import Mathlib.Data.Rat.Floor
 
 These are the quantities of Section 5.1, over `ℚ`, and the exact check of condition (5.6) for
 `r = 1/227` and `(D, B, M) = (9, 50, 14)`. Proposition 5.3 itself, which turns the condition into a
-test of cost at most `2B + M - 3`, is not formalized in this package. -/
+test of cost at most `2B + M - 3`, is proved in `Paper1FourierCertificates.HarmonicTaper`. -/
 
 @[expose] public section
 

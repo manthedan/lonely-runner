@@ -31,6 +31,25 @@ import Lean.Util.CollectAxioms
 #print axioms Paper1.Taper.lhs_bounds
 #print axioms Paper1.Taper.rhs_bounds
 #print axioms Paper1.Taper.cost_226
+#print axioms Paper1.IsSqm.isTest
+#print axioms Paper1.dStar_le_sqm
+#print axioms Paper1.Taper.trigSum_integral_sq
+#print axioms Paper1.Taper.integral_T_sq
+#print axioms Paper1.Taper.integral_U_sq
+#print axioms Paper1.Taper.integral_V_sq
+#print axioms Paper1.Taper.T_sq_le_R
+#print axioms Paper1.Taper.integral_R
+#print axioms Paper1.Taper.slabMinR_le_W
+#print axioms Paper1.Taper.integral_W_mul_R
+#print axioms Paper1.Taper.test_isTest
+#print axioms Paper1.Taper.isSqm
+#print axioms Paper1.Taper.sqm_le_cost
+#print axioms Paper1.Taper.sqm_226_le_111
+#print axioms Paper1.dStar_226_le_111
+#print axioms Paper1.shifted_five_counterexample
+#print axioms Paper1.shifted_five_attained
+#print axioms Paper1.shifted_five_max
+#print axioms Paper1.shifted_five_not_lonely
 
 /-! Fail unless every declaration of the library uses only the three standard axioms. -/
 open Lean Elab Command in

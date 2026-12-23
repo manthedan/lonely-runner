@@ -8,6 +8,7 @@ Sources are in [`lean/`](lean). Toolchain `leanprover/lean4:v4.37.0`, Mathlib `v
 The torus is Mathlib's `UnitAddTorus (Fin m)`, with its characters `mFourier n` and coefficients
 `mFourierCoeff`. `dStar m r` is the paper's `d*(m, r)`: the least `d` for which some real function in
 the span of `{e(n·x) : |n|₁ ≤ d}` has positive Haar mean and is `≤ 0` wherever some `‖xᵢ‖ ≤ rᵢ`.
+`sqm m r` is the least cost of a square-minus-majorant test (1.5).
 
 ## What is proved
 
@@ -27,16 +28,32 @@ the span of `{e(n·x) : |n|₁ ≤ d}` has positive Haar mean and is `≤ 0` whe
 | Prop. 5.4 (iii) | `dStar_six`, `dStar_seven` | `d*(6,0) = d*(7,0) = 4` |
 | Prop. 5.4 (iv) | `dStar_four_five` | `2 ≤ d*(4,0) ≤ d*(5,0) ≤ 3` |
 | §5.2 | `Taper.admissible_226`, `Taper.lhs_bounds`, `Taper.rhs_bounds`, `Taper.cost_226` | condition (5.6) at `m = 226`, `r = 1/227`, `(D,B,M) = (9,50,14)`: `199.6515… < 201.6050…`, with `Γ, ϖ > 0` and `2B + M - 3 = 111` |
+| (1.5) | `IsSqm.isTest`, `dStar_le_sqm` | `‖A‖² - ∑ᵢ Qᵢ` is a test, so `d*(m,r) ≤ sqm m r` |
+| Lemma 5.1 | `Taper.integral_T_sq`, `Taper.integral_U_sq`, `Taper.integral_V_sq` | `∫T² ≥ Ωᵐ Γ²`, `∫U_j² ≤ B² Ωᵐ⁻¹`, `∫V_j² ≤ j² Ωᵐ⁻¹` |
+| Lemma 5.2 | `Taper.T_sq_le_R`, `Taper.integral_R` | `T² ≤ Rᵢ` where `‖xᵢ‖ ≤ rᵢ`, and `∫Rᵢ ≤ 𝔠ᵢ² Ωᵐ⁻¹` |
+| Prop. 5.3 | `Taper.test_isTest`, `Taper.isSqm` | for `D, B, M ≥ 1` and all real radii `rᵢ` with `Γ, ϖᵢ > 0`, condition (5.6) makes `P = T² - ∑ᵢ W_M(xᵢ) Rᵢ / ϖᵢ` a test of degree at most `2B + M - 3`, and `P / ∫T²` a square-minus-majorant test of that cost |
+| Thm. 1.3 (iii) | `Taper.sqm_226_le_111` | `sqm 226 (1/227) ≤ 111` |
+| §5.2 | `dStar_226_le_111` | `d*(226, 1/227) ≤ 111` |
+| §1.1 | `shifted_five_counterexample` | for speeds `(1,2,3,4,5)` and shifts `(0,46,38,47,72)/94`, every real `t` has some `‖vᵢt + φᵢ‖ ≤ 15/94`, and `15/94 < 1/6` |
+| §1.1 | `shifted_five_attained`, `shifted_five_max` | equality at `t = 45/94`, so `max_t minᵢ ‖vᵢt + φᵢ‖ = 15/94` |
+| §1.1 | `shifted_five_not_lonely` | no real `t` has `‖vᵢt + φᵢ‖ ≥ 1/6` for all five `i` |
+
+In Lean `1/227` is the constant vector of radii, as an element of `Fin 226 → ℝ`.
 
 `dStar_le_of_certificate` does not follow the manuscript's convex separation argument. The test is
 explicit: with `f_S` the sum of the coordinate permutations of `f` evaluated with the coordinates in
 `S` set to zero, `P = ∑_{S ≠ ∅} (-1)^|S| f_S` equals `-f_{i} ≤ 0` on `xᵢ = 0` and has no larger
 degree than `f`, and `averaging` computes its mean.
 
+The proof of Proposition 5.3 follows Section 5.1, with two changes of form. The functions `U_j`,
+`V_j`, `Rᵢ` live on `𝕋ᵐ` and use only frequencies with `nᵢ = 0`, instead of living on `𝕋^{m-1}`. And
+`∫T² ≥ Ωᵐ Γ²` uses the tangent line `(y)₊² ≥ 2Γy - Γ²` in place of Jensen's inequality.
+
+The shifted witness is proved for all real times, not on a grid: eleven intervals cover `[0, 1]`, and
+on each of them one runner stays within `15/94` of one integer.
+
 ## What is not proved here
 
-- Proposition 5.3 (the harmonic taper). The package checks its numerical hypotheses at `m = 226`; the
-  conclusion that a test of cost 111 exists still rests on the manuscript's proof.
 - The asymptotic results: Theorems 1.1, 1.2 and 1.3 (i), (ii), and Corollary 1.4.
 - The Beta integral formula for `γ_s` in Lemma 2.1.
 - The existence of a cubature measure in Proposition 2.2 ((a) ⇒ (b) and (c) ⇒ (b)), and (b) ⇒ (c) for
@@ -50,7 +67,12 @@ lake exe cache get          # skip if .lake/packages already holds a built Mathl
 lake build
 lake env lean CheckStatements.lean   # main results with the definitions unfolded
 lake env lean CheckAxioms.lean       # fails on any axiom beyond the three standard ones
+LEAN_NUM_THREADS=2 lake env leanchecker -v Paper1FourierCertificates   # kernel replay
 ```
+
+`leanchecker` replays the modules in parallel, each with its own copy of the imported environment. With
+the default thread count it had used 39 GB without finishing when it was stopped; with two threads it
+peaks at 9 GB and takes about three minutes.
 
 There is no `sorry`, `axiom` or `native_decide` in any file, so unlike the sibling packages there is no
 `Challenge.lean` with placeholder proofs; `CheckStatements.lean` serves that purpose. The finite

@@ -13,10 +13,28 @@ Unrestricted `S_7`, and boundedness of `S_k`, remain open and are stated as such
 `manuscript.tex` needs only `geometry`, `amsmath`, `amssymb`, `amsthm` and `hyperref`. Run
 `pdflatex manuscript.tex` two or three times.
 
+## Reproduce the finite checks
+
+From this directory, with Python 3.9 or later (tested on 3.11 and 3.12) and nothing else (the file also runs when copied
+elsewhere on its own):
+
+```bash
+python3 -OB ancillary/verify_paper3.py        # one worker process per processor
+python3 -OB ancillary/verify_paper3.py 4      # four worker processes
+```
+
+It needs about six minutes of processor time (53 seconds on 24 processors), prints
+`All 17 checks passed.` and exits with status 0. It covers C1–C11 with the node counts of the
+manuscript's table, the explicit families for `k ≤ 7`, the table of vectors for `k = 8..16`,
+Bonfioli's `k = 8` family, and the constants of the hand proofs. Checks titled `sample` test
+hand-proved statements on finitely many examples and are not part of a proof. The upper bound
+`S_4 ≤ 31/45`, which the manuscript only quotes, is not checked. For arXiv, upload the contents of
+`ancillary/` as `anc/`.
+
 ## Where each result comes from
 
-Paths are relative to `native/replays/`. The programs are the `verify.py` files next to each source,
-run through `reproduce.sh`. Labels C1–C11 refer to the table in the manuscript's appendix.
+Paths are relative to `native/replays/`. The ancillary script is a standalone port of the `verify.py`
+files next to each source. Labels C1–C11 refer to the table in the manuscript's appendix.
 
 | Manuscript | Source | Computation |
 |---|---|---|
@@ -28,7 +46,7 @@ run through `reproduce.sh`. Labels C1–C11 refer to the table in the manuscript
 | Thm 1.7 (individual-train barrier) | `wave64c`, steps 2–5 | C10 |
 | Thm 1.8, Prop 4.11 (outliers) | `wave62g`, steps 10–14 | none |
 | Thm 4.8, Prop 4.9 (shifts) | `wave62g`, steps 3–9 | none |
-| Intro, `S_4 = 31/45` (quoted, not reproved) | `wave50_astra`, FOUR; audit `wave50_audit_opus` | not one of the four programs |
+| Intro, `S_4 = 31/45` (quoted, not reproved) | `wave50_astra`, FOUR; audit `wave50_audit_opus` | not in the ancillary script |
 | Sec. 6, lower bounds for `k = 8..16` | `wave50_opus` §2, `THM_W50O_LOWER`; audit `wave50_audit_astra` | exact finite checks |
 
 Two items come from outside the replays. The merging proposition in Sec. 5 is Bonfioli's Theorem C,
@@ -44,15 +62,16 @@ counts were rechecked in exact arithmetic.
   `A_16 <= A_1i A_i6 < u A_i6 / 6`. Both facts are needed.
 - An explicit integer family approaching `95/66` was added (Remark 3.4).
 - The six- and seven-speed chains were recomputed, so intermediate jumps may differ from those in the
-  programs. The speed families and final endpoints are the same.
+  source programs. The speed families and final endpoints are the same. The ancillary script checks
+  the chains printed in the manuscript, with the manuscript's speed order.
 - The constant `320` in Thm 1.7(ii) makes the source's `Ω(δ^(2/3))` explicit.
 
 ## Before submission
 
 - [ ] Supply author names and affiliations (placeholder in `\author`).
-- [ ] Recheck recent references at submission. Titles, identifiers and the description of Rifford's
-      results were checked against arXiv, Zenodo and Crossref on 2026-12-22. The Bonfioli and
-      Henriksson items were unrefereed announcements on that date.
-- [ ] Bundle the four programs as arXiv ancillary files (`anc/`). The manuscript says they are supplied.
-      As they stand, `wave58c/verify.py` imports the repository module `oracle` (in `samples()`), so it
-      does not run on its own, and it orders the two largest speeds opposite to the manuscript.
+- [ ] Build the PDF with a TeX installation and read the log. This has not been done.
+- [x] Bibliography checked entry by entry on 2026-12-22 against arXiv, Crossref, Zenodo, zbMATH and
+      `native/literature.yaml`. The Bonfioli and Henriksson items were unrefereed announcements on
+      that date.
+- [x] Programs bundled as one standalone file, `ancillary/verify_paper3.py`. It does not import the
+      repository module `oracle`, and it runs from an isolated copy (2026-12-22).

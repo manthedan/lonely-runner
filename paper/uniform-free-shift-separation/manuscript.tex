@@ -1369,7 +1369,9 @@ $a_k\ge1+\rho/2=1+\frac12\cdot10^{-300000000}$.
 \section{Exact verification for six runners}\label{app:code}
 The following program uses integer and rational arithmetic only. It verifies
 the upper-bound evaluation and the finite check used in the proof of
-Theorem~\ref{thm:six}; it runs in a few seconds.
+Theorem~\ref{thm:six}; it runs in a few seconds. The ancillary file
+\texttt{verify\_paper2.py} contains these two checks and exact checks of other finite
+computations in the paper.
 {\small
 \begin{verbatim}
 from fractions import Fraction as F
@@ -1408,7 +1410,7 @@ print("verified")
 \bibitem{BarajasSerra}
 J.~Barajas and O.~Serra,
 The lonely runner with seven runners,
-\emph{Electron. J. Combin.} \textbf{15} (2008), R48.
+\emph{Electron. J. Combin.} \textbf{15} (2008), R48; arXiv:0710.4495.
 
 \bibitem{BGGST}
 W.~Bienia, L.~Goddyn, P.~Gvozdjak, A.~Seb\H{o} and M.~Tarsi,
@@ -1424,13 +1426,13 @@ Wiley, New York, 1999.
 M.~Blanco, F.~Criado and F.~Santos,
 Coloopless zonotopes and counterexamples to the Shifted Lonely Runner
 Conjecture,
-arXiv:2603.24784, 2026.
+\emph{Rev. Mat. Complut.}, published online 2026; arXiv:2603.24784.
 
 \bibitem{CMNS}
 J.~Cslovjecsek, R.~D.~Malikiosis, M.~Nasz\'odi and M.~Schymura,
 Computing the covering radius of a polytope with an application to lonely
 runners,
-\emph{Combinatorica} \textbf{42} (2022), 463--490.
+\emph{Combinatorica} \textbf{42} (2022), 463--490; arXiv:2009.12080.
 
 \bibitem{Cusick}
 T.~W.~Cusick,
@@ -1440,7 +1442,7 @@ View-obstruction problems,
 \bibitem{Tao}
 T.~Tao,
 Some remarks on the lonely runner conjecture,
-\emph{Contrib. Discrete Math.} \textbf{13} (2018), no.~2, 1--31.
+\emph{Contrib. Discrete Math.} \textbf{13} (2018), no.~2, 1--31; arXiv:1701.02048.
 
 \bibitem{Wills}
 J.~M.~Wills,

@@ -1,0 +1,12 @@
+module
+
+public import Paper1FourierCertificates.Defs
+public import Paper1FourierCertificates.Functional
+public import Paper1FourierCertificates.Beta
+public import Paper1FourierCertificates.Averaging
+public import Paper1FourierCertificates.Criterion
+public import Paper1FourierCertificates.Cubature
+public import Paper1FourierCertificates.Monotone
+public import Paper1FourierCertificates.Monomials
+public import Paper1FourierCertificates.Certificates
+public import Paper1FourierCertificates.Taper

@@ -1,0 +1,77 @@
+name: Verify standalone Lean packages
+
+# Root DoubleGap, gain55 and odd-cubes have their own workflows.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "native/formalizations/**"
+      - "archive/legacy/*/lean/**"
+      - "scripts/verify_lean_package.py"
+      - ".github/workflows/lean-packages.yml"
+  pull_request:
+    paths:
+      - "native/formalizations/**"
+      - "archive/legacy/*/lean/**"
+      - "scripts/verify_lean_package.py"
+      - ".github/workflows/lean-packages.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: lean-packages-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: ${{ matrix.package }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          # Cited by LEAN_VERIFIED claim cards.
+          - native/formalizations/band-laws/lean
+          - native/formalizations/coprime-clearance/lean
+          - native/formalizations/mediant-hybrid/lean
+          - native/formalizations/missing-replacements/lean
+          - native/formalizations/replacement-rigidity/lean
+          - native/formalizations/two-grids/lean
+          - native/formalizations/window-forcing/lean
+          - archive/legacy/poisson-gaps/lean
+          # Other merged packages.
+          - archive/legacy/bounded-height/lean
+          - archive/legacy/coprime-odd/lean
+          - archive/legacy/coprime-thirds/lean
+          - archive/legacy/even-cubes/lean
+          - archive/legacy/group-cubes/lean
+          - archive/legacy/interval-cubes/lean
+          - archive/legacy/odd-normal-coverings/lean
+          - archive/legacy/rank-three/lean
+          - archive/legacy/two-groups/lean
+          - archive/legacy/uniform-count/lean
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install metadata validator and pinned v0.4 schema
+        run: |
+          python3 -m venv "$RUNNER_TEMP/metadata"
+          "$RUNNER_TEMP/metadata/bin/pip" install --quiet PyYAML==6.0.3 jsonschema==4.25.1
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json -o "$RUNNER_TEMP/schema.json"
+      - name: Install Elan
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Build, check statements and axioms, and replay
+        env:
+          PACKAGE: ${{ matrix.package }}
+        run: '"$RUNNER_TEMP/metadata/bin/python" -B scripts/verify_lean_package.py "$PACKAGE" "$RUNNER_TEMP/schema.json"'

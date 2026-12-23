@@ -29,10 +29,29 @@ extension), `native/replays/wave62a` (cubature reduction only) and
 `verify.py` scripts hold the exact finite checks of those waves. The `m = 226`
 parameters and the certificates for `d*(7,0)` and `d*(5,0)` are newer than the
 replays; the manuscript prints every number needed to recheck them in rational
-arithmetic.
+arithmetic, and the ancillary script below does so.
 
-**Before submission.** Insert author data (placeholder in `\author`), and do a
-final pass over the bibliography: preprint versions and publication status move.
+**Reproduce the finite checks.** From this directory, with Python 3.9 or later (tested on 3.11 and 3.12)
+and nothing else (the file also runs when copied elsewhere on its own):
+
+```bash
+python3 -OB ancillary/verify_paper1.py
+```
+
+It takes about a second, prints `All 8 checks passed.` and exits with status 0.
+It covers the `m = 226` example, the tests for `d*(2,0)`, `d*(3,0)`, `d*(5,0)`
+and `d*(7,0)`, the cubature behind `d*(6,r) ≥ 4`, the Beta moments and
+recurrence, the grid cubature and the shifted witness `15/94 < 1/6`. The
+asymptotic theorems are proved by hand in the manuscript. For arXiv, upload the
+contents of `ancillary/` as `anc/`.
+
+**Before submission.**
+
+- [ ] Insert author data (placeholder in `\author`).
+- [ ] Build the PDF with a TeX installation and read the log. This has not been done.
+- [x] Bibliography checked entry by entry on 2026-12-22 against arXiv, Crossref,
+      zbMATH and `native/literature.yaml`.
+- [x] Ancillary script runs from an isolated copy (2026-12-22).
 
 **Build.** `pdflatex manuscript.tex` (three passes) with `amsmath`, `amssymb`, `amsthm`,
 `geometry`, `hyperref`. Do not commit build products.

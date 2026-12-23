@@ -70,7 +70,7 @@ We call $t>0$ a \emph{good time} for $v$ if $\norm{v_it}\ge\delta$ for every $i$
 Runner Conjecture of Wills \cite{Wills} and Cusick \cite{Cusick} asserts that every $v$ has a
 good time. (In the usual formulation there are $k+1$ runners on a circle of unit length and
 $v_1,\dots,v_k$ are the speeds relative to one of them.) The conjecture is proved in the
-literature for $k\le6$ (see \cite{BGGST,BHK,BS}), and recent computer-assisted preprints extend
+literature for $k\le6$ (see \cite{BGGST,BHK,BS}), and recent computer-assisted work extends
 this to every $k\le14$, that is, up to fifteen runners
 \cite{Rosenfeld,Rosenfeld9,Trak,SungTrak,Allikvere}; see the survey \cite{PS} and also
 \cite{Tao}.
@@ -264,8 +264,9 @@ nonnegative rational coefficients. Theorems \ref{thm:five}, \ref{thm:six} and \r
 depend on finite searches. All of these use only integers and exact fractions, with every
 rounding directed so that a box can be discarded only when it contains no counterexample. For
 each search we state the domain, the tests that may discard a box, and why each test is valid.
-Table~\ref{tab:cert} in the appendix lists all finite computations. The programs are supplied
-as ancillary files.
+Table~\ref{tab:cert} in the appendix lists all finite computations. The ancillary
+file \texttt{verify\_paper3.py} repeats all of them, and also the finite checks in
+Section~\ref{sec:open}. It uses only the Python standard library.
 
 \subsection{Organization}
 
@@ -2165,7 +2166,7 @@ preprint, arXiv:2609.02604, 2026.
 \bibitem{BS}
 J.~Barajas and O.~Serra,
 The lonely runner with seven runners,
-\emph{Electron. J. Combin.} \textbf{15} (2008), Research Paper 48.
+\emph{Electron. J. Combin.} \textbf{15} (2008), Research Paper 48; arXiv:0710.4495.
 
 \bibitem{BGGST}
 W.~Bienia, L.~Goddyn, P.~Gvozdjak, A.~Seb\H{o} and M.~Tarsi,
@@ -2195,7 +2196,7 @@ View-obstruction problems,
 \bibitem{Henriksson}
 A.~Henriksson,
 Boundary phase orders and a finite test for timely loneliness,
-unrefereed preprint, 2 December 2026, doi:10.5281/zenodo.24752117.
+unrefereed preprint, 2 December 2026, doi:10.5281/zenodo.24752118.
 
 \bibitem{PS}
 G.~Perarnau and O.~Serra,
@@ -2215,7 +2216,8 @@ On the time for a runner to get lonely,
 \bibitem{Rosenfeld}
 M.~Rosenfeld,
 The lonely runner conjecture holds for eight runners,
-preprint, arXiv:2509.14111, 2025.
+\emph{Math. Comp.}, published online 2026,
+doi:10.1090/mcom/4243; arXiv:2509.14111.
 
 \bibitem{Rosenfeld9}
 M.~Rosenfeld,
@@ -2225,17 +2227,19 @@ preprint, arXiv:2512.01912, 2025.
 \bibitem{SungTrak}
 T.~Sungkawichai and T.~Trakulthongchai,
 Eleven, twelve, and thirteen lonely runners,
-preprint, arXiv:2604.23906, 2026.
+\emph{Math. Comp.}, published online 2026,
+doi:10.1090/mcom/4304; arXiv:2604.23906.
 
 \bibitem{Tao}
 T.~Tao,
 Some remarks on the lonely runner conjecture,
-\emph{Contrib. Discrete Math.} \textbf{13} (2018), no.~2, 1--31.
+\emph{Contrib. Discrete Math.} \textbf{13} (2018), no.~2, 1--31; arXiv:1701.02048.
 
 \bibitem{Trak}
 T.~Trakulthongchai,
 Nine and ten lonely runners,
-preprint, arXiv:2511.22427, 2025.
+\emph{Electron. J. Combin.} \textbf{33} (2026), no.~2, Paper No.~2.46;
+arXiv:2511.22427.
 
 \bibitem{Wills}
 J.~M.~Wills,

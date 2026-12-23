@@ -90,7 +90,7 @@ The graph includes 551 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assu
 
 ## Lean 4 verification
 
-Of 21 Lean packages, 18 have no dedicated Lean build workflow (including seven papers in [native/formalizations](native/formalizations/)). For the ten claims in [STATE §8](STATE.md), Fable confirmed a GitHub CI build for Gain55 in [lonely-runner-formal](https://github.com/manthedan/lonely-runner-formal) ([Zenodo](https://doi.org/10.5281/zenodo.25406094)). The other nine had static scans only. CI covers the root package, local Gain55 (both Lean 4.34) and OddCubes (Lean 4.37). Routine formalization remains paused.
+Of 21 Lean packages, the root package, local Gain55 (both Lean 4.34) and OddCubes (Lean 4.37) have green CI runs. The other 18, including the seven in [native/formalizations](native/formalizations/), passed local checks on 22 December 2026 and are configured in [`lean-packages.yml`](.github/workflows/lean-packages.yml), which has not yet run on GitHub. For the ten claims in [STATE §8](STATE.md), Fable confirmed a GitHub CI build for Gain55 in [lonely-runner-formal](https://github.com/manthedan/lonely-runner-formal) ([Zenodo](https://doi.org/10.5281/zenodo.25406094)). Routine formalization remains paused.
 
 ### A two-percent gain in the Lonely Runner problem
 

@@ -257,6 +257,20 @@ entries:
     repo_links: []
     summary: "Function-field analogue: second-order asymptotics and lower bounds for the Chow-Rimanic covering number C_k(q) by an arithmetic-geometric dichotomy."
 
+  - id: "arxiv:2608.11915"
+    year: 2026
+    date: "2026-08-12"
+    authors:
+      - "Stefan Kunis"
+    title: "Positive quadrature and mobile sampling of multivariate trigonometric polynomials"
+    venue_or_source: "arXiv:2608.11915v1"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links:
+      - THM_W64A_UNRESTRICTED
+      - THM_W62A_CUBATURE
+    summary: "Studies positive generalized quadratures (points or curves) exact for multivariate trigonometric polynomials and bounds their covering radius. The repo's cubature is instead supported on coordinate hyperplanes. Only the abstract was compared."
+
   - id: "arxiv:2608.13599"
     year: 2026
     date: "2026-08-01"
@@ -317,7 +331,7 @@ entries:
       - "Francisco Criado"
       - "Francisco Santos"
     title: "Coloopless zonotopes and counterexamples to the Shifted Lonely Runner Conjecture"
-    venue_or_source: "arXiv:2603.24784v4; Discrete Comput. Geom. (online November 2026), per arXiv listing"
+    venue_or_source: "Rev. Mat. Complut. (online November 2026), DOI 10.1007/s13163-026-00609-0; arXiv:2603.24784v4"
     checked_at: "2026-12-22"
     status: supersedes_internal_target
     repo_links:
@@ -543,6 +557,49 @@ entries:
       - INPUT_MARKED_PAIRS
     summary: "Extremal bounds for large GCDs; Lemma 2.1 is an input to INPUT_MARKED_PAIRS, and the argument also underlies Hu-Jing."
 
+  - id: "arxiv:2011.04027"
+    year: 2020
+    date: "2020-11-08"
+    authors:
+      - "Lucas Slot"
+      - "Monique Laurent"
+    title: "Sum-of-squares hierarchies for binary polynomial optimization"
+    venue_or_source: "Math. Program. 197 (2023), 621-660, DOI 10.1007/s10107-021-01745-9; arXiv:2011.04027v3"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links:
+      - THM_W64A_WEIGHTED_SIGNS
+    summary: "Bounds the error of sum-of-squares hierarchies on the Boolean cube by least roots of Krawtchouk polynomials. Related to degree bounds for nonnegative functions of signs, without the repo's group weights. Only the abstract was compared."
+
+  - id: "arxiv:2010.02271"
+    year: 2020
+    date: "2020-10-05"
+    authors:
+      - "Felipe Gonçalves"
+      - "João P. G. Ramos"
+    title: "Bounds for the Lonely Runner Problem via Linear Programming"
+    venue_or_source: "Bull. Braz. Math. Soc. (N.S.) 53 (2022), 595-603, DOI 10.1007/s00574-021-00272-7; arXiv:2010.02271v2"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links:
+      - THM_W64A_UNRESTRICTED
+    summary: "Linear programming framework for upper and lower bounds in the lonely runner problem. Close in method to the repo's trigonometric tests on the torus. Only the abstract was compared."
+
+  - id: "arxiv:2009.12080"
+    year: 2020
+    date: "2020-09-25"
+    authors:
+      - "Jana Cslovjecsek"
+      - "Romanos Diogenes Malikiosis"
+      - "Márton Naszódi"
+      - "Matthias Schymura"
+    title: "Computing the covering radius of a polytope with an application to lonely runners"
+    venue_or_source: "Combinatorica 42 (2022), 463-490, DOI 10.1007/s00493-020-4633-8; arXiv:2009.12080v2"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links: []
+    summary: "New algorithm for the covering radius of a rational polytope, applied to zonotopes to prove the lonely runner property for three runners with individual starting points. Cited in the Fourier-degree and free-shift manuscripts."
+
   - id: "arxiv:2006.00516"
     year: 2020
     date: "2020-05-31"
@@ -628,6 +685,22 @@ entries:
     repo_links:
       - THM_W54C_SQUARE
     summary: "Explicit prime number theorem in progressions, used modulo 3."
+
+  - id: "arxiv:1702.04579"
+    year: 2017
+    date: "2017-02-15"
+    authors:
+      - "Jacob Carruth"
+      - "Noam Elkies"
+      - "Felipe Gonçalves"
+      - "Michael Kelly"
+    title: "The Beurling-Selberg Box Minorant Problem via Linear Programming Bounds"
+    venue_or_source: "arXiv:1702.04579v2"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links:
+      - THM_W64A_UNRESTRICTED
+    summary: "Minorants of a box indicator with Fourier support in the same box: none of positive mass exists in large dimension, and explicit ones are built in dimensions 1 to 5. The repo bounds total degree on the torus instead. Only the abstract was compared."
 
   - id: "henze-malikiosis-2017"
     year: 2017
@@ -727,6 +800,21 @@ entries:
     repo_links: []
     summary: "Short proof of Kneser's addition theorem, followed by the odd-cubes Lean formalization."
 
+  - id: "arxiv:1201.3261"
+    year: 2012
+    date: "2012-01-16"
+    authors:
+      - "Itai Benjamini"
+      - "Ori Gurel-Gurevich"
+      - "Ron Peled"
+    title: "On K-wise Independent Distributions and Boolean Functions"
+    venue_or_source: "arXiv:1201.3261v1 (extended abstract, on the authors' websites since 2007)"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links:
+      - THM_W64A_UNRESTRICTED
+    summary: "How much k-wise independence fools AND, Majority, Tribes and percolation, partly via the classical moment problem. Related to the sign and moment laws behind the repo's cubature. Only the abstract was compared."
+
   - id: "arxiv:1102.4464"
     year: 2011
     date: "2011-02-22"
@@ -738,6 +826,21 @@ entries:
     status: known_background
     repo_links: []
     summary: "Random speed sets have loneliness at least 1/2 - epsilon with probability tending to one."
+
+  - id: "arxiv:0801.0059"
+    year: 2007
+    date: "2007-12-31"
+    authors:
+      - "Ron Peled"
+      - "Ariel Yadin"
+      - "Amir Yehudayoff"
+    title: "The Maximal Probability that k-wise Independent Bits are All 1"
+    venue_or_source: "Random Structures Algorithms 38 (2011), 502-525, DOI 10.1002/rsa.20329; arXiv:0801.0059v3"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links:
+      - THM_W64A_UNRESTRICTED
+    summary: "Explicit lower bound for the largest all-ones probability of k-wise independent bits with equal marginals, matching the bound of Benjamini et al. up to lower-order factors. Uses the classical moment problem. Only the abstract was compared."
 
   - id: "arxiv:0710.4495"
     year: 2007
@@ -934,6 +1037,20 @@ entries:
     status: known_background
     repo_links: []
     summary: "Equivalent quasirandomness properties of cyclic sets; background for the Sidon-triples preprint."
+
+  - id: "linial-nisan-1990"
+    year: 1990
+    date: "1990-12"
+    authors:
+      - "Nathan Linial"
+      - "Noam Nisan"
+    title: "Approximate inclusion-exclusion"
+    venue_or_source: "Combinatorica 10 (1990), 349-365, DOI 10.1007/BF02128670"
+    checked_at: "2026-12-22"
+    status: known_background
+    repo_links:
+      - THM_W64A_UNRESTRICTED
+    summary: "Approximates the size of a union from the sizes of intersections of few of the sets. Classical source for low-order inclusion-exclusion, cited in the Fourier-degree manuscript."
 
   - id: "vaaler-1985"
     year: 1985

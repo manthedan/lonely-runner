@@ -25,7 +25,24 @@ None of these proves ordinary shifted or unshifted LRC.
 Run `pdflatex manuscript.tex` twice. The bibliography is inline. Appendix B
 holds a standard-library Python program that checks the six-offset upper bound
 and the one finite case, `{0,…,5}`, left in the lower bound. It prints
-`verified`.
+`verified`. It uses `assert`, so run it without `-O`; the ancillary script does
+not have this restriction.
+
+## Reproduce the finite checks
+
+From this directory, with Python 3.9 or later (tested on 3.11 and 3.12) and nothing else (the file also
+runs when copied elsewhere on its own):
+
+```bash
+python3 -OB ancillary/verify_paper2.py
+```
+
+It takes about a second, prints `All 12 checks passed.` and exits with status 0.
+It covers both checks of Appendix B, the exclusion at frequency `(3, 15)`, the
+colour margins, the `2×2` grid, the shifted witness `15/94 < 1/6`, the exact
+fibre sums and Pell approximants for `√2 − 1`, and the exponent in Appendix A.
+The general arguments are proved by hand in the manuscript. For arXiv, upload
+the contents of `ancillary/` as `anc/`.
 
 ## Sources
 
@@ -48,8 +65,8 @@ and the one finite case, `{0,…,5}`, left in the lower bound. It prints
 
 ## Before submission
 
-- **Check the remaining bibliography entries.** The Cslovjecsek et al. title
-  and pages were checked against Crossref, and the Blanco–Criado–Santos entry
-  matches `native/literature.yaml`. The others were written from memory.
-- **Fill in the author line.**
-- **Compile with a full TeX installation.** No PDF has been built yet.
+- [ ] Fill in the author line.
+- [ ] Compile with a full TeX installation. No PDF has been built yet.
+- [x] Bibliography checked entry by entry on 2026-12-22 against arXiv, Crossref,
+      zbMATH and `native/literature.yaml`.
+- [x] Ancillary script runs from an isolated copy (2026-12-22).

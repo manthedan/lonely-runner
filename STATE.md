@@ -153,26 +153,26 @@ Explicit free-shift margin (Result J) and $`101/100\le a_6\le48/35`$. Singer num
 
 ## 8. All ten Lean-verified claims
 
-"Static scan" means no `sorry`, `admit`, `axiom`, `native_decide` or `unsafe` outside the statement file, with a `CheckAxioms.lean`. **Only Gain55 has a build confirmed from CI.** The other nine live in eight packages for which no GitHub CI run was found, were not rebuilt, and (except `THM_COPRIME_3Q`) were not compared line by line with their card text. See [`native/Lean-claims.md`](native/Lean-claims.md) for the 21-package map. 18 of the 21 have no dedicated Lean build workflow.
+"Static scan" means no `sorry`, `admit`, `axiom`, `native_decide` or `unsafe` outside the statement file, with a `CheckAxioms.lean`. **Only Gain55 has a build confirmed from CI.** The other nine live in eight packages that passed a local build, axiom check and Nanoda replay on 22 December 2026. [`lean-packages.yml`](.github/workflows/lean-packages.yml) now covers them but has not yet run on GitHub. Except for `THM_COPRIME_3Q`, they were not compared line by line with their card text. See [`native/Lean-claims.md`](native/Lean-claims.md) for the 21-package map. The same workflow covers 18 of the 21; the other three have their own.
 
 | Card | Statement | Location | Evidence |
 |---|---|---|---|
 | `THM_GAIN55` | Theorem A | [`gain55-preprint/lean/`](gain55-preprint/lean/) | External static scan, CI pass, statement read |
-| `THM_COPRIME_3Q` | Result B′, also for sets with few small-ratio pairs | [`coprime-clearance/lean`](native/formalizations/coprime-clearance/lean/) | Static scan, statement read |
-| `THM_TWO_GRIDS` | Exact LRC for unions of two dilated intervals | [`two-grids/lean`](native/formalizations/two-grids/lean/) | Static scan |
-| `THM_MISSING_1_D` | $`L>1/(N+1)`$ for replacements above $`N`$ omitting $`1`$ or some $`d\le2N/5`$, with few new speeds | [`missing-replacements/lean`](native/formalizations/missing-replacements/lean/) | Static scan |
-| `THM_REPLACEMENT_RIGIDITY` | $`L\ge1/n`$ after one, or $`O(n/\log n)`$ for huge $`n`$, replacements in $`g\{1..n-1\}`$ | [`replacement-rigidity/lean`](native/formalizations/replacement-rigidity/lean/) | Static scan |
-| `THM_MEDIANT_HYBRID` | Lower bound for $`p_N(G\cup R)`$ with $`G`$ in a dilated grid | [`mediant-hybrid/lean`](native/formalizations/mediant-hybrid/lean/) | Static scan |
-| `THM_WITNESS_DENSITY_EQ` | $`s^2/24\le p_N\le4\sqrt s`$ for the rational witness density $`s`$ | [`band-laws/lean`](native/formalizations/band-laws/lean/) | Static scan |
-| `THM_BAND_FOURSET_ONETHIRD` | Rational-time clearing criterion and a one-third band law | [`band-laws/lean`](native/formalizations/band-laws/lean/) | Static scan |
-| `THM_WINDOW_FORCING_6C` | Counting inequalities forcing speeds into windows when $`p_N`$ is small | [`window-forcing/lean`](native/formalizations/window-forcing/lean/) | Static scan |
-| `THM_POISSON_GAPS_152016` | Not about runners: Poisson pair correlations force $`\limsup`$ gap $`>1.52016235`$ | [`poisson-gaps/lean`](archive/legacy/poisson-gaps/lean/) | Static scan |
+| `THM_COPRIME_3Q` | Result B′, also for sets with few small-ratio pairs | [`coprime-clearance/lean`](native/formalizations/coprime-clearance/lean/) | Static scan, local build, statement read |
+| `THM_TWO_GRIDS` | Exact LRC for unions of two dilated intervals | [`two-grids/lean`](native/formalizations/two-grids/lean/) | Static scan, local build |
+| `THM_MISSING_1_D` | $`L>1/(N+1)`$ for replacements above $`N`$ omitting $`1`$ or some $`d\le2N/5`$, with few new speeds | [`missing-replacements/lean`](native/formalizations/missing-replacements/lean/) | Static scan, local build |
+| `THM_REPLACEMENT_RIGIDITY` | $`L\ge1/n`$ after one, or $`O(n/\log n)`$ for huge $`n`$, replacements in $`g\{1..n-1\}`$ | [`replacement-rigidity/lean`](native/formalizations/replacement-rigidity/lean/) | Static scan, local build |
+| `THM_MEDIANT_HYBRID` | Lower bound for $`p_N(G\cup R)`$ with $`G`$ in a dilated grid | [`mediant-hybrid/lean`](native/formalizations/mediant-hybrid/lean/) | Static scan, local build |
+| `THM_WITNESS_DENSITY_EQ` | $`s^2/24\le p_N\le4\sqrt s`$ for the rational witness density $`s`$ | [`band-laws/lean`](native/formalizations/band-laws/lean/) | Static scan, local build |
+| `THM_BAND_FOURSET_ONETHIRD` | Rational-time clearing criterion and a one-third band law | [`band-laws/lean`](native/formalizations/band-laws/lean/) | Static scan, local build |
+| `THM_WINDOW_FORCING_6C` | Counting inequalities forcing speeds into windows when $`p_N`$ is small | [`window-forcing/lean`](native/formalizations/window-forcing/lean/) | Static scan, local build |
+| `THM_POISSON_GAPS_152016` | Not about runners: Poisson pair correlations force $`\limsup`$ gap $`>1.52016235`$ | [`poisson-gaps/lean`](archive/legacy/poisson-gaps/lean/) | Static scan, local build |
 
 None of the ten depends on another card.
 
 ## 9. Audit, CI and novelty status
 
-**Checked for the Lean audit.** The `gain55` statement, solution and axiom files; escape-hatch scans of `gain55` and eight formalization branches; CI results through the GitHub API; transitive tiers over the whole graph. **Not done:** rebuilding Lean projects, human checking of any proof, or a full literature search. CI in this repository covers the root package, local Gain55 (both Lean 4.34) and OddCubes (Lean 4.37). Routine formalization is paused.
+**Checked for the Lean audit.** The `gain55` statement, solution and axiom files; escape-hatch scans of `gain55` and eight formalization branches; CI results through the GitHub API; transitive tiers over the whole graph. **Not done in that audit:** rebuilding Lean projects, human checking of any proof, or a full literature search. A later local pass on 22 December rebuilt the 18 Lean 4.37 packages that lacked a workflow. Green CI runs exist for the root package, local Gain55 (both Lean 4.34) and OddCubes (Lean 4.37). Routine formalization is paused.
 
 **Novelty of 25 flagship cards** (`novelty` field, checked 22 December 2026 against `native/literature.yaml` and a shallow `lit_radar` search). `new` means no prior statement of the headline was found. It is **not** a priority claim. `unknown` means a neighbouring literature has not been searched adequately. Other cards were not reviewed in this pass.
 
@@ -203,7 +203,7 @@ None of the ten depends on another card.
 **Actions.**
 
 1. Audit the main blockers: `THM_STRUCT_DUAL_FREIMAN`, `THM_GRID_INPUT`, `INPUT_TWELVE_SPEEDS`, `THM_DENSE_GRAPH_INPUT`.
-2. Run CI for the eight packages, or downgrade nine cards to "Lean, unbuilt in CI".
+2. Confirm a green `lean-packages.yml` run for the eight packages, or downgrade nine cards to "Lean, unbuilt in CI".
 3. Send Theorem A, Result B and Result E to a human number theorist.
 4. Search the cubature and probability literature for the `unknown` cards, and compare the first-arrival cards with the works named in Section 9.
 

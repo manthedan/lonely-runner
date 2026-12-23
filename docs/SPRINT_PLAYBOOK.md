@@ -17,6 +17,21 @@ python3 native/query_graph.py --validate --assurance
 - Record the base commit, claim IDs, allowed files and required evidence.
   A counterexample or a precise obstruction is a useful outcome.
 
+## Fund questions, not walls
+
+Set no per-wall quota of waves or results. Fund falsifiable questions, with at
+most two or three active at once. Before launching a wave, record for each:
+
+- **Target:** one sentence with its quantifiers.
+- **Prior art:** a `lit_radar` search and a check of
+  [`native/literature.yaml`](../native/literature.yaml). Note the date, the
+  query and the closest known statement. No match is not a priority claim.
+- **Adversarial family:** the speed sets or constructions most likely to
+  refute the target. Test them first.
+- **Kill condition:** what result would end the question. It stops
+  automatically after two consecutive waves that yield only constant tuning or
+  special cases. Restart it only as a new question with a new target.
+
 ## Run independent waves
 
 The orchestrator starts parallel tasks with native `isolation: "worktree"`.
@@ -51,6 +66,24 @@ Keep the shared graph and dashboards under one integrator's control.
   statement, authors, title, journal, year and pages or DOI. Preprints and
   internal drafts retain their actual assurance status.
 
+## Keep an immutable audit trail
+
+A wave patched after referee review must archive both the referee report and
+the diff of the fixes. Without both, its cards cannot be promoted to `AUDITED`
+or higher.
+
+- Before the bundle is committed, add `audit_report.md` and `postfix.diff` to
+  `native/replays/<wave>/` and list them in its `manifest.json`.
+- After it is committed, never edit the bundle or its manifest. Put the two
+  files in a new `native/replays/<wave>_audit/` with its own `manifest.json`
+  (`wave_id` matching the folder name, plus the SHA-256 of every file).
+- The report names the reviewer's model, the reviewed commit or file hashes,
+  each objection and the verdict. The diff runs from the reviewed text to the
+  patched text.
+- Send every mathematical patch back to an independent referee before
+  promotion. Archive that verdict too. Later rounds add new files and leave
+  earlier reports unchanged.
+
 ## Check exact evidence
 
 Use integers and rational arithmetic. Run verifiers with `python3 -OB`.
@@ -58,6 +91,24 @@ Fail explicitly on a bad certificate. No `assert`, binary floats or
 floating-point `math` functions. Give every division a visible `Fraction`
 operand and run `native/check_verifier_ast.py --strict` on new verifiers.
 Keep objects in JSON-compatible YAML and verify the graph without PyYAML.
+
+## Stress flagship theorems
+
+Before publication, give each flagship theorem to at least one fresh session
+that sees only the statement and its definitions, with no proof, blueprint or
+verdict. Ask it to reconstruct a proof or break the statement, including
+boundary and equality cases. Archive the outcome with the audit trail. A failed
+reconstruction does not refute a theorem, but record it. A counterexample
+reopens the claim.
+
+## Record novelty honestly
+
+Every newly promoted flagship card records a `novelty` value (`new`, `replay`,
+`literature` or `unknown`) checked against `native/literature.yaml`. Use
+`unknown` when a neighbouring literature has not been searched adequately, and
+`new` only when the search found no prior statement. `new` is not a priority
+claim. Add relevant papers to the ledger in the same change, and revisit
+affected cards when an entry supersedes or overlaps them.
 
 ## Calibrate every 10–15 waves
 

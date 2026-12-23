@@ -271,33 +271,46 @@ Section~\ref{sec:open}. It uses only the Python standard library.
 \paragraph{Formal verification.}
 Part of this paper has also been formalized in Lean~4 with Mathlib v4.37.0. The development
 contains no \texttt{sorry} and uses no axioms beyond the three standard ones
-(\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}). Its declarations are
-replayed by \texttt{leanchecker}, and its main results are checked again by Nanoda, an
-independent type checker for Lean. The following statements are machine-checked:
+(\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}). Its 1{,}914
+declarations are replayed by \texttt{leanchecker}, and its 166 main results are checked again
+by Nanoda, an independent type checker for Lean, in a replay of 49{,}987 declarations
+including dependencies. The following statements are machine-checked:
 \begin{itemize}
+\item the values $S_1=\frac12$, $S_2=\frac23$, $S_3=\frac34$ and $S_4=\frac{31}{45}$, with
+ both bounds, for real and for integer speeds, and that $\tau(v)<S_k$ for $k=2,3,4$. In
+ particular the bound $S_4\le31/45$, for which the introduction relies on a separate
+ computation, is proved here: the Lean kernel itself evaluates the certificate and the chain
+ searches;
+\item the lemmas of Section~\ref{sec:geometry}, on chains, strict ratio bounds, affine
+ families, short components, clearing a grid and arithmetic progressions, the soundness of
+ the chain search of Definition~\ref{def:search}, and Remark~\ref{rem:contrast};
 \item the lower bounds $S_5\ge95/66$, $S_6\ge55/42$ and $S_7\ge26433/17672$, already for
- integer speeds, with their explicit families; the lower bound $S_9\ge5050/3077$ and
- Bonfioli's family for $k=8$ (Section~\ref{sec:open});
+ integer speeds, with their explicit families;
+\item every row of the table in Section~\ref{sec:open} ($k=8,9,10,11,12,14,16$), with the
+ exact first arrivals and the resulting lower bounds for $S_k$, and Bonfioli's family for
+ $k=8$;
 \item Theorem~\ref{thm:ap}, including $P_k\to\frac12$;
 \item Theorem~\ref{thm:dispersion}, Corollary~\ref{cor:cluster} and Theorems
  \ref{thm:barrier} and \ref{thm:outliers};
 \item Lemma~\ref{lem:quad}, through six polynomial certificates whose Bernstein bases have
  the natural degrees in $q$ and $\sigma$ instead of the degree $\nu$ of \eqref{eq:bern};
 \item Lemma~\ref{lem:fourbudget}, Theorem~\ref{thm:conc} and Propositions \ref{prop:half},
- \ref{prop:overrun} and \ref{prop:merge}.
+ \ref{prop:overrun} and \ref{prop:merge}, with the consequences and the example stated after
+ Lemma~\ref{lem:fourbudget} and Theorem~\ref{thm:conc}.
 \end{itemize}
-The matching upper bounds for the small cases are \emph{not} formalized in Lean: neither
+The upper bounds for five, six and seven speeds are \emph{not} formalized in Lean: neither
 $S_5\le95/66$ nor $S_6\le55/42$, nor that these values are not attained, nor the bound
 $\tau(v)\le26433/17672$ for $v_7/v_1\le32$. Consequently the equalities in Theorems
 \ref{thm:five}--\ref{thm:seven} and the inequalities $S_5>S_6<S_7$ are not machine-checked.
 Also not formalized are the ranges of $v_k/v_1$ and the profile $\Phi$ in Theorems
-\ref{thm:five} and \ref{thm:six}, the rows of the table in Section~\ref{sec:open} other than
-$k=9$, and various remarks and examples. The finite computations behind these upper bounds,
-ranges, profile and table rows are carried out in exact integer and rational arithmetic by
-\texttt{verify\_paper3.py}. That is a computer check but not a formal proof, and the
-arguments which reduce the theorems to the searches are proved only in the text. The
-correspondence between the Lean statements and those printed here has not been independently
-reviewed.
+\ref{thm:five} and \ref{thm:six}, the lemmas and propositions of Sections \ref{sec:small}
+and \ref{sec:seven} that belong to these searches, and what the text cites from other work or
+draws from these theorems, such as $\tau(v)\le223/168$ for $v_7\ge28^6v_1$. The finite
+computations behind the upper bounds, ranges and profile are carried out in exact integer and
+rational arithmetic by \texttt{verify\_paper3.py}. That is a computer check but not a formal
+proof, and the arguments which reduce these theorems to the searches are proved only in the
+text. The correspondence between the Lean statements and those printed here has not been
+independently reviewed.
 
 \subsection{Organization}
 

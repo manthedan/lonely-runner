@@ -35,21 +35,31 @@ hand-proved statements on finitely many examples and are not part of a proof. Th
 
 Package: [`paper3_rifford_arrival`](../../native/formalizations/paper3_rifford_arrival/)
 (Lean 4 + Mathlib v4.37.0). No `sorry`; only the axioms `propext`, `Classical.choice` and
-`Quot.sound`. `leanchecker` replays the package's declarations, and Nanoda rechecks the main
-results listed in its `formalization.yaml`. The package README maps each statement to its Lean
-declaration and lists where the proofs depart from the manuscript.
+`Quot.sound`. The package has 1,914 declarations, which `leanchecker` replays (33 modules), and
+166 main results listed in its `formalization.yaml`, which Nanoda rechecks (49,987 declarations
+including dependencies). These figures are from the verification run recorded in commit
+`702008f`. The package README maps each statement to its Lean declaration and lists where the
+proofs depart from the manuscript.
 
 Machine-checked:
 
+- Exact `S_1 = 1/2`, `S_2 = 2/3`, `S_3 = 3/4` and `S_4 = 31/45`, with both bounds, over real and
+  integer speeds; non-attainment for `k = 2, 3, 4`. The bound `S_4 <= 31/45`, which the manuscript
+  only quotes, is proved purely inside the Lean kernel.
+- All Section 2 lemmas (chains, strict ratio bounds, affine families, short components, grid
+  clearing, the progression lemmas), soundness of the chain search (Def. 2.3), Rem. 2.11.
 - Lower bounds `S_5 >= 95/66`, `S_6 >= 55/42`, `S_7 >= 26433/17672` (already over integer
-  speeds, with exact first arrivals on the explicit families) and `S_9 >= 5050/3077`; Bonfioli's
-  `k = 8` family.
+  speeds, with exact first arrivals on the explicit families).
+- Every Section 6 table row (`k = 8, 9, 10, 11, 12, 14, 16`), with the exact first arrivals and
+  lower bounds for `S_k`; Bonfioli's `k = 8` family.
 - Thm 1.4 (progression barrier, `P_k -> 1/2`).
 - Thm 1.5 and Cor 1.6 (`k^(-2/3)` dispersion); Thm 1.7 (sharp individual-train density barrier).
 - Thm 1.8 (outlier supremum).
 - Lemma 4.1 (all six polynomial certificates, in Bernstein bases of natural degree rather than
   the manuscript's uniform degree); Lemma 4.7; Thm 4.8 (shifted dispersion).
 - Prop 4.9 (half-density sharpness), Prop 4.11 (strict overruns), Prop 5.2 (high-ratio merging).
+- The consequences and example stated after Lemma 4.7 and Thm 4.8 (three budgets do not
+  suffice, half-lap majority, geometric growth).
 
 **Not** in Lean:
 
@@ -57,12 +67,15 @@ Machine-checked:
   and `S_7` through ratio 32 (`<= 26433/17672`). So the package does not prove the equalities
   `S_5 = 95/66`, `S_6 = 55/42`, the bounded-ratio supremum of Thm 1.3, or `S_5 > S_6 < S_7`.
 - The ratio ranges and the profile `Phi` of Thms 1.1 and 1.2.
-- The rows of the Section 6 table other than `k = 9`, and various remarks and examples.
+- The lemmas and propositions of Sections 3 and 5 that belong to these searches, and what the
+  text cites from other work or draws from these theorems (such as `tau(v) <= 223/168` for
+  `v_7 >= 28^6 v_1`).
 
-The finite computations behind these items are run by `ancillary/verify_paper3.py` in exact
-integer and rational arithmetic (all 17 checks passed on 2026-12-23). The reductions from the
-theorems to the searches are proved only in the manuscript. The match between the Lean
-statements and the manuscript has not been independently reviewed.
+The finite computations behind the upper bounds, ranges and profile are run by
+`ancillary/verify_paper3.py` in exact integer and rational arithmetic (all 17 checks passed on
+2026-12-23). The reductions from these theorems to the searches are proved only in the
+manuscript. The match between the Lean statements and the manuscript has not been independently
+reviewed.
 
 ## Where each result comes from
 

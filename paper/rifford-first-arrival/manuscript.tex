@@ -268,6 +268,37 @@ Table~\ref{tab:cert} in the appendix lists all finite computations. The ancillar
 file \texttt{verify\_paper3.py} repeats all of them, and also the finite checks in
 Section~\ref{sec:open}. It uses only the Python standard library.
 
+\paragraph{Formal verification.}
+Part of this paper has also been formalized in Lean~4 with Mathlib v4.37.0. The development
+contains no \texttt{sorry} and uses no axioms beyond the three standard ones
+(\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}). Its declarations are
+replayed by \texttt{leanchecker}, and its main results are checked again by Nanoda, an
+independent type checker for Lean. The following statements are machine-checked:
+\begin{itemize}
+\item the lower bounds $S_5\ge95/66$, $S_6\ge55/42$ and $S_7\ge26433/17672$, already for
+ integer speeds, with their explicit families; the lower bound $S_9\ge5050/3077$ and
+ Bonfioli's family for $k=8$ (Section~\ref{sec:open});
+\item Theorem~\ref{thm:ap}, including $P_k\to\frac12$;
+\item Theorem~\ref{thm:dispersion}, Corollary~\ref{cor:cluster} and Theorems
+ \ref{thm:barrier} and \ref{thm:outliers};
+\item Lemma~\ref{lem:quad}, through six polynomial certificates whose Bernstein bases have
+ the natural degrees in $q$ and $\sigma$ instead of the degree $\nu$ of \eqref{eq:bern};
+\item Lemma~\ref{lem:fourbudget}, Theorem~\ref{thm:conc} and Propositions \ref{prop:half},
+ \ref{prop:overrun} and \ref{prop:merge}.
+\end{itemize}
+The matching upper bounds for the small cases are \emph{not} formalized in Lean: neither
+$S_5\le95/66$ nor $S_6\le55/42$, nor that these values are not attained, nor the bound
+$\tau(v)\le26433/17672$ for $v_7/v_1\le32$. Consequently the equalities in Theorems
+\ref{thm:five}--\ref{thm:seven} and the inequalities $S_5>S_6<S_7$ are not machine-checked.
+Also not formalized are the ranges of $v_k/v_1$ and the profile $\Phi$ in Theorems
+\ref{thm:five} and \ref{thm:six}, the rows of the table in Section~\ref{sec:open} other than
+$k=9$, and various remarks and examples. The finite computations behind these upper bounds,
+ranges, profile and table rows are carried out in exact integer and rational arithmetic by
+\texttt{verify\_paper3.py}. That is a computer check but not a formal proof, and the
+arguments which reduce the theorems to the searches are proved only in the text. The
+correspondence between the Lean statements and those printed here has not been independently
+reviewed.
+
 \subsection{Organization}
 
 Section~\ref{sec:geometry} sets up the interval geometry, reduces the first arrival to finite

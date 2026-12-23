@@ -31,6 +31,39 @@ hand-proved statements on finitely many examples and are not part of a proof. Th
 `S_4 ≤ 31/45`, which the manuscript only quotes, is not checked. For arXiv, upload the contents of
 `ancillary/` as `anc/`.
 
+## Lean 4 verification
+
+Package: [`paper3_rifford_arrival`](../../native/formalizations/paper3_rifford_arrival/)
+(Lean 4 + Mathlib v4.37.0). No `sorry`; only the axioms `propext`, `Classical.choice` and
+`Quot.sound`. `leanchecker` replays the package's declarations, and Nanoda rechecks the main
+results listed in its `formalization.yaml`. The package README maps each statement to its Lean
+declaration and lists where the proofs depart from the manuscript.
+
+Machine-checked:
+
+- Lower bounds `S_5 >= 95/66`, `S_6 >= 55/42`, `S_7 >= 26433/17672` (already over integer
+  speeds, with exact first arrivals on the explicit families) and `S_9 >= 5050/3077`; Bonfioli's
+  `k = 8` family.
+- Thm 1.4 (progression barrier, `P_k -> 1/2`).
+- Thm 1.5 and Cor 1.6 (`k^(-2/3)` dispersion); Thm 1.7 (sharp individual-train density barrier).
+- Thm 1.8 (outlier supremum).
+- Lemma 4.1 (all six polynomial certificates, in Bernstein bases of natural degree rather than
+  the manuscript's uniform degree); Lemma 4.7; Thm 4.8 (shifted dispersion).
+- Prop 4.9 (half-density sharpness), Prop 4.11 (strict overruns), Prop 5.2 (high-ratio merging).
+
+**Not** in Lean:
+
+- The finite-tree exhaustive upper bounds: `S_5 <= 95/66`, `S_6 <= 55/42` (and non-attainment),
+  and `S_7` through ratio 32 (`<= 26433/17672`). So the package does not prove the equalities
+  `S_5 = 95/66`, `S_6 = 55/42`, the bounded-ratio supremum of Thm 1.3, or `S_5 > S_6 < S_7`.
+- The ratio ranges and the profile `Phi` of Thms 1.1 and 1.2.
+- The rows of the Section 6 table other than `k = 9`, and various remarks and examples.
+
+The finite computations behind these items are run by `ancillary/verify_paper3.py` in exact
+integer and rational arithmetic (all 17 checks passed on 2026-12-23). The reductions from the
+theorems to the searches are proved only in the manuscript. The match between the Lean
+statements and the manuscript has not been independently reviewed.
+
 ## Where each result comes from
 
 Paths are relative to `native/replays/`. The ancillary script is a standalone port of the `verify.py`
@@ -70,6 +103,8 @@ counts were rechecked in exact arithmetic.
 
 - [ ] Supply author names and affiliations (placeholder in `\author`).
 - [ ] Build the PDF with a TeX installation and read the log. This has not been done.
+- [ ] Decide how the Lean package is distributed and cite that location. The manuscript describes
+      the formalization but gives no address for it.
 - [x] Bibliography checked entry by entry on 2026-12-22 against arXiv, Crossref, Zenodo, zbMATH and
       `native/literature.yaml`. The Bonfioli and Henriksson items were unrefereed announcements on
       that date.

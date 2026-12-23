@@ -860,7 +860,7 @@ and $D_m\le D_0$, we get $T-U_m\to0$ geometrically, whence $i_m\to\infty$ by
 item 5.
 \end{proof}
 
-\subsection{Proof of $\inf_{k\ge3}a_k>1$}
+\subsection{Proof of \texorpdfstring{$\inf_{k\ge3}a_k>1$}{inf a\_k > 1}}
 Apply Proposition~\ref{prop:limit} to the hypothetical sequence, and
 Proposition~\ref{prop:descent} to the resulting regular family. If $k$ is
 constant, the velocities in $\mathcal L$ take at most $k$ values, which
@@ -1041,7 +1041,10 @@ values, $X=T(x),Y=T(y)$ satisfy
  \E_t\min(X,Y)=-1/3,\qquad \Prob_t(|X-Y|\le h)\le h\quad(0\le h\le1).
 \]
 Indeed, writing $B(x)=\{x\}(1-\{x\})$, expansion on centred representatives
-gives $\min(\nrm{x},\nrm{y})=B(x)+B(y)-(B(x+y)+B(x-y))/2$.
+gives
+\[
+ \min(\nrm{x},\nrm{y})=B(x)+B(y)-\frac{B(x+y)+B(x-y)}{2}.
+\]
 Each term $B$ averages $1/6$, giving the claim by taking complementary
 maxima. Also $|X-Y|=4\min(\nrm{x+y},\nrm{x-y})$, so use a union bound.
 For offsets $A<B<C<D$ the absolute frequencies are
@@ -2367,7 +2370,8 @@ Lemma~\ref{lem:overtake} & \texttt{overtake\_aux}, \texttt{two\_sub\_lt\_add}
  & \texttt{Local}\\
 Lemma~\ref{lem:arrival} & \texttt{arrival} & \texttt{Local}\\
 Lemma~\ref{lem:frozen} & \texttt{frozen\_pair} & \texttt{Local}\\
-Lemma~\ref{lem:elem}(a) & \texttt{prob\_near\_le} & \texttt{Prob}\\
+Lemma~\ref{lem:elem}(a) & \texttt{prob\_near\_le}, \texttt{prob\_near\_le'}
+ & \texttt{Prob}, \texttt{Transport}\\
 Lemma~\ref{lem:elem}(b),(c) & \texttt{prob\_edge\_le},
  \texttt{prob\_sum\_near\_le} & \texttt{Transport}\\
 Lemma~\ref{lem:elem}(d) & \texttt{prob\_neighbour\_le} & \texttt{Separation}\\
@@ -2386,12 +2390,13 @@ The constants are the same in both versions. The text treats null sets and
 measurability more briefly, and it shortens a few elementary arguments. For
 example, it uses the Chebyshev and Cauchy--Schwarz inequalities in
 Lemma~\ref{lem:crowd}, where the Lean proof uses quadratic inequalities to the
-same effect.
+same effect, and Lemma~\ref{lem:frozen} omits the extra hypothesis $d_{IL}\le c$
+kept in \texttt{frozen\_pair}.
 
 \section{Exact verification for six runners}\label{app:code}
 Run \texttt{python3 -OB verify\_paper2.py} on the ancillary file.
-It needs Python 3.9 or later with only the standard library, and runs in about
-35--45 seconds on one processor core. All comparisons use integers
+It needs Python 3.9 or later with only the standard library, and runs in under
+a minute on one processor core. All comparisons use integers
 or rational arithmetic. Here are the input data for the individual
 evaluations. The last column specifies meeting \emph{offsets}, not indices.
 \[
@@ -2438,7 +2443,7 @@ one can use phases on the $1/(5QH)$ mesh: in units of $1/(QH)$ only the
 order of the four generic fractional parts matters, so assign them
 $1/5,\ldots,4/5$ in that order.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 
 \bibitem{ACS}
 D.~Alc\'antara, F.~Criado and F.~Santos,

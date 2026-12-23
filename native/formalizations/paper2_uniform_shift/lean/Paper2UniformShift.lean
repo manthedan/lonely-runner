@@ -1,0 +1,15 @@
+module
+
+public import Paper2UniformShift.Defs
+public import Paper2UniformShift.Window
+public import Paper2UniformShift.WindowSharp
+public import Paper2UniformShift.Upper
+public import Paper2UniformShift.Forest
+public import Paper2UniformShift.Branch
+public import Paper2UniformShift.Joins
+public import Paper2UniformShift.Transfer
+public import Paper2UniformShift.Integrals
+public import Paper2UniformShift.Equality
+public import Paper2UniformShift.Persist
+public import Paper2UniformShift.Geometry
+public import Paper2UniformShift.Baseline

@@ -1,0 +1,59 @@
+module
+
+import Paper2UniformShift
+import Lean.Elab.Command
+import Lean.Util.CollectAxioms
+
+-- the first unit window
+#print axioms Paper2.integral_weight
+#print axioms Paper2.tangency
+#print axioms Paper2.fibre_sum
+#print axioms Paper2.window_lower_bound
+#print axioms Paper2.window_exists
+#print axioms Paper2.window_attained
+#print axioms Paper2.window_sharp_even
+#print axioms Paper2.window_odd
+#print axioms Paper2.window_odd_tendsto
+-- the forest lemma and the window inequality
+#print axioms Paper2.forest_card
+#print axioms Paper2.forest_lemma
+#print axioms Paper2.joins_card_le
+#print axioms Paper2.branch_formula
+#print axioms Paper2.lintegral_joins_total
+#print axioms Paper2.lintegral_win_total
+#print axioms Paper2.ae_joins_eq
+#print axioms Paper2.persist
+#print axioms Paper2.behind
+#print axioms Paper2.not_covered
+-- the baseline
+#print axioms Paper2.one_le_card_mul_Gamma
+#print axioms Paper2.one_lt_card_mul_Gamma
+#print axioms Paper2.one_le_card_mul_GammaRank
+#print axioms Paper2.one_lt_card_mul_GammaRank
+#print axioms Paper2.Gamma_singleton
+#print axioms Paper2.one_le_aConst
+#print axioms Paper2.aConst_two
+#print axioms Paper2.aConst_le_rank
+#print axioms Paper2.isGLB_rank
+-- explicit witnesses
+#print axioms Paper2.six_witness
+#print axioms Paper2.six_upper
+#print axioms Paper2.grid22_upper
+#print axioms Paper2.grid23_upper
+#print axioms Paper2.grid22
+#print axioms Paper2.aConst_six
+
+/-! Fail unless every declaration of the library uses only the three standard axioms. -/
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let mut n : Nat := 0
+  for (mod, i) in env.header.moduleNames.zipIdx do
+    if (`Paper2UniformShift).isPrefixOf mod then
+      for name in env.header.moduleData[i]!.constNames do
+        let bad := (← collectAxioms name).filter fun a =>
+          !(#[``propext, ``Classical.choice, ``Quot.sound].contains a)
+        unless bad.isEmpty do throwError "{name} depends on {bad}"
+        n := n + 1
+  if n < 100 then throwError "only {n} declarations inspected"
+  logInfo m!"{n} declarations, only standard axioms"

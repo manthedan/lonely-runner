@@ -1,7 +1,8 @@
 # Paper 1: exact certificates for the Fourier degree of slab-avoiding tests
 
-Lean 4 package for the finite, exact part of
-[`manuscript.tex`](../../../paper/fourier-degree-theta-m-over-log-m/manuscript.tex).
+Lean 4 package for the certificate criteria, the exact examples and the upper-bound section of
+[`manuscript.tex`](../../../paper/fourier-degree-theta-m-over-log-m/manuscript.tex), including
+Theorem 1.1 (ii) and all of Theorem 1.3.
 Sources are in [`lean/`](lean). Toolchain `leanprover/lean4:v4.37.0`, Mathlib `v4.37.0`
 (`b19a33db`), as in the sibling packages.
 
@@ -32,13 +33,21 @@ the span of `{e(n·x) : |n|₁ ≤ d}` has positive Haar mean and is `≤ 0` whe
 | Lemma 5.1 | `Taper.integral_T_sq`, `Taper.integral_U_sq`, `Taper.integral_V_sq` | `∫T² ≥ Ωᵐ Γ²`, `∫U_j² ≤ B² Ωᵐ⁻¹`, `∫V_j² ≤ j² Ωᵐ⁻¹` |
 | Lemma 5.2 | `Taper.T_sq_le_R`, `Taper.integral_R` | `T² ≤ Rᵢ` where `‖xᵢ‖ ≤ rᵢ`, and `∫Rᵢ ≤ 𝔠ᵢ² Ωᵐ⁻¹` |
 | Prop. 5.3 | `Taper.test_isTest`, `Taper.isSqm` | for `D, B, M ≥ 1` and all real radii `rᵢ` with `Γ, ϖᵢ > 0`, condition (5.6) makes `P = T² - ∑ᵢ W_M(xᵢ) Rᵢ / ϖᵢ` a test of degree at most `2B + M - 3`, and `P / ∫T²` a square-minus-majorant test of that cost |
+| Thm. 1.1 (ii) | `dStar_upper_asymptotic` | for all `c` and `ε > 0` there is `m₀ > 2c` with `d*(m, r) ≤ (1 + ε) m / log m` for `m ≥ m₀` and `0 ≤ rᵢ ≤ c/m` |
+| Thm. 1.3 (i) | `sqm_upper_asymptotic`, `sqm_upper_nat` | under the same hypotheses `d*(m, r) ≤ sqm m r ≤ (1 + ε) m / log m` |
+| §5.2 | `Taper.Large.criterion`, `Taper.Large.cost_bound`, `Taper.eventually_large` | condition (5.6) and the cost bound for `D = M = ⌊m / log² m⌋`, `B = ⌈(1 + ε/2) m / (2 log m)⌉`, under explicit lower bounds on `log m` that hold for all large `m` |
+| (5.7) | `IsSqm.sqrt_le` | `√(m - e) ≤ √(2d + 1) + √(2 H_e e)` for a square-minus-majorant test of cost at most `d` with `deg A ≤ e` |
+| (5.8) | `IsSqm.sum_pin_le` | `∑ᵢ ∫ ‖A(x with xᵢ = 0)‖² ≤ 2d + 1` for a square-minus-majorant test of cost at most `d` |
+| Thm. 1.3 (ii) | `sqm_lower_asymptotic`, `isSqm_cost_ge`, `sqm_zero_lower_asymptotic` | for `ε > 0` there is `m₁` with `sqm m r ≥ (1 - ε) m / log m` for `m ≥ m₁` and all `rᵢ ≥ 0`, in particular for `r = 0` |
 | Thm. 1.3 (iii) | `Taper.sqm_226_le_111` | `sqm 226 (1/227) ≤ 111` |
 | §5.2 | `dStar_226_le_111` | `d*(226, 1/227) ≤ 111` |
 | §1.1 | `shifted_five_counterexample` | for speeds `(1,2,3,4,5)` and shifts `(0,46,38,47,72)/94`, every real `t` has some `‖vᵢt + φᵢ‖ ≤ 15/94`, and `15/94 < 1/6` |
 | §1.1 | `shifted_five_attained`, `shifted_five_max` | equality at `t = 45/94`, so `max_t minᵢ ‖vᵢt + φᵢ‖ = 15/94` |
 | §1.1 | `shifted_five_not_lonely` | no real `t` has `‖vᵢt + φᵢ‖ ≥ 1/6` for all five `i` |
 
-In Lean `1/227` is the constant vector of radii, as an element of `Fin 226 → ℝ`.
+In Lean `1/227` is the constant vector of radii, as an element of `Fin 226 → ℝ`. `dStar` and `sqm`
+take values in `ℕ∞`, and the asymptotic theorems compare them with real numbers in `EReal`.
+`sqm_upper_nat` and `isSqm_cost_ge` are the same bounds for natural numbers `d`.
 
 `dStar_le_of_certificate` does not follow the manuscript's convex separation argument. The test is
 explicit: with `f_S` the sum of the coordinate permutations of `f` evaluated with the coordinates in
@@ -49,12 +58,17 @@ The proof of Proposition 5.3 follows Section 5.1, with two changes of form. The 
 `V_j`, `Rᵢ` live on `𝕋ᵐ` and use only frequencies with `nᵢ = 0`, instead of living on `𝕋^{m-1}`. And
 `∫T² ≥ Ωᵐ Γ²` uses the tangent line `(y)₊² ≥ 2Γy - Γ²` in place of Jensen's inequality.
 
+The proof of Theorem 1.3 (ii) follows Section 5.3. The restriction of `A` to `xᵢ = 0` is again a
+function on `𝕋ᵐ`, namely `x ↦ A (update x i 0)`, and Parseval's identity is applied to it there.
+
 The shifted witness is proved for all real times, not on a grid: eleven intervals cover `[0, 1]`, and
 on each of them one runner stays within `15/94` of one integer.
 
 ## What is not proved here
 
-- The asymptotic results: Theorems 1.1, 1.2 and 1.3 (i), (ii), and Corollary 1.4.
+- Theorem 1.1 (i) and (iii), Theorem 1.2 and Corollary 1.4. The lower bound proved here is for `sqm`,
+  not for `d*`. The sibling package [`paper1_weighted_signs`](../paper1_weighted_signs) treats
+  Theorem 1.2.
 - The Beta integral formula for `γ_s` in Lemma 2.1.
 - The existence of a cubature measure in Proposition 2.2 ((a) ⇒ (b) and (c) ⇒ (b)), and (b) ⇒ (c) for
   measures that are not finitely supported.

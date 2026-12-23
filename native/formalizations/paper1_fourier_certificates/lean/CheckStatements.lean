@@ -122,6 +122,78 @@ example (m D B M : ℕ) (r : Fin m → ℝ) (hD : 1 ≤ D) (hB : 1 ≤ B) (hM : 
   have h := Taper.test_isTest hD hB hM hG hr hc
   ⟨h.1, h.2.mean_pos, h.2.nonpos⟩
 
+-- Theorem 1.1 (ii): for `C ≥ 0` and `ε > 0` there is `m₀ > 2C` such that for `m ≥ m₀` and all radii
+-- `0 ≤ rᵢ ≤ C / m` a test of some degree `d ≤ (1 + ε) m / log m` exists.
+example (C ε : ℝ) (_ : 0 ≤ C) (hε : 0 < ε) : ∃ m₀ : ℕ, 2 * C < m₀ ∧ ∀ m : ℕ, m₀ ≤ m →
+    ∀ r : Fin m → ℝ, (∀ i, 0 ≤ r i ∧ r i ≤ C / m) →
+      ∃ d : ℕ, (d : ℝ) ≤ (1 + ε) * (m / Real.log m) ∧ ∃ P : UnitAddTorus (Fin m) → ℝ,
+        (fun x => (P x : ℂ)) ∈ Submodule.span ℂ
+          ((fun n : Fin m → ℤ => ⇑(mFourier n)) '' {n | ∑ i, (n i).natAbs ≤ d}) ∧
+        0 < ∫ x, P x ∂(μ m) ∧ ∀ x, (∃ i, ‖x i‖ ≤ r i) → P x ≤ 0 := by
+  obtain ⟨m₀, h₀, h⟩ := sqm_upper_nat C hε
+  refine ⟨m₀, h₀, fun m hm r hr => ?_⟩
+  obtain ⟨d, h₁, h₂⟩ := h m hm r hr
+  obtain ⟨P, hP, ht⟩ := dStar_le_iff.mp ((dStar_le_sqm m r).trans h₁)
+  exact ⟨d, h₂, P, hP, ht.mean_pos, ht.nonpos⟩
+
+-- Theorem 1.3 (i): the same with a square-minus-majorant test of cost at most `d`.
+example (C ε : ℝ) (_ : 0 ≤ C) (hε : 0 < ε) : ∃ m₀ : ℕ, 2 * C < m₀ ∧ ∀ m : ℕ, m₀ ≤ m →
+    ∀ r : Fin m → ℝ, (∀ i, 0 ≤ r i ∧ r i ≤ C / m) →
+      ∃ d : ℕ, (d : ℝ) ≤ (1 + ε) * (m / Real.log m) ∧
+        ∃ (A : UnitAddTorus (Fin m) → ℂ) (Q : Fin m → UnitAddTorus (Fin m) → ℝ),
+        (∃ e, 2 * e ≤ d ∧ A ∈ Submodule.span ℂ
+          ((fun n : Fin m → ℤ => ⇑(mFourier n)) '' {n | ∑ i, (n i).natAbs ≤ e})) ∧
+        (∀ i, (fun x => (Q i x : ℂ)) ∈ Submodule.span ℂ
+          ((fun n : Fin m → ℤ => ⇑(mFourier n)) '' {n | ∑ i, (n i).natAbs ≤ d})) ∧
+        ∫ x, ‖A x‖ ^ 2 ∂(μ m) = 1 ∧ (∀ i x, 0 ≤ Q i x) ∧
+        (∀ i x, ‖x i‖ ≤ r i → ‖A x‖ ^ 2 ≤ Q i x) ∧
+        0 < ∫ x, (‖A x‖ ^ 2 - ∑ i, Q i x) ∂(μ m) := by
+  obtain ⟨m₀, h₀, h⟩ := sqm_upper_nat C hε
+  refine ⟨m₀, h₀, fun m hm r hr => ?_⟩
+  obtain ⟨d, h₁, h₂⟩ := h m hm r hr
+  obtain ⟨A, Q, h⟩ := sqm_le_iff.mp h₁
+  exact ⟨d, h₂, A, Q, h.trig_square, h.trig_majorant, h.normalized, h.nonneg, h.majorant, h.gap⟩
+
+-- Theorem 1.3 (ii): for `ε > 0`, all large `m` and all radii `rᵢ ≥ 0`, a square-minus-majorant
+-- test with `2 deg A ≤ d` and `deg Qᵢ ≤ d` has `d ≥ (1 - ε) m / log m`.
+example (ε : ℝ) (hε : 0 < ε) : ∃ m₁ : ℕ, ∀ m : ℕ, m₁ ≤ m →
+    ∀ r : Fin m → ℝ, (∀ i, 0 ≤ r i) →
+      ∀ (d e : ℕ) (A : UnitAddTorus (Fin m) → ℂ) (Q : Fin m → UnitAddTorus (Fin m) → ℝ),
+        2 * e ≤ d →
+        A ∈ Submodule.span ℂ
+          ((fun n : Fin m → ℤ => ⇑(mFourier n)) '' {n | ∑ i, (n i).natAbs ≤ e}) →
+        (∀ i, (fun x => (Q i x : ℂ)) ∈ Submodule.span ℂ
+          ((fun n : Fin m → ℤ => ⇑(mFourier n)) '' {n | ∑ i, (n i).natAbs ≤ d})) →
+        ∫ x, ‖A x‖ ^ 2 ∂(μ m) = 1 → (∀ i x, 0 ≤ Q i x) →
+        (∀ i x, ‖x i‖ ≤ r i → ‖A x‖ ^ 2 ≤ Q i x) →
+        0 < ∫ x, (‖A x‖ ^ 2 - ∑ i, Q i x) ∂(μ m) → (1 - ε) * (m / Real.log m) ≤ d := by
+  obtain ⟨m₁, h⟩ := isSqm_cost_ge hε
+  exact ⟨m₁, fun m hm r hr d e A Q he hA hQ h1 h0 hs hg =>
+    h m hm r hr d A Q ⟨h1, ⟨e, he, hA⟩, hQ, h0, hs, hg⟩⟩
+
+-- Inequality (5.7), with `H_e = ∑_{j ≤ e} 1 / j`.
+example (m d e : ℕ) (r : Fin m → ℝ) (hr : ∀ i, 0 ≤ r i) (A : UnitAddTorus (Fin m) → ℂ)
+    (Q : Fin m → UnitAddTorus (Fin m) → ℝ) (h : IsSqm d r A Q) (hA : A ∈ trigSpan m e) :
+    √((m : ℝ) - e) ≤
+      √(2 * d + 1) + √(2 * ((∑ j ∈ Finset.Icc 1 e, 1 / (j : ℚ) : ℚ) : ℝ) * e) := h.sqrt_le hr hA
+
+-- The same three theorems for the least degree `dStar` and the least cost `sqm`, which are extended
+-- natural numbers. The inequalities with a real side are between extended reals.
+example (C ε : ℝ) (_ : 0 ≤ C) (hε : 0 < ε) : ∃ m₀ : ℕ, 2 * C < m₀ ∧ ∀ m : ℕ, m₀ ≤ m →
+    ∀ r : Fin m → ℝ, (∀ i, 0 ≤ r i ∧ r i ≤ C / m) →
+      ((dStar m r : ENNReal) : EReal) ≤ (((1 + ε) * (m / Real.log m) : ℝ) : EReal) :=
+  dStar_upper_asymptotic C hε
+example (C ε : ℝ) (_ : 0 ≤ C) (hε : 0 < ε) : ∃ m₀ : ℕ, 2 * C < m₀ ∧ ∀ m : ℕ, m₀ ≤ m →
+    ∀ r : Fin m → ℝ, (∀ i, 0 ≤ r i ∧ r i ≤ C / m) → dStar m r ≤ sqm m r ∧
+      ((sqm m r : ENNReal) : EReal) ≤ (((1 + ε) * (m / Real.log m) : ℝ) : EReal) :=
+  sqm_upper_asymptotic C hε
+example (ε : ℝ) (hε : 0 < ε) : ∃ m₁ : ℕ, ∀ m : ℕ, m₁ ≤ m → ∀ r : Fin m → ℝ, (∀ i, 0 ≤ r i) →
+    (((1 - ε) * (m / Real.log m) : ℝ) : EReal) ≤ ((sqm m r : ENNReal) : EReal) :=
+  sqm_lower_asymptotic hε
+example (ε : ℝ) (hε : 0 < ε) : ∃ m₁ : ℕ, ∀ m : ℕ, m₁ ≤ m →
+    (((1 - ε) * (m / Real.log m) : ℝ) : EReal) ≤ ((sqm m fun _ => 0 : ENNReal) : EReal) :=
+  sqm_zero_lower_asymptotic hε
+
 -- The five shifted runners: speeds `1, …, 5` and shifts `(0, 46, 38, 47, 72) / 94`, with the
 -- distance to the nearest integer written as `|y - round y|`.
 example (t : ℝ) : |1 * t + 0 / 94 - round (1 * t + 0 / 94)| ≤ 15 / 94 ∨

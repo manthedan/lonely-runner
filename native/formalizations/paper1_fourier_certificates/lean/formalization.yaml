@@ -2,10 +2,11 @@ version: v0.4
 project:
   name: "Exact certificates for the Fourier degree of slab-avoiding tests"
   description: >-
-    The finite, exact part of the Paper 1 manuscript: the averaging identity
-    and certificate criteria for d*(m,0), the small-dimension degrees, the
-    degree 111 test at m = 226 with radius 1/227, the square-minus-majorant
-    construction, and the shifted five-runner counterexample.
+    From the Paper 1 manuscript: the averaging identity and certificate
+    criteria for d*(m,0), the small-dimension degrees, the degree 111 test at
+    m = 226 with radius 1/227, the shifted five-runner counterexample, and the
+    asymptotic square-minus-majorant threshold: d*(m,r) <= sqm(m,r) <=
+    (1+eps) m/log m for radii at most c/m, and sqm(m,r) >= (1-eps) m/log m.
   authors: ["Daniel Dubats"]
   responsible_maintainers: ["Daniel Dubats"]
   license: MIT
@@ -17,7 +18,7 @@ classification:
 sources:
   - title: "The Fourier degree of slab-avoiding tests on the torus and shifted lonely runners"
     type: manuscript
-    location: "Proposition 2.2, Lemma 5.1, Lemma 5.2, Propositions 5.3 and 5.4, Section 5.2, Theorem 1.3 (iii)"
+    location: "Theorem 1.1 (ii), Theorem 1.3, Proposition 2.2, Lemmas 5.1 and 5.2, Propositions 5.3 and 5.4, Sections 5.2 and 5.3"
     id: ../../../../paper/fourier-degree-theta-m-over-log-m/manuscript.tex
     relationship: formalizes
     note: Coverage and omissions are listed in ../README.md.
@@ -197,6 +198,58 @@ status:
       file: Paper1FourierCertificates/HarmonicTaper.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.Taper.Large.criterion
+      file: Paper1FourierCertificates/UpperAsymptotic.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.Taper.Large.sqm_le
+      file: Paper1FourierCertificates/UpperAsymptotic.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.Taper.eventually_large
+      file: Paper1FourierCertificates/UpperAsymptotic.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.sqm_upper_nat
+      file: Paper1FourierCertificates/UpperAsymptotic.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.sqm_upper_asymptotic
+      file: Paper1FourierCertificates/UpperAsymptotic.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.dStar_upper_asymptotic
+      file: Paper1FourierCertificates/UpperAsymptotic.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.integral_norm_sq_charSum
+      file: Paper1FourierCertificates/LowerSqm.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.integral_pin_le
+      file: Paper1FourierCertificates/LowerSqm.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.IsSqm.sum_pin_le
+      file: Paper1FourierCertificates/LowerSqm.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.IsSqm.sqrt_le
+      file: Paper1FourierCertificates/LowerSqm.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.isSqm_cost_ge
+      file: Paper1FourierCertificates/LowerSqm.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.sqm_lower_asymptotic
+      file: Paper1FourierCertificates/LowerSqm.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper1.sqm_zero_lower_asymptotic
+      file: Paper1FourierCertificates/LowerSqm.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
     - declaration: Paper1.shifted_five_counterexample
       file: Paper1FourierCertificates/Shifted.lean
       sorry_count: 0
@@ -226,9 +279,14 @@ fidelity:
     by the manuscript's convex separation argument. The auxiliary functions
     in Proposition 5.3 live on the m-torus with frequencies n_i = 0, and a
     tangent line replaces Jensen's inequality. The shifted counterexample is
-    proved for all real times. Not formalized: the asymptotic Theorems 1.1,
-    1.2 and 1.3 (i), (ii), Corollary 1.4, the Beta integral formula of Lemma
-    2.1, and the converse directions of Proposition 2.2.
+    proved for all real times. In Section 5.2 the asymptotic statements are
+    explicit inequalities under lower bounds on log m. In Section 5.3 the
+    restriction to x_i = 0 is a function on the m-torus that does not depend
+    on x_i. The least costs are extended natural numbers, and the asymptotic
+    bounds compare them with real numbers in the extended reals. Not
+    formalized here: Theorem 1.1 (i) and (iii), Theorem 1.2, Corollary 1.4,
+    the Beta integral formula of Lemma 2.1, and the converse directions of
+    Proposition 2.2.
 review:
   status: self-assessed
   notes: >-

@@ -11,4 +11,6 @@ public import Paper1FourierCertificates.Monomials
 public import Paper1FourierCertificates.Certificates
 public import Paper1FourierCertificates.Taper
 public import Paper1FourierCertificates.HarmonicTaper
+public import Paper1FourierCertificates.UpperAsymptotic
+public import Paper1FourierCertificates.LowerSqm
 public import Paper1FourierCertificates.Shifted

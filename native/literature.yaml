@@ -25,6 +25,21 @@ entries:
       - THM_W62E_TRANSFER
     summary: "Proves LRC for n distinct integer speeds of height at most (2+epsilon)n, n >= n0, with absolute epsilon and n0 (title typo is as posted). This covers the repo's qualitative stability targets just above 2n; the all-C case stays open."
 
+  - id: "bonfioli-2026"
+    year: 2026
+    date: "2026-12-07"
+    authors:
+      - "Vico Bonfioli"
+    title: "Covering at infinity and bounded lonely times for seven runners"
+    venue_or_source: "Manuscript and code, DOI 10.5281/zenodo.24953580"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links:
+      - THM_W58C_SIX
+      - THM_W62G_CONCENTRATION
+      - THM_W50A_DECIDE
+    summary: "Unrefereed, AI-produced and computer-assisted. States N_5=2 in Rifford's covering problem (two laps suffice for six speeds) and a finiteness criterion. Predates the repo's six-speed supremum, which gives the exact value."
+
   - id: "uyar-2026"
     year: 2026
     date: "2026-12-05"
@@ -37,6 +52,19 @@ entries:
     repo_links:
       - THM_GAIN55
     summary: "Explicit, machine-checked universal gap following Hu-Jing. Its Lean modules are reused (MIT) by gain55, whose constant is far larger."
+
+  - id: "henriksson-2026"
+    year: 2026
+    date: "2026-12-02"
+    authors:
+      - "Adam Henriksson"
+    title: "Boundary phase orders and a finite test for timely loneliness"
+    venue_or_source: "v1 AI-generated draft, DOI 10.5281/zenodo.24752117"
+    checked_at: "2026-12-22"
+    status: complementary
+    repo_links:
+      - THM_W50A_DECIDE
+    summary: "States a finite test for a uniform first-arrival bound at each fixed number of speeds, given LRC in lower dimensions. Overlaps the topic of THM_W50A_DECIDE; only the abstract and opening pages were read."
 
   - id: "ren-2026"
     year: 2026
@@ -498,6 +526,7 @@ entries:
     repo_links:
       - THM_W44C_LAPS
       - THM_W44C_PEAK
+      - THM_W56A_FIVE
     summary: "Studies how many laps are needed before a runner is lonely and recasts this as a covering problem. Its one-lap theorem for small dimensions is used in THM_W44C_LAPS."
 
   - id: "arxiv:2012.02078"

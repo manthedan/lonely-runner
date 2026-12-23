@@ -1,0 +1,2247 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\val}[1]{{\footnotesize #1}}
+
+\allowdisplaybreaks
+
+\title{How late can the first lonely time be?\\[4pt]
+\large Exact small cases, arithmetic progressions, and dispersion}
+\author{[Author names and affiliations to be supplied]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $k$ distinct positive speeds $v_1<\dots<v_k$ let $\tau(v)$ be the first positive time,
+measured in laps of the slowest runner, at which every $v_it$ is at distance at least
+$1/(k+1)$ from the integers, and let $S_k$ be the supremum of $\tau$. The Lonely Runner
+Conjecture asserts that $\tau$ is always finite; we study how large it can be. We prove
+that $S_5=95/66$ and $S_6=55/42$, that neither value is attained, and we determine exactly
+which ratios $v_k/v_1$ allow an arrival later than $k/(k+1)$. For seven speeds the supremum
+over $v_7/v_1\le 32$ is $26433/17672$. Hence $S_5>S_6<S_7$, and worst-case first arrival is
+not monotone in the number of runners. In contrast, for $k\ge10$ an arithmetic progression
+together with an arbitrary slower runner always satisfies $\tau\le 1/2+5/k$, and the
+constant $1/2$ is asymptotically sharp. For general $k$ late arrival forces clustering: if
+$\tau(v)\ge(40/(k+1)^2)^{1/3}$, then more than half of the speeds lie in a window whose
+endpoints have ratio $O(k^6)$. The order $k^{-2/3}$ is optimal for arguments that charge
+each runner separately. Finally, if all but $m$ speeds are at most
+$v_1k(1+2/k)^{-m}$, with $(1+2/k)^m\le 2+1/k$, then the exact supremum of $\tau$ is
+$(1+2/k)^m/(k+1)$. The exact small cases rest on exhaustive searches in exact arithmetic,
+whose logic is described in full.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+\subsection{The first lonely time}
+
+Write $\norm{x}$ for the distance from a real number $x$ to the nearest integer. Let
+$v=(v_1,\dots,v_k)$ be distinct positive real numbers, always listed in increasing order,
+and put
+\[
+   D=k+1,\qquad \delta=\frac1D .
+\]
+We call $t>0$ a \emph{good time} for $v$ if $\norm{v_it}\ge\delta$ for every $i$. The Lonely
+Runner Conjecture of Wills \cite{Wills} and Cusick \cite{Cusick} asserts that every $v$ has a
+good time. (In the usual formulation there are $k+1$ runners on a circle of unit length and
+$v_1,\dots,v_k$ are the speeds relative to one of them.) The conjecture is proved in the
+literature for $k\le6$ (see \cite{BGGST,BHK,BS}), and recent computer-assisted preprints extend
+this to every $k\le14$, that is, up to fifteen runners
+\cite{Rosenfeld,Rosenfeld9,Trak,SungTrak,Allikvere}; see the survey \cite{PS} and also
+\cite{Tao}.
+
+This paper is about the \emph{size} of the first good time. Since good times scale inversely
+with the speeds, the natural unit is a lap of the slowest runner. We therefore define
+\begin{equation}\label{eq:tau}
+   \tau(v)=v_1\cdot\inf\{t>0:\ \norm{v_it}\ge\delta\ \text{ for } 1\le i\le k\}\in(0,\infty],
+   \qquad S_k=\sup_v\tau(v).
+\end{equation}
+The infimum is a minimum whenever it is finite, because the set of good times is closed and
+omits a neighbourhood of $0$. A finite value of $S_k$ would strengthen the conjecture for $k$
+speeds in a scale-free way.
+
+The question of how many laps of the slowest runner are needed was studied by Rifford
+\cite{Rifford}, who recast it as a covering problem. Let $N_{k-1}$ be the least integer $N$
+such that every choice of $k$ speeds has a good time within the first $N$ laps of the slowest
+runner, with $N_{k-1}=\infty$ if there is no such integer. Thus $N_{k-1}=\ceil{S_k}$ when
+$S_k$ is finite. Rifford proved that $N_1=N_2=N_3=1$ (as he notes, these cases had been
+obtained earlier by Chen in another formulation) and that $N_4=2$. Hence one lap always
+suffices for $k\le4$, while $1<S_5\le2$, so that two laps suffice and are needed for five
+speeds. He reported a computer check that $N_5\ge2$, and he conjectured that $N_{k-1}$, and
+hence $S_k$, is finite for every $k$; see also \cite[Conjecture~29]{PS}. Bonfioli
+\cite{Bonfioli} has recently announced a computer-assisted proof that $N_5=2$, that is,
+$S_6\le2$. That manuscript is unrefereed and was produced with an AI system. In
+Theorems~\ref{thm:five} and \ref{thm:six} we determine the exact values of $S_5$ and $S_6$; in
+particular, $N_5=2$ follows.
+
+Clearly $\tau(v)\ge\delta$, and equality holds whenever $v_k\le k v_1$. At time
+$k/(k+1)$, measured in laps of the slowest runner, that runner re-enters the forbidden arc
+around its starting point. We call $v$ \emph{late} if $\tau(v)>k/(k+1)$, that is, if the first
+opportunity offered by the slowest runner is completely wasted. A priori, late examples could
+be more and more extreme as $k$ grows. The small cases below show that the truth is subtler.
+
+\subsection{Exact small cases}
+
+\begin{theorem}[five speeds]\label{thm:five}
+We have $S_5=95/66$, and $\tau(v)<95/66$ for every $v$. The same supremum is obtained if $v$
+is restricted to integer speeds. A vector $v$ with $\tau(v)>5/6$ and $v_5/v_1=\rho$ exists if
+and only if
+\begin{equation}\label{eq:five-range}
+   5<\rho<\frac{1235}{187}.
+\end{equation}
+For each such $\rho$ the supremum of $6\tau(v)$ over all $v$ with $v_5/v_1=\rho$ is
+\begin{equation}\label{eq:five-profile}
+  \Phi(\rho)=
+  \begin{cases}
+    \dfrac{475}{11\rho}, & 5<\rho\le \dfrac{725}{133},\\[8pt]
+    \dfrac{2527}{319}, & \dfrac{725}{133}\le\rho\le\dfrac{7163}{1309},\\[8pt]
+    \dfrac{89167}{2057\rho}, & \dfrac{7163}{1309}\le\rho\le\dfrac{89167}{14399},\\[8pt]
+    \dfrac{49}{\rho}, & \dfrac{85}{13}<\rho<\dfrac{361}{55},\\[8pt]
+    7, & \text{for all remaining $\rho$ in \eqref{eq:five-range}},
+  \end{cases}
+\end{equation}
+and this supremum is attained if and only if $\rho\ge 89167/14399$.
+\end{theorem}
+
+\begin{theorem}[six speeds]\label{thm:six}
+We have $S_6=55/42$, and $\tau(v)<55/42$ for every $v$. The same supremum is obtained for
+integer speeds. A vector $v$ with $\tau(v)>6/7$ and $v_6/v_1=\rho$ exists if and only if
+\begin{equation}\label{eq:six-range}
+  \rho\in\Bigl(6,\frac{43}{6}\Bigr)\cup\Bigl(\frac{468}{55},\frac{3509}{390}\Bigr)
+        \cup\Bigl(\frac{123}{11},\frac{473}{39}\Bigr).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[seven speeds, bounded ratio]\label{thm:seven}
+The supremum of $\tau(v)$ over all $v$ with $k=7$ and $v_7/v_1\le32$ is $26433/17672$, for
+real and for integer speeds. In particular $S_7\ge26433/17672$.
+\end{theorem}
+
+Numerically,
+\[
+  S_5=\tfrac{95}{66}\approx1.4394,\qquad S_6=\tfrac{55}{42}\approx1.3095,\qquad
+  S_7\ge\tfrac{26433}{17672}\approx1.4958 .
+\]
+Thus $S_5>S_6<S_7$. Adding a runner may lower the worst case, since the target distance
+$1/(k+1)$ also shrinks, and it may raise it. Whether speed ratios above $32$ can delay the
+arrival of seven runners even further is open. Ratios of at least $28^6$ cannot
+(Proposition~\ref{prop:merge}).
+
+For comparison, $S_1=\frac12$, $S_2=\frac23$, $S_3=\frac34$ and $S_4=\frac{31}{45}$, so the
+failure of monotonicity already begins with $S_3>S_4$. For $k\le3$ the upper bound $k/(k+1)$
+is trivial when $k=1$ and is Rifford's one-lap theorem when $k=2,3$; it is approached by the
+vectors $(n)$, $(n,2n+1)$ and $(n,2n,3n+1)$. The value $31/45$ is approached by
+$(11n,24n+1,36n+1,99n+1)$. The matching upper bound $S_4\le31/45$ rests on a separate
+computer-assisted case analysis, which is not reproduced here and on which no theorem of this
+paper depends.
+
+\subsection{Arithmetic progressions}
+
+Speeds in arithmetic progression are extremal for the Lonely Runner Conjecture itself: for
+$v=(1,\dots,k)$ the distance $1/(k+1)$ cannot be improved. They are far from extremal for
+late arrival, even when the slowest runner is chosen freely.
+
+\begin{theorem}[arithmetic progression barrier]\label{thm:ap}
+Let $k\ge10$, and suppose that $v_2,\dots,v_k$ is an arithmetic progression. Then, for every
+$v_1<v_2$,
+\begin{equation}\label{eq:ap}
+   \tau(v)\le\min\Bigl\{\frac{k}{k+1},\ \frac12+\frac5k\Bigr\}.
+\end{equation}
+In particular such a $v$ is never late. If $P_k$ denotes the supremum of $\tau$ over this
+class, then $P_k>\frac{k}{2(k+1)}$, so $P_k\to\frac12$ as $k\to\infty$, for real and for
+integer speeds.
+\end{theorem}
+
+\subsection{Dispersion forces early arrival}
+
+For general $k$ we show that a late family must concentrate more than half of its speeds in a
+window of polynomially bounded ratio.
+
+\begin{theorem}[dispersion]\label{thm:dispersion}
+Let $k\ge7$, let $1\le m\le\floor{k/2}$ be an integer, and set
+\begin{equation}\label{eq:disp-par}
+ \eta=1-2m\delta,\quad H=\frac{10}{\delta},\quad
+ R=\frac{8H^2}{\max(\delta,\eta^2/16)},\quad
+ \Theta=\min\Bigl\{(40\delta^2)^{1/3},\ \frac{32\delta}{\eta}\Bigr\}.
+\end{equation}
+Suppose that for every $a>0$ the window $[a,R^2a]$ contains at most $m$ speeds larger than
+$(1-\delta)v_1/\Theta$. Then $\tau(v)<\Theta$.
+\end{theorem}
+
+\begin{corollary}\label{cor:cluster}
+Let $k\ge7$.
+\begin{enumerate}
+\item[(i)] If $\tau(v)\ge(40\delta^2)^{1/3}$, then more than $k/2$ of the speeds exceed
+ $(1-\delta)(40\delta^2)^{-1/3}v_1$ and lie in a common window $[a,640000\,(k+1)^6a]$.
+\item[(ii)] For each $0<c<1/2$ there is a constant $C_c$ such that the following holds for
+ all $k\ge 1/c$. If every window $[a,C_c(k+1)^4a]$ contains at most $ck$ speeds, then
+ $\tau(v)<\dfrac{32}{(1-2c)(k+1)}$.
+\end{enumerate}
+\end{corollary}
+
+The horizon $(40\delta^2)^{1/3}$ has order $k^{-2/3}$. The proof of
+Theorem~\ref{thm:dispersion} starts from a probability density on the time interval for which
+\emph{each} runner forbids mass at most $2\delta$. The next result says that $k^{-2/3}$ is the
+smallest horizon at which this is possible. It is a statement about individual runners only,
+and it does not exclude better joint estimates.
+
+For a probability density $g$ on $[0,1]$ and $y>0$ put
+\begin{equation}\label{eq:J}
+  J_\delta(g;y)=\frac1{2\delta}\int_{\{u\in[0,1]:\ \abs{yu-j}<\delta\text{ for some integer }j\ge1\}}
+     g(u)\,du .
+\end{equation}
+If time $t=\Theta u$ is sampled with density $g$ in $u$, then $2\delta J_\delta(g;v\Theta)$ is
+the probability that a runner of speed $v$ is within $\delta$ of its starting point during a
+return visit, that is, not counting the initial departure. The integral
+$\int_0^{\delta/\Theta}g$ is the probability that a runner of speed $1$ has not yet left the
+forbidden arc around its start.
+
+\begin{theorem}[the individual-train barrier]\label{thm:barrier}
+\begin{enumerate}
+\item[(i)] Let $\varphi(u)=60u^2(1-u)^3$ on $[0,1]$ and $0<\delta\le1/8$. Then
+ $J_\delta(\varphi;y)\le1$ for all $y>0$, and $\int_0^{\delta/\Theta}\varphi\le2\delta$
+ for $\Theta=(10\delta^2)^{1/3}$.
+\item[(ii)] Let $0<\delta<1/2560$, let $\Theta>0$, and let $g$ be any probability density on
+ $[0,1]$, possibly depending on $\delta$ and $\Theta$, such that $J_\delta(g;y)\le1$ for all
+ $y>0$ and $\int_0^{\min(1,\delta/\Theta)}g\le2\delta$. Then $\Theta>(\delta^2/320)^{1/3}$.
+\end{enumerate}
+\end{theorem}
+
+A second, more elementary argument works for all $k\ge3$. It needs wider windows, but it
+tolerates arbitrary starting positions for the fast runners, and in that generality the
+fraction one half is asymptotically optimal. See Theorem~\ref{thm:conc} and
+Proposition~\ref{prop:half}.
+
+\subsection{Few outliers}
+
+The last result is an exact law. It says that $m$ unrestricted runners can delay a block of
+slow runners only by a factor $(1+2/k)^m$.
+
+\begin{theorem}[outliers]\label{thm:outliers}
+Let $k\ge3$ and $1\le m<k$, and suppose that $B=(1+\frac2k)^m\le2+\frac1k$. Among all $v$ with
+\begin{equation}\label{eq:slow-block}
+   v_{k-m}\le\frac{k}{B}\,v_1,
+\end{equation}
+with no upper restriction on the $m$ largest speeds, the supremum of $\tau(v)$ is
+$\dfrac{B}{k+1}$. It is not attained. The same holds for integer speeds.
+\end{theorem}
+
+The admissible range is $m\le(\frac{\log2}{2}+o(1))k$, which allows about $0.3466\,k$ outliers.
+The hypothesis $B\le2+1/k$ is natural: for infinitely many $k$, the formula already fails for
+the first $m$ that violates it (Proposition~\ref{prop:overrun}).
+
+\subsection{Role of computation}\label{ssec:role}
+
+Theorems \ref{thm:ap} and \ref{thm:outliers}, and Theorem~\ref{thm:conc} below, are proved
+without a computer. Theorems \ref{thm:dispersion} and \ref{thm:barrier} depend on one
+polynomial inequality (Lemma~\ref{lem:quad}), which is reduced to six expansions with
+nonnegative rational coefficients. Theorems \ref{thm:five}, \ref{thm:six} and \ref{thm:seven}
+depend on finite searches. All of these use only integers and exact fractions, with every
+rounding directed so that a box can be discarded only when it contains no counterexample. For
+each search we state the domain, the tests that may discard a box, and why each test is valid.
+Table~\ref{tab:cert} in the appendix lists all finite computations. The programs are supplied
+as ancillary files.
+
+\subsection{Organization}
+
+Section~\ref{sec:geometry} sets up the interval geometry, reduces the first arrival to finite
+chains of intervals, and proves Theorem~\ref{thm:ap}. Section~\ref{sec:small} proves
+Theorems \ref{thm:five} and \ref{thm:six}. Section~\ref{sec:dispersion} contains the
+dispersion results and the outlier law. Section~\ref{sec:seven} treats seven speeds.
+Section~\ref{sec:open} lists open problems.
+
+\section{First-arrival geometry}\label{sec:geometry}
+
+\subsection{Trains of intervals}
+
+The quantity $\tau(v)$ is unchanged when all speeds are multiplied by a positive constant, so
+we normalize $v_1=1$ unless we say otherwise. It is convenient to use the time variable
+\[
+   s=Dt .
+\]
+Since $\norm{vt}<\delta$ means $\abs{vt-j}<1/D$ for some integer $j$, a runner of speed $v$ is
+within $\delta$ of its start exactly when
+\begin{equation}\label{eq:train}
+   s\in\Bigl(\frac{Dj-1}{v},\frac{Dj+1}{v}\Bigr)\qquad\text{for some integer }j .
+\end{equation}
+We call this periodic family of open intervals the \emph{train} of $v$. More generally, a
+\emph{train of parameter $p>0$ and offset $\omega$} is the family
+$\omega+p(Dj-1,Dj+1)$, $j\in\Z$. Its intervals have length $2p$, its closed gaps have length
+$(D-2)p$, and its period is $Dp$. The train of $v$ has parameter $1/v$ and offset $0$.
+
+Let $T(v)=D\tau(v)$ be the first good value of $s>0$. The slowest train covers $(0,1)$, leaves
+$[1,k]$ free, and covers $(k,k+2)$. Therefore $T(v)\ge1$, and
+\begin{equation}\label{eq:late}
+   v\text{ is late}\iff T(v)>k\iff\text{the trains of }v_2,\dots,v_k\text{ cover }[1,k].
+\end{equation}
+
+\subsection{Chains}
+
+Chains of intervals were used in this problem by Rifford \cite{Rifford}, in particular in his
+proof that $N_4=2$. We use the following form of the notion, which is suited to exploring all
+speed vectors of bounded ratio at once.
+
+An \emph{endpoint} is a pair $(i,u)$ with $1\le i\le k$ and $u=Dn+1$ for an integer $n\ge0$.
+Its \emph{value} is $u/v_i$, the right end of an interval in the train of $v_i$. There is a
+\emph{jump} from $(i,u)$ to $(j,w)$ if $j\ne i$, $w=Dn+1$ with $n\ge1$, and
+\begin{equation}\label{eq:jump}
+   \frac{w-2}{v_j}<\frac{u}{v_i}<\frac{w}{v_j}.
+\end{equation}
+A \emph{chain} is a sequence of jumps starting at $(1,1)$, which has value $1$.
+
+\begin{lemma}[chains]\label{lem:chain}
+Let $v_1=1<v_2<\dots<v_k$.
+\begin{enumerate}
+\item[(a)] Every endpoint on a chain has value at most $T(v)$.
+\item[(b)] An endpoint on a chain whose value is not a good time admits a jump.
+\item[(c)] If chains have bounded length, then $T(v)$ is finite and is the value of an endpoint
+ on some chain. Consequently $T(v)$ is the largest value reached by chains.
+\item[(d)] Suppose $T(v)>X\ge1$. Then some chain ends at a value greater than $X$. Choose such
+ a chain with as few jumps as possible. If $(g,z),(i,u),(j,w)$ are three consecutive endpoints
+ on it, then
+ \begin{equation}\label{eq:short}
+     \frac{w-2}{v_j}\ge\frac{z}{v_g}.
+ \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) There is no good time in $(0,1)$. Suppose there is none in $(0,u/v_i)$ and that
+\eqref{eq:jump} holds. The open interval $((w-2)/v_j,w/v_j)$ contains no good time and contains
+$u/v_i$, so there is no good time in $(0,w/v_j)$. By induction $T(v)\ge w/v_j$.
+
+(b) If $u/v_i\ge1$ is not good, it lies in an open interval \eqref{eq:train} of some $v_j$.
+Here $j\ne i$, because $u/v_i$ is an endpoint of the train of $v_i$. The interval is not the
+one around $0$, because $1/v_j\le1$. So it has the form $((w-2)/v_j,w/v_j)$ with
+$w=Dn+1$, $n\ge1$.
+
+(c) Take a chain of maximal length. By (b) its last value is a good time, so it is at least
+$T(v)$, and by (a) it is at most $T(v)$. The last assertion follows from (a).
+
+(d) No endpoint of value at most $X$ is good, so each one admits a jump. Values strictly
+increase along a chain, and only finitely many endpoints have value at most $X$. Hence some
+chain passes $X$. In a chain with the fewest jumps, suppose that $(w-2)/v_j<z/v_g$. Since
+$z/v_g<u/v_i<w/v_j$, the interval of $v_j$ contains $z/v_g$. This forces $j\ne g$, because an
+endpoint of a train lies in none of its open intervals. So there is a jump from $(g,z)$
+directly to $(j,w)$, which contradicts minimality.
+\end{proof}
+
+The jump condition \eqref{eq:jump} constrains only ratios of speeds:
+\begin{equation}\label{eq:jumpratio}
+   \frac{v_i}{v_j}<\frac{u}{w-2},\qquad \frac{v_j}{v_i}<\frac{w}{u}.
+\end{equation}
+This lets us explore all chains for \emph{all} speed vectors of bounded ratio at once. A state
+of the exploration is a current endpoint together with a matrix of strict upper bounds on
+speed ratios. The next lemma is the standard shortest-path calculus for such systems, in
+multiplicative form.
+
+\begin{lemma}[strict ratio bounds]\label{lem:dbm}
+Let $A=(A_{ij})_{1\le i,j\le k}$ have positive entries, $A_{ii}=1$, and suppose
+\begin{equation}\label{eq:closed}
+   A_{il}\le A_{ij}A_{jl}\ \ (\text{all }i,j,l),\qquad A_{ij}A_{ji}>1\ \ (i\ne j).
+\end{equation}
+\begin{enumerate}
+\item[(a)] Let $K$ be a nonempty set of indices and let positive reals $(v_i)_{i\in K}$ satisfy
+ $v_i/v_l<A_{il}$ for all distinct $i,l\in K$. Then for $j\notin K$ the admissible values of
+ $v_j$ are exactly those in the nonempty open interval
+ \begin{equation}\label{eq:ext}
+    \max_{i\in K}\frac{v_i}{A_{ij}}<v_j<\min_{l\in K}A_{jl}v_l ,
+ \end{equation}
+ and $(v_i)_{i\in K}$ extends to a full solution. In particular the system
+ $v_i/v_j<A_{ij}$ $(i\neq j)$ is solvable, and is solvable in rationals if the initial values
+ are rational.
+\item[(b)] Add a further constraint $v_i/v_j<Q$ with $i\ne j$. If $QA_{ji}\le1$, the new
+ system is unsolvable. If $QA_{ji}>1$, it is equivalent to the system with matrix
+ \begin{equation}\label{eq:update}
+    A'_{lm}=\min\{A_{lm},\,A_{li}\,Q\,A_{jm}\},
+ \end{equation}
+ and $A'$ again satisfies \eqref{eq:closed}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The constraints between $v_j$ and $K$ are exactly \eqref{eq:ext}. The interval is
+nonempty: for distinct $i,l\in K$ we have $v_i<A_{il}v_l\le A_{ij}A_{jl}v_l$, and for $i=l$ we
+use $A_{ij}A_{ji}>1$. Extending one index at a time gives a full solution.
+
+(b) If $QA_{ji}\le1$, then $v_i<Qv_j$ and $v_j<A_{ji}v_i$ contradict each other. Assume
+$QA_{ji}>1$. The entry $A'_{lm}$ is the smallest product of bounds along a path from $l$ to
+$m$ in the enlarged system. A path that used the new edge twice would contain a cycle through
+it, of product at least $QA_{ji}>1$, and could be shortened. This gives equivalence and the
+triangle inequalities, and every cycle through the new edge has product at least $QA_{ji}>1$.
+All other cycles were present before, so $A'_{lm}A'_{ml}>1$ for $l\ne m$, and the diagonal
+stays equal to $1$ because $A_{li}QA_{jl}\ge QA_{ji}>1$.
+\end{proof}
+
+\begin{definition}[chain search]\label{def:search}
+Let $\Lambda>1$. The \emph{chain search with ratio bound $\Lambda$} starts at the endpoint
+$(1,1)$ with $A_{ij}=1$ for $i<j$, $A_{ii}=1$ and $A_{ij}=\Lambda$ for $i>j$. This encodes
+$v_1<\dots<v_k<\Lambda v_1$ and satisfies \eqref{eq:closed}. At a node with endpoint $(i,u)$
+and matrix $A$ it considers every $j\ne i$ and every $w=Dn+1$, $n\ge1$, with
+$w-2<uA_{ji}$ and $wA_{ij}>u$, adds the two constraints \eqref{eq:jumpratio} by
+Lemma~\ref{lem:dbm}(b), and creates a child with endpoint $(j,w)$ if the constraints are
+consistent.
+\end{definition}
+
+By Lemma~\ref{lem:dbm} every node of this search is realized by actual speed vectors, and every
+chain of every $v$ with $v_k<\Lambda v_1$ appears. If the search tree is finite, chains have
+bounded length and Lemma~\ref{lem:chain}(c) applies to all these $v$.
+
+To verify a chain for an infinite family of integer vectors we use the following observation.
+
+\begin{lemma}[affine families]\label{lem:affine}
+Let $v_i=nA_i+B_i$ with integers $A_i>0$, $B_i\geq 0$. Suppose the jump inequalities
+\begin{equation}\label{eq:cross}
+   (w-2)v_i<uv_j<wv_i
+\end{equation}
+hold strictly for $n=1$, and hold weakly when every $v_l$ is replaced by $A_l$. Then they hold
+strictly for every integer $n\ge1$.
+\end{lemma}
+
+\begin{proof}
+Each inequality has the form $\alpha n+\beta>0$, with $\alpha+\beta>0$ by the case $n=1$ and
+$\alpha\ge0$ by the weak inequality for the leading coefficients.
+\end{proof}
+
+\subsection{Short components}
+
+The next elementary estimate is used to bound speeds from above. It allows independent
+translations of the trains.
+
+\begin{lemma}[components]\label{lem:comp}
+Let $D\ge6$ and $p>q>r>0$. Consider trains of parameters $p,q,r$ with arbitrary offsets.
+\begin{enumerate}
+\item[(a)] Every connected component of the union of the trains of parameters $p,q$ has length
+ less than $4p$.
+\item[(b)] Every connected component of the union of all three trains has length less than
+ $2p+8q$, hence less than $10p$.
+\item[(c)] Suppose $p<1$ and the three trains cover a closed interval of length $D-2$. Then
+ $p>(D-2)/10$, $q>(D-4)/8$, and each of the three trains meets the interval.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A gap of the $p$-train has length $(D-2)p\ge4p>2q$. Since the intervals of the $q$-train
+are separated from each other, a component joining two $p$-intervals would need a single
+$q$-interval to cover the gap, which is impossible. So a component contains at most one
+$p$-interval. If it contains none, it is one $q$-interval, of length $2q<4p$. Otherwise at
+most one $q$-interval extends it beyond each end of the $p$-interval. If only one end is
+extended, the length is less than $2p+2q<4p$. If both are, the $p$-interval contains a full
+gap of the $q$-train, so $2p>(D-2)q\ge4q$, and the length is less than $2p+4q<4p$.
+
+(b) By (a), components of the $q$- and $r$-trains are shorter than $4q<4p$, so again no
+component contains two $p$-intervals. It consists of at most one $p$-interval extended on each
+side by at most one component of the other two trains.
+
+(c) By (b), $D-2<10p$ and $D-2<2p+8q<2+8q$. By (a), any two of the trains cover only closed
+intervals of length less than $4\le D-2$, so no train can be omitted.
+\end{proof}
+
+\subsection{Arithmetic progressions: proof of Theorem~\ref{thm:ap}}\label{ssec:ap}
+
+Let $k\ge10$. Normalize $v_1=1$ and write
+\[
+   v_{j+2}=\frac{\alpha+j}{\lambda}\quad(0\le j\le k-2),\qquad 0<\lambda<\alpha .
+\]
+We use the time variable $x=t/\lambda$. The phases of the fast runners at time $x$ are
+$(\alpha+j)x$, and the phase of the slow runner is $t=\lambda x$. Put
+\[
+  \beta_k=\min\{1-\delta,\ \tfrac12+\tfrac5k\}.
+\]
+We must find a good $t\le\beta_k$. If $v_k\le k$, then $t=\delta$ is good, because
+$\delta\le v_i\delta\le k\delta=1-\delta$. So assume $v_k>k$, that is,
+\begin{equation}\label{eq:ap-alpha}
+   \alpha>k(\lambda-1)+2 .
+\end{equation}
+
+\begin{lemma}[clearing a grid]\label{lem:grid}
+Let $M,q\ge1$ be integers such that
+\begin{equation}\label{eq:gridcond}
+   \delta\Bigl(1+\frac{k-2}{\alpha}\Bigr)\le\frac1q-\delta,\qquad
+   2\delta\le\frac{\lambda M}{q}\le1-2\delta .
+\end{equation}
+Then there is a good time $t$ with $\abs{t-\lambda M/q}\le\delta$.
+\end{lemma}
+
+\begin{proof}
+At $x=M/q$ all fast phases lie in one translate $\theta+\frac1q\Z$ of the $1/q$-grid. Choose
+$\theta$ of minimal absolute value. If $\abs\theta\ge\delta$, all fast phases are at distance at
+least $\delta$ from $\Z$, and we do not move. Suppose $\abs\theta<\delta$, and by symmetry
+$\theta\ge0$ (if $\theta<0$, reverse all signs below). Increase $x$ by
+$(\delta-\theta)/\alpha$. The phase with index $j$ increases by
+$(1+j/\alpha)(\delta-\theta)$, so relative to its original grid cell
+$\frac iq+[0,\frac1q)$ its new offset is at least $\theta+(\delta-\theta)=\delta$ and at most
+\[
+  \theta+\Bigl(1+\frac{k-2}\alpha\Bigr)(\delta-\theta)
+  \le\delta\Bigl(1+\frac{k-2}\alpha\Bigr)\le\frac1q-\delta .
+\]
+Hence every fast phase is at distance at least $\delta$ from $\frac1q\Z\supset\Z$. The change
+in $t=\lambda x$ is at most $\lambda\delta/\alpha<\delta$, so $\delta\le t\le1-\delta$ and the
+slow runner is good as well.
+\end{proof}
+
+\begin{lemma}[small $\lambda$]\label{lem:ap1}
+If $\lambda\le\frac12$, there is a good $t\le\frac12+\delta$.
+\end{lemma}
+
+\begin{proof}
+\emph{Case $\alpha\ge\frac{k-2}{k-1}$.} Take $q=1$ and $M=\ceil{2\delta/\lambda}$. The first
+condition in \eqref{eq:gridcond} holds because $\delta(1+\frac{k-2}\alpha)\le k\delta=1-\delta$.
+If $\lambda\ge2\delta$, then $M=1$ and $2\delta\le\lambda M\le\frac12$. If $\lambda<2\delta$,
+then $2\delta\le\lambda M<4\delta\le\frac12$. Lemma~\ref{lem:grid} applies.
+
+\emph{Case $\alpha<\frac{k-2}{k-1}$ and $\lambda\ge\delta$.} At $x=1$ all fast phases are
+congruent to $\alpha$ modulo $1$. Since $\delta\le\lambda<\alpha<1-\frac1{k-1}<1-\delta$, the
+time $t=\lambda$ is good.
+
+\emph{Case $\alpha<\frac{k-2}{k-1}$ and $\lambda<\delta$.} At an integer $x=M$ all fast phases
+are congruent to $M\alpha$. We claim that $\norm{M\alpha}\ge\delta$ for some integer $M$ with
+$\delta\le M\lambda\le5\delta$. Then $t=M\lambda$ is good and at most
+$5\delta\le\frac5{11}<\frac12$. Suppose the claim fails, and for each such $M$ let
+$\theta_M\in(-\delta,\delta)$ be congruent to $M\alpha$. Consecutive differences
+$\theta_{M+1}-\theta_M$ lie in $(-2\delta,2\delta)$ and are congruent to $\alpha$. As
+$4\delta<1$, only one of $\alpha$, $\alpha-1$ lies in that interval, so the differences are all
+equal to one constant $\kappa$ with
+\[
+  \abs\kappa\ge\min(\alpha,1-\alpha)\ge\lambda ,
+\]
+because $\alpha>\lambda$ and $1-\alpha>\frac1{k-1}>\delta>\lambda$. The first and the last
+admissible $M$ differ by some $N$ with $N\lambda>4\delta-2\lambda>2\delta$. Hence the
+corresponding $\theta$'s differ by $N\abs\kappa>2\delta$, a contradiction.
+\end{proof}
+
+\begin{lemma}[large $\lambda$]\label{lem:ap2}
+If $\lambda\ge1+\frac4k$, there is a good $t\le\beta_k$.
+\end{lemma}
+
+\begin{proof}
+\emph{Case $\lambda\ge3$.} By \eqref{eq:ap-alpha}, $v_2=\alpha/\lambda>k(1-\frac1\lambda)\ge2k/3$.
+Choose $t\in[\delta,\delta+1/v_2]$ with $v_2t\equiv\delta\pmod1$. The remaining fast phases
+exceed this one by at most
+\[
+  \frac{(k-2)t}{\lambda}\le\frac{k-2}3\Bigl(\delta+\frac3{2k}\Bigr)
+  <\frac{k-2}{3k}\cdot\frac52=\frac56-\frac5{3k}<1-\frac2k<1-2\delta ,
+\]
+so all fast phases lie in $[\delta,1-\delta]$ modulo $1$. Also
+$\delta\le t\le\delta+\frac3{2k}<\frac12$.
+
+\emph{Case $1+\frac4k\le\lambda<2$.} Now $\alpha>6$, so
+$\delta(2+\frac{k-2}\alpha)<\frac{k+10}{6(k+1)}$. This is at most $\frac14$ for $k\ge17$ and at
+most $\frac13$ for $k\ge8$. Use Lemma~\ref{lem:grid} with $M=1$ and $q=4$ if $k\ge17$, or
+$q=3$ if $10\le k\le16$. In the first case $\frac14\le\lambda/q<\frac12$, and in the second
+$\frac13\le\lambda/q<\frac23$. These ranges lie in $[2\delta,1-2\delta]$. The good time is at
+most $\frac12+\delta$ or $\frac23+\delta$ respectively, which is at most $\beta_k$.
+
+\emph{Case $2\le\lambda<3$.} Now $\alpha>k+2$, so $\delta(2+\frac{k-2}\alpha)<\delta(2+\frac{k-2}{k+2})<3\delta$.
+For $k\ge17$ this is at most $\frac16$, and we use $q=6$, $M=1$. For $10\le k\le16$ it is at
+most $\frac14$ (for $k=10$ the middle expression equals $\frac8{33}$), and we use $q=4$, $M=1$.
+Then $\lambda/q$ lies in $[\frac13,\frac12)$ or $[\frac12,\frac34)$, again inside
+$[2\delta,1-2\delta]$. The good time is at most $\frac12+\delta$ or $\frac34+\delta$. The latter
+is at most $\beta_k$ for $k\le16$, because $\frac5k-\frac1{k+1}\ge\frac5{16}-\frac1{17}>\frac14$
+and $\frac34+2\delta<1$.
+\end{proof}
+
+There remains the range $\frac12<\lambda<1+\frac4k$.
+
+\begin{lemma}[middle $\lambda$, away from integers]\label{lem:ap3}
+Let $\frac12<\lambda<1+\frac4k$. If $\alpha\ge3-2\delta$, or if $\alpha<3-2\delta$ and
+$\norm\alpha\ge\delta$, there is a good $t\le\beta_k$.
+\end{lemma}
+
+\begin{proof}
+\emph{Case $\alpha\ge3-2\delta$.} Use Lemma~\ref{lem:grid} with $q=2$, $M=1$. The first
+condition is equivalent to $\alpha\ge\frac{2(k-2)}{k-3}=2+\frac2{k-3}$, which holds because
+$1-\frac2{k+1}\ge\frac2{k-3}$ for $k\ge10$. Moreover
+$2\delta\le\frac14<\frac\lambda2<\frac12+\frac2k\le1-2\delta$. The good time is at most
+$\frac12+\frac2k+\delta\le\beta_k$.
+
+Now let $\alpha<3-2\delta$. By \eqref{eq:ap-alpha}, $k(\lambda-1)<1-2\delta$, hence
+$\lambda<1+\frac1k$. At $x=\frac12$ we have $t=\frac\lambda2\in(\frac14,\frac12+\frac1{2k})$.
+
+\emph{Case $\norm\alpha\ge2\delta$.} The fast phases at $x=\frac12$ are $(\alpha+j)/2$, and
+$\norm{y/2}\ge\frac12\norm y$ for every real $y$. So $t=\lambda/2$ is good.
+
+\emph{Case $\delta\le\norm\alpha<2\delta$.} Write $\alpha=l+\theta$ with $l$ an integer and
+$\delta\le\abs\theta<2\delta$. Since $\frac12<\alpha<3-2\delta$, we have $l\in\{1,2\}$. Let
+$\sigma$ be the sign of $\theta$, and take
+\[
+   x=\frac12+\sigma\mu,\qquad \mu=\frac{\delta-\abs\theta/2}{2+\theta}>0 .
+\]
+For $i=l+j$, so that $1\le i\le k$, the fast phase is
+\[
+  (i+\theta)x=\frac i2+\sigma\Bigl(\frac{\abs\theta}2+(i+\theta)\mu\Bigr).
+\]
+The quantity in parentheses is positive. For even $i$ we have $i\ge2$, and it is at least
+$\frac{\abs\theta}2+(2+\theta)\mu=\delta$. For all $i$ it is at most
+\[
+  \delta+\frac{k+\theta}{2+\theta}\cdot\frac\delta2
+  \le\delta+\frac{(k+2\delta)\delta}{4-4\delta}
+  =\delta+\frac14+\frac{\delta}{2k}\le\frac12-\delta ,
+\]
+where we used $\delta-\abs\theta/2\le\delta/2$, $\theta>-2\delta$, $\frac{\delta}{1-\delta}=\frac1k$
+and $k\ge10$. For even $i$ the phase is therefore at distance at least $\delta$ from $\Z$, and
+for odd $i$ it differs from a half-integer by at most $\frac12-\delta$, which gives the same
+conclusion. The change in $t$ is $\lambda\mu\le\delta$, so
+$\delta\le\frac14-\delta\le t\le\frac12+\frac1{2k}+\delta\le\beta_k$.
+\end{proof}
+
+\begin{lemma}[near integers]\label{lem:ap4}
+Let $\frac12<\lambda<1+\frac4k$, $\alpha<3-2\delta$ and $\norm\alpha<\delta$. Then there is a
+good $t\le\beta_k$.
+\end{lemma}
+
+\begin{proof}
+As before $\lambda<1+\frac1k$ and $\alpha=l+\theta$ with $l\in\{1,2\}$ and $\abs\theta<\delta$.
+Choose an integer $u$ coprime to $D$ with $\abs{u-D/2}\le2$ as follows. The pair $\{u,D-u\}$ is
+$\frac{D\pm1}2$ if $D$ is odd, $\frac D2\pm1$ if $4\mid D$, and $\frac D2\pm2$ if
+$D\equiv2\pmod4$. These are coprime to $D$: for odd $D$ we have $2u=D\pm1$, and in the even
+cases both members are odd and a common
+divisor of $\frac D2\pm c$ and $D$ divides $2c\in\{2,4\}$. The inverses $u'$ and $D-u'$ of
+$u$ and $D-u$ modulo $D$ lie on opposite sides of $D/2$. Choose $u$ within the pair so that its
+inverse $u'\in\{1,\dots,D-1\}$ satisfies $u'<D/2$ if $\theta\ge0$ and $u'>D/2$ if $\theta<0$.
+
+Take $x=\dfrac u{D+2\theta}$. For $i=l+j\in\{1,\dots,k\}$ the fast phase is
+\begin{equation}\label{eq:nearint}
+  (i+\theta)x=\frac{iu}D+\Bigl(1-\frac{2i}D\Bigr)\theta x .
+\end{equation}
+Here $0<x\le\frac{D/2+2}{D-2\delta}<1$, so the last term has absolute value less than $\delta$.
+If $iu\not\equiv\pm1\pmod D$, then $iu/D$ is at distance at least $2\delta$ from $\Z$, because
+$i\not\equiv0$, and the phase stays at distance at least $\delta$. If $iu\equiv1$, then $i=u'$
+and $(1-\frac{2u'}D)\theta\ge0$, so the phase moves up from $\frac1D$ modulo $1$, by less than
+$\delta$. If $iu\equiv-1$, then $i=D-u'$, the sign is reversed, and the phase moves down from
+$-\frac1D$ by less than $\delta$. In all cases the distance from $\Z$ is at least $\delta$.
+
+Finally $t=\lambda x$ satisfies
+\[
+  \frac{D-4}{4(D+2\delta)}<t<\Bigl(1+\frac1k\Bigr)\frac{D+4}{2(D-2\delta)}
+  =\frac{D^2(D+4)}{2k(D^2-2)} .
+\]
+The lower bound is at least $\delta$ for $D\ge11$. The upper bound is at most
+$\frac12+\frac5k=\frac{D+9}{2k}$, because
+$(D+9)(D^2-2)-D^2(D+4)=5D^2-2D-18>0$. It is at most $1-\delta=\frac kD$, because
+$2(D-1)^2(D^2-2)-D^3(D+4)=D^4-8D^3-2D^2+8D-4>0$ for $D\ge11$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ap}]
+Lemmas \ref{lem:ap1}--\ref{lem:ap4} cover all cases of \eqref{eq:ap-alpha}, and
+$\frac12+\delta\le\beta_k$. This proves \eqref{eq:ap}. For the lower bound on $P_k$ take
+$v=(1,3,4,\dots,k+1)$, which consists of $k$ integers. Suppose it had a good time
+$t\le\frac{1-\delta}2$. Then $t\ge\delta$ and $2\delta\le2t\le1-\delta$, so
+$\norm{it}\ge\delta$ would hold for all $1\le i\le D$. But among the $D+1$ points
+$0,t,\dots,Dt$ on the circle $\R/\Z$ two are at distance at most $\frac1{D+1}<\delta$, and
+their difference is $it$ for some $1\le i\le D$. This contradiction gives
+$\tau(v)>\frac{1-\delta}2=\frac k{2(k+1)}$. The limit follows.
+\end{proof}
+
+\begin{remark}\label{rem:contrast}
+Two contrasts put the barrier in perspective.
+
+(i) The common start matters. Fix $k\ge2$ and give the runner of speed $v_{j+1}=N+j$ the
+starting position $j/k$, for $0\le j<k$. Up to time $\mathcal R/N$, that is, during
+$\mathcal R$ laps of the slowest runner, the phases differ from the translated grid
+$Nt+\frac jk$ by at most $(k-1)\mathcal R/N$. So some runner is within
+$\frac1{2k}+\frac{(k-1)\mathcal R}N$ of the origin, which is less than $\frac1{k+1}$ for large
+$N$. Arithmetic progressions with individual starting positions can therefore be delayed
+arbitrarily long. With individual starting positions a good time need not exist at all: this
+``shifted'' form of the conjecture is false for $5\le k\le17$ \cite{BCS} and for every
+$k\ge95$ \cite{Poliakova}.
+
+(ii) Late arrival needs repeated visits. The first positive interval of a train has endpoints
+$k/v$ and $(k+2)/v$. A chain that uses only first intervals uses each faster runner at most
+once, so it multiplies the value by less than $(\frac{k+2}k)^{k-1}$ in total. This is less than
+$k$ for every $k\ge6$: for $k=6,7$ compute directly, and for $k\ge8$ use the bound $e^2<8$.
+Hence for $k\ge6$ such a chain never crosses $[1,k]$.
+\end{remark}
+
+\section{Exact suprema for five and six speeds}\label{sec:small}
+
+The proofs of Theorems \ref{thm:five} and \ref{thm:six} have the same two parts. The first part
+shows that a late vector has bounded ratio $v_k/v_1$. The second explores all chains below that
+ratio.
+
+\subsection{Conventions for box searches}\label{ssec:box}
+
+In the first part we must show that no real vector $\xi$ of train parameters and offsets, in a
+given bounded region, makes certain trains cover certain closed windows. We cover the region by
+closed boxes whose vertices lie on a mesh $M^{-1}\Z$, where $M=2^{20}$ for five speeds and
+$M=2^{24}$ for six. Initial lower ends are rounded down and upper ends up. A box that cannot be
+discarded is bisected along one coordinate at a mesh point, and both closed halves are kept, so
+no point is lost. The search succeeds if every branch ends in a discarded box. The choice of
+the coordinate to bisect affects only the running time and the number of nodes.
+
+For a box $\mathcal B$ and a train whose parameter and offset range over $\mathcal B$, we
+replace each of its intervals by the \emph{enlarged} open interval from its least left end to
+its greatest right end over $\mathcal B$, rounded outward. The enlarged interval contains the
+true one for every $\xi\in\mathcal B$. The closed components of a window minus the enlarged
+intervals of some trains are called \emph{holes}. Degenerate one-point holes are retained. No
+point of a hole is covered by these trains, for any $\xi\in\mathcal B$. The following tests
+discard a box.
+
+\begin{enumerate}
+\item[(B1)] \emph{Order.} The box contains no point that satisfies the required strict order of
+ the parameters or the required range of the offsets.
+\item[(B2)] \emph{Missed window.} A train that must meet a window by Lemma~\ref{lem:comp}(c)
+ has no enlarged interval meeting it.
+\item[(B3)] \emph{Long hole.} A hole is at least as long as the bound of Lemma~\ref{lem:comp},
+ or $2r$ for a single train of parameter $r$, allows for the remaining trains.
+\item[(B4)] \emph{Last train.} Only one train is left, with unknown parameter $r$ and offset
+ $\zeta$, and it cannot cover all holes.
+\end{enumerate}
+
+We explain (B4). A hole $[A,B]$ is connected and the intervals of one train are pairwise
+disjoint and open. So the hole must lie inside a single interval of the last train. In several
+of our searches the last train has offset $n\zeta$ in a window labelled by a multiplier
+$n\ge1$. The condition is then that, for some integer $j$,
+\begin{equation}\label{eq:fit}
+  \frac{B-(Dj+1)r}n<\zeta<\frac{A-(Dj-1)r}n .
+\end{equation}
+In particular $2r>B-A$, so all hole lengths give a lower bound for $r$, and an upper bound is
+known from the order of the parameters. Once $r$ is bounded away from $0$ only finitely many
+$j$ are possible for each hole. For each assignment of integers $j$ to holes, every lower bound
+in \eqref{eq:fit} must be smaller than every upper bound. The range of $\zeta$ supplies one
+more pair of bounds. Each comparison eliminates $\zeta$ and is linear in $r$, so it shrinks the
+interval of admissible $r$. Rounding is outward. If this interval becomes empty for every
+assignment, the box is discarded. If the last train has offset $0$, condition \eqref{eq:fit}
+reads $\frac B{Dj+1}<r<\frac A{Dj-1}$ and no elimination is needed. A box that survives (B4) is
+simply bisected, so an unsuccessful fit causes no error.
+
+\subsection{Five speeds: the ratio of a late vector is below 16}
+
+Let $k=5$ and $D=6$. Write the speeds as $1<a<b<c<e$. Assume in this subsection that $v$ is
+late, so the trains of $a,b,c,e$ cover $[1,5]$. The gaps of the $a$-train, in the coordinate
+$as$, are $6i+[1,5]$.
+
+\begin{proposition}\label{prop:5a}
+If $v$ is late, then $a<\frac{17}5$.
+\end{proposition}
+
+\begin{proof}
+Suppose $a\ge\frac{17}5$. We work in the coordinate $as$, in which the trains of $b,c,e$ have
+parameters
+\[
+   1>p=\tfrac ab>q=\tfrac ac>r=\tfrac ae .
+\]
+Let $m=\ceil{(a-1)/6}\ge1$. For $m\le i\le3m-1$ the gap $6i+[1,5]$ is contained in $[a,5a]$.
+Indeed $6m+1\ge a$. For the right end we need $\frac56(a-1)\ge3m-1$. If $m=1$, the left side is
+at least $2$. If $m\ge2$, then $\frac{a-1}6>m-1$, so the left side exceeds $5(m-1)\ge3m-1$.
+Therefore the trains of $b,c,e$ cover these gaps. We use the four gaps
+\begin{equation}\label{eq:5tests}
+  i=nm+j,\qquad(n,j)\in\{(1,0),(1,1),(2,0),(3,-1)\},
+\end{equation}
+which all lie in the range $m\le i\le3m-1$. For $m=1$ some of them coincide.
+
+Translate the gap with label $(n,j)$ by $-6nm$. It becomes the window $W_j=6j+[1,5]$. The
+train of parameter $p$, which had offset $0$, now has offset $-6nm$. Modulo its period $6p$ this
+is $nx$, where $x\in[0,6p)$ is the residue of $-6m$. In the same way the other trains have
+offsets $ny$ and $nz$. We forget how $x,y,z$ depend on $m$ and keep only that the \emph{same}
+$x,y,z$ occur in all four tests. By Lemma~\ref{lem:comp}(c), $p>\frac25$ and $q>\frac14$, and
+every train meets every window.
+
+It suffices to exclude the relaxed system in which $1\ge p>q>r>0$, the offsets $x\in[0,6p)$,
+$y\in[0,6q)$, $z\in[0,6r)$ are independent, and the trains of parameters $p,q,r$ with offsets
+$nx,ny,nz$ cover $W_j$ for all four pairs in \eqref{eq:5tests}. The box search has the four
+variables
+\[
+  (p,x,q,y)\in[\tfrac25,1]\times[0,6]\times[\tfrac14,1]\times[0,6]
+\]
+and treats $r$ as the last train, with $0<z<6r$. (If $z=0$, a small positive change of $z$
+preserves the finitely many strict inclusions.) Tests (B1), (B2) and (B4) discard every branch.
+The tree has $41609$ nodes.
+\end{proof}
+
+\begin{proposition}\label{prop:5b}
+If $v$ is late, then $b<9$ and $c<16$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:5a}, $a<\frac{17}5$. Suppose first that $a\ge\frac{11}5$. The gap
+$[\frac7a,\frac{11}a]$ of the $a$-train lies in $[1,5]$ and is covered by the trains of $b,c,e$.
+Lemma~\ref{lem:comp}(c), after scaling by $a$, gives $\frac ab>\frac25$ and $\frac ac>\frac14$.
+Hence $b<\frac{17}2$ and $c<\frac{68}5$.
+
+Now let $a<\frac{11}5$. Only the interval $(\frac5a,\frac7a)$ of the $a$-train can meet $[1,5]$.
+The longer of the remaining closed pieces has length
+\[
+  J=\max\Bigl\{\frac5a-1,\ 5-\frac7a\Bigr\}\ge\frac32 ,
+\]
+with the minimum at $a=2$. It is covered by the trains of $b,c,e$, so Lemma~\ref{lem:comp}(b)
+gives $J<\frac{10}b$ and $b<\frac{20}3$. If this piece contains a full gap of the $b$-train,
+the trains of $c$ and $e$ cover a closed interval of length $\frac4b>\frac14$. Otherwise at most
+one interval of the $b$-train meets the piece, and the trains of $c$ and $e$ cover a closed
+interval of length at least
+\[
+  \frac12\Bigl(J-\frac2b\Bigr)\ge\frac12\Bigl(J-\frac2a\Bigr)
+  =\frac12\max\Bigl\{\frac3a-1,\ 5-\frac9a\Bigr\}\ge\frac14 ,
+\]
+again with the minimum at $a=2$. In both cases Lemma~\ref{lem:comp}(a) gives
+$\frac4c>\frac14$.
+\end{proof}
+
+\begin{proposition}\label{prop:5c}
+If $v$ is late, then $e<16$.
+\end{proposition}
+
+\begin{proof}
+By Propositions \ref{prop:5a} and \ref{prop:5b} we have $a<\frac{17}5$, $b<9$ and $c<16$. We
+search over
+$(\frac1a,\frac1b,\frac1c)\in[\frac5{17},1]\times[\frac19,1]\times[\frac1{16},1]$ with all
+offsets $0$ and the single window $[1,5]$. A box is discarded by (B1), or if the enlarged trains
+of $a,b,c$ leave a hole of length at least $\frac18$. In the latter case an $e$-train with
+$e\ge16$ cannot cover the hole, because its intervals are open and have length
+$\frac2e\le\frac18$. All branches are discarded, with $7357$ nodes. So $e\ge16$ is incompatible
+with lateness.
+\end{proof}
+
+\subsection{Five speeds: the exact profile}
+
+\begin{proof}[Proof of Theorem~\ref{thm:five}]
+By Proposition~\ref{prop:5c} every late vector satisfies $v_5<16v_1$. The chain search of
+Definition~\ref{def:search} with $\Lambda=16$ is finite and has $3333$ nodes. By
+Lemma~\ref{lem:chain}(c), for every $v$ with $v_5<16v_1$ the number $T(v)$ is the value of an
+endpoint on a chain.
+
+\emph{Projection to the ratio $\rho=v_5/v_1$.} Consider a node with endpoint $(i,u)$ and matrix
+$A$. Its value exceeds $5$ if and only if $v_i/v_1<u/5$. Add this constraint. If the result is
+consistent, we call the node \emph{late} and let $B$ be the updated matrix. (The search itself
+continues with $A$.) By Lemma~\ref{lem:dbm}(a), with $K=\{1\}$ and $j=5$, the ratios $\rho$ that
+occur at this node are exactly those in the open interval
+\[
+   (\rho_-,\rho_+)=\Bigl(\frac1{B_{15}},\,B_{51}\Bigr).
+\]
+Fix such a $\rho$. By Lemma~\ref{lem:dbm}(a), with $K=\{1,5\}$ and $j=i$, the infimum of the
+admissible $v_i$ is $\max\{1/B_{1i},\rho/B_{5i}\}$. So the supremum of the endpoint value
+$u/v_i$ is
+\begin{equation}\label{eq:nodeval}
+   \min\Bigl\{c_*,\frac{d_*}\rho\Bigr\},\qquad c_*=uB_{1i},\quad d_*=uB_{5i}.
+\end{equation}
+For $1<i<5$ it is not attained, because the interval is open. For $i=1$ and $i=5$ the value is
+constant, equal to $u$ and $u/\rho$, and formula \eqref{eq:nodeval} gives the same number. Since
+every endpoint on a chain is at most $T(v)$ and $T(v)$ is one of them, the supremum of $T(v)$
+over late $v$ with ratio $\rho$ is the maximum of \eqref{eq:nodeval} over the late nodes with
+$\rho\in(\rho_-,\rho_+)$. If $\rho$ is rational, the same supremum is approached by rational
+vectors, by Lemma~\ref{lem:dbm}(a), and hence by integer vectors.
+
+There are $1110$ late nodes, with $103$ distinct data $(\rho_-,\rho_+,c_*,d_*,i,u)$. Put
+\[
+ \rho_{\max}=\tfrac{1235}{187},\quad I=\bigl(\tfrac{85}{13},\tfrac{361}{55}\bigr),\quad
+ d_1=\tfrac{475}{11},\quad c_2=\tfrac{2527}{319},\quad d_2=\tfrac{89167}{2057}.
+\]
+Inspection of the finite list shows the following.
+\begin{enumerate}
+\item[(L1)] Every datum has $(\rho_-,\rho_+)\subseteq(5,\rho_{\max})$ and satisfies at least one
+ of: $c_*\le7$; $d_*\le d_1$; $c_*\le c_2$ and $d_*\le d_2$; $(\rho_-,\rho_+)\subseteq I$ and
+ $d_*\le49$.
+\item[(L2)] If $i=1$ then $u=7$. If $i=5$ then either $u\le43$, or $u=49$ and
+ $(\rho_-,\rho_+)\subseteq I$.
+\item[(L3)] The five data in Table~\ref{tab:five} occur.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c|cccccc}
+\hline
+ & $\rho_-$ & $\rho_+$ & $c_*$ & $d_*$ & $i$ & $u$\\
+\hline
+1 & $5$ & $1235/187$ & $7$ & $8645/187$ & $1$ & $7$\\
+2 & $5$ & $5239/935$ & $95/11$ & $475/11$ & $3$ & $25$\\
+3 & $493/91$ & $7657/1309$ & $2527/319$ & $89167/2057$ & $2$ & $19$\\
+4 & $493/91$ & $89167/14399$ & $133/17$ & $89167/2057$ & $2$ & $19$\\
+5 & $85/13$ & $361/55$ & $637/85$ & $49$ & $5$ & $49$\\
+\hline
+\end{tabular}
+\caption{The late data that realize the five-speed profile.}\label{tab:five}
+\end{table}
+
+By (L1) and row~1, late vectors of ratio $\rho$ exist exactly for $5<\rho<\rho_{\max}$. Also by
+(L1), the supremum of $T$ at ratio $\rho$ is at most
+\begin{equation}\label{eq:five-max}
+  \max\Bigl\{7,\ \frac{d_1}\rho,\ \min\Bigl(c_2,\frac{d_2}\rho\Bigr),\
+     \frac{49}\rho\mathbf 1_I(\rho)\Bigr\}.
+\end{equation}
+The breakpoints satisfy
+\[
+ 5<\tfrac{493}{91}<\tfrac{d_1}{c_2}=\tfrac{725}{133}<\tfrac{d_2}{c_2}=\tfrac{7163}{1309}
+ <\tfrac{4693}{847}<\tfrac{5239}{935}<\tfrac{7657}{1309}<\tfrac{d_1}7<\tfrac{d_2}7=\tfrac{89167}{14399}
+ <\tfrac{85}{13}<\tfrac{361}{55}<\rho_{\max}<7 .
+\]
+Hence \eqref{eq:five-max} equals $\Phi(\rho)$ as given in \eqref{eq:five-profile}. The bound is
+reached. Row~2 supplies $d_1/\rho$ for $5<\rho\le d_1/c_2$, where $d_1/\rho<95/11$. Row~3
+supplies $c_2$ for $d_1/c_2\le\rho\le d_2/c_2$, and then $d_2/\rho$ up to
+$\frac{4693}{847}=d_2/\frac{133}{17}$. Row~4 supplies $d_2/\rho$ from there up to $d_2/7$. Row~1
+supplies $7$ throughout, and row~5 supplies $49/\rho$ on $I$.
+
+\emph{Attainment.} If $\rho\ge d_2/7$, the supremum is $7$ or $49/\rho$, realized by row~1 with
+$i=1$ or by row~5 with $i=5$, and it is attained. Let $\rho<d_2/7$. Then $\Phi(\rho)>7$, and
+$\rho\notin I$. If the supremum were attained by some $v$, then $T(v)=\Phi(\rho)$ would be the
+value of an endpoint at a late node. For $1<i<5$ values are strictly below \eqref{eq:nodeval}.
+For $i=1$ the value is $7$. For $i=5$ it is at most $43/\rho<d_1/\rho\le\Phi(\rho)$. So it is
+not attained.
+
+\emph{Global supremum.} On $(5,\rho_{\max})$ the function $\Phi$ satisfies
+$\Phi(\rho)<\frac{475}{55}=\frac{95}{11}$, and $\Phi(\rho)\to\frac{95}{11}$ as $\rho\downarrow5$,
+because $c_2$, $7$ and $49\cdot\frac{13}{85}$ are all smaller than $\frac{95}{11}$. Since vectors
+that are not late have $T\le5$, we obtain $\sup T=\frac{95}{11}$, not attained, and
+$S_5=\frac16\cdot\frac{95}{11}=\frac{95}{66}$.
+\end{proof}
+
+\begin{remark}[explicit families]\label{rem:five-family}
+The existence of late vectors with five speeds follows already from Rifford's theorem
+$N_4=2$ \cite{Rifford}. The value $95/66$ can be approached explicitly. For integers $n\ge1$
+let
+\begin{equation}\label{eq:fam5}
+   v=n\,(38,90,110,145,190)+(0,0,1,1,1).
+\end{equation}
+The following is a chain for every $n\ge1$. The number below each endpoint $(i,u)$ is the
+limit of its value as $n\to\infty$.
+\begin{center}
+\begin{tabular}{ccccccc}
+\hline
+$(1,1)$ & $(5,7)$ & $(4,7)$ & $(3,7)$ & $(2,7)$ & $(4,13)$ & $(5,19)$ \\
+\val{1.0000} & \val{1.4000} & \val{1.8345} & \val{2.4182} & \val{2.9556} & \val{3.4069} & \val{3.8000} \\
+$(3,13)$ & $(4,19)$ & $(2,13)$ & $(1,7)$ & $(5,37)$ & $(2,19)$ & $(3,25)$ \\
+\val{4.4909} & \val{4.9793} & \val{5.4889} & \val{7.0000} & \val{7.4000} & \val{8.0222} & \val{8.6364} \\
+\hline
+\end{tabular}
+\end{center}
+The jumps are verified with Lemma~\ref{lem:affine}. At the last endpoint $s=25v_1/v_3$ the
+numbers $v_i\cdot25/v_3$ lie in $[6m_i+1,6m_i+5]$ with $(m_1,\dots,m_5)=(1,3,4,5,7)$, so this
+time is good and
+\[
+  \tau(v)=\frac{25\cdot38n}{6(110n+1)}=\frac{475n}{3(110n+1)}\longrightarrow\frac{95}{66}.
+\]
+In the exceptional interval $I$, the vector $(79,228,300,396,518)$ has $\rho=\frac{518}{79}\in I$
+and $\tau=\frac{49}{6\rho}=\frac{553}{444}$.
+\end{remark}
+
+\subsection{Six speeds: tests with signs}
+
+Let $k=6$ and $D=7$. Write the speeds as $1<a<b<c<e<f$. A train of parameter $1$ and offset $0$
+has the closed gaps
+\[
+    G_j=7j+[1,6].
+\]
+For a multiplier $n$ and a sign $\eps$, the window $7nm+\eps[1,6]$ is $G_{nm}$ if $\eps=+1$ and
+$G_{nm-1}$ if $\eps=-1$. These are the two gaps adjacent to the centre $7nm$.
+
+\begin{lemma}[signed triples]\label{lem:signed}
+Let $m\ge1$ be an integer and $\eps_1,\eps_2,\eps_3\in\{1,-1\}$. Three trains of parameters
+less than $1$ and offset $0$ cannot cover all three windows $7nm+\eps_n[1,6]$, $n=1,2,3$.
+\end{lemma}
+
+\begin{proof}
+We may take the parameters distinct, $1>p>q>r$, since strict coverage of compact sets persists
+under small perturbations. Write a point of the $n$th window as $7nm+\eps_ns$ with
+$s\in[1,6]$. In the variable $s$ the train of parameter $p$ has offset
+$\eps_n(-7nm)$ modulo its period $7p$. If $x\in[-\frac72,\frac72]$ is congruent to $-7m/p$ modulo $7$,
+its intervals are
+\[
+    p\,(7j+\eps_nnx-1,\ 7j+\eps_nnx+1),\qquad j\in\Z .
+\]
+The other two trains have analogous phases. We relax the three phases to independent elements
+of $[-\frac72,\frac72]$. Reversing the signs of all phases reverses all $\eps_n$, so we may
+assume $\eps_1=1$. By Lemma~\ref{lem:comp}(c), $p>\frac12$ and $q>\frac38$, and every train meets
+every window. The box search has the variables $(p,x,q,y)$ with $p\in[\frac12,1]$,
+$q\in[\frac38,1]$, $x,y\in[-\frac72,\frac72]$. The last train is treated by (B4), with an offset
+in $(-4r,4r)$. Tests (B1), (B2) and (B4) discard every branch for each of the four sign
+patterns. The trees for $+{+}+$, $+{-}+$, $+{+}-$ and $+{-}-$ have $4271$, $5253$, $5765$ and
+$5537$ nodes.
+\end{proof}
+
+Now suppose that $v$ is late. In the coordinate $as$ the trains of $b,c,e,f$ have parameters
+\[
+   1>p=\tfrac ab>q=\tfrac ac>r=\tfrac ae>w=\tfrac af ,
+\]
+and they cover every gap $G_j$ of the $a$-train that is contained in $[a,6a]$. We say that such
+a $G_j$ is \emph{required}.
+
+\begin{lemma}[excluded centres]\label{lem:centre}
+Suppose $G_m,G_{2m},G_{3m}$ are required, with $m\ge1$. If $p\le\frac5{12}$, then no centre
+$7pj$ of the $b$-train lies in $7m+[1-p,2+\frac p3]$. Consequently $p>\frac3{17}$. If
+$G_{m-1},G_{2m-1},G_{3m-1}$ are required and $p\le\frac5{12}$, then no centre of the $b$-train
+lies in $7m-[1-p,2+\frac p3]$.
+\end{lemma}
+
+\begin{proof}
+Let $7pj_0=7m+y$ with $1-p\le y\le2+\frac p3$. Then $j_0\ge1$. For $n=1,2,3$ the point
+$7nm+ny=7p\,nj_0$ is also a centre of the $b$-train, and $1-p\le ny\le6+p$. Because
+$p\le\frac5{12}$,
+\[
+   [1-p,6+p]=[1-p,6-6p]\cup[1+6p,6+p].
+\]
+In the first case $[ny+p,ny+6p]\subseteq[1,6]$, and in the second
+$[ny-6p,ny-p]\subseteq[1,6]$. So one of the two full gaps of the $b$-train adjacent to the
+centre $7p\,nj_0$ lies in $G_{nm}$, and it is covered by the trains of $c,e,f$. After scaling by
+$1/p$, these are three windows of the form in Lemma~\ref{lem:signed}, with $j_0$ in place of
+$m$, covered by three trains of parameters $q/p,r/p,w/p<1$. This is a contradiction. The
+reflected statement follows in the same way, with the centre $7m-y>0$.
+
+The excluded range has length $1+\frac43p$, and consecutive centres are $7p$ apart. If
+$p\le\frac3{17}$, then $7p\le1+\frac43p$, so some centre lies in the range, which is
+impossible.
+\end{proof}
+
+\begin{lemma}[bounds for four trains]\label{lem:four}
+If a gap $G_j$ is required and $p>\frac3{17}$, then $q>\frac3{34}$ and $r>\frac1{16}$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $G_j$ contains a closed interval of length $5p$ that does not meet the
+$b$-train. It is covered by the trains of $c,e,f$, and Lemma~\ref{lem:comp}(c), scaled by $p$,
+gives $q>\frac p2>\frac3{34}$ and $r>\frac{3p}8>\frac9{136}>\frac1{16}$.
+
+Otherwise $G_j$ contains no full gap of the $b$-train. Exactly one interval of the $b$-train
+meets $G_j$, since otherwise $G_j$ itself, of length $5>5p$, would be free of that train. The
+longer remaining closed piece has length $J\ge\frac{5-2p}2>\frac32$. It is covered by the trains
+of $c,e,f$, so $10q>J$ and $q>\frac3{20}>\frac3{34}$. The piece contains no full gap of the
+$c$-train, since that gap has length $5q$ and the trains of $e,f$ cover only intervals shorter
+than $4r<4q$. So at most one interval of the $c$-train meets it, and the trains of $e,f$ cover a
+closed interval of length at least $\frac{J-2q}2$. Hence $8r>J-2q$. If $q\le\frac12$, this gives
+$8r>\frac12$. Let $q>\frac12$. If $G_j$ contains a full gap of the $c$-train, that gap has length
+$5q$ and loses at most the single interval of the $b$-train, so the trains of $e,f$ cover a
+closed interval of length at least $\frac{5q-2p}2>\frac14$, and $4r>\frac14$. If it does not,
+then $G_j$ meets only one interval from each of the two trains of $b$ and $c$. They remove
+length less than $4$ and leave at most three pieces, one of which has length more than
+$\frac13$. So $4r>\frac13$.
+\end{proof}
+
+The searches of Proposition~\ref{prop:6a} also use the following test, in addition to
+(B1)--(B4).
+\begin{enumerate}
+\item[(B5)] \emph{Slow $c$- or $e$-train.} Suppose that $q\le p/2$ on the whole box, or that
+ $r\le 3p/8$ on the whole box. Then discard the box if one of the inequalities
+ \[
+    p\le\tfrac5{12},\qquad 10q\le\tfrac52-p,\qquad 8r\le\tfrac52-3p,\qquad r\le\tfrac1{16}
+ \]
+ holds on the whole box.
+\end{enumerate}
+To justify it, let $(p,q,r)$ come from a late vector, lie in the box, and satisfy $q\le p/2$ or
+$r\le3p/8$, and let $G_j$ be a required gap. Lemma~\ref{lem:comp}(c), scaled by $p$, rules out a
+closed interval of length $5p$ in $G_j$ that does not meet the $b$-train, since such an interval
+would force $q>p/2$ and $r>3p/8$. If $p\le\frac5{12}$, then $G_j$, of length $5\ge12p$,
+contains a full gap of the $b$-train, of length $5p$. Hence $p>\frac5{12}$. Moreover $G_j$
+contains no full gap of the $b$-train, so the longest closed piece of $G_j$ that does not meet
+that train has length $J\ge\frac52-p$. As in the proof of Lemma~\ref{lem:four}, $10q>J$ and
+$8r>J-2q$. Thus $10q>\frac52-p$. If $q\le p/2$, then $8r>\frac52-2p$; in every case $q<p$ gives
+$8r>\frac52-3p$. Finally $r>\frac1{16}$ by Lemma~\ref{lem:four}, which applies because
+$p>\frac5{12}>\frac3{17}$.
+
+\subsection{Six speeds: bounds for a late vector}
+
+\begin{proposition}\label{prop:6a}
+If $v$ is late, then $a<\frac92$.
+\end{proposition}
+
+\begin{proof}
+Suppose $a\ge\frac92$ and put $h=\ceil{(a-1)/7}\ge1$. The required gaps are the $G_j$ with
+$h\le j\le\floor{\frac67(a-1)}$.
+
+\emph{Case $h=1$.} Then $\frac67(a-1)\ge3$, so $G_1,G_2,G_3$ are required.
+\emph{Case $h=2$.} Then $a>8$, so $G_2,\dots,G_6$ are required. In both cases
+Lemma~\ref{lem:centre} with $m=h$ and Lemma~\ref{lem:four} give
+\begin{equation}\label{eq:6box}
+   p\in[\tfrac3{17},1],\qquad q\in[\tfrac3{34},1],\qquad r\in[\tfrac1{16},1].
+\end{equation}
+We search over this box with all offsets $0$ and with $w$ as the last train. A box is discarded
+by (B1), by (B4) or by (B5). All branches are discarded, with $126619$ nodes for
+$h=1$ and $573257$ nodes for $h=2$.
+
+\emph{Case $h\ge3$.} Put $m=h+1\ge4$. Since $\frac{a-1}7>h-1$, all $G_j$ with
+$m-1\le j\le6m-12$ are required. Hence $G_{nm}$ and $G_{nm-1}$ are both required for $n\le3$
+always, for $n\le4$ if $m\ge6$, and for $n\le5$ if $m\ge12$. In particular \eqref{eq:6box} holds
+again. As in the proof of
+Lemma~\ref{lem:signed}, we describe the trains of $b,c,e$ near the centres $7nm$ by phases
+$x,y,z\in[-\frac72,\frac72]$ that are congruent to $-7m/p$, $-7m/q$, $-7m/r$ modulo $7$. The
+family of required windows is invariant under reflection, so we may assume $x\ge0$. We search
+over
+\[
+  (p,x,q,y,r,z)\in[\tfrac3{17},1]\times[0,\tfrac72]\times[\tfrac3{34},1]\times[-\tfrac72,\tfrac72]
+     \times[\tfrac1{16},1]\times[-\tfrac72,\tfrac72]
+\]
+with independent phases, and treat the train of $f$ by (B4) with its own phase.
+
+Every box carries a list of \emph{live} cases. For each $4\le m\le11$ and each of the two
+reflection signs, the pair is live as long as all three congruences for $x,y,z$ can hold
+somewhere in the box, that is, as long as an integer $j$ exists with $7j$ in the corresponding
+enlarged range of $x+7m/p$, and likewise for $y$ and $z$. When the widths of the box in $p,q,r$
+are all below $\frac1{256}$, a live pair may also be removed if the actual zero-offset trains
+cannot cover $G_{m-1},\dots,G_{6m-12}$, by the test (B4) for the train of $f$. The case $m\ge12$ is
+always live. A box may be discarded only with windows that are required in every live case.
+These are the windows with $n\le3$ if some live $m$ is at most $5$, with $n\le4$ if the least
+live $m$ lies in $\{6,\dots,11\}$, and with $n\le5$ if only $m\ge12$ is live. The tests are
+(B1), (B4), (B5) and Lemma~\ref{lem:centre} for both signs. We split the initial range of $p$ into
+$16$ closed slabs. All branches are discarded, with $4436182$ nodes in total.
+\end{proof}
+
+\begin{proposition}\label{prop:6b}
+If $v$ is late, then $b<56$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:6a}, $a<\frac92$. We use the original coordinate $s\in[1,6]$. The centres
+of the $b$-train are $7m/b$. Suppose there are an integer $m\ge1$ and signs $\eps_n$ such that,
+for $n=1,2,3$, the full gap $\frac1b(7nm+\eps_n[1,6])$ of the $b$-train lies in $[1,6]$ and does
+not meet the $a$-train. Then these gaps are covered by the trains of $c,e,f$, and scaling by $b$
+contradicts Lemma~\ref{lem:signed}. So it suffices to find $m$ and $\eps_n$.
+
+\emph{Case $b\ge400$.} We take all $\eps_n=1$. Put $y=7m/b$. We need
+$[ny+\frac1b,ny+\frac6b]\subset[1,6]$, and the image of this interval under $s\mapsto as$ must
+avoid the $a$-train, that is, it must lie in some $G_j$. Choose $y$ as follows.
+\begin{center}
+\begin{tabular}{c|c|ccc}
+\hline
+range of $a$ & range of $y$ & $ay$ & $2ay$ & $3ay$\\
+\hline
+$1<a\le\frac74$ & $1\le y\le\frac{21}{20}$ & $[1,1.84]$ & $[2,3.68]$ & $[3,5.52]$\\[2pt]
+$\frac74\le a\le\frac52$ & $\frac83\le ay\le\frac83+\frac1{10}$ & $[2.66,2.77]$ & $[5.33,5.54]$ & $7+[1,1.3]$\\[2pt]
+$\frac52\le a\le\frac72$ & $4\le ay\le4+\frac1{10}$ & $[4,4.1]$ & $7+[1,1.2]$ & $7+[5,5.3]$\\[2pt]
+$\frac72\le a\le\frac92$ & $5\le ay\le5+\frac1{10}$ & $[5,5.1]$ & $7+[3,3.2]$ & $14+[1,1.3]$\\
+\hline
+\end{tabular}
+\end{center}
+In each case $y\geq1$ and $3y+\frac6b<6$. The range of $y$ has length at least
+$\min(\frac1{20},\frac1{45})$, which exceeds the spacing $\frac7b\le\frac7{400}$ of the centres.
+So it contains some $7m/b$. The right margin adds at most $\frac{6a}b\le\frac{27}{400}$ to the
+last three columns, which keeps all entries in a set $7j+[1,6]$.
+
+\emph{Case $56\le b\le401$.} The rectangle $1\le a\le\frac92$, $56\le b\le401$ is divided into
+$350\cdot345=120750$ closed boxes of size $\frac1{100}\times1$. For each box the program finds
+one $m$ and signs $\eps_n$, by comparing extreme endpoints, such that the three gaps lie in
+$[1,6]$ and avoid the $a$-train for every $(a,b)$ in the box.
+\end{proof}
+
+\begin{proposition}\label{prop:6c}
+If $v$ is late, then $f<24$.
+\end{proposition}
+
+\begin{proof}
+We know $a<\frac92$ and $b<56$. All searches now use the reciprocals of the speeds, the single
+window $[1,6]$, and offsets $0$.
+
+\emph{Preliminary bounds for $b\le11$.} First, a search over
+$(\frac1a,\frac1b)\in[\frac29,1]\times[\frac1{11},1]$ with $99$ nodes shows that the trains of
+$a,b$ always leave a hole of length at least $\frac{10}{128}$. By Lemma~\ref{lem:comp}(b),
+$\frac{10}c>\frac{10}{128}$, so $c<128$. Next, a search over $(\frac1a,\frac1b,\frac1c)$ with
+$\frac1c\ge\frac1{128}$ has $1973$ nodes. Each branch ends in a box where (B1) applies, or the
+hole left by $a,b$ is too long for the trains of $c,e,f$ by Lemma~\ref{lem:comp}(b), or the
+trains of $a,b,c$ leave a hole of length at least $\frac4{256}$. In the last case
+Lemma~\ref{lem:comp}(a) gives $\frac4e>\frac4{256}$. Hence $e<256$.
+
+\emph{Preliminary bounds for $b\ge11$.} The longest closed subinterval of $[1,6]$ that avoids
+the $a$-train has length at least $\frac{10}9$. Indeed, if $[1,6]$ contains a full gap of the
+$a$-train, that gap has length $\frac5a>\frac{10}9$. Otherwise at most one interval of the
+$a$-train meets $[1,6]$, and a piece of length at least $\frac12(5-\frac2a)>\frac32$ remains. A
+closed interval of length $\frac{12}b\le\frac{12}{11}<\frac{10}9$ contains a full gap of the
+$b$-train. That gap has length $\frac5b$ and is covered by the trains of $c,e,f$, so
+Lemma~\ref{lem:comp}(c), scaled by $\frac1b$, gives
+\begin{equation}\label{eq:ce}
+   \frac1c>\frac1{2b},\qquad\frac1e>\frac3{8b}.
+\end{equation}
+
+\emph{Final search.} Assume $f\ge24$. For each integer $1\le j\le56$ we search over
+$(\frac1a,\frac1b,\frac1c,\frac1e)$ with $j\le b\le j+1$. The lower bounds are
+$\frac1a\ge\frac29$, and $\frac1c\ge\frac1{128}$, $\frac1e\ge\frac1{256}$ for $j<11$, and
+\eqref{eq:ce} for $j\ge11$. The train of $f$ is the last train, with $\frac1f\le\frac1{24}$. The
+tests are the following: (B1); (B3) for the holes left by $a$ and $b$, or by $a,b,c$; the
+bounds \eqref{eq:ce} whenever a full gap of the $b$-train fits in a hole left by $a$; the
+exclusion of three signed gaps of the $b$-train, exactly as in the proof of
+Proposition~\ref{prop:6b}; and (B4). All branches are discarded, with $705652$ nodes over all
+$j$. So a late vector has $f<24$.
+\end{proof}
+
+\subsection{Six speeds: conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:six}]
+By Proposition~\ref{prop:6c} a late vector satisfies $v_6<24v_1$. The chain search of
+Definition~\ref{def:search} with $\Lambda=24$ is finite and has $140876$ nodes. At a node with
+endpoint $(i,u)$ and matrix $A$, a value above $6$ requires $v_i/v_1<u/6$. By
+Lemma~\ref{lem:dbm}(b), with the new edge $(i,1)$ and $Q=u/6$, this is consistent if and only if
+$uA_{1i}>6$. In that case \eqref{eq:update} leaves $A_{16}$ unchanged, since
+$A_{1i}QA_{16}>A_{16}$, and replaces $A_{61}$ by $\min\{A_{61},uA_{6i}/6\}$. By
+Lemma~\ref{lem:dbm}(a), the ratios $\rho=v_6/v_1$ that occur at the node with a value above $6$
+form the open interval
+\[
+   \Bigl(\frac1{A_{16}},\ \min\Bigl\{A_{61},\frac{uA_{6i}}6\Bigr\}\Bigr).
+\]
+By Lemma~\ref{lem:chain}, $v$ is late if and only if some endpoint on a chain has value above
+$6$. The search has $9935$ late nodes, and the union of their intervals is exactly the set in
+\eqref{eq:six-range}.
+
+The value at a node is $u/v_i=uv_1/v_i\le uA_{1i}$, with strict inequality for $i\ne1$. Over all
+late nodes the maximum of $uA_{1i}$ is $\frac{55}6$, and it occurs only for $i\ne1$. For $i=1$
+the value is at most $8$. Since $T(v)$ is the value of an endpoint on a chain, $T(v)<\frac{55}6$
+for every late $v$, and $\tau(v)<\frac{55}{42}$.
+
+For the lower bound consider, for integers $n\ge1$,
+\begin{equation}\label{eq:fam6}
+  v=n\,(3509,8580,11310,14520,19140,21054)+(0,1,1,1,1,1).
+\end{equation}
+The following is a chain for every $n\ge1$, by Lemma~\ref{lem:affine}. The limiting values are
+given below the endpoints.
+\begin{center}
+\begin{tabular}{cccccc}
+\hline
+$(1,1)$ & $(6,8)$ & $(5,8)$ & $(4,8)$ & $(3,8)$ & $(2,8)$ \\
+\val{1.0000} & \val{1.3333} & \val{1.4667} & \val{1.9333} & \val{2.4821} & \val{3.2718} \\
+$(4,15)$ & $(6,22)$ & $(5,22)$ & $(3,15)$ & $(6,29)$ & $(4,22)$ \\
+\val{3.6250} & \val{3.6667} & \val{4.0333} & \val{4.6538} & \val{4.8333} & \val{5.3167} \\
+$(2,15)$ & $(1,8)$ & $(6,50)$ & $(2,22)$ & $(5,50)$ &  \\
+\val{6.1346} & \val{8.0000} & \val{8.3333} & \val{8.9974} & \val{9.1667} &  \\
+\hline
+\end{tabular}
+\end{center}
+The last endpoint is $s=50v_1/v_5$. The numbers $v_i\cdot50/v_5$ lie in $[7m_i+1,7m_i+6]$ with
+$(m_1,\dots,m_6)=(1,3,4,5,7,7)$, so this time is good, and
+\[
+  \tau(v)=\frac{50\cdot3509\,n}{7(19140n+1)}\longrightarrow\frac{50}7\cdot\frac{11}{60}=\frac{55}{42}.
+\]
+Hence $S_6=\frac{55}{42}$ for integer and for real speeds, and it is not attained.
+\end{proof}
+
+\section{Dispersion and early arrival}\label{sec:dispersion}
+
+Throughout this section time is measured in laps of the slowest runner, so $v_1=1$ and $t$ is
+the original time variable.
+
+\subsection{Two quadrature inequalities}
+
+On $[0,1]$ let
+\[
+   \varphi(u)=60u^2(1-u)^3,\qquad \psi(u)=(1-u)^4(1+8u),
+\]
+and let both functions vanish outside $[0,1]$. Then
+\begin{equation}\label{eq:phi}
+  \int_0^1\varphi=1,\qquad \max\varphi=\varphi(\tfrac25)=\tfrac{1296}{625}<\tfrac{21}{10},\qquad
+  I:=\int_0^1u^2\psi(u)\,du=\frac1{105}+\frac8{280}=\frac4{105}.
+\end{equation}
+
+\begin{lemma}\label{lem:quad}
+Let $0\le x\le\frac18$. Then
+\begin{align}
+  \frac12\sum_{e\in\{x,-x\}}\ \sum_{j\ge1}\varphi\Bigl(\frac{j+e}y\Bigr)&\le y
+      &&\text{for all }y>0, \label{eq:quad1}\\
+  \frac12\sum_{e\in\{x,-x\}}\ \sum_{j\ge1}(j+e)^2\psi\Bigl(\frac{j+e}y\Bigr)&\ge Iy^3-x^2
+      &&\text{for all }y\ge8. \label{eq:quad2}
+\end{align}
+For $x=0$ the two equal terms are both counted.
+\end{lemma}
+
+\begin{proof}
+If $y<1$, only the term $j=1$, $e=-x$ can be nonzero in \eqref{eq:quad1}. It requires
+$y>1-x\ge\frac78$, and it is at most $\max_{u\ge7/8}\varphi(u)\le60/8^3<\frac18$. So
+\eqref{eq:quad1} holds for $y<1$.
+
+For the rest let $(y_0,\nu)=(1,6)$ in the case of \eqref{eq:quad1} and $(y_0,\nu)=(8,8)$ in the
+case of \eqref{eq:quad2}. Write $y=y_0+N+\theta$ with an integer $N\ge0$ and $\theta\in[0,1)$.
+The last index $j$ with $j+e\le y$ depends only on the position of $\theta$ relative to $x$ and
+$1-x$. For $e=x$ and $e=-x$ respectively it is
+\[
+\begin{array}{ll}
+  y_0+N-1,\ y_0+N & \text{if }0\le\theta\le x,\\
+  y_0+N,\ y_0+N & \text{if }x\le\theta\le1-x,\\
+  y_0+N,\ y_0+N+1 & \text{if }1-x\le\theta\le1.
+\end{array}
+\]
+On the boundaries the additional summands vanish. Parametrize the three regions by
+$x=\frac q8$ and, respectively,
+\begin{equation}\label{eq:regions}
+  \theta=x\sigma,\qquad\theta=x+(1-2x)\sigma,\qquad\theta=1-x\sigma,\qquad (q,\sigma)\in[0,1]^2 .
+\end{equation}
+Let $\Delta$ be the right side minus the left side of \eqref{eq:quad1}, or the left side minus
+the right side of \eqref{eq:quad2}. In each region $2y^5\Delta$ is a polynomial in $N,q,\sigma$.
+Its degree in each variable is at most $\nu$. Indeed, before \eqref{eq:regions} is substituted,
+each summand is a polynomial in $y,j,x$ of total degree at most $\nu-1$, summation over $j$
+raises the total degree by at most one, and $x$ and $\theta$ have degree at most one in each of
+$q$ and $\sigma$. The polynomial is therefore determined by its values at $N=i$, $q=j/\nu$,
+$\sigma=l/\nu$ with $0\le i,j,l\le\nu$, and it has a unique expansion
+\begin{equation}\label{eq:bern}
+   2y^5\Delta=\sum_{i,j,l=0}^\nu c_{ijl}\,N^i\binom\nu jq^j(1-q)^{\nu-j}
+      \binom\nu l\sigma^l(1-\sigma)^{\nu-l}.
+\end{equation}
+Exact rational interpolation shows that in each of the six cases (two inequalities, three
+regions) all coefficients $c_{ijl}$ are nonnegative, and the smallest is $0$. Hence
+$\Delta\ge0$.
+\end{proof}
+
+\subsection{Individual runners: proof of Theorem~\ref{thm:barrier}}
+
+For $y>0$ the sets $\{u:\abs{yu-j}<\delta\}$, $j\ge1$, are disjoint. The substitution
+$u=(j+e)/y$ in \eqref{eq:J} gives, with $g$ extended by $0$,
+\begin{equation}\label{eq:Jav}
+  J_\delta(g;y)=\frac1y\,\E\sum_{j\ge1}g\Bigl(\frac{j+e}y\Bigr),
+\end{equation}
+where $\E$ is the average over $e$ uniformly distributed in $[-\delta,\delta]$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:barrier}]
+(i) Average \eqref{eq:quad1} over $x=\abs e\le\delta\le\frac18$. This gives
+$J_\delta(\varphi;y)\le1$. Moreover $\varphi(u)\le60u^2$, so
+$\int_0^{\delta/\Theta}\varphi\le20(\delta/\Theta)^3=2\delta$ when $\Theta^3=10\delta^2$.
+
+(ii) Let $0<z\le\frac12$ and $Y=8/z\ge16$. We integrate $1-J_\delta(g;y)\ge0$ against the
+nonnegative weight $y^2\psi(y/Y)$ over $0<y<Y$. For $y<\frac78\le1-\delta$ we have
+$J_\delta(g;y)=0$, because $(j+e)/y>1$ for all $j\ge1$. Since $y/Y\le\frac1{16}$ there, the
+integral is at least
+\[
+   \int_0^{7/8}y^2\Bigl(\frac{15}{16}\Bigr)^4dy=\frac13\Bigl(\frac78\Bigr)^3\Bigl(\frac{15}{16}\Bigr)^4>\frac18 .
+\]
+On the other hand $\int_0^Yy^2\psi(y/Y)\,dy=IY^3$, and by \eqref{eq:Jav} and the substitution
+$y=(j+e)/u$, justified by nonnegativity,
+\[
+  \int_0^YJ_\delta(g;y)\,y^2\psi\Bigl(\frac yY\Bigr)dy
+  =\int_0^1g(u)\,u^{-3}\,\E\sum_{j\ge1}(j+e)^2\psi\Bigl(\frac{j+e}{Yu}\Bigr)du .
+\]
+Therefore
+\begin{equation}\label{eq:dual}
+  \frac18<\int_0^1g(u)\Bigl[IY^3-u^{-3}\,\E\sum_{j\ge1}(j+e)^2\psi\Bigl(\frac{j+e}{Yu}\Bigr)\Bigr]du .
+\end{equation}
+For $u\ge z$ we have $Yu\ge8$. By \eqref{eq:quad2} the bracket is at most
+$u^{-3}\E e^2\le\delta^2z^{-3}$. For $u<z$ it is at most $IY^3=512I\,z^{-3}$. Multiplying
+\eqref{eq:dual} by $8z^3$ we obtain
+\begin{equation}\label{eq:zbound}
+   z^3<8\Bigl(512I\int_0^zg+\delta^2\Bigr).
+\end{equation}
+Now take $z=\min(\frac12,\delta/\Theta)$. By assumption $\int_0^zg\le2\delta$, and
+$1024I=\frac{4096}{105}<39.1$, so \eqref{eq:zbound} gives $z^3<8\delta(39.1+\delta)<320\delta$.
+Since $\delta<\frac1{2560}$, this implies $z<\frac12$. So $z=\delta/\Theta$, and
+$\Theta^3>\delta^2/320$.
+\end{proof}
+
+\subsection{Proof of the dispersion theorem}
+
+Let the notation be as in Theorem~\ref{thm:dispersion}. We first record some elementary facts.
+Since $m\le\floor{k/2}$, we have $\eta\ge1-k\delta=\delta$. Since $\delta\le\frac18$,
+\begin{equation}\label{eq:theta}
+  \Theta\le(40\delta^2)^{1/3}<\tfrac78\le1-\delta,\qquad a_0:=\frac{1-\delta}\Theta>1,\qquad
+  \frac\delta\Theta=\max\Bigl\{\Bigl(\frac\delta{40}\Bigr)^{1/3},\frac\eta{32}\Bigr\}.
+\end{equation}
+Let $\mu$ be the probability measure $\varphi(t/\Theta)\,dt/\Theta$ on $[0,\Theta]$. We shall
+prove that the good times have
+\begin{equation}\label{eq:mass}
+   \mu(\text{good times in }[0,\Theta])\ge\frac{\eta^3}{2000}.
+\end{equation}
+This implies $\tau(v)<\Theta$, since a set of positive measure in $[0,\Theta]$ contains points
+smaller than $\Theta$.
+
+\subsubsection*{Step 1. The initial cut}
+
+On $[0,\Theta]$ a runner of speed $v\le a_0$ is within $\delta$ of its start only for
+$t<\delta/v$, because $v\Theta\le1-\delta$. These sets are contained in $[0,\delta)$, which is
+the set for $v_1=1$. Let $a_1<\dots<a_n$ be the speeds larger than $a_0$. Then $n\le k-1$. For
+these speeds too, the interval around $0$ is contained in $[0,\delta)$, and the remaining
+forbidden set is
+\[
+    E_i=\bigcup_{j\ge1}\{t:\abs{a_it-j}<\delta\}.
+\]
+First remove an initial interval $[0,c_0)$ of mass
+$L_0=\min\{\frac\delta2,\mu([0,\delta])\}$, where $c_0\le\delta$. Then
+\begin{equation}\label{eq:L0}
+   L_0>\frac\delta4,\qquad \mu([0,\delta])-L_0\le20\Bigl(\frac\eta{32}\Bigr)^3 .
+\end{equation}
+For the first bound put $\kappa=(\delta/40)^{1/3}$. Since $\delta\le\frac18$ we have
+$\kappa<\frac16$, and
+$\mu([0,\delta])\ge\int_0^\kappa60u^2(1-u)^3du\ge20\kappa^3(\frac56)^3
+=\frac{125}{432}\delta>\frac\delta4$. For the second, if $\Theta=(40\delta^2)^{1/3}$, then
+$\mu([0,\delta])\le20(\delta/\Theta)^3=\frac\delta2$ and the difference is $0$. If
+$\Theta=32\delta/\eta$, then $\mu([0,\delta])\le20(\eta/32)^3$.
+
+Next remove $E_1,\dots,E_n$ in this order. Let $L_i$ be the $\mu$-mass of the part of $E_i$ that
+was not removed before. Define the \emph{budgets} $b_0=\frac\delta2$ and $b_i=2\delta$ for
+$1\le i\le n$. By the choice of $L_0$ and by Theorem~\ref{thm:barrier}(i), applied with
+$y=a_i\Theta$,
+\begin{equation}\label{eq:budget}
+    0\le L_i\le b_i\qquad(0\le i\le n).
+\end{equation}
+
+\subsubsection*{Step 2. A fast runner is nearly independent of much slower ones}
+
+\begin{lemma}\label{lem:frag}
+For $0\le j<i$, the mass of $E_i$ inside the set that survives the initial cut and the removal
+of $E_1,\dots,E_j$ is at most
+\begin{equation}\label{eq:frag}
+  2\delta\Bigl(1-\sum_{l=0}^jL_l\Bigr)+\frac{2\delta\max\varphi}{a_i\Theta}
+     +\sum_{l=1}^j\frac{a_l}{a_i}L_l .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The density of $\mu$ is unimodal, so it is an integral $\int_0^{\max\varphi/\Theta}\mathbf
+1_{I_\lambda}\,d\lambda$ of indicators of intervals $I_\lambda$. Fix a layer $\lambda$. After
+the initial cut, $I_\lambda$ has at most one component. Remove the intervals of
+$E_1,\dots,E_j$ one at a time. An open interval that splits a component into two lies inside
+that component, so its full length $2\delta/a_l$ is newly removed from the layer. Every other
+interval does not increase the number of components. If $\ell_l(\lambda)$ is the length newly
+removed from the layer by $E_l$, the number of components after these removals is therefore at
+most $1+\sum_{l=1}^j\frac{a_l}{2\delta}\ell_l(\lambda)$.
+
+The set $E_i$ has period $1/a_i$ and its intervals have length $2\delta/a_i$. On an interval of
+length $s$, full periods and one remainder contribute at most $2\delta s+2\delta/a_i$. Summing
+over components, $E_i$ occupies at most
+\[
+  2\delta\cdot(\text{surviving length in the layer})+\frac{2\delta}{a_i}
+     +\sum_{l=1}^j\frac{a_l}{a_i}\ell_l(\lambda)
+\]
+of the layer. Integration over $\lambda$ gives \eqref{eq:frag}.
+\end{proof}
+
+For positive $a,a'$ put
+\begin{equation}\label{eq:g}
+   g(a,a')=1-\min\Bigl\{1,\ H\,\frac{\min(a,a')}{\max(a,a')}\Bigr\}\in[0,1].
+\end{equation}
+
+\begin{lemma}\label{lem:pair}
+For $0\le i\le n$,
+\begin{equation}\label{eq:pair}
+    L_i\le b_i\Bigl(1-\sum_{l<i}g(a_l,a_i)L_l\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $i=0$ this is \eqref{eq:budget}. Let $i\ge1$. If $Ha_0\ge a_i$, all coefficients
+$g(a_l,a_i)$ with $l<i$ vanish, and \eqref{eq:budget} suffices. Otherwise let $j<i$ be the
+largest index with $Ha_j<a_i$. In \eqref{eq:frag} the middle term is
+\[
+   \frac{2\delta\max\varphi}{1-\delta}\cdot\frac{a_0}{a_i}
+   \le2\delta\cdot\frac{21}{10}\cdot\frac87\cdot\frac{a_0}{a_i}<5\delta\,\frac{a_0}{a_i}
+   <20\,\frac{a_0}{a_i}L_0 ,
+\]
+by \eqref{eq:L0}. Since $\frac{20}{2\delta}=H$ and $\frac1{2\delta}\le H$,
+Lemma~\ref{lem:frag} gives
+\[
+   L_i\le2\delta\Bigl(1-\sum_{l\le j}\Bigl(1-H\frac{a_l}{a_i}\Bigr)L_l\Bigr)
+      =b_i\Bigl(1-\sum_{l\le j}g(a_l,a_i)L_l\Bigr),
+\]
+and $g(a_l,a_i)=0$ for $j<l<i$.
+\end{proof}
+
+\subsubsection*{Step 3. The median cut}
+
+We regard $(a_i,b_i,L_i)$, $0\le i\le n$, as rows, ordered by $a_i$. The total budget is at most
+$\frac\delta2+2\delta(k-1)=2-\frac72\delta$. Cut the list into a left and a right part with equal
+total budget. If necessary, split one row into two copies with the same $a_i$ and with budget
+and loss divided in the same proportion. Since $H\ge1$, the two copies have coefficient $g=0$
+with each other, so \eqref{eq:pair} remains true for all rows. Copies with zero budget are
+dropped. Let $\beta$ be the total budget of each side. Then
+\begin{equation}\label{eq:beta}
+    \beta\le1-\tfrac74\delta\le1-\delta .
+\end{equation}
+Let $c>0$ be a scale with $a_i\le c$ on the left and $a_i\ge c$ on the right.
+
+On the left side put $l_i=L_i$. On the right side define $l_j$ by recursion from the largest
+scale down to the cut, with equality:
+\begin{equation}\label{eq:reverse}
+   l_j=b_j\Bigl(1-\sum_{j'>j}g(a_j,a_{j'})\,l_{j'}\Bigr)\qquad(j\text{ right}).
+\end{equation}
+The sum runs over right rows beyond $j$. By induction $0\le l_j\le b_j$, because the sum is at
+most $\beta<1$. For a row on either side let
+\[
+   x_i=\max\Bigl\{\frac{a_i}c,\frac c{a_i}\Bigr\}\ge1,\qquad h_i=\min\Bigl\{1,\frac H{x_i}\Bigr\},
+\]
+and for each side let
+\begin{equation}\label{eq:PYW}
+   P=1-\sum l_i,\qquad Y=\sum h_il_i,\qquad W=P+Y .
+\end{equation}
+Primes denote the corresponding quantities on the right.
+
+\begin{lemma}\label{lem:cut}
+We have $1-\sum_{i=0}^nL_i\ge PP'-YY'$.
+\end{lemma}
+
+\begin{proof}
+Multiply \eqref{eq:pair} for each right row $j$ by $l_j/b_j$ and sum over the right rows:
+\[
+  \sum_jL_j\frac{l_j}{b_j}+\sum_j\sum_{\substack{i<j\\ i\text{ right}}}g(a_i,a_j)L_il_j
+  \le\sum_jl_j-\sum_{i\text{ left}}\sum_{j\text{ right}}g(a_i,a_j)L_il_j .
+\]
+On the left side of this inequality the coefficient of $L_i$, for a right row $i$, is
+$\frac{l_i}{b_i}+\sum_{j>i}g(a_i,a_j)l_j=1$ by \eqref{eq:reverse}. Since $L_i=l_i$ for left rows,
+we obtain
+\begin{align*}
+ 1-\sum_iL_i&\ge1-\sum_{\text{left}}l_i-\sum_{\text{right}}l_j
+    +\sum_{\text{left}}\sum_{\text{right}}g(a_i,a_j)l_il_j\\
+  &=PP'-\sum_{\text{left}}\sum_{\text{right}}\bigl(1-g(a_i,a_j)\bigr)l_il_j .
+\end{align*}
+For a left row $i$ and a right row $j$ we have $a_j/a_i=x_ix_j$, so
+$1-g(a_i,a_j)=\min\{1,\frac H{x_ix_j}\}\le h_ih_j$, because $x_i,x_j,H\ge1$. The double sum is
+therefore at most $YY'$.
+\end{proof}
+
+\subsubsection*{Step 4. One side of the cut}
+
+Fix one side. Order its rows from the outside to the cut, so that $x_i$ decreases. By
+\eqref{eq:pair} on the left and \eqref{eq:reverse} on the right,
+\begin{equation}\label{eq:side}
+  0\le l_i\le b_i\Bigl(1-\sum_{j\text{ before }i}g_{ij}l_j\Bigr),\qquad
+  g_{ij}=1-\min\Bigl\{1,H\frac{x_i}{x_j}\Bigr\}\ \ (x_j\ge x_i),
+\end{equation}
+where $g_{ij}=g(a_i,a_j)$, since $a_i/a_j$ or its inverse equals $x_i/x_j$. Put
+\[
+   \alpha=1-\eta+\frac\delta2=2m\delta+\frac\delta2\le1-\frac\eta2 .
+\]
+We have $R\ge8H^2$, so $4H^2\le R^2$. By the hypothesis of the theorem, every window of ratio
+$R^2$ contains rows of total budget at most $2\delta m+b_0=\alpha$.
+
+\begin{lemma}\label{lem:P}
+On each side $P\ge\dfrac\eta{12}$, and $W\ge\delta+h$, where $h=\sum b_ih_i$.
+\end{lemma}
+
+\begin{proof}
+Let $S=\sum(b_i-l_i)\ge0$. Call two rows \emph{far} if their scales differ by a factor larger
+than $2H$. For far rows $g_{ij}\ge\frac12$. By \eqref{eq:side},
+\[
+  S\ge\sum_i\sum_{j\text{ before }i}g_{ij}l_jb_i
+   \ge\frac12\sum_{\substack{j\text{ before }i\\\text{far}}}b_jb_i
+     -\frac12\sum_{\substack{j\text{ before }i\\\text{far}}}(b_j-l_j)b_i
+   \ge\frac14\sum_ib_i\sum_{j\text{ far from }i}b_j-\frac{\beta S}2 .
+\]
+The rows that are not far from $i$ lie in the window $[a_i/2H,2Ha_i]$ of ratio $4H^2\le R^2$, so
+their budget is at most $\alpha$. Hence $S\ge\frac{\beta(\beta-\alpha)}4-\frac{\beta S}2$. If
+$\beta\geq\alpha$, then, because $\beta\le1$, we get $S\ge\frac{\beta(\beta-\alpha)}6$, and for
+$\beta<\alpha$ this is trivial. Therefore
+\[
+   P=1-\beta+S\ge1-\beta+\frac{\beta(\beta-\alpha)}6\ge\frac{1-\alpha}6\ge\frac\eta{12},
+\]
+since the middle expression is decreasing in $\beta$ on $[0,1]$. Finally
+\[
+  W=1-\beta+\sum(b_i-l_i)+\sum h_il_i\ge1-\beta+\sum h_ib_i\ge\delta+h
+\]
+by \eqref{eq:beta} and $h_i\le1$.
+\end{proof}
+
+\begin{lemma}\label{lem:Y}
+Let $A=\sum_{x_i\le R}b_i$ be the near budget of the side. Then $\dfrac YW\le A+\dfrac\eta6$.
+\end{lemma}
+
+\begin{proof}
+Put $\eps=H^2/R$. Then $\eps=\frac\delta8$ or $\eps=\frac{\eta^2}{128}$, according to which term
+is the maximum in \eqref{eq:disp-par}. Split $h=h_N+h_F$ into the contributions of the near rows
+($x_i\le R$) and the far rows ($x_i>R$). Since $h_i\le H/R=\eps/H$ on far rows and
+$\beta\le1$,
+\begin{equation}\label{eq:hF}
+    h_F\le\frac\eps H .
+\end{equation}
+In \eqref{eq:side} the sum may be extended over all rows $j$ of the side if $g_{ij}$ is read as
+$1-\min\{1,Hx_i/x_j\}$, which is $0$ for $x_j\le x_i$. Hence, for $b_i>0$,
+\[
+  \frac{l_i}{b_i}\le1-\sum_jl_j+\sum_j\min\Bigl\{1,H\frac{x_i}{x_j}\Bigr\}l_j
+   =W+\sum_j\Bigl(\min\Bigl\{1,H\frac{x_i}{x_j}\Bigr\}-h_j\Bigr)l_j .
+\]
+Multiply by $b_ih_i$ and sum over $i$. The left side becomes $Y$ and the first term on the right
+becomes $hW$. For near $j$ bound the difference in parentheses by $1-h_j$ and $l_j$ by $b_j$.
+These terms contribute at most $h(A-h_N)$. For far $j$ and any $i$,
+$h_i\min\{1,Hx_i/x_j\}\le\frac H{x_i}\cdot\frac{Hx_i}{x_j}\le\eps$, which we use for near $i$.
+For far $i$ we use that the difference is at most $1$ and $h_i\le\eps/H$. Since
+$\sum_jl_j\le1$, these terms contribute at most $\eps(A+\frac1H)$. Altogether
+\begin{equation}\label{eq:Y}
+  Y\le hW+h(A-h_N)+\eps\Bigl(A+\frac1H\Bigr)
+   =AW+h_FW-(A-h_N)(W-h)+\eps\Bigl(A+\frac1H\Bigr).
+\end{equation}
+Recall that $A\ge h_N$, and that $W-h\ge\delta$ by Lemma~\ref{lem:P}.
+
+\emph{Case $\eps=\frac\delta8$.} The last two terms of \eqref{eq:Y} are at most
+$-\delta(A-h_N)+\eps A+\frac\eps H\le\eps(h_N+\frac1H)$. Divide by $W\ge\delta+h\ge\delta+h_N$
+and use \eqref{eq:hF} and $H\delta=10$:
+\[
+  \frac YW\le A+\frac\eps H+\eps\Bigl(1+\frac1{H\delta}\Bigr)
+   =A+\frac\delta8\Bigl(\frac1H+\frac{11}{10}\Bigr)\le A+\frac\delta6\le A+\frac\eta6 .
+\]
+
+\emph{Case $\eps=\frac{\eta^2}{128}$.} Drop the nonpositive term and use $A\le1$ and
+$W\ge P\ge\frac\eta{12}$:
+\[
+  \frac YW\le A+\frac\eps H+\frac{12\eps}\eta\Bigl(1+\frac1H\Bigr)
+   =A+\frac{\eta^2}{128H}+\frac{3\eta}{32}\Bigl(1+\frac1H\Bigr)\le A+\frac\eta6 ,
+\]
+since $H\ge80$.
+\end{proof}
+
+\subsubsection*{Step 5. Conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dispersion}]
+The near rows of both sides together lie in the window $[c/R,cR]$ of ratio $R^2$. Hence
+$A+A'\le\alpha\le1-\frac\eta2$, where the initial row is counted once. By Lemmas
+\ref{lem:P} and \ref{lem:Y}, and since $P=W-Y$,
+\[
+  PP'-YY'=WW'\Bigl(1-\frac YW-\frac{Y'}{W'}\Bigr)
+   \ge\Bigl(\frac\eta{12}\Bigr)^2\Bigl(\frac\eta2-\frac\eta3\Bigr)=\frac{\eta^3}{864}.
+\]
+By Lemma~\ref{lem:cut} at least this mass survives the initial cut and all $E_i$. The part of
+$[0,\delta)$ that the initial cut did not remove has mass at most $\frac{20}{32^3}\eta^3$ by
+\eqref{eq:L0}. So the good times have mass at least
+$\bigl(\frac1{864}-\frac{20}{32768}\bigr)\eta^3>\frac{\eta^3}{2000}$, which is \eqref{eq:mass}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cluster}]
+(i) Take $m=\floor{k/2}$. Then $\eta\in\{\delta,2\delta\}$, so
+$\max(\delta,\eta^2/16)=\delta$, $R=8H^2/\delta=800D^3$, $R^2=640000D^6$. Also
+$32\delta/\eta\ge16>1$, so $\Theta=(40\delta^2)^{1/3}$. If $\tau(v)\ge\Theta$, the hypothesis of
+the theorem fails, so some window $[a,R^2a]$ contains at least $\floor{k/2}+1>k/2$ speeds that
+exceed $(1-\delta)v_1/\Theta$.
+
+(ii) Take $m=\floor{ck}\ge1$. Then $\eta>1-2c$, so $R\le128H^2/\eta^2$ and
+$R^2\le C_cD^4$ with $C_c=12800^2(1-2c)^{-4}$. Also $\Theta\le32\delta/\eta<32\delta/(1-2c)$.
+\end{proof}
+
+\subsection{A version with arbitrary starting positions}
+
+The next result has a different proof, based on successive refinement. It holds for all
+$k\ge3$ and does not require fast runners to start at the origin. With unrestricted starting
+positions a good time need not exist \cite{BCS,Poliakova}, so some hypothesis on the speeds is
+needed; here it is a restriction on how the speeds cluster, together with a common start for
+the slow runners.
+
+\begin{lemma}\label{lem:fourbudget}
+Let a finite positive measure be reduced in stages $j=0,1,\dots,j_1$, where stage $j$ removes a
+fraction $a_j\in[0,1]$ of the mass that is left. Put $a_j=0$ for $j<0$. Suppose
+$p_j\ge a_j(1-a_{j-1})$ for all $j$, with $p_j=0$ for $j<0$. If all mass is removed at some
+stage, then four consecutive $p_j$ have sum at least $1$.
+\end{lemma}
+
+\begin{proof}
+If all mass is removed at stage $j$ and not before, then $a_j=1$ and $a_{j-2}+a_j\ge1$. Let $i$
+be the least integer with $a_i+a_{i+2}\ge1$. Write $(u,v,w,x,y)=(a_{i-2},\dots,a_{i+2})$. By
+minimality $u+w<1$. Then
+\begin{align*}
+  \sum_{j=i-1}^{i+2}p_j&\ge v(1-u)+w(1-v)+x(1-w)+y(1-x)\\
+   &=1+v(1-u-w)+(1-x)(w+y-1)\ge1.\qedhere
+\end{align*}
+\end{proof}
+
+The number four cannot be replaced by three: the fractions $\frac1{10}(1,3,8,8,10)$ have
+$a_j(1-a_{j-1})=\frac1{100}(10,27,56,16,20)$, and any three consecutive entries have sum less
+than $1$.
+
+\begin{theorem}[concentration with shifts]\label{thm:conc}
+Let $k\ge3$, let $1\le M\le\floor{k/2}$ be an integer, and put
+\[
+   h=D-2M,\qquad r=\Bigl\lceil\frac{6k}h\Bigr\rceil,\qquad Q=2Dr^2,\qquad\Theta=\frac2{h+3}.
+\]
+Let $v_1=1<v_2<\dots<v_k$, and let $\beta_1,\dots,\beta_k$ be real numbers with $\beta_i=0$
+whenever $v_i<Q^2$. If every window $[b,Q^4b]$ with $b\ge1$ contains at most $M$ of the speeds,
+then there is a time $0<t<\Theta$ with $\norm{v_it+\beta_i}\ge\delta$ for all $i$.
+\end{theorem}
+
+\begin{proof}
+Since $1\le h\le D-2$, we have $\delta<\frac2{D+1}\le\Theta\le\frac12$. Start with Lebesgue measure on
+$[0,\Theta)$. Stage $0$ removes $[0,\delta)$, a fraction $p_0=\delta/\Theta$. The slowest runner
+is good at all remaining times.
+
+Group the other speeds into bands $[Q^{j-1},Q^j)$, $j\ge1$, with $m_j$ speeds in band $j$. Some
+bands may be empty. Let $N=\ceil{(\Theta-\delta)Dr}$, and for $j\ge0$ divide $[\delta,\Theta)$
+into $NQ^j$ equal half-open cells of level $j$. Each level refines the previous one. Stage
+$j\ge1$ removes every surviving cell of level $j$ that meets a forbidden interval of some speed
+in band $j$. For $v<Q^j$ the phase $vt$ changes by at most $Q^j\cdot\frac{\Theta-\delta}{NQ^j}
+\le\frac\delta r$ over a cell of level $j$. So a cell removed because of $v$ lies entirely in the
+set where the phase is within
+\[
+      e=\delta\Bigl(1+\frac1r\Bigr)
+\]
+of an integer. Since $r\ge\frac{6k}{k-1}>6$, we have $e<\frac12$.
+
+\emph{Stage $1$.} The speeds in band $1$ have $\beta_i=0$, and $v_it\ge\delta$ for
+$t\ge\delta$. Hence only cells near positive integers are removed. For one speed, the measure of
+$\{y'\in[0,y]:\abs{y'-l}<e\text{ for some integer }l\ge1\}$ is at most $2ey$. Indeed, the ratio
+to $y$ increases during a hit and decreases between hits, and at the end $y=l+e$ of the $l$th hit
+it is $\frac{2le}{l+e}<2e$. So one speed removes measure at most $2e\Theta$, and stage $1$
+removes at most $2em_1$ times the initial mass.
+
+\emph{Stage $j\ge2$.} Consider a cell of level $j-2$ that survived stage $j-2$. For a speed $v$
+of band $j$ its length in phase units is
+\[
+   s\ge Q^{j-1}\frac{\Theta-\delta}{NQ^{j-2}}=\frac{Q(\Theta-\delta)}N\ge\frac Q{2Dr}=r ,
+\]
+where $N\le2(\Theta-\delta)Dr$ because $(\Theta-\delta)Dr\ge1$. The last inequality follows from
+\[
+ (\Theta-\delta)D=\frac{2D-h-3}{h+3}\ge\frac k{k+2},\qquad r\ge\frac{6k}{k-1}.
+\]
+On an interval of phase length $s\ge r$ the enlarged hits occupy at most
+$2e(s+1)\le2es(1+\frac1r)$, for every starting position. Summing over the surviving cells and
+over the speeds of band $j$, stage $j$ removes at most $2em_j(1+\frac1r)$ times the mass left
+after stage $j-2$.
+
+So for every $j\ge1$ the mass removed at stage $j$ is at most
+\[
+    p_j=2\delta m_j\Bigl(1+\frac1r\Bigr)^2
+\]
+times the mass left after stage $j-2$, where the mass after stage $-1$ is the initial mass. In
+terms of the removed fractions $a_j$ this says $a_j(1-a_{j-1})\le p_j$. By
+Lemma~\ref{lem:fourbudget} it remains to show that any four consecutive $p_j$ have sum less than
+$1$. Because $M\le\frac k2$ and $r\ge\frac{6k}h$,
+\[
+   2M\Bigl(\Bigl(1+\frac1r\Bigr)^2-1\Bigr)\le k\Bigl(\frac2r+\frac1{r^2}\Bigr)<\frac{3k}r\le\frac h2 .
+\]
+Four consecutive bands lie in one window of ratio $Q^4$, so they contain at most $M$ speeds, and
+their budgets have sum less than $\delta(2M+\frac h2)=\delta(D-\frac h2)<1$. If stage $0$ is
+included, then bands $1,2,3$ lie in $[1,Q^4]$, which also contains $v_1$. So they contain at most
+$M-1$ of the other speeds, and
+\[
+  p_0+p_1+p_2+p_3<\delta\Bigl(\frac{h+3}2+2(M-1)+\frac h2\Bigr)=\delta\Bigl(D-\frac12\Bigr)<1 .
+\]
+Hence a set of positive measure survives all stages, and all its points are good.
+\end{proof}
+
+For runners with a common start, take $M=\floor{k/2}$. Then $h\in\{1,2\}$, $\Theta\le\frac12$ and
+$Q\le72(k+1)k^2$. So $\tau(v)\ge\frac12$ forces more than half of the speeds into a window of
+ratio $(72(k+1)k^2)^4$. This bound is valid for every $k\ge3$. For large $k$
+Corollary~\ref{cor:cluster}(i) is much stronger. For $M=\floor{ck}$ with fixed $c<\frac12$ both
+theorems give windows of ratio $O_c(k^4)$ and arrival times $O_c(1/k)$. For instance, if
+$\epsilon>0$ is fixed and all consecutive ratios $v_{i+1}/v_i$ are at least $k^{(8+\epsilon)/k}$,
+then $\tau(v)=O_\epsilon(1/k)$. To see this, choose $c$ with $\frac4{8+\epsilon}<c<\frac12$. Any
+$\floor{ck}$ consecutive ratios then have product larger than every fixed multiple of $k^4$ once
+$k$ is large.
+
+With shifts allowed, one half is the correct fraction.
+
+\begin{proposition}\label{prop:half}
+Let $k\ge5$ and $m=\floor{\frac{k+1}2}+1$. For all $B\ge2$, $\mathcal H>0$ and $V>0$ there are
+speeds $1=v_1<\dots<v_k$ and starts $\beta_i$, with $\beta_i=0$ whenever $v_i<V$, such that every
+window $[b,Bb]$ contains at most $m$ speeds and no $t\in[0,\mathcal H]$ satisfies
+$\norm{v_it+\beta_i}\ge\delta$ for all $i$. The speeds can be chosen rational.
+\end{proposition}
+
+\begin{proof}
+Choose $k-m\ge1$ speeds with start $0$, beginning at $1$, with consecutive ratios larger than
+$B$. The other $m$ speeds are $N+\frac jN$ with starts $\frac jm$, $0\le j<m$, where $N$ exceeds
+$V$ and $B$ times the largest of the first group. A window of ratio $B$ contains at most one
+speed of the first group, or only speeds of the second group. For $0\le t\le\mathcal H$ the
+phases of the second group differ from the translated grid $Nt+\frac jm$ by at most
+$(m-1)\mathcal H/N$. So one of them is within $\frac1{2m}+\frac{(m-1)\mathcal H}N$ of $\Z$. Since
+$2m>D$, this is less than $\delta$ for large $N$.
+\end{proof}
+
+\subsection{Few outliers: proof of Theorem~\ref{thm:outliers}}
+
+We return to a common start. Put
+\[
+  \mathsf R=\frac{1+\delta}{1-\delta}=\frac{k+2}k,\qquad
+  \mathsf L=\frac{2-\delta}{1-\delta}=\frac{2k+1}k,\qquad
+  \mathsf U=\frac{2+\delta}{1-\delta}=\frac{2k+3}k .
+\]
+For a runner, consider in the phase variable the \emph{hits} $(j-\delta,j+\delta)$, $j\ge1$. The
+ratio of the endpoints of a hit is $\frac{j+\delta}{j-\delta}\le\mathsf R$, with equality for
+$j=1$. The \emph{logarithmic length} of a set $E\subset(0,\infty)$ is $\int_E\frac{dx}x$. It is
+invariant under scaling, so it does not depend on the speed.
+
+\begin{lemma}\label{lem:log}
+For $a>0$ and $1<B\le\mathsf L$, the hits in $[a,Ba]$ have total logarithmic length at most
+$\log\mathsf R$.
+\end{lemma}
+
+\begin{proof}
+Enlarging the window, we may assume $B=\mathsf L$. Suppose some hit meets the window in positive
+length, and let $j$ be the first one. We move the window to $[j-\delta,\mathsf L(j-\delta)]$ and
+claim that the logarithmic length of the hits in it does not decrease. If $a<j-\delta$, the
+window moves to the right, and the part $[a,j-\delta]$ that is lost contains no hits. If
+$a>j-\delta$, the window moves to the left. It gains $[j-\delta,a]$, which lies entirely in the
+hit $j$, because $a<j+\delta$. It loses $[\mathsf L(j-\delta),\mathsf La]$, which has the same
+logarithmic length. The two pieces are disjoint because
+$a<j+\delta\le\mathsf R(j-\delta)<\mathsf L(j-\delta)$. This proves the claim.
+
+So let the window be $[j-\delta,\mathsf L(j-\delta)]$. It contains $[j+\delta,2j-\delta]$, since
+$(1-\delta)\bigl(\mathsf L(j-\delta)-(2j-\delta)\bigr)=\delta(j-1)\ge0$. Hence it contains the
+$j$ gaps $[i+\delta,i+1-\delta]$, $j\le i\le2j-1$. Divide by $j$. The gaps become the central
+parts, of relative length $1-2\delta$, of the $j$ equal subintervals of $[1,2]$. Move the centre
+$\frac32+\gamma$ of each rescaled gap to $\frac32+(1-2\delta)\gamma$ and keep its length
+$\frac{1-2\delta}j$. The moved intervals tile $[1+\delta,2-\delta]$. The centres are symmetric
+about $\frac32$. For a symmetric pair of centres and a common internal offset $\sigma$, the sum
+\[
+   \frac1{\frac32+\sigma+\gamma}+\frac1{\frac32+\sigma-\gamma}
+\]
+does not increase when $\abs\gamma$ decreases, by convexity of $1/x$. A central interval with
+$\gamma=0$ does not move. Hence the gaps have logarithmic length at least
+\[
+  \int_{1+\delta}^{2-\delta}\frac{dx}x=\log\frac{2-\delta}{1+\delta}=\log\frac{\mathsf L}{\mathsf R},
+\]
+and the hits have at most $\log\mathsf L-\log\frac{\mathsf L}{\mathsf R}=\log\mathsf R$.
+\end{proof}
+
+The window $[1-\delta,2-\delta]$, which has ratio $\mathsf L$, shows that the bound is exact. For
+any larger ratio it fails for windows starting at $1-\delta$, because the second hit begins at
+$2-\delta$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:outliers}]
+Let $v_1=1$ and $B=\mathsf R^m\le\mathsf L$. We use $s=Dt$. Speeds $v\in[1,k/B]$ satisfy
+$1\le vs\le k$ for $s\in[1,B]$, so by \eqref{eq:slow-block} the runners $1,\dots,k-m$ are good
+throughout $[1,B]$. Let $v$ be one of the other $m$ speeds. Its interval around $0$ ends before
+$s=1$. By Lemma~\ref{lem:log} its remaining intervals have logarithmic length at most
+$\log\mathsf R$ in $[1,B]$. So the $m$ outliers have total logarithmic length at most
+$m\log\mathsf R=\log B$ there.
+
+Suppose the outliers covered $[1,B)$. If a single open interval contained $[1,B)$, its left end
+would be less than $1$ and its right end at least $B$, so its endpoint ratio would exceed
+$B\ge\mathsf R$. This is impossible. Otherwise, since $[1,B)$ is connected, two different
+intervals of the cover meet inside $[1,B)$ in a nonempty relatively open set. They belong to different
+trains, and the total logarithmic length would exceed $\log B$, a contradiction. So there is a
+good $s<B$, and $\tau(v)<B/D$.
+
+For the lower bound let $1<z<\mathsf R$ be rational. Take the $m$ speeds
+\[
+   \frac{k+2}{z^i},\qquad1\le i\le m .
+\]
+They exceed $(k+2)/B>k/B$. For the other $k-m$ speeds take distinct rational numbers in $[1,k/B]$
+including $1$. This is possible because $B\le\mathsf L<k$. In the variable $s$, the first positive
+interval of the speed $(k+2)/z^i$ is
+\[
+   \Bigl(\frac{kz^i}{k+2},z^i\Bigr)=\Bigl(\frac{z^i}{\mathsf R},z^i\Bigr).
+\]
+Since $z<\mathsf R$, these intervals cover $[1,z^m)$. Hence $\tau\ge z^m/D$, which tends to $B/D$
+as $z\to\mathsf R$. Clearing denominators gives integer examples.
+\end{proof}
+
+\begin{proposition}\label{prop:overrun}
+For infinitely many $k$ there is an $m<k$ with $2+\frac1k<B=(1+\frac2k)^m<2+\frac3k$. In every
+such case the supremum of $\tau$ under \eqref{eq:slow-block} is larger than $\frac B{k+1}$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathsf L<B<\mathsf U$ and use the construction above. It is available because
+$B<\mathsf U\le k$. The first listed outlier $(k+2)/z$ has second positive interval
+\[
+  \Bigl(\frac{(2k+1)z}{k+2},\frac{(2k+3)z}{k+2}\Bigr)
+   =\Bigl(\frac{\mathsf Lz}{\mathsf R},\frac{\mathsf Uz}{\mathsf R}\Bigr).
+\]
+As $z\to\mathsf R$ its left end tends to $\mathsf L<B$, its right end tends to $\mathsf U>B$, and
+$z^m\to B$. So for $z$ close to $\mathsf R$ it contains $z^m$ and reaches beyond $B$. Hence
+$\tau>B/D$ for this choice.
+
+For the existence of such pairs let $f(k)=\log\mathsf L/\log\mathsf R$. Expansion in powers of
+$\frac1k$ gives $f(k)=\frac{\log2}2k+C+O(\frac1k)$ with a constant $C$, so
+$f(k+1)-f(k)\to\frac{\log2}2<\frac12$. On the other hand
+$\log(\mathsf U/\mathsf L)/\log\mathsf R\to\frac12$. For each large integer $m$ let $k+1$ be the
+first integer with $f(k+1)\ge m$. Then
+\[
+  0<m-f(k)\le f(k+1)-f(k)<\frac{\log(\mathsf U/\mathsf L)}{\log\mathsf R},
+\]
+so $\mathsf L<\mathsf R^m<\mathsf U$, and $m<k$ for large $m$.
+\end{proof}
+
+\section{Seven speeds up to ratio 32}\label{sec:seven}
+
+\begin{proof}[Proof of Theorem~\ref{thm:seven}]
+Let $k=7$ and $D=8$, and put
+\[
+      X=\frac{26433}{2209}\approx11.966,\qquad \frac X8=\frac{26433}{17672}.
+\]
+
+\emph{Upper bound.} Suppose $v_1=1<v_2<\dots<v_7\le32$ and $T(v)>X$. Then the seven trains cover
+the compact interval $[1,X]$, and finitely many of their open intervals suffice. This persists
+under small changes of $v_2,\dots,v_7$. We may therefore assume that $v_7<32$ and that endpoints of
+intervals of different trains are never equal. The latter excludes only countably many proper
+affine hyperplanes in the space of $(v_2,\dots,v_7)$.
+
+By Lemma~\ref{lem:chain}(d) there is a chain that ends at a value greater than $X$ and in which
+any three consecutive endpoints $(g,z),(i,u),(j,w)$ satisfy \eqref{eq:short}. That inequality is
+strict here. Indeed, if $j\ne g$ this follows from the genericity assumption, and if $j=g$
+equality would give $w-2=z$, whereas $w\equiv z\equiv1\pmod8$. Hence
+\begin{equation}\label{eq:third}
+    \frac{v_j}{v_g}<\frac{w-2}z .
+\end{equation}
+
+We run the chain search of Definition~\ref{def:search} with $\Lambda=32$. At each jump that has a
+predecessor $(g,z)$ of $(i,u)$, we add the constraint \eqref{eq:third} to \eqref{eq:jumpratio}.
+If $j=g$, the constraint is a numerical condition, $w-2>z$. By Lemma~\ref{lem:dbm}, no chain with
+the stated properties is lost. The search is finite. It has $3153542$ nodes, and at every node,
+with endpoint $(i,u)$ and matrix $A$,
+\[
+       uA_{1i}\le\frac{26433}{2209}=X .
+\]
+The value of the endpoint is $uv_1/v_i\le uA_{1i}\le X$. This contradicts the existence of a chain
+that ends above $X$. Therefore $T(v)\le X$ and $\tau(v)\le\frac{26433}{17672}$ whenever
+$v_7\le32v_1$.
+
+\emph{Lower bound.} For integers $n\ge1$ let
+\begin{equation}\label{eq:fam7}
+   v=n\,(297,698,931,1243,1551,1719,2209)+(0,2,1,2,1,2,2).
+\end{equation}
+The ratio $v_7/v_1$ is below $8$ for every $n$. Table~\ref{tab:seven} lists a chain with $27$
+jumps that is valid for every $n\ge1$. Each jump $(i,u)\to(j,w)$ is checked by \eqref{eq:cross}:
+the inequalities $(w-2)v_i<uv_j<wv_i$ hold strictly for $n=1$ and weakly for the leading
+coefficients, so Lemma~\ref{lem:affine} applies. For example, the first jump requires
+$7v_1<v_7<9v_1$, and the last jump $(4,49)\to(7,89)$ requires $87v_4<49v_7<89v_4$. For the leading
+coefficients these read $2079\le2209\le2673$ and $108141\le108241\le110627$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccccc}
+\hline
+$(1,1)$ & $(7,9)$ & $(6,9)$ & $(5,9)$ & $(4,9)$ & $(7,17)$ & $(3,9)$ \\
+\val{1.0000} & \val{1.2100} & \val{1.5550} & \val{1.7234} & \val{2.1504} & \val{2.2856} & \val{2.8711} \\
+$(6,17)$ & $(5,17)$ & $(2,9)$ & $(4,17)$ & $(6,25)$ & $(7,33)$ & $(5,25)$ \\
+\val{2.9372} & \val{3.2553} & \val{3.8295} & \val{4.0619} & \val{4.3194} & \val{4.4368} & \val{4.7872} \\
+$(3,17)$ & $(6,33)$ & $(4,25)$ & $(5,33)$ & $(7,49)$ & $(2,17)$ & $(1,9)$ \\
+\val{5.4232} & \val{5.7016} & \val{5.9735} & \val{6.3191} & \val{6.5880} & \val{7.2335} & \val{9.0000} \\
+$(5,49)$ & $(4,41)$ & $(2,25)$ & $(5,57)$ & $(6,65)$ & $(4,49)$ & $(7,89)$ \\
+\val{9.3830} & \val{9.7965} & \val{10.6375} & \val{10.9149} & \val{11.2304} & \val{11.7080} & \val{11.9660} \\
+\hline
+\end{tabular}
+\caption{A chain for the family \eqref{eq:fam7}, read row by row. Under each endpoint $(i,u)$ is
+the limit of its value $uv_1/v_i$ as $n\to\infty$.}\label{tab:seven}
+\end{table}
+
+The last endpoint is $s=89v_1/v_7$. The numbers $v_i\cdot89/v_7$ lie in $[8m_i+1,8m_i+7]$ with
+\[
+    (m_1,\dots,m_7)=(1,3,4,6,7,8,11),
+\]
+by the same affine test, so this time is good. By Lemma~\ref{lem:chain}(a) it is the first good
+time, and
+\[
+  \tau(v)=\frac{89\cdot297\,n}{8(2209n+2)}=\frac{26433\,n}{8(2209n+2)}\longrightarrow
+    \frac{26433}{17672}\qquad(n\to\infty).
+\]
+This proves the theorem for real and for integer speeds.
+\end{proof}
+
+\begin{remark}
+Already $n=1$, that is $v=(297,700,932,1245,1552,1721,2211)$, gives
+$\tau(v)=\frac{801}{536}\approx1.4944$, which exceeds both $S_5$ and $S_6$.
+\end{remark}
+
+Very large ratios can be removed by merging runners. The following argument is that of
+Bonfioli \cite[Theorem~C]{Bonfioli}, who states it in terms of the number of laps; the idea of
+passing to fewer speeds goes back to \cite{Tao}. Since that manuscript is unrefereed, we include
+the short proof.
+
+\begin{proposition}[merging]\label{prop:merge}
+Let $k\ge2$ and suppose that $S_{k-1}<\infty$. If $v_k\ge\bigl(k(k+1)/2\bigr)^{k-1}v_1$, then
+\[
+    \tau(v)\le S_{k-1}+\frac1{k(k+1)} .
+\]
+\end{proposition}
+
+\begin{proof}
+Normalize $v_1=1$ and put $Q=k(k+1)/2$, $\eps=\frac1{k(k+1)}=\frac1{2Q}$ and
+$h=2\eps/Q^{k-1}$. Among the $Q^{k-1}+1$ points $(ihv_2,\dots,ihv_k)$, $0\le i\le Q^{k-1}$,
+taken modulo $1$, two lie in the same one of the $Q^{k-1}$ half-open cubes of side $1/Q$. Their
+difference gives $\sigma\in[h,2\eps]$ and integers $w_j\ge0$ with $\abs{\sigma v_j-w_j}<1/Q$ for
+$2\le j\le k$. We put $w_1=0$. Since $\sigma v_k\ge hQ^{k-1}=1/Q$, we have $w_k\ge1$. Let
+\[
+    T_0=\max_{w_j>0}\frac{v_j+1}{w_j},\qquad c_j=v_j-T_0w_j .
+\]
+If $w_j>0$, then $c_j\le-1$, with equality for some index $l$; if $w_j=0$, then $c_j=v_j\ge1$.
+Hence $\abs{c_j}\ge1$ for all $j$, and $\abs{c_1}=\abs{c_l}=1$ with $l\ne1$. So the numbers
+$\abs{c_j}$ take at most $k-1$ distinct values, and the least of them is $1$. Adding further
+speeds larger than $1$ if necessary, we obtain $k-1$ distinct speeds with slowest speed $1$. By
+the definition of $S_{k-1}$ there is therefore a time $\mu\in[\frac1k,S_{k-1}]$ with
+$\norm{\mu c_j}\ge\frac1k$ for all $j$.
+
+Let $N$ be an integer nearest to $\mu T_0$, let $f=\mu T_0-N$ and $\lambda=\mu-f\sigma$. For
+every $j$,
+\[
+   \lambda v_j-\mu c_j=Nw_j+f(w_j-\sigma v_j).
+\]
+The first term is an integer, $\abs{w_j-\sigma v_j}\le2\eps$ (for $j=1$ it equals $\sigma$), and
+$\abs f\le\frac12$. Hence $\norm{\lambda v_j}\ge\frac1k-\eps=\delta$. Finally
+$\abs{\lambda-\mu}\le\eps$, so $\frac1k-\eps\le\lambda\le S_{k-1}+\eps$. In particular $\lambda$
+is a positive good time.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:seven} does not determine $S_7$. For five and six speeds, Propositions
+\ref{prop:5c} and \ref{prop:6c} show that late vectors have ratio $v_k/v_1$ below $16$ and $24$,
+and the chain searches then give the much smaller exact ranges \eqref{eq:five-range} and
+\eqref{eq:six-range}. For seven speeds, Proposition~\ref{prop:merge} and Theorem~\ref{thm:six}
+give
+\[
+   \tau(v)\le\frac{55}{42}+\frac1{56}=\frac{223}{168}\approx1.327<\frac{26433}{17672}
+   \qquad\text{whenever }v_7\ge28^6v_1=481890304\,v_1 .
+\]
+So only ratios with $32<v_7/v_1<28^6$ could give a larger value. The number $32$ is a limit of
+the computation and not a natural threshold. As numerical evidence only, and as no part of any
+proof, we mention that floating-point implementations of the same search, run for ratios up to
+$128$, found no vector with $\tau(v)>26433/17672$. The difficulty that remains appears to be
+the case in which the six faster speeds are all large compared with $v_1$ and comparable with
+one another, so that none of them can be treated separately as a fast runner. The first part of
+the proof of Theorem~\ref{thm:seven} does not decide whether the value $26433/17672$ is
+attained by some vector with $v_7\le32v_1$.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{problem}[seven speeds]
+Is $S_7=26433/17672$? Equivalently, by Theorem~\ref{thm:seven} and
+Proposition~\ref{prop:merge}, is it true that $\tau(v)\le26433/17672$ whenever
+$32<v_7/v_1<28^6$?
+\end{problem}
+
+A natural approach is to prove a cutoff for the ratio of a late vector, as in
+Section~\ref{sec:small}. Such a cutoff does not exist for every $k$. For $k=8$, Bonfioli
+\cite{Bonfioli} gives the family
+\[
+  v=(100000,\,283329,\,369499,\,462079,\,514224,\,642780,\,803475,\,5785020\,j),
+  \qquad j\ge1 .
+\]
+In the first lap, $\frac19\le tv_1\le\frac89$, the first seven runners are simultaneously at
+distance at least $\frac19$ from the integers only when
+\[
+   tv_1=\frac n{289251},\qquad n\in\{40000,\,50000,\,140000,\,175000\},
+\]
+as an exact computation with the seven sets of good times shows. At these four times the eighth
+runner has completed exactly $8j$, $10j$, $28j$ and $35j$ laps, so it is at its starting point.
+Hence $\tau(v)>\frac89$ for every $j$, although $v_8/v_1$ is arbitrarily large; for $j=1$,
+$\tau(v)=328000/289251\approx1.134$. Bonfioli also announces that no cutoff exists for $k=10$
+and $k=13$.
+
+\begin{problem}[ratio cutoff]
+For which $k$ is there a finite number $\Lambda_k$ such that every late vector satisfies
+$v_k<\Lambda_kv_1$?
+\end{problem}
+
+Such a number exists for $k\le6$: there are no late vectors when $k\le4$ \cite{Rifford}, and
+Theorems~\ref{thm:five} and \ref{thm:six} treat $k=5,6$. When a cutoff is known and the
+corresponding chain search is finite, $S_k$ is a finite rational number that can be computed.
+In general Proposition~\ref{prop:merge} gives a weaker substitute: if $S_{k-1}<\infty$, then
+ratios of at least $\bigl(k(k+1)/2\bigr)^{k-1}$ cannot push $\tau$ beyond
+$S_{k-1}+1/(k(k+1))$.
+
+\begin{problem}[growth; finiteness was conjectured by Rifford]
+Is $S_k$ finite for every $k$? Is the sequence $S_k$ bounded?
+\end{problem}
+
+Finiteness of $S_k$ implies the Lonely Runner Conjecture for $k$ speeds. It is the conjecture of
+Rifford \cite{Rifford}, see also \cite[Conjecture~29]{PS}. Henriksson \cite{Henriksson} and
+Bonfioli \cite{Bonfioli} have announced criteria for it: assuming the Lonely Runner Conjecture
+for fewer speeds, $S_k$ is finite exactly when the conjecture holds for $k$ speeds and every
+tight speed vector satisfies an explicit order condition. From this Bonfioli deduces that $S_7$
+is finite provided that the only tight sets of seven speeds are the three known ones. Both
+manuscripts are unrefereed and were produced with AI systems, and nothing in this paper depends
+on them beyond Proposition~\ref{prop:merge}, which we have proved.
+
+The results of this paper point in different directions. The values for $k=5,6,7$ are not
+monotone. Arithmetic progressions with a free slow runner, which are the natural extremal
+candidates, have suprema that tend to $\frac12$. By Corollary~\ref{cor:cluster}, any family with
+$\tau(v)\ge(40/(k+1)^2)^{1/3}$ has more than half of its speeds in one window of ratio $O(k^6)$. So
+the boundedness of $S_k$ is a question about clustered speeds. Our methods say nothing about the
+clustered regime itself, except when the cluster is a progression.
+
+For more than seven speeds, computer searches have produced the following vectors. The first
+arrival of each is computed exactly by passing from one forbidden interval to the next, so each
+gives the lower bound $S_k\ge\tau(v)$.
+\begin{center}
+\small
+\begin{tabular}{r|c|c|p{0.66\textwidth}}
+\hline
+$k$ & $\tau(v)$ & $\approx$ & $v$\\
+\hline
+$8$ & $\frac{56875}{41787}$ & $1.3611$ &
+  $5000$, $6308$, $17164$, $22899$, $28603$, $31513$, $37144$, $40001$\\[3pt]
+$9$ & $\frac{5050}{3077}$ & $1.6412$ &
+  $2000$, $4596$, $5642$, $6479$, $8056$, $10239$, $12308$, $15043$, $18006$\\[3pt]
+$10$ & $\frac{277500}{170357}$ & $1.6289$ &
+  $10000$, $16498$, $26651$, $37606$, $44104$, $57295$, $61948$, $71070$, $84070$, $100269$\\[3pt]
+$11$ & $\frac{10625}{6486}$ & $1.6381$ &
+  $10000$, $26925$, $32128$, $43240$, $50070$, $60320$, $70209$, $76685$, $90235$, $102923$,
+  $111548$\\[3pt]
+$12$ & $\frac{236000}{161681}$ & $1.4597$ &
+  $10000$, $36003$, $44184$, $50556$, $56903$, $62185$, $69308$, $79032$, $91042$, $97546$,
+  $108360$, $120009$\\[3pt]
+$14$ & $\frac{728}{543}$ & $1.3407$ &
+  $1000$, $4525$, $5013$, $5532$, $5826$, $6507$, $7170$, $7947$, $8502$, $9406$, $10315$,
+  $11287$, $12253$, $14002$\\[3pt]
+$16$ & $\frac{410000}{301597}$ & $1.3594$ &
+  $10000$, $15327$, $35536$, $42635$, $49885$, $55276$, $65159$, $78851$, $88705$, $94315$,
+  $103945$, $115275$, $121827$, $136365$, $144626$, $160027$\\
+\hline
+\end{tabular}
+\end{center}
+In particular $S_9>1.64$. This is larger than $S_5$, than $S_6$, and than the lower bound for
+$S_7$ in Theorem~\ref{thm:seven}. The vectors are not claimed to be optimal, and the smaller
+entries for larger $k$ say nothing about the growth of $S_k$.
+
+\begin{problem}[clustered speeds]
+Let $C>1$ be fixed. Is $\tau(v)$ bounded, uniformly in $k$, over all $v$ for which more than half
+of the speeds lie in one window $[a,k^Ca]$?
+\end{problem}
+
+Two further questions concern the dispersion method. Theorem~\ref{thm:barrier} shows that
+$k^{-2/3}$ cannot be improved as long as each runner is charged separately against one density.
+
+\begin{problem}[joint budgets]
+Can the horizon $(40\delta^2)^{1/3}$ in Corollary~\ref{cor:cluster}(i) be replaced by $o(k^{-2/3})$,
+possibly with a different polynomial window, by estimates that treat several runners jointly?
+\end{problem}
+
+\begin{problem}[common start]
+The fraction one half is asymptotically optimal when fast runners may start anywhere
+(Proposition~\ref{prop:half}). For a common start, can a fraction $c>\frac12$ of the speeds in
+every polynomial window be allowed in Theorem~\ref{thm:dispersion}?
+\end{problem}
+
+Finally, Theorem~\ref{thm:outliers} is exact up to $m\approx0.3466\,k$ outliers, and
+Proposition~\ref{prop:overrun} shows that the formula changes when the second interval of an
+outlier becomes useful.
+
+\begin{problem}[more outliers]
+Determine the supremum of $\tau(v)$ under a condition of the form \eqref{eq:slow-block} when
+$(1+\frac2k)^m>2+\frac1k$.
+\end{problem}
+
+\appendix
+
+\section{The finite computations}\label{app:cert}
+
+Table~\ref{tab:cert} lists all finite computations on which the theorems depend. The box searches
+C1, C2, C4--C6 and C8 use integer arithmetic on a mesh with outward rounding, as described in
+Section~\ref{ssec:box}. The check C7 runs over a fixed grid of boxes with exact comparisons. The
+chain searches C3, C9 and C11 use exact fractions. The polynomial certificates C10 use exact
+rational interpolation. No floating-point number enters a decision. Node counts include the
+roots, and for C7 the entry is the number of boxes. The counts
+for box searches depend on the rule for choosing the coordinate to bisect, which is fixed in the
+programs but is irrelevant for the validity of the proof. The counts for chain searches depend only
+on Definition~\ref{def:search} and, for C11, on the additional constraint \eqref{eq:third}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{l|l|l|r}
+\hline
+ & used in & conclusion & nodes\\
+\hline
+C1 & Prop.~\ref{prop:5a} & $k=5$, late $\Rightarrow v_2/v_1<17/5$ & 41609\\
+C2 & Prop.~\ref{prop:5c} & $k=5$, late $\Rightarrow v_5/v_1<16$ & 7357\\
+C3 & Thm.~\ref{thm:five} & all chains for $k=5$, $\Lambda=16$ & 3333\\
+ & & \quad late nodes / distinct data & 1110 / 103\\
+\hline
+C4 & Lemma~\ref{lem:signed} & sign pattern $+{+}+$ & 4271\\
+ & & sign pattern $+{-}+$ & 5253\\
+ & & sign pattern $+{+}-$ & 5765\\
+ & & sign pattern $+{-}-$ & 5537\\
+C5 & Prop.~\ref{prop:6a} & gaps $G_1,G_2,G_3$ & 126619\\
+ & & gaps $G_2,\dots,G_6$ & 573257\\
+C6 & Prop.~\ref{prop:6a} & joint search for $h\ge3$ & 4436182\\
+C7 & Prop.~\ref{prop:6b} & $56\le b\le401$, grid of boxes & 120750\\
+C8 & Prop.~\ref{prop:6c} & $b\le11\Rightarrow c<128$ & 99\\
+ & & $b\le11\Rightarrow e<256$ & 1973\\
+ & & late $\Rightarrow v_6/v_1<24$ & 705652\\
+C9 & Thm.~\ref{thm:six} & all chains for $k=6$, $\Lambda=24$ & 140876\\
+ & & \quad late nodes & 9935\\
+\hline
+C10 & Lemma~\ref{lem:quad} & six nonnegative expansions \eqref{eq:bern} & ---\\
+\hline
+C11 & Thm.~\ref{thm:seven} & shortest chains for $k=7$, $\Lambda=32$ & 3153542\\
+\hline
+\end{tabular}
+\caption{Finite computations.}\label{tab:cert}
+\end{table}
+
+The discard tests of Section~\ref{ssec:box} and test (B5) of Section~\ref{sec:small} are used as
+follows in the two six-speed computations: C5 uses (B1), (B4) and (B5), and C6 uses these three
+tests together with Lemma~\ref{lem:centre}.
+
+The lower bounds in Theorems \ref{thm:five}, \ref{thm:six} and \ref{thm:seven} do not depend on any
+search. They follow from the chains displayed in Remark~\ref{rem:five-family}, in the proof of
+Theorem~\ref{thm:six} and in Table~\ref{tab:seven}, which can be checked by hand with
+\eqref{eq:cross}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Allikvere}
+J.~Allikvere,
+Fourteen and fifteen lonely runners,
+preprint, arXiv:2609.02604, 2026.
+
+\bibitem{BS}
+J.~Barajas and O.~Serra,
+The lonely runner with seven runners,
+\emph{Electron. J. Combin.} \textbf{15} (2008), Research Paper 48.
+
+\bibitem{BGGST}
+W.~Bienia, L.~Goddyn, P.~Gvozdjak, A.~Seb\H{o} and M.~Tarsi,
+Flows, view obstructions, and the lonely runner,
+\emph{J. Combin. Theory Ser. B} \textbf{72} (1998), 1--9.
+
+\bibitem{BCS}
+M.~Blanco, F.~Criado and F.~Santos,
+Coloopless zonotopes and counterexamples to the shifted lonely runner conjecture,
+\emph{Rev. Mat. Complut.}, published online 2026; arXiv:2603.24784.
+
+\bibitem{BHK}
+T.~Bohman, R.~Holzman and D.~Kleitman,
+Six lonely runners,
+\emph{Electron. J. Combin.} \textbf{8} (2001), no.~2, Research Paper 3.
+
+\bibitem{Bonfioli}
+V.~Bonfioli,
+Covering at infinity and bounded lonely times for seven runners,
+unrefereed manuscript and code, 7 December 2026, doi:10.5281/zenodo.24953580.
+
+\bibitem{Cusick}
+T.~W.~Cusick,
+View-obstruction problems,
+\emph{Aequationes Math.} \textbf{9} (1973), 165--170.
+
+\bibitem{Henriksson}
+A.~Henriksson,
+Boundary phase orders and a finite test for timely loneliness,
+unrefereed preprint, 2 December 2026, doi:10.5281/zenodo.24752117.
+
+\bibitem{PS}
+G.~Perarnau and O.~Serra,
+The lonely runner conjecture turns 60,
+\emph{Comput. Sci. Rev.} \textbf{58} (2025), 100798; arXiv:2409.20160.
+
+\bibitem{Poliakova}
+D.~Poliakova,
+More (shifted) runners, less loneliness,
+preprint, arXiv:2609.23952, 2026.
+
+\bibitem{Rifford}
+L.~Rifford,
+On the time for a runner to get lonely,
+\emph{Acta Appl. Math.} \textbf{180} (2022), Paper No.~15; arXiv:2111.13688.
+
+\bibitem{Rosenfeld}
+M.~Rosenfeld,
+The lonely runner conjecture holds for eight runners,
+preprint, arXiv:2509.14111, 2025.
+
+\bibitem{Rosenfeld9}
+M.~Rosenfeld,
+The lonely runner conjecture holds for nine runners,
+preprint, arXiv:2512.01912, 2025.
+
+\bibitem{SungTrak}
+T.~Sungkawichai and T.~Trakulthongchai,
+Eleven, twelve, and thirteen lonely runners,
+preprint, arXiv:2604.23906, 2026.
+
+\bibitem{Tao}
+T.~Tao,
+Some remarks on the lonely runner conjecture,
+\emph{Contrib. Discrete Math.} \textbf{13} (2018), no.~2, 1--31.
+
+\bibitem{Trak}
+T.~Trakulthongchai,
+Nine and ten lonely runners,
+preprint, arXiv:2511.22427, 2025.
+
+\bibitem{Wills}
+J.~M.~Wills,
+Zwei S\"atze \"uber inhomogene diophantische Approximation von Irrationalzahlen,
+\emph{Monatsh. Math.} \textbf{71} (1967), 263--269.
+
+\end{thebibliography}
+
+\end{document}

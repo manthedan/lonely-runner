@@ -1,0 +1,1453 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\nrm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\one}{\mathbf 1}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\title{Uniform separation for runners with a free common shift}
+\author{[Author names and affiliations to be supplied]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Place $k$ runners on the unit circle, with arbitrary starting points and
+pairwise distinct integer speeds. We study how large the largest empty arc is
+guaranteed to become at some moment, and write it as $2a_k/k$ in the worst
+case. A forest argument gives $a_k\ge 1$. We prove that the inequality is
+uniformly strict: $\inf_{k\ge3}a_k>1$. The proof passes from an extremising
+sequence to a locally finite system of moving points on the line in which
+adjacency persists, and derives an impossible infinite sequence of collisions
+at one point and one time. A quantitative argument gives the explicit, very
+small margin $a_k\ge 1+\frac12 10^{-300000000}$. We further show that the same
+constants govern systems of runners driven by several independent times, with
+a $\frac{5}{4}$--type bound for $2\times n$ grids; that
+$101/100\le a_6\le 48/35$; and, for the problem without the common shift, that
+real and integer speeds have the same full-time infimum, whereas on the first
+unit time window, for speeds at least 1, the sharp universal constant is
+$\sqrt2-1$.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and main results}
+
+\subsection{The free-shift problem}
+Write $\T=\R/\Z$ and let $\nrm{x}$ denote the distance from $x$ to the nearest
+integer. For a set $V=\{v_1,\dots,v_k\}$ of $k$ distinct integers define
+\[
+ \Gamma(V)=\min_{\alpha\in\T^k}\ \max_{s,t\in\T}\ \min_{1\le i\le k}
+ \nrm{s+\alpha_i+v_it},
+ \qquad a_k=\inf_{|V|=k}k\,\Gamma(V).
+\]
+The minimum over $\alpha$ exists by continuity. Regard $\alpha_i+v_it$ as the
+position of the $i$th runner at time $t$. Choosing $s$ optimally centres the
+origin in the largest empty arc, so that
+$\max_s\min_i\nrm{s+\alpha_i+v_it}$ is half the length of the largest gap
+between cyclically consecutive runners at time $t$. Thus $a_k/k$ is half of
+the gap that is guaranteed to appear at some moment, whatever the starting
+points and speeds.
+
+The classical lonely runner conjecture, which goes back to Wills
+\cite{Wills} and Cusick \cite{Cusick} and received its name in
+\cite{BGGST}, has no free shift and no starting points; see
+\cite{BarajasSerra,Tao} for further background. The version with arbitrary
+starting points, the shifted lonely runner conjecture, asks whether for $n$
+distinct positive speeds $v_i$ and arbitrary phases $\alpha_i$ some time $t$
+has $\nrm{v_it+\alpha_i}\ge1/(n+1)$ for every $i$. It holds for $n=3$
+\cite{CMNS} but fails in general \cite{BCS}: for the speeds
+$1,2,3,4,5$ and the phases $(0,46,38,47,72)/94$ one has
+\[
+ \max_t\min_{1\le i\le5}\nrm{v_it+\alpha_i}=\frac{15}{94}<\frac16 .
+\]
+The free shift $s$
+studied here is an additional, independent coordinate, and none of our
+statements about $a_k$ implies a statement about either of those problems (see
+Remark~\ref{rem:ordinary}).
+
+For $k=2$ the two runners meet at some time, so $a_2=1$. In
+Proposition~\ref{prop:baseline} we show $a_k\ge1$ for every $k\ge2$. Our main
+result is that for $k\ge3$ this is never close to sharp.
+
+\begin{theorem}[uniform separation]\label{thm:main}
+We have $\inf_{k\ge3}a_k>1$. More precisely, for every $k\ge3$,
+\[
+ a_k\ge 1+\tfrac12\cdot 10^{-300000000}.
+\]
+\end{theorem}
+Equivalently, there is a universal $c>0$ such that at some moment some arc of
+length at least $(2+c)/k$, more than twice the average spacing, contains no
+runner. We give a soft proof of $\inf_{k\ge3}a_k>1$ in
+Section~\ref{sec:main}, and the effective bound in
+Appendix~\ref{app:effective}. No attempt has been made to optimise constants.
+
+For distinct vectors $v_1,\dots,v_k\in\Z^r$ define
+\[
+ \Gamma(V)=\min_{\alpha\in\T^k}\ \max_{s\in\T,\;t\in\T^r}\ \min_i
+ \nrm{s+\alpha_i+\langle v_i,t\rangle}.
+\]
+
+\begin{theorem}[higher rank]\label{thm:rank}
+\begin{enumerate}
+\item[(i)] $k\Gamma(V)\ge a_k$ for every set $V$ of $k$ distinct vectors in
+$\Z^r$, every $r\ge1$; consequently $\inf_{r,V}k\Gamma(V)=a_k$.
+\item[(ii)] Let $v_1,\dots,v_k$ be distinct positive integers with
+$k\ge3$, let $m$ be the midpoint and $D$ the length of the smallest interval
+containing them, and let $\alpha\in\T^k$ be arbitrary. Then
+\[
+ k\max_{t}\min_i\nrm{\alpha_i+v_it}\ge a_k-\frac{kD}{4m}.
+\]
+\item[(iii)] For $n\ge2$ and the grid $V_n=\{0,1\}\times\{0,1,\dots,n-1\}
+\subset\Z^2$, of size $k=2n$,
+\[
+ 2n\,\Gamma(V_n)\ge 1+\frac{n}{4(n-1)} .
+\]
+Equality holds for $n=2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[six runners]\label{thm:six}
+$\displaystyle \frac{101}{100}\le a_6\le\frac{48}{35}$.
+\end{theorem}
+The lower bound uses a finite verification in exact arithmetic for the single
+speed set $\{0,1,2,3,4,5\}$, and the upper bound is a single explicit
+evaluation; see Appendix~\ref{app:code}.
+
+Finally we remove the shift altogether. For distinct positive real numbers
+$v_1,\dots,v_k$ and $\alpha\in\T^k$ let
+\[
+ L(v;\alpha)=\sup_{t\ge0}\min_i\nrm{v_it+\alpha_i},\qquad
+ L_1(v;\alpha)=\max_{0\le t\le1}\min_i\nrm{v_it+\alpha_i}.
+\]
+
+\begin{theorem}[time domain]\label{thm:time}
+\begin{enumerate}
+\item[(i)] For every fixed $\alpha\in\T^k$, the infimum of $L(v;\alpha)$ over
+distinct positive real speeds equals its infimum over distinct positive
+integer speeds.
+\item[(ii)] For all $k\ge1$, all distinct real $v_i\ge1$ and all phases,
+\[
+ k\,L_1(v;\alpha)\ge\sqrt2-1 .
+\]
+The constant is sharp: for each even $k$ the infimum of $kL_1$ equals
+$\sqrt2-1$, and along odd $k$ the infima tend to $\sqrt2-1$.
+\end{enumerate}
+\end{theorem}
+Without the normalisation $v_i\ge1$ the infimum of $L_1$ is zero. Thus a
+bound uniform over all real speeds on a fixed time window has a different
+constant and nature from the full-time problem, even though by (i) nothing
+is gained or lost on the whole half-line by restricting to integers.
+
+\subsection{Outline of the proof of uniform separation}
+Rescale the circle to length $k$, so that the average gap is $1$. In a window
+of length $1$, join two points whenever they will be (or were) adjacent at
+distance $b\in(1,2)$. These joins form a forest, which yields an inequality
+whose integral over $b$ is an identity up to the contribution of gaps larger
+than $2$ (Section~\ref{sec:prelim}). If all gaps are at most $2+o(1)$, the
+inequality is therefore nearly an equality, and this forces adjacency of a
+typical pair to persist for almost all relative distances in $(0,2)$. In a
+limit one obtains a locally finite family of lines in space-time in which
+consecutive lines remain consecutive while their distance stays below $2$.
+Starting from a middle line faster than both its neighbours, persistence
+produces faster and faster lines through one space-time point. A
+Borel--Cantelli estimate shows that almost surely this cannot happen.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The rescaled circle}
+Fix $k\ge2$, distinct integers $v_1,\dots,v_k$ and $\alpha\in\T^k$. Let
+$C_k=\R/k\Z$ and $X_i(t)=k(\alpha_i+v_it)\in C_k$. For all but finitely many
+$t\in\T$ the points are distinct; we ignore the exceptional times. The
+\emph{gap} $G_i(t)$ is the distance from $X_i(t)$, going forward, to the next
+point (the \emph{successor} of $i$), and $W$ is the largest gap over all $i$
+and $t$. By the centring remark in the introduction,
+$W/2=k\max_{s,t}\min_i\nrm{s+\alpha_i+v_it}$, so that
+\begin{equation}\label{eq:akW}
+ a_k=\inf W/2 ,
+\end{equation}
+the infimum being over all $V$ and $\alpha$. Note that $W\ge1$.
+
+Unless stated otherwise, $\E$ and $\Prob$ refer to a label $i$ chosen
+uniformly from $\{1,\dots,k\}$ and an independent uniform $t\in\T$. A second
+independent uniform variable $z\in C_k$ serves as a random spatial origin.
+
+\begin{lemma}\label{lem:unif}
+For $i\ne j$ the displacement $X_j(t)-X_i(t)$ is uniformly distributed on
+$C_k$, and $(X_i(t)-z,X_j(t)-z)$ is uniform on $C_k^2$. Consequently:
+\begin{enumerate}
+\item[(a)] if $S$ is a set of labels of proportion $\pi=|S|/k$, and $N$ is
+the number of its points in an arc of length $\ell\le k$ with random origin,
+then $\E N=\pi\ell$ and $\operatorname{Var}N\le\pi\ell$;
+\item[(b)] if $S,S'$ have proportions $\pi,\pi'$ and $E\subset C_k$, the
+probability that $i\in S$ and $X_j-X_i\in E$ for some $j\in S'\setminus\{i\}$
+is at most $\pi\pi'|E|$, where $|E|$ is Lebesgue measure.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first assertion holds because $v_j-v_i$ is a non-zero integer; the second
+follows on adding the independent uniform origin. In (a) the events
+$\{X_i-z\in\text{arc}\}$, $i\in S$, are pairwise independent of probability
+$\ell/k$, which gives both claims. Part (b) is a union bound:
+$\frac1k\sum_{i\in S}\sum_{j\in S'\setminus\{i\}}|E|/k\le\pi\pi'|E|$.
+\end{proof}
+
+\subsection{Branches and the gap density}
+For $i\ne j$ and $x\in(0,k)$, the equation $X_j(t)-X_i(t)=x$ has exactly
+$|v_j-v_i|$ solutions $t\in\T$, each depending affinely on $x$ with
+derivative $1/(k(v_j-v_i))$. A \emph{branch} $\beta$ is one of these affine
+functions $x\mapsto t_\beta(x)$, together with the ordered pair $(i,j)$. Put
+\[
+ \mu_\beta=\frac1{k^2|v_j-v_i|},
+\]
+and let $\chi_\beta(x)\in\{0,1\}$ be $1$ if $j$ is the successor of $i$ at
+time $t_\beta(x)$. By the change of variables $t=t_\beta(x)$, for every
+bounded measurable $f$,
+\begin{equation}\label{eq:branch}
+ \E\sum_{j\ne i}f(i,j,t)=\sum_\beta\mu_\beta\int_0^k f(\beta,x)\,dx .
+\end{equation}
+Also $\sum_\beta\mu_\beta=(k-1)/k$. Applying \eqref{eq:branch} to functions
+supported on successors shows that the sampled gap $G=G_i(t)$ has density
+\[
+ g(x)=\sum_\beta\mu_\beta\chi_\beta(x)\le1 .
+\]
+It is supported on $[0,W]$, and $\E G=1$ since the gaps at any time sum to
+$k$. When we speak of the \emph{sampled gap} $(\beta,x)$ we mean the branch
+and displacement of the pair $(i,\text{successor of }i)$ at time $t$. Because
+the successor of a uniform label is a uniform label, the gaps preceding and
+following a uniform label also have density $g$.
+
+\subsection{Joins form a forest}
+Fix a time $t$ and a number $b\in(1,2)$, with $b<k$. For points $i,j$ whose
+forward distance $x$ from $i$ to $j$ lies in $(0,1)$, let $\beta$ be the
+branch of $(i,j)$ through $(t,x)$. We say that $(i,j)$ is a \emph{join} if
+$\chi_\beta(b)=1$: moving time until the displacement equals $b$ makes $j$
+the successor of $i$. We exclude the finitely many $b$ for which, on some
+branch, a third point coincides with $i$ or $j$ at time $t_\beta(b)$.
+
+\begin{lemma}\label{lem:forest}
+The joins among the points lying in a window $[z,z+1)$ form a forest.
+Consequently, if the window contains $n$ points, it contains at most
+$(n-1)_+$ joins.
+\end{lemma}
+\begin{proof}
+Lift the window to an interval of $\R$ and follow all points, and all their
+periodic copies, along straight lines of slope $kv_i$. For two points $p,q$
+of the window let $\delta_{pq}\in(-1,1)$ be their difference at time $t$ and
+set
+\[
+ \omega(p,q)=\frac{b-|\delta_{pq}|}{k|v_p-v_q|}>0 .
+\]
+Let $(i,j)$ be a join with displacement $x$, and put
+$h=(b-x)/(k(v_j-v_i))$, so that $|h|=\omega(i,j)$. At time $t+h$ the lifted
+points $i$ and $j$ are at forward distance $b$ and no other lifted point lies
+between them or coincides with either. Split the window points into the set
+$A$ of those at or to the left of $i$ at time $t+h$, and the set $B$ of those
+at or to the right of $j$. If $p\in A$, $q\in B$ and
+$\{p,q\}\ne\{i,j\}$, then the distance between $p$ and $q$ at time $t+h$
+exceeds $b$, whereas at time $t$ it was $|\delta_{pq}|<1<b$. Hence
+$k|v_p-v_q|\,|h|>b-|\delta_{pq}|$, that is, $\omega(p,q)<\omega(i,j)$.
+Thus every join is the unique maximiser of $\omega$ among all pairs crossing
+some partition of the window points which separates its ends.
+
+Suppose the joins contain a cycle, and let $e$ be a join on it with smallest
+value of $\omega$. The cycle must cross the partition associated with $e$ at
+least twice, hence along some join $f\ne e$. By the maximising property
+$\omega(f)<\omega(e)$, a contradiction.
+\end{proof}
+
+\subsection{The window identity and the baseline bound}
+Let $n=n(z,t)$ be the number of points in $[z,z+1)$ and
+$F=\E_{z,t}(n-1)_+$. Since $(n-1)_+$ counts the consecutive pairs inside the
+window, and a consecutive pair at distance $x<1$ lies inside with probability
+$(1-x)/k$,
+\begin{equation}\label{eq:F}
+ F=\E(1-G)_+=\int_0^1(1-x)g(x)\,dx=\E(G-1)_+=\int_1^W(x-1)g(x)\,dx\le\tfrac12,
+\end{equation}
+where we used $\E G=1$. In the same way, by \eqref{eq:branch}, the expected
+number of joins inside the window equals
+\[
+ \sum_\beta\mu_\beta\chi_\beta(b)\int_0^1(1-x)\,dx=\frac{g(b)}2 .
+\]
+Hence Lemma~\ref{lem:forest} gives, for almost every $b\in(1,\min(2,k))$,
+\begin{equation}\label{eq:D}
+ D(b):=F-\frac{g(b)}2=\E_{z,t}\,\Delta(z,t)\ge0,\qquad
+ \Delta=(n-1)_+-\#\{\text{joins in }[z,z+1)\}\ge0 .
+\end{equation}
+
+\begin{proposition}\label{prop:baseline}
+For every $k\ge2$, $W\ge2$. Hence $a_k\ge1$.
+\end{proposition}
+\begin{proof}
+Suppose $W<2$. Note $W\le k$. By \eqref{eq:D}, $g(b)\le 2F$ for almost every
+$b\in(1,W)$, so by \eqref{eq:F}
+\[
+ F=\int_1^W(b-1)g(b)\,db\le 2F\int_1^W(b-1)\,db=F\,(W-1)^2 .
+\]
+As $(W-1)^2<1$, we get $F=0$. Then $g=0$ almost everywhere on $(1,W)$, so
+$G\le1$ almost surely. Since $\E G=1$, this forces $G=1$ almost surely, which
+is impossible for a random variable with a density.
+\end{proof}
+
+\section{Uniform separation}\label{sec:main}
+
+Throughout this section $k\ge3$ and $W\le2+\rho$ with $0\le\rho\le1/4$ (recall
+$W\ge2$ by Proposition~\ref{prop:baseline}). The
+estimates of \S\S\ref{ssec:deficit}--\ref{ssec:slopes} are quantitative; they
+are used again in Appendix~\ref{app:effective}. We let $b$ be uniform on
+$(1,2)$, independent of everything else, and write $\E_b$ for the average
+over $b$.
+
+\subsection{The deficit is small}\label{ssec:deficit}
+By \eqref{eq:F} and \eqref{eq:D},
+\[
+ \int_1^2 2(b-1)D(b)\,db=F-\int_1^2(b-1)g(b)\,db
+ =\int_2^W(b-1)g(b)\,db\le 2\rho .
+\]
+Since $0\le D\le F\le 1/2$, splitting the range at $1+\delta$ gives
+$\bar D:=\E_bD(b)\le\delta/2+\rho/\delta$ for every $\delta\in(0,1)$. In
+particular,
+\begin{equation}\label{eq:Dbar}
+ \bar D\le\tfrac32\sqrt\rho .
+\end{equation}
+
+\subsection{Outdegree equals the indicator of a short gap}
+For a label $i$ at time $t$, let $A=A_b$ be the number of joins $(i,j)$, over
+the whole circle, and let $B=\one[G_i<1]$. By \eqref{eq:branch},
+$\E A=g(b)$.
+
+\begin{proposition}\label{prop:outdeg}
+Let $0<e<1/4$ and $d=1/N$ with an integer $N\ge2$. Then
+\[
+ \eta:=\E_b\,\E|A-B|\le\frac{2\bar D}{e}+4e+\sqrt{8e/d}+d .
+\]
+\end{proposition}
+\begin{proof}
+Fix $b$ and $t$. As $z$ increases, $\Delta(z,t)$ changes only when an end of
+the window passes a point. Call $i$ \emph{isolated} if no other point is
+within $e$ of $X_i$ or of $X_i+1$. When $z$ passes an isolated point $X_i$,
+only $i$ leaves the window, and it is its leftmost point. Thus $(n-1)_+$
+drops by $B$ and the number of joins drops by $A$, so that $\Delta$ jumps by
+$A-B$. Moreover $\Delta$ is constant on $(X_i-e,X_i)$ and on $(X_i,X_i+e)$.
+Since $\Delta\ge0$,
+\[
+ |A-B|\le\frac1e\int_{X_i-e}^{X_i+e}\Delta(z,t)\,dz .
+\]
+Isolated points are more than $e$ apart, so these intervals cover no point
+more than twice. Summing over isolated $i$, dividing by $k$ and averaging
+over $t$ gives $\E[|A-B|\one_{\text{isolated}}]\le 2D(b)/e$.
+
+It remains to bound $\E[(A+B)\one_{\text{not isolated}}]$. By
+Lemma~\ref{lem:unif}, $\Prob(\text{not isolated})\le4e$, which also bounds
+the contribution of $B$. Joins of length greater than $1-d$ contribute at
+most $d$ to $\E A$, again by Lemma~\ref{lem:unif}. For the remaining joins,
+cut $C_k$ into the $kN$ cells $[z+md,z+(m+1)d)$ with $z$ uniform. All joins
+of length at most $1-d$ starting in a cell $Q$ lie in the window of length
+$1$ beginning at the left end of $Q$; by Lemma~\ref{lem:forest} their number
+$J_Q$ is at most the number of points in that window, and Lemma~\ref{lem:unif}(a)
+gives $\E J_Q^2\le2$. The probability that $Q$ contains a non-isolated point
+is at most the expected number of such points in $Q$, which is at most $4ed$.
+There are $kN$ cells and $k$ labels, so by symmetry and Cauchy--Schwarz the
+contribution per label is at most
+$N\sqrt{4ed\cdot 2}=\sqrt{8e/d}$.
+\end{proof}
+
+\subsection{Adjacency is almost constant along branches}
+
+\begin{proposition}\label{prop:const}
+For every $\kappa\in(0,1)$,
+\[
+ c:=\sum_\beta\mu_\beta\int_0^1\!\!\int_1^2|\chi_\beta(x)-\chi_\beta(b)|
+ \,db\,dx\ \le\ 3\eta+2\kappa+\frac{2(\bar D+2\eta)}{\kappa}.
+\]
+\end{proposition}
+\begin{proof}
+By \eqref{eq:branch}, $c$ is the expectation, averaged over $b$, of the size
+of the symmetric difference between the set of joins from $i$ and the set of
+consecutive pairs from $i$ of length $<1$. The latter set has $B\le1$
+elements. If $A\ne B$, the symmetric difference has at most
+$A+B\le3|A-B|$ elements. If $A=B=0$ it is empty. If $A=B=1$ it is empty
+unless the joined point $j$ is not the successor of $i$, in which case it has
+two elements. Hence
+\begin{equation}\label{eq:c}
+ c\le 3\eta+2\,\Prob(A=B=1,\ \text{$j$ is not the successor}).
+\end{equation}
+
+Let $L_J$ be the total length of the joins from $i$, and $L_G=G_iB$. By
+\eqref{eq:branch}, $\E L_J=g(b)/2$, while
+$\E L_G=\int_0^1xg=\Prob(B=1)-F$. When $A=B=1$, $L_J-L_G=x-G_i\ge0$, where
+$x$ is the length of the join; when $A=B=0$ it vanishes; and in all cases
+$L_J-L_G\ge-L_G\ge-|A-B|$ if $A\ne B$. Therefore
+\[
+ \E_b\E\big[(x-G_i)\one_{A=B=1}\big]\le \E_b\E(L_J-L_G)+\eta .
+\]
+Now $\E_b g(b)/2=F-\bar D$ and
+$\Prob(B=1)\ge\E_b\E A-\eta=2F-2\bar D-\eta$. Hence
+$\E_b\E(L_J-L_G)=F-\bar D-\Prob(B=1)+F\le\bar D+\eta$, and the left side
+above is at most $\bar D+2\eta$.
+
+If $A=B=1$ and $j$ is not the successor, then $x-G_i$ is at least the gap
+following the successor of $i$. So either that gap is less than $\kappa$,
+which has probability at most $\kappa$ (it has density $g\le1$), or
+$x-G_i\ge\kappa$. By Markov's inequality the probability in \eqref{eq:c} is
+at most $\kappa+(\bar D+2\eta)/\kappa$.
+\end{proof}
+
+For each branch let $\theta_\beta\in\{0,1\}$ be the majority value of
+$\chi_\beta$ on $(0,2)$, and put
+\[
+ \Lambda=\sum_\beta\mu_\beta\int_0^2|\chi_\beta-\theta_\beta| .
+\]
+\begin{lemma}\label{lem:round}
+$\Lambda\le2c$.
+\end{lemma}
+\begin{proof}
+Let $p=\int_0^1\chi_\beta$ and $q=\int_1^2\chi_\beta$. The double integral
+in $c$ equals $p+q-2pq$, and $\int_0^2|\chi_\beta-\theta_\beta|=
+\min(p+q,2-p-q)$. If $p+q\le1$ then $4pq\le(p+q)^2\le p+q$, whence
+$p+q\le 2(p+q-2pq)$. The case $p+q>1$ follows on replacing $p,q$ by
+$1-p,1-q$.
+\end{proof}
+
+\begin{definition}
+Let $\epsilon>0$. A sampled gap $(\beta,x)$ is \emph{$\epsilon$-good} if
+$x<2$, $\theta_\beta=1$, and every interval $J\subset(0,2)$ containing $x$
+satisfies $|J\cap\{\chi_\beta=0\}|\le\epsilon|J|$.
+\end{definition}
+
+\begin{lemma}\label{lem:good}
+$\Prob(\text{the sampled gap is not $\epsilon$-good})
+\le\rho+(1+3/\epsilon)\Lambda$.
+\end{lemma}
+\begin{proof}
+Lengths $x\ge2$ have probability at most $\int_2^Wg\le\rho$. The event
+$\{x<2,\ \theta_\beta=0\}$ has probability
+$\sum_{\theta_\beta=0}\mu_\beta\int_0^2\chi_\beta\le\Lambda$. When
+$\theta_\beta=1$, let $E_\beta$ be the set of $x\in(0,2)$ lying in some
+interval $J\subset(0,2)$ with missing fraction larger than $\epsilon$. By the
+Vitali covering lemma (the weak-type inequality for the uncentred maximal
+function), $|E_\beta|\le\frac3\epsilon
+|\{x\in(0,2):\chi_\beta(x)=0\}|$. Since the sampling density on the branch
+is at most $\mu_\beta$, the remaining probability is at most
+$\sum_{\theta_\beta=1}\mu_\beta|E_\beta|\le3\Lambda/\epsilon$.
+\end{proof}
+
+\begin{corollary}\label{cor:good}
+Along any sequence of configurations with $k\ge3$ and $\rho\to0$, the
+probability that the sampled gap is not $\epsilon$-good tends to $0$, for
+every fixed $\epsilon>0$.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:Dbar}, $\bar D\to0$. Proposition~\ref{prop:outdeg} gives
+$\limsup\eta\le4e+\sqrt{8e/d}+d$; let $e\to0$ and then $d\to0$. Now
+Proposition~\ref{prop:const} gives $\limsup c\le2\kappa$ for every $\kappa$,
+so $c\to0$, and we conclude by Lemmas~\ref{lem:round} and~\ref{lem:good}.
+\end{proof}
+
+Note that an $\epsilon$-good branch has $\chi_\beta=0$ on a set of measure at
+most $2\epsilon$ in $(0,2)$.
+
+\subsection{Neighbouring slopes}\label{ssec:slopes}
+Let $J,I,L$ be consecutive points (in forward order) at a time $t$, with gaps
+$x$ from $J$ to $I$ and $y$ from $I$ to $L$. Their rates of change are
+$p=k(v_I-v_J)$ and $q=k(v_L-v_I)$. Since $k\ge3$, the points $J,I,L$ carry
+distinct labels, so $p$ and $q$ are both non-zero.
+
+\begin{lemma}\label{lem:slopes}
+Let $0<a\le1$ and $\epsilon<a/10$. If the gap $y$ is $\epsilon$-good and
+$y\in[a,2-a]$, then $|p|\le(8/a)|q|$. The mirror statement, with $x$ good and
+the conclusion $|q|\le(8/a)|p|$, also holds.
+\end{lemma}
+\begin{proof}
+Suppose $|p|>(8/a)|q|$. Move time, forwards or backwards, so that the
+displacement $x$ from $J$ to $I$, followed linearly, decreases until it
+reaches $-a/4$. The total change of this displacement is
+$x+a/4\le 5/2$, so $y$ changes by less than $(a/8)(5/2)<a/2$, and therefore
+stays in $(0,2)$ and above $a/2$. While the displacement is in $(-a/4,0)$,
+the point $J$ lies strictly between $I$ and $L$, so these two are not
+adjacent. This happens during a proportion at least
+$(a/4)/(5/2)=a/10>\epsilon$ of the time. Hence on the interval swept out by
+$y$, which contains the original value and lies in $(0,2)$, the branch of
+$(I,L)$ is missing on a proportion greater than $\epsilon$, contradicting
+goodness. The mirror statement follows by reflecting the circle, which
+preserves adjacency of pairs (with their order reversed) and goodness.
+\end{proof}
+
+\begin{corollary}\label{cor:ratio}
+Along a sequence as in Corollary~\ref{cor:good}, with $J,I,L$ taken around a
+uniformly sampled middle label $I$,
+\[
+ \limsup\Prob(|p|>R|q|)\le16/R,\qquad
+ \limsup\Prob(|q|>R|p|)\le16/R\qquad(R>0).
+\]
+\end{corollary}
+\begin{proof}
+We may assume $R\ge8$ and set $a=8/R$. By Lemma~\ref{lem:slopes}, $|p|>R|q|$
+implies that the gap $y$ is not $\epsilon$-good or lies outside $[a,2-a]$.
+Since $g\le1$, $\Prob(y<a)\le a$ and $\Prob(y>2-a)\le a+\rho$. Apply
+Corollary~\ref{cor:good}. The second bound is the mirror statement.
+\end{proof}
+
+\subsection{Normalised velocities}
+Suppose now that $\inf_{k\ge3}a_k=1$. By \eqref{eq:akW} and
+Proposition~\ref{prop:baseline} there is a sequence of configurations with
+$k\ge3$ and $\rho\to0$. Passing to a subsequence, either $k$ is constant or
+$k\to\infty$. We normalise velocities by an affine map $u_i=(v_i-v_-)/(v_+-v_-)$:
+\begin{itemize}
+\item if $k$ is constant, $v_-=\min v_i$ and $v_+=\max v_i$;
+\item if $k\to\infty$, $v_-$ and $v_+$ are the values of rank
+$1+\lfloor k/100\rfloor$ and $k-\lfloor k/100\rfloor$ in increasing order.
+\end{itemize}
+
+\begin{lemma}\label{lem:tail}
+Suppose $k\to\infty$ and let $\pi_R$ be the proportion of labels with
+$|u_i|>R$. Then $\limsup\pi_R\le36/R$ for every $R\ge2$.
+\end{lemma}
+\begin{proof}
+Sample $I$ and let $J,L$ be its successor and the successor of $J$. At most
+$2\lfloor k/100\rfloor$ labels have $u\notin[0,1]$, and $J,L$ are within
+forward distance $2W\le9/2$ of $I$. Hence by Lemma~\ref{lem:unif}(b),
+\[
+ \Prob\big(|u_I|>R+1,\ \{u_J,u_L\}\not\subset[0,1]\big)
+ \le\pi_{R+1}\cdot\frac{2\lfloor k/100\rfloor}{k}\cdot\frac92
+ \le\frac{9}{100}\,\pi_{R+1}.
+\]
+If $|u_I|>R+1$ and $u_J,u_L\in[0,1]$, then
+$|u_J-u_I|>R\ge R\,|u_L-u_J|$, so that in the notation of
+Corollary~\ref{cor:ratio} with middle point $J$ (a uniform label) we have
+$|p|>R|q|$. Therefore
+$\limsup \frac{91}{100}\pi_{R+1}\le16/R$, so $\limsup\pi_{R+1}\le18/R$.
+Replacing $R+1$ by $R\ge2$ gives $18/(R-1)\le36/R$.
+\end{proof}
+
+\subsection{The limiting line system}
+For each configuration in the sequence, consider on $\R$ the $k$-periodic
+family of all lifts of
+\[
+ Y_i(\tau)=X_i(t)-z+u_i\tau ,
+\]
+each carrying its velocity $u_i$. Here $\tau$ is a new local time: indeed
+$Y_i(\tau)$ is the position at time $t+\tau/(k(v_+-v_-))$, translated by
+$-z-v_-\tau/(v_+-v_-)$. Consequently the random configuration $\Phi(\tau)$ of
+marked points at local time $\tau$ has the same law as $\Phi(0)$, and it is
+invariant in law under spatial translations. Index its points
+$\dots<y_{-1}<0\le y_0<y_1<\cdots$, with velocities $w_n$.
+
+\begin{definition}\label{def:regular}
+A countable family $\mathcal L$ of lines $\ell(\tau)=y+w\tau$ is
+\emph{regular} if for every $\tau\in\Q$:
+\begin{enumerate}
+\item[(R1)] the points $\ell(\tau)$ are distinct, locally finite, unbounded
+in both directions, and consecutive ones differ by less than $2$;
+\item[(R2)] no two differ by exactly $2$;
+\item[(R3)] consecutive ones have different velocities;
+\item[(R4)] if $\ell,\ell'$ are consecutive at time $\tau$, in this order,
+then at every real time $\sigma$ with $0<\ell'(\sigma)-\ell(\sigma)<2$ no
+line of $\mathcal L$ lies strictly between $\ell(\sigma)$ and
+$\ell'(\sigma)$.
+\end{enumerate}
+\end{definition}
+We say in (R4) that the pair \emph{persists}. The class of regular families is
+invariant under the reflection $\ell(\tau)\mapsto-\ell(\tau)$ and the reversal
+$\ell(\tau)\mapsto-\ell(-\tau)$. The first negates velocities and reverses the
+spatial order; the second preserves velocities, reverses the spatial order and
+reverses time.
+
+\begin{proposition}\label{prop:limit}
+There is a subsequence along which $(\Phi(\tau))_{\tau\in\Q}$ converges, in a
+suitable coupling, coordinate by coordinate and almost surely, to the
+configurations of a random regular family $\mathcal L$. Moreover, almost
+surely there are three lines consecutive at time $0$ whose two successive
+velocity differences have opposite signs.
+\end{proposition}
+\begin{proof}
+\emph{Extraction.} Since gaps are at most $W\le9/4$, $|y_n(\tau)|\le
+M_n:=\frac94(|n|+1)$. The expected number of points of $\Phi(\tau)$ in
+$[-M,M]$ with velocity in a set $S$ is $2M$ times the proportion of labels
+with velocity in $S$. Hence $\Prob(|w_n(\tau)|>R)\le 2M_n\pi_R$, and by
+Lemma~\ref{lem:tail} (or trivially if $k$ is constant) the family
+$(y_n(\tau),w_n(\tau))_{n\in\Z,\tau\in\Q}$ is tight. By Prokhorov's theorem
+and the Skorokhod representation theorem \cite{Billingsley}, after passing to
+a subsequence we may assume almost sure convergence of every coordinate on a
+common probability space. At each finite stage the configuration at one time
+determines the motion; in particular, $\epsilon$-goodness of a given gap is a
+measurable function of the configuration at time $0$. So every event below that
+was defined for the original variables has the same probability for the new ones.
+
+\emph{(R1) and (R2).} For each fixed $\tau$, the portmanteau theorem and
+monotone limits in the number of indices give the following. The expected
+number of limit points in $(-M,M)$ is at most $2M$; so the limit is locally
+finite and, almost surely, has no point at $0$ or at any other prescribed
+position. The probability that some gap starting in $(-M,M)$ is shorter than
+$\varepsilon$ is at most $2M\varepsilon$, so limit points are distinct. All
+limit gaps are at most $2$. Finally, at a finite stage the expected number of
+pairs $(y,y')$ with $y\in(-M,M)$ and $y'-y\in(2-\varepsilon,2+\varepsilon)$
+is at most $4M\varepsilon$ for $\varepsilon<1$, by Lemma~\ref{lem:unif}(b) (two
+copies of one label differ by a multiple of $k\ge3$, so do not contribute). Hence
+\begin{equation}\label{eq:pair2}
+ \Prob\big(\exists\,y\in(-M,M),\ y'-y\in(2-\varepsilon,2+\varepsilon)\big)
+ \le4M\varepsilon
+\end{equation}
+also in the limit, and (R2) follows. In particular every gap is now strictly
+less than $2$.
+
+\emph{Lines.} For fixed $n$ and $\tau\in\Q$, at each finite stage there is an
+index $n'$ with $y_{n'}(\tau)=y_n(0)+w_n(0)\tau$ and $w_{n'}(\tau)=w_n(0)$.
+The right sides converge, and the limit at time $\tau$ is locally finite, so
+$n'$ remains bounded. Passing to a constant value of $n'$ shows that the
+limiting point $y_n(0)+w_n(0)\tau$ with velocity $w_n(0)$ belongs to the
+limit at time $\tau$; the converse inclusion is identical. So the limits at
+all rational times are the positions of one family $\mathcal L$ of lines.
+
+\emph{(R4).} For a gap with non-zero relative velocity, let $\lambda$ be the
+measure of the set of lengths $y\in(0,2)$ for which the pair is not adjacent
+on its branch. At a finite stage $\lambda$, like $\epsilon$-goodness, is a
+measurable function of the configuration at time $0$, so its law is unchanged
+by the coupling. By Corollary~\ref{cor:good}, $\lambda\to0$ in probability for
+the sampled gap, hence also for the gap indexed $n$ at time $\tau$ (there are
+on average at most $2M_n\Prob(\lambda>\varepsilon)$ exceptional gaps starting
+in $[-M_n,M_n]$). Pass to a further subsequence, diagonally, along which
+$\lambda\to0$ almost surely for all $n$ and $\tau\in\Q$. Suppose that in the
+limit the lines $\ell,\ell'$ of indices $n,n+1$ at time $\tau$ have different
+velocities and that a third line lies strictly between them at a time $\sigma$
+with $\ell'(\sigma)-\ell(\sigma)\in(0,2)$. This persists for all times in a
+neighbourhood of $\sigma$, and by convergence of the three lines it occurs at
+the finite stages on a fixed smaller neighbourhood. That neighbourhood
+corresponds to a set of lengths of measure bounded below, contradicting
+$\lambda\to0$. So (R4) holds whenever the velocities differ.
+
+\emph{(R3).} First, not all velocities are equal. If $k$ is constant, both
+values $0$ and $1$ occur at every finite stage among $w_0,\dots,w_{k-1}$, and
+hence in the limit. If $k\to\infty$, at least a hundredth of the labels have
+$u\le0$, so by Lemma~\ref{lem:unif}(a) the probability that $[-h,h]$ contains
+no such point is at most $50/h$. The condition $w\le0$ is closed, and the
+number of points in $[-h,h]$ has mean $2h$; so in the limit the probability
+that some line has $w\le0$ is at least $1-50/h$ for every $h$, hence equals
+$1$. Likewise for $w\ge1$. Second, by Corollary~\ref{cor:ratio} the expected
+number of points of $(-M,M)$ with $|p|>R|q|$, or with $|q|>R|p|$, is at most
+$64M/R+o(1)$, where $p,q$ are the velocity differences on the two sides.
+These are open conditions in the limit, so letting $R\to\infty$ shows that
+almost surely no point has exactly one of $p,q$ equal to zero. Hence either
+all consecutive velocities are equal, which was excluded, or all are
+different. This is (R3), and it also completes (R4).
+
+\emph{Opposite signs.} If $k$ is constant the sequence $(w_n)$ is periodic,
+so its non-zero increments cannot all have the same sign. Let $k\to\infty$
+and suppose $(w_n)$ is strictly increasing. Since some velocities are $\le0$
+and some $\ge1$, there is exactly one $n$ with $w_n<1/2\le w_{n+1}$; let
+$Y=y_n$. The limit law at time $0$ is translation invariant (translation is
+continuous at configurations without points at the prescribed places).
+Therefore $\Prob(\text{$w$ increasing and }Y\in[m,m+1))$ is the same for all
+$m\in\Z$. These disjoint events have total probability at most $1$, so each
+has probability $0$. The decreasing case is the same.
+\end{proof}
+
+\subsection{An infinite descent}
+
+\begin{proposition}\label{prop:descent}
+Let $\mathcal L$ be regular and suppose that at time $0$ some three
+consecutive lines have velocity differences of opposite signs. Then, after
+possibly applying a reflection and/or a reversal, there are lines
+$J_m,I_m,L_m$ $(m\ge0)$, with velocities $j_m,i_m,l_m$, a time $T$, numbers
+$U_m<T$, and a constant $D_0$, such that:
+\begin{enumerate}
+\item all lines $I_m$ pass through one point $(T,P)$, where $P=I_0(T)$;
+\item $L_{m+1}=I_m$, the $j_m$ are non-decreasing, and the $i_m$ are strictly
+increasing with $i_m\to\infty$;
+\item $p_m:=i_m-j_m>0$, $J_m(U_m)=I_m(U_m)$, $T-U_m\to0$, and
+$D_m:=I_m(T)-J_m(T)=p_m(T-U_m)\in(2,D_0]$;
+\item for $m\ge1$, $L_m(U_m)-J_m(U_m)=2$;
+\item $i_{m+1}-i_m=2/(T-U_{m+1})$ and $D_m-2=2p_m/(i_{m+1}-i_m)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Orientation.} Let $J,I,L$ be the given lines, in spatial order. After a
+reflection if necessary, $I$ is faster than both $J$ and $L$. Put
+$p=i-j>0$, $r=i-l>0$, $x=I(0)-J(0)$ and $y=L(0)-I(0)$, so $x,y\in(0,2)$. Let
+$T=y/r>0$, when $I$ meets $L$, and $U=-x/p<0$, when $J$ meets $I$.
+
+The distance from $J$ to $I$ at time $T$ is at least $2$: otherwise, just
+after $T$ the line $L$ lies strictly between $J$ and $I$ while these are less
+than $2$ apart, contradicting persistence of $(J,I)$. Similarly the distance
+from $I$ to $L$ at time $U$ is at least $2$: otherwise, just before $U$ the
+line $J$ lies strictly between $I$ and $L$. These two distances are $x+py/r$
+and $y+rx/p$. If both equal $2$, then $xr+py=2r$ and $rx+py=2p$, so $p=r$
+and $x+y=2$; then $L(0)-J(0)=2$, contrary to (R2). Reversal exchanges the two
+collisions, the spatial order, and $p$ with $r$. So we may assume that
+$D:=I(T)-J(T)>2$.
+
+\emph{The inductive step.} Assume: $J,I,L$ are consecutive at a rational time
+$s$; $I$ is faster than $J$ and $L$; $U$ and $T$ are the times at which $I$
+meets $J$ and $L$; and $D=I(T)-J(T)>2$. With $p,r$ as above set
+$t_0=U+2/p$. Since gaps at time $s$ lie in $(0,2)$, we have $U<s<t_0$ and
+$T-2/r<s<T$; and $T-t_0=(D-2)/p>0$. By (R4), $(J,I)$ persists on $(U,t_0)$
+and $(I,L)$ persists on $(T-2/r,T)$, which contains $[s,T)$.
+
+Let $t\in(t_0,T)$ be rational and let $H$ immediately precede $I$ at time $t$,
+with velocity $h$. Since $I(t)-J(t)>2$ and $I(t)-H(t)<2$, we have
+$H(t)>J(t)$. The line $H$ cannot meet $I$ during $[t_0,T)$: on one side of the
+meeting time, $H$ would lie strictly between $I$ and $L$. Hence
+$H(t_0)<I(t_0)$. Also $H(t_0)$ cannot lie strictly between $J(t_0)$ and
+$I(t_0)=J(t_0)+2$, by persistence of $(J,I)$ just before $t_0$. So
+$H(t_0)\le J(t_0)$, and $I(t_0)-H(t_0)\ge2$. As $I(t)-H(t)<2$, it follows
+that $h>i$. Now $H$ meets $I$ at some time $s_H>t$, and we have just seen
+$s_H\ge T$. If $s_H>T$, then just after $T$ the line $L$ lies strictly
+between $H$ and $I$, which are then less than $2$ apart, contradicting (R4)
+for the pair $(H,I)$. Hence $s_H=T$.
+
+Thus every such predecessor is faster than $I$ and passes through
+$(T,I(T))$. Two lines of this kind keep the same spatial order at all times
+before $T$, and at the time $t$ the predecessor is the one closest to $I$.
+Hence the predecessor $H$ is the same line for all rational $t\in(t_0,T)$.
+Letting $t\downarrow t_0$ gives $I(t_0)-H(t_0)\le2$, so
+\[
+ H(t_0)=J(t_0)=I(t_0)-2,\qquad (h-i)(T-t_0)=2 .
+\]
+
+Choose a rational $s'\in(t_0,T)$ close to $t_0$ with $H(s')-J(s')<2$, and let
+$B$, of velocity $b$, immediately precede $H$ at time $s'$. Note
+$H(s')>J(s')$, so $J(s')\le B(s')<H(s')$. We claim $B(t_0)=J(t_0)$. This is
+clear if $B=J$. Otherwise $B(s')>J(s')$. The line $B$ cannot meet $H$ during
+$(t_0,s')$, for then on one side of the meeting it would lie strictly between
+$H$ and $I$; here $I-H\in(0,2)$ and (R4) applies to $(H,I)$. Hence
+$B(t_0)\le H(t_0)=J(t_0)$. If this were strict, $B$ would cross $J$ at some
+$\sigma\in(t_0,s')$, and just before $\sigma$ the line $J$ would lie strictly
+between $B$ and $H$, whose distance is then in $(0,2)$, contradicting (R4)
+for $(B,H)$. This proves the claim. Consequently $j\le b<h$.
+
+Next, $(h-b)(T-t_0)\ge2$: otherwise, just after $T$ the line $I$ lies
+strictly between $B$ and $H$, which are less than $2$ apart. Equality would
+give $b=i$; then $B$ and $I$ are parallel and
+$I(t_0)-B(t_0)=2$, contradicting (R2). Hence
+\[
+ D':=(h-b)(T-t_0)=I(T)-B(T)>2,
+\]
+and $b<i$. Since $B(t_0)=J(t_0)$ and $b\ge j$, we get $B(T)\ge J(T)$, so
+$D'\le D$. Therefore $(B,H,I)$, at the rational time $s'$, satisfies the same
+assumptions as $(J,I,L)$ did at $s$, with the same $T$, with $U'=t_0$, and
+with $D'\in(2,D]$. Moreover $I(U')-B(U')=2$, where $I$ is the new right line.
+
+\emph{Conclusion.} Iterating from $s=0$ defines the sequences, and items
+1--5 except for the limits follow from the construction and the displayed
+identities. Since
+\[
+ T-U'=(T-U)-\frac2p=(T-U)\,\frac{D-2}{D}
+\]
+and $D_m\le D_0$, we get $T-U_m\to0$ geometrically, whence $i_m\to\infty$ by
+item 5.
+\end{proof}
+
+\subsection{Proof of $\inf_{k\ge3}a_k>1$}
+Apply Proposition~\ref{prop:limit} to the hypothetical sequence, and
+Proposition~\ref{prop:descent} to the resulting regular family. If $k$ is
+constant, the velocities in $\mathcal L$ take at most $k$ values, which
+contradicts $i_m\to\infty$.
+
+Let $k\to\infty$. Fix an integer $M\ge1$. For a dyadic number $S\ge2^4$
+consider two events concerning $\mathcal L$.
+\begin{itemize}
+\item[$E_1(S)$:] for some dyadic $A\in[S/2,S^5]$ and some time
+$\tau\in A^{-1}\Z\cap[-M-1,M+1]$, there are two distinct lines, at positions
+in $(-M-3,M+3)$ at time $\tau$, with speeds $|w|>S/2$ and $|w'|>A/2$.
+\item[$E_2(S)$:] for some time $\tau\in(3S)^{-1}\Z\cap[-M-1,M+1]$ there are
+two lines with $\ell(\tau),\ell'(\tau)\in(-M-6,M+6)$ and
+$|\ell'(\tau)-\ell(\tau)|\in(2-13S^{-4},2+13S^{-4})$.
+\end{itemize}
+Both events are invariant under reflection and reversal. For $E_1$, at a
+finite stage with $k$ large, Lemma~\ref{lem:unif} bounds the expected number
+of relevant ordered pairs at one time by
+$(2M+6)^2\pi_{S/2}\pi_{A/2}$. By Lemma~\ref{lem:tail} and passage to the limit
+(the conditions are open), the probability at one time is $O_M(1/(SA))$.
+There are $O_M(A)$ times and $O(\log S)$ values of $A$, so
+$\Prob(E_1(S))=O_M((\log S)/S)$. For $E_2$, \eqref{eq:pair2} gives
+$O_M(S^{-4})$ per time, and there are $O_M(S)$ times. Hence
+$\sum_{S\text{ dyadic}}\Prob(E_1(S)\cup E_2(S))<\infty$, and by
+Borel--Cantelli almost surely only finitely many of these events occur.
+
+Intersecting over all integers $M$, we obtain an event of probability one on
+which $\mathcal L$ is regular, has the opposite signs at time $0$, and for
+each $M$ only finitely many of the $E_1(S)\cup E_2(S)$ occur. Pick an outcome
+in it, run Proposition~\ref{prop:descent}, and choose $M\ge|T|,|P|$. We show
+that for all large $m$ the dyadic $S$ with $S\le i_m<2S$ satisfies
+$E_1(S)\cup E_2(S)$. As $i_m\to\infty$, this gives a contradiction.
+
+Let $m$ be large, so that $S\ge2^4$, $S\ge|j_0|$, and $l_m=i_{m-1}\ge0$. Put
+$h=i_{m+1}>i_m\ge S$.
+
+\emph{Case $h\le S^5$.} Take the dyadic $A$ with $A\le h<2A$; then $A>S/2$
+and $A\le S^5$. Let $\tau\in A^{-1}\Z\cap[T-1/A,T)$. The lines $I_m$ and
+$I_{m+1}$ pass through $(T,P)$ with velocities in $(0,2A)$, so at time $\tau$
+both are in $(P-2,P]$. Their speeds are at least $S$ and $A$. So $E_1(S)$
+occurs.
+
+\emph{Case $h>S^5$.} Since $j_m\ge j_0$, we have $p_m\le i_m+|j_0|\le3S$, and
+by item 5, $D_m-2=2p_m/(h-i_m)\le12S^{-4}$, since
+$h-i_m>S^5-2S\ge S^5/2$ for $S\ge2^4$. Also
+$T-U_m=D_m/p_m>2/(3S)$. Choose
+$\tau\in(3S)^{-1}\Z\cap[T-1/(2S),T)$, which lies in $(U_m,T)$. The distance
+$L_m-J_m$ is affine, equals $2$ at $U_m$ and $D_m$ at $T$ (as
+$L_m(T)=I_{m-1}(T)=I_m(T)$), so at time $\tau$ it lies in $[2,D_m]$. Since
+$0\le l_m<i_m<2S$, we have $L_m(\tau)\in(P-1,P]$, and hence
+$J_m(\tau)\in(-M-6,M+6)$, and $L_m(\tau)$ lies in the same interval. So
+$E_2(S)$ occurs.
+
+This contradiction completes the proof that $\inf_{k\ge3}a_k>1$. \qed
+
+\section{Higher rank and six runners}
+
+\subsection{Proof of Theorem~\ref{thm:rank}}
+(i) Let $v_1,\dots,v_k\in\Z^r$ be distinct and $e=(1,N,\dots,N^{r-1})$. For
+large $N$ the integers $\langle v_i,e\rangle$ are distinct. Restricting
+$t\in\T^r$ to $t=\tau e$ can only decrease the maximum, so
+$\Gamma(V)\ge\Gamma(\{\langle v_i,e\rangle\})\ge a_k/k$ (for each $\alpha$).
+Embedding integers as vectors $(v,0,\dots,0)$ shows that the infimum over $V$
+is exactly $a_k$.
+
+(ii) Choose $s,t_*$ with
+$\min_i\nrm{s+\alpha_i+v_it_*}\ge a_k/k$. There is $h$ with $|h|\le1/(2m)$
+and $mh\equiv s\pmod1$. At time $t=t_*+h$,
+\[
+ \alpha_i+v_it\equiv\big(s+\alpha_i+v_it_*\big)+(v_i-m)h\pmod 1,
+ \qquad |(v_i-m)h|\le\frac D2\cdot\frac1{2m}.
+\]
+Hence $\min_i\nrm{\alpha_i+v_it}\ge a_k/k-D/(4m)$.
+
+(iii) Fix $\alpha$. With $t=(t_1,t_2)$, the points are
+$P_0=\{\alpha_{0c}+ct_2\}$ and $t_1+P_1$ with
+$P_1=\{\alpha_{1c}+ct_2\}$, $0\le c<n$, up to the common shift $s$. Let
+$g_a(t_2)$ be the largest gap of the row $P_a$. An empty arc of the union is
+empty for each row, and by choosing $t_1$ we can centre a largest empty arc of
+one row on one of the other. Hence the largest gap of the union, maximised
+over $t_1$, equals $\min(g_0,g_1)$. So, writing
+$w=\max_{t_2}\min(g_0(t_2),g_1(t_2))$, we have
+$\max\min_i\nrm{\cdot}=w/2$. For every $t_2$ at least one row has all its
+gaps $\le w$; let $\mathcal E_a$ be the set of such $t_2$ for row $a$. Then
+$|\mathcal E_0|+|\mathcal E_1|\ge1$, so some $a$ has
+$q:=|\mathcal E_a|\ge1/2$. A uniformly chosen gap of row $a$, at a uniform
+time $t_2$, has density at most $n-1$, by the argument of
+Section~\ref{sec:prelim} on the unit circle. Conditioned on $\mathcal E_a$,
+its density is at most $(n-1)/q$, it is supported on $[0,w]$, and its mean is
+$1/n$ (the gaps sum to $1$ at each time). A distribution on $[0,w]$ with
+density at most $C$ has mean at most $w-1/(2C)$. Therefore
+$1/n\le w-q/(2(n-1))$, that is $w\ge\frac1n+\frac1{4(n-1)}$. As
+$k\Gamma=2n\cdot w/2=nw$, the bound follows.
+
+For $n=2$ take phases such that the separation inside row $0$ is $t_2$ and
+inside row $1$ is $t_2+1/2$. Then
+$g_0=1-\nrm{t_2}$ and $g_1=1-\nrm{t_2+1/2}=\frac12+\nrm{t_2}$, so
+$w=\max\min(g_0,g_1)=3/4$ and $4\Gamma=3/2$. \qed
+
+\begin{remark}\label{rem:ordinary}
+Let $c_k$ be the infimum of $k\max_t\min_i\nrm{\alpha_i+v_it}$ over distinct
+positive integers and phases. Restricting the pair $(s,t)$ to $s=Nt$, which
+replaces the speeds $v_i$ by the positive speeds $v_i+N$, shows $c_k\le a_k$.
+Thus lower bounds for $a_k$ do not give lower bounds for $c_k$; part (ii)
+transfers them only to speed sets that are clustered far from the origin,
+with $kD/m$ small.
+\end{remark}
+
+\subsection{Six runners: the upper bound}
+For $V=\{0,1,2,3,4,5\}$ and the phases
+$\frac1{35}(0,2,5,19,9,0)$, the largest gap over all times equals $16/35$
+(Appendix~\ref{app:code}). Hence $6\Gamma(V)\le 6\cdot 8/35=48/35$.
+
+\subsection{Six runners: colours}
+Translating all speeds (absorbed by $s$) and dividing by their greatest
+common divisor (a change of time variable) preserves $\Gamma$. So assume
+$\min V=0$ and $\gcd V=1$. Suppose $6\Gamma(V)<101/100$. Then some phases
+have all gaps at most $w_0=1/3+e$, $e=1/300$, at all times. Let $(s,t)$ be
+uniform on $\T^2$ and $\theta_v=s+\alpha_v+vt$. Give $v$ the \emph{base
+colour} $c\in\Z/3$ if $\theta_v\in[c/3,(c+1)/3)$, and \emph{additionally} the
+colour $c-1$ if $\theta_v\in[c/3,c/3+e)$. So $v$ carries colour $c$ exactly
+when $\theta_v\in[c/3,c/3+w_0)$. Almost surely every colour is therefore
+carried by some point. By Lemma~\ref{lem:unif} (on the unit circle) any two
+points are independent and uniform; in particular two base colours agree with
+probability $1/3$, and a given point has an extra colour with probability
+$3e$.
+
+Split $V$ into the classes $V_0,V_1,V_2$ modulo $3$ and let $\mathcal C_r$ be
+the set of colours carried by $V_r$. A class is \emph{full} if
+$\mathcal C_r=\Z/3$.
+
+\begin{lemma}\label{lem:colour}
+Almost surely, some class is full or $|\mathcal C_0|+|\mathcal C_1|+|\mathcal C_2|\ge5$.
+\end{lemma}
+\begin{proof}
+Advancing $t$ by $m/3$ changes $\mathcal C_r$ into $\mathcal C_r+mr$ and
+preserves sizes. Since every colour is carried at each $(s,t+m/3)$, it suffices to find
+$m,c$ with $c\notin \mathcal C_r+mr$ for $r=0,1,2$, under the assumption that
+no class is full and the sizes sum to at most $4$. The complements
+$E_r$ are then non-empty with sizes summing to at least $5$. We need
+$x_r\in E_r$ with $x_r=c-mr$, which holds for suitable $c,m$
+precisely when $x_0+x_1+x_2=0$ in $\Z/3$. Either some $E_r$ is all of
+$\Z/3$, or two of them have two elements, and two $2$-element subsets of
+$\Z/3$ have sumset $\Z/3$. In both cases such $x_r$ exist.
+\end{proof}
+
+The class sizes form one of $(6)$, $(5,1)$, $(4,2)$, $(4,1,1)$, $(3,3)$,
+$(3,2,1)$, $(2,2,2)$. The first is impossible as $0\in V$ and $\gcd V=1$.
+
+\emph{Type $(5,1)$.} If a class is empty, Lemma~\ref{lem:colour} forces a full
+class, here necessarily the class of five (one point carries at most two
+colours). So almost surely the five points carry all colours, for all $s$ and
+$t$; that is, their gaps never exceed $w_0$. But
+Proposition~\ref{prop:baseline} gives a gap of at least $2/5>w_0$.
+
+\emph{Types $(4,2)$ and $(4,1,1)$.} If no point has an extra colour, the class
+of four must be full: otherwise no class is full and the sizes sum to at most
+$4$. Then exactly one of its six pairs has matching base colours. The
+number $N_4$ of matching pairs has mean $2$, is $1$ when there is no extra
+colour, and is at most $6$ always; the probability of some extra colour is at
+most $18e$. So $2=\E N_4\le1+5\cdot18e<2$, a contradiction.
+
+For the next two types we use the following.
+
+\begin{lemma}\label{lem:triple}
+Let three points of distinct integer speeds be given, with any phases. Then
+their base colours are pairwise different with probability at most $1/3$.
+\end{lemma}
+\begin{proof}
+Normalise the speeds to $0,h,H$ with $0<h<H$ coprime. The number of matching
+pairs takes the values $0,1,3$ and has mean $1$; hence
+$\Prob(0)=2\Prob(3)$. Given $\theta_0$ and $\theta_H$, the possible values of
+$\theta_h$ form a coset of $\frac1H\Z/\Z$, each equally likely, because
+$\gcd(h,H)=1$. An arc of length $1/3$ contains at most $\lceil H/3\rceil$ of
+them. Hence $\Prob(3)\le\frac13\cdot\lceil H/3\rceil/H\le\frac16$.
+\end{proof}
+
+\emph{Type $(3,3)$.} A class is full. Without extra colours this means that
+one of the two triples has pairwise different base colours. By
+Lemma~\ref{lem:triple} the total probability is at most $2/3+18e<1$, a
+contradiction.
+
+\emph{Type $(3,2,1)$.} Call the arcs $[c/3+e,(c+1)/3)$, of length
+$b=1/3-e$, the \emph{cores}. If the three points of $V_r$, $|V_r|=3$,
+lie in one common core, they carry a single colour; unless one of the other
+three points has an extra colour, the sizes then sum to at most $4$ and no
+class is full. Hence the probability $p$ that the triple lies in a common core
+is at most $9e=3/100$. We show $p>9e$. Normalise the triple's speeds to
+$0,h,H$ as above. With probability $3b^2$ the points $0$ and $H$ lie in a
+common core; measure their positions $x_0,x_H$ from its left end, so that
+they are independent uniform on $[0,b]$. Then
+\[
+ \theta_h\equiv \text{const}+\Big(1-\frac hH\Big)x_0+\frac hH x_H+\frac jH
+ \pmod1 ,
+\]
+with $j$ uniform modulo $H$. We bound the conditional probability that
+$\theta_h$ lies in the same core.
+\begin{itemize}
+\item $H\ge4$: the core contains at least $\lfloor bH\rfloor$ of the $H$
+points, and $\lfloor bH\rfloor/H\ge1/7$. So $p\ge 3b^2/7>9e$.
+\item $H=3$: exactly one of the three grid points falls in the core unless the
+weighted average $x=(1-h/3)x_0+(h/3)x_H$ lies, modulo $1/3$, in a certain
+set of length $e$. The term with weight $2/3$ is uniform on an interval of
+length $2b/3$, so $x$ has density at most $3/(2b)$; thus the exceptional
+probability is at most $3e/(2b)$, and the conditional probability is at least
+$\frac13(1-\frac{3e}{2b})$. So $p\ge b^2(1-\frac{3e}{2b})>9e$.
+\item $H=2$: at most one of the two grid points is in the core, and one is
+unless the midpoint $(x_0+x_2)/2$ lies, modulo $1/2$, in a set of length
+$1/2-b$. The midpoint has a symmetric triangular law on $[0,b]$, so this has
+probability at most that of the central interval of length $\ell=1/2-b<b$,
+namely $1-(1-\ell/b)^2$. So the conditional probability is at least
+$\frac12(2b-\frac12)^2/b^2$, and $p\ge\frac32(2b-\frac12)^2>9e$.
+\end{itemize}
+This is the required contradiction.
+
+\subsection{Six runners: type $(2,2,2)$}
+Write $V_r=\{a_r,a_r+d_r\}$ with $d_r>0$, $3\mid d_r$, and
+let $Z$ be the number of $r$ whose two base colours agree. Then $\E Z=1$.
+By Lemma~\ref{lem:colour} the sizes $|\mathcal C_r|$ always sum to at least $5$
+(a full class has size $3$ and the other two have size at least $1$). Without
+extra colours the sum is $6-Z$, so the total number of colours gained from
+extras is at least $Z-1$. By independence within pairs, colour $c$ lies in
+$\mathcal C_r$ with probability $1-(1-w_0)^2$, so the expected gain is
+\[
+ 9\,(2w_0-w_0^2)-5=12e-9e^2 .
+\]
+Hence $\E|Z-1|=2\,\E(Z-1)_+\le24e-18e^2<2/25$. Therefore every Fourier
+coefficient of $Z$, as a function of $(s,t)\in\T^2$, at a non-zero frequency
+has modulus less than $2/25$.
+
+Let $\sigma(n)$ be the modulus of the $n$th Fourier coefficient of
+$\one_{[0,1/3)}$: $\sigma(0)=1/3$, $\sigma(n)=|\sin(\pi n/3)|/(\pi|n|)$.
+Expanding
+$\sum_{c}\one_{[c/3,(c+1)/3)}(\theta_{a})\one_{[c/3,(c+1)/3)}(\theta_{a+d})$
+shows that the pair $(a,a+d)$ contributes to the coefficient at the frequency
+$(m,ma+nd)$ (dual to $(s,t)$) a term of modulus $3\,\sigma(n)\sigma(m-n)$
+when $3\mid m$, and contributes nothing to any frequency not of this form.
+
+\emph{Step 1: the three differences are equal.} Consider $m=0$, where the term
+is $3\sigma(n)^2$. If the smallest difference is attained once, at the
+frequency $(0,d_{\min})$ only that pair contributes, giving modulus
+$3\sigma(1)^2=9/(4\pi^2)>2/25$. If the smallest is attained twice and the
+largest difference $d_{\max}$ once, look at $(0,d_{\max})$: the leading term
+is $9/(4\pi^2)$ and each of the other two is at most
+$3\sigma(2)^2$, one quarter of it. So the coefficient has modulus at least
+$9/(8\pi^2)>2/25$. Hence $d_0=d_1=d_2=d$.
+
+\emph{Step 2: $d=3$.} Take $m=3$. A pair with start $a'$ contributes to the
+frequency $(3,N)$ only if $N\equiv 3a'\pmod d$. If one of the residues
+$3a_r\bmod d$ is attained once, then at $(3,3a_r+d)$ only that pair
+contributes, with modulus $3\sigma(1)\sigma(2)=9/(8\pi^2)>2/25$. Hence all
+three residues coincide. Then $d/3$ divides all the differences
+$a_r-a_{r'}$ and $d$, hence all elements of $V$; so $d=3$.
+
+\emph{Step 3: reduction to one set.} Now the three starts $a_r$ lie in
+different classes mod $3$; list them as $a_1<a_2<a_3$, with $a_1=0$, and set
+$g_1=a_2-a_1$, $g_2=a_3-a_2$. At the frequency $(3,3(a+n))$ the pair with
+start $a'$ contributes $3\sigma(n')\sigma(3-n')$, where $n'=n+a-a'$. Note
+$\sigma(n')\sigma(3-n')=0$ if $3\mid n'$, and otherwise equals
+$3/(4\pi^2|n'(3-n')|)$. Take first $a=a_1$, $n=1$, or $a=a_3$, $n=2$. The
+leading term is $9/(8\pi^2)$. In either case it suffices that the other two
+terms sum to less than a quarter of it, since
+$\frac34\cdot\frac{9}{8\pi^2}>\frac2{25}$.
+\begin{itemize}
+\item If $g_1\ge5$, take $a=a_1$: both other $n'$ are $\le-4$, so each term is
+at most $1/14$ of the leading one. Similarly if $g_2\ge5$ with $a=a_3$, since
+both $n'\ge7$.
+\item Otherwise $g_1,g_2\in\{1,2,4\}$ with $3\nmid g_1+g_2$, so
+$(g_1,g_2)$ is one of $(1,1)$, $(2,2)$, $(4,4)$, $(1,4)$, $(4,1)$. For $(4,4)$ with
+$a=a_1$ the other $n'$ are $-3$ (zero term) and $-7$ (relative size $1/35$).
+For $(1,4)$ with $a=a_1$ they are $0$ (zero) and $-4$ (relative size
+$1/14$). For $(4,1)$ with $a=a_3$ they are $3$ (zero) and $7$ (relative size
+$1/14$).
+\end{itemize}
+Thus only $(g_1,g_2)=(1,1)$ and $(2,2)$ remain. For $(2,2)$ take $a=a_3=4$ and
+$n=1$, that is, the frequency $(3,15)$. The leading term is again
+$9/(8\pi^2)$. The other $n'$ are $3$ (zero term) and $5$, the latter of
+relative size $2/(5\cdot2)=1/5<1/4$. So the coefficient has modulus at least
+$\frac45\cdot\frac{9}{8\pi^2}=\frac{9}{10\pi^2}>\frac2{25}$, which excludes
+$(2,2)$. Hence $(g_1,g_2)=(1,1)$, that is,
+\[
+ V=\{0,1,2,3,4,5\}.
+\]
+
+\subsection{Six runners: the finite verification}
+For a set $V$ with $\min V=0$, $\max V=V_{\max}$ and phases $\phi\in\T^V$,
+let $\mathcal G(\phi)$ be the largest gap of $\{\phi_v+vt\}$ over all $t$. We
+have:
+\begin{itemize}
+\item replacing $\phi_v$ by $\phi_v+c+v\tau$ does not change $\mathcal G$, so
+we may take $\phi_0=\phi_{V_{\max}}=0$;
+\item $|\mathcal G(\phi)-\mathcal G(\phi')|\le2\max_v\nrm{\phi_v-\phi'_v}$;
+\item between consecutive collision times the cyclic order is fixed and every
+gap is affine in $t$, so $\mathcal G(\phi)$ is attained at a collision time.
+\end{itemize}
+Cover the torus of the four remaining phases by $n^4$ cubes of side $1/n$
+with centres in $\{(2j+1)/(2n):0\le j<n\}^4$. If
+$\mathcal G(\text{centre})\ge\frac{101}{300}+\frac1n$ at every centre, then
+$\mathcal G\ge101/300=w_0$ everywhere. For $V=\{0,1,2,3,4,5\}$ and $n=8$ the
+test is passed in exact rational arithmetic: the minimum of $\mathcal G$ over the centres is $15/32$, and
+$15/32\ge101/300+1/8$. Hence for this set
+$6\Gamma(V)=3\min\mathcal G\ge101/100$. This completes the proof of
+Theorem~\ref{thm:six}. \qed
+
+\section{The time domain}
+
+\subsection{Real and integer speeds}
+\begin{proof}[Proof of Theorem~\ref{thm:time}(i)]
+Only one inequality needs proof. Let $v\in\R^k$ have distinct positive
+entries. Choose a basis $\beta=(\beta_1,\dots,\beta_d)$ of the $\Q$-span of
+the entries such that $v=A\beta$ for an integer matrix $A$. The $\beta_i$
+being rationally independent, the Kronecker--Weyl theorem says that
+$\{\tau\beta:\tau\ge0\}$ is dense in $\T^d$; hence the closure of
+$\{\tau v:\tau\ge0\}$ in $\T^k$ is the torus $A(\T^d)$. Let $q_n\in\Z^d$ be a
+nearest integer vector to $n\beta$. Then $Aq_n/n\to v$, so for large $n$ the
+integers $(Aq_n)_i$ are positive and distinct. Their whole orbit
+$\tau Aq_n=A(\tau q_n)$ lies in $A(\T^d)$. Therefore
+$L(Aq_n;\alpha)\le L(v;\alpha)$, simultaneously for every $\alpha$.
+\end{proof}
+
+\subsection{The first unit window}
+\begin{proof}[Proof of Theorem~\ref{thm:time}(ii), lower bound]
+Let $s=1/\sqrt2$ and, on $[0,1]$,
+\[
+ f(t)=\min\big(1,\;2s-1+2\min(t,1-t)\big),
+ \qquad\int_0^1f=1-2(1-s)^2=2(\sqrt2-1).
+\]
+Let $v\ge1$. We claim that for every $\theta\in\T$ the sum of $f$ over the
+solutions $t\in[0,1]$ of $vt+\alpha\equiv\theta$ is at most $v$. These
+solutions form a progression $t_1<\dots<t_n$ of step $1/v$, and the claim is
+clear if $n\le1$. If $n\ge2$, put $x=t_1$, $y=1-t_n$ and
+$d=x+y=1-(n-1)/v<1$. Then
+\[
+ f(t_1)+f(t_n)\le 4s-2+2d\le\frac1{1-d},
+\]
+since the middle expression is the tangent line to the convex function
+$1/(1-d)$ at $d=1-s$. Hence the sum is at most $n-2+1/(1-d)=n-2+v/(n-1)$.
+This is at most $v$ because $v-(n-2)-\frac v{n-1}
+=(n-2)\big(\frac v{n-1}-1\big)\ge0$.
+
+Changing variables $\theta=vt+\alpha$, it follows that for every $w\in[0,1]$,
+\[
+ \int_0^1 f(t)\,\one[\nrm{vt+\alpha}\le w/2]\,dt
+ =\frac1v\int_{\nrm\theta\le w/2}\sum_{t:\,vt+\alpha\equiv\theta}f(t)\,d\theta
+ \le w .
+\]
+Set $w=2L_1(v;\alpha)$. The sets
+$\{t\in[0,1]:\nrm{v_it+\alpha_i}\le w/2\}$ cover $[0,1]$. Hence
+$2(\sqrt2-1)=\int f\le kw$, that is $kL_1\ge\sqrt2-1$.
+\end{proof}
+
+\begin{proof}[Proof of sharpness]
+Let $k=2m$ and $w=(\sqrt2-1)/m$. Note $1/s=\sqrt2$. Take $m$ runners of speed
+$1$ whose sets $\{t:\nrm{t+\alpha}\le w/2\}$ contain $m$ consecutive
+intervals of length $w$ filling $[1-s,s]$, whose length is $mw=\sqrt2-1$.
+Take $m$ runners of speed $1/s$, whose sets have period $s$ and consist of
+intervals of length $sw$; choose them to fill $[0,1-s]$ consecutively, which
+is possible since $msw=1-s$. By periodicity they also fill $[s,1]$. Thus
+$[0,1]$ is covered, so $L_1\le w/2$ and $kL_1\le\sqrt2-1$. The speeds are not
+distinct, but $L_1$ is $1$-Lipschitz in the speed vector (maximum norm), so
+small distinct perturbations, keeping the minimal speed equal to $1$, show
+that the infimum is $\sqrt2-1$. For odd $k=2m+1$ add one arbitrary runner:
+this cannot increase $L_1$, so the infimum is at most
+$(\sqrt2-1)(1+1/(2m))$.
+\end{proof}
+
+Finally, without the condition $v_i\ge1$: with $\alpha_1=0$ and $v_1\to0$ we
+have $L_1\le v_1\to0$.
+
+\subsection{Some open questions}
+What is the true value of $\inf_{k\ge3}a_k$? What is $a_6$? What is the
+optimal constant for $2\times n$ grids when $n\ge3$? Theorem~\ref{thm:time}(ii)
+concerns a finite window and says nothing about the behaviour of the
+full-time infimum $\inf k\,L$ as $k\to\infty$.
+
+\appendix
+
+\section{An effective margin}\label{app:effective}
+
+We prove $a_k\ge1+\frac12\cdot10^{-300000000}$ for all $k\ge3$, using the
+quantitative estimates of
+\S\S\ref{ssec:deficit}--\ref{ssec:slopes} but no limiting argument. Put
+\[
+ \epsilon=10^{-3000000},\qquad\rho=\epsilon^{100},
+\]
+and suppose some configuration has $W\le2+\rho$. All estimates of
+\S\ref{sec:main} hold with this $\rho$ (which may be taken as an upper bound
+for $W-2$).
+
+\subsection{Adjacency estimates}
+By \eqref{eq:Dbar}, $\bar D\le\frac32\epsilon^{50}$. Apply
+Proposition~\ref{prop:outdeg} with $e=\epsilon^{20}$ and $d=\epsilon^{6}$
+($1/d$ is an integer):
+$\eta\le3\epsilon^{30}+4\epsilon^{20}+\sqrt8\,\epsilon^{7}+\epsilon^6
+\le2\epsilon^6$. Proposition~\ref{prop:const} with $\kappa=\epsilon^3$ gives
+$c\le13\epsilon^3$, so $\Lambda\le26\epsilon^3$ by Lemma~\ref{lem:round}.
+Lemma~\ref{lem:good} then shows:
+\begin{equation}\label{eq:bad}
+ \Prob(\text{sampled gap not $\epsilon$-good})\le\mathsf M:=200\,\epsilon^2 .
+\end{equation}
+In this appendix \emph{good} means $\epsilon$-good, and \emph{good in
+$[\alpha,\beta]$} means good with length in $[\alpha,\beta]$.
+
+\subsection{Levels}
+Normalise velocities, $\nu_i=(v_i-v_-)/(v_+-v_-)$, with $v_-$ and $v_+$ of
+ranks $1+\lfloor k/100\rfloor$ and $k-\lfloor k/100\rfloor$. At most a
+proportion $0.02$ of labels have $\nu\notin[0,1]$. Only ratios of slopes enter
+the argument.
+
+Set $\mathsf K=100000$ and for $0\le n\le\mathsf K$ let $P_n=10^{-3-6n}$. Let
+$S_n$ consist of $\lceil kP_n\rceil$ labels of largest $\nu$, let $P=|S_n|/k\ge
+P_n$ be its actual proportion, and $A_n=\min_{S_n}\nu$. Since
+$\lceil k/1000\rceil\le\lfloor k/100\rfloor+1$, we have $A_n\ge1$. Put
+$\delta=P/100$ and $\tau=P/10^6$. Note
+$\epsilon,\mathsf M,\rho$ are negligible compared with any fixed power of
+$P$ of exponent at most $2$.
+
+Sample $(I,t)$, let $J,L$ be the predecessor and successor of $I$, and $x,y$
+the gaps $J\to I$, $I\to L$. Say $(I,t)$ is a \emph{source} at level $n$ if
+$I\in S_n$; $\nu_J,\nu_L\in[0,1]$; $x,y$ are good in $[1/100,2-1/100]$; and
+$|x+y-2|\ge\delta$.
+
+\begin{lemma}\label{lem:source}
+A sample is a source with probability at least $0.7P$.
+\end{lemma}
+\begin{proof}
+From $\Prob(I\in S_n)=P$ subtract: a neighbour with $\nu\notin[0,1]$, at most
+$2P(0.02)W$; a gap outside $[1/100,2-1/100]$ jointly with $I\in S_n$, at most
+$2P(0.02+\rho)$ (Lemma~\ref{lem:unif}(b)); a bad gap, at most $2\mathsf M$;
+and $|x+y-2|<\delta$, at most $2\delta$ (apply Lemma~\ref{lem:unif}(b) to $J$
+and its second successor). The total is less than $0.3P$.
+\end{proof}
+
+\begin{lemma}\label{lem:cap}
+$A_n\le1+800/P$.
+\end{lemma}
+\begin{proof}
+With positive probability $I\in S_n$, its successor $J'$ and the next point
+$L'$ have $\nu\in[0,1]$, and the gap $J'\to L'$ is good in
+$[\delta,2-\delta]$: the excluded events have total probability at most
+$12(0.02)P+2\delta+\rho+\mathsf M<P$. By Lemma~\ref{lem:slopes} with
+$a=\delta$, $|\nu_{J'}-\nu_I|\le(8/\delta)|\nu_{L'}-\nu_{J'}|\le800/P$, and
+$A_n\le\nu_I\le\nu_{J'}+800/P$.
+\end{proof}
+
+\begin{lemma}\label{lem:zero}
+Let $\Theta=10^{-4000000000}$. At level $0$, with probability at least $P/2$
+a sample is a source with
+$|\nu_I-\nu_J|,|\nu_L-\nu_I|\ge\Theta$.
+\end{lemma}
+\begin{proof}
+Take a window of length $R=\min(k,10^8)$ with random origin. Call it
+\emph{successful} if it contains a point with $\nu\le0$, at most $2R$ points,
+and all its internal gaps are good in $[10^{-16},2-10^{-16}]$. It fails with
+probability less than $10^{-5}$: the first two requirements fail with
+probability at most $100/R$ and $1/R$ by Lemma~\ref{lem:unif}(a) (and never
+if $R=k$, the window then being the whole circle cut at one point), and the
+expected number of offending gaps is at most
+$R(\mathsf M+2\cdot10^{-16}+\rho)$.
+
+The expected number of level-$0$ sources in the window is at least $0.7PR$.
+The expected number of points of $S_0$ in failed windows is at most $PR/100$:
+if $k>10^8$, then $PR\ge10^5$, the count has second moment at most $2(PR)^2$,
+and one applies Cauchy--Schwarz; if $k\le10^8$, the count is the constant
+$PR$. So successful windows contain on average at least $0.69PR$ sources.
+
+In a successful window, follow consecutive points from such a source $I$ to a
+point with $\nu\le0$. As $\nu_I\ge A_0\ge1$ and there are at most $2R$ steps,
+some step changes $\nu$ by at least $1/(2R)$. Applying
+Lemma~\ref{lem:slopes} with $a=10^{-16}$ successively to adjacent gaps back
+towards $I$, the slope of the first gap of the path is at least
+$(10^{-17})^{2R}/(2R)$. The other gap adjacent to $I$ loses at most one
+further such factor, since the gaps at $I$ are good with length in
+$[1/100,2-1/100]$. Both slopes at $I$ therefore exceed
+$(10^{-17})^{2R+1}/(2R)\ge\Theta$. Thus all these sources have the required
+property, and dividing $0.69PR$ by $R$ gives the claim.
+\end{proof}
+
+\subsection{Resampling}
+Define $b_0=\Theta$ and $b_n=A_n-1$ for $n\ge1$. Consider a source at level
+$n$ (at level $0$, one as in Lemma~\ref{lem:zero}). Since
+$\nu_J,\nu_L\le1\le\nu_I$ and velocities are distinct, $I$ is strictly faster
+than $J$ and $L$. We may reverse space and time together, which preserves
+velocities, adjacency and goodness and exchanges $J$ and $L$. So assume
+\[
+ p=\nu_I-\nu_J\ \ge\ r=\nu_I-\nu_L>0 .
+\]
+In local time $\sigma$, $x(\sigma)=x+p\sigma$ and $y(\sigma)=y-r\sigma$,
+followed linearly whether or not adjacency persists. Note $r\ge b_n$ (assume
+inductively $b_n>0$), and $p\le800r$ by Lemma~\ref{lem:slopes} with
+$a=1/100$.
+
+We have $x+y\ge2+\delta$. Otherwise $x+y\le2-\delta$; go backwards until
+$x(\sigma)=-\delta/2$. The right gap stays in $(0,2)$ and $J$ lies strictly
+between $I$ and $L$ while $x(\sigma)\in(-\delta/2,0)$, a proportion at least
+$\delta/6>\epsilon$ of the motion, contradicting goodness of $y$. Hence when
+$x(\sigma)=2$ the right length is
+$d:=y-(2-x)r/p\ge y-(2-x)\ge\delta$.
+
+For each $y'\in[d/4,d/2]$ \emph{resample}: go to the time $\sigma'$ at which
+$y(\sigma')=y'$.
+
+\begin{lemma}\label{lem:resample}
+Suppose at time $\sigma'$ the points $I,L$ are adjacent and this gap is good,
+and the gap $z$ from the predecessor $H$ of $I$ to $I$ is good in
+$[\tau,2-\tau]$. Then $\nu_H-\nu_I\ge r/(4d)$.
+\end{lemma}
+\begin{proof}
+First we find an earlier time $\sigma_1$ with
+$x(\sigma_1)\in[2-\tau/2,2-\tau/4]$ at which both original gaps are actual
+gaps. By goodness of $x$, adjacency of $(J,I)$ fails on a set of measure at
+most $2\epsilon$ in $x$-values between $x$ and $2-\tau/4$. By goodness of
+$y$, that of $(I,L)$ fails on a set of measure at most $2\epsilon$ in
+$y$-values, which is at most $1600\epsilon$ in $x$-values. Since
+$\tau/4>1602\epsilon$, such a $\sigma_1$ exists (and may be chosen without
+coincident points). Here $y_1:=y(\sigma_1)\in[d,d+\tau/2]$.
+
+Lift so that $H$ is at distance $z$ behind $I$ at time $\sigma'$; here $H$, like
+$J$ and $L$, denotes one particular lift to $\R$, and it may be another copy of
+the label of $J$. Note that
+$\sigma'>\sigma_1$. At time $\sigma_1$, $H$ is not between $J$ and $I$ or
+between $I$ and $L$. Suppose it is at or beyond $L$. Going backwards from
+$\sigma'$, $H$ travels $z$ relative to $I$ to reach $I$, and then a further
+distance $y'$, during which it lies strictly between $I$ and $L$ (the gap
+$y(\sigma)$ being at least $y'$). All this happens before reaching
+$\sigma_1$. So on the right branch, between $y'$ and a value at most $y_1$,
+adjacency fails on a proportion at least $y'/(z+y')>\epsilon$, contradicting
+goodness at $y'$. Hence at $\sigma_1$, $H$ is at or behind $J$. Thus
+$I-H\ge x(\sigma_1)\ge2-\tau/2$ at $\sigma_1$, while $I-H=z\le2-\tau$ at
+$\sigma'$; so $\nu_H>\nu_I$.
+
+If $z<1$, then $I-H$ has decreased by more than $1-\tau/2$ during a time at
+most $(y_1-y')/r\le(d+\tau)/r$. Since $\tau\le10^{-4}d$, this gives
+$\nu_H-\nu_I\ge r/(4d)$. If $z\ge1$ and $\nu_H-\nu_I<r/(4d)$, continue
+forwards from $\sigma'$ until $y(\sigma)=-d/8$. This takes at most $5d/(8r)$,
+so $I-H$ stays above $1-5/32$. While $y(\sigma)<0$, the point $L$ lies
+strictly between $H$ and $I$, and this is at least a fifth of the time. This
+contradicts goodness of $z$.
+\end{proof}
+
+\subsection{Counting faster neighbours}
+
+\begin{proposition}\label{prop:faster}
+At each level $n<\mathsf K$ with $b_n>0$, at least a proportion $P/13200$ of
+all labels have $\nu\ge A_n+b_n/(4000P)$.
+\end{proposition}
+\begin{proof}
+Give each source all its resamples, with the measure $dy'$ on
+$[d/4,d/2]$, not normalised. We first note a transport bound: if $\mathcal F$
+is a set of pairs (label, time) of probability at most $Q$ in each
+orientation, then the total weight of resamples $(I,\sigma')$ lying in
+$\mathcal F$ \emph{and having $I,L$ adjacent} is at most $4Q$. Indeed, on a
+right branch $\beta$ the source samples have density at most $\mu_\beta$ in
+$y\in(0,2)$, and the targets are on the same branch, so for one orientation
+the weight is at most
+$\sum_\beta\int_0^2dy\int \mu_\beta\chi_\beta(y')\one_{\mathcal F}\,dy'\le
+2\Prob(\mathcal F)$; an adjacent pair $(I,\sigma')$ determines its branch.
+Two orientations give $4Q$.
+
+Resamples fall into three kinds.
+
+(a) $I,L$ not adjacent: by goodness of the source's $y$ on $[d/4,y]$, the
+weight per source is at most $2\epsilon$, so at most $2\epsilon P$ in all.
+
+(b) Adjacent, but the right gap is bad, or $z$ is not good in
+$[\tau,2-\tau]$: here $I\in S_n$, and $Q\le2\mathsf M+P(2\tau+\rho)$, so the
+weight is at most $4(2\mathsf M+P(2\tau+\rho))$.
+
+(c) All other, \emph{successful}, resamples: by Lemma~\ref{lem:resample} the
+predecessor $H$ of $I$ is faster than $I$, hence $H\in S_n$. The probability
+of ``$I\in S_n$ and $H\in S_n$'' is at most $P^2W\le3P^2$, so the weight is
+at most $12P^2$.
+
+A source with $d>1000P$ carries weight $d/4\ge250P$. The total weight is at
+most $13P^2$, so such sources have probability at most $13P/250<P/10$. By
+Lemmas~\ref{lem:source} and~\ref{lem:zero} there remain sources of
+probability at least $0.4P$, each of weight $d/4\ge\delta/4$ and with
+$d\le1000P$. Their total weight is at least $P^2/1000$; subtracting (a) and
+(b), which amount to less than $10^{-5}P^2$, leaves successful weight at least
+$P^2/1100$ coming from them. For these,
+$\nu_H\ge\nu_I+r/(4d)\ge A_n+b_n/(4000P)$. If $f$ is the proportion of labels
+with $\nu\ge A_n+b_n/(4000P)$, the transport bound with $Q\le P f W\le3Pf$
+shows that their weight is at most $12Pf$. Hence
+$f\ge P/13200$.
+\end{proof}
+
+\subsection{Conclusion}
+\begin{proof}[Proof of the effective bound]
+Let $n<\mathsf K$ and $b_n>0$. By Proposition~\ref{prop:faster} the faster
+class is non-empty, and its members have $\nu>A_n=\min_{S_n}\nu$. Hence
+$|S_n|\ge2$: if $S_n$ were a single label, it would have the largest $\nu$
+of all, and the class would be empty. Therefore $kP_n>1$ and $P\le2P_n$. Also
+$P/13200\ge P_n/13200>P_{n+1}$, so $S_{n+1}$ is contained in the faster
+class. Consequently
+\[
+ A_{n+1}\ge A_n+\frac{b_n}{4000P}\ge A_n+\frac{b_n}{8000P_n},
+ \qquad b_{n+1}\ge\frac{b_n}{8000P_n}\ge b_n\,10^{6n-1}>0 ,
+\]
+using $A_n\ge1$. By induction,
+\[
+ A_{\mathsf K}-1\ge\Theta\cdot10^{\sum_{n=0}^{\mathsf K-1}(6n-1)}
+ =10^{-4\cdot10^{9}+29999600000}>800/P_{\mathsf K},
+\]
+which contradicts Lemma~\ref{lem:cap}, as $P\ge P_{\mathsf K}$. Hence every
+configuration has $W>2+\rho$, and by \eqref{eq:akW}
+$a_k\ge1+\rho/2=1+\frac12\cdot10^{-300000000}$.
+\end{proof}
+
+\section{Exact verification for six runners}\label{app:code}
+The following program uses integer and rational arithmetic only. It verifies
+the upper-bound evaluation and the finite check used in the proof of
+Theorem~\ref{thm:six}; it runs in a few seconds.
+{\small
+\begin{verbatim}
+from fractions import Fraction as F
+from itertools import combinations, product
+
+def gap(V, A, Q):
+    """Largest gap over all times of {A[i]/Q + V[i]*t} on R/Z."""
+    M = 420 * Q                      # 420 = lcm(1,...,7)
+    a = [420 * x for x in A]
+    times = set()
+    for i, j in combinations(range(len(V)), 2):
+        d = V[i] - V[j]
+        for q in range(abs(d)):
+            num = a[j] - a[i] + q * M
+            assert num % d == 0
+            times.add((num // d) % M)
+    best = 0
+    for t in times:                  # all collision times
+        p = sorted((x + v * t) % M for x, v in zip(a, V))
+        g = max([y - x for x, y in zip(p, p[1:])] + [M - p[-1] + p[0]])
+        best = max(best, g)
+    return F(best, M)
+
+assert gap([0,1,2,3,4,5], [0,2,5,19,9,0], 35) == F(16, 35)
+
+V, n = [0,1,2,3,4,5], 8
+low = min(gap(V, [0] + [2*j + 1 for j in c] + [0], 2*n)
+          for c in product(range(n), repeat=4))
+assert low == F(15, 32) and low >= F(101, 300) + F(1, n)
+print("verified")
+\end{verbatim}
+}
+
+\begin{thebibliography}{9}
+
+\bibitem{BarajasSerra}
+J.~Barajas and O.~Serra,
+The lonely runner with seven runners,
+\emph{Electron. J. Combin.} \textbf{15} (2008), R48.
+
+\bibitem{BGGST}
+W.~Bienia, L.~Goddyn, P.~Gvozdjak, A.~Seb\H{o} and M.~Tarsi,
+Flows, view obstructions, and the lonely runner,
+\emph{J. Combin. Theory Ser. B} \textbf{72} (1998), 1--9.
+
+\bibitem{Billingsley}
+P.~Billingsley,
+\emph{Convergence of Probability Measures}, 2nd ed.,
+Wiley, New York, 1999.
+
+\bibitem{BCS}
+M.~Blanco, F.~Criado and F.~Santos,
+Coloopless zonotopes and counterexamples to the Shifted Lonely Runner
+Conjecture,
+arXiv:2603.24784, 2026.
+
+\bibitem{CMNS}
+J.~Cslovjecsek, R.~D.~Malikiosis, M.~Nasz\'odi and M.~Schymura,
+Computing the covering radius of a polytope with an application to lonely
+runners,
+\emph{Combinatorica} \textbf{42} (2022), 463--490.
+
+\bibitem{Cusick}
+T.~W.~Cusick,
+View-obstruction problems,
+\emph{Aequationes Math.} \textbf{9} (1973), 165--170.
+
+\bibitem{Tao}
+T.~Tao,
+Some remarks on the lonely runner conjecture,
+\emph{Contrib. Discrete Math.} \textbf{13} (2018), no.~2, 1--31.
+
+\bibitem{Wills}
+J.~M.~Wills,
+Zwei S\"atze \"uber inhomogene diophantische Approximation von
+Irrationalzahlen,
+\emph{Monatsh. Math.} \textbf{71} (1967), 263--269.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,1709 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Problem}
+\numberwithin{equation}{section}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\Pr}{\mathbb{P}}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\T}}
+\newcommand{\Lp}[2]{\lVert #2\rVert_{L^{#1}}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\lone}[1]{\lvert #1\rvert_1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Trig}{\mathcal{P}}
+\newcommand{\Hyp}{\mathcal{H}}
+\newcommand{\Dy}{\mathcal{D}}
+\newcommand{\Fej}{\mathcal{F}}
+\newcommand{\Gen}{\mathcal{G}}
+\newcommand{\sqm}{d_{\square}}
+\newcommand{\slabmin}{\varpi}
+\newcommand{\slabcst}{\mathfrak{c}}
+\newcommand{\mass}{\mathcal{N}}
+\newcommand{\rem}{\mathcal{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cS}{{\mathcal S}}
+
+\title{The Fourier degree of slab-avoiding tests on the torus\\
+and shifted lonely runners}
+% TODO before submission: insert author name(s), affiliation(s) and contact data.
+\author{[Author name(s)]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $r\in[0,1/2)^m$ let $d^*(m,r)$ be the least total degree of a real
+trigonometric polynomial on $\T^m$ that has positive mean but is nonpositive at
+every point having some coordinate within distance $r_i$ of an integer. Such
+polynomials are the natural Fourier-analytic certificates in the lonely runner
+problem with arbitrary starting positions. We prove that $d^*(m,r)$ has exact
+order $m/\log m$, uniformly for $0\le r_i\le c/m$, with the upper bound
+$(1+o(1))\,m/\log m$. The lower bound holds for all radii and is equivalent to
+the existence of a positive cubature formula: a probability measure carried by
+the union of the coordinate hyperplanes whose Fourier coefficients agree with
+those of Haar measure through degree $c_0m/\log m$. Its proof rests on an
+inequality for nonnegative functions $F$ of independent signs grouped into
+dyadic weights $j\le J$: if $F$ has weighted degree at most $\Delta$ and $S_j$ is
+the sum of the $h_j$ signs of weight $j$, then
+$\E[F\sum_j jS_j^2/h_j]\le C(\Delta+J)\,\E F$, with no loss in the number of
+scales. We prove it by interpolating binomial laws by a continuous density and
+dilating all scales simultaneously. The upper bound comes from a harmonic
+taper, and its leading constant is optimal among tests of the form
+``square minus majorants''. As an application, for every $\xi>0$ the shifted
+lonely runner property holds for all sufficiently large $k$ and all lists of $k$
+speeds with no nontrivial integer relation of $\ell^1$-length at most
+$(1/2+\xi)k/\log k$. The shifted lonely runner conjecture is known to be false
+for all large $k$, so some hypothesis on the speeds is needed; in contrapositive
+form, every large counterexample satisfies at least $(1/2-\xi)k$ linearly
+independent integer relations of $\ell^1$-length at most $(1/2+\xi)k/\log k$.
+The lower bound shows that this order is the limit of any
+method that uses only the vanishing of the low-degree Fourier coefficients of
+the orbit.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 42B05; Secondary 11J71, 41A55, 60E15.
+
+\noindent\textbf{Keywords.} Trigonometric polynomials, positive cubature,
+Boolean functions of bounded degree, lonely runner problem.
+
+\section{Introduction and main results}\label{sec:intro}
+
+\subsection{The problem}
+
+Let $\T=\R/\Z$ with its Haar probability measure, let $\dist{x}$ denote the
+distance from $x$ to the nearest integer (norms in $L^p$ are always written
+$\lVert\,\cdot\,\rVert_{L^p}$), and write $e(x)=\exp(2\pi i x)$. A
+trigonometric polynomial $P(x)=\sum_n\widehat P(n)e(n\cdot x)$ on $\T^m$ has
+(total) \emph{degree} $\max\{\lone{n}:\widehat P(n)\ne0\}$, where
+$\lone{n}=\sum_i\abs{n_i}$.
+
+For $m\ge2$ and $r=(r_1,\dots,r_m)\in[0,1/2)^m$, let $d^*(m,r)$ be the least
+degree of a real trigonometric polynomial $P$ on $\T^m$ such that
+\begin{equation}\label{eq:test}
+ \int_{\T^m}P>0
+ \qquad\text{and}\qquad
+ P(x)\le0\ \text{ whenever } \dist{x_i}\le r_i\text{ for some }i .
+\end{equation}
+We call such a $P$ a \emph{test} for the slabs $\{\dist{x_i}\le r_i\}$. Tests
+exist: the complement of the slabs is a nonempty open set, so there is a
+continuous function that is at most $-1$ on the slabs and has mean at least $1$,
+and we may approximate it uniformly by a trigonometric polynomial. When $r=0$ the slabs become the
+hyperplanes $\{x_i=0\}$, and $\prod_{i=1}^m(1-\cos2\pi x_i)$ shows that
+$d^*(m,0)\le m$.
+
+The motivation comes from the lonely runner problem. For a vector
+$v\in\Z_{>0}^m$ of speeds put
+\begin{equation}\label{eq:lambda1}
+ \lambda_1(v)=\min\{\lone{w}:\ w\in\Z^m\setminus\{0\},\ w\cdot v=0\},
+\end{equation}
+the $\ell^1$-length of the shortest nontrivial integer relation among the speeds.
+If $P$ is a test of degree less than $\lambda_1(v)$ and $\phi\in\R^m$ is an
+arbitrary vector of starting positions, then every nonconstant character of $P$
+integrates to zero along $t\mapsto tv+\phi$. Hence
+$\int_0^1P(tv+\phi)\,dt=\int_{\T^m}P>0$, and there is a time $t$ with
+$P(tv+\phi)>0$, so that
+\begin{equation}\label{eq:lonely}
+ \dist{v_it+\phi_i}>r_i\quad\text{for all }i.
+\end{equation}
+Thus \emph{\eqref{eq:lonely} is solvable for every $\phi$ as soon as
+$\lambda_1(v)>d^*(m,r)$}. The lonely runner conjecture
+\cite{Wills,Cusick,BGGST} asserts that for zero shifts $\phi=0$ the weak
+form of \eqref{eq:lonely} with $r_i=1/(m+1)$ is always solvable; see \cite{PerarnauSerra} for a survey, and
+\cite{Tao,Czerwinski} for results on general and on random speeds. In
+that context the relevant radii are of order $1/m$.
+
+With arbitrary starting positions the situation is different. The \emph{shifted
+lonely runner conjecture} \cite[Conjecture~10]{BHS} (see also \cite{CMNS}) asserted that
+for distinct speeds the weak form of \eqref{eq:lonely} with $r_i=1/(m+1)$ is
+solvable for every $\phi$. It is false. Blanco, Criado and Santos \cite{BCS} gave
+counterexamples for $5\le m\le17$; for instance, for $v=(1,2,3,4,5)$ and
+$\phi=(0,46,38,47,72)/94$ one has
+\[
+ \max_{t}\min_{1\le i\le5}\dist{v_it+\phi_i}=\frac{15}{94}<\frac16 .
+\]
+Poliakova \cite{Poliakova} treated large $m$. Writing $1/(m+1+E_m)$ for the
+infimum of $\max_t\min_i\dist{v_it+\phi_i}$ over all lists of $m$ distinct positive
+integer speeds and all shifts, she proved that $E_m\ge\lfloor m/287\rfloor$, and that
+$E_m\ge1$ for every $m\ge95$. Hence the conjecture fails for every $m\ge95$, and a
+statement valid for all shifts and all large $m$ needs a hypothesis on the speeds
+beyond distinctness. The hypothesis used in this paper is a lower bound on
+$\lambda_1(v)$.
+
+The purpose of this paper is to determine the order of $d^*(m,r)$ in this regime.
+
+\subsection{Main results}
+
+Logarithms are natural unless a base is indicated.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $c_0>0$ with the following properties.
+\begin{enumerate}
+\item[\textup{(i)}] For every $m\ge2$ and every $r\in[0,1/2)^m$ we have
+$d^*(m,r)\ge c_0\,m/\log m$.
+\item[\textup{(ii)}] For all $c,\varepsilon>0$ there is $m_0(c,\varepsilon)>2c$ such
+that $d^*(m,r)\le(1+\varepsilon)\,m/\log m$ for every $m\ge m_0(c,\varepsilon)$
+and every $r\in[0,c/m]^m$.
+\item[\textup{(iii)}] For all integers $m\ge2$ and $1\le d\le c_0m/\log m$ there
+is a Borel probability measure $\mu$ on $\T^m$ with $\mu(\bigcup_{i}\{x_i=0\})=1$
+and $\int e(n\cdot x)\,d\mu(x)=0$ for all $n\in\Z^m$ with $0<\lone{n}\le d$.
+\end{enumerate}
+In particular, for every $c>0$ we have $d^*(m,r)=\Theta(m/\log m)$ uniformly for
+$0\le r_i\le c/m$ and $m\ge m_0(c):=m_0(c,1)$, where the implied constants are
+absolute.
+\end{theorem}
+
+The main new ingredient in the lower bound is an inequality on the discrete cube,
+which may be of independent interest. For a power of two $J$ let
+$\Dy_J=\{1,2,4,\dots,J\}$.
+
+\begin{theorem}[weighted sign inequality]\label{thm:signs}
+There is an absolute constant $C_0$ such that the following holds. Let $J$ be a
+power of two, let $h_j\ge0$ $(j\in\Dy_J)$ be integers, and let
+$\sigma_{j,\iota}$ $(j\in\Dy_J,\ 1\le\iota\le h_j)$ be independent fair signs.
+Put $S_j=\sum_{\iota}\sigma_{j,\iota}$. Let $F\ge0$ be a function of these
+signs all of whose nonzero multilinear coefficients belong to monomials
+$\prod_{(j,\iota)\in I}\sigma_{j,\iota}$ with $\sum_{(j,\iota)\in I}j\le\Delta$. Then
+\begin{equation}\label{eq:signs}
+ \E\Bigl[F\sum_{j:\,h_j>0}\frac{j\,S_j^2}{h_j}\Bigr]\le C_0(\Delta+J)\,\E F .
+\end{equation}
+\end{theorem}
+
+The point is that the right-hand side does not contain the number
+$1+\log_2J$ of scales. Treating the scales one at a time gives only
+$C(\Delta(1+\log_2J)+J)$, see Remark~\ref{rem:onescale}, and this would lead to
+$m/\log^2m$ instead of $m/\log m$ in Theorem~\ref{thm:main}(i).
+
+Our upper bound has the following special form. A
+\emph{square-minus-majorant test} for the radii $r$ consists of a (complex)
+trigonometric polynomial $A$ on $\T^m$ with $\int\abs{A}^2=1$ and nonnegative
+trigonometric polynomials $Q_1,\dots,Q_m$ on $\T^m$ such that
+\begin{equation}\label{eq:smm}
+ Q_i(x)\ge\abs{A(x)}^2\ \text{ whenever }\dist{x_i}\le r_i\quad(1\le i\le m),
+ \qquad
+ \int_{\T^m}\Bigl(\abs{A}^2-\sum_{i=1}^mQ_i\Bigr)>0 .
+\end{equation}
+Then $P=\abs{A}^2-\sum_iQ_i$ satisfies \eqref{eq:test}. The \emph{cost} of the test is
+$\max(2\deg A,\deg Q_1,\dots,\deg Q_m)\ge\deg P$, and $\sqm(m,r)\ge d^*(m,r)$ denotes the least
+cost of a square-minus-majorant test (and $\infty$ if there is none).
+
+\begin{theorem}[square-minus-majorant threshold]\label{thm:smm}
+\begin{enumerate}
+\item[\textup{(i)}] For all $c,\varepsilon>0$ there is $m_1(c,\varepsilon)>2c$ such
+that $\sqm(m,r)\le(1+\varepsilon)\,m/\log m$ for all $m\ge m_1(c,\varepsilon)$ and
+$r\in[0,c/m]^m$.
+\item[\textup{(ii)}] For every $\varepsilon>0$ there is $m_2(\varepsilon)$ such
+that $\sqm(m,r)\ge(1-\varepsilon)\,m/\log m$ for all $m\ge m_2(\varepsilon)$ and
+$r\in[0,1/2)^m$.
+\item[\textup{(iii)}] For $m=226$ and $r_1=\dots=r_{226}=1/227$ there is a
+square-minus-majorant test of cost at most $113=m/2$ \textup{(}in fact, of cost at most
+$111$\textup{)}.
+\end{enumerate}
+\end{theorem}
+
+Part (iii) is an explicit finite example, verified in exact rational arithmetic.
+It shows that a degree exceeding $m/2$, which very small values of $m$ might
+suggest to be necessary (for instance $d^*(2,0)=d^*(3,0)=2$ and $d^*(7,0)=4$, see
+Proposition~\ref{prop:small}), is not needed in general at the lonely runner radius
+$1/(m+1)$. Asymptotically, part (i) of course gives much more.
+
+\begin{corollary}[shifted lonely runners: short relations in large counterexamples]\label{cor:lrc}
+For every $0<\xi<1/2$ there is $k_0(\xi)$ such that the following holds for all
+$k\ge k_0(\xi)$ and $v\in\Z_{>0}^k$.
+\begin{enumerate}
+\item[\textup{(i)}] If $\lambda_1(v)>(1/2+\xi)\,k/\log k$, then for every
+$\phi\in\R^k$ there is $t\in\R$ with $\dist{v_it+\phi_i}>1/(k+1)$ for all
+$1\le i\le k$.
+\item[\textup{(ii)}] If for some $\phi\in\R^k$ there is no such $t$, then $v$
+satisfies at least $(1/2-\xi)k$ linearly independent integer relations of
+$\ell^1$-length at most $(1/2+\xi)\,k/\log k$ each.
+\end{enumerate}
+\end{corollary}
+
+Part (ii) is a structure theorem for large counterexamples, which exist by
+\cite{Poliakova}: each of them, and more generally each choice of $v$ and $\phi$
+without a strictly lonely time, has a speed vector lying on many independent
+hyperplanes $\{v:w\cdot v=0\}$ with short integer normals $w$.
+
+\subsection{What the corollary does and does not say}\label{ss:scope}
+
+Corollary~\ref{cor:lrc} is a statement about speeds in general position and should
+not be read as progress on the lonely runner conjecture for structured
+speeds. The extremal speeds $1,2,\dots,k$ satisfy $1+2=3$, so
+$\lambda_1=3$ there. The hypothesis of (i) does hold for most
+speed vectors of exponential height. Indeed, there are at most $(2k+1)^{\ell}$ vectors
+$w\in\Z^k$ with $\lone{w}\le \ell$, and for independent uniform speeds in
+$\{1,\dots,Y\}$ each fixed $w\ne0$ satisfies $w\cdot v=0$ with probability at
+most $1/Y$. Taking $\ell=k/\log k$ and $Y\ge e^{3k}$ makes the total probability at most
+$e^{-k}$ for $k\ge3$. For random speeds and zero shifts much
+stronger clearance is known in the limit $Y\to\infty$ \cite{Czerwinski}. The interest of (i) lies
+in its uniformity over all $v$ satisfying the hypothesis and over all shifts.
+
+Theorem~\ref{thm:main}(iii) shows that, apart from the constant, this is the limit of the method. Suppose that an argument uses only the following information about the orbit
+$t\mapsto tv+\phi$: its normalized length measure is a probability measure on $\T^m$
+whose Fourier coefficients vanish for $0<\lone{n}\le d$. If $d\le c_0m/\log m$, then the
+measure $\mu$ of Theorem~\ref{thm:main}(iii) has the same property, although it is carried
+by configurations in which some runner is exactly at the origin. Such an argument therefore cannot
+establish \eqref{eq:lonely} for any $r\ge0$. This is a limitation of the
+method and says nothing about the truth of
+the lonely runner conjecture, which concerns zero shifts and remains open:
+actual orbits with small $\lambda_1(v)$ carry arithmetic structure
+which the relaxation to low-degree moments forgets. In particular we do not claim
+that the length $k/\log k$, or the number of relations, in
+Corollary~\ref{cor:lrc}\textup{(ii)} is optimal for actual counterexamples.
+In spirit, Theorem~\ref{thm:main}(iii) is a relative of the limitations of
+approximate inclusion--exclusion: for general events $A_1,\dots,A_n$, Linial and
+Nisan \cite{LinialNisan} showed that the probabilities of all intersections of at most
+$K$ of them determine the probability of the union approximately only once $K$ is of
+order at least $\sqrt n$. This is an analogy and not a reduction, since our data are
+Fourier coefficients of bounded total frequency; the threshold here is of order
+$m/\log m$.
+
+\paragraph{Relation to other short-relation theorems.}
+Beck and Everett \cite[Theorem~1(a)]{BeckEverett} proved for zero shifts that if no
+$t$ satisfies $\dist{v_it}>1/(k+1)$ for all $i$, then $w\cdot v=0$ for some
+$w\in\Z^k$ with $0<\lone w\le 2k+3$ and $w_1+\dots+w_k$ odd. Their Theorem~5 allows
+shifts, with a bound involving the flatness constant in place of $2k+3$. For large
+$k$, Corollary~\ref{cor:lrc}\textup{(ii)} gives, for every choice of shifts,
+relations of length at most $(1/2+\xi)k/\log k$, much shorter than these, but
+with no information on the parity of $w_1+\dots+w_k$.
+
+Yi, Gill, Kim and Bu \cite{YGKB} work with tests in the sense of \eqref{eq:test}. When
+$\sum_{i=1}^k\tan^2(\pi r_i)<1$, the proof of \cite[Theorem~1.15]{YGKB} supplies an
+explicit test $\Phi$ for the radii $r$ with all Fourier coefficients on
+$\{-1,0,1\}^k$, hence of degree at most $k$, and with $\widehat\Phi(n)\ge0$ whenever
+$n_1+\dots+n_k$ is even. The sign condition is what turns a certificate into a
+relation with odd coordinate sum, and for $r_i=1/(k+1)$, $k\ge9$, they obtain in this
+way such a relation, with coefficients in $\{-1,0,1\}$. They also show
+\cite[Theorem~1.19(a)]{YGKB} that no real trigonometric polynomial $\Psi$ with
+$\widehat\Psi(0)>0$, with $\widehat\Psi(n)\ge0$ whenever $n_1+\dots+n_k$ is even, and of
+degree less than $k$, can be nonpositive on all the hyperplanes $\{x_i=0\}$. So
+for radii with $\sum_i\tan^2(\pi r_i)<1$ the least degree of a test satisfying the sign
+condition is exactly $k$.
+Theorem~\ref{thm:main} shows that without it the least degree drops to order
+$k/\log k$; for $r_i\le c/k$ the upper bound $k$ of \cite{YGKB} for tests improves to
+$(1+o(1))\,k/\log k$. The price is that the resulting relations, of length at most
+$(1+o(1))\,k/\log k$ (and $(1/2+o(1))\,k/\log k$ in
+Corollary~\ref{cor:lrc}), need not be odd and need not have coefficients in
+$\{-1,0,1\}$. The two kinds of conclusion are therefore complementary.
+
+\paragraph{The choice of degree.}
+It is essential that degree is measured by $\lone n$. If one asks instead for the
+least $\max_i\abs{n_i}$, the problem is trivial: $\prod_{i=1}^k(1-\cos2\pi x_i)$ is a
+test for $r=0$ with $\max_i\abs{n_i}=1$, and it is the Riesz product used by Bedert
+\cite[Lemma~4.1]{Bedert} for dissociated sets of speeds. For
+$\sum_i\tan^2(\pi r_i)<1$, in particular for $r_i\le c/k$ and large $k$, the corrected
+product $\Phi$ of \cite{YGKB} is a test for the radii $r$ with the same property.
+It is the $\ell^1$-degree that is matched with the length $\lambda_1(v)$ of relations.
+
+\subsection{Outline of the proofs}
+
+In Section~\ref{sec:prelim} we show that $d^*(m,0)>d$ if and only if an explicit
+linear functional $\Lambda_m$ on polynomials of degree at most $d$ in $m-1$ variables is
+positive. This functional depends on a frequency only through the size $s$ of its support,
+and its moments are $(-1)^s/\binom{m-1}{s}$. Writing these as Beta integrals, we have
+\[
+ \Lambda_m(f)=m\int_0^\infty\Psi_f(t)(1+t)^{-m-1}\,dt,
+ \qquad \Psi_f(t)=\sum_n\widehat f(n)(-t)^{\abs{\supp n}} .
+\]
+The issue is to show that $\Psi_f(t)$ stays under control when $f\ge0$. For
+$t\le1/m$ it must remain comparable to $\int f$, and for larger $t$ its absolute value may not exceed
+$\int f$ times $e^{mt/8}$ up to $t=1$, and $e^{m/8}(4t)^d$ beyond.
+
+For small $t$, the quantity $\Psi_f(t)$ is the integral of $f$ against a product of densities
+$1-t(K_J(x_i)-1)$, where $K_J$ is a kernel of Fej\'er type. We split $K_J-1$ into dyadic
+frequency increments. Conditioning on which increment is active in each coordinate turns
+$f$ into a nonnegative function of random signs, in which a sign attached to scale $j$
+costs degree at least $j/2$. This is exactly the setting of
+Theorem~\ref{thm:signs}. It yields a bound for the logarithmic derivative, in a
+small box $\abs{z_j}\le\eta$, of a generating polynomial $\Gen_f(z)$ with one variable
+for each dyadic scale $j$, which satisfies $\Gen_f((-jt)_j)=\Psi_f(t)$. A complex-analytic
+continuation in all scales at once carries the resulting bound for $\Gen_f$ to
+$\Psi_f(t)$ for large $t$ (Section~\ref{sec:lower}).
+
+Theorem~\ref{thm:signs} is proved in Section~\ref{sec:signs}. We replace the sums $S_j$ by
+real variables with an explicit smooth density that has exactly the binomial moments, so that
+$F$ becomes a nonnegative polynomial $G$ on a box, and compare $G$ at $x$ and at the
+dilated point $(x_j\cos j\theta)_j$. For fixed $x$ this is an even trigonometric
+polynomial in $\theta$ of degree at most $\Delta$, whose logarithm can drop only by a controlled
+amount. A single angle $\theta$ serves all scales, and this is why the number of scales does
+not appear.
+
+Section~\ref{sec:upper} contains the harmonic taper, the proof of
+Theorem~\ref{thm:smm}, small examples, and the proof of
+Corollary~\ref{cor:lrc}. Section~\ref{sec:open} lists open problems.
+
+\section{Preliminaries and the reduction to positive cubature}\label{sec:prelim}
+
+\subsection{Notation}
+
+We write $[m]=\{1,\dots,m\}$. For a finite index set $\cS$, integrals over $\T^\cS$ are with respect to Haar probability measure, and
+$\widehat f(n)=\int_{\T^\cS}f(x)e(-n\cdot x)\,dx$ for $n\in\Z^\cS$; as usual $\T^m=\T^{[m]}$. The support of $n$ is
+$\supp n=\{i:n_i\ne0\}$; note that $\abs{\supp n}\le\lone{n}$. For an integer $d\ge0$ let
+$\Trig_d(\T^\cS)$ be the real vector space of real-valued trigonometric polynomials on $\T^\cS$ of
+degree at most $d$. The Fej\'er kernels are
+\begin{equation}\label{eq:fejer}
+ \Fej_j(x)=\frac1j\Bigl|\sum_{a=0}^{j-1}e(ax)\Bigr|^2
+ =\sum_{\abs{\ell}<j}\Bigl(1-\frac{\abs{\ell}}{j}\Bigr)e(\ell x)\ge0,
+ \qquad \Fej_j(x)\le\frac{1}{4j\dist{x}^2}\ \ (x\ne0),
+\end{equation}
+where the last bound follows from $\Fej_j(x)=\sin^2(\pi jx)/(j\sin^2\pi x)$ and
+$\abs{\sin\pi x}\ge2\dist{x}$. Falling factorials are written
+$(x)_{\underline a}=x(x-1)\cdots(x-a+1)$. The letters $C_0,C_1,\dots$ denote absolute
+constants whose values are fixed at their first occurrence.
+
+We record two trivial monotonicity properties. First, $d^*(m,r)\ge d^*(m,0)$ for all $r$. Second,
+$d^*(m,0)\le d^*(m+1,0)$, because integrating a test on $\T^{m+1}$ over its last variable gives a test on
+$\T^m$ of no larger degree.
+
+\subsection{The support functional}
+
+Let $m\ge2$. For $0\le s\le m-1$ put
+\begin{equation}\label{eq:gamma}
+ \gamma_s=\gamma_{m,s}=\frac{(-1)^s}{\binom{m-1}{s}} .
+\end{equation}
+For $0\le d\le m-1$ and $f\in\Trig_d(\T^{m-1})$ define
+\begin{equation}\label{eq:Lambda}
+ \Psi_f(t)=\sum_{n\in\Z^{m-1}}\widehat f(n)(-t)^{\abs{\supp n}},
+ \qquad
+ \Lambda_m(f)=\sum_{n\in\Z^{m-1}}\widehat f(n)\,\gamma_{\abs{\supp n}} .
+\end{equation}
+Both are real, since $\widehat f(-n)=\overline{\widehat f(n)}$ and
+$\supp(-n)=\supp n$. The polynomial $\Psi_f$ has degree at most $d$ in $t$, and $\Psi_f(0)=\int f$.
+
+\begin{lemma}[Beta moments]\label{lem:beta}
+For $0\le s\le m-1$,
+\[
+ \gamma_s=m\int_0^\infty(-t)^s(1+t)^{-m-1}\,dt .
+\]
+Consequently $\Lambda_m(f)=m\int_0^\infty\Psi_f(t)(1+t)^{-m-1}\,dt$ for
+$f\in\Trig_d(\T^{m-1})$ and $d\le m-1$. Moreover,
+\begin{equation}\label{eq:averaging}
+ (m-s)\gamma_s+s\gamma_{s-1}=0\qquad(1\le s\le m-1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Substituting $t=y/(1-y)$ gives
+\[
+ m\int_0^\infty t^s(1+t)^{-m-1}\,dt=m\int_0^1y^s(1-y)^{m-1-s}\,dy
+ =m\,\frac{s!\,(m-1-s)!}{m!}=\binom{m-1}{s}^{-1},
+\]
+where the Beta integral is evaluated by $s$ integrations by parts. The second assertion follows by linearity; the
+integrals converge since $\deg\Psi_f\le d<m$. Finally, both $(m-s)/\binom{m-1}{s}$ and $s/\binom{m-1}{s-1}$ are equal to
+$s!\,(m-s)!/(m-1)!$, which proves \eqref{eq:averaging}.
+\end{proof}
+
+Let $\Hyp=\Hyp_m=\bigcup_{i=1}^m\{x\in\T^m:x_i=0\}$.
+
+\begin{proposition}[reduction to positivity]\label{prop:criterion}
+Let $1\le d<m$. The following are equivalent.
+\begin{enumerate}
+\item[\textup{(a)}] $\Lambda_m(f)\ge0$ for every nonnegative $f\in\Trig_d(\T^{m-1})$.
+\item[\textup{(b)}] There is a Borel probability measure $\mu$ on $\T^m$ with $\mu(\Hyp)=1$ and
+$\int e(n\cdot x)\,d\mu=0$ for all $n\in\Z^m$ with $0<\lone{n}\le d$.
+\item[\textup{(c)}] $d^*(m,0)>d$.
+\end{enumerate}
+If they hold, then $d^*(m,r)>d$ for every $r\in[0,1/2)^m$, and $\mu$ can be chosen finitely
+supported.
+\end{proposition}
+
+\begin{proof}
+\emph{\textup{(a)}$\Rightarrow$\textup{(b)}.} We first represent $\Lambda_m$ by a measure. Let
+$\mathcal I=\{n\in\Z^{m-1}:0<\lone{n}\le d\}$ and let
+$\mathrm{ev}:\T^{m-1}\to\C^{\mathcal I}$ be given by $\mathrm{ev}(x)=(e(n\cdot x))_{n\in\mathcal I}$. The convex
+hull $\mathcal K$ of the compact set $\mathrm{ev}(\T^{m-1})$ in the finite-dimensional real vector space
+$\C^{\mathcal I}$ is compact. We claim that $\bar\gamma=(\gamma_{\abs{\supp n}})_{n\in\mathcal I}$ belongs to
+$\mathcal K$. Otherwise strict separation provides $a\in\C^{\mathcal I}$ and $a_0\in\R$ such that
+$f(x)=a_0+\operatorname{Re}\sum_{n\in\mathcal I}a_ne(n\cdot x)$ is nonnegative on $\T^{m-1}$ while
+$a_0+\operatorname{Re}\sum_na_n\gamma_{\abs{\supp n}}<0$. But $f\in\Trig_d(\T^{m-1})$, and since the numbers
+$\gamma_s$ are real and $\supp(-n)=\supp n$, the last expression equals $\Lambda_m(f)$. This contradicts
+(a). Hence $\bar\gamma\in\mathcal K$, and by Carath\'eodory's theorem there is a finitely supported probability
+measure $\mu'$ on $\T^{m-1}$ with
+\begin{equation}\label{eq:muprime}
+ \int e(n\cdot y)\,d\mu'(y)=\gamma_{\abs{\supp n}}\qquad(n\in\Z^{m-1},\ \lone{n}\le d).
+\end{equation}
+
+Let $y$ have law $\mu'$, let $i$ be uniform on $[m]$ and independent of $y$, and let $x\in\T^m$ be obtained from $y$ by
+inserting the entry $0$ at position $i$. Let $\mu$ be the law of $x$, so that $\mu(\Hyp)=1$. Let $n\in\Z^m$,
+$0<\lone{n}\le d$, and $s=\abs{\supp n}\in[1,d]$. If the inserted position $i$ lies outside $\supp n$, then deleting the
+$i$th entry of $n$ leaves a frequency with support size $s$, and if $i\in\supp n$, it leaves one with support size $s-1$. By \eqref{eq:muprime} and
+\eqref{eq:averaging},
+\[
+ \int e(n\cdot x)\,d\mu(x)=\frac{(m-s)\gamma_s+s\gamma_{s-1}}{m}=0 .
+\]
+
+\emph{\textup{(b)}$\Rightarrow$\textup{(c)}.} If $P$ is a real trigonometric polynomial of degree at
+most $d$ with $P\le0$ on $\Hyp$, then $\int_{\T^m}P=\int P\,d\mu\le0$. So no test of degree at most $d$ exists.
+The same argument applies to every $r$, because $\Hyp$ is contained in the union of the slabs
+$\{\dist{x_i}\le r_i\}$; this is the additional assertion of the proposition.
+
+\emph{\textup{(c)}$\Rightarrow$\textup{(b)}.} The convex hull of
+$\{(e(n\cdot x))_{0<\lone{n}\le d}:x\in\Hyp\}$ is compact since $\Hyp$ is. If it does not contain
+$0$, then by strict separation there are a real trigonometric polynomial $P_0$ of degree at most $d$ without
+constant term and a number $a_0>0$ with $P_0\le-a_0$ on $\Hyp$. Then $P_0+a_0$ is a test of
+degree at most $d$, a contradiction. So $0$ is in the convex hull, which is (b).
+
+\emph{\textup{(b)}$\Rightarrow$\textup{(a)}.} The conditions in (b) are invariant under permutations of
+coordinates, so we may average $\mu$ over all permutations and assume that it is symmetric. Let $x$ have law $\mu$ and, given $x$, choose
+$i$ uniformly from the nonempty set $\{l:x_l=0\}$. Let $y\in\T^{m-1}$ be $x$ with its $i$th entry
+deleted. The joint law of $(x,i)$ is invariant under simultaneous permutation, hence $i$ is uniform on
+$[m]$, and the conditional law $\mu'$ of $y$ given $i$ is exchangeable and does not depend on $i$. Put
+$\Lambda'(n)=\int e(n\cdot y)\,d\mu'(y)$ for $n\in\Z^{m-1}$. We show by induction on $s=\abs{\supp n}$ that
+$\Lambda'(n)=\gamma_s$ whenever $\lone{n}\le d$. This is clear for $s=0$. Let $s\ge1$, and let $\tilde n\in\Z^m$ be
+$n$ with an entry $0$ appended. Since $x_i=0$, the character $e(\tilde n\cdot x)$ equals $e(n'\cdot y)$, where
+$n'$ is $\tilde n$ with its $i$th entry deleted. For the $m-s$ positions $i\notin\supp\tilde n$ the vector $n'$ is a rearrangement of $n$, so
+$\Lambda'(n')=\Lambda'(n)$ by exchangeability. For the other $s$ positions $n'$ has support size $s-1$
+and $\lone{n'}\le d$, so $\Lambda'(n')=\gamma_{s-1}$ by induction. Averaging over $i$ and using (b),
+\[
+ 0=\int e(\tilde n\cdot x)\,d\mu=\frac{(m-s)\Lambda'(n)+s\gamma_{s-1}}{m},
+\]
+and \eqref{eq:averaging} gives $\Lambda'(n)=\gamma_s$. Therefore $\Lambda_m(f)=\int f\,d\mu'\ge0$ for
+every nonnegative $f\in\Trig_d(\T^{m-1})$.
+\end{proof}
+
+\subsection{An elementary cubature formula}
+
+As a warm-up we show by an explicit formula that $d^*(m,r)$ is at least of order $\sqrt m$. This is not used in
+the proof of the main theorems.
+
+\begin{proposition}\label{prop:grid}
+Let $d\ge1$ and $m\ge d+1$ be integers with $m(m-1)\ge d^3(d+1)$. Then
+\[
+ w_j=\frac{1}{(d+1)^m}\Bigl[\binom mjd^{\,m-j}-(-1)^j\binom{d+1}{j}d^{\,m}\Bigr]
+ \qquad(0\le j\le m)
+\]
+are nonnegative numbers with $w_0=0$ and $\sum_jw_j=1$. Choose $j$ with probability $w_j$, choose the set
+of zero coordinates of $x\in\T^m$ uniformly among the $j$-element subsets of $[m]$, and choose the other
+coordinates independently and uniformly from $\{\frac1{d+1},\dots,\frac d{d+1}\}$. The law of $x$ has property
+\textup{(b)} of Proposition~\ref{prop:criterion}. In particular, $d^*(m,r)\ge d+1$ for all $r$.
+\end{proposition}
+
+\begin{proof}
+Clearly $w_0=0$, and $w_j\ge0$ if $j$ is odd or $j>d+1$. Let $j$ be even with $2\le j\le d+1$. We need
+$\binom mj\ge d^{\,j}\binom{d+1}{j}$, that is, $\prod_{a=0}^{j-1}\frac{m-a}{d+1-a}\ge d^{\,j}$. The factors
+are nondecreasing in $a$ since $m\ge d+1$. The product of the first two is $m(m-1)/((d+1)d)\ge d^2$ by
+hypothesis. Hence the second factor, and then every later one, is at least $d$, and the inequality follows.
+
+The numbers $\binom mjd^{\,m-j}/(d+1)^m$ are the binomial probabilities of the number of zero coordinates of a
+uniformly random point $x^\circ$ of the grid $\{0,\frac1{d+1},\dots,\frac d{d+1}\}^m$. Since
+$\sum_{j}(-1)^j\binom{d+1}{j}\mathfrak q(j)=0$ for every polynomial $\mathfrak q$ of degree at most $d$, we have
+$\sum_jw_j\mathfrak q(j)=\E\,\mathfrak q(\#\{i:x^\circ_i=0\})$ for such $\mathfrak q$; $\mathfrak q=1$ gives $\sum_jw_j=1$. For disjoint
+$I_0,I_1\subset[m]$ with $\abs{I_0}+\abs{I_1}\le d$, the conditional probability, given that there are $j$ zero coordinates,
+that all coordinates in $I_0$ and none in $I_1$ are zero equals
+\[
+ \frac{(j)_{\underline{\abs{I_0}}}\,(m-j)_{\underline{\abs{I_1}}}}{(m)_{\underline{\abs{I_0}+\abs{I_1}}}}
+\]
+for both laws. This is a polynomial in $j$ of degree at most $d$. Consequently any $d$
+coordinates of $x$ have the same joint law as those of $x^\circ$. If $0<\lone{n}\le d$, then $e(n\cdot x)$ involves at most $d$ coordinates, and
+$\E e(n\cdot x)=\prod_i\E e(n_ix_i^\circ)=0$, because $\abs{n_i}<d+1$ for all $i$ and some $n_i\ne0$.
+\end{proof}
+
+\section{The weighted sign inequality}\label{sec:signs}
+
+This section proves Theorem~\ref{thm:signs}. We write $d\nu(\theta)=d\theta/(2\pi)$ on $[-\pi,\pi]$.
+
+\subsection{Two facts on the circle}
+
+\begin{lemma}[logarithmic drop]\label{lem:drop}
+Let $\Delta\ge0$ be an integer and let $\varrho(\theta)=\sum_{\abs{\ell}\le\Delta}c_\ell e^{i\ell\theta}$ be an even,
+strictly positive trigonometric polynomial. Then
+\[
+ \int_{-\pi}^{\pi}\frac{\log\varrho(0)-\log\varrho(\theta)}{1-\cos\theta}\,d\nu(\theta)\le\Delta .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\log\varrho$ is smooth and even, $\abs{\log\varrho(0)-\log\varrho(\theta)}\le C_\varrho\theta^2$ on
+$[-\pi,\pi]$, and the integral converges absolutely. Let $\Pi(z)=\sum_{\abs{\ell}\le\Delta}c_\ell z^{\ell+\Delta}$, a
+polynomial with $\Pi(e^{i\theta})=e^{i\Delta\theta}\varrho(\theta)$. It has no zeros on the unit circle, and
+$\Pi(1)=\varrho(0)>0$. Differentiating in $\theta$ at $0$ and using $\varrho'(0)=0$ we get $\Pi'(1)=\Delta\,\Pi(1)$. The coefficients
+$c_\ell$ are real because $\varrho$ is real and even, so $\Pi$ is real on the real axis.
+
+For $0<y<1$ let $\mathsf P_y(\theta)=(1-y^2)/(1-2y\cos\theta+y^2)$ be the Poisson kernel. We claim that
+\begin{equation}\label{eq:poisson}
+ \int\log\abs{\Pi(e^{i\theta})}\,\mathsf P_y(\theta)\,d\nu(\theta)\ge\log\abs{\Pi(y)} .
+\end{equation}
+It suffices to check this for constants, for which it is an equality, and for each factor $z-a$ of $\Pi$. If $\abs a>1$, then $\log\abs{z-a}$
+is harmonic near the closed unit disc, and equality holds. If $\abs a<1$, then
+$\abs{z-a}=\abs{1-\bar az}$ for $\abs z=1$, whereas $\abs{z-a}\le\abs{1-\bar az}$ for $\abs z<1$, and
+$\log\abs{1-\bar az}$ is harmonic near the closed disc; so the inequality holds.
+
+Subtracting \eqref{eq:poisson} from $\log\Pi(1)=\log\varrho(0)$ and dividing by $1-y$,
+\begin{equation}\label{eq:poisson2}
+ \int\bigl(\log\varrho(0)-\log\varrho(\theta)\bigr)\frac{1+y}{1-2y\cos\theta+y^2}\,d\nu(\theta)
+ \le\frac{\log\Pi(1)-\log\abs{\Pi(y)}}{1-y} .
+\end{equation}
+As $y\uparrow1$ the right-hand side tends to $\Pi'(1)/\Pi(1)=\Delta$. On the left, $1-2y\cos\theta+y^2\ge
+2y(1-\cos\theta)$, so for $y\ge1/3$ the kernel is at most $2/(1-\cos\theta)$. Since the other factor is
+$O(\theta^2)$, dominated convergence applies, and the kernel tends to $1/(1-\cos\theta)$.
+\end{proof}
+
+\begin{lemma}\label{lem:integrals}
+For every integer $j\ge1$,
+\[
+ \int\frac{\sin^2(j\theta)}{1-\cos\theta}\,d\nu(\theta)=j
+ \qquad\text{and}\qquad
+ \int\frac{-\log\abs{\cos(j\theta)}}{1-\cos\theta}\,d\nu(\theta)=j .
+\]
+\end{lemma}
+
+\begin{proof}
+For the first identity,
+\[
+ \frac{\sin^2(j\theta)}{1-\cos\theta}=\frac12\cdot\frac{1-\cos(2j\theta)}{1-\cos\theta}
+ =\frac12\Bigl|\sum_{a=0}^{2j-1}e^{ia\theta}\Bigr|^2,
+\]
+and the mean of the right-hand side is $\frac12\cdot2j=j$.
+
+For the second identity let $0<a<1$ and $\Pi_a(z)=(1+az^{2j})/(1+a)$. This polynomial has no zeros in the closed unit disc, so
+$\log\abs{\Pi_a}$ is harmonic there and \eqref{eq:poisson} is an equality for $\Pi_a$. Also
+\begin{equation}\label{eq:Pia}
+ \abs{\Pi_a(e^{i\theta})}^2=1-\frac{2a}{(1+a)^2}\bigl(1-\cos(2j\theta)\bigr),
+\end{equation}
+so $\log\abs{\Pi_a(e^{i\theta})}$ is smooth, even and vanishes at $\theta=0$. The limiting argument from the
+previous proof gives
+\[
+ \int\frac{-\log\abs{\Pi_a(e^{i\theta})}}{1-\cos\theta}\,d\nu(\theta)=\frac{\Pi_a'(1)}{\Pi_a(1)}=\frac{2ja}{1+a} .
+\]
+Let $a\uparrow1$. As $2a/(1+a)^2$ increases to $1/2$, \eqref{eq:Pia} shows that $-\log\abs{\Pi_a(e^{i\theta})}\ge0$ increases to
+$-\frac12\log\bigl(\frac12(1+\cos2j\theta)\bigr)=-\log\abs{\cos j\theta}$. The claim follows by monotone convergence.
+\end{proof}
+
+\subsection{Simultaneous dilation}
+
+Let $\mathcal J$ be a finite set of positive integers. The \emph{weighted degree} of a polynomial in real
+variables $(x_j)_{j\in\mathcal J}$ is the maximum of $\sum_jj\ell_j$ over its monomials
+$\prod_jx_j^{\ell_j}$ with nonzero coefficient.
+
+\begin{proposition}\label{prop:dilation}
+Let $N_j\ge1$ $(j\in\mathcal J)$ be real numbers and $\mathbb B=\prod_{j\in\mathcal J}[-N_j/2,N_j/2]$. Let
+$\beta_j$ be positive continuous functions on $[-N_j/2,N_j/2]$ with
+\begin{equation}\label{eq:logdrop}
+ \log\beta_j(yx)-\log\beta_j(x)\ge\frac{(1-y^2)x^2}{2N_j}
+ \qquad(\abs x\le N_j/2,\ \abs y\le1).
+\end{equation}
+Let $G$ be a real polynomial of weighted degree at most $\Delta$ that is nonnegative on $\mathbb B$ and not identically zero, and
+let $\beta(x)=\prod_j\beta_j(x_j)$. Then
+\[
+ \int_{\mathbb B}G\beta\sum_{j\in\mathcal J}\frac{jx_j^2}{2N_j}\,dx
+ \le\Bigl(\Delta+\sum_{j\in\mathcal J}j\Bigr)\int_{\mathbb B}G\beta\,dx .
+\]
+\end{proposition}
+
+\begin{proof}
+Both sides are continuous under replacing $G$ by $G+\varrho_0$ and letting $\varrho_0\downarrow0$, and the weighted degree does not
+increase. So we may assume that $G$ is strictly positive on $\mathbb B$. Let $\psi=G\beta/\int_{\mathbb B}G\beta$, a
+continuous positive probability density on $\mathbb B$, and let $x$ have density $\psi$. For $\theta\in[-\pi,\pi]$ let
+$x^{(\theta)}=(x_j\cos(j\theta))_{j\in\mathcal J}$. The map $x\mapsto x^{(\theta)}$ sends $\mathbb B$ into itself.
+
+\emph{Upper bound for the drop of $G$.} For fixed $x\in\mathbb B$ the function $\theta\mapsto G(x^{(\theta)})$ is an even, strictly
+positive trigonometric polynomial. A monomial $\prod_jx_j^{\ell_j}$ contributes a multiple of
+$\prod_j\cos^{\ell_j}(j\theta)$, of degree at most $\sum_jj\ell_j$. So the degree is at most
+$\Delta$, and Lemma~\ref{lem:drop} yields
+\begin{equation}\label{eq:dropG}
+ \int\frac{\log G(x)-\log G(x^{(\theta)})}{1-\cos\theta}\,d\nu(\theta)\le\Delta\qquad(x\in\mathbb B).
+\end{equation}
+
+\emph{Lower bound for the expected drop of $G$.} Fix $\theta$ with $\cos(j\theta)\ne0$ for all $j\in\mathcal J$; this excludes finitely many $\theta$.
+By Jensen's inequality and the change of variables $x'=x^{(\theta)}$,
+\[
+ \E\log\frac{\psi(x^{(\theta)})}{\psi(x)}\le\log\int_{\mathbb B}\psi(x^{(\theta)})\,dx
+ =\log\Bigl(\prod_j\frac1{\abs{\cos j\theta}}\int_{\mathbb B^{(\theta)}}\psi(x')\,dx'\Bigr)
+ \le-\sum_j\log\abs{\cos j\theta} ,
+\]
+where $\mathbb B^{(\theta)}\subset\mathbb B$ is the image of $\mathbb B$. On the other hand, by \eqref{eq:logdrop} with $y=\cos(j\theta)$,
+\[
+ \log\frac{\psi(x^{(\theta)})}{\psi(x)}\ge\log G(x^{(\theta)})-\log G(x)+\sum_j\frac{x_j^2\sin^2(j\theta)}{2N_j} .
+\]
+Taking expectations and combining the two displays, we get
+\begin{equation}\label{eq:dropG2}
+ \E\bigl[\log G(x)-\log G(x^{(\theta)})\bigr]\ge\sum_j\frac{\E x_j^2}{2N_j}\sin^2(j\theta)+\sum_j\log\abs{\cos j\theta} .
+\end{equation}
+
+\emph{Conclusion.} The function $(x,\theta)\mapsto\log G(x^{(\theta)})$ is smooth on the compact set
+$\mathbb B\times[-\pi,\pi]$ and even in $\theta$. Hence $\abs{\log G(x)-\log G(x^{(\theta)})}\le C_G\theta^2$ uniformly in $x$, while
+$1-\cos\theta\ge2\theta^2/\pi^2$. We may therefore divide \eqref{eq:dropG2} by $1-\cos\theta$, integrate against $\nu$,
+and interchange expectation and integration by Fubini's theorem. By \eqref{eq:dropG} and
+Lemma~\ref{lem:integrals},
+\[
+ \Delta\ge\sum_jj\,\frac{\E x_j^2}{2N_j}-\sum_jj ,
+\]
+which is the assertion.
+\end{proof}
+
+\subsection{A continuous binomial density}
+
+For integers $N\ge0$ and real $x$ let
+\begin{equation}\label{eq:bN}
+ b_N(x)=\int_{-1/2}^{1/2}\cos^{2N}(\pi u)\,e(-ux)\,du .
+\end{equation}
+Let $X=X_N$ be half the sum of $2N$ independent fair signs, so that $X$ takes integer values in $[-N,N]$ and
+$\cos^{2N}(\pi u)=\E e(uX)$. In particular $b_N(x)=\Pr(X=x)$ for $x\in\Z$. The function $b_N$ is even and real.
+
+\begin{lemma}\label{lem:product}
+Let $N\ge1$. For all $x\in\R$,
+\[
+ \frac{b_N(x)}{b_N(0)}=\prod_{l=N+1}^\infty\Bigl(1-\frac{x^2}{l^2}\Bigr).
+\]
+In particular $b_N>0$ on $[-N/2,N/2]$, and $\beta_j=b_N$ satisfies \eqref{eq:logdrop} with $N_j=N$.
+\end{lemma}
+
+\begin{proof}
+Let $l\ge1$ and $\varphi(u)=\cos^{2l}(\pi u)$. Then
+$\varphi''(u)=2l\pi^2\bigl[(2l-1)\cos^{2l-2}(\pi u)-2l\cos^{2l}(\pi u)\bigr]$, and $\varphi(\pm\frac12)=\varphi'(\pm\frac12)=0$. Integrating by parts
+twice in \eqref{eq:bN},
+\[
+ -4\pi^2x^2b_l(x)=\int_{-1/2}^{1/2}\varphi''(u)e(-ux)\,du=2l(2l-1)\pi^2b_{l-1}(x)-4l^2\pi^2b_l(x),
+\]
+that is, $(l^2-x^2)b_l(x)=\frac12l(2l-1)b_{l-1}(x)$. We divide by the same identity at $x=0$. With
+$\bar b_l(x)=b_l(x)/b_l(0)$ this reads $\bar b_{l-1}(x)=(1-x^2/l^2)\bar b_l(x)$, hence
+\[
+ \bar b_N(x)=\bar b_{N'}(x)\prod_{l=N+1}^{N'}\Bigl(1-\frac{x^2}{l^2}\Bigr)\qquad(N'>N).
+\]
+As $N'\to\infty$, the probability measures $\cos^{2N'}(\pi u)\,du/b_{N'}(0)$ on $[-\frac12,\frac12]$ converge weakly to the
+point mass at $0$, so $\bar b_{N'}(x)\to1$ for fixed $x$. This proves the product formula, and positivity for $\abs x\le N/2$ is clear.
+
+Let $\abs x\le N/2$ and $\abs y\le1$. Since $-\log(1-y')$ has derivative in $y'$ at least $1$ on $[0,1)$,
+\[
+ \log\frac{b_N(yx)}{b_N(x)}=\sum_{l>N}\Bigl[\log\Bigl(1-\frac{y^2x^2}{l^2}\Bigr)-\log\Bigl(1-\frac{x^2}{l^2}\Bigr)\Bigr]
+ \ge(1-y^2)x^2\sum_{l>N}\frac1{l^2}\ge\frac{(1-y^2)x^2}{N+1},
+\]
+and $N+1\le2N$.
+\end{proof}
+
+\begin{lemma}\label{lem:moments}
+Let $N\ge1$ and let $\mathfrak q$ be a polynomial of degree at most $2N-2$. Then $b_N\mathfrak q$ is integrable on $\R$ and
+$\int_{\R}b_N(x)\mathfrak q(x)\,dx=\E\,\mathfrak q(X_N)$. Moreover, for every even integer $2\le s\le 2N-1$ and $x\ne0$,
+\begin{equation}\label{eq:decay}
+ \abs{b_N(x)}\le\frac{\E X_N^s}{\abs x^s}\le\Bigl(\frac{\sqrt{Ns}}{\abs x}\Bigr)^s .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\varphi(u)=\cos^{2N}(\pi u)$ for $\abs u\le\frac12$ and $\varphi(u)=0$ otherwise. Since $\cos(\pi u)$ has simple
+zeros at $\pm\frac12$, the function $\varphi$ is $2N-1$ times continuously differentiable on $\R$, and $\varphi^{(2N)}$ is bounded
+off $\{\pm\frac12\}$. Integrating by parts $2N$ times gives $b_N(x)=O_N(\abs x^{-2N})$, so $b_N\mathfrak q$ is
+integrable. As $b_N$ is the Fourier transform of $\varphi$, Fourier inversion gives $\varphi(u)=\int_{\R}b_N(x)e(ux)\,dx$. We may
+differentiate $a\le2N-2$ times under the integral sign at $u=0$. Since $\varphi(u)=\E e(uX_N)$ near $0$, this gives
+$(2\pi i)^a\int b_N(x)x^a\,dx=\varphi^{(a)}(0)=(2\pi i)^a\E X_N^a$, which is the first assertion.
+
+Integrating by parts $s\le2N-1$ times, and using $\abs{\varphi^{(s)}(u)}=\abs{\E(2\pi iX_N)^se(uX_N)}\le(2\pi)^s\E X_N^s$ for
+$\abs u<\frac12$, we get the first inequality in \eqref{eq:decay}. For the second, compare coefficients of power series with
+nonnegative coefficients. Since $(2a)!\ge2^aa!$, the coefficients of $\cosh(z/2)$ are at most those of
+$\exp(z^2/8)$. Hence the coefficients of $\E e^{zX_N}=\cosh^{2N}(z/2)$ are at most those of $\exp(Nz^2/4)$, and
+\[
+ \E X_N^s\le\frac{s!}{(s/2)!}\Bigl(\frac N4\Bigr)^{s/2}\le s^{s/2}\Bigl(\frac N4\Bigr)^{s/2}\le(Ns)^{s/2}.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[pattern polynomials]\label{lem:pattern}
+Let $h\ge1$, $0\le a\le h$, $S=2a-h$ and $N=1024h$, and put
+\begin{equation}\label{eq:pattern}
+ \Theta_{h,a}(x)=\frac{2^h\,(N+x)_{\underline{a}}\,(N-x)_{\underline{h-a}}}{(2N)_{\underline{h}}} .
+\end{equation}
+\begin{enumerate}
+\item[\textup{(i)}] Let $\sigma_1,\dots,\sigma_{2N}$ be independent fair signs with half-sum $X$. For
+every pattern $\mathbf s\in\{\pm1\}^h$ with exactly $a$ entries $+1$ and every integer $x\in[-N,N]$,
+\[
+ \Pr\bigl((\sigma_1,\dots,\sigma_h)=\mathbf s\mid X=x\bigr)=2^{-h}\Theta_{h,a}(x).
+\]
+\item[\textup{(ii)}] $\Theta_{h,a}>0$ on $[-N/2,N/2]$.
+\item[\textup{(iii)}] $\displaystyle\int_{\abs x>N/2}\abs{b_N(x)\Theta_{h,a}(x)}(1+x^2)\,dx\le2^{-25h}$.
+\item[\textup{(iv)}] $\displaystyle\Bigl|\int_{-N/2}^{N/2}b_N\Theta_{h,a}\,dx-1\Bigr|\le2^{-25h}$ and
+$\displaystyle\int_{-N/2}^{N/2}x^2b_N\Theta_{h,a}\,dx\ge\frac{S^2}{4}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Given $X=x$, exactly $N+x$ of the $2N$ signs are $+1$, and their positions are uniformly distributed. Sampling
+without replacement gives the probability $(N+x)_{\underline a}(N-x)_{\underline{h-a}}/(2N)_{\underline h}$.
+
+(ii) For $\abs x\le N/2$ each factor in the numerator is at least $N/2-h+1>0$.
+
+(iii) Take $s=N/16=64h$ in \eqref{eq:decay}, which is even and at most $2N-1$. Then $\sqrt{Ns}=N/4$. For $\abs x\ge N/2$ put
+$u=2\abs x/N\ge1$; then $\abs{b_N(x)}\le(2u)^{-64h}$. Every factor in the numerator of \eqref{eq:pattern} is
+at most $N+\abs x+h$ in absolute value, and every factor of the denominator is at least $2N-h$. So
+\[
+ \abs{\Theta_{h,a}(x)}\le\Bigl(\frac{2(N+uN/2+h)}{2N-h}\Bigr)^h
+ \le\Bigl(\frac{2\,(\frac32+\frac1{1024})\,u}{2-\frac1{1024}}\Bigr)^h\le(3u)^h .
+\]
+Also $1+x^2\le(1+N^2)u^2$, and integrating over both signs of $x$ gives a factor $N\,du$. The integral in (iii) is therefore at most
+\begin{align*}
+ N(1+N^2)\Bigl(\frac3{2^{64}}\Bigr)^h\int_1^\infty u^{2-63h}\,du
+ &\le\frac{2N^3}{63h-3}\cdot2^{-62h}\\
+ &\le\frac{2^{31}h^3}{60}\,2^{-62h}\le2^{26}\cdot2^{3h-3}\cdot2^{-62h}\le2^{-25h},
+\end{align*}
+where we used $h\le2^{h-1}$ in the third step, and $23-59h\le-25h$ in the last.
+
+(iv) The polynomials $\Theta_{h,a}$ and $x^2\Theta_{h,a}$ have degree at most $h+2\le2N-2$. By Lemma~\ref{lem:moments} and
+(i), with $\mathbf s$ a fixed pattern as in (i),
+\[
+ \int_{\R}b_N\Theta_{h,a}=\E\Theta_{h,a}(X)=2^h\,\Pr\bigl((\sigma_1,\dots,\sigma_h)=\mathbf s\bigr)=1 ,
+\]
+and in the same way
+\[
+ \int_{\R}x^2b_N\Theta_{h,a}=\E\bigl[X^2\mid(\sigma_1,\dots,\sigma_h)=\mathbf s\bigr]=\frac{S^2+(2N-h)}4 ,
+\]
+because given the pattern, $2X$ is $S$ plus a sum of $2N-h$ independent fair signs. Both claims
+now follow from (iii), as $(2N-h)/4>1\ge2^{-25h}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:signs}}
+
+If $F=0$ there is nothing to prove. We may take $\Delta$ to be a nonnegative integer.
+
+\emph{Step 1: small groups.} Let $\mathcal J_0$ be the set of $j\in\Dy_J$ with $1\le h_j<1+\log_2(J/j)$ and let
+$\mathcal J$ be the set of $j\in\Dy_J$ with $h_j\ge1+\log_2(J/j)$. Since $S_j^2/h_j\le h_j$,
+\begin{equation}\label{eq:smallgroups}
+ \sum_{j\in\mathcal J_0}\frac{jS_j^2}{h_j}\le\sum_{j\in\Dy_J}j\Bigl(1+\log_2\frac Jj\Bigr)
+ \le J\sum_{i=0}^\infty2^{-i}(1+i)=4J .
+\end{equation}
+Averaging $F$ over the signs of the groups in $\mathcal J_0$ keeps $F$ nonnegative, does not
+increase its weighted degree, and does not change $\E F$ or $\E[FS_j^2]$ for $j\in\mathcal J$. If $\mathcal J=\emptyset$ the theorem follows
+from \eqref{eq:smallgroups}. We now assume that $\mathcal J\ne\emptyset$ and that $F$ depends only on the signs of the
+groups in $\mathcal J$.
+
+\emph{Step 2: interpolation.} For $j\in\mathcal J$ let $N_j=1024h_j$, and let $a_j=(h_j+S_j)/2$ be the number of signs $+1$ in
+group $j$. For $x\in\R^{\mathcal J}$ define
+\begin{equation}\label{eq:G}
+ G(x)=\E\Bigl[F\prod_{j\in\mathcal J}\Theta_{h_j,a_j}(x_j)\Bigr].
+\end{equation}
+This is a polynomial in $x$, of degree at most $h_j$ in $x_j$. By Lemma~\ref{lem:pattern}(ii) it is nonnegative on
+$\mathbb B=\prod_{j\in\mathcal J}[-N_j/2,N_j/2]$. We claim that its weighted degree is at most $\Delta$.
+
+To see this, enlarge each group to $2N_j$ independent fair signs, of which the first $h_j$ are the original ones, and let $X_j$ be the
+half-sum of the enlarged group. By Lemma~\ref{lem:pattern}(i) and independence, $G(x)=\E[F\mid X_j=x_j\ (j\in\mathcal J)]$ for
+all integer points $x\in\prod_j[-N_j,N_j]$. Expand $F=\sum_I\widehat F(I)\prod_{(j,\iota)\in I}\sigma_{j,\iota}$ and
+let $I_j=\{\iota:(j,\iota)\in I\}$. Then at these integer points
+\[
+ G(x)=\sum_I\widehat F(I)\prod_{j\in\mathcal J}\E\Bigl[\prod_{\iota\in I_j}\sigma_{j,\iota}\Bigm|X_j=x_j\Bigr].
+\]
+Sampling without replacement, now for the $\abs{I_j}$ signs in $I_j$ only, gives
+\[
+ \E\Bigl[\prod_{\iota\in I_j}\sigma_{j,\iota}\Bigm|X_j=x_j\Bigr]
+ =\sum_{\mathbf s\in\{\pm1\}^{I_j}}\Bigl(\prod_{\iota\in I_j}s_\iota\Bigr)
+ \frac{(N_j+x_j)_{\underline{a(\mathbf s)}}\,(N_j-x_j)_{\underline{\abs{I_j}-a(\mathbf s)}}}{(2N_j)_{\underline{\abs{I_j}}}} ,
+\]
+where $a(\mathbf s)$ is the number of entries $+1$ of $\mathbf s$. This is a polynomial in $x_j$ of degree at most $\abs{I_j}$. So on the
+grid $\prod_j\{-N_j,\dots,N_j\}$ the polynomial $G$ coincides with a polynomial of weighted degree at most
+$\max\{\sum_jj\abs{I_j}:\widehat F(I)\ne0\}\le\Delta$. Both polynomials have degree at most $h_j<2N_j+1$
+in $x_j$, and the grid has $2N_j+1$ points in this direction. Hence they are identical, and the claim is proved.
+
+\emph{Step 3: comparison of integrals.} Let $b(x)=\prod_{j\in\mathcal J}b_{N_j}(x_j)$. For each sign configuration let
+$\mathfrak m_j$ and $\mathfrak m_j'$ be the integrals of $b_{N_j}\Theta_{h_j,a_j}$ and $x_j^2b_{N_j}\Theta_{h_j,a_j}$ over $[-N_j/2,N_j/2]$. By
+Lemma~\ref{lem:pattern}(iv), $\abs{\mathfrak m_j-1}\le2^{-25h_j}$ and $\mathfrak m_j'\ge S_j^2/4$. If $j=2^{-i}J\in\mathcal J$, then $h_j\ge1+i$, so
+\[
+ \sum_{j\in\mathcal J}2^{-25h_j}\le\sum_{i\ge0}2^{-25(1+i)}<\frac14 .
+\]
+Hence the product of the numbers $\mathfrak m_j$ over any subset of $\mathcal J$ lies in $[\frac34,e^{1/4}]\subset[\frac12,2]$. By
+\eqref{eq:G} and Fubini's theorem,
+\begin{equation}\label{eq:compare}
+ \frac12\E F\le\int_{\mathbb B}Gb\,dx\le2\,\E F,
+ \qquad
+ \int_{\mathbb B}x_j^2Gb\,dx=\E\Bigl[F\,\mathfrak m_j'\prod_{i\in\mathcal J\setminus\{j\}}\mathfrak m_i\Bigr]\ge\frac18\E[FS_j^2] .
+\end{equation}
+In particular $G\not\equiv0$.
+
+\emph{Step 4: conclusion.} By Lemma~\ref{lem:product} we may apply Proposition~\ref{prop:dilation} to $G$ and
+$\beta_j=b_{N_j}$. With \eqref{eq:compare} and $\sum_{j\in\mathcal J}j\le2J$,
+\[
+ \frac1{8\cdot2\cdot1024}\,\E\Bigl[F\sum_{j\in\mathcal J}\frac{jS_j^2}{h_j}\Bigr]
+ \le\int_{\mathbb B}Gb\sum_{j\in\mathcal J}\frac{jx_j^2}{2N_j}\,dx\le(\Delta+2J)\cdot2\,\E F .
+\]
+Together with \eqref{eq:smallgroups} this gives \eqref{eq:signs} with $C_0=2^{17}$. \qed
+
+\begin{remark}[sharpness]
+Both terms on the right of \eqref{eq:signs} are necessary. If all groups are nonempty and $F=1$, then
+$\Delta=0$ and the left-hand side is $\sum_{j\in\Dy_J}j=2J-1$. If $J=1$ and $F$ is the indicator of the event that all $h=h_1$ signs are
+$+1$, then $\Delta=h$ and the left-hand side is $h\,\E F$.
+\end{remark}
+
+\begin{remark}[one scale at a time]\label{rem:onescale}
+For a single group of $h$ signs and a nonnegative function $F$ of degree at most $\Delta'$, normalized by $\E F=1$, hypercontractivity
+\cite[Ch.~9--10]{ODonnell} gives $\E F\log F\le\log\E F^2\le2\Delta'\log3$. The entropy inequality then gives
+\[
+ \E\Bigl[F\,\frac{S^2}{4h}\Bigr]\le\E F\log F+\log\E\exp\Bigl(\frac{S^2}{4h}\Bigr)\le2\Delta'\log3+\log\sqrt2 .
+\]
+If $F$ has weighted degree at most $\Delta$, then its average over all
+groups except the $j$th has degree at most $\Delta/j$. Summing over $j$ yields only
+$\E[F\sum_jjS_j^2/h_j]\le C(\Delta(1+\log_2J)+J)\E F$.
+\end{remark}
+
+\section{The lower bound}\label{sec:lower}
+
+In this section we prove parts (i) and (iii) of Theorem~\ref{thm:main}. Throughout, $m\ge2$ and $1\le d<m$ are integers, $J$ is the least power of two with
+$J\ge d$, and
+\begin{equation}\label{eq:L}
+ L=1+\log_2J=\abs{\Dy_J} .
+\end{equation}
+Note that $J\le2d$.
+
+\subsection{Reproducing kernels and their dyadic increments}
+
+For $j\in\Dy_J$ put
+\begin{equation}\label{eq:K}
+ K_j=-2\Fej_j+5\Fej_{2j}-2\Fej_{4j},\qquad
+ g_1=K_1-1,\qquad g_j=\frac{K_j-K_{j/2}}j\quad(j\ge2).
+\end{equation}
+
+\begin{lemma}\label{lem:kernels}
+\begin{enumerate}
+\item[\textup{(i)}] $K_j$ is real and even, $\widehat K_j(\ell)=1$ for $\abs\ell\le j$, and $K_j(0)=0$.
+\item[\textup{(ii)}] $\sum_{j\in\Dy_J}jg_j=K_J-1$.
+\item[\textup{(iii)}] $\widehat g_j(\ell)=0$ for $\abs\ell<j/2$, and in particular $\int g_j=0$. Moreover
+$0<\int\abs{g_j}\le18/j$.
+\item[\textup{(iv)}] There is an absolute constant $C_1\ge1$ with
+$\sum_{j\in\Dy_J}\abs{g_j(x)}\le C_1$ for all $x\in\T$ and all $J$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By \eqref{eq:fejer}, for $\abs\ell\le j$,
+\[
+ \widehat K_j(\ell)=-2\Bigl(1-\frac{\abs\ell}j\Bigr)+5\Bigl(1-\frac{\abs\ell}{2j}\Bigr)-2\Bigl(1-\frac{\abs\ell}{4j}\Bigr)
+ =1+\frac{\abs\ell}j\Bigl(2-\frac52+\frac12\Bigr)=1,
+\]
+and $K_j(0)=-2j+10j-8j=0$.
+
+(ii) The sum telescopes.
+
+(iii) By (i), $\widehat K_j$ and $\widehat K_{j/2}$ are both equal to $1$ on $\abs\ell\le j/2$ if $j\ge2$, and
+$\widehat g_1(0)=0$. Since $\int\Fej_j=1$, we have $\int\abs{K_j}\le9$. So $\int\abs{g_j}\le18/j$ for $j\ge2$ and
+$\int\abs{g_1}\le10$. Finally $g_j\ne0$, because $\widehat g_1(1)=1$, and for $j\ge2$ the coefficient of
+$K_j$ at $4j-1$ is $-2/(4j)$, whereas $K_{j/2}$ has degree less than $2j$.
+
+(iv) At $x=0$ the sum is $\abs{g_1(0)}=1$. Let $x\ne0$. We claim that
+\begin{equation}\label{eq:Kbound}
+ \frac{\abs{K_j(x)}}j\le C\min\bigl((j\dist x)^2,(j\dist x)^{-2}\bigr)
+\end{equation}
+with an absolute constant $C$. The second bound follows from \eqref{eq:fejer}. For the first, $K_j$ is even with $K_j(0)=0$,
+and $\abs{\widehat K_j}\le9$ is supported on $\abs\ell<4j$, so $\abs{K_j''}\le4\pi^2\cdot9\sum_{\abs\ell<4j}\ell^2=O(j^3)$. Taylor's formula
+gives $\abs{K_j(x)}=O(j^3\dist x^2)$. Over dyadic $j$ the right-hand side of \eqref{eq:Kbound} is bounded by two geometric series, one for $j\dist x\le1$ and
+one for $j\dist x>1$, each with ratio $1/4$ and first term at most $C$. Hence $\sum_{j}\abs{K_j(x)}/j=O(1)$ uniformly in $x$ and $J$. Since
+$\abs{g_j}\le\abs{K_j}/j+\frac12\abs{K_{j/2}}/(j/2)$ for $j\ge2$ and $\abs{g_1}\le\abs{K_1}+1$, the claim follows.
+\end{proof}
+
+We fix once and for all the absolute constant
+\begin{equation}\label{eq:eta}
+ \eta=\frac1{4C_1}\le\frac14 .
+\end{equation}
+
+\subsection{The key estimate for product densities}
+
+Let $f\in\Trig_d(\T^{m-1})$ be nonnegative and not identically zero, and let $\rho_1,\dots,\rho_{m-1}$ be bounded measurable probability densities on
+$\T$ with $\rho_i\ge1/2$. Define
+\begin{equation}\label{eq:fi}
+ Z=\int_{\T^{m-1}}f(x)\prod_i\rho_i(x_i)\,dx,\qquad
+ f_i(x_i)=\int_{\T^{m-2}}f(x)\prod_{l\ne i}\rho_l(x_l)\,dx_l,\qquad
+ \mathcal M=\sum_{i=1}^{m-1}\max_{\T}f_i .
+\end{equation}
+Then $Z>0$, each $f_i$ is a nonnegative trigonometric polynomial in one variable of degree at most $d$, and
+\begin{equation}\label{eq:fimean}
+ \int_{\T}f_i\le2\int_{\T}f_i\rho_i=2Z .
+\end{equation}
+
+\begin{lemma}\label{lem:linear}
+There is an absolute constant $C_2$ such that for all $\bar x_i\in\T$ and all real $\alpha_{ij}$ with
+$\abs{\alpha_{ij}}\le1$ $(1\le i\le m-1,\ j\in\Dy_J)$,
+\begin{equation}\label{eq:linear}
+ \Bigl|\sum_{i=1}^{m-1}\sum_{j\in\Dy_J}j\,\alpha_{ij}\int_{\T}f_i(x)\,g_j(x-\bar x_i)\,dx\Bigr|
+ \le C_2\sqrt{d\,L\,Z\,\mathcal M} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $g_{ij}(x)=g_j(x-\bar x_i)$ and $\Lp1{g_j}=\int\abs{g_j}$. The left-hand side of \eqref{eq:linear} is a convex function of
+$(\alpha_{ij})$, so it is maximal at a vertex of the cube, and we may assume that $\alpha_{ij}\in\{-1,1\}$.
+
+\emph{Randomization.} By Lemma~\ref{lem:kernels}(iv), $\eta\sum_j\abs{g_{ij}}\le1/4$ pointwise. Hence the numbers
+$\mathfrak p_j=\eta\Lp1{g_j}$ satisfy $\sum_j\mathfrak p_j\le1/4$, and $\rho_i-\eta\sum_j\abs{g_{ij}}\ge1/4$. Independently for each $i\in[m-1]$ choose a
+\emph{type} $\tau_i\in\Dy_J\cup\{\varnothing\}$ with $\Pr(\tau_i=j)=\mathfrak p_j$ and $\Pr(\tau_i=\varnothing)=1-\sum_j\mathfrak p_j$, and independently choose a fair sign
+$\sigma_i$. Given $\tau_i$ and $\sigma_i$, use the density
+\[
+ \rho_i^{\tau_i,\sigma_i}=\frac{\abs{g_{ij}}+\sigma_ig_{ij}}{\Lp1{g_j}}\quad\text{if }\tau_i=j,\qquad
+ \rho_i^{\tau_i,\sigma_i}=\frac{\rho_i-\eta\sum_j\abs{g_{ij}}}{1-\sum_j\mathfrak p_j}\quad\text{if }\tau_i=\varnothing .
+\]
+These are probability densities since $\int g_{ij}=0$, and their average over $(\tau_i,\sigma_i)$ is $\rho_i$. Let
+\[
+ F(\tau,\sigma)=\int_{\T^{m-1}}f(x)\prod_i\rho_i^{\tau_i,\sigma_i}(x_i)\,dx\ge0 ,
+\]
+so that $\E F=Z$. Conditioning on $(\tau_i,\sigma_i)$ and averaging over all other choices we find, for $j\in\Dy_J$,
+\begin{align}
+ \E\bigl[F\,\sigma_i\,\one_{\tau_i=j}\bigr]&=\mathfrak p_j\cdot\frac12\sum_{s=\pm1}s\int f_i\,\frac{\abs{g_{ij}}+s\,g_{ij}}{\Lp1{g_j}}
+ =\eta\int f_ig_{ij},\label{eq:signed}\\
+ \E\bigl[F\,\one_{\tau_i=j}\bigr]&=\eta\int f_i\abs{g_{ij}}\le\eta\,\frac{18}j\max f_i .\label{eq:unsigned}
+\end{align}
+
+\emph{Weighted degree.} Fix the types $\tau$. We claim that $F(\tau,\cdot)$, as a function of the signs $\sigma_i$ with
+$\tau_i\ne\varnothing$, has weighted degree at most $2d$ if $\sigma_i$ is given the weight $\tau_i$. Indeed, expanding $f$ into characters,
+$F(\tau,\sigma)=\sum_{\lone{n}\le d}\widehat f(n)\prod_i\int\rho_i^{\tau_i,\sigma_i}(x)e(n_ix)\,dx$. If $\tau_i=j$, then the $i$th factor is an affine function of
+$\sigma_i$ whose linear coefficient is a unimodular multiple of $\widehat g_j(-n_i)/\Lp1{g_j}$. By Lemma~\ref{lem:kernels}(iii) it
+vanishes unless $\abs{n_i}\ge j/2$. So if the monomial $\prod_{i\in I}\sigma_i$ has a nonzero coefficient, then there is $n$ with $\lone{n}\le d$ and
+$\abs{n_i}\ge\tau_i/2$ for all $i\in I$, whence $\sum_{i\in I}\tau_i\le2d$.
+
+\emph{Conclusion.} For given types let $h_j=\#\{i:\tau_i=j\}$ and $S_j=\sum_{i:\tau_i=j}\alpha_{ij}\sigma_i$. By \eqref{eq:signed}, $\eta$ times the
+sum inside the absolute value in \eqref{eq:linear} equals $\E[F\sum_jjS_j]$. By the Cauchy--Schwarz inequality,
+\[
+ \Bigl(\sum_jjS_j\Bigr)^2\le\Bigl(\sum_{j:h_j>0}\frac{jS_j^2}{h_j}\Bigr)\Bigl(\sum_jjh_j\Bigr),
+\]
+and a second application of it, with respect to the weight $F\ge0$, gives
+\begin{equation}\label{eq:CS}
+ \Bigl(\E\Bigl[F\sum_jjS_j\Bigr]\Bigr)^2\le\E\Bigl[F\sum_{j:h_j>0}\frac{jS_j^2}{h_j}\Bigr]\cdot\E\Bigl[F\sum_jjh_j\Bigr].
+\end{equation}
+For fixed types, $\sigma_i'=\alpha_{i\tau_i}\sigma_i$ are again independent fair signs, and $F$ is a nonnegative function of them of weighted
+degree at most $2d$. By Theorem~\ref{thm:signs}, applied conditionally on the types, the first factor on the right of \eqref{eq:CS} is at most
+$C_0(2d+J)\E F\le4C_0\,d\,Z$. By \eqref{eq:unsigned} the second factor equals $\sum_{i,j}j\,\E[F\one_{\tau_i=j}]\le18\,\eta L\mathcal M$. This
+proves \eqref{eq:linear} with $C_2=(72C_0/\eta)^{1/2}$.
+\end{proof}
+
+\begin{lemma}\label{lem:linear2}
+Suppose that $dL\le m$. Then in the situation of Lemma~\ref{lem:linear},
+\[
+ \Bigl|\sum_{i=1}^{m-1}\sum_{j\in\Dy_J}j\,\alpha_{ij}\int_{\T}f_i(x)\,g_j(x-\bar x_i)\,dx\Bigr|\le C_3\,Z\sqrt{mdL},
+ \qquad C_3=C_2(4+C_2^2)^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+We first bound $\mathcal M$. Apply Lemma~\ref{lem:linear} with $\alpha_{ij}=1$ and with $\bar x_i$ a maximum point of $f_i$. By
+Lemma~\ref{lem:kernels}(i),(ii) and since $\deg f_i\le d\le J$,
+\[
+ \sum_{j}j\int f_i(x)g_j(x-\bar x_i)\,dx=\int f_i(x)\bigl(K_J(x-\bar x_i)-1\bigr)\,dx=\max f_i-\int f_i .
+\]
+Summing over $i$ and using \eqref{eq:fimean} and $dL\le m$,
+\[
+ \mathcal M\le2(m-1)Z+C_2\sqrt{dLZ\mathcal M}\le2mZ+C_2\sqrt{mZ\mathcal M}\le2mZ+\frac{C_2^2}2mZ+\frac12\mathcal M .
+\]
+Hence $\mathcal M\le(4+C_2^2)mZ$. Inserting this into \eqref{eq:linear}, for general $\alpha_{ij}$ and $\bar x_i$, proves the lemma.
+\end{proof}
+
+\subsection{The generating polynomial and its continuation}
+
+For $f$ as above and $z=(z_j)_{j\in\Dy_J}\in\C^{\Dy_J}$ let
+\begin{equation}\label{eq:gen}
+ \Gen_f(z)=\int_{\T^{m-1}}f(x)\prod_{i=1}^{m-1}\Bigl(1+\sum_{j\in\Dy_J}z_jg_j(x_i)\Bigr)dx .
+\end{equation}
+
+\begin{lemma}\label{lem:gen}
+\begin{enumerate}
+\item[\textup{(i)}] $\Gen_f$ is a polynomial of weighted degree at most $2d$, where $z_j$ has weight $j$, and $\Gen_f(0)=\int f>0$.
+\item[\textup{(ii)}] $\Gen_f\bigl((-jt)_{j\in\Dy_J}\bigr)=\Psi_f(t)$ for all $t\in\C$, with $\Psi_f$ as in \eqref{eq:Lambda}.
+\item[\textup{(iii)}] Suppose that $dL\le m$. If $t\ge0$ and $z\in\R^{\Dy_J}$ satisfies $\abs{z_j}\le\min(\eta,jt)$ for all $j\in\Dy_J$, then
+$\Gen_f(z)>0$ and
+\[
+ \Bigl|\log\frac{\Gen_f(z)}{\Gen_f(0)}\Bigr|\le C_3\,t\sqrt{mdL} .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Expanding the product, the coefficients of $\Gen_f$ are sums of integrals $\int f(x)\prod_{i\in I}g_{j_i}(x_i)\,dx$ with $I\subset[m-1]$, belonging to the
+monomials $\prod_{i\in I}z_{j_i}$. If such an integral does not vanish, then by Lemma~\ref{lem:kernels}(iii) there is a frequency $n$ with
+$\lone{n}\le d$ and $\abs{n_i}\ge j_i/2$ for $i\in I$. So $\sum_{i\in I}j_i\le2d$.
+
+(ii) By Lemma~\ref{lem:kernels}(ii), $1-t\sum_jjg_j=1-t(K_J-1)$. For $\abs\ell\le d\le J$ we have
+$\int e(\ell x)(1-t(K_J(x)-1))\,dx=-t$ if $\ell\ne0$, and the integral is $1$ if $\ell=0$. Expanding $f$ into characters gives the claim.
+
+(iii) If $t=0$ then $z=0$. Let $t>0$ and write $z_j=jt\alpha_j$ with $\abs{\alpha_j}\le1$. For $0\le y\le1$ put
+$\rho^{(y)}(x)=1+y\sum_jz_jg_j(x)$. Since $\abs{z_j}\le\eta$, we have $\rho^{(y)}\ge1-\eta C_1=3/4$, and
+$\int\rho^{(y)}=1$. So $\rho_i=\rho^{(y)}$ $(1\le i\le m-1)$ are admissible densities in \eqref{eq:fi}. Denote the resulting quantities by
+$Z^{(y)}=\Gen_f(yz)>0$ and $f_i^{(y)}$. Differentiating the product,
+\[
+ \frac{d}{dy}\Gen_f(yz)=\sum_{i=1}^{m-1}\int_{\T}f_i^{(y)}(x)\sum_jz_jg_j(x)\,dx
+ =t\sum_{i,j}j\,\alpha_j\int_{\T}f_i^{(y)}g_j .
+\]
+By Lemma~\ref{lem:linear2} with $\alpha_{ij}=\alpha_j$ and $\bar x_i=0$, this is at most $C_3\,t\sqrt{mdL}\,\Gen_f(yz)$ in absolute value. Integrating
+the logarithmic derivative over $y\in[0,1]$ proves (iii).
+\end{proof}
+
+The bound in (iii) is restricted to the small box $\abs{z_j}\le\eta$. To reach the point $z=(-jt)_j$ for larger $t$, we use the following elementary estimate.
+
+\begin{lemma}\label{lem:growth}
+Let $\Phi(\theta)=\sum_{\abs\ell\le\Delta}c_\ell e^{i\ell\theta}$ with $c_\ell\in\C$. Then
+$\abs{\Phi(iu)}\le e^{\Delta u}\max_{\theta\in\R}\abs{\Phi(\theta)}$ for every $u\ge0$.
+\end{lemma}
+
+\begin{proof}
+The polynomial $\Pi(w)=\sum_{\abs\ell\le\Delta}c_\ell w^{\ell+\Delta}$ satisfies $\abs{\Pi(e^{i\theta})}=\abs{\Phi(\theta)}$ for real $\theta$ and
+$\Phi(iu)=e^{\Delta u}\,\Pi(e^{-u})$. Apply the maximum principle in the unit disc.
+\end{proof}
+
+\begin{lemma}\label{lem:Psi}
+Suppose that $dL\le m$ and put $\kappa=\sqrt{mdL}$ and $C_4=C_3+2/\eta$. Then
+\begin{align}
+ \abs{\Psi_f(t)}&\le\Psi_f(0)\,e^{C_4\kappa t}&&(t\ge0),\label{eq:Psiup}\\
+ \Psi_f(t)&\ge\Psi_f(0)\,e^{-C_4\kappa t}&&(0\le t\le\eta/J),\label{eq:Psilow}\\
+ \abs{\Psi_f(t)}&\le(4t)^d\max_{0\le y\le1}\abs{\Psi_f(y)}&&(t\ge1).\label{eq:Psibig}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+\emph{Proof of \eqref{eq:Psiup}.} Let $t>0$ and $u=t/\eta$, and put $z_j=-jt/\cosh(ju)$ for $j\in\Dy_J$. Then $\abs{z_j}\le jt$. Since
+$\cosh(ju)\ge ju$, also $\abs{z_j}\le jt/(ju)=\eta$. Consider
+\[
+ \Phi(\theta)=\Gen_f\bigl((z_j\cos(j\theta))_{j\in\Dy_J}\bigr).
+\]
+By Lemma~\ref{lem:gen}(i) this is a trigonometric polynomial in $\theta$ of degree at most $2d$. For real $\theta$ we have
+$\abs{z_j\cos(j\theta)}\le\min(\eta,jt)$, so $\abs{\Phi(\theta)}\le\Gen_f(0)e^{C_3\kappa t}$ by Lemma~\ref{lem:gen}(iii). At $\theta=iu$ we have
+$z_j\cos(iju)=z_j\cosh(ju)=-jt$, so $\Phi(iu)=\Psi_f(t)$ by Lemma~\ref{lem:gen}(ii). Lemma~\ref{lem:growth} gives
+\[
+ \abs{\Psi_f(t)}\le e^{2du}\,\Gen_f(0)\,e^{C_3\kappa t}=\Psi_f(0)\exp\Bigl(\frac{2d}\eta\,t+C_3\kappa t\Bigr),
+\]
+and $d\le\kappa$ because $d\le m$ and $L\ge1$.
+
+\emph{Proof of \eqref{eq:Psilow}.} For $0\le t\le\eta/J$ the point $z=(-jt)_j$ itself satisfies $\abs{z_j}\le\min(\eta,jt)$. The claim is
+Lemma~\ref{lem:gen}(iii), since $C_3\le C_4$.
+
+\emph{Proof of \eqref{eq:Psibig}.} The function $\Phi(\theta)=\Psi_f((1+\cos\theta)/2)$ is a trigonometric polynomial of degree at most
+$\deg\Psi_f\le d$, and for real $\theta$ it is bounded by $\max_{[0,1]}\abs{\Psi_f}$. For $t\ge1$ choose $u\ge0$ with $\cosh u=2t-1$. Then
+$\Phi(iu)=\Psi_f(t)$, and $e^u\le2\cosh u\le4t$. Apply Lemma~\ref{lem:growth}.
+\end{proof}
+
+\subsection{Positivity of the support functional}
+
+\begin{proposition}\label{prop:positivity}
+There is an absolute constant $\delta\in(0,1/256]$ such that the following holds. If $m\ge2$, $d\ge1$ and $dL\le\delta m$, with $L$ as in \eqref{eq:L}, then
+\[
+ \Lambda_m(f)\ge\frac25\int_{\T^{m-1}}f\qquad\text{for every nonnegative }f\in\Trig_d(\T^{m-1}).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\delta=\min\{\eta/64,(8C_4)^{-2}\}$, which is at most $1/256$ by \eqref{eq:eta}. Note that $1\le dL\le\delta m$ implies $m\ge256$ and $d\le m/256$. We may assume that $f\ne0$ and,
+by homogeneity, that $\Psi_f(0)=\int f=1$. With $\kappa=\sqrt{mdL}\le\sqrt\delta\,m$ we have $C_4\kappa\le m/8$. So
+\eqref{eq:Psiup} and \eqref{eq:Psilow} give
+\begin{equation}\label{eq:m8}
+ \abs{\Psi_f(t)}\le e^{mt/8}\ \ (t\ge0),\qquad \Psi_f(t)\ge e^{-mt/8}\ \ (0\le t\le\eta/J).
+\end{equation}
+Moreover $J\le2d\le2\delta m\le\eta m/32$, that is, $\eta/J\ge32/m$. We split the integral
+$\Lambda_m(f)=\int_0^\infty\Psi_f(t)\,m(1+t)^{-m-1}dt$ of Lemma~\ref{lem:beta} into four parts.
+
+\emph{On $[0,1/m]$} the integrand is at least $e^{-1/8}m(1+t)^{-m-1}$. Since $(1+1/m)^m\ge2$, the contribution is at least
+$e^{-1/8}\bigl(1-(1+1/m)^{-m}\bigr)\ge\frac12e^{-1/8}>0.44$.
+
+\emph{On $[1/m,32/m]$} the integrand is nonnegative by \eqref{eq:m8}.
+
+\emph{On $[32/m,1]$} we use $\log(1+t)\ge t/2$ for $0\le t\le1$. The absolute contribution is at most
+\[
+ \int_{32/m}^\infty m\,e^{mt/8-mt/2}\,dt=\frac83\,e^{-12}<10^{-4}.
+\]
+
+\emph{On $[1,\infty)$} we have $\abs{\Psi_f(t)}\le e^{m/8}(4t)^d$ by \eqref{eq:Psibig} and \eqref{eq:m8}. Since $t\le1+t$, the absolute contribution is
+at most
+\[
+ e^{m/8}4^dm\int_1^\infty(1+t)^{d-m-1}dt=\frac{m}{m-d}\,e^{m/8}\,2^{3d-m}\le2\,e^{m/8}\,2^{-m/2}=2\,e^{-m(\frac12\log2-\frac18)}<10^{-4},
+\]
+because $3d\le m/2$ and $m\ge256$.
+
+Altogether $\Lambda_m(f)>0.44-2\cdot10^{-4}>2/5$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}(i) and (iii)}
+
+Let $\delta$ be as in Proposition~\ref{prop:positivity} and put $c_0=\delta/5$. Let $m\ge2$ and let $d$ be an integer with
+$1\le d\le c_0m/\log m$. Then $d<m$, and since $J<2d$ for $d\ge2$ and $J=1$ for $d=1$,
+\[
+ L=1+\log_2J\le2+\log_2d\le2+\log_2m\le5\log m .
+\]
+Here the last inequality holds at $m=2$, and $5\log m-\log_2m$ is increasing in $m$. So $dL\le\delta m$, and by Proposition~\ref{prop:positivity} condition (a) of
+Proposition~\ref{prop:criterion} is satisfied. Condition (b) is Theorem~\ref{thm:main}(iii), and $d^*(m,r)>d$ for every $r\in[0,1/2)^m$.
+
+To deduce (i), let $d=\lfloor c_0m/\log m\rfloor$. If $d\ge1$, then $d^*(m,r)\ge d+1>c_0m/\log m$. If $d=0$, then
+$c_0m/\log m<1\le d^*(m,r)$, because a constant polynomial cannot be a test. \qed
+
+\begin{remark}
+By Proposition~\ref{prop:positivity} the functional $\Lambda_m-\frac25\int$ is also nonnegative on nonnegative polynomials of degree at most $d$. By the
+separation argument in the proof of Proposition~\ref{prop:criterion}, the measure $\mu$ in Theorem~\ref{thm:main}(iii) can therefore be chosen so that it dominates
+$\frac25$ times the average of the Haar measures of the $m$ hyperplanes $\{x_i=0\}$.
+\end{remark}
+
+\section{The upper bound}\label{sec:upper}
+
+\subsection{The harmonic taper}\label{ss:taper}
+
+Let $B,D,M\ge1$ be integers, and let $r\in[0,1/2)^m$. Put
+\begin{equation}\label{eq:taper}
+\begin{gathered}
+ H_D=\sum_{j=1}^D\frac1j,\qquad p_j=\frac1{jH_D}\ \ (1\le j\le D),\qquad
+ \omega_0=1,\quad\omega_{\pm j}=-\frac{p_j}2\ \ (1\le j\le D),\\
+ \omega_\ell=0\ \ (\abs\ell>D),\qquad
+ \Omega=\sum_{\ell\in\Z}\omega_\ell^2=1+\frac12\sum_{j=1}^Dp_j^2,\qquad
+ \Gamma=B-\frac m{2H_D\Omega} .
+\end{gathered}
+\end{equation}
+Then $\sum_jp_j=1$ and hence $\sum_\ell\omega_\ell=0$. For $\cS \subset[m]$ and $y\in\R$ define, on $\T^\cS$,
+\begin{equation}\label{eq:TS}
+ T_{\cS,y}(x)=\sum_{n\in\Z^\cS}(y-\lone n)_+\,\omega_n\,e(n\cdot x),\qquad \omega_n:=\prod_{i\in \cS}\omega_{n_i},
+\end{equation}
+where $(\cdot)_+$ denotes the positive part, and let $T=T_{[m],B}$. These are real-valued trigonometric polynomials. Since
+$(B-\lone n)_+\ne0$ only for $\lone n\le B-1$, we have $\deg T_{\cS,y}\le B-1$ for all $y\le B$.
+
+Let $X=(X_1,\dots,X_m)$ have independent integer coordinates with $\Pr(X_i=\ell)=\omega_\ell^2/\Omega$, and let $X_\cS =(X_i)_{i\in \cS}$. Then
+\begin{equation}\label{eq:Xmoments}
+ \E\abs{X_i}=\frac1\Omega\sum_{j=1}^D2j\,\frac{p_j^2}4=\frac1{2H_D\Omega},\qquad
+ \E X_i^2=\frac1\Omega\sum_{j=1}^D2j^2\,\frac{p_j^2}4=\frac D{2H_D^2\Omega},
+\end{equation}
+and Parseval's identity reads
+\begin{equation}\label{eq:parseval}
+ \int_{\T^\cS}T_{\cS,y}^2=\Omega^{\abs \cS}\,\E\bigl(y-\lone{X_\cS}\bigr)_+^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:norms}
+\begin{enumerate}
+\item[\textup{(i)}] If $\Gamma>0$, then $\int_{\T^m}T^2\ge\Omega^m\Gamma^2$.
+\item[\textup{(ii)}] Let $i\in[m]$ and $\cS =[m]\setminus\{i\}$. For $0\le j\le D$ put $U_j=T_{\cS,B-j}$ and $V_j=U_0-U_j$. Then
+$\int U_j^2\le B^2\,\Omega^{m-1}$ and $\int V_j^2\le j^2\,\Omega^{m-1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The function $y\mapsto(y)_+^2$ is convex, so by \eqref{eq:parseval}, Jensen's inequality and \eqref{eq:Xmoments}, the integral is at least
+$\Omega^m(B-\E\lone X)_+^2=\Omega^m\Gamma^2$. (ii) follows from \eqref{eq:parseval} and its analogue for $V_j$, because
+$0\le(B-j-\lone n)_+\le B$ and $0\le(B-\lone n)_+-(B-j-\lone n)_+\le j$.
+\end{proof}
+
+\begin{lemma}[slab majorant]\label{lem:slab}
+With the notation of Lemma~\ref{lem:norms}\textup{(ii)}, let $\chi_{ij}=20j^2r_i^2$ and
+\begin{equation}\label{eq:Ri}
+ \slabcst_i=\sum_{j=1}^Dp_j(j+B\chi_{ij})=\frac{D+10Br_i^2D(D+1)}{H_D},\qquad
+ R_i=\slabcst_i\sum_{j=1}^Dp_j\Bigl(\frac{V_j^2}j+\frac{\chi_{ij}}BU_j^2\Bigr).
+\end{equation}
+Then $R_i$ is a nonnegative trigonometric polynomial of degree at most $2B-2$ which does not depend on $x_i$. Moreover,
+$T(x)^2\le R_i(x)$ whenever $\dist{x_i}\le r_i$, and $\int R_i\le\slabcst_i^2\,\Omega^{m-1}$.
+\end{lemma}
+
+\begin{proof}
+The first statement is clear, and the last one follows from Lemma~\ref{lem:norms}(ii). Sorting the terms of $T$ according to $n_i$ and using $\sum_jp_j=1$,
+\[
+ T=U_0-\sum_{j=1}^Dp_j\cos(2\pi jx_i)\,U_j=\sum_{j=1}^Dp_j\bigl(V_j+(1-\cos(2\pi jx_i))U_j\bigr).
+\]
+If $\dist{x_i}\le r_i$, then $0\le1-\cos(2\pi jx_i)\le2\pi^2j^2r_i^2\le\chi_{ij}$. Hence $\abs T\le\sum_jp_j\abs{V_j}+\sum_jp_j\chi_{ij}\abs{U_j}$. Writing
+$p_j\abs{V_j}=\sqrt{p_jj}\cdot\sqrt{p_j/j}\,\abs{V_j}$ and $p_j\chi_{ij}\abs{U_j}=\sqrt{p_j\chi_{ij}B}\cdot\sqrt{p_j\chi_{ij}/B}\,\abs{U_j}$,
+the Cauchy--Schwarz inequality gives $T^2\le R_i$.
+\end{proof}
+
+\begin{proposition}\label{prop:taper}
+Let $\slabmin_i=1-4(M^2-1)r_i^2$ and $W_M=\Fej_M/M$. Suppose that $\Gamma>0$, that $\slabmin_i>0$ for all $i$, and that
+\begin{equation}\label{eq:criterion}
+ \sum_{i=1}^m\frac{\slabcst_i^2}{M\slabmin_i}<\Omega\,\Gamma^2 .
+\end{equation}
+Then $P(x)=T(x)^2-\sum_{i=1}^mW_M(x_i)R_i(x)/\slabmin_i$ is, after division by $\int T^2$, a square-minus-majorant test for the radii $r$, of
+cost at most $2B+M-3$.
+\end{proposition}
+
+\begin{proof}
+The polynomial $W_M\ge0$ has degree $M-1$ and mean $1/M$. If $\dist{x_i}\le r_i$, then
+\[
+ W_M(x_i)=\frac1{M^2}\sum_{a,a'=0}^{M-1}\cos\bigl(2\pi(a-a')x_i\bigr)\ge1-\frac{20r_i^2}{M^2}\sum_{a,a'=0}^{M-1}(a-a')^2
+ =1-\frac{10}3(M^2-1)r_i^2\ge\slabmin_i .
+\]
+So $Q_i(x)=W_M(x_i)R_i(x)/\slabmin_i$ is nonnegative, has degree at most $(M-1)+(2B-2)$, and satisfies $Q_i\ge R_i\ge T^2$ on the slab
+$\{\dist{x_i}\le r_i\}$. Since $R_i$ does not depend on $x_i$, Lemmas~\ref{lem:norms} and \ref{lem:slab} give
+\[
+ \int P\ge\Omega^m\Gamma^2-\sum_{i=1}^m\frac{\slabcst_i^2\,\Omega^{m-1}}{M\slabmin_i}>0 .
+\]
+Finally $2\deg T\le2B-2$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:smm}(i),(iii) and Theorem~\ref{thm:main}(ii)}\label{ss:proofupper}
+
+\emph{The asymptotic bound.} Fix $c,\varepsilon>0$, let $r\in[0,c/m]^m$, and choose
+\[
+ D=M=\Bigl\lfloor\frac m{\log^2m}\Bigr\rfloor,\qquad B=\Bigl\lceil\Bigl(1+\frac\varepsilon2\Bigr)\frac m{2\log m}\Bigr\rceil .
+\]
+All asymptotic statements below are for $m\to\infty$, uniformly in $r$, for fixed $c$ and $\varepsilon$. We have $H_D=\log D+O(1)\sim\log m$ and
+$\Omega=1+O(H_D^{-2})$, so $m/(2H_D\Omega)\sim m/(2\log m)$ and
+\[
+ \Gamma=\Bigl(\frac\varepsilon4+o(1)\Bigr)\frac m{\log m} .
+\]
+Further, $\slabmin_i\ge1-4M^2c^2/m^2\to1$, and
+\[
+ \slabcst_i\le\frac{D+20Bc^2D^2/m^2}{H_D}=O\Bigl(\frac m{\log^3m}\Bigr),
+\]
+because $BD/m^2\to0$. Hence
+\[
+ \sum_{i=1}^m\frac{\slabcst_i^2}{M\slabmin_i}=O\Bigl(m\cdot\frac{m^2}{\log^6m}\cdot\frac{\log^2m}m\Bigr)=O\Bigl(\frac{m^2}{\log^4m}\Bigr)=o(\Gamma^2),
+\]
+and \eqref{eq:criterion} holds for large $m$. The cost is at most
+\[
+ 2B+M-3\le\Bigl(1+\frac\varepsilon2\Bigr)\frac m{\log m}+\frac m{\log^2m}\le(1+\varepsilon)\frac m{\log m}
+\]
+for large $m$. This proves Theorem~\ref{thm:smm}(i), and Theorem~\ref{thm:main}(ii) follows since $d^*\le\sqm$.
+
+\emph{The example with $m=226$.} Let $r_i=1/227$ for all $i$, and take $D=9$, $B=50$, $M=14$. Then
+\[
+ H_9=\frac{7129}{2520},\qquad\Omega=\frac{111423423}{101645282},\qquad
+ \slabcst_i=\frac{2520}{7129}\Bigl(9+\frac{45000}{51529}\Bigr),\qquad\slabmin_i=\frac{50749}{51529},
+\]
+so $\Gamma=50-113/(H_9\Omega)=13.5614\ldots$ and
+\[
+ \frac{226\,\slabcst_i^2}{14\,\slabmin_i}=199.6515\ldots<201.6050\ldots=\Omega\,\Gamma^2 .
+\]
+All quantities are rational, and the inequality was checked in exact arithmetic. By
+Proposition~\ref{prop:taper} there is a square-minus-majorant test of cost at most $2\cdot50+14-3=111\le113$. \qed
+
+\subsection{Optimality within the square-minus-majorant class}
+
+We now prove Theorem~\ref{thm:smm}(ii). Let $A,Q_1,\dots,Q_m$ be a square-minus-majorant test of cost at most $d$ for the radii $r$, and let
+$d_A=\deg A\le d/2$. We show that if $d_A\le m$, then
+\begin{equation}\label{eq:smmlower}
+ \sqrt{m-d_A}\le\sqrt{2d+1}+\sqrt{2H_{d_A}d_A},\qquad H_{d_A}=\sum_{j=1}^{d_A}\frac1j .
+\end{equation}
+
+\emph{Upper bound for the restrictions.} For $i\in[m]$ let $\bar Q_i(x_i)=\int Q_i\prod_{l\ne i}dx_l$. This is a nonnegative trigonometric polynomial of degree at most $d$ in
+one variable, so its Fourier coefficients are bounded by its mean and $\bar Q_i(0)\le(2d+1)\int Q_i$. Since $Q_i\ge\abs A^2$ on $\{x_i=0\}$ and $\sum_i\int Q_i<\int\abs A^2=1$ by \eqref{eq:smm},
+\begin{equation}\label{eq:restr}
+ \sum_{i=1}^m\bigl\|A|_{x_i=0}\bigr\|_{L^2(\T^{m-1})}^2\le\sum_{i=1}^m\bar Q_i(0)\le2d+1 .
+\end{equation}
+
+\emph{Lower bound for the restrictions.} Write $A|_{x_i=0}=Y_i'+Y_i''$, where $Y_i'$ collects the terms $\widehat A(n)e(n\cdot x)$ with $n_i=0$ and $Y_i''$ those with $n_i\ne0$. Since $\abs{\supp n}\le\lone n\le d_A$,
+Parseval's identity gives
+\[
+ \sum_{i=1}^m\Lp2{Y_i'}^2=\sum_n\abs{\widehat A(n)}^2\,(m-\abs{\supp n})\ge m-d_A .
+\]
+For $n'\in\Z^{[m]\setminus\{i\}}$ the coefficient of $Y_i''$ at $n'$ is $\sum_{\ell\ne0}\widehat A(n',\ell)$, where $\ell$ stands in position $i$. By the Cauchy--Schwarz inequality its square is at most
+$\bigl(\sum_{0<\abs\ell\le d_A}\abs\ell^{-1}\bigr)\sum_\ell\abs\ell\abs{\widehat A(n',\ell)}^2$. Hence
+\[
+ \sum_{i=1}^m\Lp2{Y_i''}^2\le2H_{d_A}\sum_{i=1}^m\sum_n\abs{n_i}\abs{\widehat A(n)}^2=2H_{d_A}\sum_n\lone n\abs{\widehat A(n)}^2\le2H_{d_A}d_A .
+\]
+The triangle inequality in $\bigoplus_{i=1}^mL^2(\T^{m-1})$ and \eqref{eq:restr} now give \eqref{eq:smmlower}.
+
+\emph{Conclusion.} Suppose that Theorem~\ref{thm:smm}(ii) fails for some $\varepsilon\in(0,1)$. Then there are arbitrarily large $m$ with tests of cost at most
+$d=\lfloor(1-\varepsilon)m/\log m\rfloor$. For these, $d_A\le d/2=o(m)$, the left-hand side of \eqref{eq:smmlower} is $(1-o(1))\sqrt m$, and
+$2d+1=o(m)$. Moreover $2H_{d_A}d_A\le(1+\log m)\,d\le(1-\varepsilon+o(1))\,m$. Dividing \eqref{eq:smmlower} by $\sqrt m$ and letting $m\to\infty$ along the sequence, we get
+$1\le\sqrt{1-\varepsilon}$, a contradiction. \qed
+
+\subsection{Small examples}
+
+\begin{proposition}\label{prop:small}
+\begin{enumerate}
+\item[\textup{(i)}] $d^*(2,0)=d^*(3,0)=2$.
+\item[\textup{(ii)}] $d^*(6,r)\ge4$ for every $r\in[0,1/2)^6$.
+\item[\textup{(iii)}] $d^*(6,0)=d^*(7,0)=4$.
+\item[\textup{(iv)}] $d^*(4,0),d^*(5,0)\in\{2,3\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Proposition~\ref{prop:grid} with $d=1$ gives $d^*(m,0)\ge2$ for all $m\ge2$, and
+$(1-\cos2\pi x_1)(1-\cos2\pi x_2)$ shows that $d^*(2,0)\le2$. For $m=3$ let $u_i=\cos2\pi x_i$ and
+\[
+ P=3-2\sum_{i=1}^3u_i-\sum_{i=1}^3u_i^2+2\sum_{1\le i<l\le3}u_iu_l .
+\]
+This has degree $2$ and mean $3-\frac32=\frac32$. If $u_1=1$, then $P=-u_2^2-u_3^2+2u_2u_3=-(u_2-u_3)^2\le0$, and by symmetry $P\le0$ on
+$\Hyp_3$.
+
+(ii) By Proposition~\ref{prop:criterion}, and by \eqref{eq:muprime} in its proof, it suffices to find a probability measure $\mu'$ on $\T^5$ with
+$\int e(n\cdot y)\,d\mu'=\gamma_{\abs{\supp n}}$ for $\lone n\le3$, where $\gamma_1=-\frac15$, $\gamma_2=\frac1{10}$, $\gamma_3=-\frac1{10}$ (here
+$m=6$). Choose a triple $(q_0,q_{1/2},q_\pm)$ to be $(0,1,4)$, $(0,4,1)$ or $(3,1,1)$ with probabilities $\frac23,\frac16,\frac16$. Take $q_0$ entries equal to $0$,
+$q_{1/2}$ entries equal to $\frac12$ and $q_\pm$ entries chosen independently and uniformly from $\{\frac14,-\frac14\}$, and arrange the five entries in uniformly random order to obtain $y$. For a frequency $\ell$, the average of
+$e(\ell y_i)$ given the class of $y_i$ is $1$, $(-1)^\ell$ or $\cos(\pi\ell/2)$, respectively. These values are $(1,-1,0)$ for $\ell\in\{\pm1,\pm3\}$ and
+$(1,1,-1)$ for $\ell=\pm2$. Given the triple, let
+\[
+ \Sigma_1=q_0-q_{1/2},\qquad\Sigma_2=q_0+q_{1/2}-q_\pm ,
+\]
+the sums of these values over the five entries for odd $\ell$ and for $\ell=\pm2$. Up to order and signs, the nonzero entries of $n$ with $\lone n\le3$ are $(1)$, $(3)$, $(2)$, $(1,1)$, $(1,2)$ and $(1,1,1)$. The sums of the products of the values over ordered tuples of distinct
+positions are, by Newton's identities,
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l|c|rrr|c|c}
+ type of $n$&sum over distinct positions&$(0,1,4)$&$(0,4,1)$&$(3,1,1)$&mean&normalized\\\hline
+ $(1),(3)$&$\Sigma_1$&$-1$&$-4$&$2$&$-1$&$-1/5$\\
+ $(2)$&$\Sigma_2$&$-3$&$3$&$3$&$-1$&$-1/5$\\
+ $(1,1)$&$\Sigma_1^2-(q_0+q_{1/2})$&$0$&$12$&$0$&$2$&$2/20$\\
+ $(1,2)$&$\Sigma_1\Sigma_2-\Sigma_1$&$4$&$-8$&$4$&$2$&$2/20$\\
+ $(1,1,1)$&$\Sigma_1^3-3\Sigma_1(q_0+q_{1/2})+2\Sigma_1$&$0$&$-24$&$-12$&$-6$&$-6/60$
+\end{tabular}
+\end{center}
+The last column is the mean divided by the number $5$, $20$ or $60$ of ordered tuples, that is, $\int e(n\cdot y)\,d\mu'$. The entries are as required.
+
+(iii), (iv) We use Proposition~\ref{prop:criterion}: if $1\le d<m$ and $\Lambda_m(f)<0$ for
+some nonnegative $f\in\Trig_d(\T^{m-1})$, then $d^*(m,0)\le d$. To evaluate $\Lambda_m(f)$, let
+$a_s$ be the sum of the coefficients $\widehat f(n)$ with $\abs{\supp n}=s$; then
+$\Lambda_m(f)=\sum_sa_s\gamma_{m,s}$, and $a_0=\int f$. Write $u_i=\cos2\pi x_i$.
+
+On $\T^6$ consider the square, of degree $4$,
+\[
+ f=(u_1-u_2)^2\bigl(1+4(u_1+u_2)-2(u_3+u_4+u_5+u_6)\bigr)^2 .
+\]
+Expanding in characters gives
+\[
+ (a_0,\dots,a_4)=(13,13,-58,128,-96),\qquad
+ (\gamma_{7,0},\dots,\gamma_{7,4})=\Bigl(1,-\frac16,\frac1{15},-\frac1{20},\frac1{15}\Bigr),
+\]
+so $\Lambda_7(f)=-\frac{35}6<0$. Hence $d^*(7,0)\le4$. With (ii) and the monotonicity
+$d^*(6,0)\le d^*(7,0)$ this proves (iii).
+
+On $\T^4$ consider the nonnegative polynomial, of degree $3$,
+\[
+ f=(1+u_1)\bigl(1-2u_1+u_2+u_3+u_4\bigr)^2 .
+\]
+Here $(a_0,\dots,a_3)=(\frac52,4,-\frac92,6)$ and
+$(\gamma_{5,0},\dots,\gamma_{5,3})=(1,-\frac14,\frac16,-\frac14)$, so $\Lambda_5(f)=-\frac34<0$.
+Hence $d^*(5,0)\le3$, and (iv) follows from (i) and
+$d^*(3,0)\le d^*(4,0)\le d^*(5,0)$.
+\end{proof}
+
+\subsection{Adding speeds without structure}\label{ss:extension}
+
+To obtain the constant $1/2$ in Corollary~\ref{cor:lrc} we apply the taper to a \emph{core} of slightly more than half of the speeds and treat the remaining ones
+by a union bound. The next theorem shows that this is possible without any arithmetic hypothesis on the remaining speeds.
+
+\begin{theorem}\label{thm:extension}
+For all $c,\varepsilon>0$ and $0<\varsigma<1/2$ there is $m_3(c,\varepsilon,\varsigma)>2c$ such that the following holds for all $m\ge m_3(c,\varepsilon,\varsigma)$. Let $v\in\Z_{>0}^m$ satisfy
+$\lambda_1(v)>(1+\varepsilon)m/\log m$, let $r\in[0,c/m]^m$ and $\phi\in\R^m$. Let $(u_a,r_a',\phi_a')$, $1\le a\le m'$, be $m'\le cm$ further triples, with positive integer speeds $u_a$, radii
+$r_a'\ge0$ satisfying $\sum_ar_a'\le\frac12-\varsigma$, and $\phi_a'\in\R$. Then there is $t\in\R$ with
+\[
+ \dist{v_it+\phi_i}>r_i\ \ (1\le i\le m)\qquad\text{and}\qquad\dist{u_at+\phi_a'}>r_a'\ \ (1\le a\le m').
+\]
+\end{theorem}
+
+The rest of this subsection contains the proof. Decreasing $\varepsilon$ weakens the hypothesis on $v$, so we may assume $\varepsilon\le1$. Choose $0<\vartheta<1$, depending only on $\varepsilon$, with
+$(1-\vartheta)^{-1}<1+\varepsilon/3$, and use the taper of Section~\ref{ss:taper} with
+\begin{equation}\label{eq:params}
+ D=\lfloor m^{1-\vartheta}\rfloor,\qquad B=\Bigl\lceil\Bigl(1+\frac{2\varepsilon}3\Bigr)\frac m{2\log m}\Bigr\rceil,\qquad M=\Bigl\lfloor\frac m{\log^2m}\Bigr\rfloor .
+\end{equation}
+Implied constants, and the rates in $o(\cdot)$ as $m\to\infty$, depend only on $c,\varepsilon,\varsigma$ (and $\vartheta$), and not on the speeds, radii or phases. We put
+$\mass=\int_{\T^m}T^2$, and for a function $\Xi$ on $\T^\cS$, $\cS \subset[m]$, we write $\Xi[t]=\Xi((v_it+\phi_i)_{i\in \cS})$ for its values along the core
+orbit.
+
+\begin{lemma}\label{lem:params}
+As $m\to\infty$ we have $H_D\sim(1-\vartheta)\log m$, $\Omega\to1$, $\Omega^m\Gamma^2\le\mass$ and $\slabmin_i\to1$ uniformly in $i$. For sufficiently large $m$,
+\[
+ B\le\frac m{\log m},\qquad\Gamma\ge\frac\varepsilon7\,B,\qquad\lambda_1(v)-2B\ge\frac\varepsilon4\,B,\qquad2B+M-3<\lambda_1(v),\qquad\slabcst_i=O(m^{-\vartheta}\Gamma).
+\]
+\end{lemma}
+
+\begin{proof}
+The first assertions are clear, $\Omega^m\Gamma^2\le\mass$ being Lemma~\ref{lem:norms}(i) once $\Gamma>0$. Since
+$\frac12(1+\frac{2\varepsilon}3)\le\frac56$, we have $B\le m/\log m$ for large $m$. As $1/(1-\vartheta)<1+\varepsilon/3$, also
+$m/(2H_D\Omega)\le(1+\frac\varepsilon3)m/(2\log m)$ for large $m$, so $\Gamma\ge\frac\varepsilon6\,m/\log m\ge\frac\varepsilon7B$. Next,
+$\lambda_1(v)-2B\ge\frac\varepsilon3\,m/\log m-2\ge\frac\varepsilon4B$, and $\lambda_1(v)-2B-M\ge\frac\varepsilon3\,m/\log m-2-m/\log^2m>0$ for large $m$. Finally
+$\slabcst_i\le(D+20Bc^2D^2/m^2)/H_D=O(D/H_D)=O(m^{1-\vartheta}/\log m)$.
+\end{proof}
+
+If $P$ is a trigonometric polynomial on $\T^\cS$ of degree less than $\lambda_1(v)$, then
+\begin{equation}\label{eq:orbit}
+ \int_0^1P[t]\,dt=\int_{\T^\cS}P ,
+\end{equation}
+since a nonzero $n\in\Z^\cS$ with $\lone n<\lambda_1(v)$, extended by zero, is not a relation of $v$. In particular $\int_0^1T[t]^2dt=\mass$, because $2\deg T\le 2B-2<\lambda_1(v)$. We will show that
+the part of this mass lying on times that violate one of the required inequalities is less than $\mass$.
+
+\begin{lemma}[core speeds]\label{lem:core}
+$\displaystyle\sum_{i=1}^m\int_{\{t\in[0,1]:\,\dist{v_it+\phi_i}\le r_i\}}T[t]^2\,dt=o(\mass)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:slab} and the proof of Proposition~\ref{prop:taper}, $T^2\le W_M(x_i)R_i/\slabmin_i$ on the $i$th slab, and the right-hand side is a nonnegative polynomial of degree at
+most $2B+M-3<\lambda_1(v)$. By \eqref{eq:orbit} the $i$th term is at most $\int W_M(x_i)R_i/\slabmin_i\le\slabcst_i^2\Omega^{m-1}/(M\slabmin_i)$. By
+Lemma~\ref{lem:params} the sum over $i$ is
+$O\bigl(m\cdot m^{-2\vartheta}\Gamma^2\Omega^m\cdot\log^2m/m\bigr)=O(m^{-2\vartheta}\log^2m)\,\mass$.
+\end{proof}
+
+We now turn to a single additional speed $u=u_a$. We first remove from the core a bounded number of coordinates that interact with $u$ through short relations. Let
+\begin{equation}\label{eq:s0}
+ s_0=\lceil20\log m\rceil .
+\end{equation}
+
+\begin{lemma}[few short completions]\label{lem:pivots}
+Let $s_1=\lfloor10/\vartheta\rfloor+1$ and let $m$ be sufficiently large. For every positive integer $u$ there is a set $\rem\subset[m]$ with $\abs\rem<s_1$ such that no $w\in\Z^m$ has all of the following
+properties: $w_i=0$ for $i\in\rem$; $\abs{w_i}\le2D$ for all $i$; $\abs{\supp w}\le s_0$; and $w\cdot v=qu$ for some integer $1\le q\le m^3$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal W$ be the set of all $w\in\Z^m$ with the last three properties. We claim that its linear span has dimension less than $s_1$. Suppose that
+$w^{(1)},\dots,w^{(s_1)}\in\mathcal W$ are linearly independent, with $w^{(l)}\cdot v=q_lu$, and let $s_2=\lfloor m^{\vartheta/2}\rfloor$. There are $(s_2+1)^{s_1}\ge m^{\vartheta s_1/2}>m^5$ tuples
+$y\in\{0,\dots,s_2\}^{s_1}$, whereas the integers $\sum_ly_lq_l$ lie in $[0,s_1s_2m^3]$ and so take at most $s_1s_2m^3+1<m^5$ values for large $m$. Hence there are
+$y\ne y'$ with $\sum_l(y_l-y_l')q_l=0$. The vector $w=\sum_l(y_l-y_l')w^{(l)}$ is nonzero by linear independence, satisfies $w\cdot v=0$, and
+\[
+ \lone w\le s_1s_2\cdot2Ds_0=O(m^{1-\vartheta/2}\log m)=o(m/\log m).
+\]
+For large $m$ this contradicts $\lambda_1(v)>m/\log m$.
+
+Write a basis of the span of $\mathcal W$ as the rows of a matrix, and let $\rem$ be a set of pivot columns. Then $\abs\rem<s_1$, and the only vector in the span that vanishes on $\rem$ is
+$0$. Since $w\cdot v=qu\ne0$ excludes $w=0$, the lemma follows.
+\end{proof}
+
+Fix $\rem=\rem(u)$ as in the lemma and let $\cS =[m]\setminus\rem$.
+
+\begin{lemma}[separated sets]\label{lem:separated}
+Let $a_0>0$ be fixed. For sufficiently large $m$ the following holds. If $E,E'\subset\Z^\cS$ satisfy $\lone{n-n'}\ge a_0B$ for all $n\in E$, $n'\in E'$, then
+$\min\{\Pr(X_\cS \in E),\Pr(X_\cS \in E')\}<m^{-24}$.
+\end{lemma}
+
+\begin{proof}
+We may assume that both sets are nonempty. Let $\mathfrak d(n)=\min_{n'\in E}\lone{n-n'}$ and $\mathfrak D=\mathfrak d(X_\cS)$. Then $\mathfrak d$ is $1$-Lipschitz for the $\ell^1$-norm, vanishes on $E$ and is at least $a_0B$ on $E'$. If
+$\E\mathfrak D\ge a_0B/2$, then $E\subset\{\mathfrak d\le\E\mathfrak D-a_0B/2\}$, and otherwise $E'\subset\{\mathfrak d\ge\E\mathfrak D+a_0B/2\}$. So it suffices to bound
+$\Pr(\pm(\mathfrak D-\E\mathfrak D)\ge a_0B/2)$.
+
+Reveal the coordinates of $X_\cS$ one by one and let $\mathfrak D_i$ be the corresponding martingale differences of $\mathfrak D$. Given the coordinates revealed before the $i$th one, the conditional expectation of $\mathfrak D$ is a
+$1$-Lipschitz function $\mathfrak e_i$ of the value of $X_i$, by independence. So $\mathfrak D_i=\mathfrak e_i(X_i)-\E\mathfrak e_i(X_i)$, where the expectation is over $X_i$ only. Since $\abs{X_i}\le D$, we have $\abs{\mathfrak D_i}\le2D$. The conditional
+variance of $\mathfrak D_i$ is at most $\E(\mathfrak e_i(X_i)-\mathfrak e_i(0))^2\le\E X_i^2=D/(2H_D^2\Omega)$ by \eqref{eq:Xmoments}. Let $\theta_0=\pm1/(2D)$. From $e^y\le1+y+y^2$ for $\abs y\le1$ we
+get that the conditional expectation of $e^{\theta_0\mathfrak D_i}$ is at most $\exp(\theta_0^2D/(2H_D^2\Omega))=\exp(1/(8DH_D^2\Omega))$. Multiplying these bounds and applying Markov's inequality,
+\[
+ \Pr\bigl(\pm(\mathfrak D-\E\mathfrak D)\ge a_0B/2\bigr)\le\exp\Bigl(-\frac{a_0B}{4D}+\frac m{8DH_D^2\Omega}\Bigr).
+\]
+Here $B/D$ is at least a positive constant times $m^\vartheta/\log m$, and $m/(DH_D^2)=O(m^\vartheta/\log^2m)$. So the right-hand side is smaller than $m^{-24}$ for large $m$.
+\end{proof}
+
+\begin{lemma}[orbit coefficients]\label{lem:orbitcoef}
+Let $\mathcal X=\{n\in\Z^\cS :\lone n\le B,\ \abs{n_i}\le D\text{ for all }i\in \cS \}$, let $\zeta_n\in\R$ $(n\in\mathcal X)$ satisfy $\abs{\zeta_n}\le\zeta_*$, and put
+$\Xi(x)=\sum_{n\in\mathcal X}\zeta_n\omega_ne(n\cdot x)$. For every integer $q$ with $1\le\abs q\le m^3$,
+\[
+ \Bigl|\int_0^1\abs{\Xi[t]}^2e(-qut)\,dt\Bigr|=O\bigl(m^{-12}\zeta_*^2\,\Omega^{\abs \cS}\bigr),
+\]
+where the implied constant is absolute if $m$ is sufficiently large.
+\end{lemma}
+
+\begin{proof}
+Replacing $q$ by $-q$ conjugates the integral, so let $q\ge1$. Let $v_\cS =(v_i)_{i\in \cS}$. The integral is bounded by
+$\zeta_*^2\sum\abs{\omega_n\omega_{n'}}$, where the sum extends over the set $\mathcal Y$ of pairs $(n,n')\in\mathcal X^2$ with $(n-n')\cdot v_\cS =qu$. If $(n,n')$ and $(n,n'')$ belong to $\mathcal Y$, then
+$(n'-n'')\cdot v_\cS =0$ and $\lone{n'-n''}\le2B<\lambda_1(v)$, so $n'=n''$. Similarly, $n'$ determines $n$. Recall also that $\omega_n^2=\Omega^{\abs \cS}\,\Pr(X_\cS =n)$.
+
+Partition $\mathcal Y$ into groups $\mathcal Y_w$ according to the difference $w=n-n'$, and let $E_w\subset\mathcal X$ be the set of first entries of the pairs in $\mathcal Y_w$. If $w\ne\tilde w$,
+$(n,n')\in\mathcal Y_w$ and $(\tilde n,\tilde n')\in\mathcal Y_{\tilde w}$, then $w-\tilde w$ is a nonzero relation of $v_\cS$, and
+\[
+ \lambda_1(v)\le\lone{w-\tilde w}\le\lone{n-\tilde n}+\lone{n'-\tilde n'}\le\lone{n-\tilde n}+2B .
+\]
+So any two of the sets $E_w$ have $\ell^1$-distance at least $\lambda_1(v)-2B\ge\frac\varepsilon4B$, by Lemma~\ref{lem:params}. We claim that after removing at most one group, the remaining sets $E_w$ satisfy
+\begin{equation}\label{eq:rest}
+ \sum_w\Pr(X_\cS \in E_w)\le3m^{-24}.
+\end{equation}
+Indeed, if some $E_w$ has probability at least $m^{-24}$, remove this group. The union of the others is separated from $E_w$, so its probability is less than $m^{-24}$ by Lemma~\ref{lem:separated}. If every
+$E_w$ has probability less than $m^{-24}$, add up the sets one by one until the probability of the union first reaches $m^{-24}$. (If this never happens, \eqref{eq:rest} holds.) At this moment it is less than $2m^{-24}$, and the union of the remaining
+sets has probability less than $m^{-24}$ by Lemma~\ref{lem:separated}.
+
+\emph{Contribution of the remaining groups.} Every $n$ occurs at most once as a first entry and every $n'$ at most once as a second entry. By the Cauchy--Schwarz inequality and \eqref{eq:rest}, these groups contribute
+at most
+\[
+ \Bigl(\sum_n\omega_n^2\Bigr)^{1/2}\Bigl(\sum_{n'}\omega_{n'}^2\Bigr)^{1/2}\le\Omega^{\abs \cS}(3m^{-24})^{1/2}
+\]
+to $\sum\abs{\omega_n\omega_{n'}}$, where $n$ runs over first and $n'$ over second entries.
+
+\emph{Contribution of the removed group.} Let its difference be $w\in\Z^\cS$, extended by $0$ to $\rem$. Then $\abs{w_i}\le2D$ and $w\cdot v=qu$, so $\abs{\supp w}>s_0$ by
+Lemma~\ref{lem:pivots}. Extending the summation to all $n\in\Z^\cS$, the contribution is at most $\prod_{i\in \cS}\bigl(\sum_{\ell\in\Z}\abs{\omega_\ell\omega_{\ell-w_i}}\bigr)$. The factors with $w_i=0$ are equal
+to $\Omega$. If $w_i\ne0$, the two terms in which one of the indices is $0$ contribute at most $2\cdot\frac{p_1}2=1/H_D$, and by Cauchy--Schwarz the others contribute at most
+$\sum_{\ell\ne0}\omega_\ell^2=\frac12\sum_jp_j^2\le1/H_D^2\le1/H_D$. As $\Omega\ge1$ and $H_D\to\infty$, for large $m$ the contribution is at most
+$\Omega^{\abs \cS}(2/H_D)^{s_0}\le\Omega^{\abs \cS}m^{-20\log(H_D/2)}\le\Omega^{\abs \cS}m^{-12}$.
+\end{proof}
+
+\begin{lemma}[mass near an additional slab]\label{lem:extra}
+Let $r'\in[0,1/2)$, $\phi'\in\R$ and $\mathcal E=\{t\in[0,1]:\dist{ut+\phi'}\le r'\}$. There is a number $\bar\Upsilon\le(2r'+2m^{-2})/(1-\frac1{2m})$, depending only on $m$ and $r'$, such that the following hold.
+\begin{enumerate}
+\item[\textup{(i)}] For $\Xi$ as in Lemma~\ref{lem:orbitcoef},
+$\displaystyle\int_{\mathcal E}\abs{\Xi[t]}^2dt\le\bar\Upsilon\Bigl(\int_{\T^\cS}\abs\Xi^2+O\bigl(m^{-9}\zeta_*^2\,\Omega^{\abs \cS}\bigr)\Bigr)$.
+\item[\textup{(ii)}] $\displaystyle\int_{\mathcal E}T[t]^2dt\le(1+o(1))\,\bar\Upsilon\mass$, uniformly in $u,r',\phi'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $\mathcal A=\{y\in\T:\dist y\le r'+m^{-2}\}$ and let $\Upsilon=(\one_{\mathcal A}*\Fej_{m^3})/(1-\frac1{2m})$. By \eqref{eq:fejer},
+\[
+ \int_{\dist y>m^{-2}}\Fej_{m^3}\le2\int_{m^{-2}}^\infty\frac{dy}{4m^3y^2}=\frac1{2m} .
+\]
+Hence $\Upsilon\ge1$ on $\{\dist y\le r'\}$, and $\Upsilon\ge0$ everywhere. The coefficients satisfy $\widehat\Upsilon(q)=0$ for $\abs q\ge m^3$ and
+$\abs{\widehat\Upsilon(q)}\le\widehat\Upsilon(0)=:\bar\Upsilon$, where $\bar\Upsilon=\abs{\mathcal A}/(1-\frac1{2m})$. Therefore
+\[
+ \int_{\mathcal E}\abs{\Xi[t]}^2dt\le\int_0^1\Upsilon(ut+\phi')\abs{\Xi[t]}^2dt\le\bar\Upsilon\int_0^1\abs{\Xi[t]}^2dt
+ +\bar\Upsilon\sum_{0<\abs q<m^3}\Bigl|\int_0^1\abs{\Xi[t]}^2e(qut)\,dt\Bigr| .
+\]
+The first integral on the right equals $\int_{\T^\cS}\abs\Xi^2$ by \eqref{eq:orbit}, as $2B<\lambda_1(v)$. Each of the fewer than $2m^3$ remaining integrals is $O(m^{-12}\zeta_*^2\Omega^{\abs \cS})$ by
+Lemma~\ref{lem:orbitcoef}.
+
+(ii) Let $\widetilde\omega(x)=\sum_\ell\omega_\ell e(\ell x)=1-\frac1{H_D}\sum_{j=1}^D\frac{\cos(2\pi jx)}j$. We claim that
+\begin{equation}\label{eq:symbol}
+ 0\le\widetilde\omega(x)\le1+\frac2{H_D}\qquad(x\in\T).
+\end{equation}
+The lower bound is clear, and so is the upper bound for $x=0$. For $x\ne0$ the terms with $j\le1/(4\dist x)$ in $\sum_j\cos(2\pi jx)/j$ are nonnegative. The sum of $\cos(2\pi jx)$ over any
+interval of integers $j$ has absolute value at most $1/\abs{\sin\pi x}\le1/(2\dist x)$. So by partial summation the terms with $j>1/(4\dist x)$ contribute at most $4\dist x\cdot\frac1{2\dist x}=2$ in absolute value. This proves
+\eqref{eq:symbol}.
+
+Sorting the terms of $T$ according to the components $l\in\Z^\rem$ of the frequencies on $\rem$,
+\[
+ T(x)=\sum_{l\in\Z^\rem}\omega_l\,e(l\cdot x_\rem)\,T_{\cS,B-\lone l}(x_\cS),\qquad
+ T^\flat(x):=T_{\cS,B}(x_\cS)\prod_{i\in\rem}\widetilde\omega(x_i)=\sum_{l\in\Z^\rem}\omega_l\,e(l\cdot x_\rem)\,T_{\cS,B}(x_\cS).
+\]
+Only $l$ with $\lone l\le\abs\rem D$ occur. For these, $T_{\cS,B-\lone l}-T_{\cS,B}$ is of the form considered in Lemma~\ref{lem:orbitcoef} with
+$\zeta_*=\abs\rem D\le s_1D=o(B)$. By (i), Parseval's identity (which gives $\int_{\T^\cS}\abs\Xi^2\le\zeta_*^2\Omega^{\abs \cS}$) and $\mass\ge\Omega^m\Gamma^2\ge(\varepsilon/7)^2B^2\,\Omega^{\abs \cS}$,
+\[
+ \int_{\mathcal E}\bigl(T_{\cS,B-\lone l}[t]-T_{\cS,B}[t]\bigr)^2dt=O\bigl(\bar\Upsilon D^2\,\Omega^{\abs \cS}\bigr)=o(\bar\Upsilon\mass).
+\]
+Since $\sum_{l}\abs{\omega_l}=\bigl(\sum_\ell\abs{\omega_\ell}\bigr)^{\abs\rem}=2^{\abs\rem}=O(1)$, the triangle inequality in $L^2(\mathcal E)$ gives
+$\|T[\cdot]-T^\flat[\cdot]\|_{L^2(\mathcal E)}=o\bigl((\bar\Upsilon\mass)^{1/2}\bigr)$.
+
+It remains to bound $T^\flat$. By \eqref{eq:symbol}, $\abs{T^\flat[t]}\le(1+2/H_D)^{\abs\rem}\abs{T_{\cS,B}[t]}=(1+o(1))\abs{T_{\cS,B}[t]}$. By (i) with $\zeta_*=B$,
+\[
+ \int_{\mathcal E}T_{\cS,B}[t]^2dt\le\bar\Upsilon\Bigl(\int_{\T^\cS}T_{\cS,B}^2+O\bigl(m^{-9}B^2\,\Omega^{\abs \cS}\bigr)\Bigr),
+\]
+where the error term is $o(\mass)$. By \eqref{eq:parseval} and \eqref{eq:Xmoments},
+\[
+ \int_{\T^\cS}T_{\cS,B}^2\le\Omega^{\abs \cS}\,\E\bigl(B-\lone{X_\cS}\bigr)^2
+ \le\Omega^m\Bigl(\Bigl(\Gamma+\frac{\abs\rem}{2H_D\Omega}\Bigr)^2+\frac{mD}{2H_D^2\Omega}\Bigr)=(1+o(1))\,\Omega^m\Gamma^2\le(1+o(1))\mass ,
+\]
+because $mD/H_D^2=O(m^{2-\vartheta}/\log^2m)=o(\Gamma^2)$. Combining these estimates proves (ii).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:extension}]
+By Lemma~\ref{lem:core} and Lemma~\ref{lem:extra}(ii), the mass $\int T[t]^2dt$ over the set of $t\in[0,1]$ at which at least one of the $m+m'$ required inequalities fails is at most
+\[
+ o(\mass)+(1+o(1))\,\mass\sum_{a=1}^{m'}\frac{2r_a'+2m^{-2}}{1-\frac1{2m}}\le\bigl(1-2\varsigma+o(1)\bigr)\mass ,
+\]
+since $\sum_ar_a'\le\frac12-\varsigma$ and $m'm^{-2}\le c/m$. For large $m$ this is less than $\mass=\int_0^1T[t]^2dt$, so all inequalities hold for some $t$.
+\end{proof}
+
+\subsection{Proof of Corollary~\ref{cor:lrc}}
+
+Since $(1/2-\xi)k>0$, part (i) follows from part (ii). To prove (ii), let $\varepsilon=\varsigma=\xi/2$, $c=1$ and $m=\lceil(\frac12+\frac\xi2)k\rceil$. As
+$(1+\frac\xi2)(\frac12+\frac\xi2)=\frac12+\frac{3\xi}4+\frac{\xi^2}4<\frac12+\xi$ and $\log m\sim\log k$, for all sufficiently large $k$ we have $m\le k$,
+$m\ge m_3(c,\varepsilon,\varsigma)$ and
+\begin{equation}\label{eq:kstar}
+ \ell_*:=(1+\varepsilon)\frac m{\log m}\le\Bigl(\frac12+\xi\Bigr)\frac k{\log k} .
+\end{equation}
+Suppose that for some $\phi\in\R^k$ there is no $t$ with $\dist{v_it+\phi_i}>1/(k+1)$ for all $i$. Let $I\subset[k]$ be any set of size $m$. We apply Theorem~\ref{thm:extension} to the core $(v_i)_{i\in I}$ and
+the $k-m\le m$ additional speeds $(v_i)_{i\notin I}$, with all radii equal to $1/(k+1)\le1/m$. The additional radii have the sum $(k-m)/(k+1)<\frac12-\frac\xi2=\frac12-\varsigma$. Since the conclusion of the theorem fails, so does its hypothesis on the core:
+there is a nonzero $w\in\Z^k$ with $\supp w\subset I$, $w\cdot v=0$ and $\lone w\le\ell_*$.
+
+Let $\mathcal V\subset\Q^k$ be the span of all integer relations of $v$ of $\ell^1$-length at most $\ell_*$, and suppose that $\dim\mathcal V\le k-m$. As in the proof of
+Lemma~\ref{lem:pivots}, there is a set of $\dim\mathcal V$ coordinates such that no nonzero element of $\mathcal V$ vanishes on it. Its complement has at least $m$ elements, and by the previous
+paragraph it contains the support of a nonzero element of $\mathcal V$, a contradiction. So
+$\dim\mathcal V\ge k-m+1>(\frac12-\frac\xi2)k>(\frac12-\xi)k$. By \eqref{eq:kstar} this proves (ii). \qed
+
+\section{Open problems}\label{sec:open}
+
+The main question left open is the leading constant. By Theorem~\ref{thm:main},
+\[
+ c_*:=\liminf_{m\to\infty}\frac{\log m}m\,d^*(m,0)\in(0,1]
+ \qquad\text{and}\qquad
+ \limsup_{m\to\infty}\frac{\log m}m\,d^*(m,0)\le1 .
+\]
+The positive lower bound for $c_*$ obtained from our proof is extremely small, and we have made no attempt to optimize it.
+
+\begin{problem}\label{prob:constant}
+Does $d^*(m,0)\log m/m$ converge, and what is the value of $c_*$? In particular, is $c_*=1$?
+\end{problem}
+
+By Proposition~\ref{prop:criterion} this is a question about one explicit functional: determine the largest $d$ such that
+\[
+ \int_0^\infty\Psi_f(t)\,(1+t)^{-m-1}\,dt\ge0\qquad\text{for all nonnegative }f\in\Trig_d(\T^{m-1}).
+\]
+Theorem~\ref{thm:smm}(ii) shows that a value $c_*<1$ would require tests that are not of square-minus-majorant type.
+
+\begin{problem}
+Determine the order of $d^*(m,r)$ for larger radii, for example $r_1=\dots=r_m=c(m)/m$ with $c(m)\to\infty$.
+\end{problem}
+
+The lower bound of Theorem~\ref{thm:main} holds for all $r$, but it does not improve as the slabs become thicker.
+
+\begin{problem}
+Compute $d^*(m,0)$ for small $m$, and compare it with $\sqm(m,0)$.
+\end{problem}
+
+Proposition~\ref{prop:small} settles $m=2,3,6,7$ and leaves $d^*(4,0),d^*(5,0)\in\{2,3\}$.
+
+\begin{problem}
+Can the constant $\frac12$ in Corollary~\ref{cor:lrc} be replaced by a smaller one?
+\end{problem}
+
+The constant $\frac12$ arises because a union bound can absorb additional speeds of total radius less than $\frac12$. Theorem~\ref{thm:main}(iii)
+shows that, in the sense explained in Section~\ref{ss:scope}, any argument which uses only the vanishing of the Fourier coefficients of the orbit up to degree $d$
+requires $d\ge c_0k/\log k$. To go below this order, one has to exploit the arithmetic
+of the short relations that are present. For speed vectors with many short relations, which include the extremal examples for the lonely runner
+conjecture, the results of this paper give no information.
+
+\begin{thebibliography}{99}
+
+\bibitem{BeckEverett}
+M.~Beck and S.~Everett,
+\emph{Lonely runner relations},
+preprint, arXiv:2609.06259v3 (2026).
+
+\bibitem{BHS}
+M.~Beck, S.~Ho\c{s}ten and M.~Schymura,
+\emph{Lonely runner polyhedra},
+Integers \textbf{19} (2019), Paper No.~A29.
+
+\bibitem{Bedert}
+B.~Bedert,
+\emph{Riesz products and the Lonely Runner Conjecture: a wider gap of loneliness},
+preprint, arXiv:2511.16636v1 (2025).
+
+\bibitem{BGGST}
+W.~Bienia, L.~Goddyn, P.~Gvozdjak, A.~Seb\H{o} and M.~Tarsi,
+\emph{Flows, view obstructions, and the lonely runner},
+J.~Combin.\ Theory Ser.~B \textbf{72} (1998), 1--9.
+
+\bibitem{BCS}
+M.~Blanco, F.~Criado and F.~Santos,
+\emph{Coloopless zonotopes and counterexamples to the Shifted Lonely Runner Conjecture},
+Rev.\ Mat.\ Complut., published online (2026); arXiv:2603.24784v4.
+
+\bibitem{CMNS}
+J.~Cslovjecsek, R.~D.~Malikiosis, M.~Nasz\'odi and M.~Schymura,
+\emph{Computing the covering radius of a polytope with an application to lonely runners},
+Combinatorica \textbf{42} (2022), 463--490.
+
+\bibitem{Cusick}
+T.~W.~Cusick,
+\emph{View-obstruction problems},
+Aequationes Math.\ \textbf{9} (1973), 165--170.
+
+\bibitem{Czerwinski}
+S.~Czerwi\'nski,
+\emph{Random runners are very lonely},
+J.~Combin.\ Theory Ser.~A \textbf{119} (2012), 1194--1199.
+
+\bibitem{LinialNisan}
+N.~Linial and N.~Nisan,
+\emph{Approximate inclusion--exclusion},
+Combinatorica \textbf{10} (1990), 349--365.
+
+\bibitem{ODonnell}
+R.~O'Donnell,
+\emph{Analysis of Boolean functions},
+Cambridge University Press, New York, 2014.
+
+\bibitem{PerarnauSerra}
+G.~Perarnau and O.~Serra,
+\emph{The lonely runner conjecture turns 60},
+Computer Science Review \textbf{58} (2025), 100798; arXiv:2409.20160.
+
+\bibitem{Poliakova}
+D.~Poliakova,
+\emph{More (shifted) runners, less loneliness},
+preprint, arXiv:2609.23952v1 (2026).
+
+\bibitem{Tao}
+T.~Tao,
+\emph{Some remarks on the lonely runner conjecture},
+Contrib.\ Discrete Math.\ \textbf{13} (2018), no.~2, 1--31.
+
+\bibitem{Wills}
+J.~M.~Wills,
+\emph{Zwei S\"atze \"uber inhomogene diophantische Approximation von Irrationalzahlen},
+Monatsh.\ Math.\ \textbf{71} (1967), 263--269.
+
+\bibitem{YGKB}
+H.~Yi, K.~Gill, R.~Kim and B.~Bu,
+\emph{Barely lonely runners: four to seven speeds and short odd relations},
+preprint, arXiv:2610.40694v3 (2026).
+
+\end{thebibliography}
+
+\end{document}

@@ -104,30 +104,31 @@ theorem mem_joins {z : ℝ} {e : ι × ι} : e ∈ joins v α ℓ b z t ↔
     back v α z e.2 t + disp v α e.1 e.2 t < ℓ ∧ Join v α ℓ b e.1 e.2 t := by
   classical simp [joins]
 
-/-- **Lemma 2.2, consequence.** A window of length `ℓ < b` with `n` runners contains at most
-`(n - 1)₊` joins for the length `b`. -/
-theorem joins_card_le (hv : Function.Injective v) (hℓb : ℓ < b) (hb : b < 1)
-    (hreg : Regular v α ℓ t) (z : ℝ) :
-    (joins v α ℓ b z t).card ≤ (win v α ℓ z t).card - 1 := by
+theorem back_of_mem_joins (hℓb : ℓ < b) (hb : b < 1) {z : ℝ} {e : ι × ι}
+    (he : e ∈ joins v α ℓ b z t) : back v α z e.1 t = back v α z e.2 t + disp v α e.1 e.2 t :=
+  back_eq_add ((mem_joins.1 he).1.trans (hℓb.trans hb))
+
+theorem mem_win_of_mem_joins (hℓb : ℓ < b) (hb : b < 1) {z : ℝ} {e : ι × ι}
+    (he : e ∈ joins v α ℓ b z t) : e.1 ∈ win v α ℓ z t ∧ e.2 ∈ win v α ℓ z t := by
+  have h1 := (mem_joins.1 he).1
+  refine ⟨mem_win.2 ((back_of_mem_joins hℓb hb he).trans_lt h1), mem_win.2 ?_⟩
+  linarith [disp_nonneg (v := v) (α := α) e.1 e.2 t]
+
+/-- The joins of a window are fewer than the runners of any non-empty part of the window that contains
+all their ends. -/
+theorem joins_card_succ_le (hv : Function.Injective v) (hℓb : ℓ < b) (hb : b < 1)
+    (hreg : Regular v α ℓ t) (z : ℝ) {S : Finset ι} (hS : S.Nonempty) (hSW : S ⊆ win v α ℓ z t)
+    (hE : ∀ e ∈ joins v α ℓ b z t, e.1 ∈ S ∧ e.2 ∈ S) :
+    (joins v α ℓ b z t).card + 1 ≤ S.card := by
   classical
-  have hmem : ∀ e ∈ joins v α ℓ b z t, back v α z e.1 t = back v α z e.2 t + disp v α e.1 e.2 t :=
-    fun e he => back_eq_add ((mem_joins.1 he).1.trans (hℓb.trans hb))
-  have hE : ∀ e ∈ joins v α ℓ b z t, e.1 ∈ win v α ℓ z t ∧ e.2 ∈ win v α ℓ z t := by
-    intro e he
-    have h1 := (mem_joins.1 he).1
-    refine ⟨mem_win.2 ((hmem e he).trans_lt h1), mem_win.2 ?_⟩
-    linarith [disp_nonneg (v := v) (α := α) e.1 e.2 t]
-  rcases (win v α ℓ z t).eq_empty_or_nonempty with h0 | hne
-  · have : joins v α ℓ b z t = ∅ := Finset.eq_empty_of_forall_notMem fun e he => by
-      have := (hE e he).1; rw [h0] at this; simp at this
-    simp [this]
-  have key := forest_lemma (α := α) hv hb (win v α ℓ z t) hne (fun i => z - back v α z i t)
+  have hmem := fun e he => back_of_mem_joins (e := e) (z := z) (v := v) (α := α) (t := t) hℓb hb he
+  exact forest_lemma (α := α) hv hb S hS (fun i => z - back v α z i t)
     (t := t) (fun i _ => ⟨⌊z - pos v α i t⌋, by
       have := Int.floor_add_fract (z - pos v α i t)
       simp only [back]; linarith⟩)
     (fun i hi j hj => by
-      have h1 := mem_win.1 hi
-      have h2 := mem_win.1 hj
+      have h1 := mem_win.1 (hSW hi)
+      have h2 := mem_win.1 (hSW hj)
       have h3 := back_nonneg (v := v) (α := α) z i t
       have h4 := back_nonneg (v := v) (α := α) z j t
       rw [abs_lt]; constructor <;> linarith)
@@ -141,6 +142,18 @@ theorem joins_card_le (hv : Function.Injective v) (hℓb : ℓ < b) (hb : b < 1)
       have h2 : z - back v α z e.2 t - (z - back v α z e.1 t) = disp v α e.1 e.2 t := by
         rw [hmem e he]; ring
       simpa only [h2, joinTime] using h1)
+
+/-- **Lemma 2.2, consequence.** A window of length `ℓ < b` with `n` runners contains at most
+`(n - 1)₊` joins for the length `b`. -/
+theorem joins_card_le (hv : Function.Injective v) (hℓb : ℓ < b) (hb : b < 1)
+    (hreg : Regular v α ℓ t) (z : ℝ) :
+    (joins v α ℓ b z t).card ≤ (win v α ℓ z t).card - 1 := by
+  rcases (win v α ℓ z t).eq_empty_or_nonempty with h0 | hne
+  · have : joins v α ℓ b z t = ∅ := Finset.eq_empty_of_forall_notMem fun e he => by
+      have := (mem_win_of_mem_joins hℓb hb he).1; rw [h0] at this; simp at this
+    simp [this]
+  have := joins_card_succ_le hv hℓb hb hreg z hne subset_rfl fun e he =>
+    mem_win_of_mem_joins hℓb hb he
   omega
 
 /-- If every window has the maximal number of joins, then each runner has at most one join

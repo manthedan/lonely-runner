@@ -1,11 +1,13 @@
 version: v0.4
 project:
-  name: "Free-shift separation: baseline, explicit witnesses and the first unit window"
+  name: "Uniform separation for runners with a free common shift"
   description: >-
-    The elementary part of the Paper 2 manuscript: the sharp sqrt(2) - 1
-    bound on the first unit window, the forest lemma and window inequality,
-    the baseline k Gamma(V) >= 1 and its strict form for k >= 3, lattice
-    reductions, and explicit witnesses including a_6 <= 48/35.
+    The main results of the Paper 2 manuscript: the uniform separation
+    inf_{k >= 3} a_k > 1 with the explicit bound a_k >= 1 + 10^(-600) / 2,
+    the equality of the infima over real and integer speeds, the higher-rank
+    reduction and grid bound, the sharp sqrt(2) - 1 bound on the first unit
+    window, the forest lemma and window inequality, and explicit witnesses
+    including a_6 <= 48/35.
   authors: ["Daniel Dubats"]
   responsible_maintainers: ["Daniel Dubats"]
   license: MIT
@@ -17,7 +19,7 @@ classification:
 sources:
   - title: "Uniform separation for runners with a free common shift"
     type: manuscript
-    location: "Theorem 1.4 (ii), Lemma 2.2, Proposition 2.3, Theorem 1.2 (i), upper bound of Theorem 1.3"
+    location: "Theorems 1.1, 1.2 and 1.4, Lemma 2.2, Proposition 2.3, and from Theorem 1.3 the upper bound for a_6 and the non-collinear case k = 3"
     id: ../../../../paper/uniform-free-shift-separation/manuscript.tex
     relationship: formalizes
     note: Coverage and omissions are listed in ../README.md.
@@ -165,6 +167,102 @@ status:
       file: Paper2UniformShift/Baseline.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.window_ineq
+      file: Paper2UniformShift/Deficit.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.turnover_le
+      file: Paper2UniformShift/Turnover.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.prob_bad_le
+      file: Paper2UniformShift/Persistence.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.arrival
+      file: Paper2UniformShift/Local.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.frozen_pair
+      file: Paper2UniformShift/Local.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.prob_far_le
+      file: Paper2UniformShift/Crowd.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.step
+      file: Paper2UniformShift/Step.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.not_tight
+      file: Paper2UniformShift/Separation.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.exists_large_gap
+      file: Paper2UniformShift/Separation.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.separation
+      file: Paper2UniformShift/Separation.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.uniform_separation
+      file: Paper2UniformShift/Separation.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.uniform_separation_paper
+      file: Paper2UniformShift/Separation.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.one_lt_iInf_aConst
+      file: Paper2UniformShift/Separation.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.uniform_separation_rank
+      file: Paper2UniformShift/Separation.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.uniform_separation_real
+      file: Paper2UniformShift/Separation.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.exists_orbit_mem
+      file: Paper2UniformShift/Kronecker.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.sInf_real_eq_sInf_nat
+      file: Paper2UniformShift/RealSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.isGLB_real
+      file: Paper2UniformShift/RealSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.one_lt_card_mul_real
+      file: Paper2UniformShift/RealSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.shifted_lower_bound
+      file: Paper2UniformShift/GridLower.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.grid_lower
+      file: Paper2UniformShift/GridLower.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.grid_lower_sharp
+      file: Paper2UniformShift/GridLower.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.GammaRank_eq_half
+      file: Paper2UniformShift/Independent.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper2.noncollinear_three
+      file: Paper2UniformShift/Independent.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
 automation:
   methods:
     - method: agent
@@ -174,10 +272,15 @@ automation:
   spend_usd: not tracked
 fidelity:
   divergences: >-
-    The strict inequality k Gamma(V) > 1 for k >= 3 has a different proof
-    from the manuscript's. The baseline needs k >= 2. Not formalized: the
-    uniform margin of Theorem 1.1, Theorem 1.2 (ii) and the lower bound of
-    (iii) for n >= 3, the lower bound on a_6, and Theorem 1.4 (i).
+    Theorem 1.1 is proved with the constant 10^(-600) / 2, which implies the
+    manuscript's 10^(-300000000) / 2. Its proof differs from the
+    manuscript's: the persistence of adjacency is taken from the window
+    inequality as there, but the line system, the levels and the resampling
+    are replaced by two steps to faster runners and a frozen pair. The strict
+    inequality for each set V also keeps its own direct proof. The baseline
+    needs k >= 2. Not formalized: the lower bound a_6 >= 48/35 of Theorem 1.3,
+    its equality case and its list of six-element sets, and the non-collinear
+    minima for k = 4, 5, 6.
 review:
   status: self-assessed
   notes: >-

@@ -42,6 +42,33 @@ import Lean.Util.CollectAxioms
 #print axioms Paper2.grid23_upper
 #print axioms Paper2.grid22
 #print axioms Paper2.aConst_six
+-- the uniform separation
+#print axioms Paper2.window_ineq
+#print axioms Paper2.turnover_le
+#print axioms Paper2.prob_bad_le
+#print axioms Paper2.arrival
+#print axioms Paper2.frozen_pair
+#print axioms Paper2.prob_far_le
+#print axioms Paper2.step
+#print axioms Paper2.not_tight
+#print axioms Paper2.exists_large_gap
+#print axioms Paper2.separation
+#print axioms Paper2.uniform_separation
+#print axioms Paper2.uniform_separation_paper
+#print axioms Paper2.one_lt_iInf_aConst
+#print axioms Paper2.uniform_separation_rank
+#print axioms Paper2.uniform_separation_real
+-- real speeds
+#print axioms Paper2.exists_orbit_mem
+#print axioms Paper2.sInf_real_eq_sInf_nat
+#print axioms Paper2.isGLB_real
+#print axioms Paper2.one_lt_card_mul_real
+-- the shifted problem, the grid and affinely independent vectors
+#print axioms Paper2.shifted_lower_bound
+#print axioms Paper2.grid_lower
+#print axioms Paper2.grid_lower_sharp
+#print axioms Paper2.GammaRank_eq_half
+#print axioms Paper2.noncollinear_three
 
 /-! Fail unless every declaration of the library uses only the three standard axioms. -/
 open Lean Elab Command in

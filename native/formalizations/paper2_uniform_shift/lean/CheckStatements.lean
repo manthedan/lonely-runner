@@ -4,7 +4,8 @@ import Paper2UniformShift
 
 /-! The main results restated with the package definitions unfolded, so that they can be compared
 with the manuscript without reading the library. The constants `Paper2.L1`, `Paper2.freeSep`,
-`Paper2.Gamma`, `Paper2.GammaRank` and `Paper2.aConst` do not occur in the statements below. -/
+`Paper2.Gamma`, `Paper2.GammaRank`, `Paper2.aConst` and `Paper2.LTime` do not occur in the statements
+below. -/
 
 open Paper2 Set
 
@@ -13,6 +14,81 @@ local notation "𝕋" => UnitAddCircle
 
 -- The norm on `ℝ/ℤ` is the distance to the nearest integer.
 example (x : ℝ) : ‖(x : 𝕋)‖ = |x - round x| := UnitAddCircle.norm_eq
+
+/-! ### Theorem 1.1: uniform separation -/
+
+-- `a_k ≥ 1 + 10⁻³⁰⁰⁰⁰⁰⁰⁰⁰ / 2` for every `k ≥ 3`, as in the manuscript.
+example (k : ℕ) (hk : 3 ≤ k) : 1 + 1 / 2 * (10 : ℝ) ^ (-300000000 : ℤ) ≤
+    ⨅ V : {V : Finset ℤ // V.card = k},
+      (k : ℝ) * ⨅ α : V.1 → 𝕋, ⨆ p : 𝕋 × 𝕋, ⨅ v : V.1, ‖p.1 + α v + v.1 • p.2‖ :=
+  uniform_separation_paper hk
+
+-- `inf_{k ≥ 3} a_k > 1`.
+example : 1 < ⨅ k : {k : ℕ // 3 ≤ k}, ⨅ V : {V : Finset ℤ // V.card = k.1},
+    (k.1 : ℝ) * ⨅ α : V.1 → 𝕋, ⨆ p : 𝕋 × 𝕋, ⨅ v : V.1, ‖p.1 + α v + v.1 • p.2‖ :=
+  one_lt_iInf_aConst
+
+-- The constant proved here, for one set of speeds, in every rank, and for real speeds and real time.
+example (V : Finset ℤ) (hV : 3 ≤ V.card) : 1 + 1 / (2 * 10 ^ 600) ≤
+    V.card * ⨅ α : V → 𝕋, ⨆ p : 𝕋 × 𝕋, ⨅ v : V, ‖p.1 + α v + v.1 • p.2‖ := separation V hV
+example (r : ℕ) (V : Finset (Fin r → ℤ)) (hV : 3 ≤ V.card) : 1 + 1 / (2 * 10 ^ 600) ≤
+    V.card * ⨅ α : V → 𝕋, ⨆ p : 𝕋 × (Fin r → 𝕋), ⨅ v : V,
+      ‖p.1 + α v + ∑ j, v.1 j • p.2 j‖ := uniform_separation_rank V hV
+example (k : ℕ) (hk : 3 ≤ k) (v : Fin k → ℝ) (hv : Function.Injective v) :
+    1 + 1 / (2 * 10 ^ 600) ≤ k * ⨅ α : Fin k → 𝕋, ⨆ p : 𝕋 × ℝ, ⨅ i,
+      ‖p.1 + α i + ((v i * p.2 : ℝ) : 𝕋)‖ := uniform_separation_real hk hv
+
+-- Without infima and suprema: at some time `t` the arc from some runner `i` to the next runner `j` is
+-- longer than `(2 + 10⁻⁶⁰⁰) / k`. The other runners are further from `i` in the positive direction.
+example (k : ℕ) (hk : 3 ≤ k) (v : Fin k → ℤ) (hv : Function.Injective v) (α : Fin k → ℝ) :
+    ∃ i j t, i ≠ j ∧
+      (∀ m, m ≠ i → m ≠ j → Int.fract (α j + v j * t - (α i + v i * t)) <
+        Int.fract (α m + v m * t - (α i + v i * t))) ∧
+      (2 + 1 / 10 ^ 600) / k < Int.fract (α j + v j * t - (α i + v i * t)) :=
+  exists_large_gap hv hk α
+
+/-! ### Theorem 1.2 (ii) and (iii) -/
+
+-- The ordinary shifted problem: positive integer speeds, all phases, no free shift.
+example (V : Finset ℤ) (hV : V.Nonempty) (hpos : ∀ u ∈ V, 0 < u) (α : V → 𝕋) :
+    (⨅ W : {W : Finset ℤ // W.card = V.card},
+        (V.card : ℝ) * ⨅ β : W.1 → 𝕋, ⨆ p : 𝕋 × 𝕋, ⨅ w : W.1, ‖p.1 + β w + w.1 • p.2‖) -
+      V.card * ((V.max' hV - V.min' hV : ℤ) : ℝ) / (4 * (((V.min' hV + V.max' hV : ℤ) : ℝ) / 2))
+      ≤ V.card * ⨆ t : 𝕋, ⨅ u : V, ‖α u + u.1 • t‖ := shifted_lower_bound V hV hpos α
+
+-- The grid `{0,1} × {0,…,n-1}`.
+example (n : ℕ) (hn : 2 ≤ n) (V : Finset (Fin 2 → ℤ))
+    (hV : ∀ u, u ∈ V ↔ (u 0 = 0 ∨ u 0 = 1) ∧ 0 ≤ u 1 ∧ u 1 < n) :
+    1 + (n : ℝ) / (4 * (n - 1)) ≤ 2 * n * ⨅ α : V → 𝕋, ⨆ p : 𝕋 × (Fin 2 → 𝕋), ⨅ v : V,
+      ‖p.1 + α v + ∑ j, v.1 j • p.2 j‖ := by
+  obtain rfl : V = grid n := by
+    ext u; rw [hV]; simp [grid, Fintype.mem_piFinset, Fin.forall_fin_two]
+  exact grid_lower hn
+
+/-! ### Theorem 1.3, non-collinear triples -/
+
+example (r : ℕ) (V : Finset (Fin r → ℤ)) (hV : V.card = 3)
+    (h : ¬Collinear ℝ ((fun (u : Fin r → ℤ) j => (u j : ℝ)) '' (V : Set (Fin r → ℤ)))) :
+    3 * (⨅ α : V → 𝕋, ⨆ p : 𝕋 × (Fin r → 𝕋), ⨅ v : V, ‖p.1 + α v + ∑ j, v.1 j • p.2 j‖) = 3 / 2 :=
+  noncollinear_three hV h
+
+/-! ### Theorem 1.4 (i): real and integer speeds -/
+
+-- For fixed phases, with the supremum over all times `t ≥ 0`.
+example (k : ℕ) (α : Fin k → 𝕋) :
+    sInf {x : ℝ | ∃ v : Fin k → ℝ, (∀ i, 0 < v i) ∧ Function.Injective v ∧
+        x = ⨆ t : Ici (0 : ℝ), ⨅ i, ‖((v i * t : ℝ) : 𝕋) + α i‖} =
+      sInf {x : ℝ | ∃ w : Fin k → ℕ, (∀ i, 0 < w i) ∧ Function.Injective w ∧
+        x = ⨆ t : Ici (0 : ℝ), ⨅ i, ‖(((w i : ℝ) * t : ℝ) : 𝕋) + α i‖} :=
+  sInf_real_eq_sInf_nat α
+
+-- With a free shift: `a_k` is also the infimum over distinct real speeds and real time.
+example (k : ℕ) (hk : 1 ≤ k) :
+    IsGLB {x : ℝ | ∃ v : Fin k → ℝ, Function.Injective v ∧
+        x = k * ⨅ α : Fin k → 𝕋, ⨆ p : 𝕋 × ℝ, ⨅ i, ‖p.1 + α i + ((v i * p.2 : ℝ) : 𝕋)‖}
+      (⨅ V : {V : Finset ℤ // V.card = k},
+        (k : ℝ) * ⨅ α : V.1 → 𝕋, ⨆ p : 𝕋 × 𝕋, ⨅ v : V.1, ‖p.1 + α v + v.1 • p.2‖) :=
+  isGLB_real hk
 
 /-! ### Theorem 1.4 (ii): the first unit window -/
 

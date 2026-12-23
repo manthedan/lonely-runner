@@ -18,7 +18,6 @@
 
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
-\newcommand{\N}{\mathbb N}
 \newcommand{\E}{\mathbb E}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\norm}[1]{\lVert #1\rVert}
@@ -55,6 +54,12 @@ $v_1k(1+2/k)^{-m}$, with $(1+2/k)^m\le 2+1/k$, then the exact supremum of $\tau$
 $(1+2/k)^m/(k+1)$. The exact small cases rest on exhaustive searches in exact arithmetic,
 whose logic is described in full.
 \end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.}
+11J71, 11K60.
+
+\noindent\textbf{Keywords.} Lonely runner conjecture, first arrival time,
+Diophantine approximation, computer-assisted proof.
 
 \section{Introduction and main results}\label{sec:intro}
 
@@ -158,7 +163,8 @@ is trivial when $k=1$ and is Rifford's one-lap theorem when $k=2,3$; it is appro
 vectors $(n)$, $(n,2n+1)$ and $(n,2n,3n+1)$. The value $31/45$ is approached by
 $(11n,24n+1,36n+1,99n+1)$. The matching upper bound $S_4\le31/45$ rests on a separate
 computer-assisted case analysis, which is not reproduced here and on which no theorem of this
-paper depends.
+paper depends. The bound is, however, also proved in Lean~4, by evaluation in the kernel alone;
+see \emph{Formal verification} in Section~\ref{ssec:role}.
 
 \subsection{Arithmetic progressions}
 
@@ -283,7 +289,8 @@ including dependencies. The following statements are machine-checked:
  searches;
 \item the lemmas of Section~\ref{sec:geometry}, on chains, strict ratio bounds, affine
  families, short components, clearing a grid and arithmetic progressions, the soundness of
- the chain search of Definition~\ref{def:search}, and Remark~\ref{rem:contrast};
+ the chain search of Definition~\ref{def:search} for rational $\Lambda$, and
+ Remark~\ref{rem:contrast};
 \item the lower bounds $S_5\ge95/66$, $S_6\ge55/42$ and $S_7\ge26433/17672$, already for
  integer speeds, with their explicit families;
 \item every row of the table in Section~\ref{sec:open} ($k=8,9,10,11,12,14,16$), with the
@@ -418,8 +425,8 @@ Let $A=(A_{ij})_{1\le i,j\le k}$ have positive entries, $A_{ii}=1$, and suppose
     \max_{i\in K}\frac{v_i}{A_{ij}}<v_j<\min_{l\in K}A_{jl}v_l ,
  \end{equation}
  and $(v_i)_{i\in K}$ extends to a full solution. In particular the system
- $v_i/v_j<A_{ij}$ $(i\neq j)$ is solvable, and is solvable in rationals if the initial values
- are rational.
+ $v_i/v_j<A_{ij}$ $(i\neq j)$ is solvable, and is solvable in rationals if $A$ and the initial
+ values are rational.
 \item[(b)] Add a further constraint $v_i/v_j<Q$ with $i\ne j$. If $QA_{ji}\le1$, the new
  system is unsolvable. If $QA_{ji}>1$, it is equivalent to the system with matrix
  \begin{equation}\label{eq:update}

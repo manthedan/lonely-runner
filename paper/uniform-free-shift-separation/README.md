@@ -29,7 +29,7 @@ copied elsewhere on its own.
 
     python3 -OB ancillary/verify_paper2.py
 
-Allow about 45 seconds on the test machine. Success exits with status 0
+Allow about 35–45 seconds on the test machine. Success exits with status 0
 and ends with the following line.
 
     PASS: all checks passed. a_6 = 48/35, attained only by six-term progressions.
@@ -67,7 +67,7 @@ Names are in the `Paper2` namespace.
 | Theorem 1.2 (ii) | `shifted_lower_bound` | Lower bound for the ordinary shifted problem |
 | Theorem 1.2 (iii) | `grid_lower`, `grid_lower_sharp` | 2×n grid lower bound, sharp at n = 2 |
 | Theorem 1.3, k = 3 | `noncollinear_three` | 3Γ = 3/2 for non-collinear triples |
-| Theorem 1.3, upper bounds | `grid23_upper`, `six_upper` | 6Γ of the 2×3 grid is at most 3/2; a₆ ≤ 48/35 |
+| Theorem 1.3, upper bounds | `grid22`, `grid23_upper`, `aConst_six` | 4Γ of the 2×2 grid is 3/2; 6Γ of the 2×3 grid is at most 3/2; a₆ ≤ 48/35 |
 | Theorem 1.4 (i) | `sInf_real_eq_sInf_nat` | Real and integer speed infima coincide for all fixed phases |
 | Theorem 1.4 (i), free shift | `isGLB_real` | a_k is also the infimum over distinct real speeds |
 | Theorem 1.4 (ii), lower bound | `window_lower_bound`, `window_exists` | k·L₁ ≥ √2 − 1 on the first unit window, even with repeated speeds |
@@ -90,16 +90,19 @@ only in the Lean sources and the package README.
 - Theorem 1.3: the lower bound a₆ ≥ 48/35.
 - Theorem 1.3: that only six-term arithmetic progressions attain it.
 - Theorem 1.3: the classification of the four integer six-element sets with
-  6Γ < 24/17, and the boundary example 012567.
+  6Γ < 24/17, and the boundary value 24/17 at 012567.
 - Theorem 1.3: the sharp non-collinear minima for k = 4, 5, 6. Only the upper
   bounds from the 2×2 grid (k = 4) and the 2×3 grid (k = 6) are formalized.
+- After Theorem 1.4: that the infimum of L₁ is zero without v_i ≥ 1.
+- Remark 4.1; Lemma 4.2 apart from w₂ = 1 (so not w₃, w₄, w₅ or the bound for
+  five integers); Proposition 4.3 apart from its k = 3 consequence.
 - Section 4: the results by residue class modulo three.
 
-These rely on the manuscript text and
+For the finite computations these rely on the manuscript text and
 [`ancillary/verify_paper2.py`](ancillary/verify_paper2.py), an exact computer
 check that is not a formal proof.
 
-**Independent statement-alignment review is pending.** The package metadata
+**The statements have not been independently reviewed.** The package metadata
 records it as self-assessed, with no line-by-line human review. There is no
 Challenge/Solution pair, so there has been no Comparator run;
 `CheckStatements.lean` restates the main results with the package definitions
@@ -144,6 +147,11 @@ Borel–Cantelli events.
 ## Before submission
 
 - [ ] Fill in the author line.
+- [ ] Publish the Lean package and insert the public archive URL here and in the
+      "Formal verification" paragraph of the manuscript: `[URL]`.
+- [ ] Add the AI-assistance disclosure (`formalization.yaml` records that an AI
+      agent produced the Lean code): `[disclosure]`.
+- [ ] Have someone independent compare the Lean statements with the manuscript.
 - [ ] Run `pdflatex manuscript.tex` twice and inspect the PDF. The bibliography is inline.
 - [x] Bibliography checked on 2026-12-22 against arXiv, Crossref, zbMATH and native/literature.yaml.
 - [x] Standalone ancillary script tested in isolation under Python optimization.

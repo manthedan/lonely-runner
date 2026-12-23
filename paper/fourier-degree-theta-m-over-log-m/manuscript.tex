@@ -40,7 +40,6 @@
 
 \title{The Fourier degree of slab-avoiding tests on the torus\\
 and shifted lonely runners}
-% TODO before submission: insert author name(s), affiliation(s) and contact data.
 \author{[Author name(s)]}
 \date{}
 
@@ -62,23 +61,21 @@ inequality for nonnegative functions $F$ of independent signs grouped into
 dyadic weights $j\le J$: if $F$ has weighted degree at most $\Delta$ and $S_j$ is
 the sum of the $h_j$ signs of weight $j$, then
 $\E[F\sum_j jS_j^2/h_j]\le C(\Delta+J)\,\E F$, with no loss in the number of
-scales. We prove it by interpolating binomial laws by a continuous density and
-dilating all scales simultaneously. The upper bound comes from a harmonic
-taper, and its leading constant is optimal among tests of the form
-``square minus majorants''. As an application, for every $\xi>0$ the shifted
-lonely runner property holds for all sufficiently large $k$ and all lists of $k$
-speeds with no nontrivial integer relation of $\ell^1$-length at most
-$(1/2+\xi)k/\log k$. The shifted lonely runner conjecture is known to be false
-for all large $k$, so some hypothesis on the speeds is needed; in contrapositive
-form, every large counterexample satisfies at least $(1/2-\xi)k$ linearly
-independent integer relations of $\ell^1$-length at most $(1/2+\xi)k/\log k$.
-The lower bound shows that this order is the limit of any
-method that uses only the vanishing of the low-degree Fourier coefficients of
-the orbit.
+scales. The upper bound comes from a harmonic taper, and its leading constant is
+optimal among tests of the form ``square minus majorants''. As an application,
+for every $0<\xi<1/2$ the shifted lonely runner property holds for all
+sufficiently large $k$ and all lists of $k$ speeds with no nontrivial integer
+relation of $\ell^1$-length at most $(1/2+\xi)k/\log k$. The shifted lonely
+runner conjecture is known to be false for all large $k$, so some hypothesis on
+the speeds is needed; in contrapositive form, every large counterexample
+satisfies at least $(1/2-\xi)k$ linearly independent integer relations of
+$\ell^1$-length at most $(1/2+\xi)k/\log k$. The lower bound shows that this
+order is the limit of any method that uses only the vanishing of the low-degree
+Fourier coefficients of the orbit.
 \end{abstract}
 
 \noindent\textbf{2020 Mathematics Subject Classification.}
-Primary 42B05; Secondary 11J71, 41A55, 60E15.
+Primary 42A05; Secondary 11J71, 11B25, 41A55, 42B05, 60E15.
 
 \noindent\textbf{Keywords.} Trigonometric polynomials, positive cubature,
 Boolean functions of bounded degree, lonely runner problem.
@@ -132,8 +129,9 @@ that context the relevant radii are of order $1/m$.
 With arbitrary starting positions the situation is different. The \emph{shifted
 lonely runner conjecture} \cite[Conjecture~10]{BHS} (see also \cite{CMNS}) asserted that
 for distinct speeds the weak form of \eqref{eq:lonely} with $r_i=1/(m+1)$ is
-solvable for every $\phi$. It is false. Blanco, Criado and Santos \cite{BCS} gave
-counterexamples for $5\le m\le17$; for instance, for $v=(1,2,3,4,5)$ and
+solvable for every $\phi$. This has been proved for $m=3$ \cite{CMNS} and for
+$m=4$ \cite{ACS}, but it is false in general. Blanco, Criado and Santos
+\cite{BCS} gave counterexamples for $5\le m\le17$; for instance, for $v=(1,2,3,4,5)$ and
 $\phi=(0,46,38,47,72)/94$ one has
 \[
  \max_{t}\min_{1\le i\le5}\dist{v_it+\phi_i}=\frac{15}{94}<\frac16 .
@@ -349,8 +347,6 @@ Section~\ref{sec:upper} contains the harmonic taper, the proof of
 Theorem~\ref{thm:smm}, small examples, and the proof of
 Corollary~\ref{cor:lrc}. Section~\ref{sec:open} lists open problems.
 
-% TODO before submission: give the public archive address of the Lean sources
-% and the statement on AI assistance.
 \paragraph{Formal verification.}
 Theorems~\ref{thm:main}, \ref{thm:signs}, \ref{thm:smm} and \ref{thm:extension},
 Corollary~\ref{cor:lrc}, and Propositions \ref{prop:criterion}, \ref{prop:grid},
@@ -1664,6 +1660,12 @@ of the short relations that are present. For speed vectors with many short relat
 conjecture, the results of this paper give no information.
 
 \begin{thebibliography}{99}
+
+\bibitem{ACS}
+D.~Alc\'antara, F.~Criado and F.~Santos,
+\emph{Covering radii of $3$-zonotopes and the shifted Lonely Runner Conjecture},
+Exp.\ Math., published online 2026, doi:10.1080/10586458.2026.2651085;
+arXiv:2506.13379.
 
 \bibitem{BeckEverett}
 M.~Beck and S.~Everett,

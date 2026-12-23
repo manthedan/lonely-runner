@@ -118,6 +118,8 @@ counts were rechecked in exact arithmetic.
 - [ ] Build the PDF with a TeX installation and read the log. This has not been done.
 - [ ] Decide how the Lean package is distributed and cite that location. The manuscript describes
       the formalization but gives no address for it.
+- [ ] Add the AI-assistance disclosure (`formalization.yaml` records that an AI agent produced the
+      Lean code): `[disclosure]`.
 - [x] Bibliography checked entry by entry on 2026-12-22 against arXiv, Crossref, Zenodo, zbMATH and
       `native/literature.yaml`. The Bonfioli and Henriksson items were unrefereed announcements on
       that date.

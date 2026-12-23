@@ -7,7 +7,7 @@
 # Scope: papers cited by claim cards, blueprints, replays (by id or link), project papers,
 # STATE.md and CATALOG.md, plus an arXiv search for "lonely runner". References that occur
 # only under archive/ and results named without a citation are not listed.
-updated_at: "2026-12-22"
+updated_at: "2026-12-23"
 entries:
   - id: "arxiv:2612.20846"
     year: 2026
@@ -315,7 +315,7 @@ entries:
       - "Touch Sungkawichai"
       - "Tanupat Trakulthongchai"
     title: "Eleven, twelve, and thirteen lonely runners"
-    venue_or_source: "arXiv:2604.23906v3"
+    venue_or_source: "arXiv:2604.23906v3; Math. Comp. (published online 2026), DOI 10.1090/mcom/4304"
     checked_at: "2026-12-22"
     status: cited_as_input
     repo_links:
@@ -358,7 +358,7 @@ entries:
     authors:
       - "Tanupat Trakulthongchai"
     title: "Nine and ten lonely runners"
-    venue_or_source: "arXiv:2511.22427v2"
+    venue_or_source: "arXiv:2511.22427v2; Electron. J. Combin. 33 (2026), no. 2, Paper No. 2.46"
     checked_at: "2026-12-22"
     status: known_background
     repo_links: []
@@ -385,7 +385,7 @@ entries:
     authors:
       - "Matthieu Rosenfeld"
     title: "The lonely runner conjecture holds for eight runners"
-    venue_or_source: "arXiv:2509.14111v2"
+    venue_or_source: "arXiv:2509.14111v2; Math. Comp. (published online 2026), DOI 10.1090/mcom/4243"
     checked_at: "2026-12-22"
     status: known_background
     repo_links: []
@@ -399,7 +399,7 @@ entries:
       - "Francisco Criado"
       - "Francisco Santos"
     title: "Covering radii of $3$-zonotopes and the shifted Lonely Runner Conjecture"
-    venue_or_source: "arXiv:2506.13379v1; Experimental Mathematics (prepublished 2026)"
+    venue_or_source: "arXiv:2506.13379v1; Experimental Mathematics (prepublished 2026), DOI 10.1080/10586458.2026.2651085"
     checked_at: "2026-12-22"
     status: known_background
     repo_links:
@@ -731,6 +731,20 @@ entries:
       - AUDIT_9D_THM5_CUTOFF
     summary: "Reverse Minkowski theorem (RSD17 in claim cards), used for determinant and cutoff bounds."
 
+  - id: "arxiv:1606.01783"
+    year: 2016
+    date: "2016-06-06"
+    authors:
+      - "Matthias Beck"
+      - "Serkan Hoşten"
+      - "Matthias Schymura"
+    title: "Lonely runner polyhedra"
+    venue_or_source: "Integers 19 (2019), #A29; arXiv:1606.01783v4"
+    checked_at: "2026-12-23"
+    status: known_background
+    repo_links: []
+    summary: "Studies lonely runner conditions, including individual starting points, through polyhedral geometry. Cited in the Fourier-degree manuscript for the shifted conjecture (Conjecture 10)."
+
   - id: "arxiv:1508.05573"
     year: 2015
     date: "2015-08-23"
@@ -773,6 +787,19 @@ entries:
     repo_links:
       - THM_W54C_SCALAR
     summary: "Section 3 is cited for the Riemann-hypothesis bounds on polynomial Dirichlet characters."
+
+  - id: "odonnell-2014"
+    year: 2014
+    date: null
+    authors:
+      - "Ryan O'Donnell"
+    title: "Analysis of Boolean Functions"
+    venue_or_source: "Cambridge University Press (2014); DOI 10.1017/CBO9781139814782"
+    checked_at: "2026-12-23"
+    status: known_background
+    repo_links:
+      - THM_W64A_WEIGHTED_SIGNS
+    summary: "Standard reference on Fourier analysis of Boolean functions, cited in the Fourier-degree manuscript."
 
   - id: "alon-2013"
     year: 2013
@@ -965,6 +992,18 @@ entries:
     repo_links:
       - INPUT_FIVE_SPEEDS
     summary: "Proves LRC for six runners (five moving speeds)."
+
+  - id: "billingsley-1999"
+    year: 1999
+    date: "1999"
+    authors:
+      - "Patrick Billingsley"
+    title: "Convergence of Probability Measures (2nd edition)"
+    venue_or_source: "Wiley (1999); DOI 10.1002/9780470316962"
+    checked_at: "2026-12-23"
+    status: known_background
+    repo_links: []
+    summary: "Standard weak-convergence reference cited in the free-shift separation manuscript."
 
   - id: "bienia-et-al-1998"
     year: 1998

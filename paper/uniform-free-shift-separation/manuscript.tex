@@ -2,6 +2,7 @@
 
 \usepackage[a4paper,margin=1.15in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -40,9 +41,9 @@ uniformly strict: $\inf_{k\ge3}a_k>1$. The proof passes from an extremising
 sequence to a locally finite system of moving points on the line in which
 adjacency persists, and derives an impossible infinite sequence of collisions
 at one point and one time. A quantitative argument gives the explicit, very
-small margin $a_k\ge 1+\frac12 10^{-300000000}$. For six runners we prove
-$a_6=48/35$ without a diameter restriction. Exactly the six-term arithmetic
-progressions attain this value.
+small margin $a_k\ge 1+\frac12\cdot10^{-300000000}$. For six runners we give a
+computer-assisted proof that $a_6=48/35$, without a diameter restriction, and
+that exactly the six-term arithmetic progressions attain this value.
 We classify all integer sets with $6\Gamma<24/17$ by testing collisions
 modulo increasing powers of two. The same constants $a_k$ govern systems
 with several independent times. We determine the sharp non-collinear
@@ -52,6 +53,12 @@ real and integer speeds have the same full-time infimum, whereas on the first
 unit time window, for speeds at least 1, the sharp universal constant is
 $\sqrt2-1$.
 \end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.}
+11J71, 11B25, 52C17.
+
+\noindent\textbf{Keywords.} Lonely runner problem, largest gap, shifted
+arithmetic progressions, computer-assisted proof.
 
 \tableofcontents
 
@@ -79,15 +86,17 @@ The classical lonely runner conjecture, which goes back to Wills
 \cite{BarajasSerra,Tao} for further background. The version with arbitrary
 starting points, the shifted lonely runner conjecture, asks whether for $n$
 distinct positive speeds $v_i$ and arbitrary phases $\alpha_i$ some time $t$
-has $\nrm{v_it+\alpha_i}\ge1/(n+1)$ for every $i$. It holds for $n=3$
-\cite{CMNS} but fails in general \cite{BCS}: for the speeds
+has $\nrm{v_it+\alpha_i}\ge1/(n+1)$ for every $i$. It is true for $n=3$
+\cite{CMNS} and $n=4$ \cite{ACS}, false for $5\le n\le17$ \cite{BCS} and for
+every $n\ge95$ \cite{Poliakova}. For example, for the speeds
 $1,2,3,4,5$ and the phases $(0,46,38,47,72)/94$ one has
 \[
  \max_t\min_{1\le i\le5}\nrm{v_it+\alpha_i}=\frac{15}{94}<\frac16 .
 \]
 The free shift $s$
-studied here is an additional, independent coordinate, and none of our
-statements about $a_k$ implies a statement about either of those problems (see
+studied here is an additional, independent coordinate, and our bounds for $a_k$
+do not settle either problem; they transfer only to speed sets clustered far
+from the origin (Theorem~\ref{thm:rank}(ii),
 Remark~\ref{rem:ordinary}).
 
 For $k=2$ the two runners meet at some time, so $a_2=1$. In
@@ -134,7 +143,7 @@ Equality holds for $n=2$.
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[six runners and non-collinear sets]\label{thm:six}
+\begin{theorem}[six runners and non-collinear sets; computer-assisted]\label{thm:six}
 For six distinct real numbers (with the supremum over real time) or six
 distinct integer vectors of any rank,
 \[
@@ -157,7 +166,11 @@ $k=3,4,5,6$ are respectively $3/2,3/2,25/16,3/2$. In particular,
  6\Gamma(\{0,1\}\times\{0,1,2\})=3/2 .
 \]
 \end{theorem}
-The proof in Section~\ref{sec:rank} starts a finite set of observations at a
+For comparison, the exact values for fewer runners are $a_2=1$, $a_3=9/8$ and
+$a_4=a_5=5/4$, since $a_k=kw_k/2$ in the notation of
+Lemma~\ref{lem:small}.
+
+The computer-assisted proof in Section~\ref{sec:rank} starts a finite set of observations at a
 meeting of two runners. This allows an exact search over residue classes of
 speeds. A stability argument for strict inequalities handles all higher
 powers of two. Appendix~\ref{app:code} gives the data for reproducing the
@@ -203,14 +216,15 @@ machine-checked:
 \item Theorem~\ref{thm:main}, in the stronger form
  $a_k\ge1+\frac12\cdot10^{-600}$ for all $k\ge3$
  (\texttt{uniform\_separation}); it implies both the displayed bound
- $1+\frac12\cdot10^{-300{,}000{,}000}$ (\texttt{uniform\_separation\_paper})
+ $1+\frac12\cdot10^{-300000000}$ (\texttt{uniform\_separation\_paper})
  and $\inf_{k\ge3}a_k>1$ (\texttt{one\_lt\_iInf\_aConst});
 \item Theorem~\ref{thm:rank}, including the shifted lower bound~(ii) and the
  $2\times n$ grid bound~(iii) with equality at $n=2$;
 \item from Theorem~\ref{thm:six}, the non-collinear value $3/2$ for $k=3$
  (\texttt{noncollinear\_three}) and the upper bounds
- $6\Gamma(\{0,1\}\times\{0,1,2\})\le3/2$ (\texttt{grid23\_upper}) and
- $a_6\le48/35$ (\texttt{six\_upper});
+ $4\Gamma(\{0,1\}\times\{0,1\})\le3/2$ (\texttt{grid22}, which proves
+ equality), $6\Gamma(\{0,1\}\times\{0,1,2\})\le3/2$
+ (\texttt{grid23\_upper}) and $a_6\le48/35$ (\texttt{aConst\_six});
 \item Theorem~\ref{thm:time}(i), that real and integer speeds have the same
  infimum (\texttt{sInf\_real\_eq\_sInf\_nat}), with its analogue for the free
  shift (\texttt{isGLB\_real});
@@ -231,12 +245,19 @@ Section~\ref{sec:main} and Appendix~\ref{app:effective} are not.
 The following are \emph{not} formalized: the lower bound $a_6\ge48/35$ in
 Theorem~\ref{thm:six}; the assertion that only six-term arithmetic
 progressions attain it; the classification of the four integer six-element
-sets with $6\Gamma<24/17$; the sharp non-collinear minima for $k=4,5,6$; and
-the results modulo three in Section~\ref{sec:rank}. For these we rely on the
-text and on exact finite computations in the ancillary script
-\texttt{verify\_paper2.py}, which are a computer check but not a formal proof.
-An independent review of the agreement between the Lean statements and those
-printed here is still pending.
+sets with $6\Gamma<24/17$, and the boundary value $24/17$ at
+$\{0,1,2,5,6,7\}$; the sharp non-collinear minima for $k=4,5,6$ (in
+particular, of the equality $6\Gamma(\{0,1\}\times\{0,1,2\})=3/2$ only the
+upper bound is checked); the statement after Theorem~\ref{thm:time} that the
+infimum of $L_1$ is zero without the normalisation $v_i\ge1$;
+Remark~\ref{rem:ordinary}; Lemma~\ref{lem:small}, apart from $w_2=1$, so
+neither the values $w_3,w_4,w_5$ nor the bound for five integers;
+Proposition~\ref{prop:offline}, apart from its consequence for $k=3$ stated
+above; and the results modulo three in Section~\ref{sec:rank}. For the finite
+computations among these we rely on the text and on exact computations in the
+ancillary script \texttt{verify\_paper2.py}, which are a computer check but not
+a formal proof. The correspondence between the Lean statements and those
+printed here has not been independently reviewed.
 \end{sloppypar}
 
 \subsection{Outline of the proof of uniform separation}
@@ -1034,7 +1055,8 @@ also gives $P=2\E_t(G(t)-1/2)_+$ for largest gap $G(t)$.
 Quartets of odd offset sum average zero by advancing $t$ by $1/2$.
 In primitive form a parity split $1+4$ leaves one quartet and a split
 $2+3$ leaves three, each containing the minority pair $u<v$. Thus
-$P\ge1/144$ unless all three are parallelograms. In that case each
+$P\ge1/144$ unless all three quartets are parallelograms
+($A+D=B+C$). In that case each
 majority pair has sum $u+v$ or difference $v-u$. At most one has that sum,
 so the majority points are equally spaced by $v-u$ and their extremes
 sum to $u+v$. The five form a progression. On $01234$, if $P=0$ all
@@ -1343,7 +1365,8 @@ for each list. The only additional patterns requiring a further level
 are equivalent to $E_H$, and all their children are excluded.
 
 Here the small sample set consists of times
-$m/6+j/4+r/(2H)$, $j=0,1$, $r=0,\pm1$, in the normalised coordinates.
+$m/6+j/4+r/(2H)$, $j=0,1$, $r=0,\pm1$, in the normalised coordinates,
+for $H\ge2$; for $H=1$ use only the times $m/6$.
 Before the final level all multiples of $1/M$ may also be tried.
 For a lift write its entry as $p+2Hd+3Hz$ with $d$ fixing colour and
 $z$ binary. The $m/6$ term depends only on colour and parity.
@@ -1368,9 +1391,10 @@ Only $(-4,-1,2\mid-3,0,3)$ has distinct entries. The cross-product
 argument therefore leaves just $013467$ below $3/2$ in these types.
 Its value and the last two upper examples are verified in
 Appendix~\ref{app:code}. In particular every other $(3,3)$ set has
-$6\Gamma\ge3/2$. This is sharp even as a limit: the sets
-$\{0,3n,6n\}+\{0,1\}$ approach the grid value, since the time curves
-$(t,3nt)$ become dense to within $1/(6n)$ in $\T^2$.
+$6\Gamma\ge3/2$. This is sharp: for every $n\ge2$ the set
+$\{0,3n,6n\}+\{0,1\}$ attains $6\Gamma=3/2$. Indeed, it is of type $(3,3)$
+and is not equivalent to $013467$, while restricting the times of the
+$2\times3$ grid to $(t,3nt)$ gives $6\Gamma\le3/2$.
 
 \begin{remark}[A Fourier comparison]
 For type $(2,2,2)$ suppose all gaps are at most $b=1/3+\epsilon$,
@@ -1495,8 +1519,7 @@ $\eta\le3\epsilon^{30}+4\epsilon^{20}+\sqrt8\,\epsilon^{7}+\epsilon^6
 \le2\epsilon^6$. Proposition~\ref{prop:const} with $\kappa=\epsilon^3$ gives
 $c\le13\epsilon^3$, so $\Lambda\le26\epsilon^3$ by Lemma~\ref{lem:round}.
 Lemma~\ref{lem:good} then shows:
-\begin{equation}\label{eq:bad}
- \Prob(\text{sampled gap not $\epsilon$-good})\le\mathsf M:=200\,\epsilon^2 .
+\begin{equation} \Prob(\text{sampled gap not $\epsilon$-good})\le\mathsf M:=200\,\epsilon^2 .
 \end{equation}
 In this appendix \emph{good} means $\epsilon$-good, and \emph{good in
 $[\alpha,\beta]$} means good with length in $[\alpha,\beta]$.
@@ -1708,7 +1731,8 @@ $a_k\ge1+\rho/2=1+\frac12\cdot10^{-300000000}$.
 
 \section{Exact verification for six runners}\label{app:code}
 Run \texttt{python3 -OB verify\_paper2.py} on the ancillary file.
-It needs only the Python standard library. All comparisons use integers
+It needs Python 3.9 or later with only the standard library, and runs in about
+35--45 seconds on one processor core. All comparisons use integers
 or rational arithmetic. Here are the input data for the individual
 evaluations. The last column specifies meeting \emph{offsets}, not indices.
 \[
@@ -1757,6 +1781,12 @@ $1/5,\ldots,4/5$ in that order.
 
 \begin{thebibliography}{9}
 
+\bibitem{ACS}
+D.~Alc\'antara, F.~Criado and F.~Santos,
+Covering radii of $3$-zonotopes and the shifted Lonely Runner Conjecture,
+\emph{Exp. Math.}, published online 2026,
+doi:10.1080/10586458.2026.2651085; arXiv:2506.13379.
+
 \bibitem{BarajasSerra}
 J.~Barajas and O.~Serra,
 The lonely runner with seven runners,
@@ -1788,6 +1818,11 @@ runners,
 T.~W.~Cusick,
 View-obstruction problems,
 \emph{Aequationes Math.} \textbf{9} (1973), 165--170.
+
+\bibitem{Poliakova}
+D.~Poliakova,
+More (shifted) runners, less loneliness,
+preprint, arXiv:2609.23952, 2026.
 
 \bibitem{Tao}
 T.~Tao,

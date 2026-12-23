@@ -35,47 +35,46 @@ hand-proved statements on finitely many examples and are not part of a proof. Th
 
 Package: [`paper3_rifford_arrival`](../../native/formalizations/paper3_rifford_arrival/)
 (Lean 4 + Mathlib v4.37.0). No `sorry`; only the axioms `propext`, `Classical.choice` and
-`Quot.sound`. The package has 1,914 declarations, which `leanchecker` replays (33 modules), and
-166 main results listed in its `formalization.yaml`, which Nanoda rechecks (49,987 declarations
-including dependencies). These figures are from the verification run recorded in commit
-`702008f`. The package README maps each statement to its Lean declaration and lists where the
-proofs depart from the manuscript.
+`Quot.sound`. The package has 2,759 declarations, 2,101 of them exported, in 41 modules, which
+`leanchecker` replays, and 188 main results listed in its `formalization.yaml`, which Nanoda
+rechecks (50,159 declarations including dependencies). These figures are from the verification run
+recorded in commit `ea2d69e`. The package README maps each statement to its Lean declaration and
+lists where the proofs depart from the manuscript.
 
-Machine-checked:
+| Manuscript | Machine-checked |
+|---|---|
+| Intro | Exact `S_1 = 1/2`, `S_2 = 2/3`, `S_3 = 3/4`, `S_4 = 31/45`, with both bounds, over real and integer speeds; non-attainment for `k = 2, 3, 4`. The bound `S_4 <= 31/45`, which the manuscript only quotes, is proved with all computation in the Lean kernel. |
+| Thm 1.1 (all of it) | `S_5 = 95/66` over real and integer speeds; `tau(v) < 95/66` for every `v`; late vectors exist exactly for `5 < v_5/v_1 < 1235/187`; for each such `rho` the supremum of `tau` is `Phi(rho)/6`, attained iff `rho >= 89167/14399`. |
+| Prop 3.1 | The trains of `17/5 <= a < b < c < e` do not cover `[1, 5]`. |
+| Sec. 2 | All lemmas (chains, strict ratio bounds, affine families, short components, grid clearing, the progression lemmas), soundness of the chain search (Def. 2.3), Rem. 2.11. |
+| Thms 1.2, 1.3 (lower bounds only) | `S_6 >= 55/42`, `S_7 >= 26433/17672`, already over integer speeds, with exact first arrivals on the explicit families. |
+| Sec. 6 | Every table row (`k = 8, 9, 10, 11, 12, 14, 16`), with the exact first arrivals and lower bounds for `S_k`; Bonfioli's `k = 8` family. |
+| Thm 1.4 | Progression barrier, `P_k -> 1/2`. |
+| Thm 1.5, Cor 1.6, Thm 1.7 | `k^(-2/3)` dispersion; sharp individual-train density barrier. |
+| Thm 1.8 | Outlier supremum. |
+| Lemmas 4.1, 4.7, Thm 4.8 | All six polynomial certificates (in Bernstein bases of natural degree rather than the manuscript's uniform degree); four budgets; shifted dispersion. |
+| Props 4.9, 4.11, 5.2 | Half-density sharpness, strict overruns, high-ratio merging. |
+| After Lemma 4.7 and Thm 4.8 | Three budgets do not suffice, half-lap majority, geometric growth. |
 
-- Exact `S_1 = 1/2`, `S_2 = 2/3`, `S_3 = 3/4` and `S_4 = 31/45`, with both bounds, over real and
-  integer speeds; non-attainment for `k = 2, 3, 4`. The bound `S_4 <= 31/45`, which the manuscript
-  only quotes, is proved purely inside the Lean kernel.
-- All Section 2 lemmas (chains, strict ratio bounds, affine families, short components, grid
-  clearing, the progression lemmas), soundness of the chain search (Def. 2.3), Rem. 2.11.
-- Lower bounds `S_5 >= 95/66`, `S_6 >= 55/42`, `S_7 >= 26433/17672` (already over integer
-  speeds, with exact first arrivals on the explicit families).
-- Every Section 6 table row (`k = 8, 9, 10, 11, 12, 14, 16`), with the exact first arrivals and
-  lower bounds for `S_k`; Bonfioli's `k = 8` family.
-- Thm 1.4 (progression barrier, `P_k -> 1/2`).
-- Thm 1.5 and Cor 1.6 (`k^(-2/3)` dispersion); Thm 1.7 (sharp individual-train density barrier).
-- Thm 1.8 (outlier supremum).
-- Lemma 4.1 (all six polynomial certificates, in Bernstein bases of natural degree rather than
-  the manuscript's uniform degree); Lemma 4.7; Thm 4.8 (shifted dispersion).
-- Prop 4.9 (half-density sharpness), Prop 4.11 (strict overruns), Prop 5.2 (high-ratio merging).
-- The consequences and example stated after Lemma 4.7 and Thm 4.8 (three budgets do not
-  suffice, half-lap majority, geometric growth).
+The upper bounds of Thm 1.1 are not proved by the manuscript's searches. Lean uses ten
+linear-arithmetic certificates (222 kB of Lean source) that the kernel checks; they were produced by
+a program that is not part of the package, and nothing computed outside Lean is trusted.
 
 **Not** in Lean:
 
-- The finite-tree exhaustive upper bounds: `S_5 <= 95/66`, `S_6 <= 55/42` (and non-attainment),
-  and `S_7` through ratio 32 (`<= 26433/17672`). So the package does not prove the equalities
-  `S_5 = 95/66`, `S_6 = 55/42`, the bounded-ratio supremum of Thm 1.3, or `S_5 > S_6 < S_7`.
-- The ratio ranges and the profile `Phi` of Thms 1.1 and 1.2.
-- The lemmas and propositions of Sections 3 and 5 that belong to these searches, and what the
-  text cites from other work or draws from these theorems (such as `tau(v) <= 223/168` for
-  `v_7 >= 28^6 v_1`).
+- The upper bound `S_6 <= 55/42` and its non-attainment.
+- The `v_6/v_1` ratio range of Thm 1.2.
+- The bounded-ratio upper bound for seven speeds (`<= 26433/17672` through ratio 32).
 
-The finite computations behind the upper bounds, ranges and profile are run by
-`ancillary/verify_paper3.py` in exact integer and rational arithmetic (all 17 checks passed on
-2026-12-23). The reductions from these theorems to the searches are proved only in the
-manuscript. The match between the Lean statements and the manuscript has not been independently
-reviewed.
+So the package does not prove `S_6 = 55/42`, the supremum of Thm 1.3, or `S_5 > S_6 < S_7`. Also not
+formalized are the lemmas and propositions of Sections 3 and 5 that belong to the six- and
+seven-speed searches, and what the text cites from other work or draws from these theorems (such as
+`tau(v) <= 223/168` for `v_7 >= 28^6 v_1`).
+
+The finite computations of the manuscript are run by `ancillary/verify_paper3.py` in exact integer
+and rational arithmetic (all 17 checks passed on 2026-12-23). For the items not in Lean, the
+reductions to the searches are proved only in the manuscript. The match between the Lean statements
+and the manuscript has not been independently reviewed.
 
 ## Where each result comes from
 
@@ -115,7 +114,7 @@ counts were rechecked in exact arithmetic.
 ## Before submission
 
 - [ ] Supply author names and affiliations (placeholder in `\author`).
-- [ ] Build the PDF with a TeX installation and read the log. This has not been done.
+- [x] Build the PDF with TeX (34 pages in tectonic 0.15.0, zero warnings or overfull boxes).
 - [ ] Decide how the Lean package is distributed and cite that location. The manuscript describes
       the formalization but gives no address for it.
 - [ ] Add the AI-assistance disclosure (`formalization.yaml` records that an AI agent produced the

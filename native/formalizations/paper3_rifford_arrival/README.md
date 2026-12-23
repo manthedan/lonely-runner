@@ -1,10 +1,10 @@
 # Paper 3: exact small cases, first-arrival witnesses, progressions, dispersion and outliers
 
 Lean 4 package for [`manuscript.tex`](../../../paper/rifford-first-arrival/manuscript.tex): the exact
-values `S₁ = 1/2`, `S₂ = 2/3`, `S₃ = 3/4`, `S₄ = 31/45` with both bounds, the lower bounds for `S₅`, `S₆`,
-`S₇` and the table of Section 6, all lemmas of Section 2 on trains, chains, bound matrices and components,
-and the results for general `k`: Theorems 1.4, 1.5, 1.7, 1.8 and 4.8, and Propositions 4.9, 4.11 and 5.2.
-What is left out rests on large computer searches and is listed below.
+values `S₁ = 1/2`, `S₂ = 2/3`, `S₃ = 3/4`, `S₄ = 31/45`, `S₅ = 95/66` with both bounds, all of Theorem 1.1 on
+five speeds, the lower bounds for `S₆`, `S₇` and the table of Section 6, all lemmas of Section 2 on trains,
+chains, bound matrices and components, and the results for general `k`: Theorems 1.4, 1.5, 1.7, 1.8 and 4.8,
+and Propositions 4.9, 4.11 and 5.2. What is left out rests on large computer searches and is listed below.
 Sources are in [`lean/`](lean). Toolchain `leanprover/lean4:v4.37.0`, Mathlib `v4.37.0`
 (`b19a33db`), as in [`paper1_fourier_certificates`](../paper1_fourier_certificates).
 
@@ -26,6 +26,11 @@ time and no earlier time is good. Runners are numbered from `0`.
 | §1 | `S_three`, `tau_three_lt`, `isLeast_fam3` | **`S₃ = 3/4`**; `τ(v) < 3/4` for every triple, and `τ(n, 2n, 3n+1) = 9n/(4(3n+1))` for `n ≥ 4` |
 | §1 | `S_four`, `tau_four_lt`, `isLeast_fam4` | **`S₄ = 31/45`**; `τ(v) < 31/45` for all four speeds, and `τ(11n, 24n+1, 36n+1, 99n+1) = 341n/(5(99n+1))` for `n ≥ 2` |
 | §1 | `SInt_one`, `SInt_two`, `SInt_three`, `SInt_four` | the same four values over integer speeds |
+| Thm. 1.1 | `S_five`, `SInt_five`, `tau_five_lt` | **`S₅ = 95/66`**, for real and for integer speeds; `τ(v) < 95/66` for all five speeds |
+| Thm. 1.1, (1.2) | `exists_late_iff`, `ratio_of_late` | a vector with `τ(v) > 5/6` and `v₅/v₁ = ρ` exists if and only if `5 < ρ < 1235/187` |
+| Thm. 1.1, (1.3) | `iSup_tau_eq_profile`, `tau_le_profile` | for each such `ρ` the supremum of `6τ(v)` over all `v` with `v₅/v₁ = ρ` is `Φ(ρ)` (`fiveProfile`) |
+| Thm. 1.1 | `profile_attained_iff`, `tau_lt_profile` | this supremum is attained if and only if `ρ ≥ 89167/14399` |
+| Prop. 3.1 | `not_cover_five_fast` | the trains of `17/5 ≤ a < b < c < e` do not cover `[1, 5]` |
 | §1 | `S_four_lt_S_three`, `S_four_lt_S_five` | `S₃ > S₄ < S₅` |
 | §1, Rifford | `not_late_of_le_four`, `exists_isGood_of_le_four` | for `k ≤ 4` there is a good time, and `τ(v) ≤ k/(k+1)`: no vector is late |
 | (2.1), (2.2) | `norm_lt_iff_mem_train`, `lt_tau_iff_cover`, `late_iff_cover` | with `v₁ = 1`: `τ(v) > X/(k+1)` exactly when the trains cover `[1, X]`; `v` is late exactly when the trains of `v₂, …, v_k` cover `[1, k]` |
@@ -43,7 +48,7 @@ time and no earlier time is good. Runners are numbered from `0`.
 | Rem. 2.11(i) | `shifted_progression` | speeds `N+j` with starts `j/k`: no good time during the first `R` laps if `N > 2k(k+1)R` |
 | Rem. 2.11(ii) | `first_intervals` | for `k ≥ 6` a chain that uses only first intervals stays below `k` |
 | Thm. 1.1, Rem. 3.4, (3.5) | `isLeast_fam5`, `tau_fam5` | `τ = 475n / (3(110n+1))` for `v = n(38,90,110,145,190) + (0,0,1,1,1)`, every `n ≥ 1` |
-| Thm. 1.1 | `S_five_ge`, `five_le_SInt` | `S₅ ≥ 95/66`, already over integer speeds |
+| Thm. 1.1 | `S_five_ge`, `five_le_SInt` | the lower bound `S₅ ≥ 95/66`, already over integer speeds |
 | Rem. 3.4 | `tau_exceptional5` | `τ(79,228,300,396,518) = 553/444` |
 | Thm. 1.2, (3.8) | `isLeast_fam6`, `tau_fam6` | `τ = 50·3509n / (7(19140n+1))` for `v = n(3509,8580,11310,14520,19140,21054) + (0,1,1,1,1,1)` |
 | Thm. 1.2 | `S_six_ge`, `six_le_SInt` | `S₆ ≥ 55/42`, already over integer speeds |
@@ -104,6 +109,29 @@ theorem. Let `1 < a < b < c` be the speeds and suppose that the trains cover `[1
 
 The kernel evaluates both the certificate and the searches; no computation outside Lean is trusted.
 
+The upper bounds of Theorem 1.1 are also proved with certificates for the checker in `Cover`, and not with the
+searches of the manuscript. Let `1 < a < b < c < e` be the speeds. The vector is late exactly when the trains
+of `a, b, c, e` cover `[1, 5]`.
+
+| Case | Claim | Certificates | Inner nodes |
+|---|---|---|---|
+| `a ≥ 17/5` | the trains of `b, c, e` do not cover the four gaps (3.2) | `certGap1`, `certGap2` | 206, 227 |
+| `a ≤ 17/5`, `e ≥ 1235/187` | the trains do not cover `[1, 5]` | `certRange1`, `certRange2` | 119, 32 |
+| `a ≤ 17/5`, `5 < e < 1235/187` | the trains do not cover both `[1, 5]` and the points from `7` to `Φ(e)` | `certProfile1`, …, `certProfile6` | 95, 46, 114, 28, 21, 22 |
+
+If `e ≤ 5`, no train contains `1`. So a late vector has `5 < e < 1235/187` and a good value `s ≤ Φ(e)`. For
+`e < 89167/14399` the certificates use a window without its right end and give `s < Φ(e)`; this is why the
+supremum is not attained there. The ten certificates have 910 inner nodes and 7519 multiplier lists, in 217 kB
+of text. They were found by a search program that is not part of this package. They are written as strings,
+which an elaborator (`CoverSyntax`) turns into terms. Neither the program nor the elaborator is trusted, since
+the kernel evaluates `check` on the resulting term. Redundant windows (`Window.shrink`) keep the certificates small: without the
+trains of smallest parameter, the other trains cover a shorter window after a small enlargement.
+
+The profile is reached by the five rows of Table 1 (`FiveProfile`). Each row is a chain with an explicit closed
+matrix of ratio bounds that forces all its jumps (`isLateRow1`, …, `isLateRow5`). Lemma 2.2(a) turns it into
+speeds with a given ratio `v₅/v₁`. That these rows suffice follows from the certificates, so the list of 1110
+late nodes is not needed.
+
 The certificates of Lemma 4.1 differ from the manuscript in one respect. The coefficient of each power of `N` is
 expanded in the Bernstein basis of its natural degree in `q` and `σ`, not of the uniform degree `ν = 6`
 or `8`. These coefficients are nonnegative too. `defect1_eq` and `defect2_eq` identify the polynomials
@@ -138,12 +166,12 @@ manuscript, with the package definitions unfolded.
 
 ## What is not proved here
 
-- The upper bounds in Theorems 1.1 and 1.2 (`S₅ ≤ 95/66`, `S₆ ≤ 55/42`), that they are not attained, and
-  the bound of Theorem 1.3 for bounded ratio. These rest on the manuscript's finite searches, which are
-  much larger than the ones for four speeds. The package therefore proves `S₅ ≥ 95/66` and
-  `S₆ ≥ 55/42`, not equality, and not `S₅ > S₆ < S₇`.
-- The ranges of `v_k/v₁` and the profile `Φ` in Theorems 1.1 and 1.2, and the propositions of Sections 3
-  and 5 that belong to these searches.
+- The upper bound `S₆ ≤ 55/42` in Theorem 1.2, that it is not attained, the range of `v₆/v₁`, and the bound of
+  Theorem 1.3 for bounded ratio. These rest on the manuscript's finite searches, which are much larger than
+  the ones for five speeds. The package therefore proves `S₆ ≥ 55/42`, not equality, and not `S₅ > S₆ < S₇`.
+- The propositions of Sections 3 and 5 that belong to these searches. The searches for five speeds, with
+  their numbers of nodes, are replaced and not reproduced. The bounds `b < 9`, `c < 16` and `e < 16` of
+  Propositions 3.2 and 3.3 follow from `e < 1235/187`.
 - What the text cites from other papers or draws from these theorems, such as `τ(v) ≤ 223/168` for
   `v₇ ≥ 28⁶v₁`.
 
@@ -159,4 +187,4 @@ lake env leanchecker Paper3RiffordArrival   # replays the declarations in the ke
 ```
 
 There is no `sorry`, `axiom` or `native_decide` in any file. The finite checks of chains use
-`decide +kernel`, which adds no axiom, and so do the certificate and the searches for four speeds.
+`decide +kernel`, which adds no axiom, and so do the certificates and searches for four and five speeds.

@@ -30,5 +30,13 @@ public import Paper3RiffordArrival.ChainSearch
 public import Paper3RiffordArrival.Cover
 public import Paper3RiffordArrival.SmallCases
 public import Paper3RiffordArrival.FourSpeeds
+public import Paper3RiffordArrival.CoverSyntax
+public import Paper3RiffordArrival.FiveWindows
+public import Paper3RiffordArrival.FiveCover1
+public import Paper3RiffordArrival.FiveCover2
+public import Paper3RiffordArrival.FiveCover3
+public import Paper3RiffordArrival.FiveCover4
+public import Paper3RiffordArrival.FiveSpeeds
+public import Paper3RiffordArrival.FiveProfile
 public import Paper3RiffordArrival.Table
 public import Paper3RiffordArrival.Remarks

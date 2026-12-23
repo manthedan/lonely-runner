@@ -10,8 +10,9 @@ import Mathlib.Tactic.Ring
 # Certificates that trains do not cover given windows
 
 A checker for the statement: no vector `x` of real numbers that satisfies given linear inequalities has
-the property that finitely many trains cover finitely many closed windows. The ends of the windows and
-the periods, offsets and radii of the trains are linear forms in `x` with integer coefficients.
+the property that finitely many trains cover finitely many windows, which are closed or half-open
+intervals. The ends of the windows and the periods, offsets and radii of the trains are linear forms in `x`
+with integer coefficients.
 
 A certificate is a tree. At a node one point of a window is chosen. If it is covered, it lies in some
 interval of some train, and this gives two more linear inequalities. For every train finitely many
@@ -46,11 +47,13 @@ structure Train where
   period : Form
   radius : Form
 
-/-- A closed window with the trains that may cover it. -/
+/-- A window with the trains that may cover it: the closed interval from `left` to `right`, or the interval
+without its right end if `halfOpen` is set. -/
 structure Window where
   left : Form
   right : Form
   trains : List Train
+  halfOpen : Bool := false
 
 /-- The point `z` lies in the interval with index `n` of the train. -/
 def Train.Mem (t : Train) (x : List ℝ) (n : ℤ) (z : ℝ) : Prop :=
@@ -59,7 +62,8 @@ def Train.Mem (t : Train) (x : List ℝ) (n : ℤ) (z : ℝ) : Prop :=
 
 /-- The trains of the window cover it. -/
 def Window.Covered (W : Window) (x : List ℝ) : Prop :=
-  ∀ z, W.left.eval x ≤ z → z ≤ W.right.eval x → ∃ t ∈ W.trains, ∃ n : ℤ, t.Mem x n z
+  ∀ z, W.left.eval x ≤ z → z ≤ W.right.eval x → (W.halfOpen = true → z < W.right.eval x) →
+    ∃ t ∈ W.trains, ∃ n : ℤ, t.Mem x n z
 
 /-- A constraint: the form is positive if the first component is `true`, and nonnegative otherwise. -/
 abbrev Constraint := Bool × Form
@@ -121,7 +125,7 @@ def check (Ws : List Window) : Tree → Goal → Bool
     match Ws[w]? with
     | none => false
     | some W => refutes ((true, W.left.addMul (-1) P) :: C) mL &&
-        refutes ((true, P.addMul (-1) W.right) :: C) mR && check Ws T (.trains C P W.trains)
+        refutes ((!W.halfOpen, P.addMul (-1) W.right) :: C) mR && check Ws T (.trains C P W.trains)
   | .cut f T T', .absurd C =>
     check Ws T (.absurd ((true, f) :: C)) && check Ws T' (.absurd ((false, Form.addMul [] (-1) f) :: C))
   | .train lo ms T T', .trains C P (t :: ts) =>
@@ -239,11 +243,17 @@ theorem holds_of_check (hW : ∀ W ∈ Ws, W.Covered x)
           by_contra! hlt
           exact not_of_refutes h1 (holds_cons (by
             simp only [eval_addMul]; push_cast; linarith) hC)
-        have h5 : P.eval x ≤ W.right.eval x := by
-          by_contra! hlt
-          exact not_of_refutes h2 (holds_cons (by
-            simp only [eval_addMul]; push_cast; linarith) hC)
-        obtain ⟨t, ht, n, hn⟩ := hW W hWm _ h4 h5
+        have h5 : ¬ Constraint.Holds (!W.halfOpen, P.addMul (-1) W.right) x := fun hc =>
+          not_of_refutes h2 fun d hd => (List.mem_cons.mp hd).elim (fun e => e ▸ hc) (hC d)
+        have h6 : (P.addMul (-1) W.right).eval x = P.eval x - W.right.eval x := by
+          simp only [eval_addMul]; push_cast; ring
+        obtain ⟨t, ht, n, hn⟩ := hW W hWm _ h4
+          (by
+            by_contra! hlt
+            exact h5 ⟨by linarith, fun _ => by linarith⟩)
+          (fun hh => by
+            by_contra! hle
+            exact h5 ⟨by linarith, fun he => by simp [hh] at he⟩)
         exact ih (.trains C P W.trains) (hp W hWm) h3 hC t ht n hn
     · simp [check] at h
     · simp [check] at h

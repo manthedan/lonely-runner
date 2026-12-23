@@ -2,11 +2,12 @@ version: v0.4
 project:
   name: "Exact first arrivals for few runners, dispersion, progressions and outliers"
   description: >-
-    The part of the Paper 3 manuscript that does not rest on a large
-    computer search. The exact suprema S_1 = 1/2, S_2 = 2/3, S_3 = 3/4 and
-    S_4 = 31/45 are proved with both bounds. Exact first arrivals for
-    infinite families give S_5 >= 95/66, S_6 >= 55/42 and
-    S_7 >= 26433/17672; the table of Section 6 and Bonfioli's eight-runner
+    The Paper 3 manuscript except for the upper bounds for six and seven
+    speeds. The exact suprema S_1 = 1/2, S_2 = 2/3, S_3 = 3/4, S_4 = 31/45
+    and S_5 = 95/66 are proved with both bounds. Theorem 1.1 on five speeds
+    is complete: the supremum is not attained, and the range of v_5/v_1 for
+    late vectors and the profile Phi are exact. Exact first arrivals for
+    infinite families give S_6 >= 55/42 and S_7 >= 26433/17672; the table of Section 6 and Bonfioli's eight-runner
     family are also proved. The lemmas of Section 2 on trains, chains,
     bound matrices, the chain search and components are included. For
     general k: the arithmetic progression barrier, the dispersion theorem
@@ -24,7 +25,7 @@ classification:
 sources:
   - title: "How late can the first lonely time be? Exact small cases, arithmetic progressions, and dispersion"
     type: manuscript
-    location: "Equation (1.1), the values of S_1 to S_4 in Section 1, lower bounds of Theorems 1.1 to 1.3, Theorems 1.4, 1.5, 1.7, 1.8 and 4.8, Corollary 1.6, Section 2, Propositions 4.9, 4.11 and 5.2, Section 6"
+    location: "Equation (1.1), the values of S_1 to S_4 in Section 1, Theorem 1.1, lower bounds of Theorems 1.2 and 1.3, Theorems 1.4, 1.5, 1.7, 1.8 and 4.8, Corollary 1.6, Section 2, Propositions 4.9, 4.11 and 5.2, Section 6"
     id: ../../../../paper/rifford-first-arrival/manuscript.tex
     relationship: formalizes
     note: Coverage and omissions are listed in ../README.md.
@@ -592,6 +593,94 @@ status:
       file: Paper3RiffordArrival/FourSpeeds.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.check_certGap1
+      file: Paper3RiffordArrival/FiveCover1.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice]
+    - declaration: Paper3.check_certGap2
+      file: Paper3RiffordArrival/FiveCover2.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice]
+    - declaration: Paper3.check_certRange1
+      file: Paper3RiffordArrival/FiveCover3.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice]
+    - declaration: Paper3.check_certRange2
+      file: Paper3RiffordArrival/FiveCover3.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice]
+    - declaration: Paper3.check_certProfile1
+      file: Paper3RiffordArrival/FiveCover4.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice]
+    - declaration: Paper3.check_certProfile2
+      file: Paper3RiffordArrival/FiveCover4.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice]
+    - declaration: Paper3.check_certProfile3
+      file: Paper3RiffordArrival/FiveCover4.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice]
+    - declaration: Paper3.check_certProfile4
+      file: Paper3RiffordArrival/FiveCover4.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice]
+    - declaration: Paper3.check_certProfile5
+      file: Paper3RiffordArrival/FiveCover4.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice]
+    - declaration: Paper3.check_certProfile6
+      file: Paper3RiffordArrival/FiveCover4.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice]
+    - declaration: Paper3.not_cover_five_fast
+      file: Paper3RiffordArrival/FiveSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.ratio_lt_of_cover
+      file: Paper3RiffordArrival/FiveSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.exists_not_mem_le_profile
+      file: Paper3RiffordArrival/FiveSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.ratio_of_late
+      file: Paper3RiffordArrival/FiveSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.tau_le_profile
+      file: Paper3RiffordArrival/FiveSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.tau_lt_profile
+      file: Paper3RiffordArrival/FiveSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.tau_five_lt
+      file: Paper3RiffordArrival/FiveSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.S_five
+      file: Paper3RiffordArrival/FiveSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.SInt_five
+      file: Paper3RiffordArrival/FiveSpeeds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.exists_late_iff
+      file: Paper3RiffordArrival/FiveProfile.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.iSup_tau_eq_profile
+      file: Paper3RiffordArrival/FiveProfile.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Paper3.profile_attained_iff
+      file: Paper3RiffordArrival/FiveProfile.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
     - declaration: Paper3.isLeast_witness8
       file: Paper3RiffordArrival/Table.lean
       sorry_count: 0
@@ -709,19 +798,22 @@ automation:
   spend_usd: not tracked
 fidelity:
   divergences: >-
-    Only lower bounds for S_5, S_6 and S_7 are proved, not the matching
-    upper bounds, which rest on large computer searches. The manuscript
-    quotes S_4 <= 31/45 from a separate computation; here it is proved by a
-    certificate and chain searches that the kernel evaluates. The first
+    Only lower bounds for S_6 and S_7 are proved, not the upper bounds,
+    which rest on large computer searches. The manuscript quotes
+    S_4 <= 31/45 from a separate computation; here it is proved by a
+    certificate and chain searches that the kernel evaluates. The upper
+    bounds of Theorem 1.1 are proved with ten certificates in linear
+    arithmetic, which the kernel checks, instead of the box searches and the
+    chain search with 3333 nodes of the manuscript. The first
     arrival of Bonfioli's family is given for every j, which is more than
     the manuscript states. The certificates use the Bernstein basis of
     natural degree. Some hypotheses are weaker than in the manuscript:
     Theorem 4.8 needs a common start only for speeds below Q, Proposition
     4.9 allows all real B, H and V, and Proposition 5.2 does not assume that
     S_(k-1) is finite. The consequence of Theorem 4.8 for geometric growth
-    is derived from Corollary 1.6(ii). Not formalized: the ranges of v_k/v_1
-    and the profile Phi in Theorems 1.1 and 1.2, and the bounded-ratio bound
-    of Theorem 1.3.
+    is derived from Corollary 1.6(ii). Not formalized: the upper bound and the
+    range of v_6/v_1 in Theorem 1.2, and the bounded-ratio bound of
+    Theorem 1.3.
 review:
   status: self-assessed
   notes: >-

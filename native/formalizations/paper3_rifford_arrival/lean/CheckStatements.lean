@@ -325,22 +325,23 @@ example {k : ℕ} [NeZero k] [NeZero (k - 1)] {v : Fin k → ℝ} (hv : 0 < v 0 
     tau v ≤ S (k - 1) + ((1 / ((k : ℝ) * (k + 1)) : ℝ) : EReal) :=
   merging hv ((le_div_iff₀ hv.1).mp hratio)
 
-/-! ### Exact values of `S₁`, `S₂`, `S₃` and `S₄` -/
+/-! ### Exact values of `S₁`, `S₂`, `S₃`, `S₄` and `S₅` -/
 
 example : ⨆ (v : Fin 1 → ℝ) (_ : 0 < v 0 ∧ StrictMono v), tau v = ((1 / 2 : ℝ) : EReal) := S_one
 example : ⨆ (v : Fin 2 → ℝ) (_ : 0 < v 0 ∧ StrictMono v), tau v = ((2 / 3 : ℝ) : EReal) := S_two
 example : ⨆ (v : Fin 3 → ℝ) (_ : 0 < v 0 ∧ StrictMono v), tau v = ((3 / 4 : ℝ) : EReal) := S_three
 example : ⨆ (v : Fin 4 → ℝ) (_ : 0 < v 0 ∧ StrictMono v), tau v = ((31 / 45 : ℝ) : EReal) := S_four
+example : ⨆ (v : Fin 5 → ℝ) (_ : 0 < v 0 ∧ StrictMono v), tau v = ((95 / 66 : ℝ) : EReal) := S_five
 
 -- The same suprema over integer speeds.
 example (k : ℕ) [NeZero k] : SInt k =
     ⨆ (v : Fin k → ℕ) (_ : 0 < (v 0 : ℝ) ∧ StrictMono fun i => (v i : ℝ)), tau fun i => (v i : ℝ) :=
   rfl
 example : SInt 1 = ((1 / 2 : ℝ) : EReal) ∧ SInt 2 = ((2 / 3 : ℝ) : EReal) ∧
-    SInt 3 = ((3 / 4 : ℝ) : EReal) ∧ SInt 4 = ((31 / 45 : ℝ) : EReal) :=
-  ⟨SInt_one, SInt_two, SInt_three, SInt_four⟩
+    SInt 3 = ((3 / 4 : ℝ) : EReal) ∧ SInt 4 = ((31 / 45 : ℝ) : EReal) ∧
+    SInt 5 = ((95 / 66 : ℝ) : EReal) := ⟨SInt_one, SInt_two, SInt_three, SInt_four, SInt_five⟩
 
--- One speed has its first good time after half a lap. For two, three and four speeds the supremum is
+-- One speed has its first good time after half a lap. For two to five speeds the supremum is
 -- not attained: there is a good time strictly before it.
 example {v : Fin 1 → ℝ} (hv : 0 < v 0) : IsLeast (goodLaps 1 v) (1 / 2) :=
   unfold_isLeast (isLeast_one hv)
@@ -350,6 +351,8 @@ example {v : Fin 3 → ℝ} (hv : 0 < v 0 ∧ StrictMono v) : ∃ x ∈ goodLaps
   tau_lt_iff.mp (tau_three_lt hv)
 example {v : Fin 4 → ℝ} (hv : 0 < v 0 ∧ StrictMono v) : ∃ x ∈ goodLaps 4 v, x < 31 / 45 :=
   tau_lt_iff.mp (tau_four_lt hv)
+example {v : Fin 5 → ℝ} (hv : 0 < v 0 ∧ StrictMono v) : ∃ x ∈ goodLaps 5 v, x < 95 / 66 :=
+  tau_lt_iff.mp (tau_five_lt hv)
 
 -- The families that approach the suprema: `(n, 2n + 1)`, `(m, 2m, 3m + 1)` with `m = n + 3`, and
 -- `(11m, 24m + 1, 36m + 1, 99m + 1)` with `m = n + 1`.
@@ -384,6 +387,29 @@ example {k : ℕ} [NeZero k] (hk : k ≤ 4) {v : Fin k → ℝ} (hv : 0 < v 0 �
 
 example : S 4 < S 3 := S_four_lt_S_three
 example : S 4 < S 5 := S_four_lt_S_five
+
+/-! ### Theorem 1.1: the range of `v₅ / v₁` and the profile -/
+
+-- A vector with `τ(v) > 5/6` and `v₅ / v₁ = ρ` exists if and only if `5 < ρ < 1235/187`.
+example (ρ : ℝ) : (∃ v : Fin 5 → ℝ, (0 < v 0 ∧ StrictMono v) ∧ v 4 / v 0 = ρ ∧
+    ((5 / 6 : ℝ) : EReal) < tau v) ↔ 5 < ρ ∧ ρ < 1235 / 187 := exists_late_iff
+
+-- The function `Φ` of (1.3).
+example (ρ : ℝ) : fiveProfile ρ =
+    if ρ ≤ 725 / 133 then 475 / (11 * ρ)
+    else if ρ ≤ 7163 / 1309 then 2527 / 319
+    else if ρ ≤ 89167 / 14399 then 89167 / (2057 * ρ)
+    else if 85 / 13 < ρ ∧ ρ < 361 / 55 then 49 / ρ
+    else 7 := rfl
+
+-- For every such `ρ` the supremum of `τ` over the vectors with `v₅ / v₁ = ρ` is `Φ(ρ) / 6`, and it is
+-- attained if and only if `ρ ≥ 89167/14399`.
+example {ρ : ℝ} (h1 : 5 < ρ) (h2 : ρ < 1235 / 187) :
+    ⨆ (v : Fin 5 → ℝ) (_ : (0 < v 0 ∧ StrictMono v) ∧ v 4 / v 0 = ρ), tau v =
+      ((fiveProfile ρ / 6 : ℝ) : EReal) := iSup_tau_eq_profile h1 h2
+example {ρ : ℝ} (h1 : 5 < ρ) (h2 : ρ < 1235 / 187) :
+    (∃ v : Fin 5 → ℝ, (0 < v 0 ∧ StrictMono v) ∧ v 4 / v 0 = ρ ∧
+      tau v = ((fiveProfile ρ / 6 : ℝ) : EReal)) ↔ 89167 / 14399 ≤ ρ := profile_attained_iff h1 h2
 
 /-! ### Section 2: trains -/
 

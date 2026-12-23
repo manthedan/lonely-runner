@@ -222,7 +222,7 @@ theorem exists_uncovered4 {q r x y : ℝ} (hq : q < 1) (hrq : r < q) (hr : 1 < 4
     intro n j h
     simp only [Cover.Window.Covered, window4, Cover.Form.eval] at h
     push Not at h
-    obtain ⟨z, h1, h2, h3⟩ := h
+    obtain ⟨z, h1, h2, -, h3⟩ := h
     push_cast at h1 h2
     refine ⟨z, by linarith, by linarith, fun l hl => ?_, fun l hl => ?_⟩
     · refine h3 _ List.mem_cons_self l ?_

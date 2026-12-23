@@ -349,6 +349,40 @@ Section~\ref{sec:upper} contains the harmonic taper, the proof of
 Theorem~\ref{thm:smm}, small examples, and the proof of
 Corollary~\ref{cor:lrc}. Section~\ref{sec:open} lists open problems.
 
+% TODO before submission: give the public archive address of the Lean sources
+% and the statement on AI assistance.
+\paragraph{Formal verification.}
+Theorems~\ref{thm:main}, \ref{thm:signs}, \ref{thm:smm} and \ref{thm:extension},
+Corollary~\ref{cor:lrc}, and Propositions \ref{prop:criterion}, \ref{prop:grid},
+\ref{prop:dilation}, \ref{prop:positivity}, \ref{prop:taper} and \ref{prop:small}
+have been machine-checked in Lean~4 (version 4.37.0) with the library Mathlib.
+There are two packages, neither of which depends on the other. The first proves
+Theorem~\ref{thm:main}(i) with $c_0=10^{-18}$ and Theorem~\ref{thm:main}(iii),
+Theorem~\ref{thm:signs} with $C_0=2^{17}$, the results of
+Sections \ref{sec:prelim}--\ref{sec:lower} in the forms described below, and
+Proposition~\ref{prop:small}(ii). The second proves
+Theorem~\ref{thm:main}(ii), Theorem~\ref{thm:smm}, Proposition~\ref{prop:small},
+Theorem~\ref{thm:extension}, Corollary~\ref{cor:lrc}, and the implication from
+tests to \eqref{eq:lonely} together with the example $15/94<1/6$ of
+Section~\ref{sec:intro}. Each package has its own, textually identical,
+definition of $d^*(m,r)$, and no single Lean statement combines the two halves of
+Theorem~\ref{thm:main} into $d^*(m,r)=\Theta(m/\log m)$.
+
+The formal proofs do not follow the text line by line. For instance, the torus
+integrals in Lemmas \ref{lem:linear}--\ref{lem:gen} are replaced by averages over
+a finite grid, and those lemmas are stated for the grid; Lemma~\ref{lem:growth} is
+proved only for polynomials in $\cos\theta$, which is all that is needed, by
+extremality of the Chebyshev polynomials; the sets of coordinates chosen in
+Lemma~\ref{lem:pivots} and in the proof of Corollary~\ref{cor:lrc} are built
+greedily; some parameters in Section~\ref{ss:extension} differ; and Lemmas
+\ref{lem:params} and \ref{lem:core} are not stated separately. The remarks and
+the open problems are not formalized. The packages contain no \texttt{sorry} and
+no \texttt{native\_decide}, and use only the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. They were replayed with
+\texttt{leanchecker}, and their listed main results with the independently written
+checker Nanoda. These checks concern the Lean statements; that the latter express
+the statements of this paper has not yet been reviewed independently.
+
 \section{Preliminaries and the reduction to positive cubature}\label{sec:prelim}
 
 \subsection{Notation}

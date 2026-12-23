@@ -44,15 +44,86 @@ The original checks of the coarse progression grid, colour estimates,
 Fourier exclusion, shifted witness, first-window bounds and effective
 exponents are retained.
 
-## Lean 4 scope
+## Lean 4 verification
 
 The [Lean 4 package](../../native/formalizations/paper2_uniform_shift/README.md)
-machine-checks the first-window √2 − 1 result, forest lemma, a_k ≥ 1
-for k ≥ 2, the exact 2×2 grid value 4Γ = 3/2 and the witness giving
-a₆ ≤ 48/35. It also checks the 2×3 grid upper bound. The sharp six-runner
-lower bound, classification, non-collinear theorem and uniform margin
-are outside that formalisation. The package README gives build and
-axiom-checking commands.
+formalizes Theorems 1.1, 1.2 and 1.4 and parts of Theorem 1.3, with Lean and
+Mathlib v4.37.0. It has 532 declarations, no `sorry` and no `native_decide`,
+and uses only the standard axioms `propext`, `Classical.choice` and
+`Quot.sound`. It is replayed by `leanchecker`; its 58 listed main results and
+their dependencies (53,223 declarations) are also checked by Nanoda.
+
+### What is machine-checked
+
+Names are in the `Paper2` namespace.
+
+| Manuscript | Lean declaration | Statement |
+| --- | --- | --- |
+| Theorem 1.1 | `uniform_separation` | a_k ≥ 1 + ½·10^-600 for every k ≥ 3 |
+| Theorem 1.1 | `uniform_separation_paper` | a_k ≥ 1 + ½·10^-300,000,000, as printed |
+| Theorem 1.1 | `one_lt_iInf_aConst` | inf over k ≥ 3 of a_k is greater than 1 |
+| Theorem 1.1, other forms | `uniform_separation_rank`, `uniform_separation_real` | The 10^-600 margin for integer vectors of any rank and for distinct real speeds |
+| Theorem 1.2 (i) | `aConst_le_rank`, `isGLB_rank` | Same infimum a_k in every rank |
+| Theorem 1.2 (ii) | `shifted_lower_bound` | Lower bound for the ordinary shifted problem |
+| Theorem 1.2 (iii) | `grid_lower`, `grid_lower_sharp` | 2×n grid lower bound, sharp at n = 2 |
+| Theorem 1.3, k = 3 | `noncollinear_three` | 3Γ = 3/2 for non-collinear triples |
+| Theorem 1.3, upper bounds | `grid23_upper`, `six_upper` | 6Γ of the 2×3 grid is at most 3/2; a₆ ≤ 48/35 |
+| Theorem 1.4 (i) | `sInf_real_eq_sInf_nat` | Real and integer speed infima coincide for all fixed phases |
+| Theorem 1.4 (i), free shift | `isGLB_real` | a_k is also the infimum over distinct real speeds |
+| Theorem 1.4 (ii), lower bound | `window_lower_bound`, `window_exists` | k·L₁ ≥ √2 − 1 on the first unit window, even with repeated speeds |
+| Theorem 1.4 (ii), sharpness | `window_sharp_even`, `window_odd`, `window_odd_tendsto` | Equality of the infimum for even k; convergence along odd k |
+| Lemma 2.2, Proposition 2.3 | `forest_lemma`, `one_le_aConst` | Forest lemma; a_k ≥ 1 for k ≥ 2 |
+
+### The checked proof of Theorem 1.1 is different
+
+It follows the manuscript up to the persistence of adjacency, obtained from
+the window inequality. It then replaces the line system, levels and resampling
+(including the effective argument of Appendix A) by a shorter two-step
+faster-runner contradiction: two successive steps produce many much faster
+runners, and one of them must pass a pair of neighbours whose gap hardly
+changes. This gives the margin ½·10^-600. The manuscript's own proofs of
+Theorem 1.1 are not machine-checked, and the sharper argument is written out
+only in the Lean sources and the package README.
+
+### What is not yet in Lean
+
+- Theorem 1.3: the lower bound a₆ ≥ 48/35.
+- Theorem 1.3: that only six-term arithmetic progressions attain it.
+- Theorem 1.3: the classification of the four integer six-element sets with
+  6Γ < 24/17, and the boundary example 012567.
+- Theorem 1.3: the sharp non-collinear minima for k = 4, 5, 6. Only the upper
+  bounds from the 2×2 grid (k = 4) and the 2×3 grid (k = 6) are formalized.
+- Section 4: the results by residue class modulo three.
+
+These rely on the manuscript text and
+[`ancillary/verify_paper2.py`](ancillary/verify_paper2.py), an exact computer
+check that is not a formal proof.
+
+**Independent statement-alignment review is pending.** The package metadata
+records it as self-assessed, with no line-by-line human review. There is no
+Challenge/Solution pair, so there has been no Comparator run;
+`CheckStatements.lean` restates the main results with the package definitions
+unfolded.
+
+### Reproduce the Lean checks
+
+From the repository root:
+
+    cd native/formalizations/paper2_uniform_shift/lean
+    lake exe cache get
+    lake build
+    lake env lean CheckStatements.lean
+    lake env lean CheckAxioms.lean
+    LEAN_NUM_THREADS=1 lake env leanchecker Paper2UniformShift
+
+The Nanoda replay uses
+[`scripts/verify_lean_package.py`](../../scripts/verify_lean_package.py). It
+needs `leanexport`, `nanoda_bin`, the Python packages `jsonschema` and `PyYAML`,
+and a local copy of the formalization.yaml v0.4 schema. From the repository
+root:
+
+    python3 scripts/verify_lean_package.py \
+        native/formalizations/paper2_uniform_shift/lean SCHEMA_JSON
 
 ## Sources and review
 

@@ -105,6 +105,9 @@ length at least $(2+c)/k$, more than twice the average spacing, contains no
 runner. We give a soft proof of $\inf_{k\ge3}a_k>1$ in
 Section~\ref{sec:main}, and the effective bound in
 Appendix~\ref{app:effective}. No attempt has been made to optimise constants.
+The much sharper bound $a_k\ge1+\frac12\cdot10^{-600}$ has a machine-checked
+proof by a different argument, which is not written out here; see
+\emph{Formal verification} below.
 
 For distinct vectors $v_1,\dots,v_k\in\Z^r$ define
 \[
@@ -186,13 +189,55 @@ bound uniform over all real speeds on a fixed time window has a different
 constant and nature from the full-time problem, even though by (i) nothing
 is gained or lost on the whole half-line by restricting to integers.
 
-\begin{remark}[Formal verification]
-A companion Lean~4 development verifies the first-window result
-$\sqrt2-1$ in Theorem~\ref{thm:time}(ii), Lemma~\ref{lem:forest}, the baseline
-$a_k\ge1$ for $k\ge2$, the square identity $4\Gamma(\{0,1\}^2)=3/2$
-and the witness giving $a_6\le48/35$. The matching six-runner lower
-bound, classification and uniform margin are outside this formalisation.
-\end{remark}
+\begin{sloppypar}
+\paragraph{Formal verification.}
+A companion development in Lean~4 with Mathlib v4.37.0, comprising $532$
+declarations, formalizes a large part of this paper. It contains no
+\texttt{sorry} and uses no axioms beyond the three standard ones
+(\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}). Its
+modules are replayed by \texttt{leanchecker}, and its main results, together
+with their dependencies ($53{,}223$ declarations), are checked again by
+Nanoda, an independent type checker for Lean. The following are
+machine-checked:
+\begin{itemize}
+\item Theorem~\ref{thm:main}, in the stronger form
+ $a_k\ge1+\frac12\cdot10^{-600}$ for all $k\ge3$
+ (\texttt{uniform\_separation}); it implies both the displayed bound
+ $1+\frac12\cdot10^{-300{,}000{,}000}$ (\texttt{uniform\_separation\_paper})
+ and $\inf_{k\ge3}a_k>1$ (\texttt{one\_lt\_iInf\_aConst});
+\item Theorem~\ref{thm:rank}, including the shifted lower bound~(ii) and the
+ $2\times n$ grid bound~(iii) with equality at $n=2$;
+\item from Theorem~\ref{thm:six}, the non-collinear value $3/2$ for $k=3$
+ (\texttt{noncollinear\_three}) and the upper bounds
+ $6\Gamma(\{0,1\}\times\{0,1,2\})\le3/2$ (\texttt{grid23\_upper}) and
+ $a_6\le48/35$ (\texttt{six\_upper});
+\item Theorem~\ref{thm:time}(i), that real and integer speeds have the same
+ infimum (\texttt{sInf\_real\_eq\_sInf\_nat}), with its analogue for the free
+ shift (\texttt{isGLB\_real});
+\item Theorem~\ref{thm:time}(ii), both the universal bound $\sqrt2-1$ on the
+ first unit window and its sharpness;
+\item Lemma~\ref{lem:forest} and Proposition~\ref{prop:baseline}.
+\end{itemize}
+The checked proof of Theorem~\ref{thm:main} differs from the written ones.
+As in Section~\ref{sec:main}, it deduces from the window inequality that
+adjacency persists. It then replaces both the limiting line system with its
+infinite descent and the effective argument of Appendix~\ref{app:effective}
+(levels and resampling) by a shorter contradiction: two successive steps to
+faster runners give many much faster runners, one of which must pass a pair of
+neighbours whose gap hardly changes. Thus the statement of
+Theorem~\ref{thm:main} is verified, but the proofs written in
+Section~\ref{sec:main} and Appendix~\ref{app:effective} are not.
+
+The following are \emph{not} formalized: the lower bound $a_6\ge48/35$ in
+Theorem~\ref{thm:six}; the assertion that only six-term arithmetic
+progressions attain it; the classification of the four integer six-element
+sets with $6\Gamma<24/17$; the sharp non-collinear minima for $k=4,5,6$; and
+the results modulo three in Section~\ref{sec:rank}. For these we rely on the
+text and on exact finite computations in the ancillary script
+\texttt{verify\_paper2.py}, which are a computer check but not a formal proof.
+An independent review of the agreement between the Lean statements and those
+printed here is still pending.
+\end{sloppypar}
 
 \subsection{Outline of the proof of uniform separation}
 Rescale the circle to length $k$, so that the average gap is $1$. In a window
@@ -1432,7 +1477,9 @@ full-time infimum $\inf k\,L$ as $k\to\infty$.
 
 We prove $a_k\ge1+\frac12\cdot10^{-300000000}$ for all $k\ge3$, using the
 quantitative estimates of
-\S\S\ref{ssec:deficit}--\ref{ssec:slopes} but no limiting argument. Put
+\S\S\ref{ssec:deficit}--\ref{ssec:slopes} but no limiting argument. (The
+formal verification described in the introduction reaches the sharper constant
+$\frac12\cdot10^{-600}$ by a different route.) Put
 \[
  \epsilon=10^{-3000000},\qquad\rho=\epsilon^{100},
 \]

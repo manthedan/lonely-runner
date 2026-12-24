@@ -1,0 +1,30 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W73B_FOUR_COPY_TEST",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "H, G, Z_j",
+      "definition": "At denominator 4m, put D=m/4. For each index modulo D test both pairs above it modulo 2D. H requires two projected odd incidences per pair, allowing one pair to be filled by the single even outsider when available. G records protected holes before adding top speeds at m=128. Z_j records outsider assignments with at most j classes modulo 8 so far meeting G outside H.",
+      "invariants": [
+        "Every index covered on all four copies by outsiders belongs to H.",
+        "At m=256, zero or one unit of projected protected credit over a pair modulo 32 requires two or at least one of its members in H respectively.",
+        "Exact coverage at m=128 and the projected requirements at m=256 can be intersected on the same 256 outsider lift choices."
+      ],
+      "source": "Wave 73B blueprint.md Steps 3–8."
+    },
+    {
+      "id": "OBJ_W73B_PREFIX_TERMINALS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "D, x, M",
+      "definition": "At depth h set D=2^h and x=floor(D alpha). Test each cell uniformly for B>=D. On every retained cell split off the exact integers D^2/(x+1)<M<=D^2/x for the terminal block B=D before passing the two children to the next depth.",
+      "invariants": [
+        "The uniform test discards cells only with a checked separating weight vector.",
+        "Each terminal integer surviving the lower edge is checked with all individual shell inequalities and the half-turn criterion in the case of equality."
+      ],
+      "source": "Wave 73B blueprint.md Steps 10–14."
+    }
+  ],
+  "counterexamples": []
+}

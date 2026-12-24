@@ -1,0 +1,52 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W73C_CAP",
+      "kind": "proto_definition",
+      "symbol": "J_d, k",
+      "definition": "After simultaneous pruning through 13 and choice of scale, use centered windows of length max(1,u), with x=min(1,u) and w clipped between 358/1000 and 1 from 154/(1000x). Subtract the smaller of the pair kernel and k/2 times positive divided core penetration, k=69/100.",
+      "invariants": [
+        "The missing normalized area is bounded by a convex quadratic perspective on each knot rectangle.",
+        "The shared excess is charged using the maximum of k and the average of the two weights."
+      ],
+      "status": "audited",
+      "source": "Wave 73C blueprint.md Steps 2–7."
+    },
+    {
+      "id": "OBJ_W73C_MASK",
+      "kind": "proto_definition",
+      "symbol": "F_S(t), H",
+      "definition": "Count exposed facing incidences before time t on types in S. Delete their preimages in a nonempty finite set of divided laws with harmonic sum H. Test variance of the remaining count in a window of length T by Step 15.",
+      "invariants": [
+        "Every primitive pair with at least one endpoint in S loses its triangular window integral within the divided exclusion radius.",
+        "A cubic incidence lower bound sufficient for all window lengths and all divisor sets follows from the power 4/3 shell sum."
+      ],
+      "status": "audited",
+      "source": "Wave 73C blueprint.md Steps 14–17."
+    },
+    {
+      "id": "OBJ_W73C_TABLE",
+      "kind": "proto_definition",
+      "symbol": "I, J",
+      "definition": "Use two lengths 1,R at normalized cost shares 9/20 and 11/20. In each Step 18 cell mix nested divisor ideals of face and switch shells through ten at relative density (6079/10000)/gamma. Require all eight length and class half-balances and signed volume one.",
+      "invariants": [
+        "Each switch is matched at its own face release.",
+        "The Step 15 inequalities are linear in the cell mixtures."
+      ],
+      "status": "audited",
+      "source": "Wave 73C blueprint.md Steps 18–21."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W73C_COUPLED",
+      "kind": "finite_family",
+      "definition": "The REF2 and REF3 cell laws with the Step 19 initial transfers and nine solved alternatives, plus the ratio-two maximizing law with no initial transfer.",
+      "properties": [
+        "The first two pass the full family of linear incidence tests at costs 13/8 and 8/5.",
+        "The last maximizes the Step 21 incidence at ratio two for divisor sets of harmonic sum at most ten.",
+        "These are projected contact measures. Existence of corresponding stationary covers is open."
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # State of the Lonely Runner project
 
-*Draft, 24 December 2026, through Wave 72E. There are 1192 claim cards in `native/claims.jsonl`, 808 objects/counterexamples in `native/objects.yaml` and 215 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
+*Draft, 24 December 2026, through Wave 73E. There are 1207 claim cards in `native/claims.jsonl`, 823 objects/counterexamples in `native/objects.yaml` and 220 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
 
 **Bottom line.** The Lonely Runner Conjecture (LRC) is open and nothing here proves it. The strongest universal result is machine-checked: clearance $`>0.5275/k`$ for every speed set. No result has been reviewed by a human mathematician. AI systems produced the arguments, the audits and this summary. The cards are authoritative where this summary paraphrases.
 
@@ -20,20 +20,20 @@ LRC says $`L(V)\ge1/(k+1)`$, with equality at $`V=\{1,\dots,k\}`$. The trivial b
 |---|---|---:|
 | `LEAN_VERIFIED` | Lean 4 proof, no `sorry`, three standard axioms. Build evidence differs, see Section 8. | 10 |
 | `DOUBLE_AUDITED` | Promoted after a second AI review (definition below). **Not** human review. | 319 |
-| `AUDITED` | AI cross-audit, not promoted further. | 635 |
+| `AUDITED` | AI cross-audit, not promoted further. | 645 |
 | `LITERATURE` | Published peer-reviewed external theorem (`INPUT_SZEMEREDI`, `INPUT_FIVE_SPEEDS`). Proof not checked here. | 2 |
 | `PROVED_UNAUDITED` | Written proof, no cross-audit. | 15 |
 | `DRAFT_MAIN_REPO` | Older prose draft, never audited in this system. | 20 |
 | `DRAFT_REPLAYED` | Finite computations rerun, argument not audited. | 1 |
 
-The other cards are 100 cards marked `OPEN` and 90 falsified claims.
+The other cards are 105 cards marked `OPEN` and 90 falsified claims.
 
 **What `DOUBLE_AUDITED` records.** A card's audit record promoted it after a second AI review. In the companion bundles checked for this definition (Waves 53B, 55A, 55G, 59C, 59D, 59H, 61F), two AI reviewer runs accepted the result, usually from two different models, with amendments recorded there. Waves 59H and 61F say the original second-review text was not preserved. Two limits apply.
 
 - The tier is not a count of reviewers. Many Wave 61–64 results accepted by two cross-provider reviewers are recorded as `AUDITED` (for example `THM_W60C_EFFECTIVE_MARGIN` and `THM_W64A_UNRESTRICTED`).
 - On older cards the record is often not on the card: 241 of the 319 `source` fields do not mention an audit. Those histories were not re-verified for this document.
 
-**A tier is local.** Following `depends_on` transitively over all 1192 cards, **17 of 319** `DOUBLE_AUDITED` and **31 of 635** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=918`, `conditional=84`, `conditional_audited=48`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
+**A tier is local.** Following `depends_on` transitively over all 1207 cards, **17 of 319** `DOUBLE_AUDITED` and **31 of 645** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=928`, `conditional=84`, `conditional_audited=48`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
 
 **Calibration is limited.** The Wave 52 blind benchmark reports 6/6 planted errors found and 0/6 false alarms on 12 manuscripts (`gpt-6.3-astra` and `claude-opus-5-6`). The missed-error rate on new proofs is unknown.
 
@@ -227,6 +227,16 @@ All ten new AI-audited theorems have unconditional dependencies in the graph. Fi
 - [72C](native/blueprints/wave72c.md) extends the Wave 69C mixed-band conclusions to tail proportions up to $`6009/8000`$ at every fixed ratio and $`1601/2000`$ at ratio $`5/2`$. The specific contact table `EX_W71C_MATCH` cannot arise from a covering packet law. Other tables at cost $`13/8`$ remain possible.
 - [72D](native/blueprints/wave72d.md) resolves `OPEN_W71D_EIGHT_LIGHTS`. For any nine distinct positive integer speeds, eight zero starts and one arbitrary start, clearance reaches at least $`1/10`$. A grid of denominator $`10H`$ handles both remaining corners with stationary speed $`H`$ divisible by 125. The replay checks all 7,035 slope orbits.
 - [72E](native/blueprints/wave72e.md) counts unions of divisibility events to handle shared denominators in dense grid families. Under the majority, load and resonance hypotheses, strict failure forces $`\Omega(n/\log n)`$ speeds outside the family. For edited grids meeting the extremal order tests, up to 15% of insertions may lie outside the multiples of $`G`$.
+
+### Wave 73A–73E
+
+The nine new AI-audited theorems and one AI-audited barrier have unconditional dependencies in the graph. Five new questions remain open.
+
+- [73A](native/blueprints/wave73a.md) gives $`\limsup \gamma_0/N\le4457/5616`$ for speeds below $`3N`$. For odd $`N`$ with $`\varphi(N)/N`$ bounded away from zero, even near-optimal fractional covers have linear interval discrepancy. In four finite cases, deleting speed $`2N`$ forces $`\gamma_2>N-1`$.
+- [73B](native/blueprints/wave73b.md) rules out both nine-outsider orbits at $`k=19,20`$ by testing through denominator 1024. A strict majority in the top three 2-adic levels gives strict clearance for every even $`k\ge16`$ and every odd $`17\le k\le2^{33}-1`$. The replay checks 1,193 terminal certificates and leaves 117 possible cells at depth 32 for larger odd sizes.
+- [73C](native/blueprints/wave73c.md) extends the mixed-band conclusions to tail proportions through $`15053/20000`$ uniformly, $`101/125`$ at ratio two and $`397/500`$ at ratio three. Projected contact tables pass the incidence tests at costs $`13/8`$ and $`8/5`$ respectively. Whether stationary covers realize these tables remains open.
+- [73D](native/blueprints/wave73d.md) proves $`L(V;e_i/2+\alpha e_j)\ge1/10`$ for any nine distinct positive integer speeds, distinct indices $`i,j`$ and real $`\alpha`$, without height or divisibility restrictions. The quinary argument settles the two-half corner. Wave 72D and the one-coordinate fold give the arbitrary second start.
+- [73E](native/blueprints/wave73e.md) uses shared-center energy to extend the $`\Omega(n/\log n)`$ outsider bound to dispersed loads under the new partition tests. For edits through height $`20k`$ satisfying the order tests, up to 20% of insertions may lie outside multiples of $`G`$, or 25% for $`G=4`$.
 
 ## 8. All ten Lean-verified claims
 

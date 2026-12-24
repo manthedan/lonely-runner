@@ -1,0 +1,62 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W73E_CENTER_ENERGY",
+      "kind": "proto_definition",
+      "symbol": "I, D, W",
+      "definition": "For a block of integer speeds at integer anchor g, use reduced v/g=a/b. Let D be the gcd of all numerators. Put W=(1/n)Σ a/(Db) and I=(2/n)Σ gcd(a,c)/max(ad,bc) over ordered pairs (a/b,c/d) including repeats of a label with itself. Empty costs vanish.",
+      "invariants": [
+        "I is the exact shared-center contribution to the unfolded second moment of the lift count averaged over the integer lift, and I bounds its variance.",
+        "I≥(2/n)Σ 1/b. Changing g to g/h with h a positive integer divisor of g increases I and W by factors at most h² and h respectively.",
+        "The profile after dividing all numerators by D has variation at most 2nW."
+      ],
+      "status": "audited",
+      "source": "Wave 73E blueprint.md Steps 2–4,8–9"
+    },
+    {
+      "id": "OBJ_W73E_HALF_PACKING",
+      "kind": "proto_definition",
+      "symbol": "z, w_s",
+      "definition": "For even n/2<q≤10n/11 write q=2cs with c coprime to the primes ≤19 and s supported on them. At z=5n/c give weights in {0,1/2,1} to s≤1000 with 11s≤z<20s. For each product j'=ds<z with d≥2 impose total weight at most one across its representations. All other weights are zero.",
+      "invariants": [
+        "An insertion of index j=dq<10n determines c, so its total charge is at most one.",
+        "The construction in Step 24 assigns total weight at least (.1065+o(1))n on the entire even interval. It permits every multiplier from 2 through 19 allowed by height."
+      ],
+      "status": "audited",
+      "source": "Wave 73E blueprint.md Steps 22–24"
+    },
+    {
+      "id": "OBJ_W73E_ORDER_TESTS",
+      "kind": "proto_definition",
+      "symbol": "C_G, U, S_even, S_odd",
+      "definition": "Use Wave 72E holes, smooth parts, X(q), r,o,E, free orders, shifted admissibility with x=min(1−Q/n,(2−Q/n)/10) and parity maxima S of φ(2Q)−o·1_{3|Q}. Empty maxima are zero. For G≥4 take C₄=6, C₆(q)=8+2·1_{5|q}, C₁₂(q)=max(16,18·1_{3|q},20·1_{5|q},22·1_{11|q}), or constant 2(G−1) when o≤3r/20. Require φ(Gq)/C_G(q)≤max(o,max_free φ(GQ)/C_G(Q)). For G=2 take the largest smooth u≤n/q. When uq>10n/11 require max(2o,max_free φ(2Q))≥32n/(77X(q)). Otherwise take i=1 for u=1 and the largest even smooth i≤u for u>1. For even iq require φ(2iq)−o·1_{3|iq}≤max(S_even,2(r−E)). For odd iq=q choose one route globally. Require φ(2q)≤max(U,r) with U the maximum φ(2Q) over admissible odd Q where every odd dQ in V has dx≥2. Alternatively require φ(2q)−o·1_{3|q}≤max(S_odd,r+o) and at most E+n/50 tested nonfree even holes in (n/2,10n/11], relaxed to E+3n/100 if o≤r/6.",
+      "invariants": [
+        "The U route has no nonfree even-hole count hypothesis. Even numerators at the odd order give U≤r under strict failure.",
+        "At a free Q the price C_G(Q) bounds the unit count of strict hits per speed.",
+        "The added numerical alternatives in score comparisons may certify holes even if all the corresponding maxima are empty."
+      ],
+      "status": "audited",
+      "source": "Wave 73E blueprint.md Steps 13–21"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W73E_PRIME_BINS",
+      "kind": "family",
+      "definition": "Let M=2^m, n=M^10 for large m. Take the first mM² primes a in (M³,2M³), all primes b in (M⁶,M⁸), D_b=b⌈n/b⌉ and g=lcm_b D_b. Use every speed ga/b on step g/D_b and complete to n−1 speeds with initial multiples of g.",
+      "properties": [
+        "The block has density 1/(8 log 2) in the limit and every numerator load in the single height shell tends to log(4/3). The center energy and reduced variation cost both tend to zero.",
+        "Every sublist of the block has Δ at least one quarter of its size eventually. Neither the old shell pieces nor a block with Δ=o(n) can jointly absorb these labels. This separates sufficient tests only."
+      ]
+    },
+    {
+      "id": "EX_W73E_SHARED_INSERTIONS",
+      "kind": "family",
+      "definition": "For large primes p set n=⌊221p/100⌋. Delete index 2p and pairs (2s,3s) for even n/4<s<3n/10 and (3t,4t) for even n/5<t<9n/40 with 3∤t from 2[n−1]. Insert one index 6s or 12t per pair, the first ⌊r/5⌋ odd speeds and fill with successive odd indices ≥n.",
+      "properties": [
+        "The free even order 2p dominates the even scores. The U route accepts the family, with E/n→1/30 and 2E nonfree even holes exceeding E+3n/100.",
+        "At n=38,p=17 the same deletion and insertion recipe has r=5, o=1, E=2 and exact L=3/83 at 27/83."
+      ]
+    }
+  ]
+}

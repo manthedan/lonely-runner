@@ -6329,6 +6329,142 @@
       ],
       "status": "audited",
       "source": "Wave 72E blueprint.md Steps 12–22"
+    },
+    {
+      "id": "OBJ_W73A_ODD_ORBITS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "(⌊6v/N⌋,uv mod 24)",
+      "definition": "For odd N choose uN≡1 mod 8 and u≡1 mod 3. Price each bin by orbits of labels under the units fixing 3 modulo 24.",
+      "invariants": [
+        "Every class before orbit identification has N/144+O(1) members.",
+        "The exceptional lines both have right-hand label 3."
+      ],
+      "source": "Wave 73A blueprint.md Steps 6–8."
+    },
+    {
+      "id": "OBJ_W73A_JOINT_PRICING",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "(a,h,Z)",
+      "definition": "Under a·x≤h−1 in P₁ use single deletions to force Z, then price several rank-one cuts simultaneously on the remaining speeds.",
+      "invariants": [
+        "Total off-Z loads bounded by a and value above h−1 force a·x≥h in P₂.",
+        "At (4,11) ten zeros suffice to reach joint value 1098/137 while every further single deletion stalls."
+      ],
+      "source": "Wave 73A blueprint.md Steps 9–12."
+    },
+    {
+      "id": "OBJ_W73B_FOUR_COPY_TEST",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "H, G, Z_j",
+      "definition": "At denominator 4m, put D=m/4. For each index modulo D test both pairs above it modulo 2D. H requires two projected odd incidences per pair, allowing one pair to be filled by the single even outsider when available. G records protected holes before adding top speeds at m=128. Z_j records outsider assignments with at most j classes modulo 8 so far meeting G outside H.",
+      "invariants": [
+        "Every index covered on all four copies by outsiders belongs to H.",
+        "At m=256, zero or one unit of projected protected credit over a pair modulo 32 requires two or at least one of its members in H respectively.",
+        "Exact coverage at m=128 and the projected requirements at m=256 can be intersected on the same 256 outsider lift choices."
+      ],
+      "source": "Wave 73B blueprint.md Steps 3–8."
+    },
+    {
+      "id": "OBJ_W73B_PREFIX_TERMINALS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "D, x, M",
+      "definition": "At depth h set D=2^h and x=floor(D alpha). Test each cell uniformly for B>=D. On every retained cell split off the exact integers D^2/(x+1)<M<=D^2/x for the terminal block B=D before passing the two children to the next depth.",
+      "invariants": [
+        "The uniform test discards cells only with a checked separating weight vector.",
+        "Each terminal integer surviving the lower edge is checked with all individual shell inequalities and the half-turn criterion in the case of equality."
+      ],
+      "source": "Wave 73B blueprint.md Steps 10–14."
+    },
+    {
+      "id": "OBJ_W73C_CAP",
+      "kind": "proto_definition",
+      "symbol": "J_d, k",
+      "definition": "After simultaneous pruning through 13 and choice of scale, use centered windows of length max(1,u), with x=min(1,u) and w clipped between 358/1000 and 1 from 154/(1000x). Subtract the smaller of the pair kernel and k/2 times positive divided core penetration, k=69/100.",
+      "invariants": [
+        "The missing normalized area is bounded by a convex quadratic perspective on each knot rectangle.",
+        "The shared excess is charged using the maximum of k and the average of the two weights."
+      ],
+      "status": "audited",
+      "source": "Wave 73C blueprint.md Steps 2–7."
+    },
+    {
+      "id": "OBJ_W73C_MASK",
+      "kind": "proto_definition",
+      "symbol": "F_S(t), H",
+      "definition": "Count exposed facing incidences before time t on types in S. Delete their preimages in a nonempty finite set of divided laws with harmonic sum H. Test variance of the remaining count in a window of length T by Step 15.",
+      "invariants": [
+        "Every primitive pair with at least one endpoint in S loses its triangular window integral within the divided exclusion radius.",
+        "A cubic incidence lower bound sufficient for all window lengths and all divisor sets follows from the power 4/3 shell sum."
+      ],
+      "status": "audited",
+      "source": "Wave 73C blueprint.md Steps 14–17."
+    },
+    {
+      "id": "OBJ_W73C_TABLE",
+      "kind": "proto_definition",
+      "symbol": "I, J",
+      "definition": "Use two lengths 1,R at normalized cost shares 9/20 and 11/20. In each Step 18 cell mix nested divisor ideals of face and switch shells through ten at relative density (6079/10000)/gamma. Require all eight length and class half-balances and signed volume one.",
+      "invariants": [
+        "Each switch is matched at its own face release.",
+        "The Step 15 inequalities are linear in the cell mixtures."
+      ],
+      "status": "audited",
+      "source": "Wave 73C blueprint.md Steps 18–21."
+    },
+    {
+      "id": "OBJ_W73D_EXCHANGE",
+      "kind": "proto_definition",
+      "symbol": "C = (1,3,4,5,7,9 | 3,12)",
+      "definition": "At a power d of five at least 625, represent eight rows of a two-half corner by C modulo d after independent signs and common unit scaling. The last two entries move. Allow the omitted stationary row to replace a stationary entry when lifting to 5d.",
+      "invariants": [
+        "When the omitted speed is nonzero modulo 5d, failure forces a representation of C modulo 5d. The extra row may change under the rescaling 1+td.",
+        "If a replacement occurs, the newly omitted speed is nonzero modulo d.",
+        "Persistence at unbounded powers contradicts distinctness because the stationary and moving copies of 3 must agree up to sign at unbounded moduli."
+      ],
+      "status": "audited",
+      "source": "Wave 73D blueprint.md Steps 2–4 and 23."
+    },
+    {
+      "id": "OBJ_W73E_CENTER_ENERGY",
+      "kind": "proto_definition",
+      "symbol": "I, D, W",
+      "definition": "For a block of integer speeds at integer anchor g, use reduced v/g=a/b. Let D be the gcd of all numerators. Put W=(1/n)Σ a/(Db) and I=(2/n)Σ gcd(a,c)/max(ad,bc) over ordered pairs (a/b,c/d) including repeats of a label with itself. Empty costs vanish.",
+      "invariants": [
+        "I is the exact shared-center contribution to the unfolded second moment of the lift count averaged over the integer lift, and I bounds its variance.",
+        "I≥(2/n)Σ 1/b. Changing g to g/h with h a positive integer divisor of g increases I and W by factors at most h² and h respectively.",
+        "The profile after dividing all numerators by D has variation at most 2nW."
+      ],
+      "status": "audited",
+      "source": "Wave 73E blueprint.md Steps 2–4,8–9"
+    },
+    {
+      "id": "OBJ_W73E_HALF_PACKING",
+      "kind": "proto_definition",
+      "symbol": "z, w_s",
+      "definition": "For even n/2<q≤10n/11 write q=2cs with c coprime to the primes ≤19 and s supported on them. At z=5n/c give weights in {0,1/2,1} to s≤1000 with 11s≤z<20s. For each product j'=ds<z with d≥2 impose total weight at most one across its representations. All other weights are zero.",
+      "invariants": [
+        "An insertion of index j=dq<10n determines c, so its total charge is at most one.",
+        "The construction in Step 24 assigns total weight at least (.1065+o(1))n on the entire even interval. It permits every multiplier from 2 through 19 allowed by height."
+      ],
+      "status": "audited",
+      "source": "Wave 73E blueprint.md Steps 22–24"
+    },
+    {
+      "id": "OBJ_W73E_ORDER_TESTS",
+      "kind": "proto_definition",
+      "symbol": "C_G, U, S_even, S_odd",
+      "definition": "Use Wave 72E holes, smooth parts, X(q), r,o,E, free orders, shifted admissibility with x=min(1−Q/n,(2−Q/n)/10) and parity maxima S of φ(2Q)−o·1_{3|Q}. Empty maxima are zero. For G≥4 take C₄=6, C₆(q)=8+2·1_{5|q}, C₁₂(q)=max(16,18·1_{3|q},20·1_{5|q},22·1_{11|q}), or constant 2(G−1) when o≤3r/20. Require φ(Gq)/C_G(q)≤max(o,max_free φ(GQ)/C_G(Q)). For G=2 take the largest smooth u≤n/q. When uq>10n/11 require max(2o,max_free φ(2Q))≥32n/(77X(q)). Otherwise take i=1 for u=1 and the largest even smooth i≤u for u>1. For even iq require φ(2iq)−o·1_{3|iq}≤max(S_even,2(r−E)). For odd iq=q choose one route globally. Require φ(2q)≤max(U,r) with U the maximum φ(2Q) over admissible odd Q where every odd dQ in V has dx≥2. Alternatively require φ(2q)−o·1_{3|q}≤max(S_odd,r+o) and at most E+n/50 tested nonfree even holes in (n/2,10n/11], relaxed to E+3n/100 if o≤r/6.",
+      "invariants": [
+        "The U route has no nonfree even-hole count hypothesis. Even numerators at the odd order give U≤r under strict failure.",
+        "At a free Q the price C_G(Q) bounds the unit count of strict hits per speed.",
+        "The added numerical alternatives in score comparisons may certify holes even if all the corresponding maxima are empty."
+      ],
+      "status": "audited",
+      "source": "Wave 73E blueprint.md Steps 13–21"
     }
   ],
   "counterexamples": [
@@ -9178,6 +9314,43 @@
         "The free order Q has even score 2p−2 dominating all tested scores, with r/n→11/100.",
         "A positive density of even holes above n/2 retain index 2q and violate the Wave 71E shifted test.",
         "For p=23 there are seven holes, one odd insertion and L=1/46 at 3/92."
+      ]
+    },
+    {
+      "id": "EX_W73A_SPLIT",
+      "kind": "finite_tuple",
+      "definition": "At (4,11) take x=(7,11,9,8,6,9,7,9,11,13,7,7,7,8,5,7,6,10,6,6,7,14,5,5,5,6,7,4,6,7,6,5,7,4,2,4,3,5,3,7,2,5,2)/28 in increasing speed order.",
+      "properties": [
+        "It meets P₀ at mass ten with x({11,22,33})=1 and max(x₃,x₁₉,x₂₅+x₄₁)≤x₂₂.",
+        "Its mass 29/28 on {13,23,26,29,38} excludes it from P₂."
+      ]
+    },
+    {
+      "id": "EX_W73C_COUPLED",
+      "kind": "finite_family",
+      "definition": "The REF2 and REF3 cell laws with the Step 19 initial transfers and nine solved alternatives, plus the ratio-two maximizing law with no initial transfer.",
+      "properties": [
+        "The first two pass the full family of linear incidence tests at costs 13/8 and 8/5.",
+        "The last maximizes the Step 21 incidence at ratio two for divisor sets of harmonic sum at most ten.",
+        "These are projected contact measures. Existence of corresponding stationary covers is open."
+      ]
+    },
+    {
+      "id": "EX_W73E_PRIME_BINS",
+      "kind": "family",
+      "definition": "Let M=2^m, n=M^10 for large m. Take the first mM² primes a in (M³,2M³), all primes b in (M⁶,M⁸), D_b=b⌈n/b⌉ and g=lcm_b D_b. Use every speed ga/b on step g/D_b and complete to n−1 speeds with initial multiples of g.",
+      "properties": [
+        "The block has density 1/(8 log 2) in the limit and every numerator load in the single height shell tends to log(4/3). The center energy and reduced variation cost both tend to zero.",
+        "Every sublist of the block has Δ at least one quarter of its size eventually. Neither the old shell pieces nor a block with Δ=o(n) can jointly absorb these labels. This separates sufficient tests only."
+      ]
+    },
+    {
+      "id": "EX_W73E_SHARED_INSERTIONS",
+      "kind": "family",
+      "definition": "For large primes p set n=⌊221p/100⌋. Delete index 2p and pairs (2s,3s) for even n/4<s<3n/10 and (3t,4t) for even n/5<t<9n/40 with 3∤t from 2[n−1]. Insert one index 6s or 12t per pair, the first ⌊r/5⌋ odd speeds and fill with successive odd indices ≥n.",
+      "properties": [
+        "The free even order 2p dominates the even scores. The U route accepts the family, with E/n→1/30 and 2E nonfree even holes exceeding E+3n/100.",
+        "At n=38,p=17 the same deletion and insertion recipe has r=5, o=1, E=2 and exact L=3/83 at 27/83."
       ]
     }
   ]

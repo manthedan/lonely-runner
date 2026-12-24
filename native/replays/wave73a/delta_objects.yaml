@@ -1,0 +1,39 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W73A_ODD_ORBITS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "(⌊6v/N⌋,uv mod 24)",
+      "definition": "For odd N choose uN≡1 mod 8 and u≡1 mod 3. Price each bin by orbits of labels under the units fixing 3 modulo 24.",
+      "invariants": [
+        "Every class before orbit identification has N/144+O(1) members.",
+        "The exceptional lines both have right-hand label 3."
+      ],
+      "source": "Wave 73A blueprint.md Steps 6–8."
+    },
+    {
+      "id": "OBJ_W73A_JOINT_PRICING",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "(a,h,Z)",
+      "definition": "Under a·x≤h−1 in P₁ use single deletions to force Z, then price several rank-one cuts simultaneously on the remaining speeds.",
+      "invariants": [
+        "Total off-Z loads bounded by a and value above h−1 force a·x≥h in P₂.",
+        "At (4,11) ten zeros suffice to reach joint value 1098/137 while every further single deletion stalls."
+      ],
+      "source": "Wave 73A blueprint.md Steps 9–12."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W73A_SPLIT",
+      "kind": "finite_tuple",
+      "definition": "At (4,11) take x=(7,11,9,8,6,9,7,9,11,13,7,7,7,8,5,7,6,10,6,6,7,14,5,5,5,6,7,4,6,7,6,5,7,4,2,4,3,5,3,7,2,5,2)/28 in increasing speed order.",
+      "properties": [
+        "It meets P₀ at mass ten with x({11,22,33})=1 and max(x₃,x₁₉,x₂₅+x₄₁)≤x₂₂.",
+        "Its mass 29/28 on {13,23,26,29,38} excludes it from P₂."
+      ]
+    }
+  ]
+}

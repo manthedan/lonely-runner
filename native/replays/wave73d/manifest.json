@@ -1,0 +1,28 @@
+{
+  "wave_id": "wave73d",
+  "base_commit": "fe449008d3f1ddcd5ed0d31b66529c9b16cbe447",
+  "claim_ids": [
+    "THM_W73D_DEFECT2_NINE"
+  ],
+  "object_ids": [
+    "OBJ_W73D_EXCHANGE"
+  ],
+  "audits": {
+    "THM_W73D_DEFECT2_NINE": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-73d-sol-v1",
+      "verdict": "ACCEPT",
+      "revisions_applied": false
+    }
+  },
+  "files": {
+    "blueprint.md": "f9836c866208a5c3a3e4bd460dd4cb2b893e4b29b9776714be4df7755de3c3ac",
+    "delta_claims.jsonl": "1be7544bf049b3d75ba88f9b886d552c7b2a7f941f5066c871a2606dd9a73b28",
+    "delta_objects.yaml": "977abd61a2ac927485e34e61af8e07a5bbe2b152b0e4075b58d3a8bbe4dcdb71",
+    "summary.md": "543734a9d9a76a19bfc35cebc9f534b588aabbd8d599e9029f814b911fd7339d",
+    "verify.py": "337f6a56e80b027d2021d28126811c1bd552119272158e7a2559a7b019c87c02",
+    "manifest.sha256": "60db8002bdf19c09701cc84db84087621de0555598f04c9b853614cb6ab48026"
+  }
+}

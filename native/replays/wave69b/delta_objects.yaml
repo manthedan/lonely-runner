@@ -1,0 +1,47 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W69B_ENTRY_CHARGE",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "A'_l(t), b(t), D_s(t)",
+      "definition": "For dyadic B, 2B<N<=4B, w in {1,2}, P=2B/2^w and alpha=2B/N, use odd numerators mod 2^(R+j) immediately to the right, l=2^(j-1)<P, R=max nu_2(v). The entry charge applies only on 2B<N<4B. For depth d=R-nu_2(v)>w put t=2^d/(2B). A'_l=round(alpha*l*t)/t minus l/2 when l>1 and lt=1. Put b=P*alpha-sum_l A'_l and D_s=2A'_s-A'_(2s) for dyadic s with 2s<P.",
+      "invariants": [
+        "Under complete coverage, each adjusted shell sum is at least Bl by nesting in odd classes mod 4B.",
+        "At the first dyadic 2s with 2s(1-alpha)>1/2, if it exists within the shells, b+lambda D_s is at least 1/3+min(frac(P*alpha),1/12) for lambda as in Step 6."
+      ],
+      "source": "Wave 69B blueprint.md Steps 1–8."
+    },
+    {
+      "id": "OBJ_W69B_THRESHOLD_RECURSION",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "C, A, b+Ay",
+      "definition": "For top-three occupancy C, compute one plus the largest C at a failing leaf. Descend in the rank of a torus using bounded annihilators of a missed rational box. For continuous lines use integral matrices A and binary carries for Az at leaves, also allowing C to score any two levels or any two nonadjacent levels. For directed samples use dyadic b+Ay of prescribed low coordinate orders and high order exclusions.",
+      "invariants": [
+        "Each branch removes one free coordinate. Continuous substitutions may multiply all speeds by the same integer, preserving differences of valuations.",
+        "A fixed-order split resolves directed boundary points. Multiplication by a positive integer is surjective on dyadic torsion."
+      ],
+      "source": "Wave 69B blueprint.md Steps 12–17."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W69B_NINE",
+      "kind": "finite_family",
+      "definition": "Wave 69B Step 10. For k=16 through 20 take nine speeds 3^(-i) mod 64 in [1,63] for i=0,2,4,6,8,9,11,13,15 and the first k-9 positive odd multiples of 16.",
+      "properties": [
+        "Nine outsiders cover both protected top-three shells. Eight cannot cover. The time 5/29 strictly clears all five examples even at 1/17."
+      ]
+    },
+    {
+      "id": "EX_W69B_FLAT_THREE",
+      "kind": "finite_family",
+      "definition": "Wave 69B Step 11. For B=4^a, a>=2, N=3B+3, k=N-1, use B odd speeds, B/2 odd multiples of two, and k-3B/2 odd multiples of 4B, always taking initial odd units.",
+      "properties": [
+        "Every protected shell has mean one. At the optimal weight lambda=1/3 both outsider types have loss 1/3+1/N.",
+        "The first two shells cannot simultaneously be covered exactly."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Wave 69C · Mixed speed bands and simultaneous division
+
+**Partial resolution of OPEN_W68C_LARGER_TAIL.** For large $`N=k+1`$ the strict clearance conclusion holds for an arbitrary tail of at most $`39N/50`$ speeds in $`[M,2M]`$ with $`M\ge N`$. The other speeds may be any subset of $`[cN,CN]`$ for fixed $`0<c\le1,\ C\ge2`$. The total count is at most N. The proof gives positive uniform measure inside every fixed Wave 68C return set $`W_\rho`$ and a common offset for linearly many moduli.
+
+The corresponding budgets are $`19N/25`$ for ratio $`5/2`$ and $`1501N/2000`$ for ratio 3. Wave 68C already allowed every fixed ratio at three quarters. One absolute proportion strictly above three quarters works for all fixed ratios by Variable Palm. The measure and onset can depend on the ratio. A diagonal argument gives strict clearance for some growing ratio without a specified rate.
+
+**Why division helps.** Conditioning on the centered return windows alone makes the probability of a hit from the extracted progressions arbitrarily small. The residual centers then retain their numerator information and conditional pair moments. One return window works simultaneously for finitely many divisions of time. Averaging over increasing sets of divisors yields a stationary covering law invariant under every integral division if strict clearance has vanishing measure. Keeping coincident labels together until after division is essential.
+
+**Two exact thresholds for the methods.** The signed moments of exposed endpoints reduce to a maximum over divisor-closed subsets. At ratio two and cost $`3/2`$, powers of two exclude a cover in this relaxation. Powers of any single integer at least three admit moment witnesses. Using all divisors together gives the numerical results above. A separate finite word construction computes the stationary minimum cost at each fixed length ratio for either pair domination or completely positive deficit.
+
+Together these give a sufficient budget of any fixed proportion below $`T(R)=\max\{\nu(R),s_{\mathbb N}(R)\}/2`$ in Step 18. The two tests are applied separately. Both admit abstract witnesses by proportion $`13/16`$. **The sharp threshold for integer speeds remains open**, including the question of every fixed proportion below one. No finite onset for k is supplied.
+
+**Status and replay.** Four theorem cards and one barrier are AUDITED. OPEN_W69C_REMAINDER records the remaining question. Run `python3 -OB verify.py` and `sha256sum -c manifest.sha256` here. The replay checks exact finite calculations, including the 200-divisor upper bound, projection of signed contacts, shell witnesses and the word repair. The limit arguments and general word construction require mathematical review.

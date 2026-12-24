@@ -16,7 +16,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 - [`STATE.md`](STATE.md) — Honest <=5-page state of the project (Lean checks, transitive dependency caveats, and literature baselines).
 - [`native/Lean-claims.md`](native/Lean-claims.md) & [`native/reproduce_all.py`](native/reproduce_all.py) — Full 25-package Lean verification map and single master reproducibility runner (`--fast`, `--manifests-only`, `--wave`, `--from-scratch`).
-- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 195 folders through `wave68e/`.
+- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 200 folders through `wave69e/`.
 - [`native/PROTOCOL.md`](native/PROTOCOL.md) — Research workflow, review criteria and extended test instructions.
 - [`native/objects.yaml`](native/objects.yaml) — Canonical mathematical objects, new proto-definitions, and killer counterexamples (JSON-compatible YAML).
 - [`native/claims.jsonl`](native/claims.jsonl) — Machine-readable Implication & Obstruction DAG.
@@ -26,9 +26,11 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 ## Latest results
 
-[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1128 claims and 755 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
+[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1146 claims and 770 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
 
-The graph includes 592 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=875`, `conditional=84`, `conditional_audited=48`, `invalid=0`.
+The graph includes 605 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=888`, `conditional=84`, `conditional_audited=48`, `invalid=0`.
+
+**[Wave 69A–69E](STATE.md#wave-69a69e)** adds 13 AI-audited results and five open questions. Eight speeds with seven zero starts and one arbitrary start admit clearance at least $`1/9`$. For every $`k\ge16`$, a strict majority in the two highest adjacent 2-adic levels gives strict LRC. Other results address covering cuts, mixed speed bands, grid covers and edits to smooth seeds.
 
 **[Wave 68A–68E](STATE.md#wave-68a68e)** adds 11 AI-audited results and five questions. Wave 68C resolves the mixed-band question for sufficiently large sets, and 68D proves clearance of at least $`1/8`$ for seven speeds with five zero starts, one half start and one arbitrary start. The other results bound the first covering closure, extend strict clearance to two dyadic levels under size conditions, and constrain grid covers and edits to smooth seeds.
 

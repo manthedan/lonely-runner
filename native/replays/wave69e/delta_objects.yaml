@@ -1,0 +1,44 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W69E_PRIME_ROWS",
+      "kind": "proto_definition",
+      "symbol": "F_{g,u,M,z,s}(y)",
+      "definition": "Average the number of m∈M⊆[2n] with ||um(i+y+x/n²)/g||≤1/n over independent uniform i in {0,…,g−1} and x in [z−s,z+s]. The prime sample consists of y=ℓ/p with 2n<p<3n prime and 1≤ℓ<p.",
+      "invariants": [
+        "The circle mean is 2|M|/n.",
+        "Unchanged by common integer dilation of the two steps.",
+        "Writing u/g=A/D reduced and r=m/gcd(m,D), a projected center j/(Ar) can be truncated by gcd(j,r)."
+      ],
+      "status": "audited",
+      "source": "Wave 69E blueprint.md Steps 1–8"
+    },
+    {
+      "id": "OBJ_W69E_CORE_IDEALS",
+      "kind": "proto_definition",
+      "symbol": "I_c(G,V)",
+      "definition": "Let S list positive integers supported on primes 2,3,5,7. For c coprime to 210 put I_c={t∈S:Gct∈V}. A core satisfies the ideal condition when I_c contains every divisor of each of its elements.",
+      "invariants": [
+        "In an ideal core, one absent index excludes all its smooth multiples.",
+        "A present index t in an ideal core costs at least τ(t) slots.",
+        "Only G multiples enter the ideal test. All speeds enter the budget."
+      ],
+      "status": "audited",
+      "source": "Wave 69E blueprint.md Steps 18–22"
+    },
+    {
+      "id": "OBJ_W69E_HOLE_ENVELOPE",
+      "kind": "proto_definition",
+      "symbol": "D(z)",
+      "definition": "For each smooth s sum the length in x∈(0,1/s] where every smooth multiple t of s through 1/x satisfies 1/x≥max(11t/10,11S_{τ(t)}/4) and xφ(2t)/2≤z. Here S_j is the j-th positive 2,3,5,7-smooth number. D(z) is the total over s.",
+      "invariants": [
+        "The two lower bounds come from height and the capacity of a cooperating core.",
+        "The last bound prices all shifted unit tests in a single core.",
+        "For fixed s the allowed x are contained in (1/(40s),1/s]."
+      ],
+      "status": "audited",
+      "source": "Wave 69E blueprint.md Steps 21–24"
+    }
+  ],
+  "counterexamples": []
+}

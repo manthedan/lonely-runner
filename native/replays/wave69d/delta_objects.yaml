@@ -1,0 +1,30 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W69D_TERNARY_BOX",
+      "kind": "proto_definition",
+      "symbol": "B(t,w,z,d,h)",
+      "definition": "Take positive integers n,d,t, integer z, i modulo t and h∈{0,1}. For a signed speed v, unit r, w=rv mod t with t a power of three, and a phase vy+h/2 in the closed interval [z,z+1]/d modulo one, store bits (n,i) when nz/d+(1−n)h/2+iw/t modulo one lies in [1/9,8/9−n/d].",
+      "invariants": [
+        "Common bits certify passage at ny+ir/t for the entire product of the indicated cells.",
+        "On a multiple of 9, the distance of three times the phase to an integer survives translation by r/27 and reversal.",
+        "The tripling preimages of the phase cell are exactly the three cells with labels z,z+d,z+2d and denominator 3d. Tripling preserves either allowed start."
+      ],
+      "status": "audited",
+      "source": "Wave 69D blueprint.md Steps 4, 10–12 and 18–21."
+    },
+    {
+      "id": "OBJ_W69D_RETURN_LINE",
+      "kind": "proto_definition",
+      "symbol": "Λ(Q,q,r,k)",
+      "definition": "For powers Q≥q≥9 of three, r prime to three and integer k, take the affine circle through (1/Q,r/q) directed by the centered displacement of (3k/Q,3kr/q), when both displacement coordinates are nonzero.",
+      "invariants": [
+        "Integer parameters have common unit numerator 1+3km before applying r to the second phase.",
+        "If the displacement has sup norm at most 1/120, each point on the circle has a unit return within 1/240 in both coordinates."
+      ],
+      "status": "audited",
+      "source": "Wave 69D blueprint.md Steps 15–17."
+    }
+  ],
+  "counterexamples": []
+}

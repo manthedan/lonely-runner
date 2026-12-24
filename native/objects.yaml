@@ -5796,6 +5796,168 @@
       ],
       "status": "audited",
       "source": "Wave 68E blueprint.md Steps 16–18"
+    },
+    {
+      "id": "OBJ_W69A_EXCHANGE_PATHS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "c, R, L",
+      "definition": "For an integral nonnegative normal c and a row R, take one path per i∈R starting at i and ending at a null vertex whose unit vector is zero. Each step j→h carries a rank-one inequality with normal c−eⱼ+eₕ and common integer RHS k. Let L count all steps.",
+      "invariants": [
+        "The path normals sum to Lc minus the incidence vector of R.",
+        "Adding R and dividing by L gives c·x≥k+1/L. Rounding the RHS up gives the rank-two CG cut c·x≥k+1."
+      ],
+      "source": "Wave 69A blueprint.md Steps 2–4."
+    },
+    {
+      "id": "OBJ_W69A_SIGNED_FACE",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "T, F, s, δ",
+      "definition": "At a positive test point w/d with pairwise disjoint tight rows T, subtract the minimum integral capacity on each T from that row’s multiplier and from its capacities. Let F be the union of tight rows and s the smallest positive row surplus in numerator units. For the resulting rounded RHS k set δ=d−1−s(k−1).",
+      "invariants": [
+        "The signed tight multipliers are nonpositive. Nonnegative covers tight on T bound the signed packing by weak duality.",
+        "A minimum-surplus violation has δ>0 and outside F its support beyond the induced rows of weight below d+s+δ has weight less than δ."
+      ],
+      "source": "Wave 69A blueprint.md Steps 5–10."
+    },
+    {
+      "id": "OBJ_W69A_SEVEN_SLOTS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "Q, ρ, S",
+      "definition": "A slot (v,l) denotes vQ+lt. In each seven-row group vary Q simultaneously in the twelve classes 1+6k modulo 72 with t≡ρ modulo 6. S uses the separate group of Step 19 at M=24, Q≡1 modulo 72, ρ=1 and Q/10<t<Q/9 with gcd(t,Q)=1.",
+      "invariants": [
+        "Slot multiplicities at most two yield a four-hit inequality by half aggregation.",
+        "On S the seven marked labels force a neighboring pair in every contained minimal row. Every proper subset of the seven marked labels induces a bipartite graph. Deleting an unmarked label leaves the seven-cycle intact."
+      ],
+      "source": "Wave 69A blueprint.md Steps 12–21."
+    },
+    {
+      "id": "OBJ_W69B_ENTRY_CHARGE",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "A'_l(t), b(t), D_s(t)",
+      "definition": "For dyadic B, 2B<N<=4B, w in {1,2}, P=2B/2^w and alpha=2B/N, use odd numerators mod 2^(R+j) immediately to the right, l=2^(j-1)<P, R=max nu_2(v). The entry charge applies only on 2B<N<4B. For depth d=R-nu_2(v)>w put t=2^d/(2B). A'_l=round(alpha*l*t)/t minus l/2 when l>1 and lt=1. Put b=P*alpha-sum_l A'_l and D_s=2A'_s-A'_(2s) for dyadic s with 2s<P.",
+      "invariants": [
+        "Under complete coverage, each adjusted shell sum is at least Bl by nesting in odd classes mod 4B.",
+        "At the first dyadic 2s with 2s(1-alpha)>1/2, if it exists within the shells, b+lambda D_s is at least 1/3+min(frac(P*alpha),1/12) for lambda as in Step 6."
+      ],
+      "source": "Wave 69B blueprint.md Steps 1–8."
+    },
+    {
+      "id": "OBJ_W69B_THRESHOLD_RECURSION",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "C, A, b+Ay",
+      "definition": "For top-three occupancy C, compute one plus the largest C at a failing leaf. Descend in the rank of a torus using bounded annihilators of a missed rational box. For continuous lines use integral matrices A and binary carries for Az at leaves, also allowing C to score any two levels or any two nonadjacent levels. For directed samples use dyadic b+Ay of prescribed low coordinate orders and high order exclusions.",
+      "invariants": [
+        "Each branch removes one free coordinate. Continuous substitutions may multiply all speeds by the same integer, preserving differences of valuations.",
+        "A fixed-order split resolves directed boundary points. Multiplication by a positive integer is surjective on dyadic torsion."
+      ],
+      "source": "Wave 69B blueprint.md Steps 12–17."
+    },
+    {
+      "id": "OBJ_W69C_DIVISION",
+      "kind": "proto_definition",
+      "symbol": "P_d, xi, lambda",
+      "definition": "A locally finite stationary collection of packets at distinct real positions x, each packet a nonempty finite list of letters of lengths a in [2/R,2] and profinite numerators n. P_d selects letters with d dividing n and sends (x,a,n) to (x/d,a,n/d), deleting empty packets. A letter covers its centered closed interval of length a.",
+      "invariants": [
+        "P_d P_e=P_de. Selection precedes longest-letter election.",
+        "For a speed profile xi on [1,R] the length majorant lambda is the image of y xi(dy) under y -> 2/y, of cost 2 xi([1,R]).",
+        "The return event uses centered primitive columns only. Under it, dividing shifted time by d keeps a reduced denominator at least the original j."
+      ],
+      "status": "audited",
+      "source": "Wave 69C blueprint.md Steps 1–7."
+    },
+    {
+      "id": "OBJ_W69C_SHELLS",
+      "kind": "proto_definition",
+      "symbol": "s_D(R), K(z), Q(m)",
+      "definition": "D is the positive integers or all nonnegative powers of one integer q>=2. For m>=1 and R>=1 put b=(R-1)^2/(8R), U=m^2(1+b), V=m^2 b. Take measurable f_d,g_d in [0,1] on [0,1] with f_ed(t)<=f_d(t/e) almost everywhere for d,e in D and likewise for g. Average by weights d^(-2)/sum_D j^(-2) to form f,g. Require integral(Uf-Vg)<=m and integral t(Uf-Vg)=1 over [0,1]. The least feasible m is s_D(R).",
+      "invariants": [
+        "K(z) is the maximum integral of (t-z)f, computed by a divisor-closed subset at each s=t/d.",
+        "The maximum integral of (z-t)g is z^2/2 for 0<=z<=1. Feasibility is Q(m)=min_{0<=z<=1}(zm+U K(z)+V z^2/2)>=1."
+      ],
+      "status": "audited",
+      "source": "Wave 69C blueprint.md Steps 8–12."
+    },
+    {
+      "id": "OBJ_W69C_WORD",
+      "kind": "proto_definition",
+      "symbol": "P(n,R), mu(R), nu(R)",
+      "definition": "For n>=4 and rational R>=1 use the finite marked word tests of Step 14. Length types are 1+i/n through R with R included, b types, M=n^2 ceil(R), s=2Mb slots, delta=(ns)^(-4), e=delta/100, cap ceil(4s^2/e)+1. Test all e-grid mean profiles common across sites. Require word protection and the respective approximate deficit test. P minimizes n sum a p_a over feasible profiles of cost <=3.",
+      "invariants": [
+        "An occupied slot of type a protects sites within floor(na/2+1/2). Only sites at least the maximum radius from both ends require protection.",
+        "Domination allows deficit entries down to -delta. The CP test allows entrywise delta error from the cone generated by nonnegative outer squares on the mesh e/(4s^2) in the unit cube.",
+        "The limiting minimum is mu(R) for domination and nu(R) for complete positivity."
+      ],
+      "status": "audited",
+      "source": "Wave 69C blueprint.md Steps 13–17."
+    },
+    {
+      "id": "OBJ_W69D_TERNARY_BOX",
+      "kind": "proto_definition",
+      "symbol": "B(t,w,z,d,h)",
+      "definition": "Take positive integers n,d,t, integer z, i modulo t and h∈{0,1}. For a signed speed v, unit r, w=rv mod t with t a power of three, and a phase vy+h/2 in the closed interval [z,z+1]/d modulo one, store bits (n,i) when nz/d+(1−n)h/2+iw/t modulo one lies in [1/9,8/9−n/d].",
+      "invariants": [
+        "Common bits certify passage at ny+ir/t for the entire product of the indicated cells.",
+        "On a multiple of 9, the distance of three times the phase to an integer survives translation by r/27 and reversal.",
+        "The tripling preimages of the phase cell are exactly the three cells with labels z,z+d,z+2d and denominator 3d. Tripling preserves either allowed start."
+      ],
+      "status": "audited",
+      "source": "Wave 69D blueprint.md Steps 4, 10–12 and 18–21."
+    },
+    {
+      "id": "OBJ_W69D_RETURN_LINE",
+      "kind": "proto_definition",
+      "symbol": "Λ(Q,q,r,k)",
+      "definition": "For powers Q≥q≥9 of three, r prime to three and integer k, take the affine circle through (1/Q,r/q) directed by the centered displacement of (3k/Q,3kr/q), when both displacement coordinates are nonzero.",
+      "invariants": [
+        "Integer parameters have common unit numerator 1+3km before applying r to the second phase.",
+        "If the displacement has sup norm at most 1/120, each point on the circle has a unit return within 1/240 in both coordinates."
+      ],
+      "status": "audited",
+      "source": "Wave 69D blueprint.md Steps 15–17."
+    },
+    {
+      "id": "OBJ_W69E_PRIME_ROWS",
+      "kind": "proto_definition",
+      "symbol": "F_{g,u,M,z,s}(y)",
+      "definition": "Average the number of m∈M⊆[2n] with ||um(i+y+x/n²)/g||≤1/n over independent uniform i in {0,…,g−1} and x in [z−s,z+s]. The prime sample consists of y=ℓ/p with 2n<p<3n prime and 1≤ℓ<p.",
+      "invariants": [
+        "The circle mean is 2|M|/n.",
+        "Unchanged by common integer dilation of the two steps.",
+        "Writing u/g=A/D reduced and r=m/gcd(m,D), a projected center j/(Ar) can be truncated by gcd(j,r)."
+      ],
+      "status": "audited",
+      "source": "Wave 69E blueprint.md Steps 1–8"
+    },
+    {
+      "id": "OBJ_W69E_CORE_IDEALS",
+      "kind": "proto_definition",
+      "symbol": "I_c(G,V)",
+      "definition": "Let S list positive integers supported on primes 2,3,5,7. For c coprime to 210 put I_c={t∈S:Gct∈V}. A core satisfies the ideal condition when I_c contains every divisor of each of its elements.",
+      "invariants": [
+        "In an ideal core, one absent index excludes all its smooth multiples.",
+        "A present index t in an ideal core costs at least τ(t) slots.",
+        "Only G multiples enter the ideal test. All speeds enter the budget."
+      ],
+      "status": "audited",
+      "source": "Wave 69E blueprint.md Steps 18–22"
+    },
+    {
+      "id": "OBJ_W69E_HOLE_ENVELOPE",
+      "kind": "proto_definition",
+      "symbol": "D(z)",
+      "definition": "For each smooth s sum the length in x∈(0,1/s] where every smooth multiple t of s through 1/x satisfies 1/x≥max(11t/10,11S_{τ(t)}/4) and xφ(2t)/2≤z. Here S_j is the j-th positive 2,3,5,7-smooth number. D(z) is the total over s.",
+      "invariants": [
+        "The two lower bounds come from height and the capacity of a cooperating core.",
+        "The last bound prices all shifted unit tests in a single core.",
+        "For fixed s the allowed x are contained in (1/(40s),1/s]."
+      ],
+      "status": "audited",
+      "source": "Wave 69E blueprint.md Steps 21–24"
     }
   ],
   "counterexamples": [
@@ -8553,6 +8715,23 @@
       "properties": [
         "Both have a positive omitted-sample lower bound. The first fails all dyadic sum refinements at lengths 5,30,18 for q=2,4,8|q respectively.",
         "The second fails every finite-index refinement of coordinate parity by a 29-state recursion on subgroup identifications."
+      ]
+    },
+    {
+      "id": "EX_W69B_NINE",
+      "kind": "finite_family",
+      "definition": "Wave 69B Step 10. For k=16 through 20 take nine speeds 3^(-i) mod 64 in [1,63] for i=0,2,4,6,8,9,11,13,15 and the first k-9 positive odd multiples of 16.",
+      "properties": [
+        "Nine outsiders cover both protected top-three shells. Eight cannot cover. The time 5/29 strictly clears all five examples even at 1/17."
+      ]
+    },
+    {
+      "id": "EX_W69B_FLAT_THREE",
+      "kind": "finite_family",
+      "definition": "Wave 69B Step 11. For B=4^a, a>=2, N=3B+3, k=N-1, use B odd speeds, B/2 odd multiples of two, and k-3B/2 odd multiples of 4B, always taking initial odd units.",
+      "properties": [
+        "Every protected shell has mean one. At the optimal weight lambda=1/3 both outsider types have loss 1/3+1/N.",
+        "The first two shells cannot simultaneously be covered exactly."
       ]
     }
   ]

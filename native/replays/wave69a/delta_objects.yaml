@@ -1,0 +1,41 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W69A_EXCHANGE_PATHS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "c, R, L",
+      "definition": "For an integral nonnegative normal c and a row R, take one path per i∈R starting at i and ending at a null vertex whose unit vector is zero. Each step j→h carries a rank-one inequality with normal c−eⱼ+eₕ and common integer RHS k. Let L count all steps.",
+      "invariants": [
+        "The path normals sum to Lc minus the incidence vector of R.",
+        "Adding R and dividing by L gives c·x≥k+1/L. Rounding the RHS up gives the rank-two CG cut c·x≥k+1."
+      ],
+      "source": "Wave 69A blueprint.md Steps 2–4."
+    },
+    {
+      "id": "OBJ_W69A_SIGNED_FACE",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "T, F, s, δ",
+      "definition": "At a positive test point w/d with pairwise disjoint tight rows T, subtract the minimum integral capacity on each T from that row’s multiplier and from its capacities. Let F be the union of tight rows and s the smallest positive row surplus in numerator units. For the resulting rounded RHS k set δ=d−1−s(k−1).",
+      "invariants": [
+        "The signed tight multipliers are nonpositive. Nonnegative covers tight on T bound the signed packing by weak duality.",
+        "A minimum-surplus violation has δ>0 and outside F its support beyond the induced rows of weight below d+s+δ has weight less than δ."
+      ],
+      "source": "Wave 69A blueprint.md Steps 5–10."
+    },
+    {
+      "id": "OBJ_W69A_SEVEN_SLOTS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "Q, ρ, S",
+      "definition": "A slot (v,l) denotes vQ+lt. In each seven-row group vary Q simultaneously in the twelve classes 1+6k modulo 72 with t≡ρ modulo 6. S uses the separate group of Step 19 at M=24, Q≡1 modulo 72, ρ=1 and Q/10<t<Q/9 with gcd(t,Q)=1.",
+      "invariants": [
+        "Slot multiplicities at most two yield a four-hit inequality by half aggregation.",
+        "On S the seven marked labels force a neighboring pair in every contained minimal row. Every proper subset of the seven marked labels induces a bipartite graph. Deleting an unmarked label leaves the seven-cycle intact."
+      ],
+      "source": "Wave 69A blueprint.md Steps 12–21."
+    }
+  ],
+  "counterexamples": []
+}

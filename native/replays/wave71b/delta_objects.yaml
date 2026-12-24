@@ -1,0 +1,28 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W71B_COMMON_GRID",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "M, E, E₁",
+      "definition": "At N=2B+4 with B dyadic >=16 put P=B/2, M=B². Sample a/(2^R P) for P not dividing a, up to sign with mass scaled by M/(2^R P). E is total hit excess over the grid under coverage. E₁ is the excess of t=1 hits above their union, where t=2^(R-nu_2(v))/(2B).",
+      "invariants": [
+        "The grid has B(P-1) units of mass.",
+        "Every t>=8 speed intersects each t=1 speed in mass at least 1/8.",
+        "For each t=4 speed at most three inverse unit ratios modulo M up to sign evade the rectangle test."
+      ],
+      "source": "Wave 71B blueprint.md Steps 2–5."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W71B_ODD_SCALING",
+      "kind": "family",
+      "definition": "In either Step 13 orbit take a Step 14 covering choice with seven valuation-two speeds and all other protected speeds of valuation four including 16. For any finite list of rational times of dyadic denominator part <=256 multiply every speed except 16 by a sufficiently large common odd multiple of all odd denominator parts.",
+      "properties": [
+        "The gcd is one, the orbit is preserved, and the scaled speeds cover the prescribed rational times at 1/(k+1). A scaled top speed can simultaneously hit every outsider boundary at zero by taking its odd part divisible by the odd parts of all outsider Nv.",
+        "This is a barrier to finite samples in this denominator range, without a continuous failure claim."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W71E_NUMERATOR_LOAD",
+      "kind": "proto_definition",
+      "symbol": "L_g(a)",
+      "definition": "On a list of assigned labels m at integer steps u, reduce um/g=a/b and sum min(1/b,n/a) over all labels at the given numerator a.",
+      "invariants": [
+        "At a center of denominator h, cutting both gcds in Step 5 leaves only numerators a=he with e≤X^(4δ).",
+        "A fixed rational change of anchor changes the maximum load by at most a fixed factor.",
+        "After Step 3 deletions the squared count condition gives maximum load ≤X^(−γ/2+δ+o(1))."
+      ],
+      "status": "audited",
+      "source": "Wave 71E blueprint.md Steps 2–5,14"
+    },
+    {
+      "id": "OBJ_W71E_TOP_ORDERS",
+      "kind": "proto_definition",
+      "symbol": "Q(q)",
+      "definition": "Strip primes 2,3,5,7 to define cores and call products of these primes smooth. Q is free if no multiple of GQ occurs. For a hole q not dividing n and G≥4 require a free multiple Q of q below n. For G=2 take largest smooth u≤n/q. If uq>10n/11 require a free Q in (10n/11,n) with Q/q smooth. Otherwise take Q=iq where i=1 for u=1 and i is largest even smooth integer ≤u for u>1. Every 2dQ in V must satisfy d min(1−Q/n,(2−Q/n)/10)≥1. In this latter case for even q>n/2 that is not free also require 2pq in V for some p in {11,13,17,19}.",
+      "invariants": [
+        "The shifted tests occur only for n/2<Q≤10n/11 and use fifteen consecutive smooth pairs.",
+        "At an odd shifted order an even speed hits at most one unit. At an even shifted order no speed divisible by four hits.",
+        "Neither a maximum core nor a seed length enters this test."
+      ],
+      "status": "audited",
+      "source": "Wave 71E blueprint.md Steps 17–26"
+    },
+    {
+      "id": "OBJ_W71E_HOLE_ENVELOPE",
+      "kind": "proto_definition",
+      "symbol": "B(t,b)",
+      "definition": "For t=1/ρ and b a lower hundredth endpoint for the even insertion share, use Step 24 to sum min((h−l)t,(a−lt)₊+7a/200) over smooth gaps with the indicated mark and parity weights. Cap group C by b+.012+135483t/5080790 before summing groups.",
+      "invariants": [
+        "Piecewise affine in t for fixed b.",
+        "Maximum 692231/700000 at b=28/100 over the hundred cells and t≥0."
+      ],
+      "status": "audited",
+      "source": "Wave 71E blueprint.md Steps 23–25"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W71E_RETAINED_MULTIPLES",
+      "kind": "family",
+      "definition": "For G=2 start at 2[n−1]. For each n/5<q<11n/50 replace indices q,4q by 5q,2c with distinct c coprime to 210 in (3n,4n).",
+      "properties": [
+        "The selected 4q are free for the top-order test.",
+        "Both 2q and 3q remain as indices at the holes q. The new cores c above 3n have smooth index two.",
+        "For n=14 and c=43 the oracle gives L=2/17 at time 3/17."
+      ]
+    }
+  ]
+}

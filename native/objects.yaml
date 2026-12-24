@@ -6081,6 +6081,131 @@
       ],
       "status": "audited",
       "source": "Wave 70E blueprint.md Steps 22–23"
+    },
+    {
+      "id": "OBJ_W71A_PROFILE",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "D(x)",
+      "definition": "For C=3 minimize the sum of absolute deviations from one nonnegative price per class (⌊6v/N⌋, v mod 6).",
+      "invariants": [
+        "All 108 classes have size N/36+O(1).",
+        "When D(x)=o(N), linear families of inequalities with bounded vertex multiplicity transfer to the profile up to o(1)."
+      ],
+      "source": "Wave 71A blueprint.md Steps 2–3 and 9–15."
+    },
+    {
+      "id": "OBJ_W71A_BOUNDARY",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "φ(N)/N",
+      "definition": "Separate the four-slot Farey families supported on 2d+e=3N or d+2e=3N with coprime d,e.",
+      "invariants": [
+        "Since gcd(d,e)=1, gcd(d,N)=1 on 2d+e=3N and gcd(e,N)=1 on d+2e=3N. Pricing that one generator at one pays the row, so changing at most 3φ(N) weights covers these families.",
+        "For totient ratio bounded below, fixed interior intervals on the lines have linearly many primitive generators in compatible classes modulo six."
+      ],
+      "source": "Wave 71A blueprint.md Steps 8 and 12."
+    },
+    {
+      "id": "OBJ_W71A_EXCHANGE_TREE",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "(c,h,r,Z)",
+      "definition": "On a face of previously forced zeros Z, certify target h for integer normal c in round r by recursively proving targets h−1 for transfers c−eᵢ+eⱼ, with e₀=0.",
+      "invariants": [
+        "Paths from every live member of one row to zero give the next rounding step.",
+        "At total mass ≤h, a root normal of ones with one deletion forces that deleted coordinate to vanish."
+      ],
+      "source": "Wave 71A blueprint.md Steps 16–17."
+    },
+    {
+      "id": "OBJ_W71B_COMMON_GRID",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "M, E, E₁",
+      "definition": "At N=2B+4 with B dyadic >=16 put P=B/2, M=B². Sample a/(2^R P) for P not dividing a, up to sign with mass scaled by M/(2^R P). E is total hit excess over the grid under coverage. E₁ is the excess of t=1 hits above their union, where t=2^(R-nu_2(v))/(2B).",
+      "invariants": [
+        "The grid has B(P-1) units of mass.",
+        "Every t>=8 speed intersects each t=1 speed in mass at least 1/8.",
+        "For each t=4 speed at most three inverse unit ratios modulo M up to sign evade the rectangle test."
+      ],
+      "source": "Wave 71B blueprint.md Steps 2–5."
+    },
+    {
+      "id": "OBJ_W71C_MATCH",
+      "kind": "proto_definition",
+      "symbol": "P_i(a,t), H(a,b)",
+      "definition": "For a facing contact of longer a with shorter b at distance h, the release time for the longer endpoint is 2h/(a-b). Charge the facing loss at release and the next recovery at its occurrence, using half of P_i(a,t)=(Z_i(a)-c-(a-1)t)_+ up to one, zero later. The class is gcd(n,6) and Z_i is affine in a.",
+      "invariants": [
+        "By each deadline the recoveries have distinct preceding facing losses already released.",
+        "After the matching charge, multiplying the normalized length inequality by ab/(a+b) makes the facing support convex in both lengths and the remaining allowance H concave on rays."
+      ],
+      "status": "audited",
+      "source": "Wave 71C blueprint.md Steps 2–8."
+    },
+    {
+      "id": "OBJ_W71C_SUCCESSORS",
+      "kind": "proto_definition",
+      "symbol": "D, r, y_1, y_2",
+      "definition": "Clip to majorant cost one and retain inclusion-maximal positive residual cores. At cutoff s, D is the integrated majorant intensity tail up to s and r is the lost fraction of intensity above s. Multiply positions and lengths by the majorant intensity above s and subtract both endpoint half-lengths from the first and second successor distances.",
+      "invariants": [
+        "The integral of r against dD is at most the clipping slack.",
+        "Both successor orders together are product dominated. Their negative corrected gaps have combined first absolute moment at most twice raw core excess.",
+        "Dividing selected adjacent edges preserves a forest on the covering letters even when adjacency is lost."
+      ],
+      "status": "audited",
+      "source": "Wave 71C blueprint.md Steps 9–14."
+    },
+    {
+      "id": "OBJ_W71D_DEPARTURE",
+      "kind": "proto_definition",
+      "symbol": "D(B,W,z,t)",
+      "definition": "For a prime power B, a positive integral template W with unit first entry, bits h, a power t of the same prime and lift offsets z modulo t with first offset zero, take the pairs (r mod B,a unit mod t) for which every row satisfies ‖rW_i/B+a z_i/t+h_i/2‖≥1/10+W_i/(2B).",
+      "invariants": [
+        "A pair certifies passage for signed speeds equal after unit scaling to W+dz modulo td for any power d≥B of the same prime.",
+        "An empty set can be retried on every extension of z one digit further while keeping B and W unchanged.",
+        "Perpetual zero digits force proportionality of the signed speeds to W by cross multiplication."
+      ],
+      "status": "audited",
+      "source": "Wave 71D blueprint.md Steps 4–7."
+    },
+    {
+      "id": "OBJ_W71E_NUMERATOR_LOAD",
+      "kind": "proto_definition",
+      "symbol": "L_g(a)",
+      "definition": "On a list of assigned labels m at integer steps u, reduce um/g=a/b and sum min(1/b,n/a) over all labels at the given numerator a.",
+      "invariants": [
+        "At a center of denominator h, cutting both gcds in Step 5 leaves only numerators a=he with e≤X^(4δ).",
+        "A fixed rational change of anchor changes the maximum load by at most a fixed factor.",
+        "After Step 3 deletions the squared count condition gives maximum load ≤X^(−γ/2+δ+o(1))."
+      ],
+      "status": "audited",
+      "source": "Wave 71E blueprint.md Steps 2–5,14"
+    },
+    {
+      "id": "OBJ_W71E_TOP_ORDERS",
+      "kind": "proto_definition",
+      "symbol": "Q(q)",
+      "definition": "Strip primes 2,3,5,7 to define cores and call products of these primes smooth. Q is free if no multiple of GQ occurs. For a hole q not dividing n and G≥4 require a free multiple Q of q below n. For G=2 take largest smooth u≤n/q. If uq>10n/11 require a free Q in (10n/11,n) with Q/q smooth. Otherwise take Q=iq where i=1 for u=1 and i is largest even smooth integer ≤u for u>1. Every 2dQ in V must satisfy d min(1−Q/n,(2−Q/n)/10)≥1. In this latter case for even q>n/2 that is not free also require 2pq in V for some p in {11,13,17,19}.",
+      "invariants": [
+        "The shifted tests occur only for n/2<Q≤10n/11 and use fifteen consecutive smooth pairs.",
+        "At an odd shifted order an even speed hits at most one unit. At an even shifted order no speed divisible by four hits.",
+        "Neither a maximum core nor a seed length enters this test."
+      ],
+      "status": "audited",
+      "source": "Wave 71E blueprint.md Steps 17–26"
+    },
+    {
+      "id": "OBJ_W71E_HOLE_ENVELOPE",
+      "kind": "proto_definition",
+      "symbol": "B(t,b)",
+      "definition": "For t=1/ρ and b a lower hundredth endpoint for the even insertion share, use Step 24 to sum min((h−l)t,(a−lt)₊+7a/200) over smooth gaps with the indicated mark and parity weights. Cap group C by b+.012+135483t/5080790 before summing groups.",
+      "invariants": [
+        "Piecewise affine in t for fixed b.",
+        "Maximum 692231/700000 at b=28/100 over the hundred cells and t≥0."
+      ],
+      "status": "audited",
+      "source": "Wave 71E blueprint.md Steps 23–25"
     }
   ],
   "counterexamples": [
@@ -8891,6 +9016,35 @@
         "All speeds are distinct and their number is Θ(n).",
         "There are √X steps with height in [X,2X) from g.",
         "Over half the prime units have zero joint count for each sampled prime eventually. This is a barrier for the concentration estimate alone."
+      ]
+    },
+    {
+      "id": "EX_W71B_ODD_SCALING",
+      "kind": "family",
+      "definition": "In either Step 13 orbit take a Step 14 covering choice with seven valuation-two speeds and all other protected speeds of valuation four including 16. For any finite list of rational times of dyadic denominator part <=256 multiply every speed except 16 by a sufficiently large common odd multiple of all odd denominator parts.",
+      "properties": [
+        "The gcd is one, the orbit is preserved, and the scaled speeds cover the prescribed rational times at 1/(k+1). A scaled top speed can simultaneously hit every outsider boundary at zero by taking its odd part divisible by the odd parts of all outsider Nv.",
+        "This is a barrier to finite samples in this denominator range, without a continuous failure claim."
+      ]
+    },
+    {
+      "id": "EX_W71C_MATCH",
+      "kind": "finite_family",
+      "definition": "The 486 primitive separation cells of witness() in verify.py use length cost proportions 9/20 and 11/20 at total cost 13/8. Each cell mixes the REFERENCE prefix pair with the MOVES alternatives using the unique solution to the nine equations. Multiply by (6079/10000)/gamma, with gamma=1/zeta(2).",
+      "properties": [
+        "Switch prefixes are nested inside facing prefixes. Both obey all shell orders and vanish beyond shell ten.",
+        "For each long class the terminal facing incidence strictly dominates switches in every upper time tail below one.",
+        "The periodic realization retaining six residues matches contact measures and fails the full pair bound."
+      ]
+    },
+    {
+      "id": "EX_W71E_RETAINED_MULTIPLES",
+      "kind": "family",
+      "definition": "For G=2 start at 2[n−1]. For each n/5<q<11n/50 replace indices q,4q by 5q,2c with distinct c coprime to 210 in (3n,4n).",
+      "properties": [
+        "The selected 4q are free for the top-order test.",
+        "Both 2q and 3q remain as indices at the holes q. The new cores c above 3n have smooth index two.",
+        "For n=14 and c=43 the oracle gives L=2/17 at time 3/17."
       ]
     }
   ]

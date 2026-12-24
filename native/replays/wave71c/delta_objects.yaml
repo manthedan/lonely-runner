@@ -1,0 +1,41 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W71C_MATCH",
+      "kind": "proto_definition",
+      "symbol": "P_i(a,t), H(a,b)",
+      "definition": "For a facing contact of longer a with shorter b at distance h, the release time for the longer endpoint is 2h/(a-b). Charge the facing loss at release and the next recovery at its occurrence, using half of P_i(a,t)=(Z_i(a)-c-(a-1)t)_+ up to one, zero later. The class is gcd(n,6) and Z_i is affine in a.",
+      "invariants": [
+        "By each deadline the recoveries have distinct preceding facing losses already released.",
+        "After the matching charge, multiplying the normalized length inequality by ab/(a+b) makes the facing support convex in both lengths and the remaining allowance H concave on rays."
+      ],
+      "status": "audited",
+      "source": "Wave 71C blueprint.md Steps 2–8."
+    },
+    {
+      "id": "OBJ_W71C_SUCCESSORS",
+      "kind": "proto_definition",
+      "symbol": "D, r, y_1, y_2",
+      "definition": "Clip to majorant cost one and retain inclusion-maximal positive residual cores. At cutoff s, D is the integrated majorant intensity tail up to s and r is the lost fraction of intensity above s. Multiply positions and lengths by the majorant intensity above s and subtract both endpoint half-lengths from the first and second successor distances.",
+      "invariants": [
+        "The integral of r against dD is at most the clipping slack.",
+        "Both successor orders together are product dominated. Their negative corrected gaps have combined first absolute moment at most twice raw core excess.",
+        "Dividing selected adjacent edges preserves a forest on the covering letters even when adjacency is lost."
+      ],
+      "status": "audited",
+      "source": "Wave 71C blueprint.md Steps 9–14."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W71C_MATCH",
+      "kind": "finite_family",
+      "definition": "The 486 primitive separation cells of witness() in verify.py use length cost proportions 9/20 and 11/20 at total cost 13/8. Each cell mixes the REFERENCE prefix pair with the MOVES alternatives using the unique solution to the nine equations. Multiply by (6079/10000)/gamma, with gamma=1/zeta(2).",
+      "properties": [
+        "Switch prefixes are nested inside facing prefixes. Both obey all shell orders and vanish beyond shell ten.",
+        "For each long class the terminal facing incidence strictly dominates switches in every upper time tail below one.",
+        "The periodic realization retaining six residues matches contact measures and fails the full pair bound."
+      ]
+    }
+  ]
+}

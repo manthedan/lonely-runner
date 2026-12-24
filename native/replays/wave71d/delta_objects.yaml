@@ -1,0 +1,18 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W71D_DEPARTURE",
+      "kind": "proto_definition",
+      "symbol": "D(B,W,z,t)",
+      "definition": "For a prime power B, a positive integral template W with unit first entry, bits h, a power t of the same prime and lift offsets z modulo t with first offset zero, take the pairs (r mod B,a unit mod t) for which every row satisfies ‖rW_i/B+a z_i/t+h_i/2‖≥1/10+W_i/(2B).",
+      "invariants": [
+        "A pair certifies passage for signed speeds equal after unit scaling to W+dz modulo td for any power d≥B of the same prime.",
+        "An empty set can be retried on every extension of z one digit further while keeping B and W unchanged.",
+        "Perpetual zero digits force proportionality of the signed speeds to W by cross multiplication."
+      ],
+      "status": "audited",
+      "source": "Wave 71D blueprint.md Steps 4–7."
+    }
+  ],
+  "counterexamples": []
+}

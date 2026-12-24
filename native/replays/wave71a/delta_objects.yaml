@@ -1,0 +1,41 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W71A_PROFILE",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "D(x)",
+      "definition": "For C=3 minimize the sum of absolute deviations from one nonnegative price per class (⌊6v/N⌋, v mod 6).",
+      "invariants": [
+        "All 108 classes have size N/36+O(1).",
+        "When D(x)=o(N), linear families of inequalities with bounded vertex multiplicity transfer to the profile up to o(1)."
+      ],
+      "source": "Wave 71A blueprint.md Steps 2–3 and 9–15."
+    },
+    {
+      "id": "OBJ_W71A_BOUNDARY",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "φ(N)/N",
+      "definition": "Separate the four-slot Farey families supported on 2d+e=3N or d+2e=3N with coprime d,e.",
+      "invariants": [
+        "Since gcd(d,e)=1, gcd(d,N)=1 on 2d+e=3N and gcd(e,N)=1 on d+2e=3N. Pricing that one generator at one pays the row, so changing at most 3φ(N) weights covers these families.",
+        "For totient ratio bounded below, fixed interior intervals on the lines have linearly many primitive generators in compatible classes modulo six."
+      ],
+      "source": "Wave 71A blueprint.md Steps 8 and 12."
+    },
+    {
+      "id": "OBJ_W71A_EXCHANGE_TREE",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "(c,h,r,Z)",
+      "definition": "On a face of previously forced zeros Z, certify target h for integer normal c in round r by recursively proving targets h−1 for transfers c−eᵢ+eⱼ, with e₀=0.",
+      "invariants": [
+        "Paths from every live member of one row to zero give the next rounding step.",
+        "At total mass ≤h, a root normal of ones with one deletion forces that deleted coordinate to vanish."
+      ],
+      "source": "Wave 71A blueprint.md Steps 16–17."
+    }
+  ],
+  "counterexamples": []
+}

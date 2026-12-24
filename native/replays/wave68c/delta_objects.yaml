@@ -1,0 +1,30 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W68C_RETURN",
+      "kind": "proto_definition",
+      "symbol": "D_g(N,c,K,epsilon)",
+      "definition": "Fix 0<c<=1, K>=1, 0<epsilon<1/4, integer N>4(K+1), positive integer g and J=floor(c epsilon N/(2(K+1)))>=8. D_g consists of circle times t with epsilon<=N(jgt-a)<=2 epsilon for some integer 2<=j<=J and integer a coprime to j.",
+      "invariants": [
+        "The witness is unique for a fixed real lift of time. The measure is (epsilon/N) sum_{2<=j<=J} phi(j)/j.",
+        "For v>=cNg a hit of radius (K+1)/N cannot share the witness center.",
+        "A hit of radius K/N propagates at radius (K+1)/N to v+ell rjg for 0<=ell<=floor(1/(2r epsilon)) and positive integer r."
+      ],
+      "status": "audited",
+      "source": "Wave 68C blueprint.md Steps 1–4."
+    },
+    {
+      "id": "OBJ_W68C_FIBERS",
+      "kind": "proto_definition",
+      "symbol": "W_rho, P_q(x)",
+      "definition": "For 0<rho<1/2 let W_rho be the union modulo one of (a+x/N)/q over integers 2<=q<=rho N, units a modulo q and real 0<x<rho. For a given clearance threshold P_q(x) is the fraction of these units at modulus q whose times strictly clear every speed.",
+      "invariants": [
+        "The integral from 0 to rho of sum_q phi(q) P_q(x)/(Nq) counts successful time measure with multiplicity.",
+        "At fixed x all winning units have a common time radius for any prescribed uniform decrease in clearance, by dividing that decrease by the maximum speed."
+      ],
+      "status": "audited",
+      "source": "Wave 68C blueprint.md Steps 5 and 9–14."
+    }
+  ],
+  "counterexamples": []
+}

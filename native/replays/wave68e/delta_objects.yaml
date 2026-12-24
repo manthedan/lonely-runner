@@ -1,0 +1,41 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W68E_THICK_ESCAPE",
+      "kind": "proto_definition",
+      "symbol": "J_d(U,q)",
+      "definition": "For n=k+1, count units ℓ modulo q for which some sign σ gives ||u(ℓ/q+σx/(nq))||>1/n for every u in U and every x in [d,2d].",
+      "invariants": [
+        "Opposite units admit opposite signs.",
+        "For q near 2n and d<1/100, windows at distinct reduced fractions are disjoint."
+      ],
+      "status": "audited",
+      "source": "Wave 68E blueprint.md Steps 1–7, 12"
+    },
+    {
+      "id": "OBJ_W68E_LIFT_WEIGHT",
+      "kind": "proto_definition",
+      "symbol": "Λ_g(T)",
+      "definition": "For integer g≥1 write v/g=a_v/b_v reduced and M(a)=#{v in T:a_v=a}. With τ the divisor count put Λ_g(T)=(log²(2n)/n) Σ_{v in T} M(a_v)τ(a_v) min(1/b_v,n/a_v).",
+      "invariants": [
+        "Invariant under common integer dilation of T and g.",
+        "Controls the variance of the hit count averaged over g lifts and a window of radius s/n², for fixed s>0."
+      ],
+      "status": "audited",
+      "source": "Wave 68E blueprint.md Steps 8–12"
+    },
+    {
+      "id": "OBJ_W68E_CORE_TRUNCATION",
+      "kind": "proto_definition",
+      "symbol": "B_j(N)",
+      "definition": "Let S be the positive 2,3,5,7-smooth integers. For each c coprime to 210 truncate the count of cS in [N] at j, and sum over c.",
+      "invariants": [
+        "Equals the sum, over the first j smooth factors s, of the counts of integers coprime to 210 through N/s.",
+        "Changing t cores of a smooth dilate of [N] leaves at least B_j(N)−jt speeds."
+      ],
+      "status": "audited",
+      "source": "Wave 68E blueprint.md Steps 16–18"
+    }
+  ],
+  "counterexamples": []
+}

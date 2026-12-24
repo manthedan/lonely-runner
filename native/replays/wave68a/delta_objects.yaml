@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W68A_CHEAP_UNION",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "W, δ, U, T",
+      "definition": "After replacing the pair by the opposite-end joins of Step 4, W is row weight under six times the test point. For a minimal violated normal c and rounded RHS k, let δ=6−k. Inside supp c form U from the union of rows of weight below 7+δ and put T=supp c minus U.",
+      "invariants": [
+        "Every projected row has weight at least seven. A violation would require 2≤k≤5 and W(T)<δ.",
+        "Each supported speed occurs in at least its capacity in induced rows, even counting only cheap rows at k=5."
+      ],
+      "source": "Wave 68A blueprint.md Steps 4–9."
+    },
+    {
+      "id": "OBJ_W68A_FAREY_CYCLES",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "(u,l), Q, S",
+      "definition": "A slot (u,l) in a cycle represents uQ+lt for Q just above N/16 and t in a fixed residue class modulo six. Use the five row templates in each entry of CYCLES in verify.py. S is the union for the last entry over Q/100<t<Q/90, t≡2 modulo six, gcd(t,Q)=1.",
+      "invariants": [
+        "The five slot sets intersect in a five-cycle, giving a rank-one three-hit cut by half aggregation.",
+        "The marked-label projection on S supports a simultaneous pitch-two point at cost 5/2 per copy."
+      ],
+      "source": "Wave 68A blueprint.md Steps 11–20."
+    }
+  ],
+  "counterexamples": []
+}

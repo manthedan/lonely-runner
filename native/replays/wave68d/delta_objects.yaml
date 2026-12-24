@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W68D_PROJECTION",
+      "kind": "proto_definition",
+      "symbol": "P_c(z)",
+      "definition": "For a light phase box with labels z in sixty-fourths, and a nonzero integral vector c with c·T divisible by 16, project its interior by 64c·X modulo 32. The image is the open interval from c·z+Σ min(0,c_i) of length Σ |c_i| modulo 32.",
+      "invariants": [
+        "Half starts and translations by r/32 disappear. Reversal changes only the sign.",
+        "If the box interiors cover the normalized phases of every odd numerator in the chosen family on a dyadic denominator and all tie permutations have been restored, the union with negatives must contain an entire odd grid of one fixed order. Missing any open unit cell rules out all orders above 32."
+      ],
+      "status": "audited",
+      "source": "Wave 68D blueprint.md Steps 16–18."
+    },
+    {
+      "id": "OBJ_W68D_COLLISION",
+      "kind": "proto_definition",
+      "symbol": "y(H,Δ)",
+      "definition": "With sole stationary heavy speed H divisible by 64 and signed light difference Δ=W₁−W₀ a nonzero multiple of 8H between equal slopes with opposite starts, take y=1/(8H)+1/(2|Δ|).",
+      "invariants": [
+        "The first two light phases coincide at y and r/32−y. Their even multiples must still be tested separately.",
+        "H passes at multiples 1 through 4 of both bases, also after sixteenth translations and reversal."
+      ],
+      "status": "audited",
+      "source": "Wave 68D blueprint.md Steps 19–22."
+    }
+  ],
+  "counterexamples": []
+}

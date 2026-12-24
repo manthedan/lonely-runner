@@ -1,0 +1,47 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W68B_DIRECTED_FIBER",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "d, l, C_l(a), J_l(y)",
+      "definition": "For prime p and R=max nu_p(v), depth d=R-nu_p(v), use right limits at unit numerators over p^(R+j), j>=1. The bad residues of a speed lie in [-Q/N,Q/N) modulo Q=p^(d+j). For p=2 and 2B<N<4B with B dyadic let l=2^(j-1), x=4B/N, t=2^d/(2B), y=xt. C_l(a) is l times the conditional mean hit count over numerators congruent to a mod 4B after common lifting. J_l(y) is the l1 multiplicity distance between I(ly) and I(lx)I(y), where I(z) consists of positive odds <=z.",
+      "invariants": [
+        "In C_l(a) minus the sum over b in I(lx) of C_1(a/b), contributions with t=1 cancel and those with t<1 are even integers.",
+        "For l=2 or 4, 1/(2l)<1-x/2<1/l and dyadic t>=2, (1-x/2)J_l(y)<=floor(y/2)."
+      ],
+      "source": "Wave 68B blueprint.md Steps 1–11."
+    },
+    {
+      "id": "OBJ_W68B_ERASED_SAMPLE",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "T_Q, A*, B*, S_h, H_q",
+      "definition": "For primitive mixed-parity V, full tents of radius r=1/2-delta>1/4 with delta>0, and their product integral G, omit z=1/2 in each coordinate. T_Q=(-1)^(Q/2+1) sum_{0<=a<Q,a!=Q/2} (-1)^a G(a 1/Q) for even Q. For finite-index H inside 2 Lambda take even and odd mass vectors A,B_dem from OBJ_W67C_PERIODIC_LIFT extended to H. A*,B* are their inverse transforms after setting the parity character sample to zero. S_h sums the h largest entries. H_q=2 Lambda intersect ker(Sigma mod q).",
+      "invariants": [
+        "D-T_Q equals (-1)^(Q/2) Q times the nonnegative mass of Sigma congruent to Q/2 mod Q.",
+        "A*=A-D/(2n) and B*=B_dem+D/(2n) entrywise, n blocks per side. The mixer problem with prescribed uniform slack D/n is independent of the erased sample."
+      ],
+      "source": "Wave 68B blueprint.md Steps 12–19."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W68B_FLAT",
+      "kind": "finite_family",
+      "definition": "Wave 68B Step 7. For dyadic B>=8, R=log2(2B), take B,B-1 speeds of depths 0,1 and 2^(d-1) speeds at each depth d=2,...,R, with initial odd units at each depth.",
+      "properties": [
+        "At N=k+1=4B-2 each shell 1<=j<=log2(B) has expected hit count one. The joint parity argument proves strict clearance."
+      ]
+    },
+    {
+      "id": "EX_W68B_PERSISTENT",
+      "kind": "finite_family",
+      "definition": "Wave 68B Steps 18–22. Full tents at V=(1,2,5,6,7,8), delta=99/700 and V=(3,4,7,11), delta=1999/10000.",
+      "properties": [
+        "Both have a positive omitted-sample lower bound. The first fails all dyadic sum refinements at lengths 5,30,18 for q=2,4,8|q respectively.",
+        "The second fails every finite-index refinement of coordinate parity by a 29-state recursion on subgroup identifications."
+      ]
+    }
+  ]
+}

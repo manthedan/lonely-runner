@@ -5663,6 +5663,139 @@
       ],
       "status": "audited",
       "source": "Wave 67E blueprint.md Steps 14–19."
+    },
+    {
+      "id": "OBJ_W68A_CHEAP_UNION",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "W, δ, U, T",
+      "definition": "After replacing the pair by the opposite-end joins of Step 4, W is row weight under six times the test point. For a minimal violated normal c and rounded RHS k, let δ=6−k. Inside supp c form U from the union of rows of weight below 7+δ and put T=supp c minus U.",
+      "invariants": [
+        "Every projected row has weight at least seven. A violation would require 2≤k≤5 and W(T)<δ.",
+        "Each supported speed occurs in at least its capacity in induced rows, even counting only cheap rows at k=5."
+      ],
+      "source": "Wave 68A blueprint.md Steps 4–9."
+    },
+    {
+      "id": "OBJ_W68A_FAREY_CYCLES",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "(u,l), Q, S",
+      "definition": "A slot (u,l) in a cycle represents uQ+lt for Q just above N/16 and t in a fixed residue class modulo six. Use the five row templates in each entry of CYCLES in verify.py. S is the union for the last entry over Q/100<t<Q/90, t≡2 modulo six, gcd(t,Q)=1.",
+      "invariants": [
+        "The five slot sets intersect in a five-cycle, giving a rank-one three-hit cut by half aggregation.",
+        "The marked-label projection on S supports a simultaneous pitch-two point at cost 5/2 per copy."
+      ],
+      "source": "Wave 68A blueprint.md Steps 11–20."
+    },
+    {
+      "id": "OBJ_W68B_DIRECTED_FIBER",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "d, l, C_l(a), J_l(y)",
+      "definition": "For prime p and R=max nu_p(v), depth d=R-nu_p(v), use right limits at unit numerators over p^(R+j), j>=1. The bad residues of a speed lie in [-Q/N,Q/N) modulo Q=p^(d+j). For p=2 and 2B<N<4B with B dyadic let l=2^(j-1), x=4B/N, t=2^d/(2B), y=xt. C_l(a) is l times the conditional mean hit count over numerators congruent to a mod 4B after common lifting. J_l(y) is the l1 multiplicity distance between I(ly) and I(lx)I(y), where I(z) consists of positive odds <=z.",
+      "invariants": [
+        "In C_l(a) minus the sum over b in I(lx) of C_1(a/b), contributions with t=1 cancel and those with t<1 are even integers.",
+        "For l=2 or 4, 1/(2l)<1-x/2<1/l and dyadic t>=2, (1-x/2)J_l(y)<=floor(y/2)."
+      ],
+      "source": "Wave 68B blueprint.md Steps 1–11."
+    },
+    {
+      "id": "OBJ_W68B_ERASED_SAMPLE",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "T_Q, A*, B*, S_h, H_q",
+      "definition": "For primitive mixed-parity V, full tents of radius r=1/2-delta>1/4 with delta>0, and their product integral G, omit z=1/2 in each coordinate. T_Q=(-1)^(Q/2+1) sum_{0<=a<Q,a!=Q/2} (-1)^a G(a 1/Q) for even Q. For finite-index H inside 2 Lambda take even and odd mass vectors A,B_dem from OBJ_W67C_PERIODIC_LIFT extended to H. A*,B* are their inverse transforms after setting the parity character sample to zero. S_h sums the h largest entries. H_q=2 Lambda intersect ker(Sigma mod q).",
+      "invariants": [
+        "D-T_Q equals (-1)^(Q/2) Q times the nonnegative mass of Sigma congruent to Q/2 mod Q.",
+        "A*=A-D/(2n) and B*=B_dem+D/(2n) entrywise, n blocks per side. The mixer problem with prescribed uniform slack D/n is independent of the erased sample."
+      ],
+      "source": "Wave 68B blueprint.md Steps 12–19."
+    },
+    {
+      "id": "OBJ_W68C_RETURN",
+      "kind": "proto_definition",
+      "symbol": "D_g(N,c,K,epsilon)",
+      "definition": "Fix 0<c<=1, K>=1, 0<epsilon<1/4, integer N>4(K+1), positive integer g and J=floor(c epsilon N/(2(K+1)))>=8. D_g consists of circle times t with epsilon<=N(jgt-a)<=2 epsilon for some integer 2<=j<=J and integer a coprime to j.",
+      "invariants": [
+        "The witness is unique for a fixed real lift of time. The measure is (epsilon/N) sum_{2<=j<=J} phi(j)/j.",
+        "For v>=cNg a hit of radius (K+1)/N cannot share the witness center.",
+        "A hit of radius K/N propagates at radius (K+1)/N to v+ell rjg for 0<=ell<=floor(1/(2r epsilon)) and positive integer r."
+      ],
+      "status": "audited",
+      "source": "Wave 68C blueprint.md Steps 1–4."
+    },
+    {
+      "id": "OBJ_W68C_FIBERS",
+      "kind": "proto_definition",
+      "symbol": "W_rho, P_q(x)",
+      "definition": "For 0<rho<1/2 let W_rho be the union modulo one of (a+x/N)/q over integers 2<=q<=rho N, units a modulo q and real 0<x<rho. For a given clearance threshold P_q(x) is the fraction of these units at modulus q whose times strictly clear every speed.",
+      "invariants": [
+        "The integral from 0 to rho of sum_q phi(q) P_q(x)/(Nq) counts successful time measure with multiplicity.",
+        "At fixed x all winning units have a common time radius for any prescribed uniform decrease in clearance, by dividing that decrease by the maximum speed."
+      ],
+      "status": "audited",
+      "source": "Wave 68C blueprint.md Steps 5 and 9–14."
+    },
+    {
+      "id": "OBJ_W68D_PROJECTION",
+      "kind": "proto_definition",
+      "symbol": "P_c(z)",
+      "definition": "For a light phase box with labels z in sixty-fourths, and a nonzero integral vector c with c·T divisible by 16, project its interior by 64c·X modulo 32. The image is the open interval from c·z+Σ min(0,c_i) of length Σ |c_i| modulo 32.",
+      "invariants": [
+        "Half starts and translations by r/32 disappear. Reversal changes only the sign.",
+        "If the box interiors cover the normalized phases of every odd numerator in the chosen family on a dyadic denominator and all tie permutations have been restored, the union with negatives must contain an entire odd grid of one fixed order. Missing any open unit cell rules out all orders above 32."
+      ],
+      "status": "audited",
+      "source": "Wave 68D blueprint.md Steps 16–18."
+    },
+    {
+      "id": "OBJ_W68D_COLLISION",
+      "kind": "proto_definition",
+      "symbol": "y(H,Δ)",
+      "definition": "With sole stationary heavy speed H divisible by 64 and signed light difference Δ=W₁−W₀ a nonzero multiple of 8H between equal slopes with opposite starts, take y=1/(8H)+1/(2|Δ|).",
+      "invariants": [
+        "The first two light phases coincide at y and r/32−y. Their even multiples must still be tested separately.",
+        "H passes at multiples 1 through 4 of both bases, also after sixteenth translations and reversal."
+      ],
+      "status": "audited",
+      "source": "Wave 68D blueprint.md Steps 19–22."
+    },
+    {
+      "id": "OBJ_W68E_THICK_ESCAPE",
+      "kind": "proto_definition",
+      "symbol": "J_d(U,q)",
+      "definition": "For n=k+1, count units ℓ modulo q for which some sign σ gives ||u(ℓ/q+σx/(nq))||>1/n for every u in U and every x in [d,2d].",
+      "invariants": [
+        "Opposite units admit opposite signs.",
+        "For q near 2n and d<1/100, windows at distinct reduced fractions are disjoint."
+      ],
+      "status": "audited",
+      "source": "Wave 68E blueprint.md Steps 1–7, 12"
+    },
+    {
+      "id": "OBJ_W68E_LIFT_WEIGHT",
+      "kind": "proto_definition",
+      "symbol": "Λ_g(T)",
+      "definition": "For integer g≥1 write v/g=a_v/b_v reduced and M(a)=#{v in T:a_v=a}. With τ the divisor count put Λ_g(T)=(log²(2n)/n) Σ_{v in T} M(a_v)τ(a_v) min(1/b_v,n/a_v).",
+      "invariants": [
+        "Invariant under common integer dilation of T and g.",
+        "Controls the variance of the hit count averaged over g lifts and a window of radius s/n², for fixed s>0."
+      ],
+      "status": "audited",
+      "source": "Wave 68E blueprint.md Steps 8–12"
+    },
+    {
+      "id": "OBJ_W68E_CORE_TRUNCATION",
+      "kind": "proto_definition",
+      "symbol": "B_j(N)",
+      "definition": "Let S be the positive 2,3,5,7-smooth integers. For each c coprime to 210 truncate the count of cS in [N] at j, and sum over c.",
+      "invariants": [
+        "Equals the sum, over the first j smooth factors s, of the counts of integers coprime to 210 through N/s.",
+        "Changing t cores of a smooth dilate of [N] leaves at least B_j(N)−jt speeds."
+      ],
+      "status": "audited",
+      "source": "Wave 68E blueprint.md Steps 16–18"
     }
   ],
   "counterexamples": [
@@ -8403,6 +8536,23 @@
       "properties": [
         "Clearance equals 1/9, attained at time 1/9.",
         "No dyadic grid passes."
+      ]
+    },
+    {
+      "id": "EX_W68B_FLAT",
+      "kind": "finite_family",
+      "definition": "Wave 68B Step 7. For dyadic B>=8, R=log2(2B), take B,B-1 speeds of depths 0,1 and 2^(d-1) speeds at each depth d=2,...,R, with initial odd units at each depth.",
+      "properties": [
+        "At N=k+1=4B-2 each shell 1<=j<=log2(B) has expected hit count one. The joint parity argument proves strict clearance."
+      ]
+    },
+    {
+      "id": "EX_W68B_PERSISTENT",
+      "kind": "finite_family",
+      "definition": "Wave 68B Steps 18–22. Full tents at V=(1,2,5,6,7,8), delta=99/700 and V=(3,4,7,11), delta=1999/10000.",
+      "properties": [
+        "Both have a positive omitted-sample lower bound. The first fails all dyadic sum refinements at lengths 5,30,18 for q=2,4,8|q respectively.",
+        "The second fails every finite-index refinement of coordinate parity by a 29-state recursion on subgroup identifications."
       ]
     }
   ]

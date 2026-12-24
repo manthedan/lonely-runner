@@ -1,0 +1,28 @@
+{
+  "wave_id": "wave72d",
+  "base_commit": "d333da92ff215d168cc9c98af94de15bdf7ffba6",
+  "claim_ids": [
+    "THM_W72D_DEFECT1_NINE"
+  ],
+  "object_ids": [
+    "OBJ_W72D_TRIPLING"
+  ],
+  "audits": {
+    "THM_W72D_DEFECT1_NINE": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-72d-sol-v1",
+      "verdict": "ACCEPT",
+      "revisions_applied": false
+    }
+  },
+  "files": {
+    "blueprint.md": "4576165519692f43e2ba771d863058a7844bbe9f1d18f5d7402df4744655636e",
+    "delta_claims.jsonl": "32dac5237998b1e7b794e8a3b4b7f3ae75f230aa693786c582a111fdd5c8fa5c",
+    "delta_objects.yaml": "060af39c3f0b8c3c0f71fc9f6f74531e7460ba41cb571aaafcf7d67d834c6f07",
+    "summary.md": "07480f1f68a69ac37acb220dfe19d9b62e80df2510175f7a27ef7b76133cabb9",
+    "verify.py": "59e8400b20edba131666f7f87e4a40642df057ac01bb5087d2a7edd02ce67ef9",
+    "manifest.sha256": "5d77d5709d00c3bcdf917cb15cfdc1e3a953fa899389521d04a6671566a01bc1"
+  }
+}

@@ -6206,6 +6206,129 @@
       ],
       "status": "audited",
       "source": "Wave 71E blueprint.md Steps 23–25"
+    },
+    {
+      "id": "OBJ_W72A_INTERVAL_DISCREPANCY",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "Δ(x)",
+      "definition": "Let f=min(x,2) coordinatewise and y be its means on classes (⌊6v/N⌋,v mod 12). Define Δ(x) as the maximum absolute sum of f−y on an interval within a bin restricted to one residue modulo 144, optionally also requiring gcd(v,H)=1 for H the product of primes >3 dividing N.",
+      "invariants": [
+        "Sublinear discrepancy transfers averages along progressions of step 12,24,36 or 48 with linearly many terms, also on the indicated coprime restriction.",
+        "It allows linear absolute deviations even inside the refined classes."
+      ],
+      "source": "Wave 72A blueprint.md Steps 9–15."
+    },
+    {
+      "id": "OBJ_W72A_RESIDUAL_MASK",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "(m,h,Z)",
+      "definition": "For binary m and target h, start with the empty set Z of forced zeros and test P₁ under m·x≤h−1. Price m minus a live member at h−1 by one rounded row packing with unrestricted loads on Z.",
+      "invariants": [
+        "A successful test forces that member into Z.",
+        "For m omitting one speed and h=N−1 in the four finite cases, the process stops before reaching a contradiction."
+      ],
+      "source": "Wave 72A blueprint.md Steps 16–18."
+    },
+    {
+      "id": "OBJ_W72B_SHIFT_PREDICTOR",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "z_r, S_j, p",
+      "definition": "For dyadic shell parameter t=2^r, divide its multiplicity by Bt to get z_r. Put S_j=sum of z_r over r>=j. Use an index p in [0,21] with z_p-S_(p+1)>=2^(-26).",
+      "invariants": [
+        "Coverage forces such a p by the dyadic first moment.",
+        "A common list of O(log J) past shifts, a discretized monotone sequence and O(1) exceptions suffice to decode the first J digits of alpha."
+      ],
+      "source": "Wave 72B blueprint.md Steps 5–6."
+    },
+    {
+      "id": "OBJ_W72B_TORSION_DESCENT",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "T, x, A, G",
+      "definition": "A connected subtorus T containing a dyadic generator x, with annihilator minor sum A and cumulative product G of the contents removed from the cutting forms on the integral lattice of T.",
+      "invariants": [
+        "After j cuts AG<=(2^k N)^(2^j-1).",
+        "Only nu_2(G) bits of the original generator have been spent, retaining every prescribed lower residue within the Step 12 budget."
+      ],
+      "source": "Wave 72B blueprint.md Steps 12–14."
+    },
+    {
+      "id": "OBJ_W72C_PRUNE",
+      "kind": "proto_definition",
+      "symbol": "b, o",
+      "definition": "At each division through 22 repeatedly delete redundant positive cores minimal in fresh independent priority among intersecting neighbors. In the original law retain just the cores surviving every applicable division.",
+      "invariants": [
+        "In each divided law deletion cost b plus unordered residual overlap o equals raw excess.",
+        "At divisor d the expected pullback cost of deletions is b/d and the pullback overlap of surviving pairs is at most o/d per unit length."
+      ],
+      "status": "audited",
+      "source": "Wave 72C blueprint.md Steps 2–4."
+    },
+    {
+      "id": "OBJ_W72C_WINDOW",
+      "kind": "proto_definition",
+      "symbol": "Z, w, p",
+      "definition": "After rescaling, give a surviving core of length u a centered counting window of length r=max(1,u) with weight u w(x)/r for x=min(1,u) and w(x)=max(27/100,min(1,7/(50x))). Choose scale so the cost average of p vanishes, with p/w interpolated linearly on the four knots in Step 9.",
+      "invariants": [
+        "The diagonal charge per unit core cost is x w(x)^2.",
+        "Subtracting a capped overlap from the factorial kernel leaves a nonnegative test. The resulting inequality after adding p(x)p(y) and dividing by w(x)w(y) is separately concave on each knot rectangle."
+      ],
+      "status": "audited",
+      "source": "Wave 72C blueprint.md Steps 5–9."
+    },
+    {
+      "id": "OBJ_W72C_CONTACT",
+      "kind": "proto_definition",
+      "symbol": "S, F",
+      "definition": "For the recovery-matched contact flow, a selected shell forces every divisor among 1,2,3. For a window test delete the preimages of unit letters of class other than six incident to an early face in any of the first 8192 divisions. F counts such incidences in one law before time 1/12.",
+      "invariants": [
+        "The shell support has four nonempty choices according to membership of two and three.",
+        "Early contact deletion excludes close pairs with an applicable endpoint after division. The harmonic sum charges their missing factorial moment and bounds the total intensity lost."
+      ],
+      "status": "audited",
+      "source": "Wave 72C blueprint.md Steps 11–18."
+    },
+    {
+      "id": "OBJ_W72D_TRIPLING",
+      "kind": "proto_definition",
+      "symbol": "T_r(y) = 3y − r/125",
+      "definition": "For a stationary multiple H of 125 with Hy a unit tenth, fix a light anchor u prime to five and its inverse r modulo 125. Write X_i(y)=v_i y+h_i/2 for signed light speeds and half-start bits, and W_i=rv_i modulo 125. On anchor phases in [1/500,1/250] take T_r followed by time reversal if needed to restore the anchor to [0,1/250].",
+      "invariants": [
+        "The heavy phase stays a unit tenth and the signed slopes remain fixed.",
+        "Before reversal the light phases become 3X_i(y)−W_i/125 modulo one.",
+        "For M the positive maximum of ‖2W_i/125‖ over nonanchor lights, the doubled nonanchor distances cannot all be strictly below M/4 both before and after the map."
+      ],
+      "status": "audited",
+      "source": "Wave 72D blueprint.md Steps 2–6."
+    },
+    {
+      "id": "OBJ_W72E_DIVISOR_UNION",
+      "kind": "proto_definition",
+      "symbol": "D(S), Δ, R_p, R",
+      "definition": "Reduce v/g=a/b for v in T. Let D(S) be the fraction of residues modulo lcm(S) divisible by some b in S, zero for empty S. S(a,B) collects denominators at numerator a in dyadic [B,2B). Put Δ=Σ_{a,B} B D(S(a,B)), R_p=D({b from T with p|a and a<n²}) and R=Σ_{2n<p<3n prime} R_p.",
+      "invariants": [
+        "Δ≤|T| by the union bound and every occupied bin costs at least 1/2.",
+        "For p|a the central divisibility test on lift i at unit ℓ is b|pi+ℓ for every such a simultaneously.",
+        "A change from g to g/h for fixed positive integer h dividing g increases both Δ and R by at most bounded factors for large n."
+      ],
+      "status": "audited",
+      "source": "Wave 72E blueprint.md Steps 2–6,10"
+    },
+    {
+      "id": "OBJ_W72E_EXTREMAL_ORDERS",
+      "kind": "proto_definition",
+      "symbol": "F, S_odd, S_even",
+      "definition": "Strip primes 2,3,5,7 leaving core c and call their products smooth. Write X=c/φ(c), o for off-G speeds. A free Q in [n−1] has no multiple of GQ in V. F is the maximum φ(GQ) over free Q. For G≥4 require φ(Gq)≤F for tested holes. For G=2 take the maximum S per parity of φ(2Q)−o·1_{3|Q} over n/2<Q<n where every 2dQ in V has d min(1−Q/n,(2−Q/n)/10)≥1. Empty maxima are zero. At tested q take largest smooth u≤n/q. If uq>10n/11 require F≥32n/(77X(q)). Otherwise take i=1 for u=1, largest even smooth i≤u for u>1, requiring φ(2iq)−o·1_{3|iq}≤S of parity iq. Among tested even holes n/2<q≤10n/11 require at most E+3n/100 nonfree, E counting insertions 2j with even j.",
+      "invariants": [
+        "The three maxima can be witnessed independently of the tested indices.",
+        "Under strict failure F≤2(G−1)o. For G=2 the odd and even scores are bounded by r+o and 2(r−E) respectively.",
+        "For the Wave 71E prime witnesses augmented by 18, duplicate charges cost at most (11854/415701+o(1))n."
+      ],
+      "status": "audited",
+      "source": "Wave 72E blueprint.md Steps 12–22"
     }
   ],
   "counterexamples": [
@@ -9045,6 +9168,16 @@
         "The selected 4q are free for the top-order test.",
         "Both 2q and 3q remain as indices at the holes q. The new cores c above 3n have smooth index two.",
         "For n=14 and c=43 the oracle gives L=2/17 at time 3/17."
+      ]
+    },
+    {
+      "id": "EX_W72E_EVEN_DOUBLES",
+      "kind": "family",
+      "definition": "For large primes p set n=5(p+1)/2. In 2[n−1] delete indices Q=2p and all even q in (.51n,.73n). With r deletions insert 4q for the first r−⌊3r/20⌋ such q and the first ⌊3r/20⌋ odd speeds.",
+      "properties": [
+        "The free order Q has even score 2p−2 dominating all tested scores, with r/n→11/100.",
+        "A positive density of even holes above n/2 retain index 2q and violate the Wave 71E shifted test.",
+        "For p=23 there are seven holes, one odd insertion and L=1/46 at 3/92."
       ]
     }
   ]

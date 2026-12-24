@@ -1,0 +1,42 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W72E_DIVISOR_UNION",
+      "kind": "proto_definition",
+      "symbol": "D(S), Δ, R_p, R",
+      "definition": "Reduce v/g=a/b for v in T. Let D(S) be the fraction of residues modulo lcm(S) divisible by some b in S, zero for empty S. S(a,B) collects denominators at numerator a in dyadic [B,2B). Put Δ=Σ_{a,B} B D(S(a,B)), R_p=D({b from T with p|a and a<n²}) and R=Σ_{2n<p<3n prime} R_p.",
+      "invariants": [
+        "Δ≤|T| by the union bound and every occupied bin costs at least 1/2.",
+        "For p|a the central divisibility test on lift i at unit ℓ is b|pi+ℓ for every such a simultaneously.",
+        "A change from g to g/h for fixed positive integer h dividing g increases both Δ and R by at most bounded factors for large n."
+      ],
+      "status": "audited",
+      "source": "Wave 72E blueprint.md Steps 2–6,10"
+    },
+    {
+      "id": "OBJ_W72E_EXTREMAL_ORDERS",
+      "kind": "proto_definition",
+      "symbol": "F, S_odd, S_even",
+      "definition": "Strip primes 2,3,5,7 leaving core c and call their products smooth. Write X=c/φ(c), o for off-G speeds. A free Q in [n−1] has no multiple of GQ in V. F is the maximum φ(GQ) over free Q. For G≥4 require φ(Gq)≤F for tested holes. For G=2 take the maximum S per parity of φ(2Q)−o·1_{3|Q} over n/2<Q<n where every 2dQ in V has d min(1−Q/n,(2−Q/n)/10)≥1. Empty maxima are zero. At tested q take largest smooth u≤n/q. If uq>10n/11 require F≥32n/(77X(q)). Otherwise take i=1 for u=1, largest even smooth i≤u for u>1, requiring φ(2iq)−o·1_{3|iq}≤S of parity iq. Among tested even holes n/2<q≤10n/11 require at most E+3n/100 nonfree, E counting insertions 2j with even j.",
+      "invariants": [
+        "The three maxima can be witnessed independently of the tested indices.",
+        "Under strict failure F≤2(G−1)o. For G=2 the odd and even scores are bounded by r+o and 2(r−E) respectively.",
+        "For the Wave 71E prime witnesses augmented by 18, duplicate charges cost at most (11854/415701+o(1))n."
+      ],
+      "status": "audited",
+      "source": "Wave 72E blueprint.md Steps 12–22"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W72E_EVEN_DOUBLES",
+      "kind": "family",
+      "definition": "For large primes p set n=5(p+1)/2. In 2[n−1] delete indices Q=2p and all even q in (.51n,.73n). With r deletions insert 4q for the first r−⌊3r/20⌋ such q and the first ⌊3r/20⌋ odd speeds.",
+      "properties": [
+        "The free order Q has even score 2p−2 dominating all tested scores, with r/n→11/100.",
+        "A positive density of even holes above n/2 retain index 2q and violate the Wave 71E shifted test.",
+        "For p=23 there are seven holes, one odd insertion and L=1/46 at 3/92."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W72A_INTERVAL_DISCREPANCY",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "Δ(x)",
+      "definition": "Let f=min(x,2) coordinatewise and y be its means on classes (⌊6v/N⌋,v mod 12). Define Δ(x) as the maximum absolute sum of f−y on an interval within a bin restricted to one residue modulo 144, optionally also requiring gcd(v,H)=1 for H the product of primes >3 dividing N.",
+      "invariants": [
+        "Sublinear discrepancy transfers averages along progressions of step 12,24,36 or 48 with linearly many terms, also on the indicated coprime restriction.",
+        "It allows linear absolute deviations even inside the refined classes."
+      ],
+      "source": "Wave 72A blueprint.md Steps 9–15."
+    },
+    {
+      "id": "OBJ_W72A_RESIDUAL_MASK",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "(m,h,Z)",
+      "definition": "For binary m and target h, start with the empty set Z of forced zeros and test P₁ under m·x≤h−1. Price m minus a live member at h−1 by one rounded row packing with unrestricted loads on Z.",
+      "invariants": [
+        "A successful test forces that member into Z.",
+        "For m omitting one speed and h=N−1 in the four finite cases, the process stops before reaching a contradiction."
+      ],
+      "source": "Wave 72A blueprint.md Steps 16–18."
+    }
+  ],
+  "counterexamples": []
+}

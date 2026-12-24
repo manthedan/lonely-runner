@@ -1,0 +1,18 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W72D_TRIPLING",
+      "kind": "proto_definition",
+      "symbol": "T_r(y) = 3y − r/125",
+      "definition": "For a stationary multiple H of 125 with Hy a unit tenth, fix a light anchor u prime to five and its inverse r modulo 125. Write X_i(y)=v_i y+h_i/2 for signed light speeds and half-start bits, and W_i=rv_i modulo 125. On anchor phases in [1/500,1/250] take T_r followed by time reversal if needed to restore the anchor to [0,1/250].",
+      "invariants": [
+        "The heavy phase stays a unit tenth and the signed slopes remain fixed.",
+        "Before reversal the light phases become 3X_i(y)−W_i/125 modulo one.",
+        "For M the positive maximum of ‖2W_i/125‖ over nonanchor lights, the doubled nonanchor distances cannot all be strictly below M/4 both before and after the map."
+      ],
+      "status": "audited",
+      "source": "Wave 72D blueprint.md Steps 2–6."
+    }
+  ],
+  "counterexamples": []
+}

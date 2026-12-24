@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W72B_SHIFT_PREDICTOR",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "z_r, S_j, p",
+      "definition": "For dyadic shell parameter t=2^r, divide its multiplicity by Bt to get z_r. Put S_j=sum of z_r over r>=j. Use an index p in [0,21] with z_p-S_(p+1)>=2^(-26).",
+      "invariants": [
+        "Coverage forces such a p by the dyadic first moment.",
+        "A common list of O(log J) past shifts, a discretized monotone sequence and O(1) exceptions suffice to decode the first J digits of alpha."
+      ],
+      "source": "Wave 72B blueprint.md Steps 5–6."
+    },
+    {
+      "id": "OBJ_W72B_TORSION_DESCENT",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "T, x, A, G",
+      "definition": "A connected subtorus T containing a dyadic generator x, with annihilator minor sum A and cumulative product G of the contents removed from the cutting forms on the integral lattice of T.",
+      "invariants": [
+        "After j cuts AG<=(2^k N)^(2^j-1).",
+        "Only nu_2(G) bits of the original generator have been spent, retaining every prescribed lower residue within the Step 12 budget."
+      ],
+      "source": "Wave 72B blueprint.md Steps 12–14."
+    }
+  ],
+  "counterexamples": []
+}

@@ -1,0 +1,41 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W72C_PRUNE",
+      "kind": "proto_definition",
+      "symbol": "b, o",
+      "definition": "At each division through 22 repeatedly delete redundant positive cores minimal in fresh independent priority among intersecting neighbors. In the original law retain just the cores surviving every applicable division.",
+      "invariants": [
+        "In each divided law deletion cost b plus unordered residual overlap o equals raw excess.",
+        "At divisor d the expected pullback cost of deletions is b/d and the pullback overlap of surviving pairs is at most o/d per unit length."
+      ],
+      "status": "audited",
+      "source": "Wave 72C blueprint.md Steps 2\u20134."
+    },
+    {
+      "id": "OBJ_W72C_WINDOW",
+      "kind": "proto_definition",
+      "symbol": "Z, w, p",
+      "definition": "After rescaling, give a surviving core of length u a centered counting window of length r=max(1,u) with weight u w(x)/r for x=min(1,u) and w(x)=max(27/100,min(1,7/(50x))). Choose scale so the cost average of p vanishes, with p/w interpolated linearly on the four knots in Step 9.",
+      "invariants": [
+        "The diagonal charge per unit core cost is x w(x)^2.",
+        "Subtracting a capped overlap from the factorial kernel leaves a nonnegative test. The resulting inequality after adding p(x)p(y) and dividing by w(x)w(y) is separately concave on each knot rectangle."
+      ],
+      "status": "audited",
+      "source": "Wave 72C blueprint.md Steps 5\u20139."
+    },
+    {
+      "id": "OBJ_W72C_CONTACT",
+      "kind": "proto_definition",
+      "symbol": "S, F",
+      "definition": "For the recovery-matched contact flow, a selected shell forces every divisor among 1,2,3. For a window test delete the preimages of unit letters of class other than six incident to an early face in any of the first 8192 divisions. F counts such incidences in one law before time 1/12.",
+      "invariants": [
+        "The shell support has four nonempty choices according to membership of two and three.",
+        "Early contact deletion excludes close pairs with an applicable endpoint after division. The harmonic sum charges their missing factorial moment and bounds the total intensity lost."
+      ],
+      "status": "audited",
+      "source": "Wave 72C blueprint.md Steps 11\u201318."
+    }
+  ],
+  "counterexamples": []
+}

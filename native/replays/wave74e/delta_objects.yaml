@@ -1,0 +1,72 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W74E_COMPACT_DEFECT",
+      "kind": "proto_definition",
+      "symbol": "P_B(g), D_M(g,B)",
+      "definition": "Reduce v/g=a/b at an integer anchor g. Inside V let P_B(g) contain the speeds with b≤B and a≤Bn. Let D_M(g,B) be the minimum number of these speeds left uncovered by M arbitrary positive real dilates of [2n].",
+      "invariants": [
+        "For fixed B this aperture lies on one linear grid by clearing the bounded denominators.",
+        "At some anchor of a bounded designated majority, strict failure forces linear D_M for each fixed M and an aperture bound depending on M and that majority.",
+        "Arbitrarily many steps may share a numerator. In the aperture each numerator A of a reduced step ratio must divide a."
+      ],
+      "status": "audited",
+      "source": "Wave 74E blueprint.md Steps 2–7"
+    },
+    {
+      "id": "OBJ_W74E_UNIT_COST",
+      "kind": "proto_definition",
+      "symbol": "C(d,c), R(q)",
+      "definition": "For G=2,4,6,12 respectively take M=1,9,300,5336100. With d=gcd(q,M), c=gcd(v,GM), f=gcd(c,Gd), put C(d,c)=2 times the number of j in [1,G−1] with gcd(j,Gd)=f times φ(Gd)/φ(Gd/f). Sum C(d,c)/φ(Gq) over speeds v not divisible by G to get R(q). A free Q<n has no multiple of GQ in V. Count holes q<n with R(q)≥1 or R(q)≥R(Q) for some free Q.",
+      "invariants": [
+        "Each summand is nonincreasing along multiples of q by projecting units and counting each signed residue separately.",
+        "Every hole having a free multiple counts. Under strict failure every counted hole satisfies R(q)≥1.",
+        "Averaging d before maximizing over c bounds the density of counted holes in strict failure by less than 17/6 times positive limiting off-grid density, and by zero at density zero."
+      ],
+      "status": "audited",
+      "source": "Wave 74E blueprint.md Steps 11–14"
+    },
+    {
+      "id": "OBJ_W74E_PARTIAL_SCORES",
+      "kind": "proto_definition",
+      "symbol": "t, S, U",
+      "definition": "For G=2 use Wave 73E holes, r,o,E, smooth factors supported on 2,3,5,7, X(q), free orders and maxima S=S_even and U of OBJ_W73E_ORDER_TESTS. Let t=r/n and u be largest smooth ≤n/q. If uq>10n/11 require max(2o,max_free φ(2Q)) at least 32n/(77X(q)) for t<.68 or φ(2uq) otherwise. For the other holes test nothing when t≥.68. Below .68 take i=1 for u=1 and largest even smooth ≤u otherwise. For odd iq require φ(2q)≤max(U,r). For even iq require φ(2iq)−o·1_{3|iq}≤max(S,2(r−E)) only if t<1/4 or if 1/4≤t<.557 and 2≤u≤6.",
+      "invariants": [
+        "There is no score test on even holes in (n/2,10n/11] for t≥1/4, regardless of their multiples.",
+        "The middle range uses a packing with smooth parts through 1800 and a moment bound on the free contribution. For .557≤t<.68 only the odd top gap and high holes are tested."
+      ],
+      "status": "audited",
+      "source": "Wave 74E blueprint.md Steps 15–24"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W74E_PRIME_WINDOWS",
+      "kind": "family",
+      "definition": "Use all primes p between 2n and 3n as steps. At each p use just p, or all jp for 1≤j≤floor((log n)/8) for large n. Fill to n−1 speeds by initial positive integers.",
+      "properties": [
+        "At t=ℓ/p+x/n² with |x|≤1/3, the speed p itself hits strictly. Yet 1/n clears V. For n=16 the single-label example has L=1/12 at 1/12.",
+        "The single-label blocker attains the minimum number of [2n] grids for sublinear window blockers. The larger version has density 1/8 outside the initial grid, negligible mass in each fixed aperture there and fails the vanishing Wave 73E partition on the given assignment."
+      ]
+    },
+    {
+      "id": "EX_W74E_FREE_ORDERS",
+      "kind": "finite_family",
+      "definition": "At n=18 for each G=2,4,6,12 take the G-multiples of 1 through 11 and 18 through 21, together with 1,3.",
+      "properties": [
+        "All six holes are free. Two of six insertions are off G.",
+        "The oracle returns L=1/12 at times 5/24, 5/48, 7/72 and 13/144 respectively."
+      ]
+    },
+    {
+      "id": "EX_W74E_SKIPPED_EVEN",
+      "kind": "family",
+      "definition": "For (n,Q)=(100,82),(1000,842) start at 2[n−1]. Delete even indices C in (n/2,10n/11] and the first floor(13|C|/37) indices above n/3. Insert indices 2q for q in C except use 11Q at Q. Fill to n−1 with initial odd speeds. Also use this recipe for large n with .83n<Q<.86n and a skipped order in (.87n,.90n), both twice primes.",
+      "properties": [
+        "The pairs (r,o) are (27,7) and (275,71). No free order exists and Q is the only admissible order. The omitted scores at 86 and 886 exceed the old even bounds.",
+        "Direct clearance holds at 150059/8200000 and 15000579/8420000000 respectively.",
+        "Asymptotically r/n tends to (9/44)(50/37), o/r tends to 13/50 and the skipped order violates the former even score comparison."
+      ]
+    }
+  ]
+}

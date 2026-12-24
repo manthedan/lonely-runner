@@ -16,7 +16,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 - [`STATE.md`](STATE.md) — Honest <=5-page state of the project (Lean checks, transitive dependency caveats, and literature baselines).
 - [`native/Lean-claims.md`](native/Lean-claims.md) & [`native/reproduce_all.py`](native/reproduce_all.py) — Full 25-package Lean verification map and single master reproducibility runner (`--fast`, `--manifests-only`, `--wave`, `--from-scratch`).
-- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 220 folders through `wave73e/`.
+- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 225 folders through `wave74e/`.
 - [`native/PROTOCOL.md`](native/PROTOCOL.md) — Research workflow, review criteria and extended test instructions.
 - [`native/objects.yaml`](native/objects.yaml) — Canonical mathematical objects, new proto-definitions, and killer counterexamples (JSON-compatible YAML).
 - [`native/claims.jsonl`](native/claims.jsonl) — Machine-readable Implication & Obstruction DAG.
@@ -26,9 +26,11 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 ## Latest results
 
-[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1207 claims and 823 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
+[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1221 claims and 838 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
 
-The graph includes 645 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=928`, `conditional=84`, `conditional_audited=48`, `invalid=0`.
+The graph includes 654 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=937`, `conditional=84`, `conditional_audited=48`, `invalid=0`.
+
+**[Wave 74A–74E](STATE.md#wave-74a74e)** adds nine AI-audited theorems and five open questions. [Wave 74B](native/blueprints/wave74b.md) settles the remaining odd sizes. For every $`k\ge16`$, if more than half of the $`k`$ distinct positive integer speeds have 2-adic valuation within two of the maximum, then $`L(V)>1/(k+1)`$.
 
 **[Wave 73A–73E](STATE.md#wave-73a73e)** adds ten AI-audited results and five open questions. [Wave 73D](native/blueprints/wave73d.md) proves clearance of at least $`1/10`$ for any nine distinct positive integer speeds with seven zero starts, one half start and one arbitrary real start. [Wave 73B](native/blueprints/wave73b.md) proves strict clearance under a strict majority in the top three 2-adic levels for every even $`k\ge16`$ and every odd $`17\le k\le2^{33}-1`$.
 

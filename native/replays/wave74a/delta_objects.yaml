@@ -1,0 +1,39 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W74A_CROSSED_PROFILES",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "Δ(g,m)",
+      "definition": "Take bins ⌊gv/N⌋ and labels v mod m. Subtract the bin-label mean of min(xᵥ,1) from each clipped entry. Maximize the absolute interval sum within one bin and one residue modulo 12m, optionally also requiring coprimality with the product of primes >3 dividing N.",
+      "invariants": [
+        "For odd N with φ(N)/N bounded below positively, the two separate restrictions Δ(6,24)=o(N) and Δ(12,12)=o(N) force sharp rank-zero ratios 4457/5616 and 50909/64152 respectively at C=3.",
+        "A profile with (g,m)=(12,24) attains a strictly smaller upper bound."
+      ],
+      "source": "Wave 74A blueprint.md Steps 10–17."
+    },
+    {
+      "id": "OBJ_W74A_TWO_COVERS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "(y,z)",
+      "definition": "At (3,13) take w=23232322232222121223132324111111211211 in increasing speed order. Put y=w−e₁₉ and z=w−e₂₀+e₃₀. On the system projected through {13,26}, test integer capacities under either auxiliary weight budget 6k−1.",
+      "invariants": [
+        "Every projected row costs at least seven in each auxiliary weight.",
+        "If X=(2y+z+e₁₅)/18 violates a projected cut of RHS k, one budget holds. If only the z budget holds then the capacity at 20 is positive."
+      ],
+      "source": "Wave 74A blueprint.md Steps 2–7."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W74A_EIGHTEENTHS",
+      "kind": "finite_tuple",
+      "definition": "At (C,N)=(3,13) take entries (6,9,6,9,6,9,6,6,6,9,6,6,6,6,4,6,3,6,4,8,3,9,6,9,6,12,3,3,3,4,3,3,6,3,3,6,3,3)/18 in increasing speed order.",
+      "properties": [
+        "It meets every first-round cut and has mass 215/18 below twelve.",
+        "Only {13,26} is tight among base rows. It is outside the sixth grid."
+      ]
+    }
+  ]
+}

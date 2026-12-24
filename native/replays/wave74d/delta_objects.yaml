@@ -1,0 +1,31 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W74D_CRT",
+      "kind": "proto_definition",
+      "symbol": "C(Q), Q ∈ {55,121,125}",
+      "definition": "Canonical ten-row corner misses over Q with nonzero stationary slopes, passing the unit-count filters and admitting independent misses over both 2Q and 3Q. Canonicalization minimizes over stationary unit anchors with independent signs and sorting within starts.",
+      "invariants": [
+        "Failure without a stationary multiple of Q gives an element of C(Q) since normalization lifts to units on both grids.",
+        "The two CRT tests need no compatibility assumption on their extensions away from Q.",
+        "The replay eliminates C(55) and C(121) by finite lifts and C(125) by finite lifts followed by the first nonzero digit test."
+      ],
+      "status": "audited",
+      "source": "Wave 74D blueprint.md Steps 5–9."
+    },
+    {
+      "id": "OBJ_W74D_CLASSES",
+      "kind": "proto_definition",
+      "symbol": "R(n) ⊆ ℤ/pℤ for (t,p)=(25,5) or (11,11)",
+      "definition": "At time ny with a fixed unit scaling r, record classes i modulo p containing a digit modulo pt that clears every light on its entire closed phase cell at ny+ir/(pt). Lights are the rows nonzero modulo t.",
+      "invariants": [
+        "A row divisible by t but not pt can spoil at most one class for p=5 or two classes for p=11.",
+        "When fixed rows pass, failure requires the union of changing-row losses to contain R(n). When every heavy passes at ny, R(n) must omit zero.",
+        "Across several multipliers the same changing row must account for its losses using one slope and one raw phase."
+      ],
+      "status": "audited",
+      "source": "Wave 74D blueprint.md Steps 15–22."
+    }
+  ],
+  "counterexamples": []
+}

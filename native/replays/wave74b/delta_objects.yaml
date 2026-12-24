@@ -1,0 +1,31 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W74B_PERIODIC_PHASES",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "H, n, v, eta",
+      "definition": "At scale D=2^H about rho=a/b with binary period p, keep n=32+((H-32) mod p) and v=b floor(D alpha)-aD. The phase displacement eta=D(alpha-rho) is in (v/b,v/b+1). Sum all shells in the intervening block by endpoint fractional parts with a half-unit charge for entry.",
+      "invariants": [
+        "Children advance the period and have offsets 2v or 2v+b.",
+        "Late phases repeat up to the displacement eta times t divided by the dyadic scale ratio.",
+        "At D=B the integer e=aM-bB gives b eta=-e alpha, leaving finitely many terminal tests per state."
+      ],
+      "source": "Wave 74B blueprint.md Steps 2–7."
+    },
+    {
+      "id": "OBJ_W74B_TWO_BLOCKS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "U, z, h, s, q",
+      "definition": "For alpha near one write z=U(1-alpha) in (1/2,1) with U=2^u. At depth h in z, collapse both [8,U/8) and [U 2^J,U 2^(h-d)) by endpoint phases and multiply the first shell column by U. For t=2^r use s=u+r and q=h+r.",
+      "invariants": [
+        "The lower-edge restriction gives B=U 2^H with H>=u.",
+        "For sufficiently small t the first window is bounded by interpolation in 2^s and late phases use q modulo the period once q>=d.",
+        "At terminal height q-s=H-u bounds the compatible phase pairs."
+      ],
+      "source": "Wave 74B blueprint.md Steps 10–17."
+    }
+  ],
+  "counterexamples": []
+}

@@ -1,0 +1,62 @@
+{
+  "wave_id": "wave74e",
+  "base_commit": "e60703fe92f933555eb4312e0cf63cfa1b23c2e4",
+  "claim_ids": [
+    "THM_W74E_COMPACT_DEFECT",
+    "THM_W74E_PRIME_BARRIER",
+    "THM_W74E_UNIT_COST",
+    "THM_W74E_PARTIAL_SCORES",
+    "OPEN_W74E_COMPACT_LOADS",
+    "OPEN_W74E_NO_SCORES"
+  ],
+  "object_ids": [
+    "OBJ_W74E_COMPACT_DEFECT",
+    "OBJ_W74E_UNIT_COST",
+    "OBJ_W74E_PARTIAL_SCORES",
+    "EX_W74E_PRIME_WINDOWS",
+    "EX_W74E_FREE_ORDERS",
+    "EX_W74E_SKIPPED_EVEN"
+  ],
+  "audits": {
+    "THM_W74E_COMPACT_DEFECT": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-74e-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W74E_PRIME_BARRIER": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-74e-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W74E_UNIT_COST": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-74e-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W74E_PARTIAL_SCORES": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-74e-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "c12905114fd8ea0f2f4aae8a9d54163fd06e07b091f7173f544ac3c9cad28198",
+    "delta_claims.jsonl": "6db738fd891d32732df566c299b311a14144111f655c0cae52a84ed86215748b",
+    "delta_objects.yaml": "4dabff905738b5e2f4b13b3386e831fefe17cc5b43e61c39c7c5fbe4a0675938",
+    "summary.md": "ac2553bf41869ee6b1c40638790290faae5054fbde747917a130e6b6009b1e9b",
+    "verify.py": "d65b0b7e07f5016fb5cd6e2523171971c72be4adb854cb2432d03e921734fce3",
+    "manifest.sha256": "0def95796f318fd5bd0476a5bc7789406af2081311ea00aad32806bf52bc2765"
+  }
+}

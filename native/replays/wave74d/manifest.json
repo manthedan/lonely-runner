@@ -1,0 +1,30 @@
+{
+  "wave_id": "wave74d",
+  "base_commit": "e60703fe92f933555eb4312e0cf63cfa1b23c2e4",
+  "claim_ids": [
+    "THM_W74D_TEN_REDUCTION",
+    "OPEN_W74D_TEN_LIGHTS"
+  ],
+  "object_ids": [
+    "OBJ_W74D_CRT",
+    "OBJ_W74D_CLASSES"
+  ],
+  "audits": {
+    "THM_W74D_TEN_REDUCTION": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-74d-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "6abe90a3bbf7a2763f8fabd226e38c61aee4649c7a256bab39b88c5d349dfd4d",
+    "delta_claims.jsonl": "b8eed5bd77729d8fe2fabba7ad54adb530c64723db22ce385f4a0e18efacccc8",
+    "delta_objects.yaml": "7902b54d38cb5e6f83bcfddfd9037b418f4bfa2b225b1fc743fb8c6777e20570",
+    "summary.md": "17e7f7ebc020fb3086af45484c517b69531e57c5d6bbdb5aba3f9b39e6180895",
+    "verify.py": "9841df3c3aa16824e9e6e223a1b01f6c331856a3a0d32f55f0ea6852a33b9757",
+    "manifest.sha256": "c25b648d614945b1615a3d765f72d41128503809243bd631165a20af755f6076"
+  }
+}

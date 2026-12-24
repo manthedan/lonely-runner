@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W74C_WORD",
+      "kind": "proto_definition",
+      "symbol": "E(L), F, U_i",
+      "definition": "On each gap of consecutive long letters below length L record either the direct face or the two terminal inward mixed faces. Let E(L) be total positive gap shortfall per unit length, F the direct separation measure and U_i the mixed face measure less switches at long class i.",
+      "invariants": [
+        "The two terminal partners are spatially ordered. Their distances sum to at most the gap.",
+        "A gap whose endpoints survive division stays consecutive. Pullback cancels the scaling of its positive shortfall."
+      ],
+      "status": "audited",
+      "source": "Wave 74C blueprint.md Steps 2, 6–10."
+    },
+    {
+      "id": "OBJ_W74C_WINDOW",
+      "kind": "proto_definition",
+      "symbol": "V, w_i, p, q, z",
+      "definition": "Prune middle letters in each divided core word. On the common survivors test the variance of one count with four weights indexed by gcd with six. In shell d use weights evaluated after multiplying primitive classes by d. Calibrate scale using p, with random interval labels at jumps.",
+      "invariants": [
+        "Surviving overlaps in each divided word are consecutive.",
+        "The deletion cost and the consecutive overlap cost use separate zero-mean corrections at the same scale."
+      ],
+      "status": "audited",
+      "source": "Wave 74C blueprint.md Steps 2–5, 10–14."
+    }
+  ],
+  "counterexamples": []
+}

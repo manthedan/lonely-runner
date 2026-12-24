@@ -1,0 +1,40 @@
+{
+  "wave_id": "wave70b",
+  "base_commit": "9353295300d094fca3404e0a6c90e6cdabd1ba5f",
+  "claim_ids": [
+    "THM_W70B_DIGITS",
+    "THM_W70B_BANDS",
+    "OPEN_W70B_LIFTS"
+  ],
+  "object_ids": [
+    "OBJ_W70B_DIGIT_FILTER",
+    "EX_W70B_ORBITS",
+    "EX_W70B_TWO_SHELLS"
+  ],
+  "audits": {
+    "THM_W70B_DIGITS": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-70b-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W70B_BANDS": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-70b-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "582f0d4f7198fd296741a8be21ecaa8f2ae941849a0bc91408bbf228f40c0ccb",
+    "delta_claims.jsonl": "aa8680dc7eae23a90bd1d57150851a4a451563e726501ca72ced97c4b175f8ae",
+    "delta_objects.yaml": "26534d0346ad1e3eab3145c95436d327119917137db6dc166d6d6998c978d181",
+    "summary.md": "87644c9e49a8d03119fbc025d85dc7933f6be3f1c38a962c67bd85aacfdebe46",
+    "verify.py": "90b8ed0a77ec5e66a771d75008fdcbd010eb39424917a32934771485c15787a7",
+    "manifest.sha256": "805671a3262dc9626f0599e95601dd6987a3040847ab245c4c0634e2a115d4ab"
+  }
+}

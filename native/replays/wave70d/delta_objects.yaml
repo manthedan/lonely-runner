@@ -1,0 +1,18 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W70D_FIRST_LIFT",
+      "kind": "proto_definition",
+      "symbol": "M_B(W,z,N)",
+      "definition": "For a positive integer speed template W with unit first coordinate, bits h, ternary lift digits z with first digit zero and a set N of positive integer multipliers, mark i modulo B when every row v and n in N satisfies ‖nvi/B+nz_v/3+h_v/2‖≥1/9+nv/(2B).",
+      "invariants": [
+        "For any power d of three at least B realizing W modulo d and W+dz modulo 3d in the same unit normalization, rounding a marked center to the nearest numerator 1 mod 3 over 3d certifies all tests.",
+        "A repeated template entry forces a first nonzero digit vector at finite depth for distinct positive speeds, even after independent signs.",
+        "Fifteen consecutive marked centers at B=2187 force an additional stationary heavy spoiling every allowed numerator 1 mod 3 over 3d in the certified interval to have positive centered coefficient at most 37 modulo d, provided its order exceeds one."
+      ],
+      "status": "audited",
+      "source": "Wave 70D blueprint.md Steps 3–6 and 20–22."
+    }
+  ],
+  "counterexamples": []
+}

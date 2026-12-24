@@ -1,0 +1,41 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W70A_ZERO_CASCADE",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "Z,h",
+      "definition": "At mass at most h, let Z be coordinates already forced to zero. Search for first-round normals of bound h equal to one outside Z except at a single omitted coordinate j outside Z.",
+      "invariants": [
+        "Any such normal forces xⱼ=0.",
+        "All cuts can be taken in the same round even when the normal coefficients on Z increase."
+      ],
+      "source": "Wave 70A blueprint.md Steps 4–5."
+    },
+    {
+      "id": "OBJ_W70A_OBLIQUE_SLOTS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "(a,b,u,v), (w,l)",
+      "definition": "For moving generators A+ut,H+vt with A≈aN/36,H≈bN/36, assign the slot id+je label (ia+jb,iu+jv). Allow negative nonzero slot slopes.",
+      "invariants": [
+        "Uniform residue lifts in independent templates give load gcd(i,j)/|l| in each eligible bin and residue.",
+        "Synchronized templates with A=aQ,H=bQ admit shared slots and a triangle cut when triple intersection is empty."
+      ],
+      "source": "Wave 70A blueprint.md Steps 12–18."
+    },
+    {
+      "id": "OBJ_W70A_SPLIT_DICTIONARY",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "D",
+      "definition": "Retain the singleton columns of BEST, disaggregate each synchronized triple into its three individual columns and adjoin PARALLEL. Use nonnegative weights under 7776 bin and residue load constraints.",
+      "invariants": [
+        "There are 1490 indexed columns counting repetitions.",
+        "A dual price covering each column bounds every reweighting of the disaggregated packing."
+      ],
+      "source": "Wave 70A blueprint.md Steps 19–20."
+    }
+  ],
+  "counterexamples": []
+}

@@ -16,7 +16,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 - [`STATE.md`](STATE.md) — Honest <=5-page state of the project (Lean checks, transitive dependency caveats, and literature baselines).
 - [`native/Lean-claims.md`](native/Lean-claims.md) & [`native/reproduce_all.py`](native/reproduce_all.py) — Full 25-package Lean verification map and single master reproducibility runner (`--fast`, `--manifests-only`, `--wave`, `--from-scratch`).
-- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 200 folders through `wave69e/`.
+- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 205 folders through `wave70e/`.
 - [`native/PROTOCOL.md`](native/PROTOCOL.md) — Research workflow, review criteria and extended test instructions.
 - [`native/objects.yaml`](native/objects.yaml) — Canonical mathematical objects, new proto-definitions, and killer counterexamples (JSON-compatible YAML).
 - [`native/claims.jsonl`](native/claims.jsonl) — Machine-readable Implication & Obstruction DAG.
@@ -26,9 +26,11 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 ## Latest results
 
-[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1146 claims and 770 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
+[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1161 claims and 784 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
 
-The graph includes 605 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=888`, `conditional=84`, `conditional_audited=48`, `invalid=0`.
+The graph includes 615 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=898`, `conditional=84`, `conditional_audited=48`, `invalid=0`.
+
+**[Wave 70A–70E](STATE.md#wave-70a70e)** adds ten AI-audited results and five open questions. Eight distinct positive integer speeds with six zero starts, one half start and one arbitrary start admit clearance at least $`1/9`$. For speeds in two bands, the ratio-two tail can now contain up to $`633N/800`$ speeds under the Wave 69C hypotheses.
 
 **[Wave 69A–69E](STATE.md#wave-69a69e)** adds 13 AI-audited results and five open questions. Eight speeds with seven zero starts and one arbitrary start admit clearance at least $`1/9`$. For every $`k\ge16`$, a strict majority in the two highest adjacent 2-adic levels gives strict LRC. Other results address covering cuts, mixed speed bands, grid covers and edits to smooth seeds.
 

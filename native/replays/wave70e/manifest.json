@@ -1,0 +1,51 @@
+{
+  "wave_id": "wave70e",
+  "base_commit": "9353295300d094fca3404e0a6c90e6cdabd1ba5f",
+  "claim_ids": [
+    "THM_W70E_JOINT_ROWS",
+    "THM_W70E_CROWDED",
+    "THM_W70E_LOCAL_EDITS",
+    "OPEN_W70E_DENSE_ROWS",
+    "OPEN_W70E_SHORT_MULTIPLIERS"
+  ],
+  "object_ids": [
+    "OBJ_W70E_CENTER_DENOMINATOR",
+    "OBJ_W70E_PARITY_CHARGE",
+    "OBJ_W70E_PARITY_ENVELOPES",
+    "EX_W70E_SHARED_DENOMINATORS"
+  ],
+  "audits": {
+    "THM_W70E_JOINT_ROWS": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-70e-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W70E_CROWDED": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-70e-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W70E_LOCAL_EDITS": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-70e-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "7888114444eff049f550911d5fd1376e53b69a908d47df15d4cf18f62ba71eb5",
+    "delta_claims.jsonl": "c0c7c513929b96172383fb2762f39c1174195190d570cf5ea32a8ea6ed9dbb2b",
+    "delta_objects.yaml": "8f27497837ac626ebea546739c89df8facfae792f2d1b36cf1899d67aaeef595",
+    "summary.md": "022b34b4981bd076f1fc8584d133450153fbd37984dd54eb2a4728372976f04d",
+    "verify.py": "8065c6af89927cfca7d006611f28b3e596147cfd8419bff7883a866bd7a721c4",
+    "manifest.sha256": "6d3f5fa0936096c54ddc584cfdfeaa0bee312d75d9053675ee32d55ff0e5df7e"
+  }
+}

@@ -1,6 +1,6 @@
 # State of the Lonely Runner project
 
-*Draft, 24 December 2026, through Wave 69E. There are 1146 claim cards in `native/claims.jsonl`, 770 objects/counterexamples in `native/objects.yaml` and 200 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
+*Draft, 24 December 2026, through Wave 70E. There are 1161 claim cards in `native/claims.jsonl`, 784 objects/counterexamples in `native/objects.yaml` and 205 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
 
 **Bottom line.** The Lonely Runner Conjecture (LRC) is open and nothing here proves it. The strongest universal result is machine-checked: clearance $`>0.5275/k`$ for every speed set. No result has been reviewed by a human mathematician. AI systems produced the arguments, the audits and this summary. The cards are authoritative where this summary paraphrases.
 
@@ -20,20 +20,20 @@ LRC says $`L(V)\ge1/(k+1)`$, with equality at $`V=\{1,\dots,k\}`$. The trivial b
 |---|---|---:|
 | `LEAN_VERIFIED` | Lean 4 proof, no `sorry`, three standard axioms. Build evidence differs, see Section 8. | 10 |
 | `DOUBLE_AUDITED` | Promoted after a second AI review (definition below). **Not** human review. | 319 |
-| `AUDITED` | AI cross-audit, not promoted further. | 605 |
+| `AUDITED` | AI cross-audit, not promoted further. | 615 |
 | `LITERATURE` | Published peer-reviewed external theorem (`INPUT_SZEMEREDI`, `INPUT_FIVE_SPEEDS`). Proof not checked here. | 2 |
 | `PROVED_UNAUDITED` | Written proof, no cross-audit. | 15 |
 | `DRAFT_MAIN_REPO` | Older prose draft, never audited in this system. | 20 |
 | `DRAFT_REPLAYED` | Finite computations rerun, argument not audited. | 1 |
 
-The other cards are 84 cards marked `OPEN` and 90 falsified claims.
+The other cards are 89 cards marked `OPEN` and 90 falsified claims.
 
 **What `DOUBLE_AUDITED` records.** A card's audit record promoted it after a second AI review. In the companion bundles checked for this definition (Waves 53B, 55A, 55G, 59C, 59D, 59H, 61F), two AI reviewer runs accepted the result, usually from two different models, with amendments recorded there. Waves 59H and 61F say the original second-review text was not preserved. Two limits apply.
 
 - The tier is not a count of reviewers. Many Wave 61–64 results accepted by two cross-provider reviewers are recorded as `AUDITED` (for example `THM_W60C_EFFECTIVE_MARGIN` and `THM_W64A_UNRESTRICTED`).
 - On older cards the record is often not on the card: 241 of the 319 `source` fields do not mention an audit. Those histories were not re-verified for this document.
 
-**A tier is local.** Following `depends_on` transitively over all 1146 cards, **17 of 319** `DOUBLE_AUDITED` and **31 of 605** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=888`, `conditional=84`, `conditional_audited=48`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
+**A tier is local.** Following `depends_on` transitively over all 1161 cards, **17 of 319** `DOUBLE_AUDITED` and **31 of 615** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=898`, `conditional=84`, `conditional_audited=48`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
 
 **Calibration is limited.** The Wave 52 blind benchmark reports 6/6 planted errors found and 0/6 false alarms on 12 manuscripts (`gpt-6.3-astra` and `claude-opus-5-6`). The missed-error rate on new proofs is unknown.
 
@@ -197,6 +197,16 @@ All 13 new AI-audited results have unconditional dependencies in the graph. Five
 - [69C](native/blueprints/wave69c.md) gives uniform positive measure of strict clearance for sufficiently large $`N=k+1`$ with up to $`39N/50`$ speeds in $`[M,2M]`$, $`M\ge N`$, and the rest in $`[cN,CN]`$ for fixed $`0<c\le1`$ and $`C\ge2`$. The sharp tail budget remains open.
 - [69D](native/blueprints/wave69d.md) proves clearance at least $`1/9`$ for eight distinct positive integer speeds with seven zero starts and one arbitrary start, settling the eight-speed part of `OPEN_W67E_FINITE_DEFECT`.
 - [69E](native/blueprints/wave69e.md) shows that under strict failure, any fixed number of dilates of $`[2n]`$ misses $`\Omega(n/\log n)`$ speeds for $`n=k+1`$. It also proves LRC for simultaneous smooth-core edits under height, divisibility and divisor-closure conditions.
+
+### Wave 70A–70E
+
+All ten new AI-audited results have unconditional dependencies in the graph. Five new questions remain open.
+
+- [70A](native/blueprints/wave70a.md) determines the first Chvátal–Gomory round forcing mass above $`N-1`$ for speeds below $`4N`$ through $`N=9`$. The first case requiring two rounds is $`N=8`$, where the second round forces mass at least $`43/6`$.
+- [70B](native/blueprints/wave70b.md) proves strict LRC for a strict majority in the top three 2-adic levels for odd $`17\le k\le32767`$, except possibly $`k=2B+3`$ for powers of two $`B`$. It also classifies the two patterns of nine outsiders that cover the directed samples at $`k=19,20`$. Continuous failure for arbitrary lifts remains open.
+- [70C](native/blueprints/wave70c.md) balances endpoint losses and recoveries by numerator class. Under the Wave 69C mixed-band hypotheses this gives uniform positive measure of strict clearance with up to $`633N/800`$ speeds in $`[M,2M]`$. The projected contact equations alone admit witnesses at tail proportions $`13/16`$ and $`7/8`$.
+- [70D](native/blueprints/wave70d.md) proves clearance at least $`1/9`$ for eight distinct positive integer speeds with six zero starts, one half start and one arbitrary start after a common time translation. This includes every pair of half starts.
+- [70E](native/blueprints/wave70e.md) extends the $`\Omega(n/\log n)`$ bound on uncovered speeds under strict failure to families of dilates with a fixed majority margin on boundedly many steps and controlled growth in ratio height. It also proves LRC for smooth-core edits under local multiplier restrictions that allow violations of divisor closure.
 
 ## 8. All ten Lean-verified claims
 

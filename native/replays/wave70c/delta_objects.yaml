@@ -1,0 +1,39 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W70C_FLOW",
+      "kind": "proto_definition",
+      "symbol": "Z, S, K",
+      "definition": "Assign each endpoint of length a and numerator n the weight a Z(n)/2, Z on residues 0 through 5 equal to (21,59,36,44,36,59)/100. Resolve exposed contacts by both lengths and primitive numerator classes gcd(u,6),gcd(v,6) after removing the common divisor d. The projected system uses contact boxes, every divisor order, signed unit volume and endpoint losses minus recoveries by length and class. The initial term uses elected intensity, set equal to the majorant for the barrier witnesses.",
+      "invariants": [
+        "For facing contacts the normalized weight is z_d=(r Z(di)+Z(dj))/(r+1) with r the ordered length ratio. S integrates the maximum of sum(s-z_d/d) on subsets of d<=1/s forcing one and forcing two for even members.",
+        "The kernel K in Step 5 combines primitive facing weights with positive switch rewards. K(exp |x|) is convex, giving 1<=m mean(Z)+m^2(K(1)+K(R))/2."
+      ],
+      "status": "audited",
+      "source": "Wave 70C blueprint.md Steps 1–7, 15."
+    },
+    {
+      "id": "OBJ_W70C_CORE",
+      "kind": "proto_definition",
+      "symbol": "P, q, y",
+      "definition": "Clip each letter at L so clipped majorant cost is one. Cores are the remaining lengths at the same centers. Scale the median by core cost to one. Keep cores of length at least 2^(-80) with overlap fraction at most 2^(-64), shrinking by twice that fraction as a relative decrement using the common cutoff.",
+      "invariants": [
+        "P is the core cost majorant and q the majorant intensity above the length cutoff including equality. y is q times the edge-to-edge gap of successive shrunken survivors.",
+        "At small y, a sufficiently long first endpoint and two numerators divisible by 32 force a bad projected endpoint."
+      ],
+      "status": "audited",
+      "source": "Wave 70C blueprint.md Steps 8–12."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W70C_FLOW",
+      "kind": "finite_family",
+      "definition": "For each basis specified by witnesses() in verify.py, take the exact solution vector on that basis, extend it by zero on all other columns and divide its coefficients by γ = 1/ζ(2). These nonnegative vectors mix mod-six primitive contact thresholds through shell ten. Costs 13/8 and 7/4 use equal cost on lengths one and two, and unit length alone, respectively.",
+      "properties": [
+        "Each block has unnormalized sum 6079/10000. Facing thresholds are t>=dc, switches t<=c and later shells zero.",
+        "The two systems pass 37 and 10 equations respectively. Only projected feasibility is asserted."
+      ]
+    }
+  ]
+}

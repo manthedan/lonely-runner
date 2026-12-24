@@ -1,0 +1,54 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W70E_CENTER_DENOMINATOR",
+      "kind": "proto_definition",
+      "symbol": "h(j,a,A)",
+      "definition": "For a step u/g=A/D reduced, m∈M_u, r=m/gcd(m,D), a=Ar and projected center j/a, take h=r/gcd(j,r), the denominator of Aj/a. In a shell [X,2X) keep h≥n/√X.",
+      "invariants": [
+        "At one center h is fixed per step.",
+        "All retained labels have r=eh, e≤2√X. Their profile heights per fixed d=gcd(m,D) are bounded by a harmonic sum.",
+        "The inverse row replacement r/gcd(k′,r) is at most h for k′=aℓ−jq."
+      ],
+      "status": "audited",
+      "source": "Wave 70E blueprint.md Steps 2–6"
+    },
+    {
+      "id": "OBJ_W70E_PARITY_CHARGE",
+      "kind": "proto_definition",
+      "symbol": "w(c)",
+      "definition": "For a core c coprime to 210 set w(c)=1/(1+#{p∈{11,13,17,19}:p divides c}). Discount the weight of each retained even hole above n/2 by (63/100)w(c).",
+      "invariants": [
+        "One even insertion index pays at most one unit of total w across its top holes.",
+        "Under the core law tilted by c/φ(c), the expected w is at least 43/50.",
+        "Under the Step 19 multiplier bans, even insertion indices cannot pay shifted unit tests at even surviving holes Q≤10n/11."
+      ],
+      "status": "audited",
+      "source": "Wave 70E blueprint.md Steps 19–23"
+    },
+    {
+      "id": "OBJ_W70E_PARITY_ENVELOPES",
+      "kind": "proto_definition",
+      "symbol": "D_A(z),D_B(z),D_C(z)",
+      "definition": "For smooth s and 1≤u≤9 split into A if u=1 and s odd, C if u=1 and s even, B otherwise. In each group sum the lengths in x∈(1/(s(u+1)),min(10/(11su),b/11)] with xM≤z, b=6 for su=1 and 3 otherwise. M=max φ(2si)/2 over 1≤i≤u, requiring even si outside A.",
+      "invariants": [
+        "The respective ratios to positive z are at most 142/100, 192/100 and 169/100.",
+        "The B and C prices exclude all even insertion indices."
+      ],
+      "status": "audited",
+      "source": "Wave 70E blueprint.md Steps 22–23"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W70E_SHARED_DENOMINATORS",
+      "kind": "family",
+      "definition": "For integers B→∞ set n=B³, X=B², g=B lcm(B,…,2B−1). For B≤b<2B use step g/(Bb) with labels Br for 1≤r≤n/(100B) coprime to b. Use z=0,s=1.",
+      "properties": [
+        "All speeds are distinct and their number is Θ(n).",
+        "There are √X steps with height in [X,2X) from g.",
+        "Over half the prime units have zero joint count for each sampled prime eventually. This is a barrier for the concentration estimate alone."
+      ]
+    }
+  ]
+}

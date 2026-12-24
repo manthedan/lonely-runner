@@ -1,0 +1,56 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W66E_SPLIT",
+      "kind": "proto_definition",
+      "symbol": "S_b(c,d)",
+      "definition": "For zero and half starts with at most one omitted stationary row, B=512, b=2 or 4, retain j mod B if each retained phase c_r j/B+d_r/b+α_r mod 1 belongs to [1/q,1−1/q−c_r/(bB)].",
+      "invariants": [
+        "The mask passes after every correction c_r/(bM) for powers M≥B. A nonzero first digit vector splitting a repeated template is forced by speed distinctness.",
+        "An omitted slope w passes at some retained j for every offset iff the nonempty set w S_b/B has largest cyclic gap ≤1−2/q."
+      ],
+      "status": "audited",
+      "source": "Wave 66E blueprint.md Steps 3–9"
+    },
+    {
+      "id": "OBJ_W66E_ORBIT",
+      "kind": "proto_definition",
+      "symbol": "D_Q(m,l)",
+      "definition": "For jA−hM=1 a zero-start row v=mA+lM supplies the digit set {i mod Q : mh+lj+iv=0 mod Q} when its real and vertical tests pass.",
+      "invariants": [
+        "Nonempty digit sets have gcd(v,Q) elements. The union counts exactly the covered digits.",
+        "Fixing a digit selects an index-Q kernel and restores unit real covolume."
+      ],
+      "status": "audited",
+      "source": "Wave 66E blueprint.md Steps 10–14"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W66E_ORBIT",
+      "kind": "finite_tuple",
+      "definition": "Wave 66E Steps 11–14. Q=120, (A,M,h,j)≡(87,17,1,14) mod Q. Center (x,z,θ)=(917589/1120000,1767404/1120000,−35/100), open radius 10^−12 per coordinate.",
+      "properties": [
+        "For both EX_W45C_BITS and EX_W54E_BITS digit 114 misses. Its three eligible rows (−152,79),(−112,59),(40,−20) land in empty bins 30 odd,301 odd,271 even of width 1/224.",
+        "Both profiles miss five digits out of 120 despite 289 and 258 incidences respectively."
+      ]
+    },
+    {
+      "id": "EX_W66E_PACKET",
+      "kind": "family",
+      "definition": "Wave 66E Steps 15–18. Start at 2[1,n−1]. For c=3u, gcd(u,6)=1 and 96c≤n−1 delete c times {8,32,36,108,192}. Install or rephase cv at (a+h/n)/4 for (a,h,V)=(0,4,{16,64}),(1,−1,{3,27}),(1,0,{9,81}),(2,−2,{12,24,48,96}) and v in V. Other starts zero.",
+      "properties": [
+        "At n=8000 size 7990, R=14400, all 120 translates of 1/R clear at zero starts.",
+        "For large n the shifted family covers at 1/n and any almost-cover on its labels requires linear defect."
+      ]
+    },
+    {
+      "id": "EX_W66E_CONTROL",
+      "kind": "finite_set",
+      "definition": "Wave 66E Step 2. Speeds 1,2,3,4,7,9 with half starts on 2,3,4 from EX_W31A_HALF_K6.",
+      "properties": [
+        "The maximum simultaneous origin count is three. All right endpoints fail at 1/7, so the defect is three and L<1/7."
+      ]
+    }
+  ]
+}

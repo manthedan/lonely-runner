@@ -1,0 +1,49 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W66A_GRID_COMPLEXITY",
+      "kind": "proto_definition",
+      "symbol": "G_epsilon(V)",
+      "definition": "For N=|V|+1, fixed 0<epsilon<1 and M=floor((1-epsilon)N)>=1, the least number of grids s{1,...,M}, with arbitrary real s>0, whose union contains the positive integer set V.",
+      "invariants": [
+        "Integer steps give the same minimum. For reduced rational step u/w the integer entries are u times the integers from 1 through floor(M/w).",
+        "An exceptional speed can be covered by one grid. A common integer dilation of V preserves the minimum by scaling the steps in either direction."
+      ],
+      "status": "audited",
+      "source": "Wave 66A blueprint.md Steps 1, 9-12"
+    },
+    {
+      "id": "OBJ_W66A_PRIME_WINDOW",
+      "kind": "proto_definition",
+      "symbol": "E(V,g,W)",
+      "definition": "Given a positive integer set V of size N-1, positive integers g,W and A=1/(N^2 W), reduce v/g=a_v/b_v. E contains exactly the primes 200<=p<N for which every v with p dividing a_v has a_v>100/A.",
+      "invariants": [
+        "At t=(j+ell/p+x)/g with uniform lifts j, nonzero residues ell and 0<=x<=A, the unfolded zero term for p dividing a_v has probability min(1/b_v,1/(N a_v A)).",
+        "If more than 51N/100 speeds lie in g{1,...,W}, then p_N(V)>=(A/200) sum_{p in E}(p-1).",
+        "A grid step s with s/g=c/d reduced can supply a witness at index m<p only when p divides c and c<=100/A."
+      ],
+      "status": "audited",
+      "source": "Wave 66A blueprint.md Steps 3-9"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W66A_PRIMORIAL",
+      "kind": "family",
+      "definition": "Wave 66A blueprint.md Steps 2 and 9. For sufficiently large N take M=floor(2N/3), h=N-1-M, P the product of primes strictly between M and N. With [m]={1,...,m}, take [M] union P[h] at g=1, or P[M] union [h] at g=P. Use W=M in both.",
+      "properties": [
+        "Both are primitive two-grid sets of size N-1. One raw step contains asymptotically N/(3 log N) interval primes.",
+        "In the first family the reduced step numerator P exceeds 100 N^2 W. In the second it is 1. All interval primes belong to E in both families."
+      ]
+    },
+    {
+      "id": "EX_W66A_ENDPOINT",
+      "kind": "family",
+      "definition": "Wave 66A blueprint.md Step 7. For prime p>=5 take N=p+1, g=1, W=N and speed v=N. Separately take N=p with V={1,...,N-1} and g=1.",
+      "properties": [
+        "At p=N-1 the width 1/(4pW) permits nonzero hits from v=N. The width 1/(N^2 W) excludes them.",
+        "At p=N the consecutive set has L(V)=1/N yet no numerator divisible by p."
+      ]
+    }
+  ]
+}

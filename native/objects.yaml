@@ -5359,6 +5359,166 @@
       ],
       "status": "proved_unaudited",
       "source": "Wave 65D blueprint.md Steps 11-15 and 20"
+    },
+    {
+      "id": "OBJ_W66A_GRID_COMPLEXITY",
+      "kind": "proto_definition",
+      "symbol": "G_epsilon(V)",
+      "definition": "For N=|V|+1, fixed 0<epsilon<1 and M=floor((1-epsilon)N)>=1, the least number of grids s{1,...,M}, with arbitrary real s>0, whose union contains the positive integer set V.",
+      "invariants": [
+        "Integer steps give the same minimum. For reduced rational step u/w the integer entries are u times the integers from 1 through floor(M/w).",
+        "An exceptional speed can be covered by one grid. A common integer dilation of V preserves the minimum by scaling the steps in either direction."
+      ],
+      "status": "audited",
+      "source": "Wave 66A blueprint.md Steps 1, 9-12"
+    },
+    {
+      "id": "OBJ_W66A_PRIME_WINDOW",
+      "kind": "proto_definition",
+      "symbol": "E(V,g,W)",
+      "definition": "Given a positive integer set V of size N-1, positive integers g,W and A=1/(N^2 W), reduce v/g=a_v/b_v. E contains exactly the primes 200<=p<N for which every v with p dividing a_v has a_v>100/A.",
+      "invariants": [
+        "At t=(j+ell/p+x)/g with uniform lifts j, nonzero residues ell and 0<=x<=A, the unfolded zero term for p dividing a_v has probability min(1/b_v,1/(N a_v A)).",
+        "If more than 51N/100 speeds lie in g{1,...,W}, then p_N(V)>=(A/200) sum_{p in E}(p-1).",
+        "A grid step s with s/g=c/d reduced can supply a witness at index m<p only when p divides c and c<=100/A."
+      ],
+      "status": "audited",
+      "source": "Wave 66A blueprint.md Steps 3-9"
+    },
+    {
+      "id": "OBJ_W66B_BLOCKERS",
+      "kind": "proto_definition",
+      "symbol": "E(t), τ, τ*",
+      "definition": "Integers C,N≥2. E(t)={1≤v<CN : ‖vt‖<1/N} for all real t, and cap b retains only edges of cardinality ≤b. τ is minimum hitting-set size, τ* minimum nonnegative vertex mass subject to edge sums ≥1. Minimal blockers are inclusion-minimal edges.",
+      "invariants": [
+        "All minimal blockers occur at (k+1/N)/v up to reflection. Sharp uniform clutter rank 3C−2.",
+        "The sole edge smaller than C is N[1,C−1]. Size C consists of the rays in Step 12 plus the coprime reflection pairs for C=2."
+      ],
+      "status": "audited",
+      "source": "Wave 66B blueprint.md Steps 1–5 and 11–12"
+    },
+    {
+      "id": "OBJ_W66B_OCCURRENCES",
+      "kind": "proto_definition",
+      "symbol": "D(V;N,C)",
+      "definition": "Count triples (v,k,σ) with 1≤v<CN, 0≤k<v and σ=±1 where t=(k+σ/N)/v, |E(t)|≤3C−2 and V∩E(t)=∅. Retain repeated times and repeated edges.",
+      "invariants": [
+        "D=0 exactly for transversals. For fixed C, D=o(N²) exactly for vanishing miss measure."
+      ],
+      "status": "audited",
+      "source": "Wave 66B blueprint.md Steps 8–10"
+    },
+    {
+      "id": "OBJ_W66B_WINDOWS",
+      "kind": "proto_definition",
+      "symbol": "W_k, J",
+      "definition": "For N≥8C let J count integers k with (2C−1)(N+1)+2<2k≤2(CN−1). W_k=[1,C−1] ∪ [k−2C+1,k−1] on integers.",
+      "invariants": [
+        "Each W_k is the minimal blocker at (N+1)/(Nk). On deleting the common low set, both packing and hitting numbers of these windows are ceil(J/(2C−1))."
+      ],
+      "status": "audited",
+      "source": "Wave 66B blueprint.md Steps 6–7"
+    },
+    {
+      "id": "OBJ_W66C_ANISOTROPIC_BOCHNER",
+      "kind": "proto_definition",
+      "symbol": "Delta_h(V, delta; alpha), P_O(s), W_r(h), F_h(theta)",
+      "definition": "For primitive V=(v_1,...,v_k) in Z_{>0}^k with k>=2 distinct speeds (so D(V)>0), 0<delta<1/2, L(V;alpha)=max_{t in T} min_i ||v_i t + alpha_i||_T, and nonnegative h_i in L^2(T) of integral 1 supported on intervals of lengths r_i in (0, 1/2-delta], let phi_i=h_i*tilde{h}_i (continuous, even, nonnegative, vanishing for ||x||_T >= r_i so its nonzero set lies in (-r_i,r_i) of total width 2r_i<=1-2delta) and w_m=prod_i |hat{h}_i(m_i)|^2. The anisotropic Bochner functional is Delta_h(V,delta;alpha) = int_0^1 prod_i phi_i(v_i t + alpha_i - 1/2) dt = sum_{m in Lambda_v} (-1)^{sum m_i} cos(2pi m.alpha) w_m. At alpha=0, F_h(theta)=int_0^1 prod_i phi_i(v_i t + theta) dt = sum_{r in Z} W_r(h) e(r theta) with affine-coset masses W_r(h)=sum_{m in Lambda_v^{(r)}} w_m, and P_O(s)=int_0^1 prod_{i in I_O} phi_i(v_i u) cos(2pi s u) du = sum_{m_{I_O}.v_{I_O}=s} w_{I_O}(m_{I_O}).",
+      "invariants": [
+        "Delta_h(V,delta;alpha) > 0 implies L(V;alpha) > delta (iff when every phi_i > 0 on (-(1/2-delta), 1/2-delta)).",
+        "0 <= P_O(s) <= P_O(0) for all s in Z and Delta_h(V,delta) = sum_{m_{I_E} in Z^{I_E}} (-1)^{sum_{I_E} m_i} w_{I_E}(m_{I_E}) P_O(m_{I_E}.v_{I_E}).",
+        "0 <= W_r(h) <= W_0(h) for all r in Z (strict for r != 0), W_r(h) = 0 when D(V) does not divide r, and Delta_h(V,delta) = W_0(h) + 2 sum_{q>=1} (-1)^{q D(V)} W_{q D(V)}(h)."
+      ],
+      "status": "audited",
+      "source": "Wave 66C blueprint.md Steps 1-4; exact Fraction/int verification in native/replays/wave66c/verify.py."
+    },
+    {
+      "id": "OBJ_W66C_2ADIC_CHARACTER",
+      "kind": "proto_definition",
+      "symbol": "chi_0, D(V), m_*(E), I_R, V_R, g_R, R_-, mu_R, g_{E,p}(V)",
+      "definition": "For primitive V=(v_1,...,v_k) in Z_{>0}^k with k>=2 distinct speeds (gcd(V)=1), index partition [k]=I_O u I_E (I_O={i: 2 nmid v_i}, I_E={i: 2 | v_i}) and speed partition V=O u E (O={v_i:i in I_O}, E={v_i:i in I_E}), define the zero-phase parity character chi_0(m)=(-1)^{sum_i m_i}=(-1)^{sum_{i in I_E} m_i} on Lambda_v, the difference-gcd D(V)=gcd{v_j-v_i : i<j}, the even-divisor threshold m_*(E)=min{m in 2 Z_{>0} : m nmid v_e for all v_e in E} (2 if E empty), the maximum 2-adic valuation R=max_i nu_2(v_i), top stratum index set I_R={i: nu_2(v_i)=R}, top stratum speed set V_R={v_i: i in I_R}, top stratum speed gcd g_R=gcd(V_R)=gcd{v_i: i in I_R}, next lower valuation R_-=max_{i notin I_R} nu_2(v_i) (for R>=1), uniform peak measure mu_R=(1/g_R) sum_{j=0}^{g_R-1} delta_{(2j+1)/(2g_R)}, and even-projected odd girths g_{E,p}(V)=min{||m_{I_E}||_p^p : m in Lambda_v^odd} for p in {1,2} (with g_{E,p}(V)=inf when E is empty).",
+      "invariants": [
+        "Sigma(Lambda_v) = D(V) Z; when D(V) is odd, chi_0 is the unique nontrivial character in ker(Hom(Lambda_v,{+1,-1}) -> Hom(Lambda_v^0,{+1,-1})).",
+        "L(V)=1/2 when R=0 (E empty); for R>=1, L(V) >= 1/(4|V minus V_R|) and L(V) >= 1/m_*(E) unconditionally across arbitrary heights.",
+        "When E is nonempty, L(V) > 1/2 - |E|/(2 g_{E,1}(V)) and L(V) > 1/2 - (1/2) sqrt(|E|/g_{E,2}(V))."
+      ],
+      "status": "audited",
+      "source": "Wave 66C blueprint.md Steps 1, 3-5, 8-11; exact verification in native/replays/wave66c/verify.py."
+    },
+    {
+      "id": "OBJ_W66D_FIBER_SIEVE",
+      "kind": "proto_definition",
+      "symbol": "(E_q(V;u), S_q^{sharp}(V;u), S_q(V;u), h_Q(X))",
+      "definition": "For a size-k set V subset Z_{>0}, delta=1/(k+1), integer 2<=q<(k+1)/2, V_q={v in V: q|v} (empty V_q imposes no constraint so G_delta(empty)=G_delta^{strict}(empty)=R), and Q_v=q/gcd(v,q) for v in V\\V_q: exact unit-coset bad indicator I_q^{strict}(v,u)=1{exists r in (Z/Q_v Z)*: ||r/Q_v+vu||<=delta}, exact first-moment fiber sum E_q^{strict}(V;u)=sum_{v in V\\V_q} I_q^{strict}(v,u)/phi(Q_v), sharp protected-fiber sum S_q^{sharp}(V;u)=sum_{v in V\\V_q, vu>=1/Q_v-delta} 1/phi(Q_v) (u>0), coarse protected-fiber sum S_q(V;u)=sum_{v in V\\V_q, v>=1/((k+1)u)} 1/phi(Q_v) (u>0), and integrated unit-coset kernel h_Q(X)=(1/(2*delta*phi(Q))) int_0^X 1{exists r in (Z/QZ)*: ||r/Q+x||<=delta} dx.",
+      "invariants": [
+        "E_q^{strict}(V;u) <= S_q^{sharp}(V;u) <= S_q(V;u) pointwise on G_delta^{strict}(V_q) cap (0,infinity) (and weakly on G_delta(V_q) cap (0,infinity)).",
+        "h_Q(X)=0 on [0, 1/Q-delta], floor(X) <= h_Q(X) < (Q/phi(Q))*X for all X>0, and h_Q(X) <= X+1-1/Q-delta < X+1 for all X>0 (equality in the weak bound holds at Q=2, delta=1/7, X=9/14).",
+        "For 0<T<=1/q, p_{k+1}(V) >= phi(q)*(meas(G_delta^{strict}(V_q) cap [0,T]) - int_{G_delta^{strict}(V_q) cap [0,T]} E_q^{strict}(V;u) du)."
+      ],
+      "status": "audited",
+      "source": "Wave 66D blueprint.md Steps 1-5"
+    },
+    {
+      "id": "OBJ_W66D_MULTIGRID",
+      "kind": "proto_definition",
+      "symbol": "G_q(M)",
+      "definition": "For an integer q>=2 and real M>0, the composite-q divisor multi-grid G_q(M) = union_{d|q} d*[1,M] = {v in Z_{>0} : v/gcd(v,q) <= M}.",
+      "invariants": [
+        "Every v in G_q(M) \\ qZ has I_q^{strict}(v,u)=0 on [0, (1/q-delta)/M) identically.",
+        "Every subset V subset G_q(M) automatically satisfies V_q subset q[1,M] and |V_q| <= floor(M).",
+        "Every size-k subset V subset G_q(M) with 2<=q<(k+1)/2 and 1<=M<(k+1)(k+1-q)/(3k+1-2q) (in particular M=floor(k/4), giving height q*floor(k/4)<=k^2/8) satisfies L(V)>1/(k+1) and p_{k+1}(V)>0."
+      ],
+      "status": "audited",
+      "source": "Wave 66D blueprint.md Steps 1 and 6"
+    },
+    {
+      "id": "OBJ_W66E_SPLIT",
+      "kind": "proto_definition",
+      "symbol": "S_b(c,d)",
+      "definition": "For zero and half starts with at most one omitted stationary row, B=512, b=2 or 4, retain j mod B if each retained phase c_r j/B+d_r/b+α_r mod 1 belongs to [1/q,1−1/q−c_r/(bB)].",
+      "invariants": [
+        "The mask passes after every correction c_r/(bM) for powers M≥B. A nonzero first digit vector splitting a repeated template is forced by speed distinctness.",
+        "An omitted slope w passes at some retained j for every offset iff the nonempty set w S_b/B has largest cyclic gap ≤1−2/q."
+      ],
+      "status": "audited",
+      "source": "Wave 66E blueprint.md Steps 3–9"
+    },
+    {
+      "id": "OBJ_W66E_ORBIT",
+      "kind": "proto_definition",
+      "symbol": "D_Q(m,l)",
+      "definition": "For jA−hM=1 a zero-start row v=mA+lM supplies the digit set {i mod Q : mh+lj+iv=0 mod Q} when its real and vertical tests pass.",
+      "invariants": [
+        "Nonempty digit sets have gcd(v,Q) elements. The union counts exactly the covered digits.",
+        "Fixing a digit selects an index-Q kernel and restores unit real covolume."
+      ],
+      "status": "audited",
+      "source": "Wave 66E blueprint.md Steps 10–14"
+    },
+    {
+      "id": "OBJ_W66F_PACKET",
+      "kind": "proto_definition",
+      "symbol": "P_N, cS",
+      "definition": "S is the multiplicative monoid generated by 2,3,5,7. An unshifted packet changes the seed P_N=g[1,N] only at speeds in cS with gcd(c,210)=1. At final size k let n=k+1, and for gq missing from P_k call bgq a partner if b>=2 and b(n-q)<n.",
+      "invariants": [
+        "Every speed belongs to exactly one core.",
+        "A partner determines its hole uniquely. At height 20k and g>=2 every partner has b<=10 and stays in the same core.",
+        "At t=(a+x/n)/(gq) with a a unit mod gq and x=min(1/2,(n-q)/n), only partners can block strictly via a zero residue among insertions."
+      ],
+      "source": "Wave 66F blueprint.md Steps 1–4.",
+      "status": "audited"
+    },
+    {
+      "id": "OBJ_W66F_UNIT_PRICE",
+      "kind": "proto_definition",
+      "symbol": "p(M,n,v)",
+      "definition": "Probability of a closed hit within radius 1/n at (a+x/n)/M, a uniform unit mod M and x independent uniform on (1/2,1).",
+      "invariants": [
+        "For v different from M the normalized price n phi(M) p(M,n,v)/M is at most four.",
+        "For M=2, odd n>=7 and v=n+2 the normalized price is 4n/(n+2)."
+      ],
+      "source": "Wave 66F blueprint.md Steps 13–14.",
+      "status": "audited"
     }
   ],
   "counterexamples": [
@@ -7897,6 +8057,117 @@
       "properties": [
         "All cyclic gaps are at most 1/5 at every time in (1/M)Z.",
         "A finite list of rational times fixed in advance for all V proves at most 6 Gamma>=3/5."
+      ]
+    },
+    {
+      "id": "EX_W66A_PRIMORIAL",
+      "kind": "family",
+      "definition": "Wave 66A blueprint.md Steps 2 and 9. For sufficiently large N take M=floor(2N/3), h=N-1-M, P the product of primes strictly between M and N. With [m]={1,...,m}, take [M] union P[h] at g=1, or P[M] union [h] at g=P. Use W=M in both.",
+      "properties": [
+        "Both are primitive two-grid sets of size N-1. One raw step contains asymptotically N/(3 log N) interval primes.",
+        "In the first family the reduced step numerator P exceeds 100 N^2 W. In the second it is 1. All interval primes belong to E in both families."
+      ]
+    },
+    {
+      "id": "EX_W66A_ENDPOINT",
+      "kind": "family",
+      "definition": "Wave 66A blueprint.md Step 7. For prime p>=5 take N=p+1, g=1, W=N and speed v=N. Separately take N=p with V={1,...,N-1} and g=1.",
+      "properties": [
+        "At p=N-1 the width 1/(4pW) permits nonzero hits from v=N. The width 1/(N^2 W) excludes them.",
+        "At p=N the consecutive set has L(V)=1/N yet no numerator divisible by p."
+      ]
+    },
+    {
+      "id": "EX_W66B_RANK",
+      "kind": "finite_set",
+      "definition": "Wave 66B blueprint.md Step 14. At C=3,N=13,t=3/104 the strict edge is {1,2,33,34,35,36,37}.",
+      "properties": [
+        "Inclusion-minimal of size seven. Its complement meets every edge of size at most five."
+      ]
+    },
+    {
+      "id": "EX_W66B_FRACTIONAL",
+      "kind": "finite_tuple",
+      "definition": "Wave 66B blueprint.md Step 14. C=3,N=13. Vertex weights in order 1..38 are (394,412,283,414,287,407,297,373,329,557,317,271,256,263,83,251,182,261,202,302,207,458,311,411,279,763,92,160,119,160,131,182,244,160,101,337,92,121) divided by 1019.",
+      "properties": [
+        "Total 10469/1019. Matching edge packing in verify.py fractional_certificate uses 35 rows of size at most five.",
+        "Both integral optima equal 13."
+      ]
+    },
+    {
+      "id": "EX_W66C_STRATUM_SHARP",
+      "kind": "finite_family",
+      "definition": "Sharpness and barrier witness family for Wave 66C: (1) V_{b,k} = {1,3,...,2^{b+1}-1} u {2^{b+1}(2j+1) : 0<=j<k-2^b} (b>=0, m=2^b, k>m); (2) V_N(E) = {1,3,...,2N-1} u E with E={4}, {8}, {4,6} and half-shift B={v in O : v=3 mod 4} on E={8}; (3) shift-invariant transport kill witnesses [5] at delta=1/6-1/600 (x_0=(0,46,38,47,72)/94), [6] at delta=1/7-1/700 (x_0=(0,39,37,51,62,54)/67), and non-tight {1,3,4,5,6,9} at delta=1/7 (B={3,4,5,6}); (4) affine-core mass witnesses [2], [3], [4], {1,3,4,7}, and {1,2,3,4,6,9}.",
+      "properties": [
+        "On V_{b,k}, g_R=2m and the lower odd speeds {1,3,...,2m-1} represent the m antipodal odd pairs {+-a} mod 4m; multiplying by the odd unit 2j+1 permutes those pairs so min_{v in V_{b,k}} ||v (2j+1)/(4m)|| = 1/(4m) = 1/(4|V minus V_R|) at every peak t_j, attaining the mu_R ceiling sharply.",
+        "On V_N({8}), L(V_N({8})) = 1/6 for all N>=12 (verified at N=12, 16, 24, 32; monotonicity gives all N>=12) while L(V_N({8}); alpha_B) -> 1/12 (verified 2/13, 6/55, 13/136 at N=16, 24, 32).",
+        "Exact rational lower bound (5/2) rho^2 (1-rho/r)^{2k} G_{r-rho}(x_0) exceeds Delta_h(V,delta) by factors >15.6 ([5]), >13.4 ([6]), and >1.95 ({1,3,4,5,6,9}), killing all shift-invariant positive coset transports.",
+        "Exact isotropic tent affine-core mass satisfies W_0(h) < O_w(h) on [2] (1 < 5/4), [3] (23/15 < 152/81), [4], {1,3,4,7}, and non-tight {1,2,3,4,6,9} (W_0 ~ 2.897 < O_w ~ 5.367)."
+      ]
+    },
+    {
+      "id": "EX_W66D_SPLIT_BLOCK",
+      "kind": "family",
+      "definition": "Wave 66D blueprint.md Step 9. V_split(k,M) = [1, floor(k/2)] union {M+1, ..., M+ceil(k/2)} for integers k>=4 and M>=k (height C*k at M=C*k-ceil(k/2) for every integer C>=2).",
+      "properties": [
+        "Primitive size-k set with linear height C*k for every C>=2 (and polynomial height at M=k^A).",
+        "Every 2<=q<(k+1)/2 lies in V_q, forcing u>=1/((k+1)q) on G_delta(V_q) cap (0,infinity).",
+        "Keeps S_q(V;u) >= tau(q)-1 >= 1 and S_q^{sharp}(V;u) >= 1 simultaneously for all 2<=q<(k+1)/2 and all u in G_delta(V_q) cap (0,infinity)."
+      ]
+    },
+    {
+      "id": "EX_W66D_TWO_TIER_PRIME",
+      "kind": "family",
+      "definition": "Wave 66D blueprint.md Step 10. For integer k>=12, V = A union B with A = (floor(k/4), floor(k/2)] and B consisting of k-|A| primes in [k^3, 2k^3] chosen via pigeonhole on I=[1/k, 3/(2k)] so ||p*t_0||>=1/4 for a common t_0 in I.",
+      "properties": [
+        "Primitive cubic-height set (max V <= 2k^3) with L(V) >= 1/4.",
+        "Every 2<=q<(k+1)/2 divides an element of A while being coprime to all p in B.",
+        "Simultaneously for every 2<=q<(k+1)/2: S_q(V;u)>=S_q^{sharp}(V;u)>=3/2-1/k>1 for all u in G_delta(V_q) cap (0,infinity), int_0^T E_q(V;u) du / meas(G_delta(V_q) cap [0,T]) > (3k-2)(k-1)/(2k(k+1)) > 1 for all T>0 with positive measure, and E[E_q | G_delta(V_q) cap [0,1]] > ((3k-2)/(2(k+1)))*(1-(k+1)/(2k^2)) > 1."
+      ]
+    },
+    {
+      "id": "EX_W66E_ORBIT",
+      "kind": "finite_tuple",
+      "definition": "Wave 66E Steps 11–14. Q=120, (A,M,h,j)≡(87,17,1,14) mod Q. Center (x,z,θ)=(917589/1120000,1767404/1120000,−35/100), open radius 10^−12 per coordinate.",
+      "properties": [
+        "For both EX_W45C_BITS and EX_W54E_BITS digit 114 misses. Its three eligible rows (−152,79),(−112,59),(40,−20) land in empty bins 30 odd,301 odd,271 even of width 1/224.",
+        "Both profiles miss five digits out of 120 despite 289 and 258 incidences respectively."
+      ]
+    },
+    {
+      "id": "EX_W66E_PACKET",
+      "kind": "family",
+      "definition": "Wave 66E Steps 15–18. Start at 2[1,n−1]. For c=3u, gcd(u,6)=1 and 96c≤n−1 delete c times {8,32,36,108,192}. Install or rephase cv at (a+h/n)/4 for (a,h,V)=(0,4,{16,64}),(1,−1,{3,27}),(1,0,{9,81}),(2,−2,{12,24,48,96}) and v in V. Other starts zero.",
+      "properties": [
+        "At n=8000 size 7990, R=14400, all 120 translates of 1/R clear at zero starts.",
+        "For large n the shifted family covers at 1/n and any almost-cover on its labels requires linear defect."
+      ]
+    },
+    {
+      "id": "EX_W66E_CONTROL",
+      "kind": "finite_set",
+      "definition": "Wave 66E Step 2. Speeds 1,2,3,4,7,9 with half starts on 2,3,4 from EX_W31A_HALF_K6.",
+      "properties": [
+        "The maximum simultaneous origin count is three. All right endpoints fail at 1/7, so the defect is three and L<1/7."
+      ]
+    },
+    {
+      "id": "EX_W66F_TIGHT",
+      "kind": "finite_set",
+      "definition": "V=2[1,19] with 36 replaced by 72. Wave 66F blueprint.md Step 12.",
+      "properties": [
+        "A single core changes.",
+        "L=1/20 at t=1/40. The closed intervals of radius 1/20 cover the circle."
+      ]
+    },
+    {
+      "id": "EX_W66F_SEARCH",
+      "kind": "finite_family",
+      "definition": "Deduplicated candidates from verify.py candidates(k), excluding [1,k], 15<=k<=200. Wave 66F blueprint.md Step 16.",
+      "properties": [
+        "34848 distinct sets. First occurrences comprise 26296 packet, 2976 mixed, 2790 scale and 2786 divisor sets.",
+        "Every candidate has a checked time with clearance at least 1/k.",
+        "2[1,199] union {3969} has L=1/200 at 1/400. It minimizes both kL and (k+1)L in this sweep."
       ]
     }
   ]

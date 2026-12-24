@@ -16,7 +16,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 - [`STATE.md`](STATE.md) — Honest <=5-page state of the project (Lean checks, transitive dependency caveats, and literature baselines).
 - [`native/Lean-claims.md`](native/Lean-claims.md) & [`native/reproduce_all.py`](native/reproduce_all.py) — Full 25-package Lean verification map and single master reproducibility runner (`--fast`, `--manifests-only`, `--wave`, `--from-scratch`).
-- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 179 folders through `wave65d/`.
+- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 185 folders through `wave66f/`.
 - [`native/PROTOCOL.md`](native/PROTOCOL.md) — Research workflow, review criteria and extended test instructions.
 - [`native/objects.yaml`](native/objects.yaml) — Canonical mathematical objects, new proto-definitions, and killer counterexamples (JSON-compatible YAML).
 - [`native/claims.jsonl`](native/claims.jsonl) — Machine-readable Implication & Obstruction DAG.
@@ -26,9 +26,11 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 ## Latest results
 
-[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1074 claims and 695 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
+[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1094 claims and 720 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
 
-The graph includes 554 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=837`, `conditional=84`, `conditional_audited=48`, `invalid=0`.
+The graph includes 569 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=852`, `conditional=84`, `conditional_audited=48`, `invalid=0`.
+
+**[Wave 66A–66F](STATE.md#wave-66a66f)** adds 15 AI-audited results and five open questions on general LRC. Short grid covers, 2-adic valuations and divisor grids give sufficient conditions for strict zero-phase clearance. The sprint also determines the sharp size bound for minimal blockers, treats selected half starts and proves LRC for edits confined to one smooth core under size and height restrictions. General LRC remains open.
 
 **[Wave 65D](STATE.md#wave-65d)** determines the global free-shift constant $`a_6=48/35`$. Exactly the six-term arithmetic progressions attain it. The [proof and replay](native/replays/wave65d/blueprint.md) impose no diameter bound.
 

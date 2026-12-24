@@ -1,0 +1,57 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W66B_BLOCKERS",
+      "kind": "proto_definition",
+      "symbol": "E(t), τ, τ*",
+      "definition": "Integers C,N≥2. E(t)={1≤v<CN : ‖vt‖<1/N} for all real t, and cap b retains only edges of cardinality ≤b. τ is minimum hitting-set size, τ* minimum nonnegative vertex mass subject to edge sums ≥1. Minimal blockers are inclusion-minimal edges.",
+      "invariants": [
+        "All minimal blockers occur at (k+1/N)/v up to reflection. Sharp uniform clutter rank 3C−2.",
+        "The sole edge smaller than C is N[1,C−1]. Size C consists of the rays in Step 12 plus the coprime reflection pairs for C=2."
+      ],
+      "status": "audited",
+      "source": "Wave 66B blueprint.md Steps 1–5 and 11–12"
+    },
+    {
+      "id": "OBJ_W66B_OCCURRENCES",
+      "kind": "proto_definition",
+      "symbol": "D(V;N,C)",
+      "definition": "Count triples (v,k,σ) with 1≤v<CN, 0≤k<v and σ=±1 where t=(k+σ/N)/v, |E(t)|≤3C−2 and V∩E(t)=∅. Retain repeated times and repeated edges.",
+      "invariants": [
+        "D=0 exactly for transversals. For fixed C, D=o(N²) exactly for vanishing miss measure."
+      ],
+      "status": "audited",
+      "source": "Wave 66B blueprint.md Steps 8–10"
+    },
+    {
+      "id": "OBJ_W66B_WINDOWS",
+      "kind": "proto_definition",
+      "symbol": "W_k, J",
+      "definition": "For N≥8C let J count integers k with (2C−1)(N+1)+2<2k≤2(CN−1). W_k=[1,C−1] ∪ [k−2C+1,k−1] on integers.",
+      "invariants": [
+        "Each W_k is the minimal blocker at (N+1)/(Nk). On deleting the common low set, both packing and hitting numbers of these windows are ceil(J/(2C−1))."
+      ],
+      "status": "audited",
+      "source": "Wave 66B blueprint.md Steps 6–7"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W66B_RANK",
+      "kind": "finite_set",
+      "definition": "Wave 66B blueprint.md Step 14. At C=3,N=13,t=3/104 the strict edge is {1,2,33,34,35,36,37}.",
+      "properties": [
+        "Inclusion-minimal of size seven. Its complement meets every edge of size at most five."
+      ]
+    },
+    {
+      "id": "EX_W66B_FRACTIONAL",
+      "kind": "finite_tuple",
+      "definition": "Wave 66B blueprint.md Step 14. C=3,N=13. Vertex weights in order 1..38 are (394,412,283,414,287,407,297,373,329,557,317,271,256,263,83,251,182,261,202,302,207,458,311,411,279,763,92,160,119,160,131,182,244,160,101,337,92,121) divided by 1019.",
+      "properties": [
+        "Total 10469/1019. Matching edge packing in verify.py fractional_certificate uses 35 rows of size at most five.",
+        "Both integral optima equal 13."
+      ]
+    }
+  ]
+}

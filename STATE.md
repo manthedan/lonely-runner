@@ -1,6 +1,6 @@
 # State of the Lonely Runner project
 
-*Draft, 22 December 2026, through Wave 65D. There are 1074 claim cards in `native/claims.jsonl`, 695 objects/counterexamples in `native/objects.yaml` and 179 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
+*Draft, 23 December 2026, through Wave 66F. There are 1094 claim cards in `native/claims.jsonl`, 720 objects/counterexamples in `native/objects.yaml` and 185 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
 
 **Bottom line.** The Lonely Runner Conjecture (LRC) is open and nothing here proves it. The strongest universal result is machine-checked: clearance $`>0.5275/k`$ for every speed set. No result has been reviewed by a human mathematician. AI systems produced the arguments, the audits and this summary. The cards are authoritative where this summary paraphrases.
 
@@ -20,20 +20,20 @@ LRC says $`L(V)\ge1/(k+1)`$, with equality at $`V=\{1,\dots,k\}`$. The trivial b
 |---|---|---:|
 | `LEAN_VERIFIED` | Lean 4 proof, no `sorry`, three standard axioms. Build evidence differs, see Section 8. | 10 |
 | `DOUBLE_AUDITED` | Promoted after a second AI review (definition below). **Not** human review. | 319 |
-| `AUDITED` | AI cross-audit, not promoted further. | 554 |
+| `AUDITED` | AI cross-audit, not promoted further. | 569 |
 | `LITERATURE` | Published peer-reviewed external theorem (`INPUT_SZEMEREDI`, `INPUT_FIVE_SPEEDS`). Proof not checked here. | 2 |
 | `PROVED_UNAUDITED` | Written proof, no cross-audit. | 15 |
 | `DRAFT_MAIN_REPO` | Older prose draft, never audited in this system. | 20 |
 | `DRAFT_REPLAYED` | Finite computations rerun, argument not audited. | 1 |
 
-The other cards are 63 open questions and 90 falsified claims.
+The other cards are 68 open questions and 90 falsified claims.
 
 **What `DOUBLE_AUDITED` records.** A card's audit record promoted it after a second AI review. In the companion bundles checked for this definition (Waves 53B, 55A, 55G, 59C, 59D, 59H, 61F), two AI reviewer runs accepted the result, usually from two different models, with amendments recorded there. Waves 59H and 61F say the original second-review text was not preserved. Two limits apply.
 
 - The tier is not a count of reviewers. Many Wave 61–64 results accepted by two cross-provider reviewers are recorded as `AUDITED` (for example `THM_W60C_EFFECTIVE_MARGIN` and `THM_W64A_UNRESTRICTED`).
 - On older cards the record is often not on the card: 241 of the 319 `source` fields do not mention an audit. Those histories were not re-verified for this document.
 
-**A tier is local.** Following `depends_on` transitively over all 1074 cards, **17 of 319** `DOUBLE_AUDITED` and **31 of 554** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=837`, `conditional=84`, `conditional_audited=48`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
+**A tier is local.** Following `depends_on` transitively over all 1094 cards, **17 of 319** `DOUBLE_AUDITED` and **31 of 569** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=852`, `conditional=84`, `conditional_audited=48`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
 
 **Calibration is limited.** The Wave 52 blind benchmark reports 6/6 planted errors found and 0/6 false alarms on 12 manuscripts (`gpt-6.3-astra` and `claude-opus-5-6`). The missed-error rate on new proofs is unknown.
 
@@ -157,6 +157,17 @@ For six distinct offsets the global free-shift minimum is $`a_6=48/35`$, attaine
 
 `THM_W65D_COLOUR_TYPES` proves attainment for all six residue types modulo 3 and determines four minima. The values for (4,2) and (4,1,1) remain open (`OPEN_W65D_COLOUR_MINIMA`), as does the noncollinear bound for $`k\ge7`$ (`OPEN_W65D_NONCOLLINEAR_SEVEN`). The [audit report](native/replays/wave65d/audit_report.md) records the three revisions. Run `python3 native/reproduce_all.py --wave wave65d` for the isolated replay.
 
+### Wave 66A–66F
+
+The general LRC sprint adds 15 audited results with clean dependencies and five open questions. Gemini Helium reviewed A, B, E and F. Codex gpt-6.2-sol reviewed C and D in a second pass. The general zero-phase problem remains open.
+
+- [66A](native/replays/wave66a/blueprint.md) shows that for fixed $`0<\varepsilon<1`$ and large $`N=k+1`$, any set with $`L(V)\le1/N`$ needs $`\Omega_\varepsilon(N/\log N)`$ dilates of $`[1,\lfloor(1-\varepsilon)N\rfloor]`$ to cover it.
+- [66B](native/replays/wave66b/blueprint.md) bounds inclusion-minimal blockers on $`[1,CN-1]`$ by $`3C-2`$, sharply for $`N\ge8C`$. At $`C=3,N=13`$ the fractional cover costs less than 12 while the integral minimum is 13. Stability remains open.
+- [66C](native/replays/wave66c/blueprint.md) gives strict LRC for primitive sets when more than $`(3k-1)/4`$ speeds have maximal 2-adic valuation. For fixed nonempty even sector $`E`$, the infimum over finite odd sectors is the reciprocal of the least positive even integer dividing no member of $`E`$.
+- [66D](native/replays/wave66d/blueprint.md) proves strict LRC for $`k\ge4`$ speeds in $`\bigcup_{d\mid q}d[1,\lfloor(k+1)/4\rfloor]`$ when $`2\le q<(k+1)/2`$. A family with a tail of large primes defeats several bounds based on a single modulus.
+- [66E](native/replays/wave66e/blueprint.md) proves zero-phase LRC for eight speeds when none is divisible by 32 after gcd normalization. The same condition allows one arbitrary start. Further divisibility tests treat selected half starts for seven through ten speeds.
+- [66F](native/replays/wave66f/blueprint.md) proves LRC for $`k\ge15`$ and height at most $`20k`$ when all edits to $`g[1,N]`$ ($`N\ge k`$, $`g\in\{2,4,6,12\}`$) share one core after removing factors of 2, 3, 5 and 7. Edits across cores remain open.
+
 ## 8. All ten Lean-verified claims
 
 "Static scan" means no `sorry`, `admit`, `axiom`, `native_decide` or `unsafe` outside the statement file, with a `CheckAxioms.lean`. **Only Gain55 has a build confirmed from CI.** The other nine live in eight packages that passed a local build, axiom check and Nanoda replay on 22 December 2026. [`lean-packages.yml`](.github/workflows/lean-packages.yml) now covers them but has not yet run on GitHub. Except for `THM_COPRIME_3Q`, they were not compared line by line with their card text. See [`native/Lean-claims.md`](native/Lean-claims.md) for the 25-package map. The same workflow covers 22 of the 25; the other three have their own. Four of the 22 cover parts of the Paper 1–3 manuscripts and add no claim card.
@@ -198,9 +209,9 @@ None of the ten depends on another card.
 - `OPEN_ADELIC_JOINING`: must one chart of the arbitrary-height compactification carry an almost cover?
 - `OPEN_W35A_DIL_EXISTENCE`: does a dilation-invariant covering process exist at finite intensity?
 
-**Bridges.** `OPEN_CASE1_3N`, `OPEN_MU_STAR_G2`, `OPEN_DUAL_LATTICE_ODD`, `OPEN_W11A_BRIDGE`, `OPEN_FREE_CUTOFF_LARGE_N`, `OPEN_CONJ_TWO_SIDED_7D`, `OPEN_MARKED_GAP_EQUALITY`, `OPEN_W62F_WEIGHTED`, `OPEN_W62F_GRID`.
+**Bridges.** `OPEN_CASE1_3N`, `OPEN_MU_STAR_G2`, `OPEN_DUAL_LATTICE_ODD`, `OPEN_W11A_BRIDGE`, `OPEN_FREE_CUTOFF_LARGE_N`, `OPEN_CONJ_TWO_SIDED_7D`, `OPEN_MARKED_GAP_EQUALITY`, `OPEN_W62F_WEIGHTED`, `OPEN_W62F_GRID`, `OPEN_W66F_CROSS_CORE`.
 
-**Other open cards without a tier.** `OPEN_W42B_SIDON`, `OPEN_W43D_SIDON`, `OPEN_W45D_PRIMITIVE`, `OPEN_W48B_PRESCRIBED`, `OPEN_W50A_GROWTH`, `OPEN_W50O_GROWTH`, `OPEN_W52C_TWO`, `OPEN_W54D_REFINEMENT`. The other 39 open cards are wave-local (`python3 native/query_graph.py --open`).
+**Other open cards without a tier.** `OPEN_W42B_SIDON`, `OPEN_W43D_SIDON`, `OPEN_W45D_PRIMITIVE`, `OPEN_W48B_PRESCRIBED`, `OPEN_W50A_GROWTH`, `OPEN_W50O_GROWTH`, `OPEN_W52C_TWO`, `OPEN_W54D_REFINEMENT`. The other 45 open cards are wave-local (`python3 native/query_graph.py --open`).
 
 **Safe to say.** "A Lean-verified proof that $`L(V)>0.5275/k`$ for all $`k\ge2`$, the largest explicit constant we are aware of, following Hu–Jing." "A Lean-verified proof that large pairwise coprime sets clear $`c/k`$ for every $`c<3/4`$." "A catalogue of proved obstructions to several proof strategies."
 

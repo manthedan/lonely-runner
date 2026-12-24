@@ -1,0 +1,52 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W66D_FIBER_SIEVE",
+      "kind": "proto_definition",
+      "symbol": "(E_q(V;u), S_q^{sharp}(V;u), S_q(V;u), h_Q(X))",
+      "definition": "For a size-k set V subset Z_{>0}, delta=1/(k+1), integer 2<=q<(k+1)/2, V_q={v in V: q|v} (empty V_q imposes no constraint so G_delta(empty)=G_delta^{strict}(empty)=R), and Q_v=q/gcd(v,q) for v in V\\V_q: exact unit-coset bad indicator I_q^{strict}(v,u)=1{exists r in (Z/Q_v Z)*: ||r/Q_v+vu||<=delta}, exact first-moment fiber sum E_q^{strict}(V;u)=sum_{v in V\\V_q} I_q^{strict}(v,u)/phi(Q_v), sharp protected-fiber sum S_q^{sharp}(V;u)=sum_{v in V\\V_q, vu>=1/Q_v-delta} 1/phi(Q_v) (u>0), coarse protected-fiber sum S_q(V;u)=sum_{v in V\\V_q, v>=1/((k+1)u)} 1/phi(Q_v) (u>0), and integrated unit-coset kernel h_Q(X)=(1/(2*delta*phi(Q))) int_0^X 1{exists r in (Z/QZ)*: ||r/Q+x||<=delta} dx.",
+      "invariants": [
+        "E_q^{strict}(V;u) <= S_q^{sharp}(V;u) <= S_q(V;u) pointwise on G_delta^{strict}(V_q) cap (0,infinity) (and weakly on G_delta(V_q) cap (0,infinity)).",
+        "h_Q(X)=0 on [0, 1/Q-delta], floor(X) <= h_Q(X) < (Q/phi(Q))*X for all X>0, and h_Q(X) <= X+1-1/Q-delta < X+1 for all X>0 (equality in the weak bound holds at Q=2, delta=1/7, X=9/14).",
+        "For 0<T<=1/q, p_{k+1}(V) >= phi(q)*(meas(G_delta^{strict}(V_q) cap [0,T]) - int_{G_delta^{strict}(V_q) cap [0,T]} E_q^{strict}(V;u) du)."
+      ],
+      "status": "audited",
+      "source": "Wave 66D blueprint.md Steps 1-5"
+    },
+    {
+      "id": "OBJ_W66D_MULTIGRID",
+      "kind": "proto_definition",
+      "symbol": "G_q(M)",
+      "definition": "For an integer q>=2 and real M>0, the composite-q divisor multi-grid G_q(M) = union_{d|q} d*[1,M] = {v in Z_{>0} : v/gcd(v,q) <= M}.",
+      "invariants": [
+        "Every v in G_q(M) \\ qZ has I_q^{strict}(v,u)=0 on [0, (1/q-delta)/M) identically.",
+        "Every subset V subset G_q(M) automatically satisfies V_q subset q[1,M] and |V_q| <= floor(M).",
+        "Every size-k subset V subset G_q(M) with 2<=q<(k+1)/2 and 1<=M<(k+1)(k+1-q)/(3k+1-2q) (in particular M=floor(k/4), giving height q*floor(k/4)<=k^2/8) satisfies L(V)>1/(k+1) and p_{k+1}(V)>0."
+      ],
+      "status": "audited",
+      "source": "Wave 66D blueprint.md Steps 1 and 6"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W66D_SPLIT_BLOCK",
+      "kind": "family",
+      "definition": "Wave 66D blueprint.md Step 9. V_split(k,M) = [1, floor(k/2)] union {M+1, ..., M+ceil(k/2)} for integers k>=4 and M>=k (height C*k at M=C*k-ceil(k/2) for every integer C>=2).",
+      "properties": [
+        "Primitive size-k set with linear height C*k for every C>=2 (and polynomial height at M=k^A).",
+        "Every 2<=q<(k+1)/2 lies in V_q, forcing u>=1/((k+1)q) on G_delta(V_q) cap (0,infinity).",
+        "Keeps S_q(V;u) >= tau(q)-1 >= 1 and S_q^{sharp}(V;u) >= 1 simultaneously for all 2<=q<(k+1)/2 and all u in G_delta(V_q) cap (0,infinity)."
+      ]
+    },
+    {
+      "id": "EX_W66D_TWO_TIER_PRIME",
+      "kind": "family",
+      "definition": "Wave 66D blueprint.md Step 10. For integer k>=12, V = A union B with A = (floor(k/4), floor(k/2)] and B consisting of k-|A| primes in [k^3, 2k^3] chosen via pigeonhole on I=[1/k, 3/(2k)] so ||p*t_0||>=1/4 for a common t_0 in I.",
+      "properties": [
+        "Primitive cubic-height set (max V <= 2k^3) with L(V) >= 1/4.",
+        "Every 2<=q<(k+1)/2 divides an element of A while being coprime to all p in B.",
+        "Simultaneously for every 2<=q<(k+1)/2: S_q(V;u)>=S_q^{sharp}(V;u)>=3/2-1/k>1 for all u in G_delta(V_q) cap (0,infinity), int_0^T E_q(V;u) du / meas(G_delta(V_q) cap [0,T]) > (3k-2)(k-1)/(2k(k+1)) > 1 for all T>0 with positive measure, and E[E_q | G_delta(V_q) cap [0,1]] > ((3k-2)/(2(k+1)))*(1-(k+1)/(2k^2)) > 1."
+      ]
+    }
+  ]
+}

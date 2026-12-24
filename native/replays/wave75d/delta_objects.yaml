@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W75D_CLASSES",
+      "kind": "proto_definition",
+      "symbol": "C(n) ⊆ ℤ/5ℤ",
+      "definition": "For eight slopes v nonzero modulo 25 with at least four units modulo five, arbitrary phases X and at most one moving bit h, take the classes modulo five of digits i modulo 125 with ‖nX+(1−n)h/2+iv/125‖≥23/250 simultaneously on all rows.",
+      "invariants": [
+        "Translation of X by jv/25 preserves C(n). Common scaling by a unit modulo 125 permutes classes fixing zero.",
+        "For some n through seven without a mover or eight with one, C(n) contains zero or at least two classes, or with a mover C(1) is nonempty."
+      ],
+      "status": "audited",
+      "source": "Wave 75D blueprint.md Steps 2–10."
+    },
+    {
+      "id": "OBJ_W75D_MERGE",
+      "kind": "proto_definition",
+      "symbol": "S_N and min_{x∈S_N} ‖Ax‖",
+      "definition": "For N=7 or 8 use S_N={x mod one : ‖nx‖≥1/11 for all 1≤n≤N}. For D,H positive write D/H=A/B in lowest terms.",
+      "invariants": [
+        "Among y with Hy in S_N, the minimum of ‖Dy‖ equals min_{x∈S_N} ‖Ax‖ divided by B.",
+        "For a same-bit pair with signed difference D divisible by 125, a distance at most 6/(2750N) ensures that a midpoint mark at clearance 23/250 guarantees clearance at least 1/11 for each original row at the selected multiplier up to N."
+      ],
+      "status": "audited",
+      "source": "Wave 75D blueprint.md Steps 13–14."
+    }
+  ],
+  "counterexamples": []
+}

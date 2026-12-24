@@ -6603,6 +6603,142 @@
       ],
       "status": "audited",
       "source": "Wave 74E blueprint.md Steps 15–24"
+    },
+    {
+      "id": "OBJ_W75A_SUPPORT",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "Z",
+      "definition": "At (4,11) with P₂ mass ≤10, let Z be a set of proposed zero coordinates. Adjoin j when a finite P₁ subsystem on the face has minimum M−xⱼ>9. Start with a singleton and stop at an erased row or an already certified positive speed.",
+      "invariants": [
+        "The paths certify 27 mandatory speeds.",
+        "Joint pricing excludes roots 21,23,40 where successive single-mask deletions stall."
+      ],
+      "source": "Wave 75A blueprint.md Steps 2–4."
+    },
+    {
+      "id": "OBJ_W75A_TIES",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "r,t",
+      "definition": "At (3,13) take W=2y+z+e₁₅ from Step 5. For projected capacity c and cut RHS k set r=c₃₆ and t=W·c−18k.",
+      "invariants": [
+        "A minimal violation at (4W−e₃₆)/72 requires t≤0.",
+        "If neither strict auxiliary budget holds then c₁₅=0, c₁₉+c₃₀=c₂₀ and r>0."
+      ],
+      "source": "Wave 75A blueprint.md Steps 5–9."
+    },
+    {
+      "id": "OBJ_W75A_CONTACTS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "B,F",
+      "definition": "Use the PRICES lists of Wave 75A with unit orbits and labels of Step 10. Let B be the odd 12-bin-per-N price repeated on 24 bins per N, or the even price, before grid replacements. At odd N let F lower the odd numerators in (bin,representative)=(11,0),(11,6),(11,18),(66,5),(67,5) by 78,52,182,121,121 respectively. A contact pays exactly one using F at a single slot and B at every other slot.",
+      "invariants": [
+        "Every one of 1152 fine bin-orbit cells admits a contact.",
+        "For odd N with φ(N)/N bounded below positively, impose the cap on individual bin and label means of min(xᵥ,1) of B+o(1), and require Δ=o(N) as defined in Step 13 at the stated resolution. Then F is the sharp fine lower envelope up to o(1).",
+        "Without a cap the triangle of Step 16 forces linear positive signed interval excess over B in P₁."
+      ],
+      "source": "Wave 75A blueprint.md Steps 10–16."
+    },
+    {
+      "id": "OBJ_W75B_SIGNED_ELIMINATION",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "W, A, D′, F, G",
+      "definition": "On the cycle of inverse unit exponents modulo 2B choose one t=1 exponent above each occupied class modulo B. W is the antipodal difference of this indicator times the alternating sign. Apply the same operation to the inverse lists at t=2,4 with weights 1/2,1/4.",
+      "invariants": [
+        "The three projected shell differences give the matrix in Step 15. Its determinant modulo 1-X is minus the cube of the signed sum of shifts by the logs of 5 and 7.",
+        "Integer values and summation by parts turn the third difference bound into a first difference bound along log(5/7).",
+        "Any path to the antipode must pay at least twice the occupied count in total variation."
+      ],
+      "source": "Wave 75B blueprint.md Steps 14–16."
+    },
+    {
+      "id": "OBJ_W75B_TWO_GRIDS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "E, E_1, E_2",
+      "definition": "On the common dyadic grid with multiples of P omitted, compare multiplicity excess on the entire grid with excess within the t=1 and t=2 unions separately.",
+      "invariants": [
+        "The two internal excesses and the deeper mass on the combined union are paid by total excess.",
+        "Farey gaps bound the exceptional ratios at t=8,16 on both grids, with the forbidden multiple h=P treated separately."
+      ],
+      "source": "Wave 75B blueprint.md Steps 10–13."
+    },
+    {
+      "id": "OBJ_W75C_WALK",
+      "kind": "proto_definition",
+      "symbol": "E(T), F, S",
+      "definition": "Scan the first-arrival partition up to T, replacing each oriented winner by its corresponding endpoint of the fixed core of length T(a-1). Join successive recorded positions even across uncovered gaps.",
+      "invariants": [
+        "Net signed crossing number equals one almost everywhere. Center transitions traverse the cores forwards.",
+        "Every switch crosses forwards inside the larger core. Backward facing jumps pay for both these crossings and core excess."
+      ],
+      "status": "audited",
+      "source": "Wave 75C blueprint.md Steps 2–7."
+    },
+    {
+      "id": "OBJ_W75C_PRICES",
+      "kind": "proto_definition",
+      "symbol": "psi, Z, L",
+      "definition": "Price signed full contact volume jointly with the projected walk excess at stop 5/12. Use the recovery time function psi(t)=t+(5/12-t)_+/40 and affine endpoint prices indexed by gcd with thirty.",
+      "invariants": [
+        "Each face has three affine reward bounds combined by a maximum. Only the ordinary branch can be positive.",
+        "Every selected shell forces its divisors among 1,2,3,5. Free positive sums at small scale are bounded by interval discrepancies of the eight classes."
+      ],
+      "status": "audited",
+      "source": "Wave 75C blueprint.md Steps 8–14."
+    },
+    {
+      "id": "OBJ_W75D_CLASSES",
+      "kind": "proto_definition",
+      "symbol": "C(n) ⊆ ℤ/5ℤ",
+      "definition": "For eight slopes v nonzero modulo 25 with at least four units modulo five, arbitrary phases X and at most one moving bit h, take the classes modulo five of digits i modulo 125 with ‖nX+(1−n)h/2+iv/125‖≥23/250 simultaneously on all rows.",
+      "invariants": [
+        "Translation of X by jv/25 preserves C(n). Common scaling by a unit modulo 125 permutes classes fixing zero.",
+        "For some n through seven without a mover or eight with one, C(n) contains zero or at least two classes, or with a mover C(1) is nonempty."
+      ],
+      "status": "audited",
+      "source": "Wave 75D blueprint.md Steps 2–10."
+    },
+    {
+      "id": "OBJ_W75D_MERGE",
+      "kind": "proto_definition",
+      "symbol": "S_N and min_{x∈S_N} ‖Ax‖",
+      "definition": "For N=7 or 8 use S_N={x mod one : ‖nx‖≥1/11 for all 1≤n≤N}. For D,H positive write D/H=A/B in lowest terms.",
+      "invariants": [
+        "Among y with Hy in S_N, the minimum of ‖Dy‖ equals min_{x∈S_N} ‖Ax‖ divided by B.",
+        "For a same-bit pair with signed difference D divisible by 125, a distance at most 6/(2750N) ensures that a midpoint mark at clearance 23/250 guarantees clearance at least 1/11 for each original row at the selected multiplier up to N."
+      ],
+      "status": "audited",
+      "source": "Wave 75D blueprint.md Steps 13–14."
+    },
+    {
+      "id": "OBJ_W75E_ORDER_CHARGES",
+      "kind": "proto_definition",
+      "symbol": "P_D(g), Q_C, w_q(v)",
+      "definition": "Reduce v/g=a/b and put P_D(g)={v∈V:b≤D,a≤Dn}. At C≥2 use d from THM_W68E_THICK_ESCAPE and let Q_C consist of 2n<q<(2+d²/2)n with 1−φ(q)/q<d² and all prime factors >C. In the designated case use C=D lcm([D]). Test that at most cn originally covered speeds are in P_B(g) minus P_D(g), and at least λn orders in Q_C divide no a of the covered P_D(g). In the small-tail case reduce v/h=a/b at the chosen h. Give charge w_q(v)=0 unless q|a and a<n², then 1 for v∈h[Cn] or min(1/b,n/a) otherwise.",
+      "invariants": [
+        "Under strict failure with small tail every order requires positive total charge bounded below uniformly in n. Each speed pays ≤C overall.",
+        "At step numerator A, split j=gcd(q,A) at √A. After capping per order at one, the total charge on this numerator is O_C(nτ(A)/√A), even with unrestricted step denominators.",
+        "Fixed apertures always have M-grid residual O_D(n/log(2M)). The two bands distinguish this residual from incidence on Q_C."
+      ],
+      "status": "audited",
+      "source": "Wave 75E blueprint.md Steps 1–14"
+    },
+    {
+      "id": "OBJ_W75E_PAIRED_ROWS",
+      "kind": "proto_definition",
+      "symbol": "e, u, z, A, B",
+      "definition": "At G=12 pair each nonfree hole q>5n/9 to the inserted index 2q. Let e count such pairs, u and z be limits of o/r and e/r and ρ the limit of r/n. For prime marks in [2,3] and [5,23] let g and X be the respective products of p/(p−1). Put A=ρ(1−u−z·1_{2|q})gX and B=ρuX.",
+      "invariants": [
+        "Even holes cannot be hit by paired insertions at the displaced rows. Nonfree holes above 5n/9 have density ρz.",
+        "At y=q/n≤1/10 integrate x from 1/2 to 1−y. Folding the signs bounds off-grid cost by 54y units. Else use x=1/2 with the restricted inverse classes above 1/2, except at free holes above 5/9 where x=0.",
+        "The upper bound for hole density divided by ρ is nondecreasing in ρ for fixed u,z."
+      ],
+      "status": "audited",
+      "source": "Wave 75E blueprint.md Steps 15–22"
     }
   ],
   "counterexamples": [
@@ -9470,7 +9606,7 @@
       "properties": [
         "The first two pass the full family of linear incidence tests at costs 13/8 and 8/5.",
         "The last maximizes the Step 21 incidence at ratio two for divisor sets of harmonic sum at most ten.",
-        "THM_W74C_NEIGHBORS excludes stationary lifts of the first two projected tables. A stationary lift of the third, ratio-two maximizing table remains open."
+        "THM_W74C_NEIGHBORS excludes stationary lifts of the first two projected tables. THM_W75C_WALK excludes a stationary lift of the third, ratio-two maximizing table."
       ]
     },
     {
@@ -9526,6 +9662,53 @@
         "The pairs (r,o) are (27,7) and (275,71). No free order exists and Q is the only admissible order. The omitted scores at 86 and 886 exceed the old even bounds.",
         "Direct clearance holds at 150059/8200000 and 15000579/8420000000 respectively.",
         "Asymptotically r/n tends to (9/44)(50/37), o/r tends to 13/50 and the skipped order violates the former even score comparison."
+      ]
+    },
+    {
+      "id": "EX_W75A_DISCOUNT",
+      "kind": "finite_tuple",
+      "definition": "At (3,13) take entries (24, 36, 24, 36, 24, 36, 24, 24, 24, 36, 24, 24, 24, 24, 16, 24, 12, 24, 16, 32, 12, 36, 24, 36, 24, 48, 12, 12, 12, 16, 12, 12, 24, 12, 12, 23, 12, 12)/72 in increasing speed order.",
+      "properties": [
+        "This P₁ point has mass 859/72 below 215/18.",
+        "It preserves x₁₃+x₂₆=1."
+      ]
+    },
+    {
+      "id": "EX_W75A_WALLS",
+      "kind": "finite_family",
+      "definition": "At (4,11) use the 29,27,32 scaled P₀ covers in WALLS on zero sets {21,41,43}, {23,43}, {40,35,37,41,43} respectively.",
+      "properties": [
+        "Each coordinate lies in [0,1].",
+        "For every pair outside each zero set some cover on that face costs at most eight off the pair."
+      ]
+    },
+    {
+      "id": "EX_W75B_ENDPOINTS",
+      "kind": "finite_family",
+      "definition": "For N=42,63 use the least positive odd representatives of 3^(-j) modulo 128, taking respectively the even j in [0,16] and odd j in [17,31] together, or all j in [0,31]. Fill to N-1 speeds by the initial positive odd multiples of 32.",
+      "properties": [
+        "Both lists cover the two directed shells at denominators 64 and 128.",
+        "They attain their respective minimum outsider counts 17 and 32.",
+        "Both have positive strict-clearance measure in the continuous problem."
+      ]
+    },
+    {
+      "id": "EX_W75E_BANDS",
+      "kind": "family",
+      "definition": "Take the integers in (2n,9n/4) or (5n/2,11n/4), optionally retaining only those divisible by a prime in (R,√n] with R tending to infinity sufficiently slowly. Fill by initial indices to n−1 speeds.",
+      "properties": [
+        "The inner full band blocks every order q in it throughout |x|≤1/3 at ℓ/q+x/n². The outer band misses every Step 4 order in the divisor test.",
+        "Both bands have fixed-M minimum uncovered fraction asymptotic to the product of 1−1/p on the first M primes, even after the optional thinning. This fraction refers to the band alone.",
+        "The filled sets clear at 1/n. At n=32 both full versions have L=1/25 at 1/25. The inner version with R=3 has L=1/30 at 1/30."
+      ]
+    },
+    {
+      "id": "EX_W75E_ZERO_COUNT",
+      "kind": "finite_family",
+      "definition": "At (n,r,o)=(238,17,6),(128,8,4),(200,8,8) delete from 12[n−1] the first r−o indices above 2n/3 and first o above 3n/10. Insert twice the former indices on step 12 and the first o odd speeds.",
+      "properties": [
+        "Each hole q has index 2q present and φ(12q)>22o. No order is free and no hole counts under Wave 74E.",
+        "The minimum distance at 13/(12n) is 1/n for each example."
       ]
     }
   ]

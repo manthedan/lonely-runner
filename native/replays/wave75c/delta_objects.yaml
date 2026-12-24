@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W75C_WALK",
+      "kind": "proto_definition",
+      "symbol": "E(T), F, S",
+      "definition": "Scan the first-arrival partition up to T, replacing each oriented winner by its corresponding endpoint of the fixed core of length T(a-1). Join successive recorded positions even across uncovered gaps.",
+      "invariants": [
+        "Net signed crossing number equals one almost everywhere. Center transitions traverse the cores forwards.",
+        "Every switch crosses forwards inside the larger core. Backward facing jumps pay for both these crossings and core excess."
+      ],
+      "status": "audited",
+      "source": "Wave 75C blueprint.md Steps 2–7."
+    },
+    {
+      "id": "OBJ_W75C_PRICES",
+      "kind": "proto_definition",
+      "symbol": "psi, Z, L",
+      "definition": "Price signed full contact volume jointly with the projected walk excess at stop 5/12. Use the recovery time function psi(t)=t+(5/12-t)_+/40 and affine endpoint prices indexed by gcd with thirty.",
+      "invariants": [
+        "Each face has three affine reward bounds combined by a maximum. Only the ordinary branch can be positive.",
+        "Every selected shell forces its divisors among 1,2,3,5. Free positive sums at small scale are bounded by interval discrepancies of the eight classes."
+      ],
+      "status": "audited",
+      "source": "Wave 75C blueprint.md Steps 8–14."
+    }
+  ],
+  "counterexamples": []
+}

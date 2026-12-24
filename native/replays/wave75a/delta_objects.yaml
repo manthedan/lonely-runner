@@ -1,0 +1,61 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W75A_SUPPORT",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "Z",
+      "definition": "At (4,11) with P₂ mass ≤10, let Z be a set of proposed zero coordinates. Adjoin j when a finite P₁ subsystem on the face has minimum M−xⱼ>9. Start with a singleton and stop at an erased row or an already certified positive speed.",
+      "invariants": [
+        "The paths certify 27 mandatory speeds.",
+        "Joint pricing excludes roots 21,23,40 where successive single-mask deletions stall."
+      ],
+      "source": "Wave 75A blueprint.md Steps 2–4."
+    },
+    {
+      "id": "OBJ_W75A_TIES",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "r,t",
+      "definition": "At (3,13) take W=2y+z+e₁₅ from Step 5. For projected capacity c and cut RHS k set r=c₃₆ and t=W·c−18k.",
+      "invariants": [
+        "A minimal violation at (4W−e₃₆)/72 requires t≤0.",
+        "If neither strict auxiliary budget holds then c₁₅=0, c₁₉+c₃₀=c₂₀ and r>0."
+      ],
+      "source": "Wave 75A blueprint.md Steps 5–9."
+    },
+    {
+      "id": "OBJ_W75A_CONTACTS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "B,F",
+      "definition": "Use the PRICES lists of Wave 75A with unit orbits and labels of Step 10. Let B be the odd 12-bin-per-N price repeated on 24 bins per N, or the even price, before grid replacements. At odd N let F lower the odd numerators in (bin,representative)=(11,0),(11,6),(11,18),(66,5),(67,5) by 78,52,182,121,121 respectively. A contact pays exactly one using F at a single slot and B at every other slot.",
+      "invariants": [
+        "Every one of 1152 fine bin-orbit cells admits a contact.",
+        "For odd N with φ(N)/N bounded below positively, impose the cap on individual bin and label means of min(xᵥ,1) of B+o(1), and require Δ=o(N) as defined in Step 13 at the stated resolution. Then F is the sharp fine lower envelope up to o(1).",
+        "Without a cap the triangle of Step 16 forces linear positive signed interval excess over B in P₁."
+      ],
+      "source": "Wave 75A blueprint.md Steps 10–16."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W75A_DISCOUNT",
+      "kind": "finite_tuple",
+      "definition": "At (3,13) take entries (24, 36, 24, 36, 24, 36, 24, 24, 24, 36, 24, 24, 24, 24, 16, 24, 12, 24, 16, 32, 12, 36, 24, 36, 24, 48, 12, 12, 12, 16, 12, 12, 24, 12, 12, 23, 12, 12)/72 in increasing speed order.",
+      "properties": [
+        "This P₁ point has mass 859/72 below 215/18.",
+        "It preserves x₁₃+x₂₆=1."
+      ]
+    },
+    {
+      "id": "EX_W75A_WALLS",
+      "kind": "finite_family",
+      "definition": "At (4,11) use the 29,27,32 scaled P₀ covers in WALLS on zero sets {21,41,43}, {23,43}, {40,35,37,41,43} respectively.",
+      "properties": [
+        "Each coordinate lies in [0,1].",
+        "For every pair outside each zero set some cover on that face costs at most eight off the pair."
+      ]
+    }
+  ]
+}

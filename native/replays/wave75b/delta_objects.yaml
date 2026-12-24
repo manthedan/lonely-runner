@@ -1,0 +1,41 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W75B_SIGNED_ELIMINATION",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "W, A, D′, F, G",
+      "definition": "On the cycle of inverse unit exponents modulo 2B choose one t=1 exponent above each occupied class modulo B. W is the antipodal difference of this indicator times the alternating sign. Apply the same operation to the inverse lists at t=2,4 with weights 1/2,1/4.",
+      "invariants": [
+        "The three projected shell differences give the matrix in Step 15. Its determinant modulo 1-X is minus the cube of the signed sum of shifts by the logs of 5 and 7.",
+        "Integer values and summation by parts turn the third difference bound into a first difference bound along log(5/7).",
+        "Any path to the antipode must pay at least twice the occupied count in total variation."
+      ],
+      "source": "Wave 75B blueprint.md Steps 14–16."
+    },
+    {
+      "id": "OBJ_W75B_TWO_GRIDS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "E, E_1, E_2",
+      "definition": "On the common dyadic grid with multiples of P omitted, compare multiplicity excess on the entire grid with excess within the t=1 and t=2 unions separately.",
+      "invariants": [
+        "The two internal excesses and the deeper mass on the combined union are paid by total excess.",
+        "Farey gaps bound the exceptional ratios at t=8,16 on both grids, with the forbidden multiple h=P treated separately."
+      ],
+      "source": "Wave 75B blueprint.md Steps 10–13."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W75B_ENDPOINTS",
+      "kind": "finite_family",
+      "definition": "For N=42,63 use the least positive odd representatives of 3^(-j) modulo 128, taking respectively the even j in [0,16] and odd j in [17,31] together, or all j in [0,31]. Fill to N-1 speeds by the initial positive odd multiples of 32.",
+      "properties": [
+        "Both lists cover the two directed shells at denominators 64 and 128.",
+        "They attain their respective minimum outsider counts 17 and 32.",
+        "Both have positive strict-clearance measure in the continuous problem."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "wave_id": "wave75c",
+  "base_commit": "6e1da0ff006740c000edf020ef10da8e138ad23c",
+  "claim_ids": [
+    "THM_W75C_WALK",
+    "OPEN_W75C_WALK"
+  ],
+  "object_ids": [
+    "OBJ_W75C_WALK",
+    "OBJ_W75C_PRICES"
+  ],
+  "audits": {
+    "THM_W75C_WALK": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-75c-sol-v1",
+      "verdict": "ACCEPT",
+      "revisions_applied": false
+    }
+  },
+  "files": {
+    "blueprint.md": "b35445005eacccea9594aafc50a96d5d309ec1f63e1bdf2b6192c6201991bf98",
+    "delta_claims.jsonl": "c0efc89418da7a5aa2195377481fdaac373cb1552c8cc02e28b893a93b06b71d",
+    "delta_objects.yaml": "db0e5532378c15e2ce408143edb294101e270460a66399498a87daf4dbf3e894",
+    "summary.md": "2ea4731befce2fe201fc5c98fa3be2810752c7db6acd7832bf0195f85246eee6",
+    "verify.py": "f8403e66b05ba88bf5ea4f2dde0d85d1973b26c48849bdb42c4b87f89b57550a",
+    "manifest.sha256": "fdf5c592033e8e2d3ecfa9d54a561c1434f05e50551295c6e8f7a2af1e4c5700"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W75E_ORDER_CHARGES",
+      "kind": "proto_definition",
+      "symbol": "P_D(g), Q_C, w_q(v)",
+      "definition": "Reduce v/g=a/b and put P_D(g)={v∈V:b≤D,a≤Dn}. At C≥2 use d from THM_W68E_THICK_ESCAPE and let Q_C consist of 2n<q<(2+d²/2)n with 1−φ(q)/q<d² and all prime factors >C. In the designated case use C=D lcm([D]). Test that at most cn originally covered speeds are in P_B(g) minus P_D(g), and at least λn orders in Q_C divide no a of the covered P_D(g). In the small-tail case reduce v/h=a/b at the chosen h. Give charge w_q(v)=0 unless q|a and a<n², then 1 for v∈h[Cn] or min(1/b,n/a) otherwise.",
+      "invariants": [
+        "Under strict failure with small tail every order requires positive total charge bounded below uniformly in n. Each speed pays ≤C overall.",
+        "At step numerator A, split j=gcd(q,A) at √A. After capping per order at one, the total charge on this numerator is O_C(nτ(A)/√A), even with unrestricted step denominators.",
+        "Fixed apertures always have M-grid residual O_D(n/log(2M)). The two bands distinguish this residual from incidence on Q_C."
+      ],
+      "status": "audited",
+      "source": "Wave 75E blueprint.md Steps 1–14"
+    },
+    {
+      "id": "OBJ_W75E_PAIRED_ROWS",
+      "kind": "proto_definition",
+      "symbol": "e, u, z, A, B",
+      "definition": "At G=12 pair each nonfree hole q>5n/9 to the inserted index 2q. Let e count such pairs, u and z be limits of o/r and e/r and ρ the limit of r/n. For prime marks in [2,3] and [5,23] let g and X be the respective products of p/(p−1). Put A=ρ(1−u−z·1_{2|q})gX and B=ρuX.",
+      "invariants": [
+        "Even holes cannot be hit by paired insertions at the displaced rows. Nonfree holes above 5n/9 have density ρz.",
+        "At y=q/n≤1/10 integrate x from 1/2 to 1−y. Folding the signs bounds off-grid cost by 54y units. Else use x=1/2 with the restricted inverse classes above 1/2, except at free holes above 5/9 where x=0.",
+        "The upper bound for hole density divided by ρ is nondecreasing in ρ for fixed u,z."
+      ],
+      "status": "audited",
+      "source": "Wave 75E blueprint.md Steps 15–22"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W75E_BANDS",
+      "kind": "family",
+      "definition": "Take the integers in (2n,9n/4) or (5n/2,11n/4), optionally retaining only those divisible by a prime in (R,√n] with R tending to infinity sufficiently slowly. Fill by initial indices to n−1 speeds.",
+      "properties": [
+        "The inner full band blocks every order q in it throughout |x|≤1/3 at ℓ/q+x/n². The outer band misses every Step 4 order in the divisor test.",
+        "Both bands have fixed-M minimum uncovered fraction asymptotic to the product of 1−1/p on the first M primes, even after the optional thinning. This fraction refers to the band alone.",
+        "The filled sets clear at 1/n. At n=32 both full versions have L=1/25 at 1/25. The inner version with R=3 has L=1/30 at 1/30."
+      ]
+    },
+    {
+      "id": "EX_W75E_ZERO_COUNT",
+      "kind": "finite_family",
+      "definition": "At (n,r,o)=(238,17,6),(128,8,4),(200,8,8) delete from 12[n−1] the first r−o indices above 2n/3 and first o above 3n/10. Insert twice the former indices on step 12 and the first o odd speeds.",
+      "properties": [
+        "Each hole q has index 2q present and φ(12q)>22o. No order is free and no hole counts under Wave 74E.",
+        "The minimum distance at 13/(12n) is 1/n for each example."
+      ]
+    }
+  ]
+}

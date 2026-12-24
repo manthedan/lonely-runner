@@ -28,8 +28,9 @@ def render(claims):
 
     section("Flagship questions", [c for c in cards if c.get("open_tier") == "flagship"])
     for status in ("LEAN_VERIFIED", "DOUBLE_AUDITED", "AUDITED", "LITERATURE"):
+        limit = 12 if status == "AUDITED" else 3
         section(status, [c for c in cards if c["status"] == status
-                         and c.get("lifecycle", "active") == "active"][:3])
+                         and c.get("lifecycle", "active") == "active"][:limit])
     queue = [c for c in cards if c["status"] == "PROVED_UNAUDITED"]
     active = [c for c in queue if c.get("lifecycle", "active") == "active"]
     pending = [c for c in active if c.get("novelty") != "literature"]

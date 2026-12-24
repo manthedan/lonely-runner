@@ -5519,6 +5519,150 @@
       ],
       "source": "Wave 66F blueprint.md Steps 13–14.",
       "status": "audited"
+    },
+    {
+      "id": "OBJ_W67A_AFFINE_MENU",
+      "kind": "proto_definition",
+      "symbol": "G(V)",
+      "definition": "N=|V|+1. Fix an integer D>=1 and finitely many triples 0<=a_i<b_i, h_i mod D, at least one. T_i(N) consists of integer labels in (a_i N,b_i N] congruent to h_i mod D. Each may be modified by O(1) insertions or deletions of positive O(N) labels fixed before taking dilates. G(V) counts the fewest grids s T_i(N), s>0 real, covering V.",
+      "invariants": [
+        "Dilation of the target set preserves the count at fixed N.",
+        "A bounded number of label changes per template costs at most a bounded factor in either direction for large N, by singleton repairs."
+      ],
+      "status": "audited",
+      "source": "Wave 67A blueprint.md Steps 1, 3, 6"
+    },
+    {
+      "id": "OBJ_W67A_MULTIPLIER_TEST",
+      "kind": "proto_definition",
+      "symbol": "S_u",
+      "definition": "For each unit u mod D take the union of (a_i/m,b_i/m] over positive integers m with m u congruent to h_i mod D and m<=(D+1) max_i b_i. The menu passes if every S_u covers (1/(D+1),1].",
+      "invariants": [
+        "Passing is equivalent to coverage of (0,1] for each unit when m is unbounded.",
+        "In the failure case a whole open interval in one unit class contains no represented scales."
+      ],
+      "status": "audited",
+      "source": "Wave 67A blueprint.md Steps 2-3"
+    },
+    {
+      "id": "OBJ_W67A_WINDOW_RADIUS",
+      "kind": "proto_definition",
+      "symbol": "R_Q(V)",
+      "definition": "Infimum of |x| over real shifts x, integer numerators ell and 1<=q<=Q such that all speeds clear strictly above 1/N at ell/q+x. Use infinity if the set is empty. The weak version uses clearance at least 1/N.",
+      "invariants": [
+        "Restricting to reduced fractions leaves both infima unchanged.",
+        "If each q<=Q divides some v<=Q in V then both infima are at least 1/(NQ)."
+      ],
+      "status": "audited",
+      "source": "Wave 67A blueprint.md Steps 9-11"
+    },
+    {
+      "id": "OBJ_W67B_FAREY_SHAPES",
+      "kind": "proto_definition",
+      "symbol": "D,E,X,Y and ij",
+      "definition": "For C=3 take the first hit d and the first hit e with opposite error after reflection. D=d/N, E=e/N, X,Y are N times their absolute errors. Code ij denotes id+je. Suppress 10 and 01 in Step 7.",
+      "invariants": [
+        "EX+DY=1, X+Y≥1 and gcd(d,e)=1. Test iD+jE<3 and |iX−jY|<1 on the 23 nonzero pairs 0≤i≤5, 0≤j≤3.",
+        "Twenty-one shapes survive the universal exclusions. Together with rays of lengths two to five and proper-superset removal these generate the exact clutter. The 25 Farey types form an exhaustive, potentially overlapping generator. At N=2, {1,2,3,5} admits both 20 30 at 1/8 and 11 12 at 3/8."
+      ],
+      "status": "audited",
+      "source": "Wave 67B blueprint.md Steps 1–7."
+    },
+    {
+      "id": "OBJ_W67B_PITCH_TWO",
+      "kind": "proto_definition",
+      "symbol": "P₂, S, I",
+      "definition": "Nonnegative x satisfying every valid nonnegative covering inequality of pitch at most two, meaning any two positive coefficients sum to at least the RHS. For a nonempty row family F put S=∪F and I=∩F. Intersection-irredundant means deleting any member enlarges I.",
+      "invariants": [
+        "Rows and x(S)+x(I)≥2 suffice. The latter are rank-one cuts for families of size ≥2.",
+        "At C=3,N=13 a positive dual supported on nine rows and 28 three-row families certifies the exact optimum."
+      ],
+      "status": "audited",
+      "source": "Wave 67B blueprint.md Steps 8–15."
+    },
+    {
+      "id": "OBJ_W67B_SUPPORTS",
+      "kind": "proto_definition",
+      "symbol": "τ(A)",
+      "definition": "Minimum transversal size for clutter rows wholly contained in A. At C=3,N=13 the three smallest supports with τ(A)=13 have complements {15,30,32,35}, {15,30,35,38} and {15,32,33,35}.",
+      "invariants": [
+        "Deletion counts retaining 13 at sizes 1..5 are 17,90,108,3,0.",
+        "On the first support the critical family in verify.py has counts 1,6,29,36 at row sizes 2,3,4,5."
+      ],
+      "status": "audited",
+      "source": "Wave 67B blueprint.md Step 16."
+    },
+    {
+      "id": "OBJ_W67C_BAND_GRID",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "B, q_v, m_w, nu_{p,R,B}",
+      "definition": "For prime p, R=max_v nu_p(v), integer 0<=w<=R and B=p^s with s>=1, take t=a/(p^R B) uniformly over residues a modulo p^R B with B not dividing a. Set q_v=p^(R-nu_p(v)), m_w=#{v:q_v>p^w}. Shell j consists of the points with reduced denominator p^(R+j).",
+      "invariants": [
+        "At threshold 1/N with p^w B<N, all speeds of depth at most w are safe. The exact closed failure probability is 2(floor(B q_v/N)-floor(q_v/N))/((B-1)q_v).",
+        "For p=2, B=2^S, N=2B, R>=S>=2 the law minimizes worst single lower speed failure over all laws on the same support."
+      ],
+      "source": "Wave 67C blueprint.md Steps 2–7."
+    },
+    {
+      "id": "OBJ_W67C_PERIODIC_LIFT",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "H, a_j, b_i, A, B_dem, K_ij, P_ij",
+      "definition": "For Lambda=ker_Z(V), Sigma the coordinate sum, let H=2 Lambda or H=2 Lambda intersect ker(Sigma mod 4). In H coordinates write a_j and b_i for the even and odd block sequences of Bochner weights from tents (r-||x||)_+/r^2 with r=1/2-delta. Write A and B_dem for block masses. A signed periodic lift is a matrix of real l^1(H) convolution kernels K_ij with balanced block totals P_ij=sum K_ij (every row and column sums to one), such that sum_j K_ij*a_j >= b_i pointwise.",
+      "invariants": [
+        "For mixed parity and r>1/4, the zero block a_0 has an l^1 convolution inverse. A prescribed balanced real P lifts iff PA>=B_dem.",
+        "A lift with nonnegative block totals exists iff every decreasing prefix mass of A dominates that of B_dem. Individual coefficients of the lift may have either sign."
+      ],
+      "source": "Wave 67C blueprint.md Steps 8–14."
+    },
+    {
+      "id": "OBJ_W67D_WINDOW",
+      "kind": "proto_definition",
+      "symbol": "F_q(I)",
+      "definition": "For n=k+1, delta=1/n, 2<=q<n/2, V_q the speeds divisible by q and G the offsets u with ||vu||>=delta for all v in V_q, average E_q over I intersect G when this has positive measure. E_q is the mean over units a mod q of the count of v outside V_q with ||v(a/q+u)||<delta.",
+      "invariants": [
+        "The prefix infimum is attained at a positive-mass event endpoint through one period when G has positive measure.",
+        "For |I|<=1/q the strict good measure is at least phi(q) times the protected mass times (1-F_q(I))."
+      ],
+      "status": "audited",
+      "source": "Wave 67D blueprint.md Steps 1–2 and 9."
+    },
+    {
+      "id": "OBJ_W67D_RESIDUE_GAP",
+      "kind": "proto_definition",
+      "symbol": "I(D,M,X,Y), R",
+      "definition": "In the setting of OBJ_W67D_WINDOW, V=A disjoint union B disjoint union Z. For positive integers D,R with qR dividing D, M>0 and 0<X<Y set I={(1+x/M)/D : X<=x<=Y}, eta=|I|<=1/q, w=D/n. Require v max I<1/q-delta for base v not divisible by q, and v>w, v max I<1-delta for base v divisible by q. For each b in B require that no integer j in [Xb/M-w,Yb/M+w] has gcd(j,R)=gcd(b,R).",
+      "invariants": [
+        "Every unit translate clears A and B strictly on all of I.",
+        "If Z is empty the whole window is strictly protected with E_q identically zero."
+      ],
+      "status": "audited",
+      "source": "Wave 67D blueprint.md Steps 10–13."
+    },
+    {
+      "id": "OBJ_W67E_HARD_HOLES",
+      "kind": "proto_definition",
+      "symbol": "h, δ",
+      "definition": "For n=k+1 and V of size k compare with g[1,k]. A hole q has gq absent. If n−q<2^(-16)n and some insertion bgq has b≥2 and b(n−q)<n, set aside one such insertion. Call all other holes hard. Let h count hard holes and δ be the maximum φ(q)/q on them when nonempty.",
+      "invariants": [
+        "A set-aside insertion determines its unique hole by the interval containing bq between successive multiples of n.",
+        "At a hard hole with n−q<n/50 and n−q≥2^(-16)n, inverse residues i coprime to 210q in [n−q,2(n−q)) exclude every set-aside partner at x=1/2 under the height and scale hypotheses."
+      ],
+      "status": "audited",
+      "source": "Wave 67E blueprint.md Steps 1–9."
+    },
+    {
+      "id": "OBJ_W67E_SHORT_RETURN",
+      "kind": "proto_definition",
+      "symbol": "z(j,D)",
+      "definition": "The centered representative of jW/D modulo one in every coordinate. At eight call a return short if its sup norm is below 1/72.",
+      "invariants": [
+        "At eight with at most one half start, two independent short returns suffice for strict grid passage if one is nonzero in every stationary coordinate.",
+        "At a finite maximal stationary valuation A, every depth from A+50 on provides a short return with this nonvanishing property."
+      ],
+      "status": "audited",
+      "source": "Wave 67E blueprint.md Steps 14–19."
     }
   ],
   "counterexamples": [
@@ -8168,6 +8312,97 @@
         "34848 distinct sets. First occurrences comprise 26296 packet, 2976 mixed, 2790 scale and 2786 divisor sets.",
         "Every candidate has a checked time with clearance at least 1/k.",
         "2[1,199] union {3969} has L=1/200 at 1/400. It minimizes both kL and (k+1)L in this sweep."
+      ]
+    },
+    {
+      "id": "EX_W67A_THRESHOLDS",
+      "kind": "family",
+      "definition": "Wave 67A blueprint.md Steps 6-8. Take V=[N-1] and integer intervals (aN,(a+c)N] at (a,c)=(0,1),(1/2,1/2),(3/2,3/4).",
+      "properties": [
+        "L(V)=1/N. Each of the three templates covers V in O(log N) positive real dilates.",
+        "Any fixed positive reduction of c keeping c positive produces a missing interval of scales.",
+        "Unrestricted translations cover V in ceil((N-1)/M) grids of M terms for every integer M>=1."
+      ]
+    },
+    {
+      "id": "EX_W67A_EVEN_TAIL",
+      "kind": "family",
+      "definition": "Wave 67A blueprint.md Steps 9-12. Fix odd d>=101, even r>=2, e in {0,1}. Q=dr+1, N=Q+e, V={r+1,...,Q} union {Q+2i-1 : 1<=i<=r+e-1}. Prime examples include d=101, r=6, Q=607.",
+      "properties": [
+        "The primitive (N-1)-set lies in [N] union 2[N] and omits at least r labels of g[N-1] for every positive integer g. Only g=1 can supply a majority above 51N/100.",
+        "The weak and strict radii are 1/(NQ). At d/Q+1/(NQ) only Q touches the threshold. All speeds clear strictly just to the right."
+      ]
+    },
+    {
+      "id": "EX_W67B_SIX",
+      "kind": "finite_family",
+      "definition": "Wave 67B blueprint.md Step 15. At C=3,N=13 take the six clutter rows contained in {4,8,11,12,15,19,23,30,34,35,38}, indices 4,84,85,143,146,170 in zero-based size-lexicographic order.",
+      "properties": [
+        "Fractional optimum 11/5, integral optimum three. Each single-row deletion admits two hits.",
+        "Every pitch-two optimum assigns 289584/99904 to the support, violating its rank-one three-hit inequality."
+      ]
+    },
+    {
+      "id": "EX_W67C_BAND",
+      "kind": "finite_family",
+      "definition": "Wave 67C Step 7. For M=2^S>=8 take the first M-3 odds, the first M/2+2 odd multiples of M/2, the first M/2-1 odd multiples of M and M times the lcm of all odds below 2M.",
+      "properties": [
+        "At N=k+1=2M every Wave 66C top peak fails and the B=M first moment fails, while B=M/2 protects the two highest levels and leaves strict good probability at least 1/(M-2).",
+        "Difference gcd one, least missing even divisor 2M, both even-projected odd girths one, and at least M-5 independent affine second differences."
+      ]
+    },
+    {
+      "id": "EX_W67C_ONE_BIT",
+      "kind": "finite_family",
+      "definition": "Wave 67C Steps 13–14. Full tents on [5] at 99/600, [6] at 99/700, then {1,2,3,4,6,9}, {1,2,3,4,7,9}, {1,2,3,4,8,12}, {1,3,4,5,6,9}, {2,3,4,5,6,9} at 1/7.",
+      "properties": [
+        "Coarse parity block supply has a deficient descending prefix in cases 1,2,3,4,6 at lengths 4,6,4,4,5 respectively.",
+        "Refining by Sigma modulo four yields strict proper-prefix dominance even with Delta_h/n added to each odd demand in every case. All seven zero-phase gaps are positive."
+      ]
+    },
+    {
+      "id": "EX_W67D_PRIME_PREFIX",
+      "kind": "finite_set",
+      "definition": "Wave 67D blueprint.md Step 3. V={4,5,6,1877,1987,2153,2213,2311,2551,2719,2897,3187}.",
+      "properties": [
+        "Primitive size 12 with nine primes in [12^3,2*12^3] and clearance at least 1/4 at 1/12.",
+        "Every positive-mass prefix at every q from 2 through 6 has conditional cost strictly above one."
+      ]
+    },
+    {
+      "id": "EX_W67D_LINEAR_PREFIX",
+      "kind": "family",
+      "definition": "Wave 67D blueprint.md Steps 4–8. For prime n>=2^40 or n in {19,31,37}, take all integers from 2 through n.",
+      "properties": [
+        "Strict clearance at 1/(n+2) with k=n-1.",
+        "Simultaneous positive-mass prefix infimum strictly above one for all admissible q."
+      ]
+    },
+    {
+      "id": "EX_W67E_SIMULTANEOUS",
+      "kind": "finite_family",
+      "definition": "In 2[1,n−1] replace 2q by 4q for all q in H. Use (n,H)=(284,{280,282}) and (23174,{23166,23170,23172}). Wave 67E Steps 10–13.",
+      "properties": [
+        "The first example changes cores 1 and 47. The second changes 143, 331 and 1931.",
+        "Both attain nL=1. The height is less than 4n."
+      ]
+    },
+    {
+      "id": "EX_W67E_DELAY",
+      "kind": "family",
+      "definition": "A≥8 and M odd positive. Take 1,2,3 with mover 3 and stationary speeds 2^(A−3)M times 1,3,5,7,8. Wave 67E Step 20.",
+      "properties": [
+        "All denominators with odd part dividing M and valuation at most A+1 fail.",
+        "The first successful dyadic depth is A+2."
+      ]
+    },
+    {
+      "id": "EX_W67E_HALF_EQUALITY",
+      "kind": "finite_set",
+      "definition": "Speeds 1,2,3,4,5,7,8,9 with half start on 9 only. Wave 67E Step 19.",
+      "properties": [
+        "Clearance equals 1/9, attained at time 1/9.",
+        "No dyadic grid passes."
       ]
     }
   ]

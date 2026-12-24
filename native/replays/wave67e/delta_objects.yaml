@@ -1,0 +1,57 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W67E_HARD_HOLES",
+      "kind": "proto_definition",
+      "symbol": "h, δ",
+      "definition": "For n=k+1 and V of size k compare with g[1,k]. A hole q has gq absent. If n−q<2^(-16)n and some insertion bgq has b≥2 and b(n−q)<n, set aside one such insertion. Call all other holes hard. Let h count hard holes and δ be the maximum φ(q)/q on them when nonempty.",
+      "invariants": [
+        "A set-aside insertion determines its unique hole by the interval containing bq between successive multiples of n.",
+        "At a hard hole with n−q<n/50 and n−q≥2^(-16)n, inverse residues i coprime to 210q in [n−q,2(n−q)) exclude every set-aside partner at x=1/2 under the height and scale hypotheses."
+      ],
+      "status": "audited",
+      "source": "Wave 67E blueprint.md Steps 1–9."
+    },
+    {
+      "id": "OBJ_W67E_SHORT_RETURN",
+      "kind": "proto_definition",
+      "symbol": "z(j,D)",
+      "definition": "The centered representative of jW/D modulo one in every coordinate. At eight call a return short if its sup norm is below 1/72.",
+      "invariants": [
+        "At eight with at most one half start, two independent short returns suffice for strict grid passage if one is nonzero in every stationary coordinate.",
+        "At a finite maximal stationary valuation A, every depth from A+50 on provides a short return with this nonvanishing property."
+      ],
+      "status": "audited",
+      "source": "Wave 67E blueprint.md Steps 14–19."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W67E_SIMULTANEOUS",
+      "kind": "finite_family",
+      "definition": "In 2[1,n−1] replace 2q by 4q for all q in H. Use (n,H)=(284,{280,282}) and (23174,{23166,23170,23172}). Wave 67E Steps 10–13.",
+      "properties": [
+        "The first example changes cores 1 and 47. The second changes 143, 331 and 1931.",
+        "Both attain nL=1. The height is less than 4n."
+      ]
+    },
+    {
+      "id": "EX_W67E_DELAY",
+      "kind": "family",
+      "definition": "A≥8 and M odd positive. Take 1,2,3 with mover 3 and stationary speeds 2^(A−3)M times 1,3,5,7,8. Wave 67E Step 20.",
+      "properties": [
+        "All denominators with odd part dividing M and valuation at most A+1 fail.",
+        "The first successful dyadic depth is A+2."
+      ]
+    },
+    {
+      "id": "EX_W67E_HALF_EQUALITY",
+      "kind": "finite_set",
+      "definition": "Speeds 1,2,3,4,5,7,8,9 with half start on 9 only. Wave 67E Step 19.",
+      "properties": [
+        "Clearance equals 1/9, attained at time 1/9.",
+        "No dyadic grid passes."
+      ]
+    }
+  ]
+}

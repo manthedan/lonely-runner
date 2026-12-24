@@ -1,6 +1,6 @@
 # State of the Lonely Runner project
 
-*Draft, 23 December 2026, through Wave 66F. There are 1094 claim cards in `native/claims.jsonl`, 720 objects/counterexamples in `native/objects.yaml` and 185 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
+*Draft, 24 December 2026, through Wave 67E. There are 1112 claim cards in `native/claims.jsonl`, 742 objects/counterexamples in `native/objects.yaml` and 190 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
 
 **Bottom line.** The Lonely Runner Conjecture (LRC) is open and nothing here proves it. The strongest universal result is machine-checked: clearance $`>0.5275/k`$ for every speed set. No result has been reviewed by a human mathematician. AI systems produced the arguments, the audits and this summary. The cards are authoritative where this summary paraphrases.
 
@@ -20,20 +20,20 @@ LRC says $`L(V)\ge1/(k+1)`$, with equality at $`V=\{1,\dots,k\}`$. The trivial b
 |---|---|---:|
 | `LEAN_VERIFIED` | Lean 4 proof, no `sorry`, three standard axioms. Build evidence differs, see Section 8. | 10 |
 | `DOUBLE_AUDITED` | Promoted after a second AI review (definition below). **Not** human review. | 319 |
-| `AUDITED` | AI cross-audit, not promoted further. | 569 |
+| `AUDITED` | AI cross-audit, not promoted further. | 581 |
 | `LITERATURE` | Published peer-reviewed external theorem (`INPUT_SZEMEREDI`, `INPUT_FIVE_SPEEDS`). Proof not checked here. | 2 |
 | `PROVED_UNAUDITED` | Written proof, no cross-audit. | 15 |
 | `DRAFT_MAIN_REPO` | Older prose draft, never audited in this system. | 20 |
 | `DRAFT_REPLAYED` | Finite computations rerun, argument not audited. | 1 |
 
-The other cards are 68 open questions and 90 falsified claims.
+The other cards are 74 open questions and 90 falsified claims.
 
 **What `DOUBLE_AUDITED` records.** A card's audit record promoted it after a second AI review. In the companion bundles checked for this definition (Waves 53B, 55A, 55G, 59C, 59D, 59H, 61F), two AI reviewer runs accepted the result, usually from two different models, with amendments recorded there. Waves 59H and 61F say the original second-review text was not preserved. Two limits apply.
 
 - The tier is not a count of reviewers. Many Wave 61–64 results accepted by two cross-provider reviewers are recorded as `AUDITED` (for example `THM_W60C_EFFECTIVE_MARGIN` and `THM_W64A_UNRESTRICTED`).
 - On older cards the record is often not on the card: 241 of the 319 `source` fields do not mention an audit. Those histories were not re-verified for this document.
 
-**A tier is local.** Following `depends_on` transitively over all 1094 cards, **17 of 319** `DOUBLE_AUDITED` and **31 of 569** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=852`, `conditional=84`, `conditional_audited=48`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
+**A tier is local.** Following `depends_on` transitively over all 1112 cards, **17 of 319** `DOUBLE_AUDITED` and **31 of 581** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=864`, `conditional=84`, `conditional_audited=48`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
 
 **Calibration is limited.** The Wave 52 blind benchmark reports 6/6 planted errors found and 0/6 false alarms on 12 manuscripts (`gpt-6.3-astra` and `claude-opus-5-6`). The missed-error rate on new proofs is unknown.
 
@@ -167,6 +167,16 @@ The general LRC sprint adds 15 audited results with clean dependencies and five 
 - [66D](native/replays/wave66d/blueprint.md) proves strict LRC for $`k\ge4`$ speeds in $`\bigcup_{d\mid q}d[1,\lfloor(k+1)/4\rfloor]`$ when $`2\le q<(k+1)/2`$. A family with a tail of large primes defeats several bounds based on a single modulus.
 - [66E](native/replays/wave66e/blueprint.md) proves zero-phase LRC for eight speeds when none is divisible by 32 after gcd normalization. The same condition allows one arbitrary start. Further divisibility tests treat selected half starts for seven through ten speeds.
 - [66F](native/replays/wave66f/blueprint.md) proves LRC for $`k\ge15`$ and height at most $`20k`$ when all edits to $`g[1,N]`$ ($`N\ge k`$, $`g\in\{2,4,6,12\}`$) share one core after removing factors of 2, 3, 5 and 7. Edits across cores remain open.
+
+### Wave 67A–67E
+
+GPT-6.2-sol reviewed all five bundles, including a second pass on 67E. The graph adds 12 audited results with unconditional dependencies and six open questions. General LRC remains open.
+
+- [67A](native/replays/wave67a/blueprint.md) gives a finite test for fixed families of affine grids with residue restrictions. A gap forces $`\Omega(N/\log N)`$ grids when $`L(V)\le1/N`$. Otherwise polylogarithmically many grids cover the consecutive set.
+- [67B](native/replays/wave67b/blueprint.md) generates minimal blockers at $`C=3`$ from 25 potentially overlapping Farey types. At $`N=13`$, the pitch-two bound rounds up to 11 against an integral minimum of 13. A six-row cut excludes every pitch-two optimum.
+- [67C](native/replays/wave67c/blueprint.md) proves strict LRC for $`k\ge4`$ when more than half the speeds have maximal 2-adic valuation. Exactly half suffices when $`k`$ is a power of two.
+- [67D](native/replays/wave67d/blueprint.md) exhibits strict clearance where every admissible prefix average exceeds one. Translated windows certify clearance for selected cubic-height families even when every denominator through $`k+1`$ divides a speed.
+- [67E](native/replays/wave67e/blueprint.md) shows that failure at $`k\ge15`$ and height at most $`20k`$ requires linearly many distinct hole cores in each Wave 66F seed. It also characterizes equality for simultaneous top-interval replacements and reduces eight speeds with one half start and seven with two to finite cases.
 
 ## 8. All ten Lean-verified claims
 

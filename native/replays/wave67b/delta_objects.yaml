@@ -1,0 +1,51 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W67B_FAREY_SHAPES",
+      "kind": "proto_definition",
+      "symbol": "D,E,X,Y and ij",
+      "definition": "For C=3 take the first hit d and the first hit e with opposite error after reflection. D=d/N, E=e/N, X,Y are N times their absolute errors. Code ij denotes id+je. Suppress 10 and 01 in Step 7.",
+      "invariants": [
+        "EX+DY=1, X+Y≥1 and gcd(d,e)=1. Test iD+jE<3 and |iX−jY|<1 on the 23 nonzero pairs 0≤i≤5, 0≤j≤3.",
+        "Twenty-one shapes survive the universal exclusions. Together with rays of lengths two to five and proper-superset removal these generate the exact clutter. The 25 Farey types form an exhaustive, potentially overlapping generator. At N=2, {1,2,3,5} admits both 20 30 at 1/8 and 11 12 at 3/8."
+      ],
+      "status": "audited",
+      "source": "Wave 67B blueprint.md Steps 1–7."
+    },
+    {
+      "id": "OBJ_W67B_PITCH_TWO",
+      "kind": "proto_definition",
+      "symbol": "P₂, S, I",
+      "definition": "Nonnegative x satisfying every valid nonnegative covering inequality of pitch at most two, meaning any two positive coefficients sum to at least the RHS. For a nonempty row family F put S=∪F and I=∩F. Intersection-irredundant means deleting any member enlarges I.",
+      "invariants": [
+        "Rows and x(S)+x(I)≥2 suffice. The latter are rank-one cuts for families of size ≥2.",
+        "At C=3,N=13 a positive dual supported on nine rows and 28 three-row families certifies the exact optimum."
+      ],
+      "status": "audited",
+      "source": "Wave 67B blueprint.md Steps 8–15."
+    },
+    {
+      "id": "OBJ_W67B_SUPPORTS",
+      "kind": "proto_definition",
+      "symbol": "τ(A)",
+      "definition": "Minimum transversal size for clutter rows wholly contained in A. At C=3,N=13 the three smallest supports with τ(A)=13 have complements {15,30,32,35}, {15,30,35,38} and {15,32,33,35}.",
+      "invariants": [
+        "Deletion counts retaining 13 at sizes 1..5 are 17,90,108,3,0.",
+        "On the first support the critical family in verify.py has counts 1,6,29,36 at row sizes 2,3,4,5."
+      ],
+      "status": "audited",
+      "source": "Wave 67B blueprint.md Step 16."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W67B_SIX",
+      "kind": "finite_family",
+      "definition": "Wave 67B blueprint.md Step 15. At C=3,N=13 take the six clutter rows contained in {4,8,11,12,15,19,23,30,34,35,38}, indices 4,84,85,143,146,170 in zero-based size-lexicographic order.",
+      "properties": [
+        "Fractional optimum 11/5, integral optimum three. Each single-row deletion admits two hits.",
+        "Every pitch-two optimum assigns 289584/99904 to the support, violating its rank-one three-hit inequality."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W67C_BAND_GRID",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "B, q_v, m_w, nu_{p,R,B}",
+      "definition": "For prime p, R=max_v nu_p(v), integer 0<=w<=R and B=p^s with s>=1, take t=a/(p^R B) uniformly over residues a modulo p^R B with B not dividing a. Set q_v=p^(R-nu_p(v)), m_w=#{v:q_v>p^w}. Shell j consists of the points with reduced denominator p^(R+j).",
+      "invariants": [
+        "At threshold 1/N with p^w B<N, all speeds of depth at most w are safe. The exact closed failure probability is 2(floor(B q_v/N)-floor(q_v/N))/((B-1)q_v).",
+        "For p=2, B=2^S, N=2B, R>=S>=2 the law minimizes worst single lower speed failure over all laws on the same support."
+      ],
+      "source": "Wave 67C blueprint.md Steps 2–7."
+    },
+    {
+      "id": "OBJ_W67C_PERIODIC_LIFT",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "H, a_j, b_i, A, B_dem, K_ij, P_ij",
+      "definition": "For Lambda=ker_Z(V), Sigma the coordinate sum, let H=2 Lambda or H=2 Lambda intersect ker(Sigma mod 4). In H coordinates write a_j and b_i for the even and odd block sequences of Bochner weights from tents (r-||x||)_+/r^2 with r=1/2-delta. Write A and B_dem for block masses. A signed periodic lift is a matrix of real l^1(H) convolution kernels K_ij with balanced block totals P_ij=sum K_ij (every row and column sums to one), such that sum_j K_ij*a_j >= b_i pointwise.",
+      "invariants": [
+        "For mixed parity and r>1/4, the zero block a_0 has an l^1 convolution inverse. A prescribed balanced real P lifts iff PA>=B_dem.",
+        "A lift with nonnegative block totals exists iff every decreasing prefix mass of A dominates that of B_dem. Individual coefficients of the lift may have either sign."
+      ],
+      "source": "Wave 67C blueprint.md Steps 8–14."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W67C_BAND",
+      "kind": "finite_family",
+      "definition": "Wave 67C Step 7. For M=2^S>=8 take the first M-3 odds, the first M/2+2 odd multiples of M/2, the first M/2-1 odd multiples of M and M times the lcm of all odds below 2M.",
+      "properties": [
+        "At N=k+1=2M every Wave 66C top peak fails and the B=M first moment fails, while B=M/2 protects the two highest levels and leaves strict good probability at least 1/(M-2).",
+        "Difference gcd one, least missing even divisor 2M, both even-projected odd girths one, and at least M-5 independent affine second differences."
+      ]
+    },
+    {
+      "id": "EX_W67C_ONE_BIT",
+      "kind": "finite_family",
+      "definition": "Wave 67C Steps 13–14. Full tents on [5] at 99/600, [6] at 99/700, then {1,2,3,4,6,9}, {1,2,3,4,7,9}, {1,2,3,4,8,12}, {1,3,4,5,6,9}, {2,3,4,5,6,9} at 1/7.",
+      "properties": [
+        "Coarse parity block supply has a deficient descending prefix in cases 1,2,3,4,6 at lengths 4,6,4,4,5 respectively.",
+        "Refining by Sigma modulo four yields strict proper-prefix dominance even with Delta_h/n added to each odd demand in every case. All seven zero-phase gaps are positive."
+      ]
+    }
+  ]
+}

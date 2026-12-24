@@ -1,0 +1,61 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W67A_AFFINE_MENU",
+      "kind": "proto_definition",
+      "symbol": "G(V)",
+      "definition": "N=|V|+1. Fix an integer D>=1 and finitely many triples 0<=a_i<b_i, h_i mod D, at least one. T_i(N) consists of integer labels in (a_i N,b_i N] congruent to h_i mod D. Each may be modified by O(1) insertions or deletions of positive O(N) labels fixed before taking dilates. G(V) counts the fewest grids s T_i(N), s>0 real, covering V.",
+      "invariants": [
+        "Dilation of the target set preserves the count at fixed N.",
+        "A bounded number of label changes per template costs at most a bounded factor in either direction for large N, by singleton repairs."
+      ],
+      "status": "audited",
+      "source": "Wave 67A blueprint.md Steps 1, 3, 6"
+    },
+    {
+      "id": "OBJ_W67A_MULTIPLIER_TEST",
+      "kind": "proto_definition",
+      "symbol": "S_u",
+      "definition": "For each unit u mod D take the union of (a_i/m,b_i/m] over positive integers m with m u congruent to h_i mod D and m<=(D+1) max_i b_i. The menu passes if every S_u covers (1/(D+1),1].",
+      "invariants": [
+        "Passing is equivalent to coverage of (0,1] for each unit when m is unbounded.",
+        "In the failure case a whole open interval in one unit class contains no represented scales."
+      ],
+      "status": "audited",
+      "source": "Wave 67A blueprint.md Steps 2-3"
+    },
+    {
+      "id": "OBJ_W67A_WINDOW_RADIUS",
+      "kind": "proto_definition",
+      "symbol": "R_Q(V)",
+      "definition": "Infimum of |x| over real shifts x, integer numerators ell and 1<=q<=Q such that all speeds clear strictly above 1/N at ell/q+x. Use infinity if the set is empty. The weak version uses clearance at least 1/N.",
+      "invariants": [
+        "Restricting to reduced fractions leaves both infima unchanged.",
+        "If each q<=Q divides some v<=Q in V then both infima are at least 1/(NQ)."
+      ],
+      "status": "audited",
+      "source": "Wave 67A blueprint.md Steps 9-11"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W67A_THRESHOLDS",
+      "kind": "family",
+      "definition": "Wave 67A blueprint.md Steps 6-8. Take V=[N-1] and integer intervals (aN,(a+c)N] at (a,c)=(0,1),(1/2,1/2),(3/2,3/4).",
+      "properties": [
+        "L(V)=1/N. Each of the three templates covers V in O(log N) positive real dilates.",
+        "Any fixed positive reduction of c keeping c positive produces a missing interval of scales.",
+        "Unrestricted translations cover V in ceil((N-1)/M) grids of M terms for every integer M>=1."
+      ]
+    },
+    {
+      "id": "EX_W67A_EVEN_TAIL",
+      "kind": "family",
+      "definition": "Wave 67A blueprint.md Steps 9-12. Fix odd d>=101, even r>=2, e in {0,1}. Q=dr+1, N=Q+e, V={r+1,...,Q} union {Q+2i-1 : 1<=i<=r+e-1}. Prime examples include d=101, r=6, Q=607.",
+      "properties": [
+        "The primitive (N-1)-set lies in [N] union 2[N] and omits at least r labels of g[N-1] for every positive integer g. Only g=1 can supply a majority above 51N/100.",
+        "The weak and strict radii are 1/(NQ). At d/Q+1/(NQ) only Q touches the threshold. All speeds clear strictly just to the right."
+      ]
+    }
+  ]
+}

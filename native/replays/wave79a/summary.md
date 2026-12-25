@@ -1,0 +1,32 @@
+# Wave 79A Summary — Primitive-Ray Surplus, Rational-Cusp Voids & Unconditional Conductors
+
+## Executive Result (Rev. 2 — Referee Audit Repairs Applied)
+
+Wave 79A advances `OPEN_W78A_ZERO_MISS_FLOOR` on four fronts with **zero `INPUT_TWELVE_SPEEDS` or `INPUT_SZEMEREDI` debt**. Assurance disclosure: `THM_W79A_PRIMITIVE_RAY_AND_CUSPS` and `THM_W79A_CERTAIN_LINE_SURPLUS` depend solely on `AUDITED`/`DOUBLE_AUDITED` cards; `THM_W79A_UNCOND_CONDUCTOR_AND_FOURIER` and `BARRIER_W79A_SURPLUS_AND_CORRELATION` inherit `THM_GAIN55` (`LEAN_VERIFIED`) and the external `LITERATURE` premise `INPUT_FIVE_SPEEDS` via `THM_W77A_BLOCK_DILATIONS`. All four new theorem/barrier cards carry status `AUDITED` after independent AI review.
+
+1. **`THM_W79A_PRIMITIVE_RAY_AND_CUSPS` (`AUDITED`):**
+   - For every chart `f in C` (arbitrary `U`, correlations, height, `b >= 1`, conductor), reduced `rho = a/q in Q_{>0}`, and `c in (0, 1]`, the lattice `Lambda_{F, rho}` and measure-preserving map `pi_rho` yield the surplus bound `E[(H_{S_rho(c)} - 1)_+] >= 2 int_{S_rho(c)} f - 2c/zeta(2) + mu(Q_c)` (`Q_c` empty for `c <= 1/2`). Under **zero miss**, `sigma - int_{S_rho(c)} f >= 1/2 - c/zeta(2) + mu(Q_c)/2`.
+   - At `c = 1/2` under zero miss: outside mass `>= 1/2 - 3/pi^2 > 19603/100000` (beating `THM_W78A_HALF_EXTENSION`'s `14603/100000` by `+0.05000` across all `rho in Q_{>0}`), and prefix extensions `1_{S_rho(c)} + h` (`c in [1/2, 1]`) obey `sigma >= 1 - 3/pi^2 > 69603/100000`.
+   - Rational-cusp voids `Omega_{c, rho} = pi_rho^{-1}(R_c)` generalize `R_c` (`rho = 1`) with exact measure `(ln(1/c))^2/zeta(2)` (at `rho = q`, `K_{q, 1}` fixes `q | m <=> q | J`); for `q >= 2`, the subregion `Z' in (1 - (1-c)/q, 1)` (measure `ln(1/c) ln(q/(q-1+c))/zeta(2) > 12122/100000` at `q=2, c=1/2`) excludes `S_q(c) union ((0, c] x (K \ qK))`.
+   - Upper-half pair-hit surplus on `Omega_{c, rho}^Q = pi_rho^{-1}(Q_{c, 1})` has exact measure `(2(1-c)ln(1/c) - (ln(1/c))^2)/zeta(2)` (`> 12930/100000 > 357/5000` at `c = 1/2`), forcing `sigma > 56465/100000 > 5357/10000` under zero miss whenever `f = 1` a.e. on `S_rho(1/2, 1)` (and `sigma > 5357/10000` whenever `int_{S_rho(1/2, 1)} f > 47105/100000` or `int_{S_rho(1/2)} f > 33967/100000`).
+
+2. **`THM_W79A_CERTAIN_LINE_SURPLUS` (`AUDITED`):**
+   - Uses the **uncapped** window radius `r(l, b) = b/l in (0, infty)` and layer-cake integration over `[0, infty)` (handling higher-denominator hits at `|y_v| >= 1`, e.g. `v = e_1`, `B = [[1, 1/3], [3/2, 3/2]]`, `F = [[1, 0], [2, 1]]`, `(1, 2)` hitting at `(1/2, 3/4)`).
+   - Using independence of primitive line arrays **conditional on** the frame `(B, F)` and common coefficient point `z`, finite raw mass gives `tau_v <= E[R_v^*] < infty` a.e. and the exact zero-miss decomposition `2 sigma - 1 = E[(H - 1)_+] = (mu_cert - 1) + mu_inc + mu_intra` (`mu_cert >= 1`, all terms nonnegative).
+   - Quantitative fractionality lower bound on `mu_inc` for arbitrary correlations, `U`, and `b >= 1` (`b = 1`: `mu_inc >= int p_1(U) 1_{p_1(U) < 1} (phi(J)/J) dU`), plus **zero-surplus exact Booleanness**: at `sigma = 1/2` and `p(1) = 0`, `P_U(B_{l, b} = 1) in {0, 1}` a.e. for all `l, b in N`.
+
+3. **`THM_W79A_UNCOND_CONDUCTOR_AND_FOURIER` (`AUDITED`):**
+   - Supplies unconditional replacement bounds for `THM_W78A_ROUGH_CONDUCTOR_AND_FOURIER` via `THM_W77A_BLOCK_DILATIONS` (zero `INPUT_TWELVE_SPEEDS` debt; inherits `THM_GAIN55` [`LEAN_VERIFIED`] and `INPUT_FIVE_SPEEDS` [`LITERATURE`]).
+   - Weight `w_{10}` on `[1/10, 7/10)` (where `D(s) = floor(1/s)` **almost everywhere** on `(1/10, 1)`) gives `R_{10} = 1903/2100`, `sup W_{10} = 32353/30030`, `c_{10} = 272129/323530 > 84112/100000` (and `w_0` with `D(s)` gives `2277561/2717652 > 83806/100000`).
+   - Smooth-prime elimination: `omega(M) <= 1, 2, 3, 6` (arbitrary exponents, unbounded `C`, allowing `b >= 2` layers with denominator primes dividing `M` and `F_{1,b}` factoring through `(x, J mod M)`) give `sigma >= A > 0.76775`, `>= B > 0.67088`, `> 0.60`, and `> 0.5427 > 0.5357`.
+   - Within `b = 1` scope: mixed-core `M = M_core * M_rest` (`omega(M_core) <= 6`) gives `sigma > 0.5427 phi(M_rest)/M_rest` (`> 0.5358` for `omega(M) <= 7, p_7(M) >= 79`); **every** `M >= 1` (unbounded `C`) satisfies `sigma(f) >= c_{10} phi(M)/M` (`> 0.5357` for `phi(M)/M > 0.63689`, including `13..59`, `17..83`, `19..109`, `23..157`); bounded height `C` with `p_min(M) > 10C` tightens `14C` to `10C`; Ramanujan-Fourier `l^1` (`eta <= 57/100`) and `l^infty` (`Lambda_{M,C} = max_{1<=m<=10C}(g_m 2^{omega(M/g_m)} - 1)`) floors hold unconditionally.
+
+4. **`BARRIER_W79A_SURPLUS_AND_CORRELATION` (`AUDITED`):**
+   - `EX_W79A_BOOL_REPAIR` (Boolean, mass in `[1/2, 1/2 + eps/2)`) passes `M(F_{rho,1}) = infinity`, unrecoupled Step 12 tests (`+infty` for weights of positive integral), primitive-ray bounds, and zero-surplus Booleanness, yet has `miss >= 1/(24 zeta(2)) - eps > 1/200`.
+   - `EX_W79A_INTRA_PARITY` defeats naive `f`-level Boolean core claims (`f = 1/2`, `f_1 = 0`, `Y_v = 1` on `X_v <= 1/2, |y_v| < 1/2`), has exact moments `mu_cert = 1/(2 zeta(2))`, `mu_inc = 3/(4 zeta(2))`, `mu_intra = 1 - 5/(4 zeta(2))` (ruling out zero miss for this table itself), and misses on `R_{1/2}` with prob `>= (ln 2)^2/(4 zeta(2)) > 0.07301` (no extension floor asserted).
+   - `EX_W79A_COEFF_HALF` defeats single-line fractionality bounds (`P_U in {0,1}`, `f = 1/2`, `f_1 = 0`) yet misses on `R_{1/2}` with prob `>= 0.07301`.
+   - `EX_W78A_MARGINAL_REPAIR` passes unrecoupled Step 12 (`+infty` for weights of positive integral) and primitive-ray bounds, fails `THM_W78A_BOOLEAN_CORE` (`miss > 1/4`), and directly on `R_0` (area `3C/2`, single base candidate) satisfies `mu_inc > 45/100 > 3 eps/2`.
+   - Mass-`1/2` `EX_W77A_GROUPS` (`m = 1`, `7` groups, `h_S > 1/146`, `3/(2 h_S) < 219 < q_4 < max S`) has at most one contributing term (`m = 1`) in Step 12 on `(1/3, 1/2)` (`<= 1`, reaching `1` once `P >= max S`), strictly below `D(s) = 2`.
+
+5. **`OPEN_W79A_ARBITRARY_CONDUCTOR_FLOOR` (`OPEN`, bridge):**
+   - Requires a uniform floor `sigma(f) >= c_res > 5357/10000` for **all** residual zero-miss marked charts (including randomized tables, infinite-conductor `b = 1` charts, residual finite-conductor `b = 1` charts, and general `b >= 2` / nontrivial `V` charts; no reduction from zero-surplus Booleanness on `(1/2, 5357/10000]`). Step 17 fixes a common margin, including `eps Lambda_{M,C} <= 0.57` for the maximum Fourier bias. Taking `min(c_res, c_screen, 752/1000)` transfers to `liminf k L(V_k)` unconditionally.

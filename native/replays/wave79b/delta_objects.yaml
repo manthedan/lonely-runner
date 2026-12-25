@@ -1,0 +1,42 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W79B_RESIDUAL_DIRECTION",
+      "kind": "proto_definition",
+      "symbol": "f_{d,j} on X_{d/g}",
+      "status": "audited",
+      "definition": "For g|d and j∈X_g take an index-g basis A_j for the lattice of multiples of j. At p^a||g, p^b||d, a>0, write A_j=B_p diag(1,p^a) R_p locally, with B_p,R_p invertible and B_p starting with a lift of j. Freeze j at a=b. For b>a use (v,w)=R_p y and evaluate the old test at B_p(1,p^a w/v) if v is a unit, extending by zero otherwise. At p∤g use A_j directly.",
+      "invariants": [
+        "Last-lift cancellation persists, including the extra zero direction at b−a=1.",
+        "Each admissible refinement occurs once. Summing squared counting norms over j restores ||f_d||².",
+        "Primitive x=A_j y have primitive y. Agreement of primitive images at gt is equivalent to agreement of preimages at t."
+      ],
+      "source": "Wave 79B blueprint.md Steps 9–13."
+    },
+    {
+      "id": "OBJ_W79B_LABEL_COMPLETION",
+      "kind": "proto_definition",
+      "symbol": "ℒ_{x,l}, S",
+      "status": "audited",
+      "definition": "For the good ordinary block adjoints Z_{q,d}, form ℒ_{x,l} by summing their single-frequency pairings with coefficients c_{q,l}=Σ_{b|l} μ(l/b)1_{b≤Cq/M} over l|q and d|q in the block. After Cauchy over incidences (v,l) with l|v, complete S=Σ_l Y^{-1}Σ_x Ψ(x/Y)|ℒ_{x,l}|² over all integers x.",
+      "invariants": [
+        "The cut acts on labels only. The spectral multiplier has unit arithmetic weight.",
+        "Equal rational parts are grouped at reduced denominator and unit before expanding multipliers.",
+        "Nonzero differences on full residue groups have fibers qq′/lcm(r,r′), including repeated denominators."
+      ],
+      "source": "Wave 79B blueprint.md Steps 36, 45–60."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W79B_PRINCIPAL_LENGTH",
+      "kind": "family",
+      "definition": "Wave 79B blueprint.md Steps 77–78. Prime q=M≥11, N=q³, h=d=U=C=1, labels ceil(N/2) through N of coefficient one, cut at gcd(v,q)≤1. Smooth profiles between zero and one with ψ supported inside (1,2) and one on [6/5,9/5], ρ supported inside (1/64,1/8) and one on [1/32,1/16]. Positive signs, u=1/32, principal character, τ=0.",
+      "properties": [
+        "Retained label fraction at least 1/3. Each retained rational unit average equals −1/(q−1).",
+        "L=q and λ≥q/4. Real transform has real part at least 1/64 per retained label, giving g≥1/768.",
+        "K/Y=1/q. This is a pointwise density obstruction, with no assignment saturation asserted."
+      ]
+    }
+  ]
+}

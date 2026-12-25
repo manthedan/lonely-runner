@@ -1,0 +1,31 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W79C_COUNT_TRANSPORT",
+      "kind": "proto_definition",
+      "symbol": "P_max(p, m), θ(δ)",
+      "definition": "For a discrete probability law p=(p_k)_{k≥0} on ℤ_{≥0} with finite mean m≥1, P_max(p,m) is the largest P∈[0,1] admitting a coupling (X,1_A) with X~p, Pr(A)=P, X≥1 on A and E[X·1_A]=mP. It equals p_1 for m=1 and inf_{j∈ℤ, j>m} Σ_{1≤k<j}(j−k)p_k/(j−m) for m>1. For δ∈(0,1), θ(δ)=δ/((1−δ)(−ln(1−δ))), with θ(0+)=1.",
+      "invariants": [
+        "Attained by greedy filling from k=1 upward, splitting at most one threshold atom j*>m (infinite threshold when p₀=0 with infinite support); b_k=p_k−a_k automatically satisfies Σb_k=q and Σkb_k=mq.",
+        "Equivalent LP dual for m>1: inf_{λ∈ℝ} Σ_{k≥1} p_k(1−λ(k−m))_+ = inf_{t∈(m,∞]} Σ_{k≥1} p_k(t−k)_+/(t−m), with t=∞ giving 1−p_0.",
+        "Concave in p at fixed m and bounded above by 1−p_0.",
+        "For I₃ at c=16049/10000, at q=c−m active packing (B) is strictly slack on [m_-(c), c], so existence of a feasible q for a window law in 𝒟 reduces to m∈[m_-(c), c] and P_max(p,m)≥m+1−c."
+      ],
+      "status": "audited",
+      "source": "Wave 79C blueprint.md Steps 1–3."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W79C_SUBPOISSON_ATOM",
+      "kind": "finite_tuple",
+      "definition": "Take m=29/25, P=707/1250, q=543/1250, and discrete law p on {0,1,3,4} with p_0=4228/15625, p_1=49039/93750, p_2=0, p_3=5887/31250, p_4=841/46875, coupled to A via the scaled greedy primal of THM_W79C_COUNT_TRANSPORT.",
+      "properties": [
+        "Exact factorial moments E[(X)_r]=m^r for r=1,2,3, E[(X)_4]<m^4, and E[(X)_r]=0 for all r≥5 (sub-Poisson to all orders).",
+        "Satisfies anchor (A), packing (B), void budget q≥e^(−m), X≥1 on A, E[X·1_A]=mP, and E[X·1_{A^c}]=mq.",
+        "Achieves m+q=1993/1250=1.5944<16049/10000.",
+        "Proves single-window factorial moment upper bounds E[(X)_r]≤m^r for all r≥1 cannot lift I₀ with q≥e^(−m) past 16049/10000; not claimed to lie in 𝒟."
+      ]
+    }
+  ]
+}

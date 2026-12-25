@@ -1,0 +1,56 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W79D_WINDOW",
+      "kind": "proto_definition",
+      "symbol": "γ, F_γ, Π_γ, A_l",
+      "definition": "Observe the same time t modulo N! at γt=(t+b+u/(NB))/d, d positive rational, b rational, u real. F_γ is the miss indicator of G at radius 1/N, Π_γ the packet observation of S there. Use u=0 without speed control. Keep the full rational record for inverse clocks, including rational numerator cosets at every denominator, all residue levels, speed marks, errors and packet order. For fixed d,b and bounded shear, only finitely many candidate columns at the required denominator meet the enlarged bounded window per frame and layer. Their affine error tests are jointly measurable in frame and shear. For l≥1 take d uniform on products of the first l primes with each exponent 0 through l, D the largest such product, H=lD. Independently take b uniform on the integers 0 through H−1 and u uniform on [−H,H]. A_l is the average of F_γ in this box at a given limiting observation.",
+      "invariants": [
+        "The joint law is unchanged by right composition of the entire clock family by a fixed clock.",
+        "For integer d,b the integral process at γ selects d dividing n+bv and maps (x,n) to ((x−u)/d,(n+bv)/d), x=NB(n/v−t).",
+        "Postcomposition by a fixed clock of integer d,b changes the box law by vanishing total variation.",
+        "A sufficient avoidance test for each affine step with masks I_{k,r} on j/N by layer k and residue j≡r mod M is ∃a>0, U a unit mod M, real τ and residue ρ with la+k·τ outside I_{k,lU+k·ρ} for every integral l and allowed k except (0,0), requiring a<1 when 0∈I_{0,0}."
+      ],
+      "status": "audited",
+      "source": "Wave 79D blueprint.md Steps 1–12."
+    },
+    {
+      "id": "OBJ_W79D_LCM",
+      "kind": "proto_definition",
+      "symbol": "C(S), Δ(d,e)",
+      "definition": "C(S)=Σ_{q dividing some v∈S} φ(q) counts distinct centers n/v modulo one. A packet with integral letters survives d when some numerator belongs to dẐ. For L=lcm(d,e), Δ(d,e) is the intensity per unit position of packets surviving both d and e but failing L in the band limit at x=NB(n/v−t).",
+      "invariants": [
+        "Δ(d,e)=lim ((L/d+L/e−1) C(S)−C((L/d)S ∪ (L/e)S))/(LNB).",
+        "Δ(cd,ce)=Δ(d,e)/c for positive integer c.",
+        "The surviving divisors form a downward closed set. Closure under lcm is equivalent almost surely to the existence of a letter realizing all maximum prime valuations in a finite integral packet.",
+        "Assigning independent Haar unit parts to these maxima preserves the division law when every split intensity vanishes."
+      ],
+      "status": "audited",
+      "source": "Wave 79D blueprint.md Steps 15–16."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W79D_TWO_GATES",
+      "kind": "family",
+      "definition": "At a single step g comparable to B/N take gj with 1≤j≤N and j a unit modulo 6, together with multiples of 6 through N/10 as indices.",
+      "properties": [
+        "For every fixed shear length, base miss throughout has positive probability. A vertical primitive of height 4/5 and horizontal residue 2 has horizontal spacing 5/4.",
+        "The simultaneous average criterion fails. Some bounded shear hits gate 1 or 6 almost surely by the residue-zero prefix and all units through 1.",
+        "This separates long base avoidance from long joint avoidance without asserting almost coverage."
+      ]
+    },
+    {
+      "id": "EX_W79D_CUBE",
+      "kind": "family",
+      "definition": "Use disjoint prime pairs p_i,q_i>3 with 2p_i/(3q_i) tending uniformly to one, p_i<2q_i, 1/200≤Σ1/p_i≤1/100. Multiply each product choosing one from every pair by 2 for evenly many p choices and 3 for odd. Retain a shrinking log bin W with internal edge weight ≥|W|/1600 as in Step 17. Take r copies (T^r+T^j)W for 0≤j<r and N=r|W|+1, sending T to infinity first, then r, then shrinking the bin on a diagonal.",
+      "properties": [
+        "These actual speeds are sparse on every translated progression of O(N) terms and tend uniformly to one speed ratio.",
+        "At a retained edge 2p_i z,3q_i z the centers a/z with gcd(a,6z)=1 survive 2 and 3 through different letters and fail 6. The limiting Δ(2,3) is at least 1/20000.",
+        "The distinct hit count has a Poisson limit of mean in [39/20,2] on extraction, with limiting burst penalty above 1/3 and positive miss probability.",
+        "The five-hit pattern repeats on geometric gates as in Step 14, even with linearly many disjoint tuples.",
+        "The finite check uses the slice {5673,5734,5781} for pairs (47,31),(61,41) to test the local splitting mechanism."
+      ]
+    }
+  ]
+}

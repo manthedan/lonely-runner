@@ -1,0 +1,61 @@
+{
+  "wave_id": "wave79a",
+  "base_commit": "8ab994052f5a225a5f874e59dfa1960ddc24f453",
+  "claim_ids": [
+    "THM_W79A_PRIMITIVE_RAY_AND_CUSPS",
+    "THM_W79A_CERTAIN_LINE_SURPLUS",
+    "THM_W79A_UNCOND_CONDUCTOR_AND_FOURIER",
+    "BARRIER_W79A_SURPLUS_AND_CORRELATION",
+    "OPEN_W79A_ARBITRARY_CONDUCTOR_FLOOR"
+  ],
+  "object_ids": [
+    "OBJ_W79A_RATIONAL_CUSP_VOID",
+    "OBJ_W79A_CERTAINTY_RADIUS",
+    "OBJ_W79A_UNCOND_ROUGH_WEIGHT",
+    "EX_W79A_BOOL_REPAIR",
+    "EX_W79A_INTRA_PARITY",
+    "EX_W79A_COEFF_HALF"
+  ],
+  "audits": {
+    "THM_W79A_PRIMITIVE_RAY_AND_CUSPS": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-79a-sol-v2",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W79A_CERTAIN_LINE_SURPLUS": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-79a-sol-v2",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W79A_UNCOND_CONDUCTOR_AND_FOURIER": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-79a-sol-v2",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "BARRIER_W79A_SURPLUS_AND_CORRELATION": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-79a-sol-v2",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "c74c7ee916defdd45a160b2415f08905ffb1b1fe7449dd2fda969aab4c3836f4",
+    "delta_claims.jsonl": "94d19ecd5d7bc068bcfb8e0473fc459ed4c316347b3471f653cb3e57a99aa9ff",
+    "delta_objects.yaml": "28643e963417d4518f27abddf04f91b7962d1c8fc338ae417d75e3e1341b8f34",
+    "summary.md": "9fb7f29f2be5919ff6cde1ce0baeb6713b69704c461555ff130c18713cd0a6d7",
+    "verify.py": "1599f84db4aa84f6799899f8fa2c1edf13cf1ae411ae445ac35a4a6dc2eb2b0e",
+    "manifest.sha256": "e3bd0dd091c73b4b46f0cd169392fc6f3fe6d9a0823efce3bab21ffbbd1836fd"
+  }
+}

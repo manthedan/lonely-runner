@@ -7038,6 +7038,114 @@
       ],
       "status": "audited",
       "source": "Wave 78C blueprint.md Steps 7–8."
+    },
+    {
+      "id": "OBJ_W79A_RATIONAL_CUSP_VOID",
+      "kind": "proto_definition",
+      "symbol": "S_rho(c), Lambda_{F,rho}, K_{a,q}, Gamma_{a,q}, pi_rho, Omega_{c,rho}, Q_c, Omega_{c,rho}^Q",
+      "definition": "For reduced rho = a/q in Q_{>0} (gcd(a,q)=1) and 0 <= c_1 < c_2, set S_rho(c_1,c_2) = rho((c_1,c_2] x K), S_rho(c) = S_rho(0,c), Lambda_{F,rho} = {u in Q^2 : Fu in rho K x K}, K_{a,q} = {F=[[i,j],[w,eta]] in SL_2(K) : a|j, q|w}, and Gamma_{a,q} = {[[alpha,beta],[gamma_0,delta]] in SL_2(Z) : a|beta, q|gamma_0}. Map pi_rho : (SL_2(R) x K_{a,q})/Gamma_{a,q} -> SL_2(R)/SL_2(Z) by [(B,F)] |-> [diag(rho^{-1},1) B diag(rho,1)]. Put Omega_{c,rho} = pi_rho^{-1}(R_c), Q_c = {B in SL_2(R) : X,Z in (0,c], y_1 in (-1,0), y_2 in (0,1)}, Q_{c,1} = {B in R_c : y_1 in (-1,0), y_2 in (0,1)}, and Omega_{c,rho}^Q = pi_rho^{-1}(Q_{c,1}).",
+      "invariants": [
+        "pi_rho pushes Haar probability forward to Haar probability on SL_2(R)/SL_2(Z) because index [SL_2(Z):Gamma_{a,q}] = psi(a)psi(q) cancels mu(K_{a,q}) = 1/(psi(a)psi(q)).",
+        "Omega_{c,1} = R_c x SL_2(K) and mu(Omega_{c,rho}) = (ln(1/c))^2/zeta(2) for all c in [1/2,1) and all rho in Q_{>0}.",
+        "mu(Q_c) = zeta(2)^{-1} iint_{1-c<X,Z<=c, X+Z>1} (X+Z-1)/(XZ) dX dZ (0 on (0,1/2], 2/zeta(2)-1 at c=1).",
+        "mu(Omega_{c,rho}^Q) = (2(1-c)ln(1/c)-(ln(1/c))^2)/zeta(2); at c=1/2 exceeds 12930/100000 > 357/5000."
+      ],
+      "status": "audited",
+      "source": "Wave 79A blueprint.md Steps 1-7."
+    },
+    {
+      "id": "OBJ_W79A_CERTAINTY_RADIUS",
+      "kind": "proto_definition",
+      "symbol": "r(l,b), R_v^*, tau_v, Z_cert, mu_cert, mu_inc, mu_intra",
+      "definition": "For a Solenoid Realization table P_U of finite raw mass sigma, set the uncapped window radius r(l,b) = b/l in (0, infty). On each primitive line v with state (U_v, W_v, y_v) (y_v in R), put R_v^* = sup{b/l : (l,b)=1, b|W_v, B_{l,b}^{(v)}=1} in [0, infty] (sup empty = 0) and tau_v = ess inf R_v^* in [0, infty]. Define Z_cert = #{v prim : X_v>0, |y_v|<tau_v}, mu_cert = E[Z_cert], mu_inc = E[sum_{v:|y_v|>=tau_v} Y_v], and mu_intra = E[sum_v (H_v-1)_+].",
+      "invariants": [
+        "Line v hits iff |y_v| < R_v^* (covering |y_v| >= 1 when b > l), so Y_v(y_v) = Pr(R_v^* > |y_v|).",
+        "By layer-cake on [0, infty), 2 int E[R_v^*] dU dW = E[C_1] = 2 kappa <= 2 sigma < infty, hence tau_v <= E[R_v^*] < infty a.e., mu_cert = 2 int tau_v dU dW, and mu_inc = 2 int int_{tau_v}^infty Pr(R_v^* > y) dy dU dW = 2 int E[R_v^* - tau_v] dU dW.",
+        "Under zero miss (using independence of line arrays conditional on frame and common coefficient point z), Z_cert >= 1 a.s., mu_cert >= 1, and 2 sigma - 1 = E[(H-1)_+] = (mu_cert-1) + mu_inc + mu_intra."
+      ],
+      "status": "audited",
+      "source": "Wave 79A blueprint.md Steps 8-11."
+    },
+    {
+      "id": "OBJ_W79A_UNCOND_ROUGH_WEIGHT",
+      "kind": "proto_definition",
+      "symbol": "w_{10}, R_{10}, W_{10}, c_{10}",
+      "definition": "On [1/10, 1) define w_{10}(d) = u_{floor(10 d)} with (u_1..u_9) = (1, 1/2, 1/6, 1/6, 0, 2/15, 0, 0, 0) (zero outside [1/10, 7/10)), R_{10} = int_{1/10}^1 w_{10}(d) floor(1/d) dd = 1903/2100, W_{10}(x) = sum_{m>=1} w_{10}(x/m)/m, and c_{10} = R_{10}/sup_{x>0} W_{10}(x) = 272129/323530.",
+      "invariants": [
+        "D(s) = floor(1/s) almost everywhere on (1/10, 1) (differing only at s = 1/k, 2 <= k <= 9), avoiding INPUT_TWELVE_SPEEDS completely.",
+        "sup_{x>0} W_{10}(x) = 32353/30030 attained at floor(10x) = 13 (exact check n<1024, harmonic tail n>=1024).",
+        "c_{10} = 272129/323530 > 84112/100000; c_{10} * phi(M)/M > 5357/10000 whenever phi(M)/M > 63689/100000."
+      ],
+      "status": "audited",
+      "source": "Wave 79A blueprint.md Steps 12-15."
+    },
+    {
+      "id": "OBJ_W79B_RESIDUAL_DIRECTION",
+      "kind": "proto_definition",
+      "symbol": "f_{d,j} on X_{d/g}",
+      "status": "audited",
+      "definition": "For g|d and j∈X_g take an index-g basis A_j for the lattice of multiples of j. At p^a||g, p^b||d, a>0, write A_j=B_p diag(1,p^a) R_p locally, with B_p,R_p invertible and B_p starting with a lift of j. Freeze j at a=b. For b>a use (v,w)=R_p y and evaluate the old test at B_p(1,p^a w/v) if v is a unit, extending by zero otherwise. At p∤g use A_j directly.",
+      "invariants": [
+        "Last-lift cancellation persists, including the extra zero direction at b−a=1.",
+        "Each admissible refinement occurs once. Summing squared counting norms over j restores ||f_d||².",
+        "Primitive x=A_j y have primitive y. Agreement of primitive images at gt is equivalent to agreement of preimages at t."
+      ],
+      "source": "Wave 79B blueprint.md Steps 9–13."
+    },
+    {
+      "id": "OBJ_W79B_LABEL_COMPLETION",
+      "kind": "proto_definition",
+      "symbol": "ℒ_{x,l}, S",
+      "status": "audited",
+      "definition": "For the good ordinary block adjoints Z_{q,d}, form ℒ_{x,l} by summing their single-frequency pairings with coefficients c_{q,l}=Σ_{b|l} μ(l/b)1_{b≤Cq/M} over l|q and d|q in the block. After Cauchy over incidences (v,l) with l|v, complete S=Σ_l Y^{-1}Σ_x Ψ(x/Y)|ℒ_{x,l}|² over all integers x.",
+      "invariants": [
+        "The cut acts on labels only. The spectral multiplier has unit arithmetic weight.",
+        "Equal rational parts are grouped at reduced denominator and unit before expanding multipliers.",
+        "Nonzero differences on full residue groups have fibers qq′/lcm(r,r′), including repeated denominators."
+      ],
+      "source": "Wave 79B blueprint.md Steps 36, 45–60."
+    },
+    {
+      "id": "OBJ_W79C_COUNT_TRANSPORT",
+      "kind": "proto_definition",
+      "symbol": "P_max(p, m), θ(δ)",
+      "definition": "For a discrete probability law p=(p_k)_{k≥0} on ℤ_{≥0} with finite mean m≥1, P_max(p,m) is the largest P∈[0,1] admitting a coupling (X,1_A) with X~p, Pr(A)=P, X≥1 on A and E[X·1_A]=mP. It equals p_1 for m=1 and inf_{j∈ℤ, j>m} Σ_{1≤k<j}(j−k)p_k/(j−m) for m>1. For δ∈(0,1), θ(δ)=δ/((1−δ)(−ln(1−δ))), with θ(0+)=1.",
+      "invariants": [
+        "Attained by greedy filling from k=1 upward, splitting at most one threshold atom j*>m (infinite threshold when p₀=0 with infinite support); b_k=p_k−a_k automatically satisfies Σb_k=q and Σkb_k=mq.",
+        "Equivalent LP dual for m>1: inf_{λ∈ℝ} Σ_{k≥1} p_k(1−λ(k−m))_+ = inf_{t∈(m,∞]} Σ_{k≥1} p_k(t−k)_+/(t−m), with t=∞ giving 1−p_0.",
+        "Concave in p at fixed m and bounded above by 1−p_0.",
+        "For I₃ at c=16049/10000, at q=c−m active packing (B) is strictly slack on [m_-(c), c], so existence of a feasible q for a window law in 𝒟 reduces to m∈[m_-(c), c] and P_max(p,m)≥m+1−c."
+      ],
+      "status": "audited",
+      "source": "Wave 79C blueprint.md Steps 1–3."
+    },
+    {
+      "id": "OBJ_W79D_WINDOW",
+      "kind": "proto_definition",
+      "symbol": "γ, F_γ, Π_γ, A_l",
+      "definition": "Observe the same time t modulo N! at γt=(t+b+u/(NB))/d, d positive rational, b rational, u real. F_γ is the miss indicator of G at radius 1/N, Π_γ the packet observation of S there. Use u=0 without speed control. Keep the full rational record for inverse clocks, including rational numerator cosets at every denominator, all residue levels, speed marks, errors and packet order. For fixed d,b and bounded shear, only finitely many candidate columns at the required denominator meet the enlarged bounded window per frame and layer. Their affine error tests are jointly measurable in frame and shear. For l≥1 take d uniform on products of the first l primes with each exponent 0 through l, D the largest such product, H=lD. Independently take b uniform on the integers 0 through H−1 and u uniform on [−H,H]. A_l is the average of F_γ in this box at a given limiting observation.",
+      "invariants": [
+        "The joint law is unchanged by right composition of the entire clock family by a fixed clock.",
+        "For integer d,b the integral process at γ selects d dividing n+bv and maps (x,n) to ((x−u)/d,(n+bv)/d), x=NB(n/v−t).",
+        "Postcomposition by a fixed clock of integer d,b changes the box law by vanishing total variation.",
+        "A sufficient avoidance test for each affine step with masks I_{k,r} on j/N by layer k and residue j≡r mod M is ∃a>0, U a unit mod M, real τ and residue ρ with la+k·τ outside I_{k,lU+k·ρ} for every integral l and allowed k except (0,0), requiring a<1 when 0∈I_{0,0}."
+      ],
+      "status": "audited",
+      "source": "Wave 79D blueprint.md Steps 1–12."
+    },
+    {
+      "id": "OBJ_W79D_LCM",
+      "kind": "proto_definition",
+      "symbol": "C(S), Δ(d,e)",
+      "definition": "C(S)=Σ_{q dividing some v∈S} φ(q) counts distinct centers n/v modulo one. A packet with integral letters survives d when some numerator belongs to dẐ. For L=lcm(d,e), Δ(d,e) is the intensity per unit position of packets surviving both d and e but failing L in the band limit at x=NB(n/v−t).",
+      "invariants": [
+        "Δ(d,e)=lim ((L/d+L/e−1) C(S)−C((L/d)S ∪ (L/e)S))/(LNB).",
+        "Δ(cd,ce)=Δ(d,e)/c for positive integer c.",
+        "The surviving divisors form a downward closed set. Closure under lcm is equivalent almost surely to the existence of a letter realizing all maximum prime valuations in a finite integral packet.",
+        "Assigning independent Haar unit parts to these maxima preserves the division law when every split intensity vanishes."
+      ],
+      "status": "audited",
+      "source": "Wave 79D blueprint.md Steps 15–16."
     }
   ],
   "counterexamples": [
@@ -10241,6 +10349,82 @@
         "With floor(n/loglog n) outsiders the displayed example exceeds the THM_REPLACEMENT_RIGIDITY budget n/(101(1+log_2 n)).",
         "Unbounded height outside THM_W62E_TRANSFER's [1,(2+1/256)n] box.",
         "Has Lambda_{g_n'}(T_n) <= 2 log^2(2n)/n^2 -> 0, forcing L(V_n)>=1/n eventually by THM_W78C_NEAR_EXTREMAL_HIGH_TAIL."
+      ]
+    },
+    {
+      "id": "EX_W79A_BOOL_REPAIR",
+      "kind": "family",
+      "definition": "For eps in (0, 1/50], enumerate Q_{>0} = {q_n}, pick P_n with phi(Q_{P_n})/Q_{P_n} < eps/2^{n+1}, put E = union_n ((0, q_n] x q_n U_{P_n}) (Vol(E) < eps/2), and define the Boolean Borel mask f_3 = 1_{((0,1] x (K \\ 2K)) union E} on A_+.",
+      "properties": [
+        "Boolean (P_U in {0,1}) with raw mass sigma(f_3) in [1/2, 1/2 + eps/2).",
+        "Passes THM_RATIONAL_DILATIONS Step 1 with M(F_{rho,1}) = infinity for all rho in Q_{>0} and unrecoupled THM_W77A_BLOCK_DILATIONS Step 17 w-tests with limit +infinity for weights of positive integral.",
+        "Passes THM_W79A_PRIMITIVE_RAY_AND_CUSPS outside-mass bound for all rho in Q_{>0} and c in (0,1], and zero-surplus Booleanness.",
+        "Under independent-bit marking, U_odd intersected with {2|(F' e_1)_1} forces miss(f_3) >= 1/(24 zeta(2)) - eps > 1/200 for all eps in (0, 1/50]."
+      ]
+    },
+    {
+      "id": "EX_W79A_INTRA_PARITY",
+      "kind": "point_process",
+      "definition": "Solenoid Realization table (b=1 only, independent of Z) drawing c ~ Uniform{0,1} and setting B_{l,1} = 1_{lx<=1} * 1_{v_2(lJ) == c mod 2} and B_{l,b} = 0 for b >= 2.",
+      "properties": [
+        "Satisfies exact consistency P_{mU} = law_{P_U}(B_{ml,b}) for all m >= 1.",
+        "Horizontal marginal f(x,J) = (1/2) 1_{(0,1] x K}, raw mass sigma = 1/2, Boolean core f_1 identically 0.",
+        "Line hit probability Y_v = 1 identically on {X_v <= 1/2, |y_v| < 1/2}, defeating naive f-level Boolean core reductions.",
+        "Exact mu_cert = 1/(2 zeta(2)) > 30396/100000, mu_inc = 3/(4 zeta(2)) > 45594/100000, mu_intra = 1 - 5/(4 zeta(2)) > 24009/100000; rules out zero miss for this table itself via THM_W79A_CERTAIN_LINE_SURPLUS (mu_inc > 0 = 2 sigma - 1) and misses on R_{1/2} with prob >= (ln 2)^2/(4 zeta(2)) > 7301/100000 (no floor asserted for arbitrary zero-miss extensions)."
+      ]
+    },
+    {
+      "id": "EX_W79A_COEFF_HALF",
+      "kind": "point_process",
+      "definition": "Deterministic Solenoid Realization table (b=1 only) on degree-1 coefficient group V = R/Z (T_m Z = mZ mod 1), setting B_{l,1}(x,J,Z) = 1_{lx<=1} * 1_{{lZ} in [0,1/2)} and B_{l,b} = 0 for b >= 2.",
+      "properties": [
+        "Satisfies exact consistency P_{mU} = law_{P_U}(B_{ml,b}) for all m >= 1.",
+        "Horizontal marginal f(x,J) = (1/2) 1_{(0,1] x K}, raw mass sigma = 1/2, Boolean core f_1 identically 0.",
+        "Deterministic given U (P_U(B_{l,b}=1) in {0,1} everywhere), so THM_W79A_CERTAIN_LINE_SURPLUS single-line fractionality bound vanishes identically.",
+        "Misses on R_{1/2} with probability >= (ln 2)^2/(4 zeta(2)) > 7301/100000 since (R_{v_1} z, R_{v_2} z) is Haar on (R/Z)^2."
+      ]
+    },
+    {
+      "id": "EX_W79B_PRINCIPAL_LENGTH",
+      "kind": "family",
+      "definition": "Wave 79B blueprint.md Steps 77–78. Prime q=M≥11, N=q³, h=d=U=C=1, labels ceil(N/2) through N of coefficient one, cut at gcd(v,q)≤1. Smooth profiles between zero and one with ψ supported inside (1,2) and one on [6/5,9/5], ρ supported inside (1/64,1/8) and one on [1/32,1/16]. Positive signs, u=1/32, principal character, τ=0.",
+      "properties": [
+        "Retained label fraction at least 1/3. Each retained rational unit average equals −1/(q−1).",
+        "L=q and λ≥q/4. Real transform has real part at least 1/64 per retained label, giving g≥1/768.",
+        "K/Y=1/q. This is a pointwise density obstruction, with no assignment saturation asserted."
+      ]
+    },
+    {
+      "id": "EX_W79C_SUBPOISSON_ATOM",
+      "kind": "finite_tuple",
+      "definition": "Take m=29/25, P=707/1250, q=543/1250, and discrete law p on {0,1,3,4} with p_0=4228/15625, p_1=49039/93750, p_2=0, p_3=5887/31250, p_4=841/46875, coupled to A via the scaled greedy primal of THM_W79C_COUNT_TRANSPORT.",
+      "properties": [
+        "Exact factorial moments E[(X)_r]=m^r for r=1,2,3, E[(X)_4]<m^4, and E[(X)_r]=0 for all r≥5 (sub-Poisson to all orders).",
+        "Satisfies anchor (A), packing (B), void budget q≥e^(−m), X≥1 on A, E[X·1_A]=mP, and E[X·1_{A^c}]=mq.",
+        "Achieves m+q=1993/1250=1.5944<16049/10000.",
+        "Proves single-window factorial moment upper bounds E[(X)_r]≤m^r for all r≥1 cannot lift I₀ with q≥e^(−m) past 16049/10000; not claimed to lie in 𝒟."
+      ]
+    },
+    {
+      "id": "EX_W79D_TWO_GATES",
+      "kind": "family",
+      "definition": "At a single step g comparable to B/N take gj with 1≤j≤N and j a unit modulo 6, together with multiples of 6 through N/10 as indices.",
+      "properties": [
+        "For every fixed shear length, base miss throughout has positive probability. A vertical primitive of height 4/5 and horizontal residue 2 has horizontal spacing 5/4.",
+        "The simultaneous average criterion fails. Some bounded shear hits gate 1 or 6 almost surely by the residue-zero prefix and all units through 1.",
+        "This separates long base avoidance from long joint avoidance without asserting almost coverage."
+      ]
+    },
+    {
+      "id": "EX_W79D_CUBE",
+      "kind": "family",
+      "definition": "Use disjoint prime pairs p_i,q_i>3 with 2p_i/(3q_i) tending uniformly to one, p_i<2q_i, 1/200≤Σ1/p_i≤1/100. Multiply each product choosing one from every pair by 2 for evenly many p choices and 3 for odd. Retain a shrinking log bin W with internal edge weight ≥|W|/1600 as in Step 17. Take r copies (T^r+T^j)W for 0≤j<r and N=r|W|+1, sending T to infinity first, then r, then shrinking the bin on a diagonal.",
+      "properties": [
+        "These actual speeds are sparse on every translated progression of O(N) terms and tend uniformly to one speed ratio.",
+        "At a retained edge 2p_i z,3q_i z the centers a/z with gcd(a,6z)=1 survive 2 and 3 through different letters and fail 6. The limiting Δ(2,3) is at least 1/20000.",
+        "The distinct hit count has a Poisson limit of mean in [39/20,2] on extraction, with limiting burst penalty above 1/3 and positive miss probability.",
+        "The five-hit pattern repeats on geometric gates as in Step 14, even with linearly many disjoint tuples.",
+        "The finite check uses the slice {5673,5734,5781} for pairs (47,31),(61,41) to test the local splitting mechanism."
       ]
     }
   ]

@@ -1,0 +1,79 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W79A_RATIONAL_CUSP_VOID",
+      "kind": "proto_definition",
+      "symbol": "S_rho(c), Lambda_{F,rho}, K_{a,q}, Gamma_{a,q}, pi_rho, Omega_{c,rho}, Q_c, Omega_{c,rho}^Q",
+      "definition": "For reduced rho = a/q in Q_{>0} (gcd(a,q)=1) and 0 <= c_1 < c_2, set S_rho(c_1,c_2) = rho((c_1,c_2] x K), S_rho(c) = S_rho(0,c), Lambda_{F,rho} = {u in Q^2 : Fu in rho K x K}, K_{a,q} = {F=[[i,j],[w,eta]] in SL_2(K) : a|j, q|w}, and Gamma_{a,q} = {[[alpha,beta],[gamma_0,delta]] in SL_2(Z) : a|beta, q|gamma_0}. Map pi_rho : (SL_2(R) x K_{a,q})/Gamma_{a,q} -> SL_2(R)/SL_2(Z) by [(B,F)] |-> [diag(rho^{-1},1) B diag(rho,1)]. Put Omega_{c,rho} = pi_rho^{-1}(R_c), Q_c = {B in SL_2(R) : X,Z in (0,c], y_1 in (-1,0), y_2 in (0,1)}, Q_{c,1} = {B in R_c : y_1 in (-1,0), y_2 in (0,1)}, and Omega_{c,rho}^Q = pi_rho^{-1}(Q_{c,1}).",
+      "invariants": [
+        "pi_rho pushes Haar probability forward to Haar probability on SL_2(R)/SL_2(Z) because index [SL_2(Z):Gamma_{a,q}] = psi(a)psi(q) cancels mu(K_{a,q}) = 1/(psi(a)psi(q)).",
+        "Omega_{c,1} = R_c x SL_2(K) and mu(Omega_{c,rho}) = (ln(1/c))^2/zeta(2) for all c in [1/2,1) and all rho in Q_{>0}.",
+        "mu(Q_c) = zeta(2)^{-1} iint_{1-c<X,Z<=c, X+Z>1} (X+Z-1)/(XZ) dX dZ (0 on (0,1/2], 2/zeta(2)-1 at c=1).",
+        "mu(Omega_{c,rho}^Q) = (2(1-c)ln(1/c)-(ln(1/c))^2)/zeta(2); at c=1/2 exceeds 12930/100000 > 357/5000."
+      ],
+      "status": "audited",
+      "source": "Wave 79A blueprint.md Steps 1-7."
+    },
+    {
+      "id": "OBJ_W79A_CERTAINTY_RADIUS",
+      "kind": "proto_definition",
+      "symbol": "r(l,b), R_v^*, tau_v, Z_cert, mu_cert, mu_inc, mu_intra",
+      "definition": "For a Solenoid Realization table P_U of finite raw mass sigma, set the uncapped window radius r(l,b) = b/l in (0, infty). On each primitive line v with state (U_v, W_v, y_v) (y_v in R), put R_v^* = sup{b/l : (l,b)=1, b|W_v, B_{l,b}^{(v)}=1} in [0, infty] (sup empty = 0) and tau_v = ess inf R_v^* in [0, infty]. Define Z_cert = #{v prim : X_v>0, |y_v|<tau_v}, mu_cert = E[Z_cert], mu_inc = E[sum_{v:|y_v|>=tau_v} Y_v], and mu_intra = E[sum_v (H_v-1)_+].",
+      "invariants": [
+        "Line v hits iff |y_v| < R_v^* (covering |y_v| >= 1 when b > l), so Y_v(y_v) = Pr(R_v^* > |y_v|).",
+        "By layer-cake on [0, infty), 2 int E[R_v^*] dU dW = E[C_1] = 2 kappa <= 2 sigma < infty, hence tau_v <= E[R_v^*] < infty a.e., mu_cert = 2 int tau_v dU dW, and mu_inc = 2 int int_{tau_v}^infty Pr(R_v^* > y) dy dU dW = 2 int E[R_v^* - tau_v] dU dW.",
+        "Under zero miss (using independence of line arrays conditional on frame and common coefficient point z), Z_cert >= 1 a.s., mu_cert >= 1, and 2 sigma - 1 = E[(H-1)_+] = (mu_cert-1) + mu_inc + mu_intra."
+      ],
+      "status": "audited",
+      "source": "Wave 79A blueprint.md Steps 8-11."
+    },
+    {
+      "id": "OBJ_W79A_UNCOND_ROUGH_WEIGHT",
+      "kind": "proto_definition",
+      "symbol": "w_{10}, R_{10}, W_{10}, c_{10}",
+      "definition": "On [1/10, 1) define w_{10}(d) = u_{floor(10 d)} with (u_1..u_9) = (1, 1/2, 1/6, 1/6, 0, 2/15, 0, 0, 0) (zero outside [1/10, 7/10)), R_{10} = int_{1/10}^1 w_{10}(d) floor(1/d) dd = 1903/2100, W_{10}(x) = sum_{m>=1} w_{10}(x/m)/m, and c_{10} = R_{10}/sup_{x>0} W_{10}(x) = 272129/323530.",
+      "invariants": [
+        "D(s) = floor(1/s) almost everywhere on (1/10, 1) (differing only at s = 1/k, 2 <= k <= 9), avoiding INPUT_TWELVE_SPEEDS completely.",
+        "sup_{x>0} W_{10}(x) = 32353/30030 attained at floor(10x) = 13 (exact check n<1024, harmonic tail n>=1024).",
+        "c_{10} = 272129/323530 > 84112/100000; c_{10} * phi(M)/M > 5357/10000 whenever phi(M)/M > 63689/100000."
+      ],
+      "status": "audited",
+      "source": "Wave 79A blueprint.md Steps 12-15."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W79A_BOOL_REPAIR",
+      "kind": "family",
+      "definition": "For eps in (0, 1/50], enumerate Q_{>0} = {q_n}, pick P_n with phi(Q_{P_n})/Q_{P_n} < eps/2^{n+1}, put E = union_n ((0, q_n] x q_n U_{P_n}) (Vol(E) < eps/2), and define the Boolean Borel mask f_3 = 1_{((0,1] x (K \\ 2K)) union E} on A_+.",
+      "properties": [
+        "Boolean (P_U in {0,1}) with raw mass sigma(f_3) in [1/2, 1/2 + eps/2).",
+        "Passes THM_RATIONAL_DILATIONS Step 1 with M(F_{rho,1}) = infinity for all rho in Q_{>0} and unrecoupled THM_W77A_BLOCK_DILATIONS Step 17 w-tests with limit +infinity for weights of positive integral.",
+        "Passes THM_W79A_PRIMITIVE_RAY_AND_CUSPS outside-mass bound for all rho in Q_{>0} and c in (0,1], and zero-surplus Booleanness.",
+        "Under independent-bit marking, U_odd intersected with {2|(F' e_1)_1} forces miss(f_3) >= 1/(24 zeta(2)) - eps > 1/200 for all eps in (0, 1/50]."
+      ]
+    },
+    {
+      "id": "EX_W79A_INTRA_PARITY",
+      "kind": "point_process",
+      "definition": "Solenoid Realization table (b=1 only, independent of Z) drawing c ~ Uniform{0,1} and setting B_{l,1} = 1_{lx<=1} * 1_{v_2(lJ) == c mod 2} and B_{l,b} = 0 for b >= 2.",
+      "properties": [
+        "Satisfies exact consistency P_{mU} = law_{P_U}(B_{ml,b}) for all m >= 1.",
+        "Horizontal marginal f(x,J) = (1/2) 1_{(0,1] x K}, raw mass sigma = 1/2, Boolean core f_1 identically 0.",
+        "Line hit probability Y_v = 1 identically on {X_v <= 1/2, |y_v| < 1/2}, defeating naive f-level Boolean core reductions.",
+        "Exact mu_cert = 1/(2 zeta(2)) > 30396/100000, mu_inc = 3/(4 zeta(2)) > 45594/100000, mu_intra = 1 - 5/(4 zeta(2)) > 24009/100000; rules out zero miss for this table itself via THM_W79A_CERTAIN_LINE_SURPLUS (mu_inc > 0 = 2 sigma - 1) and misses on R_{1/2} with prob >= (ln 2)^2/(4 zeta(2)) > 7301/100000 (no floor asserted for arbitrary zero-miss extensions)."
+      ]
+    },
+    {
+      "id": "EX_W79A_COEFF_HALF",
+      "kind": "point_process",
+      "definition": "Deterministic Solenoid Realization table (b=1 only) on degree-1 coefficient group V = R/Z (T_m Z = mZ mod 1), setting B_{l,1}(x,J,Z) = 1_{lx<=1} * 1_{{lZ} in [0,1/2)} and B_{l,b} = 0 for b >= 2.",
+      "properties": [
+        "Satisfies exact consistency P_{mU} = law_{P_U}(B_{ml,b}) for all m >= 1.",
+        "Horizontal marginal f(x,J) = (1/2) 1_{(0,1] x K}, raw mass sigma = 1/2, Boolean core f_1 identically 0.",
+        "Deterministic given U (P_U(B_{l,b}=1) in {0,1} everywhere), so THM_W79A_CERTAIN_LINE_SURPLUS single-line fractionality bound vanishes identically.",
+        "Misses on R_{1/2} with probability >= (ln 2)^2/(4 zeta(2)) > 7301/100000 since (R_{v_1} z, R_{v_2} z) is Haar on (R/Z)^2."
+      ]
+    }
+  ]
+}

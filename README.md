@@ -16,7 +16,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 - [`STATE.md`](STATE.md) — Honest <=5-page state of the project (Lean checks, transitive dependency caveats, and literature baselines).
 - [`native/Lean-claims.md`](native/Lean-claims.md) & [`native/reproduce_all.py`](native/reproduce_all.py) — Full 25-package Lean verification map and single master reproducibility runner (`--fast`, `--manifests-only`, `--wave`, `--from-scratch`).
-- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 243 folders through `wave78c/`.
+- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 247 folders through `wave79d/`.
 - [`native/PROTOCOL.md`](native/PROTOCOL.md) — Research workflow, review criteria and extended test instructions.
 - [`native/objects.yaml`](native/objects.yaml) — Canonical mathematical objects, new proto-definitions, and killer counterexamples (JSON-compatible YAML).
 - [`native/claims.jsonl`](native/claims.jsonl) — Machine-readable Implication & Obstruction DAG.
@@ -26,9 +26,11 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 ## Latest results
 
-[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1291 claims and 900 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
+[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1312 claims and 915 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
 
-The graph includes 712 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=1000`, `conditional=78`, `conditional_audited=43`, `invalid=0`.
+The graph includes 730 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=1018`, `conditional=78`, `conditional_audited=43`, `invalid=0`.
+
+**[Wave 79A–79D](STATE.md#wave-79a79d)** adds 18 AI-audited results and three open questions. [79A](native/blueprints/wave79a.md) bounds primitive-ray mass. [79B](native/blueprints/wave79b.md) proves the rough-composite sieve and label-cut spectrum. [79C](native/blueprints/wave79c.md) excludes the planar Haar lattice with an interval section. [79D](native/blueprints/wave79d.md) studies simultaneous chart avoidance and recurrent bursts.
 
 **[Wave 78A–78C](STATE.md#wave-78a78c)** adds 15 AI-audited results, one unaudited proof and four open questions. [78A](native/blueprints/wave78a.md) studies zero-miss charts. [78B](native/blueprints/wave78b.md) proves a prime-modulus planar sieve and a polynomial-height dichotomy. [78C](native/blueprints/wave78c.md) separates the asymptotic and exact-LRC cases in the Master Reduction Theorem.
 

@@ -76,7 +76,7 @@ The half-extension void patch also gives 2∫_t^1 d≥r−1+log²(1/t)/ζ(2) by 
 Suppose X>1/2 and d,d₂ nonincreasing. Put d*=d(1/2+), e=2d₂(1/2+)≤4η. Then d*≥r and
 2s≥d*+r log 2 by integration over the two halves. Thus 2729/10000<s<1107/4000 using Step 8 and log 2>693/1000
 (the ratio r/s increases below 1/2). Test integral bases with matrix rows (a,0),(z,1/a), a↓1/2 from above,
-horizontal residue row (R,V) conditioned on R even and V a unit at primes through L. R is uniform with that parity there.
+horizontal residue row (R,V) conditioned on R odd and V a unit at primes through L. R is uniform with that parity there.
 The primitive row on remaining primes differs from independent Haar by total variation ≤Σ_{p>L}1/p².
 Columns (l,k) require 0<la≤1 and |alz+k+βula²|<a. Only l=1 enters. Choose az=1/2+2(a−1/2) up to an error <(a−1/2)/2 with a density. In time τ=βu/4 the possible hits
 are intervals tending to successive unit cells [j−1,j] of the letters (1,−j), j≥1. Cell zero ends strictly before the origin.

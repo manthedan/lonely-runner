@@ -1,6 +1,6 @@
 # State of the Lonely Runner project
 
-*Draft, 25 December 2026, through Wave 81D. There are 1353 claim cards in `native/claims.jsonl`, 952 objects/counterexamples in `native/objects.yaml` and 256 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
+*Draft, 25 December 2026, through Wave 82D. There are 1375 claim cards in `native/claims.jsonl`, 967 objects/counterexamples in `native/objects.yaml` and 261 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
 
 **Bottom line.** The Lonely Runner Conjecture (LRC) is open and nothing here proves it. The strongest universal result is machine-checked: clearance $`>0.5275/k`$ for every speed set. No result has been reviewed by a human mathematician. AI systems produced the arguments, the audits and this summary. The cards are authoritative where this summary paraphrases.
 
@@ -20,7 +20,7 @@ LRC says $`L(V)\ge1/(k+1)`$, with equality at $`V=\{1,\dots,k\}`$. The trivial b
 |---|---|---:|
 | `LEAN_VERIFIED` | Lean 4 proof, no `sorry`, three standard axioms. Build evidence differs, see Section 8. | 10 |
 | `DOUBLE_AUDITED` | Promoted after a second AI review (definition below). **Not** human review. | 319 |
-| `AUDITED` | AI cross-audit, not promoted further. | 765 |
+| `AUDITED` | AI cross-audit, not promoted further. | 784 |
 | `LITERATURE` | Published peer-reviewed external theorem (`INPUT_SZEMEREDI`, `INPUT_FIVE_SPEEDS`). Proof not checked here. | 2 |
 | `PROVED_UNAUDITED` | Written proof awaiting audit clearance. | 15 |
 | `DRAFT_MAIN_REPO` | Older prose draft, never audited in this system. | 18 |
@@ -33,7 +33,7 @@ The other cards are 133 cards marked `OPEN` and 90 falsified claims.
 - The tier is not a count of reviewers. Many Wave 61–64 results accepted by two cross-provider reviewers are recorded as `AUDITED` (for example `THM_W60C_EFFECTIVE_MARGIN` and `THM_W64A_UNRESTRICTED`).
 - On older cards the record is often not on the card: 241 of the 319 `source` fields do not mention an audit. Those histories were not re-verified for this document.
 
-**A tier is local.** Following `depends_on` transitively over all 1353 cards, **16 of 319** `DOUBLE_AUDITED` and **23 of 765** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=1057`, `conditional=73`, `conditional_audited=39`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
+**A tier is local.** Following `depends_on` transitively over all 1375 cards, **16 of 319** `DOUBLE_AUDITED` and **23 of 784** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=1076`, `conditional=73`, `conditional_audited=39`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
 
 **Calibration is limited.** The Wave 52 blind benchmark reports 6/6 planted errors found and 0/6 false alarms on 12 manuscripts (OpenAI and Anthropic language models). The missed-error rate on new proofs is unknown.
 
@@ -315,6 +315,16 @@ Sol’s AI reviews cleared 15 theorems and barriers after revisions, including a
 - [81B](native/blueprints/wave81b.md) gives a single-grid almost subcover of lower limiting relative size at least $`211/400`$ for polynomial-height almost covers with bounded-rank tight mass $`1/2\le c\le94/125+d`$, where $`d`$ is the internal ownership deficit fraction. The independent additive cylinder proof leaves the historical `THM_ADDITIVE_CYLINDER` at `DOUBLE_AUDITED`. The sparse sample question is `OPEN_W81B_POWER_SPARSE_SAMPLE`.
 - [81C](native/blueprints/wave81c.md) excludes one adelic lattice copy in dimensions at least eight at threshold 1.6049. Under fourth-level transport and the budget, the $`B=4`$ mass cutoff is $`m<14244/10000`$ for unit lengths and $`m<14354/10000`$ for variable lengths with exact pairs. `OPEN_W81C_RESIDUAL_COUNT_JOIN` records the remaining count laws and realization gap.
 - [81D](native/blueprints/wave81d.md) excludes heavy unit-height charts in IIb-2 under positive limiting translated-part miss, monotone total and even densities, and prime predecessor closure through 31 up to negligible exceptions. It also bounds completion cost by packet spread and proves a strict burst gap for sufficiently narrow bands.
+
+### Wave 80E and Waves 82A–82D
+
+Sol’s AI reviews cleared 19 theorems and barriers. Three new questions remain open.
+
+- [80E](native/blueprints/wave80e.md) excludes 14 of 15 residue pairs and 6 of 20 triples modulo 6 for middle support at heights 9/4, 7/3 and 12/5. The exterior doubling bound reaches 12/5. The pair {1,5} and mixed profiles remain among the cases in `OPEN_W80E_S15_AND_MIXED`.
+- [82A](native/blueprints/wave82a.md) combines two-line tests with the ray bound to force mass above 0.5365 for zero-miss charts with $`b=1`$ through height 17/5 at every conductor. Taller candidates remain in `OPEN_W82A_TALL_UNSCANNED_FLOOR`.
+- [82B](native/blueprints/wave82b.md) shows that polynomial-height almost covers agreeing up to $`o(N)`$ speeds with a full proper symmetric rank-two box with growing sides agree up to $`o(N)`$ speeds with one dilated initial interval. The sparse sample existence question remains open.
+- [82C](native/blueprints/wave82c.md) excludes one adelic lattice copy in dimensions at least six at threshold 1.6049. `OPEN_W82C_RESIDUAL_COUNT_JOIN` retains windows in dimensions three through five and the realization problem.
+- [82D](native/blueprints/wave82d.md) extends the heavy chart exclusion through height 201/200 under positive translated-part miss, predecessor closure through prime 31 up to negligible exceptions and two prefix comparisons. [81D](native/blueprints/wave81d.md) Step 9 now takes both residues odd, so odd cell indices give even differences.
 
 ## 8. All ten Lean-verified claims
 

@@ -1,0 +1,61 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W82B_VERTICAL",
+      "kind": "proto_definition",
+      "symbol": "P_η, L, D, Z",
+      "status": "audited",
+      "definition": "Use a common polynomial integer form u·i+b·k of fixed dimensions, r=dim i≥2, I_j→∞ and ∏I_j≍N. For every fixed C eventually its only zero on |i_j|≤C I_j, |k|≤C is trivial. R selects positive labels on bounded normalized indices (i_j/I_j) and finitely many fixed layers k. P_η takes all positive labels within normalized sup distance η of the signed selected indices on their same layers, adjoining the η-cube at zero on layer zero. Require an integer L≥1 with lim as η↓0 of limsup k_eff(P_η)/N<L. For arbitrarily small fixed ε require ≫_ε N primitive a with |a_j|≤ε I_j, z=u·a>0 and no lz in R for 1≤l<L.",
+      "invariants": [
+        "At small fixed δ>0 count winners in P_η from the auxiliary z with scaled error in [1/L+δ,1/L+2δ] as D, and all winners at absolute scaled error ≤1/(2L)+δ as Z.",
+        "For a bounded sweep in Step 12, after choosing ε small, D>0 and Z=0 force a sweep miss outside probability o(1). This event has positive lower probability given any fixed translated miss pattern of positive limiting probability, uniformly in the mesh.",
+        "L=1 requires no empty directions. A finite union of components in the same presentation is allowed."
+      ],
+      "source": "Wave 82B blueprint.md Steps 3–17."
+    },
+    {
+      "id": "OBJ_W82B_ROWS",
+      "kind": "proto_definition",
+      "symbol": "g, a, B, P=h/(ga), R=PB",
+      "status": "audited",
+      "definition": "At b>0 a row family on the list U_g of speeds divisible by g divided by g uses polynomial scales [B]=b, [a]≥[A]>0 and L=Na/B. On measure ≳σ=1/(Ba²) it gives ≳B distinct centers at width ≲1/L. The band height is Y=Nh/g. At each b maximize [ga] over further subsequences and all such choices.",
+      "invariants": [
+        "One can descend to any smaller positive hit exponent with g and a unchanged. A maximum exists by [ga]≤[h] and diagonal selection.",
+        "At the maximum a common digit on ≳B marked hits at modulus d of positive exponent, even after dividing their labels by a common subpower e, is impossible on measure ≳σ."
+      ],
+      "source": "Wave 82B blueprint.md Steps 30–42."
+    },
+    {
+      "id": "OBJ_W82B_CLIQUES",
+      "kind": "proto_definition",
+      "symbol": "(v_i,m_ij), d_ij",
+      "status": "audited",
+      "definition": "For k distinct labels in one reduced row take signed determinants v_i n_j−v_j n_i, i<j, divided by their joint gcd to give m_ij. A record consists of the ordered labels and these primitive minors. For prescribed positive s_i of sum b each edge ij is marked by a product d_ij of distinct primes, one at each exponent s_i, dividing m_ij.",
+      "invariants": [
+        "For i<j<l the relation m_ij v_l−m_il v_j+m_jl v_i=0 holds. At k=3 the coefficient vector is primitive.",
+        "In the selected records every marked product is coprime to all other minors and to every label. They can use disjoint pools per edge after a constant-factor loss."
+      ],
+      "source": "Wave 82B blueprint.md Steps 43–46."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W82B_DIGITS",
+      "kind": "family",
+      "definition": "For m→∞ let N=2m(m+1)+1. Take the positive values of i+(2m+1)j for |i|,|j|≤m.",
+      "properties": [
+        "The signed box is proper, both sides grow and its positive values are [1,N−1]. The normalized kernel stays bounded.",
+        "The miss is identically zero and limsup 2 k_eff/N≤3/2. This obstructs the zero-shift exclusion from properness alone."
+      ]
+    },
+    {
+      "id": "EX_W82B_SIGNED_BOX",
+      "kind": "family",
+      "definition": "For m≥3 tending to infinity let N=2m(m+1)+1. Take the positive values of i+(m²+1)j for |i|,|j|≤m.",
+      "properties": [
+        "All signed directions occur in the limit. Every fixed enlargement is eventually injective.",
+        "The limiting intensity 2 k_eff/N is 2/ζ(3)≥8/5 and liminf p_N>0."
+      ]
+    }
+  ]
+}

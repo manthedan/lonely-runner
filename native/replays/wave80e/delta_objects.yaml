@@ -1,0 +1,27 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W80E_PHI5_ENVELOPE",
+      "kind": "proto_definition",
+      "symbol": "U_5(t) >= Phi_5(t)",
+      "definition": "Over G = prod_{p>=5} Z_p, rho_5(u) = prod_{p>=5, p|u} (1-1/p) and Phi_5(t) = Pr_{u in G}(rho_5(u) <= t). U_5(t) is the exact integer-DP upper bound truncated at P=97 on 2000 bins (mass-rounding scale 10^18) convolved with tail inverse moments M_k = E[prod_{q>97} (1-1/q)^{-k X_q}] for k in {80, 160} (moment scale 10^15, using ((1-1/q)^{-k}-1)/q <= 2k/[q(q-2)] for q>=2k+2). Round t up to a bin and each conditional moment bound up at scale 10^15, clipping each at 1. Take the minimum of the two weighted sums and 1, with U_5(0)=0 and U_5(1)=1.",
+      "invariants": [
+        "Rounding every prime factor (p-1)/p down to a bin boundary and every division upward preserves Phi_5(t) <= U_5(t) (with equality at t=0,1).",
+        "U_5(59/100) < 1/1000, yielding cliff threshold w_0 = 59/100 and universal sum bounds c_4 = 381/250, c_3 = 733/500 for max F_i <= 999/1000."
+      ],
+      "status": "audited",
+      "source": "Wave 80E blueprint.md Steps 2–3 and verify.py check_phi5_cliff"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W80E_EXTERIOR_ESCAPE",
+      "kind": "finite_tuple",
+      "definition": "Finite exterior shift witness at height C = 12/5 (H = 72): n = 30, D = 13, q = 73, h = 25, signed representatives v = 2h = 50 and w = 3h - 2q = -71. Asymptotically for any 2/5 < b < 1, taking odd primes q -> inf, n = floor(q/(2+b)), and (2+b)/3 < h/n < min(2b, (2+b)/2) satisfies D < h < q/2 and the same escape.",
+      "properties": [
+        "gcd(25, 73) = 1, h > D, 2h < q, |v| <= H, |w| <= H, q > H, w == 3h (mod q).",
+        "Shift intervals [-133/50, 13/50] and [17/71, 163/71] overlap by 73/3550 and cover [-1, 1], showing b = 2/5 is sharp for THM_RIGHT_CONTACT Step 4."
+      ]
+    }
+  ]
+}

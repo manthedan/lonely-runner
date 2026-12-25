@@ -1,0 +1,39 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W82D_JUMPS",
+      "kind": "proto_definition",
+      "symbol": "K, h, u",
+      "definition": "For multiplicity Z of a stationary interval cover of start intensity λ, put h=1/(3λ). For 0≤u≤h/2 charge twice the time outside {1,4}, add −h+u(i−2) per jump between i and i+1, and add K per chronological jump pair at distance d. K is (h−d)₊ for equal signs, 2(h+u−d)₊ for up then down, and 2(h−u−d)₊ for down then up.",
+      "invariants": [
+        "A completed excursion through 2,3 pays a nonnegative total. Above four it pays at least u/2 times the total variation of the burst penalty and at least 6u/(h+u) times its duration.",
+        "For exact product pairs and lengths ≥h+u the increase in expected pair charge per unit time from u=0 is 2λ²u²."
+      ],
+      "status": "audited",
+      "source": "Wave 82D blueprint.md Steps 1–8."
+    },
+    {
+      "id": "OBJ_W82D_TRACE",
+      "kind": "proto_definition",
+      "symbol": "D, e, I_j",
+      "definition": "At integral chart height C in [1,2) let D,e be joint subsequential limits of right averages of d,2d₂ at C/2, with the densities of OBJ_W81D_ROW. Use a primitive horizontal residue row (R,V) with both entries odd and V a unit through increasing finite prime cutoffs. The columns (1,−j) give limiting time intervals I_j=[j−C,j], j≥1, on the rescaled sweep.",
+      "invariants": [
+        "The selection probabilities are e for odd j and 2D−e for even j. The first three are absent with probability at least 1−2D−e.",
+        "For C<2 only consecutive selected intervals connect. The upper bound for the conditional mean norm in Step 12 reduces to uniform prefixes of integer length even though the intervals overlap."
+      ],
+      "status": "audited",
+      "source": "Wave 82D blueprint.md Steps 10–15."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W82D_NOTCH",
+      "kind": "family",
+      "definition": "Take gj at any positive integer step g. Keep j≤N/20, and through 201N/200 keep all units modulo 30 except that on (N/2,51N/100] the rule is replaced by j=2k with k a unit modulo 30. Also keep j/7 for every replacement j divisible by 7, adding density 1/5250 below C/2.",
+      "properties": [
+        "All prime predecessors occur. Neither d nor d₂ is nonincreasing. Both prefix comparisons of Step 10 hold although 2d₂ at C/2 from the right exceeds its prefix average.",
+        "The limiting mass is s=3187/10500 with C²D²<4s−1<1/4 and the hit probability exceeds one half, passing the scalar sweep. The local row condition fails at D=2/15, e=4/15."
+      ]
+    }
+  ]
+}

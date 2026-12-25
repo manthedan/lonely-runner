@@ -1,0 +1,59 @@
+{
+  "wave_id": "wave82b",
+  "base_commit": "0d40a8cd980b0e4d088b22e6ed7621b4112c69a9",
+  "claim_ids": [
+    "THM_W82B_VERTICAL_SWEEP",
+    "THM_W82B_FULL_RANK_TWO",
+    "THM_W82B_DIVISOR_CLIQUES",
+    "THM_W82B_SAMPLE_SPECTRUM"
+  ],
+  "object_ids": [
+    "OBJ_W82B_VERTICAL",
+    "OBJ_W82B_ROWS",
+    "OBJ_W82B_CLIQUES",
+    "EX_W82B_DIGITS",
+    "EX_W82B_SIGNED_BOX"
+  ],
+  "audits": {
+    "THM_W82B_VERTICAL_SWEEP": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-82b-sol-v1",
+      "verdict": "ACCEPT",
+      "revisions_applied": false
+    },
+    "THM_W82B_FULL_RANK_TWO": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-82b-sol-v1",
+      "verdict": "ACCEPT",
+      "revisions_applied": false
+    },
+    "THM_W82B_DIVISOR_CLIQUES": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-82b-sol-v1",
+      "verdict": "ACCEPT",
+      "revisions_applied": false
+    },
+    "THM_W82B_SAMPLE_SPECTRUM": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-82b-sol-v1",
+      "verdict": "ACCEPT",
+      "revisions_applied": false
+    }
+  },
+  "files": {
+    "blueprint.md": "dce468eff51c67b876190ff11912fb4c081fb42a3876bed947919c23f1bafed2",
+    "delta_claims.jsonl": "ec3ba5430e4f9f2dce475243ac5297d1b051ec1e0d85255325976f4992325a06",
+    "delta_objects.yaml": "1201f74e2a90c7622c31e04ed81cb795a8bfd0ea27354d9f7da981fca358da89",
+    "summary.md": "1e4d6f7b325895fb50e8932655d030f82f25a0da57796fa2a266ceed3c6d6d69",
+    "verify.py": "a0c4b5482866a236d38520dd119d372b32a5a67bfc03cc624694aadf8ae7fbba",
+    "manifest.sha256": "7f585593e2b35ba15080dc7e6a4a50b2dfb0acc91560c8b4c683ae678fdec72d"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W82C_PRIMITIVE_VOID",
+      "kind": "proto_definition",
+      "symbol": "Z_x",
+      "definition": "Unfolded primitive-vector antipodal void count for K=1 of EX_W35A_ADELIC_LATTICE_ND (n>=3, m>0, bounded measurable S subset R^{n-1} of volume m, B=S x [-1/2,1/2] subset R^n): for x~Unif(B), set U_x=(B-x) union (x-B) (origin-symmetric of volume V_x=2m-v(x)=m(2-alpha_x) in [m,2m], where v(x)=vol(B intersect (2x-B)) and E_x[alpha_x]<=2^{-n} by Fubini) and Z_x=(1/2)|gZ^n_prim intersect U_x| in Z_{>=0}.",
+      "invariants": [
+        "Unfolding translation w gives p_1 = m E_x[Pr_g((gZ^n \\ {0}) intersect (B-x) = empty)] <= m E_x[Pr_g(Z_x = 0)].",
+        "Full-rank factorial moments equal (V_x/(2 zeta(n)))^k exactly for all 1 <= k <= n-1 via Mobius inversion and Rogers (1955) Thm. 1; in particular E_g[(Z_x)_2] = mu_x^2 with zero rank-1 error.",
+        "For codimension-one RREF D with primitive normal relation lambda, e_D|det D_{\\widehat i}|=|lambda_i| for every i. Hence R_3^{(4),supp=3} = 4 mu_x R_2^{(3)} unconditionally for all n>=5 (absolute convergence for n>=4), so Q_r(k)=(k-1)(k-2)(k-r)(k-r-1)/(2r(r+1)) makes the total |supp|=3 contribution (c_3+4c_4 mu_x)R_2^{(3)} nonpositive (discarded) for all M>=1 when c_3+4c_4c<0.",
+        "Rank-2 GL_2(Z)-HNF reduction forces a=1, d=M, gcd(b,M)=1 (phi(M) matrices only), empty at M=1, with exact Pick count |A([-1,1]^2) intersect Z^2|=4M+5."
+      ],
+      "status": "audited",
+      "source": "Wave 82C blueprint.md Steps 3-6."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W82C_K1_MOMENT_BARRIER",
+      "kind": "finite_tuple",
+      "definition": "Exact contiguous 9-point rational probability law on {0..8} at m=11469/10000 assigning 1/10^5 to each of {2,5,6,7} and solving {0,1,3,4,8} for r in {0,1,2,3,4} with E[X]=m, E[(X)_2]=m^2, E[(X)_3]=m^3+(13/100)m^2, and E[(X)_4]=m^4 (computed by exact Fraction Gaussian elimination in native/replays/wave82c/verify.py).",
+      "properties": [
+        "Strictly positive on all of {0..8}; satisfies E[(X)_3]<=m^3+3(zeta(n-1)/zeta(n)-1)m^2 (100-term bound at n=5, below n=3,4) and strict 5th-moment cap E[(X)_5]-m^5 <= (5803/2500)m^4 < (5120/2187)m^4 (Beckner's M=1 parallelogram bound at n=5, strictly below n=3,4) with zero M>=2 errors.",
+        "Satisfies full I_3 at c=16049/10000, q=c-m=229/500, P=m+1-c=271/500: anchor 2(m-1)-P^2=9/250000>0, packing (B) Q(m)=16379673/10600000000>0, p_0<=q, and transport for every integer j>=2 (checked explicitly for j=2..9 and by nondecreasing affine tail j(1-p_0-P)-m(1-P) for j>=9; 2p_1 approx 10520/10^4 rounded down, 2p_1+p_2>10520/10^4>10043/10^4).",
+        "Establishes that single-window X moment relaxations (deg<=5) with these anchor, packing, transport, and Beckner M=1 bounds do not exclude m=11469/10000 for n in {3,4,5}."
+      ]
+    },
+    {
+      "id": "EX_W82C_ZX_N5_BARRIER",
+      "kind": "finite_tuple",
+      "definition": "Exact 5-point rational probability law on {0,1,2,7,8} at m=11469/10000 and mu_z=11059595/10^7 matching E[(Z_x)_r]=mu_z^r (r=1,2,3) and E[(Z_x)_4]=mu_z^4+4 (computed by exact Fraction Gaussian elimination in native/replays/wave82c/verify.py).",
+      "properties": [
+        "100-term zeta(5) bracket certifies 0 < 2(1-mu_z zeta(5)/m) < 1/32 = 2^{-5} strictly (lying in (17420/10^8, 17422/10^8)).",
+        "Dimension-5 fourth-moment counting upper bound (same argument as n=7 with n=5 exponents) for E_x[R_3^{(4),supp=4} + R_2^{(4)}] exceeds 16 at m=11469/10000, so excess 4 is admitted. The full fourth-moment excess also includes 4 mu_x R_2^{(3)}, zero in this relaxation since the third factorial moment equals mu_z^3.",
+        "Attains m*p_0(Z_x) > 46994/10^5 (approx 46994/10^5 rounded down) > 2311901/5000000 = (2-m)(m+1-c), so the tested OBJ_W82C_PRIMITIVE_VOID degree-4 relaxation allowing excess 4 does not exclude n=5 at m=11469/10000."
+      ]
+    }
+  ]
+}

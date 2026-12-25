@@ -90,12 +90,12 @@ def sweeps():
         if all(abs(z*x-F(k, n)) > delta for z in (2, 4) for k in ks):
             check(full == F(2*delta, x)*sum(2*x < F(k, n) < 4*x for k in ks))
         tests += 1
-    # Even R and odd V give precisely one parity class per candidate cell.
+    # Odd R and odd V make R-jV even exactly for odd j.
     for modulus in (6, 10, 30, 210):
         for v in range(1, modulus, 2):
             for j in range(1, 8):
-                check({(u-j*v) % modulus for u in range(0, modulus, 2)}
-                      == set(range(j % 2, modulus, 2)))
+                check({(u-j*v) % modulus for u in range(1, modulus, 2)}
+                      == set(range((1-j) % 2, modulus, 2)))
     # Binary runs. Cost at a uniform prefix, then a nonuniform decreasing vector.
     for n in range(4, 15):
         for tail in product(range(2), repeat=n-3):

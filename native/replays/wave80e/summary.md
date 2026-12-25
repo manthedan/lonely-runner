@@ -1,0 +1,21 @@
+# Wave 80E Executive Summary
+
+Wave 80E (revised after offline adversarial audit) packages four exact, conductor-free Case 1 results at $`C \in \{9/4, 7/3, 12/5\}`$, two exact barriers, and one honest open bridge. All cards are marked `AUDITED` (or `OPEN`), and `verify.py` passes strict AST and isolated `-OB` replay.
+
+## Key Results
+
+1. **`THM_W80E_PHI5_CLIFF` (`OBJ_W80E_PHI5_ENVELOPE`)** — Exact integer-DP upper bound on $`\Phi_5(t) = \Pr_{u \in \prod_{p \ge 5} \mathbb Z_p}(\rho_5(u) \le t)`$ (`P=97`, `2000` bins, mass-rounding scale $`10^{18}`$; tail inverse moments $`k \in \{80, 160\}`$, moment scale $`10^{15}`$, Euler-factor bound $`((1-1/q)^{-k}-1)/q \le 2k/[q(q-2)]`$ for $`q \ge 2k+2`$):
+   - Cliff threshold $`w_0 = 59/100`$: $`\Phi_5(59/100) < 1/1000`$, and $`\Phi_5(55/100) < 6 \times 10^{-5}`$.
+   - Universal sum dichotomies when $`\max F_i \le 999/1000`$: strict 4-ray $`\sum F_i \ge 381/250 = 1.524`$ (via `THM_FOUR_RAYS`), strict 3-ray $`\sum F_i \ge 733/500 = 1.466`$ (via `THM_ODD_TRIPLES`).
+   - Global dominance $`\Phi_5(t) \le t`$ for all $`t \in [0, 1]`$ (with equality at $`t = 0, 1`$).
+2. **`THM_W80E_UNIT_MEAN_EXT`** (`ACCEPT` in audit) — Self-contained extension of `THM_UNIT_MEAN` across $`2 < C \le 23/8`$: $`U_{9/4} \ge 5/144`$, $`U_{7/3} \ge 5/162`$, $`U_{12/5} \ge 1/36`$, $`U_{23/8} \ge 5/864`$.
+3. **`THM_W80E_MIDDLE_AND_MOD6`** — The three earlier middle-floor constants ($`59/3200`$, $`59/4800`$, $`59/8000`$) are **withdrawn**. All **14 of 15** mod-6 support pairs (all except `S = {1, 5}`) and **6 of 20** mod-6 support triples (`{0,1,4},{0,2,3},{0,2,5},{0,3,4},{1,2,4},{2,4,5}`) on $`H_{\mathrm{mid}} = (1, 2-a)`$ are excluded unconditionally at all three heights $`C \in \{9/4, 7/3, 12/5\}`$, using pure quadruples on $`(1/2, C/4)`$ (covering $`(5/9, 7/12)`$ at $`7/3`$ and $`(8/15, 3/5)`$ at $`12/5`$), pure triples on $`(C/4, C/3)`$, pure pairs on $`(C/3, 1)`$, and Fubini translates $`y = y_0 + \delta - x/2`$:
+   - 12 pairs and all 6 triples have strict zero overlap ($`M \ge 1 + U_C > 1`$: $`149/144, 167/162, 37/36`$).
+   - `{1, 3}` and `{3, 5}` incur exact overlap $`a/9`$ at even marks of $`3`$-adic valuation $`1`$ in $`W_C`$, leaving $`M \ge 1 + U_C - a/9 \ge 1 + a/36 > 1`$ ($`145/144, 163/162, 181/180`$).
+4. **`THM_W80E_EXTERIOR_12_5`** — Extends `THM_RIGHT_CONTACT` Steps 2–6 and `THM_W60A_PRODUCTS` from $`C = 9/4`$ to $`2 < C = 2+b \le 12/5`$ (restricting the blocker argument to coprime inputs without strict shifted clearance for $`D/n`$ sufficiently close to $`b`$, counting the other inputs as exceptions, using $`q > Cn`$ and $`0 < 2h < q`$, explicitly including $`e=3, k \ge 3`$ via $`3(2-2d)n`$, carrying $`O(1 + D - 2n/5)`$ boundary-strip terms at $`b = 2/5`$, transferring $`R(v) \ge -f(v)f(\frac32(Q-v))`$ via $`\det = \pm 3`$ on $`(q, h) \mapsto (v, w) = (q-2h, 3h)`$, and bounding $`T_C(D)`$ by the single count of occupied multiples of $`3`$ in $`[3(n-D), Cn]`$). Rules out `EX_W58A_WINDOW` locally ($`R(v) = -1/8`$) at $`C = 7/3`$ and $`C = 12/5`$, and extends Step 8 to all $`2 < C < 3`$.
+5. **`BARRIER_W80E_EXTERIOR_CEILING`** (`EX_W80E_EXTERIOR_ESCAPE`, `kind: finite_tuple`) — Sharpness of $`b = 2/5`$ via $`n=30, D=13, q=73, H=72, h=25, v=50, w=-71`$ (overlap $`73/3550`$) and asymptotic family for $`2/5 < b < 1`$ with odd primes $`q \to \infty`$, $`n = \lfloor q/(2+b) \rfloor`$, $`(2+b)/3 < h/n < \min(2b, (2+b)/2)`$.
+6. **`BARRIER_W80E_PRIMITIVE_MOD6_AND_INTERVAL`** — Proves no probability law on the $`24`$ primitive pairs in $`(\mathbb Z/6\mathbb Z)^2`$ makes $`(r_x, r_q, r_q - r_x, r_q + r_x)`$ uniform even mod $`2`$ (sum $`1 < 3/2`$) or mod $`3`$ (sum $`1 < 4/3`$), and gives short nonconvexity proofs for both $`\Phi_5`$ (unbounded left secant slope $`\gtrsim \varepsilon^{-1/2}`$ at $`4/5`$) and 4-ray (midpoint $`(1/2, 1/2, 0, 0)`$ gives $`S + m = 3/2 < 2`$).
+
+## Honest Open Gap (`OPEN_W80E_S15_AND_MIXED`)
+
+`OPEN_W36B_SATURATED_WINDOW` and `OPEN_CASE1_ALL_CN` remain `OPEN`. Specific unresolved targets (not an exhaustive list) include: repairing unconditional conductor-free middle mass floors, excluding $`S = \{1, 5\}`$ and the remaining $`14`$ mod-6 triples (including `{0, 2, 4}`) on $`H_{\mathrm{mid}}`$, and excluding mixed-residue profiles with $`\operatorname*{ess\,sup} F > 999/1000`$.

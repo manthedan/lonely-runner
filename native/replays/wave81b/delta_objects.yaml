@@ -1,0 +1,72 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W81B_EXPOSURE",
+      "kind": "proto_definition",
+      "symbol": "E(D,η,W), H(D,η,τ,W)",
+      "status": "audited",
+      "definition": "For a list of ≤N positive integer speeds and uniform t mod 1 count |vt−n|≤D/W. Delete every hit at a most populated center n/v, breaking ties by least center. E is the event that at least ηN hits remain. H contains labels surviving on measure ≥τ/(NW²) inside E, at fixed D,η,τ>0.",
+      "invariants": [
+        "At polynomial speed height and N^ε≤W≤N^C the event has measure O(1/(NW²)). Positive-density exposure forces boundedly many centered rank-two boxes of volume O(N) up to any fixed relative loss.",
+        "For IJ comparable to N and I≥J≥1 an injective cW enlargement and positive off-axis density suffice for exposure up to o(N) labels at suitable fixed parameters. Each box loses all but O(J+L/W) off-axis labels on any g[1,L], where J is the shorter length."
+      ],
+      "source": "Wave 81B blueprint.md Steps 1–19."
+    },
+    {
+      "id": "OBJ_W81B_FACTORED_MULTIPLIER",
+      "kind": "proto_definition",
+      "symbol": "r | d,  N^b≤r<2N^b",
+      "status": "audited",
+      "definition": "For a small-doubling list in a W,A sample with [W/A]>0 choose 0<b<min([A],[W/A])/3. Apply positive Fejér tests at rt for every integer r in this band with order proportional to W/r up to subpowers. The resulting Fourier multipliers d inherit a divisor in this band.",
+      "invariants": [
+        "Divisor counting bounds the cost of merging multipliers by a subpower. In the endpoint projective calculation the surviving selected moduli still have divisors of exponent b.",
+        "Pairs sharing that divisor have lcm exponent strictly between 1/2 and 1 after selection by common-direction population. With s=gcd(d₁,d₂), q=lcm(d₁,d₂), m|q, aᵢ=gcd(m,dᵢ), one has m/q=(a₁/d₁)lcm(s,a₂)/d₂."
+      ],
+      "source": "Wave 81B blueprint.md Steps 25–41."
+    },
+    {
+      "id": "OBJ_W81B_SWEEP",
+      "kind": "proto_definition",
+      "symbol": "G, X, c, P, d, b(u)",
+      "status": "audited",
+      "definition": "On extraction let G be tight in bounded-rank progressions of volume O(N) at each fixed tolerance and let X have additive energy o(N³). Use c=lim |G|/N, P=lim p_N(G), d=lim (|G|−k_eff(G))/N. For an almost cover with P>0 only, apply the upper cut of Step 50. At speed scale B after the upper cut, b(u) is the limiting sum over finite positive ratios in X of original winner weights times min(uv/(2B),1).",
+      "invariants": [
+        "G is unique up to o(N). For an almost cover with P>0 the retained finite positive mass in X exceeds one, so b reaches one at finite displacement h.",
+        "For an almost cover with P>0 only, every tight subpart of mass x and hit probability y satisfies 4x−1≤y². Condition on any simultaneous restricted G misses of positive probability at a finite mesh from zero through at most h. The restricted X winning mass exceeds or equals 3/2 minus half the sum of squared gaps in the b values including 0 and 1. A uniform lower probability gives strict gain."
+      ],
+      "source": "Wave 81B blueprint.md Steps 46–57."
+    },
+    {
+      "id": "OBJ_W81B_AUXILIARY_CONE",
+      "kind": "proto_definition",
+      "symbol": "R, Zδ, U",
+      "status": "audited",
+      "definition": "R is a selection of positive speeds in a centered polynomial-step box, injective through N^ε enlargement, with all sides growing and volume comparable to N. In a fixed open patch missed by both signs of its normalized index directions, choose a rectangle away from the coordinate planes and the limiting kernel. Zδ consists of absolute speeds of primitive indices scaled into this rectangle after division by δ times each side length. U records a Zδ hit of radius δ/N with reduced denominator above the speed divided by N^(ε/2).",
+      "invariants": [
+        "For fixed sufficiently small δ and rank r≥2 the measure of U is comparable to δ^(r+1). Given U, R hits at radius K/N have probability O(δ(K+1)) for fixed K≥1.",
+        "For A tight in translated O(N)-term progressions the sum of gcd(z,b)/max(z,b) over z in Zδ and b in A is o(N). At any deterministic shift, given U, A hit probability is at most 2|A|/N+O(δ^(r+1))+o(1)."
+      ],
+      "source": "Wave 81B blueprint.md Steps 61–69."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W81B_DILUTION",
+      "kind": "family",
+      "definition": "Let ℓ→∞, m=2^ℓ, B the least power of two greater than 8ℓ³, I=30m, J=2mB, N=m²ℓ+1, d=I⌈N^(1/4)⌉. Use i+dj with i=30a+1, 0≤a<m, j=Bb+2ℓ²s+s², m≤b<2m and 1≤s≤ℓ.",
+      "properties": [
+        "The N−1 labels lie in [dJ/2,dJ] and liminf 2 k_eff/N≥5/3. At W=A=⌈N^(1/5)⌉ there are N−o(N) survivors on measure ≳1/(NW²) up to subpowers.",
+        "Energy is O(m⁶ℓ²)=o(N³), which prevents constant-factor saturation at every fixed threshold and positive-density capture by bounded-rank progressions of volume O(N). The example does not require almost coverage."
+      ]
+    },
+    {
+      "id": "EX_W81B_HYBRID",
+      "kind": "family",
+      "definition": "For m→∞ use v=m¹², n=3m², N=4m²+1. Take the m² speeds i+vj with 1≤i,j≤m and the n additional speeds v⌊m/2⌋+2n²s+s², 1≤s≤n.",
+      "properties": [
+        "The added speeds have pair sums unique up to ordering and energy 2n²−n. All speeds are polynomial in N.",
+        "The limiting effective mass is 3/2+1/(2ζ(3)). The rectangle occupies a limiting quarter and the sparse complement may overlap it in speed scale. The missing directions argument gives liminf p_N>0."
+      ]
+    }
+  ]
+}

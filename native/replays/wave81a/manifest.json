@@ -1,0 +1,49 @@
+{
+  "wave_id": "wave81a",
+  "base_commit": "cd2faa9059cd500210a57c72b63883aa7fd70ce5",
+  "claim_ids": [
+    "THM_W81A_SHARP_RAY_AND_HEIGHT_JUMP",
+    "THM_W81A_LOW_PRIME_CONDUCTOR_HEIGHT",
+    "BARRIER_W81A_RAY_ISOLATION_CEILING",
+    "OPEN_W81A_TALL_UNSCANNED_FLOOR"
+  ],
+  "object_ids": [
+    "OBJ_W81A_SHARP_RAY",
+    "EX_W81A_RAY_MASK_12",
+    "EX_W81A_RAY_SMOOTH_COMBO"
+  ],
+  "audits": {
+    "THM_W81A_SHARP_RAY_AND_HEIGHT_JUMP": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-81a-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W81A_LOW_PRIME_CONDUCTOR_HEIGHT": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-81a-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "BARRIER_W81A_RAY_ISOLATION_CEILING": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-81a-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "842813e607389483ae1f81eea66f79796ae34dc421e36b3d62035188c14b1744",
+    "delta_claims.jsonl": "76cb36b7f0005d2e3905f5ce8c8abe4de55ab81ca2db7c2605f41f9894763c2a",
+    "delta_objects.yaml": "110fddbb606f10913df72a48db8b9a4f83dc6e173b1a3c1b1343290a7e6b3c1f",
+    "summary.md": "db454ea2a9a95bce2c2cbba3f94b30ac895cc6c647a8ed5de056e2d227d92913",
+    "verify.py": "4daa604731b8d49dc929d7510206ec60a0ed763005adaf752d4d5cdab781a481",
+    "manifest.sha256": "1a4d26e8ece6156326c6ad07215ea16e6819b9e937cb9d4f2ad9ddcf63143720"
+  }
+}

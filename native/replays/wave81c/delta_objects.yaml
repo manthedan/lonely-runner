@@ -1,0 +1,49 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W81C_FIVE_INTERVAL_B4",
+      "kind": "proto_definition",
+      "symbol": "T_5(h)",
+      "definition": "Five-interval sliding-window marginal relaxation for a unit-length stationary exact-pair simple point process with B=4: for h∈(0,1/2), partition (0,1+2h] into lengths (h,h,1−2h,h,h) with counts (t₀,t₁,t₂,t₃,t₄)∈ℤ_{≥0}⁵ satisfying X_j=t_j+t_{j+1}+t_{j+2}≤4 (j=0,1,2) (315 valid states), exact mean/pair moments E[t_i]=m|I_i|, E[(t_i)_2]=m²|I_i|², E[t_it_j]=m²|I_i||I_j|, and window marginal equality X₀=^dX₁=^dX₂.",
+      "invariants": [
+        "Identity A lower bound p₀≥(2−m)²/5+2mh/5−4m²h²/5 is maximized in h at h=1/(4m) (for m>1/2), giving (4m²−16m+17)/20; exact equality is attained at the witnessed point m=3/2, h=1/6 (EX_W81C_5SYM_P0_TIGHT).",
+        "Identity B lower bound p₂≥(m²(1+8h−48h²)−E[(X)_3])/14 is maximized in h at h=1/12, giving (4m²−3E[(X)_3])/42; exact equality is attained at the witnessed point m=29/25, h=1/12, E[(X)_3]=m³ (EX_W81C_5SYM_P2_TIGHT).",
+        "Moment-free floor p₂+p₄≥m²/36 (equivalently 3p₃−5p₂≤m²/3) for all unit-length B=4 exact-pair processes.",
+        "Length-agnostic 3-interval analogue (lengths h,1−h,h, 55 valid states) gives p₀≥(3m²−12m+13)/18 for m≥1/3 (taking s→∞ at m=1/3)."
+      ],
+      "status": "audited",
+      "source": "Wave 81C blueprint.md Steps 5–7."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W81C_5SYM_P0_TIGHT",
+      "kind": "finite_tuple",
+      "definition": "Exact 22-state rational probability distribution on valid 5-interval B=4 tuples (t₀,t₁,t₂,t₃,t₄) at m=3/2, h=1/6 (lengths 1/6,1/6,2/3,1/6,1/6) with X_j=t_j+t_{j+1}+t_{j+2}≤4, exact pair moments, and X₀=^dX₁=^dX₂ (full exact Fraction table in native/replays/wave81c/verify.py).",
+      "properties": [
+        "Attains p₀=1/10 exactly, matching (4m²−16m+17)/20 at m=3/2.",
+        "Satisfies the void budget p₀<c−m=1049/10000 alone, but fails j=4 I₃ transport since P_max=21/25<8951/10000=m+1−c.",
+        "Proves OBJ_W81C_FIVE_INTERVAL_B4 with the void budget alone cannot exclude B=4 at m=3/2."
+      ]
+    },
+    {
+      "id": "EX_W81C_5SYM_P2_TIGHT",
+      "kind": "finite_tuple",
+      "definition": "Exact 25-state rational probability distribution on valid 5-interval B=4 tuples (t₀,t₁,t₂,t₃,t₄) at m=29/25, h=1/12 (lengths 1/12,1/12,5/6,1/12,1/12) with X_j=t_j+t_{j+1}+t_{j+2}≤4, exact pair moments, E[(X₀)_3]=m³, and X₀=^dX₁=^dX₂ (full exact Fraction table in native/replays/wave81c/verify.py).",
+      "properties": [
+        "Attains p₂=10933/656250=43732/2625000 exactly, matching (4m²−3m³)/42 at m=29/25.",
+        "Attains p₂+p₄=m²/36=841/22500 exactly.",
+        "Its common marginal differs from EX_W80C_PERTURBED_SUBPOISSON (see EX_W81C_PERTURBED_5SYM for an exact target-marginal witness at h=1/12)."
+      ]
+    },
+    {
+      "id": "EX_W81C_PERTURBED_5SYM",
+      "kind": "finite_tuple",
+      "definition": "Exact 27-state rational probability distribution on valid 5-interval B=4 tuples (t₀,t₁,t₂,t₃,t₄) at m=29/25, h=1/12 (lengths 1/12,1/12,5/6,1/12,1/12) with X_j=t_j+t_{j+1}+t_{j+2}≤4, exact pair moments, and common marginal X₀=^dX₁=^dX₂=EX_W80C_PERTURBED_SUBPOISSON (full exact Fraction table in native/replays/wave81c/verify.py).",
+      "properties": [
+        "Matches the exact EX_W80C_PERTURBED_SUBPOISSON marginal (t=1/20, p₂>172/10000, p₂+p₄>380/10000) verbatim.",
+        "Proves OBJ_W81C_FIVE_INTERVAL_B4 at h=1/12 cannot kill EX_W80C_PERTURBED_SUBPOISSON."
+      ]
+    }
+  ]
+}

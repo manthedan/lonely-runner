@@ -1,0 +1,61 @@
+{
+  "wave_id": "wave81b",
+  "base_commit": "cd2faa9059cd500210a57c72b63883aa7fd70ce5",
+  "claim_ids": [
+    "THM_W81B_GRID_EXPOSURE",
+    "BARRIER_W81B_DILUTION",
+    "THM_W81B_FACTORED_CYLINDER",
+    "THM_W81B_ALL_RANK_SWEEP",
+    "OPEN_W81B_POWER_SPARSE_SAMPLE"
+  ],
+  "object_ids": [
+    "OBJ_W81B_EXPOSURE",
+    "OBJ_W81B_FACTORED_MULTIPLIER",
+    "OBJ_W81B_SWEEP",
+    "OBJ_W81B_AUXILIARY_CONE",
+    "EX_W81B_DILUTION",
+    "EX_W81B_HYBRID"
+  ],
+  "audits": {
+    "THM_W81B_GRID_EXPOSURE": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-81b-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "BARRIER_W81B_DILUTION": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-81b-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W81B_FACTORED_CYLINDER": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-81b-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W81B_ALL_RANK_SWEEP": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-81b-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "ec16ee94ec683e2572df5c845ee953929776463eaccf93c2da9076f4848c7bda",
+    "delta_claims.jsonl": "7aec650fa9396896fbf03ccf0bbaf6777e9184242843f67a210c7df918ef1113",
+    "delta_objects.yaml": "d848c1608cbd1f4881f5f495c5ec55b58378ee80f61924ed1d0eb75ef4d16f3f",
+    "summary.md": "e2fc2a9a6819e0ede16e29d24306c3019a74e1ed789ad5ff37aba96a8b656054",
+    "verify.py": "96f5514266dc268126bdcbc805093e02232c4b2b9333d54d293ebd65b70fb24d",
+    "manifest.sha256": "309fbfc238c96a62a9b32ee4ae1a254c3ed837d1c45f818f2429f3651a82b2f8"
+  }
+}

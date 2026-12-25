@@ -7290,6 +7290,107 @@
       ],
       "status": "audited",
       "source": "Wave 80D blueprint.md Steps 11–18."
+    },
+    {
+      "id": "OBJ_W81A_SHARP_RAY",
+      "kind": "proto_definition",
+      "symbol": "r(C, Z), U_ray(C), K_{a,b}, S_d^{(30)}",
+      "definition": "For finite C >= 1 and Z in (0, 1), define the sharpened ray-isolation cutoff r(C, Z) = min(floor(C/Z), floor((C-Z)/(1-Z))) and open region U_ray(C) = {B = [[X, Z], [-p, q]] in SL_2(R) : Z in (0, 1), X > C - Z, p in (1, 1/Z), q = (1 - Zp)/X in (0, 1)}. Define the 2,3-adic valuation partition K_{a,b} = {J in K : v_2(J) = a, v_3(J) = b} (Haar measure 2^{-(a+1)} * 2 * 3^{-(b+1)}), the squarefree low-prime partition S_d^{(30)} = {J in K : gcd(J, 30) = d} for d | 30 (measure phi(30/d)/30), and the canonical tail-periodic dual phi(a, b, Z) = y_{can(a, b), t(Z)} with K_2 = 3, K_3 = 2, P_2 = P_3 = 2. For every Z in (0,1), including C=1 and cutoff ties, set A=C/Z, B=(C-Z)/(1-Z), r=min(floor(A),floor(B)). Choose 0<q<1/B, with q<1/r if r=floor(A), otherwise 1/(r+1)<q<1/B (then r=floor(B) and B<r+1). Choose C-Z<X<(1-Z)/q and set p=(1-Xq)/Z. These strict choices give an open fiber in (X,p), with 1<p<1/Z, 0<q<1 and precisely the first r hits since rq<1 and either (r+1)Z>C or (r+1)q>1. The discrete diagonal action is properly discontinuous by the real factor, so the quotient map is a local homeomorphism with quotient measure locally given by product Haar.",
+      "invariants": [
+        "r(C, Z) is nondecreasing in C, satisfies r(2, Z) = 2 on (0,1/2) U (2/3,1) and 3 on (1/2,2/3), r(3, Z) <= 5, r(17/5, Z) <= 6, and r(m, Z) <= 2m-1 (<= m on (0, 1/(2m)]).",
+        "r(C, Z) is exact-optimal among single-ray positive-matrix regions X > 0, p in (1, 1/Z), 0<q<1 via cancellation of s = floor((p-1)/q) in 1 = Xq + Zp > (C-Z)q + Z.",
+        "Exact summed canonical weights: w_2 = (1/2, 1/4, 1/8, 1/12, 1/24) and w_3 = (2/3, 2/9, 1/12, 1/36), each summing to 1."
+      ],
+      "status": "audited",
+      "source": "Wave 81A blueprint.md Steps 1-2, 4-8."
+    },
+    {
+      "id": "OBJ_W81B_EXPOSURE",
+      "kind": "proto_definition",
+      "symbol": "E(D,η,W), H(D,η,τ,W)",
+      "status": "audited",
+      "definition": "For a list of ≤N positive integer speeds and uniform t mod 1 count |vt−n|≤D/W. Delete every hit at a most populated center n/v, breaking ties by least center. E is the event that at least ηN hits remain. H contains labels surviving on measure ≥τ/(NW²) inside E, at fixed D,η,τ>0.",
+      "invariants": [
+        "At polynomial speed height and N^ε≤W≤N^C the event has measure O(1/(NW²)). Positive-density exposure forces boundedly many centered rank-two boxes of volume O(N) up to any fixed relative loss.",
+        "For IJ comparable to N and I≥J≥1 an injective cW enlargement and positive off-axis density suffice for exposure up to o(N) labels at suitable fixed parameters. Each box loses all but O(J+L/W) off-axis labels on any g[1,L], where J is the shorter length."
+      ],
+      "source": "Wave 81B blueprint.md Steps 1–19."
+    },
+    {
+      "id": "OBJ_W81B_FACTORED_MULTIPLIER",
+      "kind": "proto_definition",
+      "symbol": "r | d,  N^b≤r<2N^b",
+      "status": "audited",
+      "definition": "For a small-doubling list in a W,A sample with [W/A]>0 choose 0<b<min([A],[W/A])/3. Apply positive Fejér tests at rt for every integer r in this band with order proportional to W/r up to subpowers. The resulting Fourier multipliers d inherit a divisor in this band.",
+      "invariants": [
+        "Divisor counting bounds the cost of merging multipliers by a subpower. In the endpoint projective calculation the surviving selected moduli still have divisors of exponent b.",
+        "Pairs sharing that divisor have lcm exponent strictly between 1/2 and 1 after selection by common-direction population. With s=gcd(d₁,d₂), q=lcm(d₁,d₂), m|q, aᵢ=gcd(m,dᵢ), one has m/q=(a₁/d₁)lcm(s,a₂)/d₂."
+      ],
+      "source": "Wave 81B blueprint.md Steps 25–41."
+    },
+    {
+      "id": "OBJ_W81B_SWEEP",
+      "kind": "proto_definition",
+      "symbol": "G, X, c, P, d, b(u)",
+      "status": "audited",
+      "definition": "On extraction let G be tight in bounded-rank progressions of volume O(N) at each fixed tolerance and let X have additive energy o(N³). Use c=lim |G|/N, P=lim p_N(G), d=lim (|G|−k_eff(G))/N. For an almost cover with P>0 only, apply the upper cut of Step 50. At speed scale B after the upper cut, b(u) is the limiting sum over finite positive ratios in X of original winner weights times min(uv/(2B),1).",
+      "invariants": [
+        "G is unique up to o(N). For an almost cover with P>0 the retained finite positive mass in X exceeds one, so b reaches one at finite displacement h.",
+        "For an almost cover with P>0 only, every tight subpart of mass x and hit probability y satisfies 4x−1≤y². Condition on any simultaneous restricted G misses of positive probability at a finite mesh from zero through at most h. The restricted X winning mass exceeds or equals 3/2 minus half the sum of squared gaps in the b values including 0 and 1. A uniform lower probability gives strict gain."
+      ],
+      "source": "Wave 81B blueprint.md Steps 46–57."
+    },
+    {
+      "id": "OBJ_W81B_AUXILIARY_CONE",
+      "kind": "proto_definition",
+      "symbol": "R, Zδ, U",
+      "status": "audited",
+      "definition": "R is a selection of positive speeds in a centered polynomial-step box, injective through N^ε enlargement, with all sides growing and volume comparable to N. In a fixed open patch missed by both signs of its normalized index directions, choose a rectangle away from the coordinate planes and the limiting kernel. Zδ consists of absolute speeds of primitive indices scaled into this rectangle after division by δ times each side length. U records a Zδ hit of radius δ/N with reduced denominator above the speed divided by N^(ε/2).",
+      "invariants": [
+        "For fixed sufficiently small δ and rank r≥2 the measure of U is comparable to δ^(r+1). Given U, R hits at radius K/N have probability O(δ(K+1)) for fixed K≥1.",
+        "For A tight in translated O(N)-term progressions the sum of gcd(z,b)/max(z,b) over z in Zδ and b in A is o(N). At any deterministic shift, given U, A hit probability is at most 2|A|/N+O(δ^(r+1))+o(1)."
+      ],
+      "source": "Wave 81B blueprint.md Steps 61–69."
+    },
+    {
+      "id": "OBJ_W81C_FIVE_INTERVAL_B4",
+      "kind": "proto_definition",
+      "symbol": "T_5(h)",
+      "definition": "Five-interval sliding-window marginal relaxation for a unit-length stationary exact-pair simple point process with B=4: for h∈(0,1/2), partition (0,1+2h] into lengths (h,h,1−2h,h,h) with counts (t₀,t₁,t₂,t₃,t₄)∈ℤ_{≥0}⁵ satisfying X_j=t_j+t_{j+1}+t_{j+2}≤4 (j=0,1,2) (315 valid states), exact mean/pair moments E[t_i]=m|I_i|, E[(t_i)_2]=m²|I_i|², E[t_it_j]=m²|I_i||I_j|, and window marginal equality X₀=^dX₁=^dX₂.",
+      "invariants": [
+        "Identity A lower bound p₀≥(2−m)²/5+2mh/5−4m²h²/5 is maximized in h at h=1/(4m) (for m>1/2), giving (4m²−16m+17)/20; exact equality is attained at the witnessed point m=3/2, h=1/6 (EX_W81C_5SYM_P0_TIGHT).",
+        "Identity B lower bound p₂≥(m²(1+8h−48h²)−E[(X)_3])/14 is maximized in h at h=1/12, giving (4m²−3E[(X)_3])/42; exact equality is attained at the witnessed point m=29/25, h=1/12, E[(X)_3]=m³ (EX_W81C_5SYM_P2_TIGHT).",
+        "Moment-free floor p₂+p₄≥m²/36 (equivalently 3p₃−5p₂≤m²/3) for all unit-length B=4 exact-pair processes.",
+        "Length-agnostic 3-interval analogue (lengths h,1−h,h, 55 valid states) gives p₀≥(3m²−12m+13)/18 for m≥1/3 (taking s→∞ at m=1/3)."
+      ],
+      "status": "audited",
+      "source": "Wave 81C blueprint.md Steps 5–7."
+    },
+    {
+      "id": "OBJ_W81D_ROW",
+      "kind": "proto_definition",
+      "symbol": "d, d₂, r, A",
+      "definition": "For a centered chart with density f(x,J), write f_n(x) for its integral over finite adeles of exact denominator n. Put d=f₁ and d₂(x)=∫ over 2K of f(x,J)dJ, with Haar mass one on K, the profinite integers. At chart mass s>1/4 put r=√(4s−1). The row sum is 2a Σ_n φ(n)⁻¹ Σ_{k≥1,(k,n)=1} f_n(ka/n) for 0<a<1. For integral height ≤N the symmetric overlap charge A is the minorant of the primitive basis kernel in Steps 7–8 with degrees at most (ρ−37/50)₊.",
+      "invariants": [
+        "For Σ_n n∫f_n/φ(n)<∞ the row sum is locally integrable and arises by averaging prescribed off-axis means near a vertical primitive column. For integral indices it reduces to 2a Σ_{l≥1} d(la).",
+        "For a decreasing turnover density the masses of successive equal cells form a mixture of uniform prefix vectors.",
+        "The overlap charge uses primitive pairs only and 2∫(ρ−37/50)₊−∬A < 96/1000."
+      ],
+      "status": "audited",
+      "source": "Wave 81D blueprint.md Steps 1–11."
+    },
+    {
+      "id": "OBJ_W81D_SPREAD",
+      "kind": "proto_definition",
+      "symbol": "R_D(C), R_T(C)",
+      "definition": "At one original packet C let M_p,m_p be the largest and smallest p-valuations of its numerators. For D=∏p^a set R_D(C)=∏ p^{min(a,M_p−m_p)} and let R_T be the supremum through D supported on the prime set T. Integrals use center intensity κ, counting each packet once.",
+      "invariants": [
+        "The spread on a subpacket cannot increase. Common division leaves all surviving valuation differences unchanged.",
+        "H(D)≤∫R_D dκ. If every packet has at most K letters then ∫R_D dκ≤(2^K−1)H(D).",
+        "For two letters with positive integer numerators the all-prime spread is the product of numerator and denominator of their reduced ratio."
+      ],
+      "status": "audited",
+      "source": "Wave 81D blueprint.md Steps 13–16."
     }
   ],
   "counterexamples": [
@@ -10662,6 +10763,96 @@
       "properties": [
         "The limiting upper essential supremum of the Wave 79D affine average lies in [1−2φ(M)/M,1).",
         "For every sufficiently large fixed M along the primorials, the partial sweep tolerance excludes a translated-sparse ratio-two complement through proportion 4/5."
+      ]
+    },
+    {
+      "id": "EX_W81A_RAY_MASK_12",
+      "kind": "family",
+      "definition": "Define the Boolean b = 1 height-12 mask f_12(x, J) = 1_{(0, 12]}(x) 1_{v_2(J) = 2 mod 3, v_3(J) = 1 mod 2} on A_+, together with the zero-mass family f_{P,2}^{ray}(x, J) = 1_{(0, Q_P]}(x) prod_{p <= P} 1_{v_p(J) = 1 mod 2} (P >= 2, Q_P = prod_{p <= P} p).",
+      "properties": [
+        "f_12 has finite height C = 12, Boolean b = 1, raw mass sigma(f_12) = 12 * (1/7) * (1/4) = 3/7 < 456/1000 < 99/200 < 1/2 < 5357/10000.",
+        "Passes both Wave 80A Step 9 and THM_W81A_SHARP_RAY_AND_HEIGHT_JUMP's sharpened ray-isolation r(12, Z) via n = 2^i 3^j in {1, 2, 3, 4, 6, 12} <= r(12, Z).",
+        "Passes all THM_W80A_UNIT_CELL_SURPLUS bounds (s_1(rho) <= 3/7 < 99/200 and int_{S_rho(a,b)} f_12 <= (3/7)(b-a), giving 2 eta >= (8/7)(b-a) > (ln 2/zeta(2))(b-a) >= mu(Q_{(a,b)}^{full}) for all rho, 0 < a < b <= 2a), yet misses with probability >= 1 - 6/7 = 1/7 > 0.",
+        "f_{P,2}^{ray} has height C = Q_P, raw mass prod_{p<=P} p/(p+1) -> 0 as P -> infty (5/12 < 99/200 at P = 5, C = 30), and passes sharpened ray-isolation plus all THM_W80A_UNIT_CELL_SURPLUS bounds for every P >= 5."
+      ]
+    },
+    {
+      "id": "EX_W81A_RAY_SMOOTH_COMBO",
+      "kind": "family",
+      "definition": "Choose prime P_0 > exp(400000), let P be the smallest prime > P_0 (so P_0 < P < 2P_0 < 30 P_0 <= Q_{P_0}), and choose integer K_0 >= 2 with 2^{2K_0-1} > 400000 Q_{P_0}. Put S_p = {1, 3, ..., 2K_0-3} U [2K_0-1, infty), f_ray(x, J) = 1_{(0, Q_{P_0}]}(x) prod_{p<=P_0} 1_{v_p(J) in S_p}, and f_combo = max(f_ray, f~_{P,1000}) with f~_{P,1000} from EX_W80A_SMOOTH_COMPANION.",
+      "properties": [
+        "Boolean b = 1 mask of finite height C = Q_{P_0} > 7 and finite smooth conductor M = Q_{P_0}^{2K_0-1} prod_{P_0 < p <= P} p (omega(M) = pi(P) >> 7, v_p(M) = 2K_0-1 >= 3 for p <= P_0).",
+        "Raw mass sigma(f_ray) < 1/100000, s_low < 1/40000, and sigma(f_combo) in (5299/10000, 5302/10000) subset (1/2, 5357/10000).",
+        "Passes Wave 80A Step 9, sharpened ray-isolation r(C, Z) (healing gcd = 1009 and passing d = M), the THM_W80A_UNIT_CELL_SURPLUS screening thresholds (s_1(rho) < 55/1000 < 99/200 and all Q_{(a,b)}^{full}), Wave 79A Step 5, and all rational-scale THM_W77A_BLOCK_DILATIONS Step 17 tests (P_s >= max(1000, aq, M)).",
+        "Evades THM_W81A_SHARP_RAY_AND_HEIGHT_JUMP, THM_W81A_LOW_PRIME_CONDUCTOR_HEIGHT, and all THM_W80A_L2_FOURIER_AND_MULTICORE screens (phi(M)/M <= 1/400000, mixed-core phi(M_rest)/M_rest < 1/70000, eta_1 > 28/10, gamma_2 sqrt(R-1) > 8, eps sqrt((M-1)(R-1)) > 8).",
+        "Positive miss on Wave 80A's explicit injective box (mu(box) > 1/2000, missing f_hi identically): miss(f_combo) > 1/2000 - 2/40000 - 2/100000 = 43/100000 > 1/4000 > 0.",
+        "Charging the whole ray patch gives int_{S_rho(c)} f_combo < 0.054c + 10^-5 for 0<c<=1. Since primitive hit probability is at least c/zeta(2), Wave 79A Step 5 implies a floor below 0.50001. Every shifted window evades the screened mass floor 0.5357 even though small windows such as (10,10.53] at rho=1 can give positive surplus below 0.00752.",
+        "On the low band the Boolean success probability lies in [s_low,s_low+f_ray_bar], while on the high band the failure probability lies in [s_low-f_ray_bar,s_low]. Both variances exceed 0.999 s_low. On the low band the unpatched mask excludes multiples of 1009 and is uniform across nonzero residues by CRT, so the coefficient at 1/1009 is -s_low/1008. The patch costs at most f_ray_bar < s_low/800000, hence eps >= (1/1008-1/800000)/(1+1/800000) > 1/2000. Taking m=1 gives Lambda_{M,C} >= 2^{omega(M)}-1, so eps Lambda_{M,C} > 0.57 already for omega(M)>=11."
+      ]
+    },
+    {
+      "id": "EX_W81B_DILUTION",
+      "kind": "family",
+      "definition": "Let ℓ→∞, m=2^ℓ, B the least power of two greater than 8ℓ³, I=30m, J=2mB, N=m²ℓ+1, d=I⌈N^(1/4)⌉. Use i+dj with i=30a+1, 0≤a<m, j=Bb+2ℓ²s+s², m≤b<2m and 1≤s≤ℓ.",
+      "properties": [
+        "The N−1 labels lie in [dJ/2,dJ] and liminf 2 k_eff/N≥5/3. At W=A=⌈N^(1/5)⌉ there are N−o(N) survivors on measure ≳1/(NW²) up to subpowers.",
+        "Energy is O(m⁶ℓ²)=o(N³), which prevents constant-factor saturation at every fixed threshold and positive-density capture by bounded-rank progressions of volume O(N). The example does not require almost coverage."
+      ]
+    },
+    {
+      "id": "EX_W81B_HYBRID",
+      "kind": "family",
+      "definition": "For m→∞ use v=m¹², n=3m², N=4m²+1. Take the m² speeds i+vj with 1≤i,j≤m and the n additional speeds v⌊m/2⌋+2n²s+s², 1≤s≤n.",
+      "properties": [
+        "The added speeds have pair sums unique up to ordering and energy 2n²−n. All speeds are polynomial in N.",
+        "The limiting effective mass is 3/2+1/(2ζ(3)). The rectangle occupies a limiting quarter and the sparse complement may overlap it in speed scale. The missing directions argument gives liminf p_N>0."
+      ]
+    },
+    {
+      "id": "EX_W81C_5SYM_P0_TIGHT",
+      "kind": "finite_tuple",
+      "definition": "Exact 22-state rational probability distribution on valid 5-interval B=4 tuples (t₀,t₁,t₂,t₃,t₄) at m=3/2, h=1/6 (lengths 1/6,1/6,2/3,1/6,1/6) with X_j=t_j+t_{j+1}+t_{j+2}≤4, exact pair moments, and X₀=^dX₁=^dX₂ (full exact Fraction table in native/replays/wave81c/verify.py).",
+      "properties": [
+        "Attains p₀=1/10 exactly, matching (4m²−16m+17)/20 at m=3/2.",
+        "Satisfies the void budget p₀<c−m=1049/10000 alone, but fails j=4 I₃ transport since P_max=21/25<8951/10000=m+1−c.",
+        "Proves OBJ_W81C_FIVE_INTERVAL_B4 with the void budget alone cannot exclude B=4 at m=3/2."
+      ]
+    },
+    {
+      "id": "EX_W81C_5SYM_P2_TIGHT",
+      "kind": "finite_tuple",
+      "definition": "Exact 25-state rational probability distribution on valid 5-interval B=4 tuples (t₀,t₁,t₂,t₃,t₄) at m=29/25, h=1/12 (lengths 1/12,1/12,5/6,1/12,1/12) with X_j=t_j+t_{j+1}+t_{j+2}≤4, exact pair moments, E[(X₀)_3]=m³, and X₀=^dX₁=^dX₂ (full exact Fraction table in native/replays/wave81c/verify.py).",
+      "properties": [
+        "Attains p₂=10933/656250=43732/2625000 exactly, matching (4m²−3m³)/42 at m=29/25.",
+        "Attains p₂+p₄=m²/36=841/22500 exactly.",
+        "Its common marginal differs from EX_W80C_PERTURBED_SUBPOISSON (see EX_W81C_PERTURBED_5SYM for an exact target-marginal witness at h=1/12)."
+      ]
+    },
+    {
+      "id": "EX_W81C_PERTURBED_5SYM",
+      "kind": "finite_tuple",
+      "definition": "Exact 27-state rational probability distribution on valid 5-interval B=4 tuples (t₀,t₁,t₂,t₃,t₄) at m=29/25, h=1/12 (lengths 1/12,1/12,5/6,1/12,1/12) with X_j=t_j+t_{j+1}+t_{j+2}≤4, exact pair moments, and common marginal X₀=^dX₁=^dX₂=EX_W80C_PERTURBED_SUBPOISSON (full exact Fraction table in native/replays/wave81c/verify.py).",
+      "properties": [
+        "Matches the exact EX_W80C_PERTURBED_SUBPOISSON marginal (t=1/20, p₂>172/10000, p₂+p₄>380/10000) verbatim.",
+        "Proves OBJ_W81C_FIVE_INTERVAL_B4 at h=1/12 cannot kill EX_W80C_PERTURBED_SUBPOISSON."
+      ]
+    },
+    {
+      "id": "EX_W81D_ROW",
+      "kind": "family",
+      "definition": "At any positive integer step g take gj with 1≤j≤N and either gcd(j,30)=1 or j≤N/20.",
+      "properties": [
+        "Mass s=91/300 and limiting hit probability X>1/2, so 4s−1<1/4<X² passes the scalar sweep.",
+        "The density immediately above one half is 4/15<√(4s−1), violating the local row test. No translated-sparse complement within the total budget almost covers."
+      ]
+    },
+    {
+      "id": "EX_W81D_ENDPOINTS",
+      "kind": "finite_family",
+      "definition": "Give departing, arriving and common counts (A,B,C) the atoms (0,0,1),(0,0,4),(0,1,3),(0,1,4),(0,2,1),(0,3,1),(1,1,0) with respective weights 27,2,9,6,3,1,6 divided by 54 and then exchange A,B by a fair coin.",
+      "properties": [
+        "The cell means are 1/3,1/3,5/3 with all factorial second and mixed moments equal to products. Both endpoint counts are positive of mean two and expected burst penalty 1/3.",
+        "This equality case cannot be the endpoint law at separation 1/6 of a stationary product-pair unit cover."
       ]
     }
   ]

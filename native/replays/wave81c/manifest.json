@@ -1,0 +1,68 @@
+{
+  "wave_id": "wave81c",
+  "base_commit": "cd2faa9059cd500210a57c72b63883aa7fd70ce5",
+  "claim_ids": [
+    "THM_W81C_K1_ADELIC_NGE8",
+    "THM_W81C_B4_TIGHT_BOUNDS",
+    "BARRIER_W81C_B4_5SYM_SHARPNESS",
+    "THM_W81C_ZERO_TSPLIT_BRIDGE",
+    "BARRIER_W81C_STEP8_REALIZATION",
+    "OPEN_W81C_RESIDUAL_COUNT_JOIN"
+  ],
+  "object_ids": [
+    "OBJ_W81C_FIVE_INTERVAL_B4",
+    "EX_W81C_5SYM_P0_TIGHT",
+    "EX_W81C_5SYM_P2_TIGHT",
+    "EX_W81C_PERTURBED_5SYM"
+  ],
+  "audits": {
+    "THM_W81C_K1_ADELIC_NGE8": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-81c-sol-v2",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W81C_B4_TIGHT_BOUNDS": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-81c-sol-v2",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "BARRIER_W81C_B4_5SYM_SHARPNESS": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-81c-sol-v2",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W81C_ZERO_TSPLIT_BRIDGE": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-81c-sol-v2",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "BARRIER_W81C_STEP8_REALIZATION": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-81c-sol-v2",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "4a1b11f7dafa299dd879befb6e1d63e717aff485c380aad2e4172dd8a7e438ec",
+    "delta_claims.jsonl": "54cbc8e045b70c317a70de013f0c93acfd161f1c61cdb330a5a54d57af0ea198",
+    "delta_objects.yaml": "22967cea5ecd941a0835fd5ffec57f37ae76d538bf88cacedf55bfadcbae9925",
+    "summary.md": "c5c5e0ed5bc9ecb586b70d8c6f206d4e0f007254bcf7cdd6b990841a57ad47ff",
+    "verify.py": "33e7080cb343689c3376a993d9405d02cf3a6adafe3a4e4bf6668013b91c322d",
+    "manifest.sha256": "47a5e888136d56b58da50e5de941e5ea89a55e8c337866cf1e026d7d550a5eb5"
+  }
+}

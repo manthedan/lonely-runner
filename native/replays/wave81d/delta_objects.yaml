@@ -1,0 +1,50 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W81D_ROW",
+      "kind": "proto_definition",
+      "symbol": "d, d₂, r, A",
+      "definition": "For a centered chart with density f(x,J), write f_n(x) for its integral over finite adeles of exact denominator n. Put d=f₁ and d₂(x)=∫ over 2K of f(x,J)dJ, with Haar mass one on K, the profinite integers. At chart mass s>1/4 put r=√(4s−1). The row sum is 2a Σ_n φ(n)⁻¹ Σ_{k≥1,(k,n)=1} f_n(ka/n) for 0<a<1. For integral height ≤N the symmetric overlap charge A is the minorant of the primitive basis kernel in Steps 7–8 with degrees at most (ρ−37/50)₊.",
+      "invariants": [
+        "For Σ_n n∫f_n/φ(n)<∞ the row sum is locally integrable and arises by averaging prescribed off-axis means near a vertical primitive column. For integral indices it reduces to 2a Σ_{l≥1} d(la).",
+        "For a decreasing turnover density the masses of successive equal cells form a mixture of uniform prefix vectors.",
+        "The overlap charge uses primitive pairs only and 2∫(ρ−37/50)₊−∬A < 96/1000."
+      ],
+      "status": "audited",
+      "source": "Wave 81D blueprint.md Steps 1–11."
+    },
+    {
+      "id": "OBJ_W81D_SPREAD",
+      "kind": "proto_definition",
+      "symbol": "R_D(C), R_T(C)",
+      "definition": "At one original packet C let M_p,m_p be the largest and smallest p-valuations of its numerators. For D=∏p^a set R_D(C)=∏ p^{min(a,M_p−m_p)} and let R_T be the supremum through D supported on the prime set T. Integrals use center intensity κ, counting each packet once.",
+      "invariants": [
+        "The spread on a subpacket cannot increase. Common division leaves all surviving valuation differences unchanged.",
+        "H(D)≤∫R_D dκ. If every packet has at most K letters then ∫R_D dκ≤(2^K−1)H(D).",
+        "For two letters with positive integer numerators the all-prime spread is the product of numerator and denominator of their reduced ratio."
+      ],
+      "status": "audited",
+      "source": "Wave 81D blueprint.md Steps 13–16."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W81D_ROW",
+      "kind": "family",
+      "definition": "At any positive integer step g take gj with 1≤j≤N and either gcd(j,30)=1 or j≤N/20.",
+      "properties": [
+        "Mass s=91/300 and limiting hit probability X>1/2, so 4s−1<1/4<X² passes the scalar sweep.",
+        "The density immediately above one half is 4/15<√(4s−1), violating the local row test. No translated-sparse complement within the total budget almost covers."
+      ]
+    },
+    {
+      "id": "EX_W81D_ENDPOINTS",
+      "kind": "finite_family",
+      "definition": "Give departing, arriving and common counts (A,B,C) the atoms (0,0,1),(0,0,4),(0,1,3),(0,1,4),(0,2,1),(0,3,1),(1,1,0) with respective weights 27,2,9,6,3,1,6 divided by 54 and then exchange A,B by a fair coin.",
+      "properties": [
+        "The cell means are 1/3,1/3,5/3 with all factorial second and mixed moments equal to products. Both endpoint counts are positive of mean two and expected burst penalty 1/3.",
+        "This equality case cannot be the endpoint law at separation 1/6 of a stationary product-pair unit cover."
+      ]
+    }
+  ]
+}

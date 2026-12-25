@@ -26,9 +26,11 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 ## Latest results
 
-[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1335 claims and 935 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
+[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1353 claims and 952 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
 
-The graph includes 750 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=1042`, `conditional=73`, `conditional_audited=39`, `invalid=0`.
+The graph includes 765 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=1057`, `conditional=73`, `conditional_audited=39`, `invalid=0`.
+
+**[Waves 81A–81D](STATE.md#waves-81a81d)** add 15 AI-audited results and three open questions. [81A](native/blueprints/wave81a.md) extends the all-conductor height bound to 3 for zero-miss charts with $`b=1`$. [81B](native/blueprints/wave81b.md) proves the additive cylinder independently and gives a single-grid subcover of relative size at least $`211/400`$ in the bounded-rank regime described in the state report. [81C](native/blueprints/wave81c.md) excludes single adelic lattice copies in dimensions at least eight and tightens the four-count bound. [81D](native/blueprints/wave81d.md) gives a local exclusion test for heavy unit-height charts.
 
 **[Wave 79E and Waves 80A–80D](STATE.md#wave-79e-and-waves-80a80d)** add 19 AI-audited results and four open questions. [80B](native/blueprints/wave80b.md) closes the grid assembly and promotes `THM_GRID_INPUT`, completing **4 of 4 foundational structure audits**. [79E](native/blueprints/wave79e.md) bounds Case 1 middle mass at $`C=7/3`$. [80A](native/blueprints/wave80a.md) bounds unit-cell spillover, [80C](native/blueprints/wave80c.md) proves contiguous support, and [80D](native/blueprints/wave80d.md) removes speed bands from the partial sweep bound.
 

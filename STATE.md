@@ -1,6 +1,6 @@
 # State of the Lonely Runner project
 
-*Draft, 24 December 2026, through Wave 80D. There are 1335 claim cards in `native/claims.jsonl`, 935 objects/counterexamples in `native/objects.yaml` and 252 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
+*Draft, 25 December 2026, through Wave 81D. There are 1353 claim cards in `native/claims.jsonl`, 952 objects/counterexamples in `native/objects.yaml` and 256 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
 
 **Bottom line.** The Lonely Runner Conjecture (LRC) is open and nothing here proves it. The strongest universal result is machine-checked: clearance $`>0.5275/k`$ for every speed set. No result has been reviewed by a human mathematician. AI systems produced the arguments, the audits and this summary. The cards are authoritative where this summary paraphrases.
 
@@ -20,20 +20,20 @@ LRC says $`L(V)\ge1/(k+1)`$, with equality at $`V=\{1,\dots,k\}`$. The trivial b
 |---|---|---:|
 | `LEAN_VERIFIED` | Lean 4 proof, no `sorry`, three standard axioms. Build evidence differs, see Section 8. | 10 |
 | `DOUBLE_AUDITED` | Promoted after a second AI review (definition below). **Not** human review. | 319 |
-| `AUDITED` | AI cross-audit, not promoted further. | 750 |
+| `AUDITED` | AI cross-audit, not promoted further. | 765 |
 | `LITERATURE` | Published peer-reviewed external theorem (`INPUT_SZEMEREDI`, `INPUT_FIVE_SPEEDS`). Proof not checked here. | 2 |
 | `PROVED_UNAUDITED` | Written proof awaiting audit clearance. | 15 |
 | `DRAFT_MAIN_REPO` | Older prose draft, never audited in this system. | 18 |
 | `DRAFT_REPLAYED` | Finite computations rerun, argument not audited. | 1 |
 
-The other cards are 130 cards marked `OPEN` and 90 falsified claims.
+The other cards are 133 cards marked `OPEN` and 90 falsified claims.
 
 **What `DOUBLE_AUDITED` records.** A card's audit record promoted it after a second AI review. In the companion bundles checked for this definition (Waves 53B, 55A, 55G, 59C, 59D, 59H, 61F), two AI reviewer runs accepted the result, usually from two different models, with amendments recorded there. Waves 59H and 61F say the original second-review text was not preserved. Two limits apply.
 
 - The tier is not a count of reviewers. Many Wave 61–64 results accepted by two cross-provider reviewers are recorded as `AUDITED` (for example `THM_W60C_EFFECTIVE_MARGIN` and `THM_W64A_UNRESTRICTED`).
 - On older cards the record is often not on the card: 241 of the 319 `source` fields do not mention an audit. Those histories were not re-verified for this document.
 
-**A tier is local.** Following `depends_on` transitively over all 1335 cards, **16 of 319** `DOUBLE_AUDITED` and **23 of 750** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=1042`, `conditional=73`, `conditional_audited=39`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
+**A tier is local.** Following `depends_on` transitively over all 1353 cards, **16 of 319** `DOUBLE_AUDITED` and **23 of 765** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=1057`, `conditional=73`, `conditional_audited=39`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
 
 **Calibration is limited.** The Wave 52 blind benchmark reports 6/6 planted errors found and 0/6 false alarms on 12 manuscripts (OpenAI and Anthropic language models). The missed-error rate on new proofs is unknown.
 
@@ -306,6 +306,15 @@ Sol’s AI review cleared 19 new theorems and barriers. Four new questions remai
 - [80B](native/blueprints/wave80b.md) closes `OPEN_W79B_GRID_ASSEMBLY` via `THM_W80B_GRID_INPUT_COMPLETE`, now the sole dependency of `THM_GRID_INPUT`. The historical question retains its `OPEN` card and therefore still appears in the generated index. The separate prime-path extension is also audited.
 - [80C](native/blueprints/wave80c.md) proves contiguous support and excludes two independent identical adelic lattice copies at 1.6049 in dimensions above two for bounded measurable sections and in dimension two for the default interval. Residual count-law exclusion and realization of the globally elected count both remain open.
 - [80D](native/blueprints/wave80d.md) bounds the chart proportion without speed bands in branch IIb-2. For fixed bands, completion by a single mark has a sharp intensity cost. Whether almost coverage forces zero splits remains open.
+
+### Waves 81A–81D
+
+Sol’s AI reviews cleared 15 theorems and barriers after revisions, including a second pass on 81C. Three new questions remain open.
+
+- [81A](native/blueprints/wave81a.md) forces mass above 0.5364 for zero-miss $`C\le3`$ charts with $`b=1`$ at every conductor. The taller unscreened case remains open in `OPEN_W81A_TALL_UNSCANNED_FLOOR`.
+- [81B](native/blueprints/wave81b.md) gives a single-grid almost subcover of lower limiting relative size at least $`211/400`$ for polynomial-height almost covers with bounded-rank tight mass $`1/2\le c\le94/125+d`$, where $`d`$ is the internal ownership deficit fraction. The independent additive cylinder proof leaves the historical `THM_ADDITIVE_CYLINDER` at `DOUBLE_AUDITED`. The sparse sample question is `OPEN_W81B_POWER_SPARSE_SAMPLE`.
+- [81C](native/blueprints/wave81c.md) excludes one adelic lattice copy in dimensions at least eight at threshold 1.6049. Under fourth-level transport and the budget, the $`B=4`$ mass cutoff is $`m<14244/10000`$ for unit lengths and $`m<14354/10000`$ for variable lengths with exact pairs. `OPEN_W81C_RESIDUAL_COUNT_JOIN` records the remaining count laws and realization gap.
+- [81D](native/blueprints/wave81d.md) excludes heavy unit-height charts in IIb-2 under positive limiting translated-part miss, monotone total and even densities, and prime predecessor closure through 31 up to negligible exceptions. It also bounds completion cost by packet spread and proves a strict burst gap for sufficiently narrow bands.
 
 ## 8. All ten Lean-verified claims
 

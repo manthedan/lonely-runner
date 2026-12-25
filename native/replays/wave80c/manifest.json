@@ -1,0 +1,68 @@
+{
+  "wave_id": "wave80c",
+  "base_commit": "023007379874a667dc53d61155ae7cb2bf2cce76",
+  "claim_ids": [
+    "THM_W80C_CONTIGUOUS_SUPPORT",
+    "BARRIER_W80C_TWO_GATE_AND_PERTURB",
+    "THM_W80C_K2_EXCLUSION",
+    "THM_W80C_K2_ADELIC_ALL_N",
+    "THM_W80C_B4_WINDOW",
+    "OPEN_W80C_RESIDUAL_COUNT_JOIN"
+  ],
+  "object_ids": [
+    "OBJ_W80C_SLIDING_WINDOW",
+    "EX_W80C_DISCRETE_2GATE_ATOM",
+    "EX_W80C_PERTURBED_SUBPOISSON",
+    "EX_W80C_K2_BURST"
+  ],
+  "audits": {
+    "THM_W80C_CONTIGUOUS_SUPPORT": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-80c-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "BARRIER_W80C_TWO_GATE_AND_PERTURB": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-80c-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W80C_K2_EXCLUSION": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-80c-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W80C_K2_ADELIC_ALL_N": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-80c-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W80C_B4_WINDOW": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-80c-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "f61e69b5cc35de0e86a75289beaba1bf48e5619f8e3f054374e70afbc9c8a255",
+    "delta_claims.jsonl": "8ec522f559986b17961cb75c23a5cc72651027d04573ba8b7329647ff2043c9d",
+    "delta_objects.yaml": "e7f7c244725886c4e4e3b587278331bf34f510e01d69bc9897ef25eac6fe3de8",
+    "summary.md": "0ed903f697205171a5d841c67bb0292b7b70a9ffe84f05f03088117b8a7c78e7",
+    "verify.py": "bcac621f3423abf980dee1aad8ba6da193d46dc5e21bd6f7bf4a793ed8ec1566",
+    "manifest.sha256": "92cbf05c0f4415190dd5a993b13c89b022816033a7d1623d1ff412768ec4ffc9"
+  }
+}

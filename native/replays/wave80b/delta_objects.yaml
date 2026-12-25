@@ -1,0 +1,51 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W80B_GCD_COLORING",
+      "kind": "proto_definition",
+      "symbol": "D = lcm_{i<j} gcd(v_i,v_j)",
+      "status": "audited",
+      "definition": "Given triples of polynomially bounded labels with subpower within-record pair gcds, fix D by pigeonholing. Independently color each prime by one of three roles. A label x stays in role i exactly when every prime dividing x/gcd(x,D) has color i.",
+      "invariants": [
+        "Each retained record before coloring asks for at most one role per prime. Its survival probability is 3^(−ω(∏ᵢ(vᵢ/gcd(vᵢ,D)))), bounded below by a reciprocal subpower.",
+        "For every coloring, every cross-role gcd divides D, including pairs absent from the records."
+      ],
+      "source": "Wave 80B blueprint.md Steps 75–77. Repairs Wave 77E Step 101. Compare archive/legacy/power-heights/reduction.md §2 and archive/legacy/one-grid/README.md §5."
+    },
+    {
+      "id": "OBJ_W80B_COMMON_TAPER",
+      "kind": "proto_definition",
+      "symbol": "E, a_D(s)",
+      "status": "audited",
+      "definition": "Use a piecewise linear cutoff from zero to one on [1/4,1] in N^(2ξ)|F_i|². In original time take the union E of all paired-peak events and all divisor errors at s=dt. Define a_D(s)=D^(−1)Σ_{D≤d<2D} d^(−1)Σ_{0≤j<d}1_E((s+j)/d).",
+      "invariants": [
+        "Membership is tested before summing the Möbius coefficients. Off E every nonzero tapered triple has a common divisor greater than one.",
+        "The boundary count is polynomial. For D≲H, ∫a_D²≲|E|/D+N^(−100) by Fourier coefficients at dn and D|E|≲1."
+      ],
+      "source": "Wave 80B blueprint.md Steps 58–66."
+    },
+    {
+      "id": "OBJ_W80B_SMOOTH_CLASSES",
+      "kind": "proto_definition",
+      "symbol": "𝒦(H), H=∂^(j−1)G",
+      "status": "audited",
+      "definition": "For a primitive nonlinear irreducible factor of degree s and multiplicity j in a small-coefficient plane polynomial G of degree ≤2D, differentiate j−1 times in an active variable. At points with 𝒦(H)=H_xx H_y²−2H_xy H_x H_y+H_yy H_x² nonzero, discard denominator and curvature primes, then split each prescribed residue line into its occupied point classes.",
+      "invariants": [
+        "Only O(sD) rational points on the factor need be excluded. With coefficient height P^O(D) each other point loses O(D log P) primes.",
+        "Each retained prime-line group splits into at most s point classes. A class of l rows gives valuation at least l(l−1)/2 in each evaluation minor on those rows."
+      ],
+      "source": "Wave 80B blueprint.md Steps 111–119."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W80B_SHARED_PRIME_PRODUCT",
+      "kind": "family",
+      "definition": "Take w→∞, N equal to the product of the primes up to w, and put N and 2N in two different roles. For each prime color only the first power strictly above the common numerical cutoff w as in Wave 77E Step 101.",
+      "properties": [
+        "For w≥5 no colored prime power divides either label. Both survive every coloring.",
+        "The cutoff is subpower in N but the two labels have gcd N. This refutes the cross-list implication of that rule, without contradicting the grid conclusion."
+      ]
+    }
+  ]
+}

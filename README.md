@@ -26,9 +26,11 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 ## Latest results
 
-[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1312 claims and 915 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
+[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1335 claims and 935 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
 
-The graph includes 730 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=1018`, `conditional=78`, `conditional_audited=43`, `invalid=0`.
+The graph includes 750 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=1042`, `conditional=73`, `conditional_audited=39`, `invalid=0`.
+
+**[Wave 79E and Waves 80A–80D](STATE.md#wave-79e-and-waves-80a80d)** add 19 AI-audited results and four open questions. [80B](native/blueprints/wave80b.md) closes the grid assembly and promotes `THM_GRID_INPUT`, completing **4 of 4 foundational structure audits**. [79E](native/blueprints/wave79e.md) bounds Case 1 middle mass at $`C=7/3`$. [80A](native/blueprints/wave80a.md) bounds unit-cell spillover, [80C](native/blueprints/wave80c.md) proves contiguous support, and [80D](native/blueprints/wave80d.md) removes speed bands from the partial sweep bound.
 
 **[Wave 79A–79D](STATE.md#wave-79a79d)** adds 18 AI-audited results and three open questions. [79A](native/blueprints/wave79a.md) bounds primitive-ray mass. [79B](native/blueprints/wave79b.md) proves the rough-composite sieve and label-cut spectrum. [79C](native/blueprints/wave79c.md) excludes the planar Haar lattice with an interval section. [79D](native/blueprints/wave79d.md) studies simultaneous chart avoidance and recurrent bursts.
 

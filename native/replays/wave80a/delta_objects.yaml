@@ -1,0 +1,67 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W80A_UNIT_CELL_SPILLOVER",
+      "kind": "proto_definition",
+      "symbol": "Phi_rho, L_k, w(X), cap_prim(s; P_0)",
+      "definition": "For reduced rho = a/q in Q_{>0} (gcd(a,q)=1) and D = diag(rho,1), Phi_rho is the Haar-preserving automorphism of (SL_2(R) x SL_2(K))/SL_2(Z) composing Wave 79A Step 3's K_{a,q}/Gamma_{a,q} chart with conjugation (B',F') = (D^{-1}BD, D^{-1}FD) (equal index psi(a)psi(q) and equal measure 1/(psi(a)psi(q)) on K_{a,q} and K_{q,a}) and strong approximation SL_2(K) = K_{q,a} SL_2(Z). Under u = Du', gate hits in S = S_rho(1) map bijectively to u' = l v' (v' primitive in Z^2, l >= 1, B'u' in (0,1] x (-1,1)) with marginal density g(x',J') = f(rho x', rho J') after averaging R_{v_0} z against Haar on U, and s_1(rho) = int_{S_rho(1)} f. Shells L_k = {v' prim : min(floor(1/X'), floor(1/|y'|)) = k} have mean (2/zeta(2))(k^{-2}-(k+1)^{-2}); L_1 has intensity c(X) dX d mu_prim(J)/zeta(2) with c=1 on (0,1/2] and c=2 on (1/2,1], where d mu_prim/d mu_Haar(J) = zeta(2) phi(J)/J. The Q_1 marginal density is w(X) = zeta(2)^{-1}(1 + ((1-X)/X) ln(1-X)), and cap_prim(s; P_0) is the greedy Neyman-Pearson upper bound on int_{(0,1] x K} g dX d mu_prim over 0 <= g <= 1 of Haar integral s using the 2^{|P_0|} prime-divisibility classes of P_0.",
+      "invariants": [
+        "mu(L_1) = 3/(2 zeta(2)), mu(L_{>=2}) = 1/(2 zeta(2)), and int_0^1 w(X) dX = mu(Q_1) = 2/zeta(2) - 1.",
+        "w(X) is strictly increasing on (0,1) since d/dX[1 + (1/X - 1) ln(1-X)] = (-ln(1-X) - X)/X^2 > 0.",
+        "mu_prim ~ mu_Haar on K since E_Haar[sum_{p|J} 1/p] = sum_p 1/p^2 < infty forces prod_{p|J}(1-1/p) > 0 Haar-a.e."
+      ],
+      "status": "audited",
+      "source": "Wave 80A blueprint.md Steps 1-5."
+    },
+    {
+      "id": "OBJ_W80A_SHIFTED_PAIR_WINDOW",
+      "kind": "proto_definition",
+      "symbol": "Q_{(a,b)}^{full}, Omega_{(a,b),rho}^Q",
+      "definition": "For reals 0 < a < b <= 2a, put Q_{(a,b)}^{full} = {B' = [[X,Z],[-p,q]] in SL_2(R) : X,Z in (a,b], p,q in (0,1)} and, for reduced rho in Q_{>0}, Omega_{(a,b),rho}^Q = Phi_rho^{-1}(Q_{(a,b)}^{full} x SL_2(K)).",
+      "invariants": [
+        "Q_{(a,b)}^{full} is disjoint from -Q_{(a,b)}^{full} and injects into SL_2(R)/SL_2(Z) for all 0 < a < b <= 2a.",
+        "For a >= 1 and b in (a, 2a], q = (1-Zp)/X in (0,1) reduces to 0 < p < 1/Z, giving mu(Q_{(a,b)}^{full}) = (ln(b/a))^2 / zeta(2); globally mu(Q_{(a,b)}^{full}) <= (ln 2 / zeta(2))(b-a) < (b-a)/2.",
+        "Specializes at a = c in [1/2, 1), b = 1 to Wave 79A's Q_{c,1}."
+      ],
+      "status": "audited",
+      "source": "Wave 80A blueprint.md Step 6."
+    },
+    {
+      "id": "OBJ_W80A_PARSEVAL_KERNEL",
+      "kind": "proto_definition",
+      "symbol": "K_x(J), eta_1(f), gamma_2(f)",
+      "definition": "For finite conductor M >= 1 and x > 0, define K_x : Z/MZ -> R_{>=0} by K_x(J) = W_{Q_d}(x/d) / h_{Q_d} where d = gcd(J, M), Q_d = {p | M/d}, W_{Q_d}(t) = sum_{(r,M/d)=1} w_{10}(t/r)/r, and h_S = prod_{p in S}(1-1/p). Define the integrated Wiener l^1 bias eta_1(f) = sigma(f)^{-1} int_0^infty sum_{r=1}^{M-1} |f_hat(x, r/M)| dx and integrated Parseval l^2 bias gamma_2(f) = sigma(f)^{-1} int_0^infty (sum_{r=1}^{M-1} |f_hat(x, r/M)|^2)^{1/2} dx.",
+      "invariants": [
+        "K_x_hat(0) = E_J[K_x(J)] = W_{10}(x) <= 32353/30030 and 0 <= K_x(J) <= (M/phi(M))(32353/30030).",
+        "Exact Parseval variance identity: sum_{r=1}^{M-1} |K_x_hat(r/M)|^2 = sum_{d|M} W_{Q_d}(x/d)^2 / (d h_{Q_d}) - W_{10}(x)^2.",
+        "Substituting EX_W77A_GROUPS's bias gamma_2 = sqrt(M/phi(M) - 1) into c_{10}/(1 + gamma_2 sqrt(M/phi(M) - 1)) yields the exact identity c_{10} phi(M)/M."
+      ],
+      "status": "audited",
+      "source": "Wave 80A blueprint.md Steps 10-11."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W80A_SMOOTH_ZERO_MASS",
+      "kind": "family",
+      "definition": "For fixed integer K >= 1 and P >= K, with Q_P = prod_{p <= P} p, define the Boolean b=1 height-1 finite-conductor Borel mask f_{P,K}(x,J) = 1_{(0,1]}(x) 1_{gcd(J, Q_P) <= K} on A_+.",
+      "properties": [
+        "Finite squarefree conductor M = Q_P, Boolean (f in {0,1}), b = 1, height C = 1.",
+        "Raw mass sigma(f_{P,K}) = (phi(Q_P)/Q_P) sum_{d|Q_P, d<=K} 1/phi(d) <= (sum_{d<=K} mu^2(d)/phi(d)) / ln(P+1) -> 0 as P -> infty.",
+        "The all-multiplier identity tests limiting counts. Passes unrecoupled THM_W77A_BLOCK_DILATIONS Step 17 list-count tests at every rational scale rho = a/q in Q_{>0} (with unit-sampling cutoff P_s >= max(K, aq, Q_P)) with D(s) <= floor(1/s) on [1/K, 1). Fixed-arity block scores are bounded by M^{(r)}(F_{rho,1}) <= 1/rho (and equal 0 at rho = 1009 when K = 1000, P >= 1009).",
+        "Whenever Q_P > K, sigma(f_{P,K}) < 1 and miss(f_{P,K}) > 0 by THM_W80A_BOUNDED_HEIGHT_ALL_CONDUCTORS (at K = P = 2, f_{2,2} = 1_{(0,1] x K} has mass 1)."
+      ]
+    },
+    {
+      "id": "EX_W80A_SMOOTH_COMPANION",
+      "kind": "family",
+      "definition": "At K = 1000 and conductor cutoff P >= 20 exp(100000) (distinct from the unit-sampling cutoff P_s >= max(1000, aq, Q_P)), with Q_P = prod_{p <= P} p, define the Boolean b=1 height-1053/100 finite-conductor mask f~_{P,K}(x,J) = 1_{(10, 1053/100]}(x) 1_{gcd(J, Q_P) > K} + 1_{(0,1]}(x) 1_{gcd(J, Q_P) <= K} on A_+.",
+      "properties": [
+        "Finite squarefree conductor M = Q_P, Boolean, b = 1, height C = 1053/100 > 191/100, raw mass sigma(f~_{P,K}) in (5299/10000, 5301/10000) subset (211/400, 5357/10000).",
+        "The all-multiplier identity tests limiting counts. Passes unrecoupled THM_W77A_BLOCK_DILATIONS Step 17 tests at every rho in Q_{>0} (P_s >= max(1000, aq, Q_P)) with D(s) <= floor(1/s) on [1/1000, 1) and D(s) <= 1 + 211/(400s) on (0, 1/1000) via the self-contained Selberg sieve at z = min(floor(P), floor(L^{1/3})). For Wave 79A Step 5, sigma > 1/2 and int_{S_rho(c)} f~ < 0.054c < c/(2 zeta(2)) imply outside mass > 1/2 - Pr(N_prim(c) >= 1)/2 since Pr(N_prim(c) >= 1) >= c/zeta(2) by the inner half-cell. Fixed-arity scores satisfy M^{(r)}(F_{rho,1}) <= 1053/(100 rho) (at rho = 1009, the low f_{P,K} part vanishes identically and F_{1009,1} = 1_{(10/1009, 1053/100900]}(x') has score 53/100900).",
+        "Passes Wave 79A Steps 5-7, THM_W80A_UNIT_CELL_SURPLUS (int_{S_rho(c)} f~ < (54/1000) c for all rho, c in (0,1], and all Q_{(a,b)}^{full}), THM_W80A_BOUNDED_HEIGHT_ALL_CONDUCTORS's mass screen restricted to C <= 191/100, and Booleanness, while evading all THM_W80A_L2_FOURIER_AND_MULTICORE screens (omega(Q_P) >> 7, eta_1 > 28/10, gamma_2 sqrt(Q_P/phi(Q_P) - 1) > 8).",
+        "Excluded marginally by THM_W80A_BOUNDED_HEIGHT_ALL_CONDUCTORS's finite-height ray-isolation law: on gcd(J, Q_P) = 1009 and Z in (1053/1100, 1), every term of sum_{1 <= n <= floor(1053/(100Z))} f~_{P,K}(nZ, nJ) vanishes. Explicit injective box a in [11/2, 19/2], b in [-1/25, 1/25], c in [-1/100, 1/100] (d_min = 9996/95000 > 1/10, measure > 1/2000) misses (10, 1053/100] x (-1,1) completely, forcing miss(f~_{P,K}) > 1/2000 - 2 s_low > 3/10000 > 0."
+      ]
+    }
+  ]
+}

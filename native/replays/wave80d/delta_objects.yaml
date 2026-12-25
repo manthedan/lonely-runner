@@ -1,0 +1,51 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W80D_PRICE",
+      "kind": "proto_definition",
+      "symbol": "J_D, H(D), H_T",
+      "definition": "For a stationary packet process of finite center intensity λ as in Step 2, I_d indicates some letter divisible by d. J_D requires I_a for each maximal prime power a in D, with J_1 certain. H(D) is D times the center intensity satisfying J_D. H_T is the supremum over D supported on primes T. A completion includes all original centers with a single mark in the product of the p-adic integers for p in T at each point, retaining all original T-supported flags and permitting extra positions and flags.",
+      "invariants": [
+        "H(1)=λ. H increases under divisibility and H(p^i q^j)=λ+p^i q^j Δ(p^i,q^j) for distinct primes and positive i,j.",
+        "At finite H_T this is the minimum intensity of a completion with Haar intensity per mark. It can have product factorial pairs and joint division invariance on T.",
+        "The arithmetic formula counts the intersection modulo one of the center sets of (D/a)S for the specified a, in units NB."
+      ],
+      "status": "audited",
+      "source": "Wave 80D blueprint.md Steps 2–7."
+    },
+    {
+      "id": "OBJ_W80D_SWEEP",
+      "kind": "proto_definition",
+      "symbol": "b(u), C, A_i, B_i",
+      "definition": "In Steps 11–14 restrict to the almost-covering upper cut and elect internally on translated-sparse W. With B an ordinary median of the initial W and m_v its restricted winning weights, set b(u)=lim Σ m_v min(uv/(2B),1). Given simultaneous misses of the tight part at finite sample times 0=u₀<…<u_k in units 1/(NB), C counts W intervals spanning the samples, A_i those covering 0 with first miss i, B_i those covering i but missing 0.",
+      "invariants": [
+        "On joint W coverage, 1≤1_{C>0}+Σ A_i B_i by taking a furthest reaching interval at zero.",
+        "If b(u_k)≤1 the limiting mean m satisfies m−1≥(1−Σ gaps²)/2, with consecutive gaps in the list 0,b(u₁),…,b(u_k),1.",
+        "The choice of successful mesh sites permits chart hits anywhere else."
+      ],
+      "status": "audited",
+      "source": "Wave 80D blueprint.md Steps 11–18."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W80D_PAIRS",
+      "kind": "family",
+      "definition": "Wave 80D Steps 8–10. Pair consecutive primes p<q starting with 2,3, keeping q≤2p. Assign w_p proportional to 1/p². On a slowly growing list of types take floor(δ N w_p/2) blocks (L^r+L^i)(A/p){p,q}, r the number of blocks, 0≤i<r, A a common multiple of the p and L sufficiently large at each N. Use δ=1 alone or append to the scaled list in Step 9.",
+      "properties": [
+        "Centered-grid sparse, with translated sparsity for the added blocks. The isolated construction has positive void.",
+        "Δ(2,3)≥δ w₂/12, and H_T is infinite even if the omitted primes have finite reciprocal sum.",
+        "Zero limiting void for the union is conditional on a fixed-band centered-grid sparse almost cover with at least δN unused slots."
+      ]
+    },
+    {
+      "id": "EX_W80D_DUTY",
+      "kind": "family",
+      "definition": "Wave 80D Step 20. Fix a primorial M and step g with B=Ng and sparse complement in the fixed band [Ng,2Ng]. Take gj for 1≤j≤N when j/N is in some [(i+1/5)/M,(i+2/5)/M] with 0≤i<M, or j is a unit modulo M, or j is a multiple of M through N/(10M).",
+      "properties": [
+        "The limiting upper essential supremum of the Wave 79D affine average lies in [1−2φ(M)/M,1).",
+        "For every sufficiently large fixed M along the primorials, the partial sweep tolerance excludes a translated-sparse ratio-two complement through proportion 4/5."
+      ]
+    }
+  ]
+}

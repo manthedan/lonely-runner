@@ -1,0 +1,52 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W80C_SLIDING_WINDOW",
+      "kind": "proto_definition",
+      "symbol": "X(t), c_k, r_k, (A, B)",
+      "definition": "For a stationary simple point process Φ on ℝ×ℤ̂ (or ℝ) with finite intensity m>0 and exact pair measure α^(2)=m² dx₁ dx₂ (automatic for every Φ∈𝒟 by THM_W35A_HARMONIC_COLLAPSE), let X(t)=Φ((t,t+1]×ℤ̂) be its càdlàg sliding-window count process, r_k the expected rate per unit time of maximal visits to {k} (entries into {k}), c_k the expected rate per unit time of maximal visits to {k} entered from k−1 and exited to k+1 (equal by stationarity to visits entered from k+1 and exited to k−1), and (A,B)=(X_{(0,1/2]},X_{(1/2,1]}) the half-gate pair summing to X(0).",
+      "invariants": [
+        "No pair of points lies at exact distance 1 a.s., so every jump of X(t) is ±1.",
+        "Var(N([0,T)))=mT for all T>0 (hence N([0,2^j))/2^j→m a.s.) and E[(X(0)−X(1))²]=2m.",
+        "Counting directions separately, each short crossing visit to {k} of length ≤δ maps injectively to an ordered pair of distinct points at distance in (0,δ], giving p_k≥c_k²/(2m²) for all m>0 and k≥1.",
+        "For general visits to {k} of length ≤δ<1, four shift cases give rate ≤4m²δ and p_k≥r_k²/(16m²) whenever r_k/(8m²)<1 (automatic for m≥1 since r_k≤2m)."
+      ],
+      "status": "audited",
+      "source": "Wave 80C blueprint.md Steps 1–3."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W80C_DISCRETE_2GATE_ATOM",
+      "kind": "finite_tuple",
+      "definition": "Symmetric discrete joint law (A,B) on {0,1,2,3}² with m=29/25, m₁=29/50, p=EX_W79C_SUBPOISSON_ATOM: Pr(0,0)=p₀=4228/15625, Pr(1,0)=Pr(0,1)=p₁/2=49039/187500, Pr(3,1)=Pr(1,3)=p₄/2=841/93750, Pr(2,1)=Pr(1,2)=(m₁²−6(p₄/2))/4, Pr(3,0)=Pr(0,3)=p₃/2−Pr(2,1).",
+      "properties": [
+        "Exact symmetry (A,B)=^d(B,A) and sum marginal A+B~EX_W79C_SUBPOISSON_ATOM (with p₂=0).",
+        "Exact moments E[A]=E[B]=m₁, E[A(A−1)]=E[B(B−1)]=E[AB]=m₁², E[(A)_3]=m₁³, and E[(A)_r]=0 for all r≥4.",
+        "Also admits a second-order realization (E[(A)_3]=34481/125000≠m₁³) with Pr(4,0)=Pr(0,4)=p₄/2 and Pr(2,1)=m²/16.",
+        "Proves discrete 2-gate moment matching alone (without continuous sliding-window ±1 jumps) cannot exclude EX_W79C_SUBPOISSON_ATOM."
+      ]
+    },
+    {
+      "id": "EX_W80C_PERTURBED_SUBPOISSON",
+      "kind": "finite_tuple",
+      "definition": "Contiguous-support discrete law p on {0,1,2,3,4} at m=29/25 obtained from EX_W79C_SUBPOISSON_ATOM along the exact r=1,2,3 moment line by setting p₄=p₄,min+(1/20)(p₄,max−p₄,min) with p₄,min=(m³−m²)/12 and p₄,max=m⁴/24, p₃=(m³−24p₄)/6, p₂=(m²−m³+12p₄)/2, p₁=m−m²+m³/2−4p₄, p₀=1−m+m²/2−m³/6+p₄, coupled via the greedy primal of THM_W79C_COUNT_TRANSPORT.",
+      "properties": [
+        "Strictly positive on all of {0,1,2,3,4}, with p₂>172/10000 (over 24 times the B=4 crossing-rate floor 7/10000).",
+        "Exact factorial moments E[(X)_r]=m^r for r=1,2,3, E[(X)_4]<m⁴, and E[(X)_r]=0 for all r≥5.",
+        "Satisfies anchor (A), packing (B), void budget q≥e^(−m), and greedy coupling with m+q<1595/1000<16049/10000.",
+        "Proves contiguous support plus the crossing-rate floor plus all-orders sub-Poisson factorial bounds still cannot close I₃."
+      ]
+    },
+    {
+      "id": "EX_W80C_K2_BURST",
+      "kind": "finite_tuple",
+      "definition": "Contiguous-support discrete factor law u on {0,1,2,3,4} at m=11469/10000 (m₁=m/2) with u₂=1/1000, X=m₁²−2u₂, R=3m₁³, u₄=(R−X)/12, u₃=(2X−R)/6, u₁=m₁−2u₂−3u₃−4u₄, u₀=1−u₁−u₂−u₃−u₄, and K=2 i.i.d. convolution p=u*u coupled to A at P=m+1−16049/10000+1/10⁵.",
+      "properties": [
+        "Strictly positive on all of {0,1,2,3,4} with E[X₁]=m₁, E[(X₁)_2]=m₁², and E[(X₁)_3]=3m₁³.",
+        "Convolution p=u*u satisfies E[X]=m, E[(X)_2]=m², anchor (A), packing (B), q≥e^(−m), and greedy coupling with m+q<16049/10000.",
+        "Shows the K=2 cubic-moment threshold lies strictly in (147/50, 3]; not claimed to lie in 𝒟."
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # State of the Lonely Runner project
 
-*Draft, 24 December 2026, through Wave 79D. There are 1312 claim cards in `native/claims.jsonl`, 915 objects/counterexamples in `native/objects.yaml` and 247 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
+*Draft, 24 December 2026, through Wave 80D. There are 1335 claim cards in `native/claims.jsonl`, 935 objects/counterexamples in `native/objects.yaml` and 252 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
 
 **Bottom line.** The Lonely Runner Conjecture (LRC) is open and nothing here proves it. The strongest universal result is machine-checked: clearance $`>0.5275/k`$ for every speed set. No result has been reviewed by a human mathematician. AI systems produced the arguments, the audits and this summary. The cards are authoritative where this summary paraphrases.
 
@@ -20,20 +20,20 @@ LRC says $`L(V)\ge1/(k+1)`$, with equality at $`V=\{1,\dots,k\}`$. The trivial b
 |---|---|---:|
 | `LEAN_VERIFIED` | Lean 4 proof, no `sorry`, three standard axioms. Build evidence differs, see Section 8. | 10 |
 | `DOUBLE_AUDITED` | Promoted after a second AI review (definition below). **Not** human review. | 319 |
-| `AUDITED` | AI cross-audit, not promoted further. | 730 |
+| `AUDITED` | AI cross-audit, not promoted further. | 750 |
 | `LITERATURE` | Published peer-reviewed external theorem (`INPUT_SZEMEREDI`, `INPUT_FIVE_SPEEDS`). Proof not checked here. | 2 |
 | `PROVED_UNAUDITED` | Written proof awaiting audit clearance. | 15 |
-| `DRAFT_MAIN_REPO` | Older prose draft, never audited in this system. | 19 |
+| `DRAFT_MAIN_REPO` | Older prose draft, never audited in this system. | 18 |
 | `DRAFT_REPLAYED` | Finite computations rerun, argument not audited. | 1 |
 
-The other cards are 126 cards marked `OPEN` and 90 falsified claims.
+The other cards are 130 cards marked `OPEN` and 90 falsified claims.
 
 **What `DOUBLE_AUDITED` records.** A card's audit record promoted it after a second AI review. In the companion bundles checked for this definition (Waves 53B, 55A, 55G, 59C, 59D, 59H, 61F), two AI reviewer runs accepted the result, usually from two different models, with amendments recorded there. Waves 59H and 61F say the original second-review text was not preserved. Two limits apply.
 
 - The tier is not a count of reviewers. Many Wave 61–64 results accepted by two cross-provider reviewers are recorded as `AUDITED` (for example `THM_W60C_EFFECTIVE_MARGIN` and `THM_W64A_UNRESTRICTED`).
 - On older cards the record is often not on the card: 241 of the 319 `source` fields do not mention an audit. Those histories were not re-verified for this document.
 
-**A tier is local.** Following `depends_on` transitively over all 1312 cards, **17 of 319** `DOUBLE_AUDITED` and **26 of 730** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=1018`, `conditional=78`, `conditional_audited=43`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
+**A tier is local.** Following `depends_on` transitively over all 1335 cards, **16 of 319** `DOUBLE_AUDITED` and **23 of 750** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=1042`, `conditional=73`, `conditional_audited=39`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
 
 **Calibration is limited.** The Wave 52 blind benchmark reports 6/6 planted errors found and 0/6 false alarms on 12 manuscripts (OpenAI and Anthropic language models). The missed-error rate on new proofs is unknown.
 
@@ -272,7 +272,7 @@ The eight new AI-audited theorems and two AI-audited barriers have unconditional
 
 ### Wave 77A–77E
 
-All 21 new AI-audited results have unconditional dependencies in the graph. Three new questions remain open. The grid proof `THM_W77E_GRID` is unaudited and `THM_GRID_INPUT` remains a draft.
+All 21 new AI-audited results have unconditional dependencies in the graph. Three new questions remain open. The grid proof `THM_W77E_GRID` is unaudited and the separate proof of `THM_GRID_INPUT` was audited in Wave 80B.
 
 - [77A](native/blueprints/wave77a.md) replaces the twelve-speed premise for the dilation and finite atlas conclusions with a ten-speed estimate of $`4/69`$. The block scores alone admit positive-miss examples. `OPEN_W77A_HIGHER_INTERACTIONS` asks how actual gate coverage restricts them.
 - [77B](native/blueprints/wave77b.md) gives the conditional fiber law for separated blocks. For aligned three-term progressions every conditional single and pair moment tends to its Poisson value while the clearance deficit tends to $`p_G(2/N^2)(1-4/N)>0`$ for $`N`$ at least six.
@@ -285,17 +285,27 @@ All 21 new AI-audited results have unconditional dependencies in the graph. Thre
 Gemini Helium xhigh authored the bundles. After the Codex gpt-6.2-sol xhigh review, 15 results are AI-audited, one proof remains unaudited and four questions remain open. Three audited results retain conditional dependencies through the twelve-speed input.
 
 - [78A](native/blueprints/wave78a.md) reduces independent-bit coverage to the Boolean core. The mass floor for general marked charts remains open. The marginal-repair barrier and rough-conductor bounds are conditional.
-- [78B](native/blueprints/wave78b.md) establishes the prime-modulus planar sieve and a polynomial-height dichotomy at effective intensity 1.504. The ordinary spectrum lemma remains unaudited and `THM_GRID_INPUT` stays a draft. The weighted Poisson estimate fails.
+- [78B](native/blueprints/wave78b.md) establishes the prime-modulus planar sieve and a polynomial-height dichotomy at effective intensity 1.504. The ordinary spectrum lemma remains unaudited and Wave 80B proves `THM_GRID_INPUT` via the label cut. The weighted Poisson estimate fails.
 - [78C](native/blueprints/wave78c.md) gives a unique tight covering chart for hypothetical failures at fixed $`c\le94/125`$ and classifies the remaining exact-LRC cases. The finite-atlas refinement is conditional. The Master Reduction leaves both the tight-chart and remainder questions open.
 
 ### Wave 79A–79D
 
-After Sol’s AI review and revisions, all 18 new theorems and barriers are `AUDITED` with unconditional dependencies in the graph. Three questions remain open.
+After Sol’s AI review and revisions, all 18 new theorems and barriers are `AUDITED` with unconditional dependencies in the graph. Of the three questions added here, Wave 80B resolves the grid assembly.
 
 - [79A](native/blueprints/wave79a.md) forces more than 0.1960 mass outside each half-length primitive ray under zero miss. The conductor bound exceeds 0.5427 for at most six distinct primes under the stated layer hypotheses. A uniform floor outside the fixed screens remains open.
-- [79B](native/blueprints/wave79b.md) proves the rough-composite planar sieve, direction concentration and the ordinary spectrum estimate with a label cut. The downstream assembly remains open and `THM_GRID_INPUT` stays `DRAFT_MAIN_REPO`.
+- [79B](native/blueprints/wave79b.md) proves the rough-composite planar sieve, direction concentration and the ordinary spectrum estimate with a label cut. Wave 80B completes the downstream assembly.
 - [79C](native/blueprints/wave79c.md) characterizes count coupling and excludes the Haar-averaged planar lattice with interval section at 1.6049. The remaining count laws and their connection to the effective-cover argument still require proof.
 - [79D](native/blueprints/wave79d.md) uses a joint affine action to test simultaneous chart avoidance. Recurrent bursts alone do not guarantee that a single profinite mark can encode every division decision.
+
+### Wave 79E and Waves 80A–80D
+
+Sol’s AI review cleared 19 new theorems and barriers. Four new questions remain open. Wave 80B received an unconditional acceptance without revisions and explicit approval to promote `THM_GRID_INPUT`.
+
+- [79E](native/blueprints/wave79e.md) forces middle mass at least $`1/1600`$ at $`C=7/3`$ and excludes parity-only four-band Case 1 profiles at $`C=9/4`$. General unit tiling remains open.
+- [80A](native/blueprints/wave80a.md) forces mass above 0.5375 under zero miss when $`s_1(\rho)\ge99/200`$. A uniform floor outside the conductor screens remains open.
+- [80B](native/blueprints/wave80b.md) closes `OPEN_W79B_GRID_ASSEMBLY` via `THM_W80B_GRID_INPUT_COMPLETE`, now the sole dependency of `THM_GRID_INPUT`. The historical question retains its `OPEN` card and therefore still appears in the generated index. The separate prime-path extension is also audited.
+- [80C](native/blueprints/wave80c.md) proves contiguous support and excludes two independent identical adelic lattice copies at 1.6049 in dimensions above two for bounded measurable sections and in dimension two for the default interval. Residual count-law exclusion and realization of the globally elected count both remain open.
+- [80D](native/blueprints/wave80d.md) bounds the chart proportion without speed bands in branch IIb-2. For fixed bands, completion by a single mark has a sharp intensity cost. Whether almost coverage forces zero splits remains open.
 
 ## 8. All ten Lean-verified claims
 
@@ -350,7 +360,7 @@ None of the ten depends on another card.
 
 **Actions.**
 
-1. Audit the draft `THM_GRID_INPUT` and the unaudited `INPUT_TWELVE_SPEEDS` for older proofs that still cite it.
+1. **4 of 4 foundational structure blockers are now `AUDITED`.** Wave 80B cleared `THM_GRID_INPUT` after Wave 77E cleared `THM_STRUCT_DUAL_FREIMAN`, `BARRIER_LOW_DET_NOT_ADDITIVE` and `THM_DENSE_GRAPH_INPUT`. The separate audit of `INPUT_TWELVE_SPEEDS` remains open for older proofs that still cite it.
 2. **Done.** Confirmed that the eight packages covering nine cards passed CI at `4a06bdb1` (Section 8).
 3. Send Theorem A, Result B and Result E to a human number theorist.
 4. Search the cubature and probability literature for the `unknown` cards, and compare the first-arrival cards with the works named in Section 9.

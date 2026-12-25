@@ -1,0 +1,67 @@
+{
+  "wave_id": "wave79e",
+  "base_commit": "023007379874a667dc53d61155ae7cb2bf2cce76",
+  "claim_ids": [
+    "THM_W79E_UNIT_MEAN_EXT",
+    "THM_W79E_ORTHO_CLIFF",
+    "THM_W79E_C94_MIDDLE_SPREAD",
+    "THM_W79E_C73_MIDDLE",
+    "THM_W79E_4BAND_COLLAPSE",
+    "OPEN_W79E_UNIT_TILING_C94"
+  ],
+  "object_ids": [
+    "OBJ_W79E_ORTHO_CLIFF_LAWS",
+    "OBJ_W79E_C73_STRIP",
+    "EX_W79E_HALF"
+  ],
+  "audits": {
+    "THM_W79E_UNIT_MEAN_EXT": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-79e-sol-v2",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W79E_ORTHO_CLIFF": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-79e-sol-v2",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W79E_C94_MIDDLE_SPREAD": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-79e-sol-v2",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W79E_C73_MIDDLE": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-79e-sol-v2",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W79E_4BAND_COLLAPSE": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-79e-sol-v2",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "ccf3fa4b133e735f7a19f2ea6efbc89bb52167dc7188c21f9e9ac124d3a5ae15",
+    "delta_claims.jsonl": "b24f97af312b7897c2e4fc710ee902ea62539a42b8842b7c6db75edbfb56ae9f",
+    "delta_objects.yaml": "8a8d928e369ec314c24aa06cebb8ac27e3a7f51889a2ef4284709567d64488b0",
+    "summary.md": "267def8b7a6a50febec35d8225d04b5b7e08450d37baa0761c4071b1ac28abef",
+    "verify.py": "ae9e14598d56ef90fb07beb619d0fa3339d4e4b47ed8273c805cedd3c189d6e5",
+    "manifest.sha256": "93d941d8f08d3d4d86ae3728a91f194e7eb2bca244b071cee8873812e21d8985"
+  }
+}

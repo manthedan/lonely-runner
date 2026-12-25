@@ -7146,6 +7146,150 @@
       ],
       "status": "audited",
       "source": "Wave 79D blueprint.md Steps 15–16."
+    },
+    {
+      "id": "OBJ_W79E_ORTHO_CLIFF_LAWS",
+      "kind": "proto_definition",
+      "symbol": "Phi_3(t), Phi_5(t), G_exc, G_disj",
+      "definition": "Conductor-free orthogonal totient CDFs Phi_3(t)=Pr_{odd}(rho_{odd}(r)<=t)=1-G(1-t) and Phi_5(t)=Pr_{prod_{p>=5} Z_p}(rho_{>=5}(r)<=t), paired at C=9/4 with middle integrals G_b=int_{(9/8,7/4)} g_b (b in Z/6Z), G_exc=int_{(1,17/16),odd} f + int_{(25/16,13/8),1,5 mod 6} f + 2*int_{(25/16,13/8),3 mod 6} f, and G_disj=int_{(17/16,3/2),odd} f + int_{(13/8,7/4),1,5 mod 6} f + int_{(1,5/4),0 mod 4} f.",
+      "invariants": [
+        "Exact integer DP (primes<=499, K=1000, scale 10^12, telescoping tail 1/998): Phi_3(1/2)<=13/200, Phi_3(3/5)<=19/100, Phi_3(2/3)<=19/50, Phi_3(7/10)<=2/5, Phi_3(3/4)<=43/100.",
+        "Phi_5(1/2)<=11/1000, Phi_5(3/5)<=11/500, Phi_5(2/3)<=11/200, Phi_5(7/10)<=19/250, Phi_5(3/4)<=13/100, Phi_5(4/5)<=7/25.",
+        "Inverse-moment bounds: E[rho_{odd}^-4]<=4 (Phi_3(t)<=4 t^4) and E[rho_{>=5}^-6]<=5/2 (Phi_5(t)<=(5/2) t^6); product-Markov chaining over primes<=1999 gives Phi_5(t)<=t on [0,499/500] and Phi_5(t)<=t+1/500 on [0,1].",
+        "At C=9/4: H=G_all-int_{(25/16,13/8),3 mod 6} f gives G_exc<=2G_all-H, and partner pairs avoiding residue 3 give (1/2)Phi_5(48H)<=(5/4)(48H)^6<=(20/81)H for G_all<=1/144, forcing G_all>=1/144.",
+        "9 of 15 mod-6 pairs are forbidden via the per-residue minimum when G_exc<=1/120 and the other 4 classes satisfy G_b<=1/128; the 6 surviving pairs are (1,2),(1,3),(1,5),(2,4),(3,5),(4,5)."
+      ],
+      "status": "audited",
+      "source": "Wave 79E blueprint.md Steps 4-8 and verify.py."
+    },
+    {
+      "id": "OBJ_W79E_C73_STRIP",
+      "kind": "proto_definition",
+      "symbol": "W_C, U_C, G_{7/3}, G_tiny",
+      "definition": "Extended Case 1 unit-mean strip W_C=(2-a,2) with a=(3-C)/3 for 9/4<C<=23/8 and 6-unit mass U_C=int_{W_C,6-units} f >= 5a/36. At C=7/3 (a=2/9, W=(16/9,2)), G_{7/3}=int_{(1,16/9)} f and G_tiny=int_{(7/6,127/108),odd} f.",
+      "invariants": [
+        "U_{7/3}>=5/162, U_{5/2}>=5/216, U_{8/3}>=5/324, U_{23/8}>=5/864.",
+        "At C=7/3: 16/27 > 7/12 so pure (1,2,3) holds on (16/27,7/9); M-triples on (0,16/27) with y in (7/6,min((3-x)/2,16/9-x)) have length >=1/54 inside (7/6,16/9); 32/27 < 95/54 separates (7/6,32/27) from (95/54,16/9).",
+        "At C=7/3 with delta=1/54: M_high<=int_{(0,1)}(1-f) and disjointness of pure, transported, unused unit, and G_tiny regions yield surplus S_{7/3}=2857/486000<=5 G_tiny+(8/27)(Phi_3(54 G_{7/3})+Phi_3(108 G_{7/3}))<=7 G_{7/3}+..., certifying G_{7/3}>=1/1600.",
+        "Endpoint for this payment geometry: (2-a)/3 = 3-C holds precisely at C=12/5."
+      ],
+      "status": "audited",
+      "source": "Wave 79E blueprint.md Steps 1-3, 9 and verify.py."
+    },
+    {
+      "id": "OBJ_W80A_UNIT_CELL_SPILLOVER",
+      "kind": "proto_definition",
+      "symbol": "Phi_rho, L_k, w(X), cap_prim(s; P_0)",
+      "definition": "For reduced rho = a/q in Q_{>0} (gcd(a,q)=1) and D = diag(rho,1), Phi_rho is the Haar-preserving automorphism of (SL_2(R) x SL_2(K))/SL_2(Z) composing Wave 79A Step 3's K_{a,q}/Gamma_{a,q} chart with conjugation (B',F') = (D^{-1}BD, D^{-1}FD) (equal index psi(a)psi(q) and equal measure 1/(psi(a)psi(q)) on K_{a,q} and K_{q,a}) and strong approximation SL_2(K) = K_{q,a} SL_2(Z). Under u = Du', gate hits in S = S_rho(1) map bijectively to u' = l v' (v' primitive in Z^2, l >= 1, B'u' in (0,1] x (-1,1)) with marginal density g(x',J') = f(rho x', rho J') after averaging R_{v_0} z against Haar on U, and s_1(rho) = int_{S_rho(1)} f. Shells L_k = {v' prim : min(floor(1/X'), floor(1/|y'|)) = k} have mean (2/zeta(2))(k^{-2}-(k+1)^{-2}); L_1 has intensity c(X) dX d mu_prim(J)/zeta(2) with c=1 on (0,1/2] and c=2 on (1/2,1], where d mu_prim/d mu_Haar(J) = zeta(2) phi(J)/J. The Q_1 marginal density is w(X) = zeta(2)^{-1}(1 + ((1-X)/X) ln(1-X)), and cap_prim(s; P_0) is the greedy Neyman-Pearson upper bound on int_{(0,1] x K} g dX d mu_prim over 0 <= g <= 1 of Haar integral s using the 2^{|P_0|} prime-divisibility classes of P_0.",
+      "invariants": [
+        "mu(L_1) = 3/(2 zeta(2)), mu(L_{>=2}) = 1/(2 zeta(2)), and int_0^1 w(X) dX = mu(Q_1) = 2/zeta(2) - 1.",
+        "w(X) is strictly increasing on (0,1) since d/dX[1 + (1/X - 1) ln(1-X)] = (-ln(1-X) - X)/X^2 > 0.",
+        "mu_prim ~ mu_Haar on K since E_Haar[sum_{p|J} 1/p] = sum_p 1/p^2 < infty forces prod_{p|J}(1-1/p) > 0 Haar-a.e."
+      ],
+      "status": "audited",
+      "source": "Wave 80A blueprint.md Steps 1-5."
+    },
+    {
+      "id": "OBJ_W80A_SHIFTED_PAIR_WINDOW",
+      "kind": "proto_definition",
+      "symbol": "Q_{(a,b)}^{full}, Omega_{(a,b),rho}^Q",
+      "definition": "For reals 0 < a < b <= 2a, put Q_{(a,b)}^{full} = {B' = [[X,Z],[-p,q]] in SL_2(R) : X,Z in (a,b], p,q in (0,1)} and, for reduced rho in Q_{>0}, Omega_{(a,b),rho}^Q = Phi_rho^{-1}(Q_{(a,b)}^{full} x SL_2(K)).",
+      "invariants": [
+        "Q_{(a,b)}^{full} is disjoint from -Q_{(a,b)}^{full} and injects into SL_2(R)/SL_2(Z) for all 0 < a < b <= 2a.",
+        "For a >= 1 and b in (a, 2a], q = (1-Zp)/X in (0,1) reduces to 0 < p < 1/Z, giving mu(Q_{(a,b)}^{full}) = (ln(b/a))^2 / zeta(2); globally mu(Q_{(a,b)}^{full}) <= (ln 2 / zeta(2))(b-a) < (b-a)/2.",
+        "Specializes at a = c in [1/2, 1), b = 1 to Wave 79A's Q_{c,1}."
+      ],
+      "status": "audited",
+      "source": "Wave 80A blueprint.md Step 6."
+    },
+    {
+      "id": "OBJ_W80A_PARSEVAL_KERNEL",
+      "kind": "proto_definition",
+      "symbol": "K_x(J), eta_1(f), gamma_2(f)",
+      "definition": "For finite conductor M >= 1 and x > 0, define K_x : Z/MZ -> R_{>=0} by K_x(J) = W_{Q_d}(x/d) / h_{Q_d} where d = gcd(J, M), Q_d = {p | M/d}, W_{Q_d}(t) = sum_{(r,M/d)=1} w_{10}(t/r)/r, and h_S = prod_{p in S}(1-1/p). Define the integrated Wiener l^1 bias eta_1(f) = sigma(f)^{-1} int_0^infty sum_{r=1}^{M-1} |f_hat(x, r/M)| dx and integrated Parseval l^2 bias gamma_2(f) = sigma(f)^{-1} int_0^infty (sum_{r=1}^{M-1} |f_hat(x, r/M)|^2)^{1/2} dx.",
+      "invariants": [
+        "K_x_hat(0) = E_J[K_x(J)] = W_{10}(x) <= 32353/30030 and 0 <= K_x(J) <= (M/phi(M))(32353/30030).",
+        "Exact Parseval variance identity: sum_{r=1}^{M-1} |K_x_hat(r/M)|^2 = sum_{d|M} W_{Q_d}(x/d)^2 / (d h_{Q_d}) - W_{10}(x)^2.",
+        "Substituting EX_W77A_GROUPS's bias gamma_2 = sqrt(M/phi(M) - 1) into c_{10}/(1 + gamma_2 sqrt(M/phi(M) - 1)) yields the exact identity c_{10} phi(M)/M."
+      ],
+      "status": "audited",
+      "source": "Wave 80A blueprint.md Steps 10-11."
+    },
+    {
+      "id": "OBJ_W80B_GCD_COLORING",
+      "kind": "proto_definition",
+      "symbol": "D = lcm_{i<j} gcd(v_i,v_j)",
+      "status": "audited",
+      "definition": "Given triples of polynomially bounded labels with subpower within-record pair gcds, fix D by pigeonholing. Independently color each prime by one of three roles. A label x stays in role i exactly when every prime dividing x/gcd(x,D) has color i.",
+      "invariants": [
+        "Each retained record before coloring asks for at most one role per prime. Its survival probability is 3^(−ω(∏ᵢ(vᵢ/gcd(vᵢ,D)))), bounded below by a reciprocal subpower.",
+        "For every coloring, every cross-role gcd divides D, including pairs absent from the records."
+      ],
+      "source": "Wave 80B blueprint.md Steps 75–77. Repairs Wave 77E Step 101. Compare archive/legacy/power-heights/reduction.md §2 and archive/legacy/one-grid/README.md §5."
+    },
+    {
+      "id": "OBJ_W80B_COMMON_TAPER",
+      "kind": "proto_definition",
+      "symbol": "E, a_D(s)",
+      "status": "audited",
+      "definition": "Use a piecewise linear cutoff from zero to one on [1/4,1] in N^(2ξ)|F_i|². In original time take the union E of all paired-peak events and all divisor errors at s=dt. Define a_D(s)=D^(−1)Σ_{D≤d<2D} d^(−1)Σ_{0≤j<d}1_E((s+j)/d).",
+      "invariants": [
+        "Membership is tested before summing the Möbius coefficients. Off E every nonzero tapered triple has a common divisor greater than one.",
+        "The boundary count is polynomial. For D≲H, ∫a_D²≲|E|/D+N^(−100) by Fourier coefficients at dn and D|E|≲1."
+      ],
+      "source": "Wave 80B blueprint.md Steps 58–66."
+    },
+    {
+      "id": "OBJ_W80B_SMOOTH_CLASSES",
+      "kind": "proto_definition",
+      "symbol": "𝒦(H), H=∂^(j−1)G",
+      "status": "audited",
+      "definition": "For a primitive nonlinear irreducible factor of degree s and multiplicity j in a small-coefficient plane polynomial G of degree ≤2D, differentiate j−1 times in an active variable. At points with 𝒦(H)=H_xx H_y²−2H_xy H_x H_y+H_yy H_x² nonzero, discard denominator and curvature primes, then split each prescribed residue line into its occupied point classes.",
+      "invariants": [
+        "Only O(sD) rational points on the factor need be excluded. With coefficient height P^O(D) each other point loses O(D log P) primes.",
+        "Each retained prime-line group splits into at most s point classes. A class of l rows gives valuation at least l(l−1)/2 in each evaluation minor on those rows."
+      ],
+      "source": "Wave 80B blueprint.md Steps 111–119."
+    },
+    {
+      "id": "OBJ_W80C_SLIDING_WINDOW",
+      "kind": "proto_definition",
+      "symbol": "X(t), c_k, r_k, (A, B)",
+      "definition": "For a stationary simple point process Φ on ℝ×ℤ̂ (or ℝ) with finite intensity m>0 and exact pair measure α^(2)=m² dx₁ dx₂ (automatic for every Φ∈𝒟 by THM_W35A_HARMONIC_COLLAPSE), let X(t)=Φ((t,t+1]×ℤ̂) be its càdlàg sliding-window count process, r_k the expected rate per unit time of maximal visits to {k} (entries into {k}), c_k the expected rate per unit time of maximal visits to {k} entered from k−1 and exited to k+1 (equal by stationarity to visits entered from k+1 and exited to k−1), and (A,B)=(X_{(0,1/2]},X_{(1/2,1]}) the half-gate pair summing to X(0).",
+      "invariants": [
+        "No pair of points lies at exact distance 1 a.s., so every jump of X(t) is ±1.",
+        "Var(N([0,T)))=mT for all T>0 (hence N([0,2^j))/2^j→m a.s.) and E[(X(0)−X(1))²]=2m.",
+        "Counting directions separately, each short crossing visit to {k} of length ≤δ maps injectively to an ordered pair of distinct points at distance in (0,δ], giving p_k≥c_k²/(2m²) for all m>0 and k≥1.",
+        "For general visits to {k} of length ≤δ<1, four shift cases give rate ≤4m²δ and p_k≥r_k²/(16m²) whenever r_k/(8m²)<1 (automatic for m≥1 since r_k≤2m)."
+      ],
+      "status": "audited",
+      "source": "Wave 80C blueprint.md Steps 1–3."
+    },
+    {
+      "id": "OBJ_W80D_PRICE",
+      "kind": "proto_definition",
+      "symbol": "J_D, H(D), H_T",
+      "definition": "For a stationary packet process of finite center intensity λ as in Step 2, I_d indicates some letter divisible by d. J_D requires I_a for each maximal prime power a in D, with J_1 certain. H(D) is D times the center intensity satisfying J_D. H_T is the supremum over D supported on primes T. A completion includes all original centers with a single mark in the product of the p-adic integers for p in T at each point, retaining all original T-supported flags and permitting extra positions and flags.",
+      "invariants": [
+        "H(1)=λ. H increases under divisibility and H(p^i q^j)=λ+p^i q^j Δ(p^i,q^j) for distinct primes and positive i,j.",
+        "At finite H_T this is the minimum intensity of a completion with Haar intensity per mark. It can have product factorial pairs and joint division invariance on T.",
+        "The arithmetic formula counts the intersection modulo one of the center sets of (D/a)S for the specified a, in units NB."
+      ],
+      "status": "audited",
+      "source": "Wave 80D blueprint.md Steps 2–7."
+    },
+    {
+      "id": "OBJ_W80D_SWEEP",
+      "kind": "proto_definition",
+      "symbol": "b(u), C, A_i, B_i",
+      "definition": "In Steps 11–14 restrict to the almost-covering upper cut and elect internally on translated-sparse W. With B an ordinary median of the initial W and m_v its restricted winning weights, set b(u)=lim Σ m_v min(uv/(2B),1). Given simultaneous misses of the tight part at finite sample times 0=u₀<…<u_k in units 1/(NB), C counts W intervals spanning the samples, A_i those covering 0 with first miss i, B_i those covering i but missing 0.",
+      "invariants": [
+        "On joint W coverage, 1≤1_{C>0}+Σ A_i B_i by taking a furthest reaching interval at zero.",
+        "If b(u_k)≤1 the limiting mean m satisfies m−1≥(1−Σ gaps²)/2, with consecutive gaps in the list 0,b(u₁),…,b(u_k),1.",
+        "The choice of successful mesh sites permits chart hits anywhere else."
+      ],
+      "status": "audited",
+      "source": "Wave 80D blueprint.md Steps 11–18."
     }
   ],
   "counterexamples": [
@@ -10425,6 +10569,99 @@
         "The distinct hit count has a Poisson limit of mean in [39/20,2] on extraction, with limiting burst penalty above 1/3 and positive miss probability.",
         "The five-hit pattern repeats on geometric gates as in Step 14, even with linearly many disjoint tuples.",
         "The finite check uses the slice {5673,5734,5781} for pairs (47,31),(61,41) to test the local splitting mechanism."
+      ]
+    },
+    {
+      "id": "EX_W79E_HALF",
+      "kind": "profinite_function",
+      "definition": "Constant density f(x,r)=1/2 on [0,2] x Zhat and 0 on (2,9/4) x Zhat at C=9/4 (corresponding to (E_1,O_1,E_2,O_2)=(1/2,1/2,1/2,1/2) on the 4-band model and the 5-interval model [0,1/2,1,3/2,2,9/4]). Wave 79E blueprint.md Step 10.",
+      "properties": [
+        "Total mass equals exactly 1 (lies in the intersection of 4-band equality Families A=(s,1-s,s,1-s) and B=(s,s,1-s,1-s) at s=1/2).",
+        "Passes the numerical relaxations pure doubling, THM_ODD_TRIPLES on O/M/X triples, THM_TERNARY_CARRY on F frames, THM_UNIT_MEAN (O=1/2>=5/12), THM_W79E_ORTHO_CLIFF (Phi_3 and Phi_5), and the Wave 60A Step 3 exterior inequalities (R=-1/2 even / -1/4>=-f odd on (0,1/4); R=-1/4 even / 0 odd on (1/4,1/2); R=0 on (1/2,9/8); budget (A)=3/32<=1/8=b/2).",
+        "Fails Wave 60A Step 8 (f<=1/2 below 1 forces f(z)=1 on (2C/3,2)=(3/2,2), violated by f=1/2) and fails the strict 3-hit test at x=7/10, y=9/10, z=8/5 (2x+y=23/10>9/4, values (1/2,1/2,1/2): max=1/2<1 and sum=3/2<2).",
+        "Also killed by THM_FOUR_RAYS (on the parity-only / mod-3-invariant realization) at q=19/10, x=3/10 (q-x=8/5, q+x=11/5>2), where (1/2,1/2,1/2,0) has max=1/2<=2/3 and sum S=3/2<8/5."
+      ]
+    },
+    {
+      "id": "EX_W80A_SMOOTH_ZERO_MASS",
+      "kind": "family",
+      "definition": "For fixed integer K >= 1 and P >= K, with Q_P = prod_{p <= P} p, define the Boolean b=1 height-1 finite-conductor Borel mask f_{P,K}(x,J) = 1_{(0,1]}(x) 1_{gcd(J, Q_P) <= K} on A_+.",
+      "properties": [
+        "Finite squarefree conductor M = Q_P, Boolean (f in {0,1}), b = 1, height C = 1.",
+        "Raw mass sigma(f_{P,K}) = (phi(Q_P)/Q_P) sum_{d|Q_P, d<=K} 1/phi(d) <= (sum_{d<=K} mu^2(d)/phi(d)) / ln(P+1) -> 0 as P -> infty.",
+        "The all-multiplier identity tests limiting counts. Passes unrecoupled THM_W77A_BLOCK_DILATIONS Step 17 list-count tests at every rational scale rho = a/q in Q_{>0} (with unit-sampling cutoff P_s >= max(K, aq, Q_P)) with D(s) <= floor(1/s) on [1/K, 1). Fixed-arity block scores are bounded by M^{(r)}(F_{rho,1}) <= 1/rho (and equal 0 at rho = 1009 when K = 1000, P >= 1009).",
+        "Whenever Q_P > K, sigma(f_{P,K}) < 1 and miss(f_{P,K}) > 0 by THM_W80A_BOUNDED_HEIGHT_ALL_CONDUCTORS (at K = P = 2, f_{2,2} = 1_{(0,1] x K} has mass 1)."
+      ]
+    },
+    {
+      "id": "EX_W80A_SMOOTH_COMPANION",
+      "kind": "family",
+      "definition": "At K = 1000 and conductor cutoff P >= 20 exp(100000) (distinct from the unit-sampling cutoff P_s >= max(1000, aq, Q_P)), with Q_P = prod_{p <= P} p, define the Boolean b=1 height-1053/100 finite-conductor mask f~_{P,K}(x,J) = 1_{(10, 1053/100]}(x) 1_{gcd(J, Q_P) > K} + 1_{(0,1]}(x) 1_{gcd(J, Q_P) <= K} on A_+.",
+      "properties": [
+        "Finite squarefree conductor M = Q_P, Boolean, b = 1, height C = 1053/100 > 191/100, raw mass sigma(f~_{P,K}) in (5299/10000, 5301/10000) subset (211/400, 5357/10000).",
+        "The all-multiplier identity tests limiting counts. Passes unrecoupled THM_W77A_BLOCK_DILATIONS Step 17 tests at every rho in Q_{>0} (P_s >= max(1000, aq, Q_P)) with D(s) <= floor(1/s) on [1/1000, 1) and D(s) <= 1 + 211/(400s) on (0, 1/1000) via the self-contained Selberg sieve at z = min(floor(P), floor(L^{1/3})). For Wave 79A Step 5, sigma > 1/2 and int_{S_rho(c)} f~ < 0.054c < c/(2 zeta(2)) imply outside mass > 1/2 - Pr(N_prim(c) >= 1)/2 since Pr(N_prim(c) >= 1) >= c/zeta(2) by the inner half-cell. Fixed-arity scores satisfy M^{(r)}(F_{rho,1}) <= 1053/(100 rho) (at rho = 1009, the low f_{P,K} part vanishes identically and F_{1009,1} = 1_{(10/1009, 1053/100900]}(x') has score 53/100900).",
+        "Passes Wave 79A Steps 5-7, THM_W80A_UNIT_CELL_SURPLUS (int_{S_rho(c)} f~ < (54/1000) c for all rho, c in (0,1], and all Q_{(a,b)}^{full}), THM_W80A_BOUNDED_HEIGHT_ALL_CONDUCTORS's mass screen restricted to C <= 191/100, and Booleanness, while evading all THM_W80A_L2_FOURIER_AND_MULTICORE screens (omega(Q_P) >> 7, eta_1 > 28/10, gamma_2 sqrt(Q_P/phi(Q_P) - 1) > 8).",
+        "Excluded marginally by THM_W80A_BOUNDED_HEIGHT_ALL_CONDUCTORS's finite-height ray-isolation law: on gcd(J, Q_P) = 1009 and Z in (1053/1100, 1), every term of sum_{1 <= n <= floor(1053/(100Z))} f~_{P,K}(nZ, nJ) vanishes. Explicit injective box a in [11/2, 19/2], b in [-1/25, 1/25], c in [-1/100, 1/100] (d_min = 9996/95000 > 1/10, measure > 1/2000) misses (10, 1053/100] x (-1,1) completely, forcing miss(f~_{P,K}) > 1/2000 - 2 s_low > 3/10000 > 0."
+      ]
+    },
+    {
+      "id": "EX_W80B_SHARED_PRIME_PRODUCT",
+      "kind": "family",
+      "definition": "Take w→∞, N equal to the product of the primes up to w, and put N and 2N in two different roles. For each prime color only the first power strictly above the common numerical cutoff w as in Wave 77E Step 101.",
+      "properties": [
+        "For w≥5 no colored prime power divides either label. Both survive every coloring.",
+        "The cutoff is subpower in N but the two labels have gcd N. This refutes the cross-list implication of that rule, without contradicting the grid conclusion."
+      ]
+    },
+    {
+      "id": "EX_W80C_DISCRETE_2GATE_ATOM",
+      "kind": "finite_tuple",
+      "definition": "Symmetric discrete joint law (A,B) on {0,1,2,3}² with m=29/25, m₁=29/50, p=EX_W79C_SUBPOISSON_ATOM: Pr(0,0)=p₀=4228/15625, Pr(1,0)=Pr(0,1)=p₁/2=49039/187500, Pr(3,1)=Pr(1,3)=p₄/2=841/93750, Pr(2,1)=Pr(1,2)=(m₁²−6(p₄/2))/4, Pr(3,0)=Pr(0,3)=p₃/2−Pr(2,1).",
+      "properties": [
+        "Exact symmetry (A,B)=^d(B,A) and sum marginal A+B~EX_W79C_SUBPOISSON_ATOM (with p₂=0).",
+        "Exact moments E[A]=E[B]=m₁, E[A(A−1)]=E[B(B−1)]=E[AB]=m₁², E[(A)_3]=m₁³, and E[(A)_r]=0 for all r≥4.",
+        "Also admits a second-order realization (E[(A)_3]=34481/125000≠m₁³) with Pr(4,0)=Pr(0,4)=p₄/2 and Pr(2,1)=m²/16.",
+        "Proves discrete 2-gate moment matching alone (without continuous sliding-window ±1 jumps) cannot exclude EX_W79C_SUBPOISSON_ATOM."
+      ]
+    },
+    {
+      "id": "EX_W80C_PERTURBED_SUBPOISSON",
+      "kind": "finite_tuple",
+      "definition": "Contiguous-support discrete law p on {0,1,2,3,4} at m=29/25 obtained from EX_W79C_SUBPOISSON_ATOM along the exact r=1,2,3 moment line by setting p₄=p₄,min+(1/20)(p₄,max−p₄,min) with p₄,min=(m³−m²)/12 and p₄,max=m⁴/24, p₃=(m³−24p₄)/6, p₂=(m²−m³+12p₄)/2, p₁=m−m²+m³/2−4p₄, p₀=1−m+m²/2−m³/6+p₄, coupled via the greedy primal of THM_W79C_COUNT_TRANSPORT.",
+      "properties": [
+        "Strictly positive on all of {0,1,2,3,4}, with p₂>172/10000 (over 24 times the B=4 crossing-rate floor 7/10000).",
+        "Exact factorial moments E[(X)_r]=m^r for r=1,2,3, E[(X)_4]<m⁴, and E[(X)_r]=0 for all r≥5.",
+        "Satisfies anchor (A), packing (B), void budget q≥e^(−m), and greedy coupling with m+q<1595/1000<16049/10000.",
+        "Proves contiguous support plus the crossing-rate floor plus all-orders sub-Poisson factorial bounds still cannot close I₃."
+      ]
+    },
+    {
+      "id": "EX_W80C_K2_BURST",
+      "kind": "finite_tuple",
+      "definition": "Contiguous-support discrete factor law u on {0,1,2,3,4} at m=11469/10000 (m₁=m/2) with u₂=1/1000, X=m₁²−2u₂, R=3m₁³, u₄=(R−X)/12, u₃=(2X−R)/6, u₁=m₁−2u₂−3u₃−4u₄, u₀=1−u₁−u₂−u₃−u₄, and K=2 i.i.d. convolution p=u*u coupled to A at P=m+1−16049/10000+1/10⁵.",
+      "properties": [
+        "Strictly positive on all of {0,1,2,3,4} with E[X₁]=m₁, E[(X₁)_2]=m₁², and E[(X₁)_3]=3m₁³.",
+        "Convolution p=u*u satisfies E[X]=m, E[(X)_2]=m², anchor (A), packing (B), q≥e^(−m), and greedy coupling with m+q<16049/10000.",
+        "Shows the K=2 cubic-moment threshold lies strictly in (147/50, 3]; not claimed to lie in 𝒟."
+      ]
+    },
+    {
+      "id": "EX_W80D_PAIRS",
+      "kind": "family",
+      "definition": "Wave 80D Steps 8–10. Pair consecutive primes p<q starting with 2,3, keeping q≤2p. Assign w_p proportional to 1/p². On a slowly growing list of types take floor(δ N w_p/2) blocks (L^r+L^i)(A/p){p,q}, r the number of blocks, 0≤i<r, A a common multiple of the p and L sufficiently large at each N. Use δ=1 alone or append to the scaled list in Step 9.",
+      "properties": [
+        "Centered-grid sparse, with translated sparsity for the added blocks. The isolated construction has positive void.",
+        "Δ(2,3)≥δ w₂/12, and H_T is infinite even if the omitted primes have finite reciprocal sum.",
+        "Zero limiting void for the union is conditional on a fixed-band centered-grid sparse almost cover with at least δN unused slots."
+      ]
+    },
+    {
+      "id": "EX_W80D_DUTY",
+      "kind": "family",
+      "definition": "Wave 80D Step 20. Fix a primorial M and step g with B=Ng and sparse complement in the fixed band [Ng,2Ng]. Take gj for 1≤j≤N when j/N is in some [(i+1/5)/M,(i+2/5)/M] with 0≤i<M, or j is a unit modulo M, or j is a multiple of M through N/(10M).",
+      "properties": [
+        "The limiting upper essential supremum of the Wave 79D affine average lies in [1−2φ(M)/M,1).",
+        "For every sufficiently large fixed M along the primorials, the partial sweep tolerance excludes a translated-sparse ratio-two complement through proportion 4/5."
       ]
     }
   ]

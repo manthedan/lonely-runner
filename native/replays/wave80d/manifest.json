@@ -1,0 +1,50 @@
+{
+  "wave_id": "wave80d",
+  "base_commit": "023007379874a667dc53d61155ae7cb2bf2cce76",
+  "claim_ids": [
+    "THM_W80D_COMPLETION",
+    "BARRIER_W80D_PRICE",
+    "THM_W80D_PARTIAL_SWEEP",
+    "OPEN_W80D_ZERO_VOID_SPLIT"
+  ],
+  "object_ids": [
+    "OBJ_W80D_PRICE",
+    "OBJ_W80D_SWEEP",
+    "EX_W80D_PAIRS",
+    "EX_W80D_DUTY"
+  ],
+  "audits": {
+    "THM_W80D_COMPLETION": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-80d-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "BARRIER_W80D_PRICE": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-80d-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W80D_PARTIAL_SWEEP": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-80d-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "151f8303dea5eca06c8571e7bfa704e59be89830f82b78485ed4bc51306038c0",
+    "delta_claims.jsonl": "9610f67f60f06de3bab91c59e5d6e12c50703291cca39015c8cd4c731aa74075",
+    "delta_objects.yaml": "425854978f5a74c55a02405911b3d7b19e771897d796c0d1d901ac73e50c1544",
+    "summary.md": "bd7043aed76aafad756075b14ff101606f0c4b5fae79be02701e0c9f0889ed22",
+    "verify.py": "68f3c97d1dd31870a830bba80e2fb14cbe0b914ea58ad1771065251cb8be3281",
+    "manifest.sha256": "df72f4dec005d74d2913496688336ccc0b6477b86c8581740e57de2be8e23b9a"
+  }
+}

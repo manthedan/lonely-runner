@@ -1,0 +1,11 @@
+{
+  "wave_id": "wave66f",
+  "files": {
+    "blueprint.md": "b927875f24a363c65673b4c9608f389cf3a8e4d464b8831f9181c93642ad766b",
+    "delta_claims.jsonl": "b949e702db0e2aa3c4afaa27dd072b03fc1a7b89fcdeca53cc42168db49095f1",
+    "delta_objects.yaml": "6f19f7df8170d4b0856127ab8045f11116efccb8c173b336081150f4c24a2152",
+    "summary.md": "a464688079a5a04e92f750038678df86270d30cb3f8c5c937dfbf3d9b3515b0f",
+    "verify.py": "5ee56e93f30a0e2abf4d5b29224e538105239c4f36e64e9feca2e6923bd3e080",
+    "manifest.sha256": "dac2f25933c8518e0d672dfd66969a876ea8ddb994f4d5e70df35c2a12357edb"
+  }
+}

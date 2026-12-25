@@ -64,7 +64,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          # A validator change also requests a fresh full render.
+          # A validator change also requests a fresh full render. After changing this
+          # step or last_green.sh, start one by hand.
           baseline=$(scripts/last_green.sh docs.yml)
           echo "Baseline: ${baseline:-none}"
           if [[ -z "$baseline" ]] || ! git diff --quiet "$baseline" HEAD -- scripts/lint_math.py; then

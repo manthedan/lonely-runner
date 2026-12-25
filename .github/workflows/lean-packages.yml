@@ -63,7 +63,7 @@ jobs:
         run: |
           baseline=$(scripts/last_green.sh lean-packages.yml)
           echo "Baseline: ${baseline:-none}"
-          shared=(scripts/{verify_lean_package.py,last_green.sh} .github/workflows/lean-packages.yml)
+          shared=(scripts/{verify_lean_package.py,last_green.sh} .gitattributes .github/workflows/lean-packages.yml)
           if [[ -n "$baseline" ]] && ! git diff --quiet "$baseline" HEAD -- "${shared[@]}"; then
             baseline=
           fi

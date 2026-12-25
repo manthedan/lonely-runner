@@ -5,7 +5,7 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    # Every check, to catch changes in the runner's compiler or Python.
+    # The per-push checks in full, to catch changes in the runner's compiler or Python.
     - cron: "17 9 * * 1"
   workflow_dispatch:
 
@@ -34,7 +34,7 @@ jobs:
           baseline=$(scripts/last_green.sh verify.yml)
           echo "Baseline: ${baseline:-none}"
           # Everything the finite checks read.
-          inputs=(archive/legacy odd-cubes native/legacy_dirs.txt
+          inputs=(archive/legacy odd-cubes native/legacy_dirs.txt .gitattributes
             scripts/{check_links,lint_math,verify_preprints}.py
             scripts/last_green.sh .github/workflows/verify.yml)
           if [[ -z "$baseline" ]] || ! git diff --quiet "$baseline" HEAD -- "${inputs[@]}"; then

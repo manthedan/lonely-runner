@@ -32,6 +32,8 @@ jobs:
           echo "NODE_PATH=$RUNNER_TEMP/mj/node_modules" >> "$GITHUB_ENV"
       - name: Lint all Markdown and run MathJax
         run: python3 scripts/lint_math.py --check --mathjax
+      - name: Check local links and README indexes
+        run: python3 -B scripts/check_links.py
       - name: Verify gain55 package manifest
         run: python3 gain55-preprint/scripts/check_package.py
       - name: Verify reproducible PDFs
@@ -43,7 +45,10 @@ jobs:
 
   render:
     runs-on: ubuntu-24.04
-    # 3,575 pages at four seconds per request take about four hours.
+    permissions:
+      actions: read
+      contents: read
+    # A full render of 3,575 pages at four seconds per request takes about four hours.
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -55,34 +60,17 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/markdown"
           "$RUNNER_TEMP/markdown/bin/pip" install markdown-it-py==3.0.0
           echo "$RUNNER_TEMP/markdown/bin" >> "$GITHUB_PATH"
-      - name: Verify GitHub rendering against a fully checked revision
+      - name: Verify GitHub rendering of pages changed since the last green push
         env:
-          CHANGE_BASE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          # Run 50656518480 checked all 3,575 pages at 24246bd.
-          # Run 50694969110 checked all 680 pages changed since 14e9c96,
-          # including every change from 24246bd through 5198bfa.
-          # Always compare with this baseline, including after a failed run.
-          # A manual run or a validator change requests a fresh full render.
-          baseline=5198bfab6004ce517d9e9b3ae76287cc896eed66
-          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] ||
-             ! git diff --quiet "$CHANGE_BASE" HEAD -- scripts/lint_math.py; then
+          # A validator change also requests a fresh full render. After changing this
+          # step or last_green.sh, start one by hand.
+          baseline=$(scripts/last_green.sh docs.yml)
+          echo "Baseline: ${baseline:-none}"
+          if [[ -z "$baseline" ]] || ! git diff --quiet "$baseline" HEAD -- scripts/lint_math.py; then
             python3 scripts/lint_math.py --check --github-api
           else
             git diff -M100% --diff-filter=AMT --name-only -z "$baseline" HEAD -- '*.md' > "$RUNNER_TEMP/pages"
             xargs -0 -r python3 scripts/lint_math.py --check --github-api -- < "$RUNNER_TEMP/pages"
           fi
-
-  preprints:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
-      - name: Check local links, README indexes and finite preprint results
-        run: |
-          python3 -m venv "$RUNNER_TEMP/preprints"
-          "$RUNNER_TEMP/preprints/bin/pip" install --quiet uv==0.13.4
-          "$RUNNER_TEMP/preprints/bin/uv" run --script scripts/verify_preprints.py

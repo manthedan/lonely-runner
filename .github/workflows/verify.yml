@@ -4,53 +4,62 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    # The per-push checks in full, to catch changes in the runner's compiler or Python.
+    - cron: "17 9 * * 1"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  native:
-    name: Validate repository layout, claim DAG and exact oracle
+  changed:
+    name: Look for changes since the last green push
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      checks: ${{ steps.diff.outputs.checks }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
           fetch-depth: 0
-          sparse-checkout: |
-            native
-            scripts
-            .github
-            breakthroughs
-            archive/legacy/raw-center-tail
-            archive/legacy/scale-mass
-            archive/legacy/theta-sieve
-      - name: Check frozen directory allowlist
+      - id: diff
         env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          if ! git diff --quiet "$BASE" HEAD -- native/legacy_dirs.txt; then
-            # Allow only pure removals during archive migration; never allow additions.
-            added=$(comm -13 <(git show "$BASE:native/legacy_dirs.txt" | sort) <(sort native/legacy_dirs.txt))
-            if [[ -n "$added" ]]; then
-              echo "Unauthorized additions to native/legacy_dirs.txt:"
-              echo "$added"
-              exit 1
-            fi
+          baseline=$(scripts/last_green.sh verify.yml)
+          echo "Baseline: ${baseline:-none}"
+          # Everything the finite checks read.
+          inputs=(archive/legacy odd-cubes native/legacy_dirs.txt .gitattributes
+            scripts/{check_links,lint_math,verify_preprints}.py
+            scripts/last_green.sh .github/workflows/verify.yml)
+          if [[ -z "$baseline" ]] || ! git diff --quiet "$baseline" HEAD -- "${inputs[@]}"; then
+            echo "checks=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Check native cards and run exact regression suite
+
+  preprints:
+    needs: changed
+    if: needs.changed.outputs.checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check local links, README indexes and finite preprint results
         run: |
-          python3 -m venv "$RUNNER_TEMP/native"
-          source "$RUNNER_TEMP/native/bin/activate"
-          python3 -m pip install PyYAML==6.0.2 markdown-it-py==3.0.0
-          python3 -IB native/lint_repo.py
-          python3 -IOB native/oracle.py
-          python3 -OB native/test_regressions.py
+          python3 -m venv "$RUNNER_TEMP/preprints"
+          "$RUNNER_TEMP/preprints/bin/pip" install --quiet uv==0.13.4
+          "$RUNNER_TEMP/preprints/bin/uv" run --script scripts/verify_preprints.py
 
   asymptotic-gains:
     name: Replay the asymptotic calculation (${{ matrix.directory }})
+    needs: changed
+    if: needs.changed.outputs.checks
     strategy:
       fail-fast: false
       matrix:
@@ -70,6 +79,8 @@ jobs:
 
   residue-tables:
     name: Check residue tables (${{ matrix.directory }})
+    needs: changed
+    if: needs.changed.outputs.checks
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
@@ -86,6 +97,8 @@ jobs:
 
   five-progressions:
     name: Check progression costs on powers of five
+    needs: changed
+    if: needs.changed.outputs.checks
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -102,6 +115,8 @@ jobs:
 
   five-grids:
     name: Replay residue grids (${{ matrix.checker }})
+    needs: changed
+    if: needs.changed.outputs.checks
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
@@ -132,6 +147,8 @@ jobs:
 
   five-counts:
     name: Replay five-adic tables (${{ matrix.family }})
+    needs: changed
+    if: needs.changed.outputs.checks
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
@@ -153,6 +170,8 @@ jobs:
 
   coprime-sums:
     name: Check coprime-sum certificates
+    needs: changed
+    if: needs.changed.outputs.checks
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

@@ -5,60 +5,90 @@ name: Verify standalone Lean packages
 on:
   push:
     branches: [main]
-    paths:
-      - "native/formalizations/**"
-      - "archive/legacy/*/lean/**"
-      - "scripts/verify_lean_package.py"
-      - ".github/workflows/lean-packages.yml"
   pull_request:
-    paths:
-      - "native/formalizations/**"
-      - "archive/legacy/*/lean/**"
-      - "scripts/verify_lean_package.py"
-      - ".github/workflows/lean-packages.yml"
   workflow_dispatch:
 
+# On main, let a build finish: the next run then starts from its result.
 concurrency:
   group: lean-packages-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
+  changed:
+    name: Pick packages changed since the last green push
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      packages: ${{ steps.pick.outputs.packages }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: pick
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PACKAGES: |
+            # Cited by LEAN_VERIFIED claim cards.
+            native/formalizations/band-laws/lean
+            native/formalizations/coprime-clearance/lean
+            native/formalizations/mediant-hybrid/lean
+            native/formalizations/missing-replacements/lean
+            native/formalizations/replacement-rigidity/lean
+            native/formalizations/two-grids/lean
+            native/formalizations/window-forcing/lean
+            archive/legacy/poisson-gaps/lean
+            # Manuscript packages (no comparator.json).
+            native/formalizations/paper1_fourier_certificates/lean
+            native/formalizations/paper1_weighted_signs/lean
+            native/formalizations/paper2_uniform_shift/lean
+            native/formalizations/paper3_rifford_arrival/lean
+            # Other merged packages.
+            archive/legacy/bounded-height/lean
+            archive/legacy/coprime-odd/lean
+            archive/legacy/coprime-thirds/lean
+            archive/legacy/even-cubes/lean
+            archive/legacy/group-cubes/lean
+            archive/legacy/interval-cubes/lean
+            archive/legacy/odd-normal-coverings/lean
+            archive/legacy/rank-three/lean
+            archive/legacy/two-groups/lean
+            archive/legacy/uniform-count/lean
+        run: |
+          baseline=$(scripts/last_green.sh lean-packages.yml)
+          echo "Baseline: ${baseline:-none}"
+          shared=(scripts/{verify_lean_package.py,last_green.sh} .gitattributes .github/workflows/lean-packages.yml)
+          if [[ -n "$baseline" ]] && ! git diff --quiet "$baseline" HEAD -- "${shared[@]}"; then
+            baseline=
+          fi
+          packages=()
+          while read -r package; do
+            case "$package" in "" | \#*) continue ;; esac
+            # Some packages also check the README next to lean/.
+            if [[ -z "$baseline" ]] || ! git diff --quiet "$baseline" HEAD -- "${package%/lean}"; then
+              packages+=("$package")
+            fi
+          done <<< "$PACKAGES"
+          json=$(jq -nc '$ARGS.positional' --args "${packages[@]}")
+          echo "$json"
+          echo "packages=$json" >> "$GITHUB_OUTPUT"
+
   package:
     name: ${{ matrix.package }}
+    needs: changed
+    if: needs.changed.outputs.packages != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        package:
-          # Cited by LEAN_VERIFIED claim cards.
-          - native/formalizations/band-laws/lean
-          - native/formalizations/coprime-clearance/lean
-          - native/formalizations/mediant-hybrid/lean
-          - native/formalizations/missing-replacements/lean
-          - native/formalizations/replacement-rigidity/lean
-          - native/formalizations/two-grids/lean
-          - native/formalizations/window-forcing/lean
-          - archive/legacy/poisson-gaps/lean
-          # Manuscript packages (no comparator.json).
-          - native/formalizations/paper1_fourier_certificates/lean
-          - native/formalizations/paper1_weighted_signs/lean
-          - native/formalizations/paper2_uniform_shift/lean
-          - native/formalizations/paper3_rifford_arrival/lean
-          # Other merged packages.
-          - archive/legacy/bounded-height/lean
-          - archive/legacy/coprime-odd/lean
-          - archive/legacy/coprime-thirds/lean
-          - archive/legacy/even-cubes/lean
-          - archive/legacy/group-cubes/lean
-          - archive/legacy/interval-cubes/lean
-          - archive/legacy/odd-normal-coverings/lean
-          - archive/legacy/rank-three/lean
-          - archive/legacy/two-groups/lean
-          - archive/legacy/uniform-count/lean
+        package: ${{ fromJSON(needs.changed.outputs.packages) }}
     env:
       LEAN_NUM_THREADS: "2"
     steps:

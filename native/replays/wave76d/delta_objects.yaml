@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W76D_ORDERS",
+      "kind": "proto_definition",
+      "symbol": "(D,5D) with orders (11,5) and (11,25)",
+      "definition": "At a corner reserve stationary H,G of orders 11,5 modulo D and 11,25 modulo 5D respectively. A cover is a collection of other rows whose strict losses cover every unit numerator up to sign at D. Remove redundant rows and replace them by free slots at the lift.",
+      "invariants": [
+        "An actual failure yields a cover at D and a completion of its reduced list at 5D.",
+        "Among two free rows covering the residual set, one covers at least half of its intersection with any specified sample."
+      ],
+      "status": "audited",
+      "source": "Wave 76D blueprint.md Steps 5–12."
+    },
+    {
+      "id": "OBJ_W76D_ORBIT",
+      "kind": "proto_definition",
+      "symbol": "j ↦ min(2j,q−2j)",
+      "definition": "For stationary H divisible by 15125 and within the Wave 74D height bound put q=11^(1+ord_11 H). Normalize a stationary light u prime to 55 by its inverse R modulo 125q. Represent times Rj/(125q) up to reversal and translation by multiples of 1/125 using 1≤j≤(q−1)/2 prime to eleven.",
+      "invariants": [
+        "Doubling permutes the representatives in one cycle.",
+        "At j=floor((q+1)/3) and k=q−2j, each light v with phase X_v has max(‖2X_v(j)‖,‖2X_v(k)‖)≥‖2Rv/125‖/3."
+      ],
+      "status": "audited",
+      "source": "Wave 76D blueprint.md Steps 14–16."
+    }
+  ],
+  "counterexamples": []
+}

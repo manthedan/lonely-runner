@@ -1,6 +1,6 @@
 # State of the Lonely Runner project
 
-*Draft, 24 December 2026, through Wave 75E. There are 1235 claim cards in `native/claims.jsonl`, 854 objects/counterexamples in `native/objects.yaml` and 230 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
+*Draft, 24 December 2026, through Wave 76E. There are 1246 claim cards in `native/claims.jsonl`, 866 objects/counterexamples in `native/objects.yaml` and 235 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
 
 **Bottom line.** The Lonely Runner Conjecture (LRC) is open and nothing here proves it. The strongest universal result is machine-checked: clearance $`>0.5275/k`$ for every speed set. No result has been reviewed by a human mathematician. AI systems produced the arguments, the audits and this summary. The cards are authoritative where this summary paraphrases.
 
@@ -20,20 +20,20 @@ LRC says $`L(V)\ge1/(k+1)`$, with equality at $`V=\{1,\dots,k\}`$. The trivial b
 |---|---|---:|
 | `LEAN_VERIFIED` | Lean 4 proof, no `sorry`, three standard axioms. Build evidence differs, see Section 8. | 10 |
 | `DOUBLE_AUDITED` | Promoted after a second AI review (definition below). **Not** human review. | 319 |
-| `AUDITED` | AI cross-audit, not promoted further. | 663 |
+| `AUDITED` | AI cross-audit, not promoted further. | 673 |
 | `LITERATURE` | Published peer-reviewed external theorem (`INPUT_SZEMEREDI`, `INPUT_FIVE_SPEEDS`). Proof not checked here. | 2 |
 | `PROVED_UNAUDITED` | Written proof, no cross-audit. | 15 |
 | `DRAFT_MAIN_REPO` | Older prose draft, never audited in this system. | 20 |
 | `DRAFT_REPLAYED` | Finite computations rerun, argument not audited. | 1 |
 
-The other cards are 115 cards marked `OPEN` and 90 falsified claims.
+The other cards are 116 cards marked `OPEN` and 90 falsified claims.
 
 **What `DOUBLE_AUDITED` records.** A card's audit record promoted it after a second AI review. In the companion bundles checked for this definition (Waves 53B, 55A, 55G, 59C, 59D, 59H, 61F), two AI reviewer runs accepted the result, usually from two different models, with amendments recorded there. Waves 59H and 61F say the original second-review text was not preserved. Two limits apply.
 
 - The tier is not a count of reviewers. Many Wave 61–64 results accepted by two cross-provider reviewers are recorded as `AUDITED` (for example `THM_W60C_EFFECTIVE_MARGIN` and `THM_W64A_UNRESTRICTED`).
 - On older cards the record is often not on the card: 241 of the 319 `source` fields do not mention an audit. Those histories were not re-verified for this document.
 
-**A tier is local.** Following `depends_on` transitively over all 1235 cards, **17 of 319** `DOUBLE_AUDITED` and **31 of 663** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=946`, `conditional=84`, `conditional_audited=48`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
+**A tier is local.** Following `depends_on` transitively over all 1246 cards, **17 of 319** `DOUBLE_AUDITED` and **31 of 673** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=956`, `conditional=84`, `conditional_audited=48`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
 
 **Calibration is limited.** The Wave 52 blind benchmark reports 6/6 planted errors found and 0/6 false alarms on 12 manuscripts (OpenAI and Anthropic language models). The missed-error rate on new proofs is unknown.
 
@@ -259,6 +259,16 @@ All nine new AI-audited theorems have unconditional dependencies in the graph. F
 - [75C](native/blueprints/wave75c.md) tracks successive contacts to exclude a stationary lift of the maximizing ratio-two table in `EX_W73C_COUPLED`. The mixed-band tail proportions reach $`809/1000`$ at ratio two and $`159/200`$ at ratio three.
 - [75D](native/blueprints/wave75d.md) rules out two multiples of 25 in the ten-speed reduction. At a failing corner the sole multiple of 25 must have zero start and be divisible by 125. The case of nine remaining speeds is open.
 - [75E](native/blueprints/wave75e.md) proves a sharp worst-case uncovered count of order $`n/\log(2M)`$ for fixed apertures and $`1\le M\le cn/\log n`$ grids. For edits of multiples of 12 through height $`20(n-1)`$, clearance $`1/n`$ holds for large $`n`$ with at most $`n/25`$ holes regardless of insertion type. Two further ranges allow more holes under restrictions on insertions.
+
+### Wave 76A–76E
+
+The eight new AI-audited theorems and two AI-audited barriers have unconditional dependencies in the graph. One new question remains open.
+
+- [76A](native/blueprints/wave76a.md) proves strict unshifted clearance $`L(V)>1/(k+1)`$ for every $`k\ge3`$ when more than half the speeds have maximal 3-adic valuation. At $`k=7`$ four ternary shells always suffice and three can fail.
+- [76B](native/blueprints/wave76b.md) forces mass at least $`1/360`$ in $`(1,13/8)`$ for actual Case 1 profiles at $`C=9/4`$. With support above one confined to $`(7/4,2)`$, full even marks and a fixed admissible odd mask, the combined strip and four-direction tests cost at least $`9/8`$. Each test separately admits a profile of mass below one.
+- [76C](native/blueprints/wave76c.md) clears any fixed number of full lower grids simultaneously with a fast tail on a uniformly positive measure of times for large $`N`$. The earlier tail proportions still apply, even when the tail touches the highest grid.
+- [76D](native/blueprints/wave76d.md) forces the unique multiple of 25 in a failing ten-speed corner to be divisible by 15,125. No eight other speeds can agree up to sign modulo 125. `OPEN_W76D_DEEP_ORBITS` asks whether all nine remaining powers of eleven can be excluded.
+- [76E](native/blueprints/wave76e.md) shows that either unrestricted outsider bound in `OPEN_W74E_COMPACT_LOADS` is equivalent to asymptotic clearance for the designated grid majority with arbitrary complement. A three-gate example preserves the separate rescaled laws and pair moments but violates joint dilation on a gate void and a fringe hit.
 
 ## 8. All ten Lean-verified claims
 

@@ -6739,6 +6739,94 @@
       ],
       "status": "audited",
       "source": "Wave 75E blueprint.md Steps 15–22"
+    },
+    {
+      "id": "OBJ_W76A_ENTRY",
+      "kind": "proto_definition",
+      "symbol": "C_l(a), F, T",
+      "definition": "For 2B≤N<3B and B=3^s, s≥1, take shells l=3^i, 0≤i<s, of uniform unit numerators over 3^(R+1)l with R=max ν₃(V). A hit has distance to the nearest integer below 1/N. Write q=3^(R−ν₃(v)) and count only q>1 as outsiders. C_l(a) is l times the conditional mean number of hits given the numerator up to sign modulo 3B, extending the sampling modulus by a common multiple if needed. F sums l times the ordinary mean excess over one. T sums floor(q/N)/q over outsiders.",
+      "invariants": [
+        "Scaled contributions persist when l triples. Every q<B outsider enters at l=B/q in one class.",
+        "Under coverage, n simultaneous entries with l>1 force C_l(a)−l≥n. The first-shell mean plus T pays at least 1/B per outsider with q≥B."
+      ],
+      "status": "audited",
+      "source": "Wave 76A blueprint.md Steps 1, 3–6"
+    },
+    {
+      "id": "OBJ_W76B_JOINT",
+      "kind": "proto_definition",
+      "symbol": "D(H), F, S",
+      "definition": "For odd strip omissions H={s odd:g(s)<1}, D(H) consists of marks r with zero Haar measure of primitive partners in H. On the exact four-hit frame x,q,q−x,z=q+x take marks r,s−r,s−2r,s. Test the Wave 36B cylinder and the full-or-sum-two rule on the same primitive inputs. F uses all strict frames with exactly four directions. S uses all strict frames touching W=(7/4,2), the pure sums and O of Step 2. Tests hold almost everywhere on allowed inputs.",
+      "invariants": [
+        "D is invariant under doubling and depends only on the odd prime divisors.",
+        "If both interior partners vanish, the outer omission forbids the low omission on the same primitive pair.",
+        "For h the odd mean deficit and d the measure of D, h+d≤1."
+      ],
+      "status": "audited",
+      "source": "Wave 76B blueprint.md Steps 1–3 and 7–13"
+    },
+    {
+      "id": "OBJ_W76C_RETURNS",
+      "kind": "proto_definition",
+      "symbol": "E(D,H), G, Q",
+      "definition": "Group steps by eventually fixed rational ratio after extraction. In each group with lower steps, including the auxiliary step one, write them as qG with G their gcd and Q the maximum q. For K=D+RH intersect primitive centered returns epsilon <= N(jGt-a) <= 2 epsilon with 2Q <= j <= c epsilon N/(2(K+1)) and epsilon < min(1/(4CQ),rho/(4Q)). Include finitely many centered returns for groups of tail progressions as in Step 4.",
+      "invariants": [
+        "One return clears the whole integer envelope bG for cN <= b <= CQN at the original time with distance at least 2(K+1)/N.",
+        "For z=(t+u/(NM))/d with |u|<=H and 1<=d<=D, reducing the return at qG divides jd by at most qd. Every lower step has a primitive return in W_rho at z.",
+        "A single K-hit event at t bounds all structured exceptions over the shift and division box. Conditioning uses only centered returns."
+      ],
+      "status": "audited",
+      "source": "Wave 76C blueprint.md Steps 3–8."
+    },
+    {
+      "id": "OBJ_W76D_ORDERS",
+      "kind": "proto_definition",
+      "symbol": "(D,5D) with orders (11,5) and (11,25)",
+      "definition": "At a corner reserve stationary H,G of orders 11,5 modulo D and 11,25 modulo 5D respectively. A cover is a collection of other rows whose strict losses cover every unit numerator up to sign at D. Remove redundant rows and replace them by free slots at the lift.",
+      "invariants": [
+        "An actual failure yields a cover at D and a completion of its reduced list at 5D.",
+        "Among two free rows covering the residual set, one covers at least half of its intersection with any specified sample."
+      ],
+      "status": "audited",
+      "source": "Wave 76D blueprint.md Steps 5–12."
+    },
+    {
+      "id": "OBJ_W76D_ORBIT",
+      "kind": "proto_definition",
+      "symbol": "j ↦ min(2j,q−2j)",
+      "definition": "For stationary H divisible by 15125 and within the Wave 74D height bound put q=11^(1+ord_11 H). Normalize a stationary light u prime to 55 by its inverse R modulo 125q. Represent times Rj/(125q) up to reversal and translation by multiples of 1/125 using 1≤j≤(q−1)/2 prime to eleven.",
+      "invariants": [
+        "Doubling permutes the representatives in one cycle.",
+        "At j=floor((q+1)/3) and k=q−2j, each light v with phase X_v has max(‖2X_v(j)‖,‖2X_v(k)‖)≥‖2Rv/125‖/3."
+      ],
+      "status": "audited",
+      "source": "Wave 76D blueprint.md Steps 14–16."
+    },
+    {
+      "id": "OBJ_W76E_MAJORITY",
+      "kind": "proto_definition",
+      "symbol": "F(J,κ), O(J,κ)",
+      "definition": "F(J,κ) requires L≥1/n for every sufficiently large set of n−1 distinct positive integer speeds of which ≥(1/2+κ)n lie on ≤J positive real dilates of [2n]. O(J,κ) is the proposed outsider conclusion of OPEN_W74E_COMPACT_LOADS with its near-step cap.",
+      "invariants": [
+        "Grids meeting V enlarge to integer grids by taking the reduced step numerator.",
+        "Adding v[2n] for each uncovered v except those of relative height ≤R₀ to some designated step leaves at most J⌊R₀⌋² outsiders.",
+        "Fixed-prime sieving converts fixed linear-height blocks to finite grid families with arbitrarily small fixed proportional loss."
+      ],
+      "status": "audited",
+      "source": "Wave 76E blueprint.md Steps 1–7."
+    },
+    {
+      "id": "OBJ_W76E_GATE_JOINING",
+      "kind": "proto_definition",
+      "symbol": "G_d, X_d, H_d, F",
+      "definition": "For K the profinite integers put G_d=[−d,d]×dK. X_d counts remainder packets meeting G_d, H_d indicates any chart hit. The finite test uses one marked chart observation and one remainder packet process across d=1,2,3. Compare the restricted pattern and charts after division of both vertical coordinates by d. Set F={1<|z|≤3/2}×6K.",
+      "invariants": [
+        "The diagonal in the cross moment counts one shared packet even when different letters witness the two gates.",
+        "Joint doubling preserves the probability of X₁=0<X(F) on replacing 1,F by 2,2F. Both tests lie inside the three gates.",
+        "In sixths of a gate the triple, pair-only 23,13,12 and private 1,2,3 atoms have sizes 1,1,1,2,2,2,3."
+      ],
+      "status": "audited",
+      "source": "Wave 76E blueprint.md Steps 8–17."
     }
   ],
   "counterexamples": [
@@ -9709,6 +9797,52 @@
       "properties": [
         "Each hole q has index 2q present and φ(12q)>22o. No order is free and no hole counts under Wave 74E.",
         "The minimum distance at 13/(12n) is 1/n for each example."
+      ]
+    },
+    {
+      "id": "EX_W76A_SMALL",
+      "kind": "finite_family",
+      "definition": "V={1} or {1,2}. Wave 76A blueprint.md Step 12.",
+      "properties": [
+        "Every speed has maximal ternary valuation zero. L equals 1/2 and 1/3 respectively."
+      ]
+    },
+    {
+      "id": "EX_W76A_FOUR",
+      "kind": "finite_set",
+      "definition": "V={1,3,12,25,30,48,76}. Wave 76A blueprint.md Step 11.",
+      "properties": [
+        "Four speeds have maximal ternary valuation one. Every unit numerator at denominators 9, 27 and 81 has a hit below 1/8.",
+        "34/243 gives strict clearance. The exact maximum is 22/73 at 33/73."
+      ]
+    },
+    {
+      "id": "EX_W76B_STRIP",
+      "kind": "profinite_function",
+      "definition": "P is the product of odd primes through 19. Fill W except odd multiples of P. Fill (0,1) except marks sharing a prime with P at positions in ((1/4,7/16) union (7/8,1)) scaled by 4^(−k) for any integer k≥0. Zero elsewhere before optional addition of odd P-units on (83/50,7/4) and (2,201/100).",
+      "properties": [
+        "S holds with mass 12620633/12932920 before padding and 755401/760760 after it.",
+        "The four hits with x=3/10, q=7/5 and marks 6,1 all miss. The mixed triple at x=3/10, y=6/5 fails too."
+      ]
+    },
+    {
+      "id": "EX_W76B_FOUR",
+      "kind": "profinite_function",
+      "definition": "Fill (0,3/4) and all even and odd 15-unit marks on W, meaning every even mark and exactly the odd marks coprime to 15. Zero elsewhere before optional addition of odd 15-units on (83/50,7/4) and (2,201/100).",
+      "properties": [
+        "F holds with mass 113/120 before padding and 581/600 after it.",
+        "The strict O triple at 79/100 and 81/100 misses."
+      ]
+    },
+    {
+      "id": "EX_W76E_GATE_JOINING",
+      "kind": "point_process",
+      "definition": "Use the chart of n![n/20] and singleton remainder of intensity 19/20 times Haar. Draw the five-unit core with one dummy unit, then private counts by the two opposite-quantile mixtures of Steps 10–13. For each chart hit add the signed third difference of Step 14 on its private region with ε=1/10⁷. Use independent Poisson points outside the union.",
+      "properties": [
+        "Given charts, all first and distinct-packet second measures are those of homogeneous Poisson.",
+        "All three gates are covered jointly, with each remainder void of conditional probability εH_d. Simultaneous chart miss has probability ≥7/10.",
+        "Each rescaled gate pattern together with the rescaled chart has the same law.",
+        "For h=Pr(H₁=1)>0 the void and fringe test changes from εh/2 to zero under doubling. This excludes a full joint atlas law."
       ]
     }
   ]

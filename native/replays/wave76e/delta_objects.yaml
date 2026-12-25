@@ -1,0 +1,43 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W76E_MAJORITY",
+      "kind": "proto_definition",
+      "symbol": "F(J,κ), O(J,κ)",
+      "definition": "F(J,κ) requires L≥1/n for every sufficiently large set of n−1 distinct positive integer speeds of which ≥(1/2+κ)n lie on ≤J positive real dilates of [2n]. O(J,κ) is the proposed outsider conclusion of OPEN_W74E_COMPACT_LOADS with its near-step cap.",
+      "invariants": [
+        "Grids meeting V enlarge to integer grids by taking the reduced step numerator.",
+        "Adding v[2n] for each uncovered v except those of relative height ≤R₀ to some designated step leaves at most J⌊R₀⌋² outsiders.",
+        "Fixed-prime sieving converts fixed linear-height blocks to finite grid families with arbitrarily small fixed proportional loss."
+      ],
+      "status": "audited",
+      "source": "Wave 76E blueprint.md Steps 1–7."
+    },
+    {
+      "id": "OBJ_W76E_GATE_JOINING",
+      "kind": "proto_definition",
+      "symbol": "G_d, X_d, H_d, F",
+      "definition": "For K the profinite integers put G_d=[−d,d]×dK. X_d counts remainder packets meeting G_d, H_d indicates any chart hit. The finite test uses one marked chart observation and one remainder packet process across d=1,2,3. Compare the restricted pattern and charts after division of both vertical coordinates by d. Set F={1<|z|≤3/2}×6K.",
+      "invariants": [
+        "The diagonal in the cross moment counts one shared packet even when different letters witness the two gates.",
+        "Joint doubling preserves the probability of X₁=0<X(F) on replacing 1,F by 2,2F. Both tests lie inside the three gates.",
+        "In sixths of a gate the triple, pair-only 23,13,12 and private 1,2,3 atoms have sizes 1,1,1,2,2,2,3."
+      ],
+      "status": "audited",
+      "source": "Wave 76E blueprint.md Steps 8–17."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W76E_GATE_JOINING",
+      "kind": "point_process",
+      "definition": "Use the chart of n![n/20] and singleton remainder of intensity 19/20 times Haar. Draw the five-unit core with one dummy unit, then private counts by the two opposite-quantile mixtures of Steps 10–13. For each chart hit add the signed third difference of Step 14 on its private region with ε=1/10⁷. Use independent Poisson points outside the union.",
+      "properties": [
+        "Given charts, all first and distinct-packet second measures are those of homogeneous Poisson.",
+        "All three gates are covered jointly, with each remainder void of conditional probability εH_d. Simultaneous chart miss has probability ≥7/10.",
+        "Each rescaled gate pattern together with the rescaled chart has the same law.",
+        "For h=Pr(H₁=1)>0 the void and fringe test changes from εh/2 to zero under doubling. This excludes a full joint atlas law."
+      ]
+    }
+  ]
+}

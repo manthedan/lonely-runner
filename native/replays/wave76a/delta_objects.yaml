@@ -1,0 +1,35 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W76A_ENTRY",
+      "kind": "proto_definition",
+      "symbol": "C_l(a), F, T",
+      "definition": "For 2B≤N<3B and B=3^s, s≥1, take shells l=3^i, 0≤i<s, of uniform unit numerators over 3^(R+1)l with R=max ν₃(V). A hit has distance to the nearest integer below 1/N. Write q=3^(R−ν₃(v)) and count only q>1 as outsiders. C_l(a) is l times the conditional mean number of hits given the numerator up to sign modulo 3B, extending the sampling modulus by a common multiple if needed. F sums l times the ordinary mean excess over one. T sums floor(q/N)/q over outsiders.",
+      "invariants": [
+        "Scaled contributions persist when l triples. Every q<B outsider enters at l=B/q in one class.",
+        "Under coverage, n simultaneous entries with l>1 force C_l(a)−l≥n. The first-shell mean plus T pays at least 1/B per outsider with q≥B."
+      ],
+      "status": "audited",
+      "source": "Wave 76A blueprint.md Steps 1, 3–6"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W76A_SMALL",
+      "kind": "finite_family",
+      "definition": "V={1} or {1,2}. Wave 76A blueprint.md Step 12.",
+      "properties": [
+        "Every speed has maximal ternary valuation zero. L equals 1/2 and 1/3 respectively."
+      ]
+    },
+    {
+      "id": "EX_W76A_FOUR",
+      "kind": "finite_set",
+      "definition": "V={1,3,12,25,30,48,76}. Wave 76A blueprint.md Step 11.",
+      "properties": [
+        "Four speeds have maximal ternary valuation one. Every unit numerator at denominators 9, 27 and 81 has a hit below 1/8.",
+        "34/243 gives strict clearance. The exact maximum is 22/73 at 33/73."
+      ]
+    }
+  ]
+}

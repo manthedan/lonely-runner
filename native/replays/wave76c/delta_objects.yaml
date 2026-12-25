@@ -1,0 +1,18 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W76C_RETURNS",
+      "kind": "proto_definition",
+      "symbol": "E(D,H), G, Q",
+      "definition": "Group steps by eventually fixed rational ratio after extraction. In each group with lower steps, including the auxiliary step one, write them as qG with G their gcd and Q the maximum q. For K=D+RH intersect primitive centered returns epsilon <= N(jGt-a) <= 2 epsilon with 2Q <= j <= c epsilon N/(2(K+1)) and epsilon < min(1/(4CQ),rho/(4Q)). Include finitely many centered returns for groups of tail progressions as in Step 4.",
+      "invariants": [
+        "One return clears the whole integer envelope bG for cN <= b <= CQN at the original time with distance at least 2(K+1)/N.",
+        "For z=(t+u/(NM))/d with |u|<=H and 1<=d<=D, reducing the return at qG divides jd by at most qd. Every lower step has a primitive return in W_rho at z.",
+        "A single K-hit event at t bounds all structured exceptions over the shift and division box. Conditioning uses only centered returns."
+      ],
+      "status": "audited",
+      "source": "Wave 76C blueprint.md Steps 3–8."
+    }
+  ],
+  "counterexamples": []
+}

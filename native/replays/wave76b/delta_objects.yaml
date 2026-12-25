@@ -1,0 +1,37 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W76B_JOINT",
+      "kind": "proto_definition",
+      "symbol": "D(H), F, S",
+      "definition": "For odd strip omissions H={s odd:g(s)<1}, D(H) consists of marks r with zero Haar measure of primitive partners in H. On the exact four-hit frame x,q,q−x,z=q+x take marks r,s−r,s−2r,s. Test the Wave 36B cylinder and the full-or-sum-two rule on the same primitive inputs. F uses all strict frames with exactly four directions. S uses all strict frames touching W=(7/4,2), the pure sums and O of Step 2. Tests hold almost everywhere on allowed inputs.",
+      "invariants": [
+        "D is invariant under doubling and depends only on the odd prime divisors.",
+        "If both interior partners vanish, the outer omission forbids the low omission on the same primitive pair.",
+        "For h the odd mean deficit and d the measure of D, h+d≤1."
+      ],
+      "status": "audited",
+      "source": "Wave 76B blueprint.md Steps 1–3 and 7–13"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W76B_STRIP",
+      "kind": "profinite_function",
+      "definition": "P is the product of odd primes through 19. Fill W except odd multiples of P. Fill (0,1) except marks sharing a prime with P at positions in ((1/4,7/16) union (7/8,1)) scaled by 4^(−k) for any integer k≥0. Zero elsewhere before optional addition of odd P-units on (83/50,7/4) and (2,201/100).",
+      "properties": [
+        "S holds with mass 12620633/12932920 before padding and 755401/760760 after it.",
+        "The four hits with x=3/10, q=7/5 and marks 6,1 all miss. The mixed triple at x=3/10, y=6/5 fails too."
+      ]
+    },
+    {
+      "id": "EX_W76B_FOUR",
+      "kind": "profinite_function",
+      "definition": "Fill (0,3/4) and all even and odd 15-unit marks on W, meaning every even mark and exactly the odd marks coprime to 15. Zero elsewhere before optional addition of odd 15-units on (83/50,7/4) and (2,201/100).",
+      "properties": [
+        "F holds with mass 113/120 before padding and 581/600 after it.",
+        "The strict O triple at 79/100 and 81/100 misses."
+      ]
+    }
+  ]
+}

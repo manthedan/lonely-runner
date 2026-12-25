@@ -5,22 +5,13 @@ name: Verify standalone Lean packages
 on:
   push:
     branches: [main]
-    paths:
-      - "native/formalizations/**"
-      - "archive/legacy/*/lean/**"
-      - "scripts/verify_lean_package.py"
-      - ".github/workflows/lean-packages.yml"
   pull_request:
-    paths:
-      - "native/formalizations/**"
-      - "archive/legacy/*/lean/**"
-      - "scripts/verify_lean_package.py"
-      - ".github/workflows/lean-packages.yml"
   workflow_dispatch:
 
+# On main, let a build finish: the next run then starts from its result.
 concurrency:
   group: lean-packages-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -70,21 +61,23 @@ jobs:
             archive/legacy/two-groups/lean
             archive/legacy/uniform-count/lean
         run: |
-          # A green push to main has checked every package at its commit. A failed
-          # or cancelled run is never the baseline, so its changes stay in the diff.
-          # A manual run or a change to the checks builds every package.
-          baseline=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lean-packages.yml/runs?branch=main&event=push&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')
+          baseline=$(scripts/last_green.sh lean-packages.yml)
           echo "Baseline: ${baseline:-none}"
-          shared=(scripts/verify_lean_package.py .github/workflows/lean-packages.yml)
-          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || -z "$baseline" ]] ||
-             ! git diff --quiet "$baseline" HEAD -- "${shared[@]}"; then
+          shared=(scripts/{verify_lean_package.py,last_green.sh} .github/workflows/lean-packages.yml)
+          if [[ -n "$baseline" ]] && ! git diff --quiet "$baseline" HEAD -- "${shared[@]}"; then
             baseline=
           fi
-          grep -v '^#' <<< "$PACKAGES" | while read -r package; do
-            if [[ -n "$package" ]] && { [[ -z "$baseline" ]] || ! git diff --quiet "$baseline" HEAD -- "$package"; }; then
-              echo "$package"
+          packages=()
+          while read -r package; do
+            case "$package" in "" | \#*) continue ;; esac
+            # Some packages also check the README next to lean/.
+            if [[ -z "$baseline" ]] || ! git diff --quiet "$baseline" HEAD -- "${package%/lean}"; then
+              packages+=("$package")
             fi
-          done | tee /dev/stderr | jq -Rnc '"packages=\([inputs])"' -r >> "$GITHUB_OUTPUT"
+          done <<< "$PACKAGES"
+          json=$(jq -nc '$ARGS.positional' --args "${packages[@]}")
+          echo "$json"
+          echo "packages=$json" >> "$GITHUB_OUTPUT"
 
   package:
     name: ${{ matrix.package }}

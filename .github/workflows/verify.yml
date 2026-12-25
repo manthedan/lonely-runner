@@ -1,27 +1,11 @@
 name: Verify finite checks
 
-# These checks read only the paths below. The weekly run catches runner changes.
 on:
   push:
     branches: [main]
-    paths:
-      - "archive/legacy/**"
-      - "odd-cubes/**"
-      - "native/legacy_dirs.txt"
-      - "scripts/check_links.py"
-      - "scripts/lint_math.py"
-      - "scripts/verify_preprints.py"
-      - ".github/workflows/verify.yml"
   pull_request:
-    paths:
-      - "archive/legacy/**"
-      - "odd-cubes/**"
-      - "native/legacy_dirs.txt"
-      - "scripts/check_links.py"
-      - "scripts/lint_math.py"
-      - "scripts/verify_preprints.py"
-      - ".github/workflows/verify.yml"
   schedule:
+    # Every check, to catch changes in the runner's compiler or Python.
     - cron: "17 9 * * 1"
   workflow_dispatch:
 
@@ -29,7 +13,37 @@ permissions:
   contents: read
 
 jobs:
+  changed:
+    name: Look for changes since the last green push
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      checks: ${{ steps.diff.outputs.checks }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: diff
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          baseline=$(scripts/last_green.sh verify.yml)
+          echo "Baseline: ${baseline:-none}"
+          # Everything the finite checks read.
+          inputs=(archive/legacy odd-cubes native/legacy_dirs.txt
+            scripts/{check_links,lint_math,verify_preprints}.py
+            scripts/last_green.sh .github/workflows/verify.yml)
+          if [[ -z "$baseline" ]] || ! git diff --quiet "$baseline" HEAD -- "${inputs[@]}"; then
+            echo "checks=true" >> "$GITHUB_OUTPUT"
+          fi
+
   preprints:
+    needs: changed
+    if: needs.changed.outputs.checks
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -44,6 +58,8 @@ jobs:
 
   asymptotic-gains:
     name: Replay the asymptotic calculation (${{ matrix.directory }})
+    needs: changed
+    if: needs.changed.outputs.checks
     strategy:
       fail-fast: false
       matrix:
@@ -63,6 +79,8 @@ jobs:
 
   residue-tables:
     name: Check residue tables (${{ matrix.directory }})
+    needs: changed
+    if: needs.changed.outputs.checks
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
@@ -79,6 +97,8 @@ jobs:
 
   five-progressions:
     name: Check progression costs on powers of five
+    needs: changed
+    if: needs.changed.outputs.checks
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -95,6 +115,8 @@ jobs:
 
   five-grids:
     name: Replay residue grids (${{ matrix.checker }})
+    needs: changed
+    if: needs.changed.outputs.checks
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
@@ -125,6 +147,8 @@ jobs:
 
   five-counts:
     name: Replay five-adic tables (${{ matrix.family }})
+    needs: changed
+    if: needs.changed.outputs.checks
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
@@ -146,6 +170,8 @@ jobs:
 
   coprime-sums:
     name: Check coprime-sum certificates
+    needs: changed
+    if: needs.changed.outputs.checks
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

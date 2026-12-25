@@ -110,7 +110,7 @@ The graph includes 663 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assu
 
 ## Lean 4 verification
 
-Of 25 Lean packages, the root package, local Gain55 (both Lean 4.34) and OddCubes (Lean 4.37) have green CI runs. The other 22, including the eleven in [native/formalizations](native/formalizations/) (four of them cover parts of the Paper 1–3 manuscripts), passed local checks on 22 or 23 December 2026 and are configured in [`lean-packages.yml`](.github/workflows/lean-packages.yml), which has not yet run on GitHub. For the ten claims in [STATE §8](STATE.md), Fable confirmed a GitHub CI build for Gain55 in [lonely-runner-formal](https://github.com/manthedan/lonely-runner-formal) ([Zenodo](https://doi.org/10.5281/zenodo.25406094)). Routine formalization remains paused.
+All 25 Lean packages have green CI runs. The root package, local Gain55 (both Lean 4.34) and OddCubes (Lean 4.37) have separate workflows. The other 22 passed [`lean-packages.yml` at `4a06bdb1`](https://github.com/manthedan/lonely-runner/actions/runs/51339918304) on 23 December 2026. Four packages in [native/formalizations](native/formalizations/) cover parts of Papers 1–3. See [STATE §8](STATE.md#8-all-ten-lean-verified-claims) for the ten claim cards. Gain55 also passed CI in [lonely-runner-formal](https://github.com/manthedan/lonely-runner-formal) ([Zenodo](https://doi.org/10.5281/zenodo.25406094)). Routine formalization remains paused.
 
 ### A two-percent gain in the Lonely Runner problem
 
@@ -127,7 +127,7 @@ The baseline 2% Lean 4.34.0 verification guide remains in [`CATALOG.md`](CATALOG
 
 These AI-assisted papers await independent human review. `AUDITED` denotes an AI cross-audit. The finite checks leave the asymptotic proofs for human refereeing.
 
-**Palomar.** Registered entries are `rank-three` ([PALOMAR-2026-12-19-000264](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000264&version=1)), `gain55` ([PALOMAR-2026-12-21-000093](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000093&version=1)) and `uniform-count` ([PALOMAR-2026-12-22-000003](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000003&version=1)). The `defect-shifts` submission (`a8muobu1oo4l`) is `awaiting-review`.
+**Palomar.** Registered entries are `rank-three` ([PALOMAR-2026-12-19-000264](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000264&version=1)), `gain55` ([PALOMAR-2026-12-21-000093](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000093&version=1)), `uniform-count` ([PALOMAR-2026-12-22-000003](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000003&version=1)) and `defect-shifts` ([PALOMAR-2026-12-24-000156](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000156&version=1)). See [STATE](STATE.md#preprints-and-registry) for the three newer manuscripts and hosted preflights.
 
 ## Credit and License
 

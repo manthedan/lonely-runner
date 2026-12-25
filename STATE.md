@@ -35,7 +35,7 @@ The other cards are 115 cards marked `OPEN` and 90 falsified claims.
 
 **A tier is local.** Following `depends_on` transitively over all 1235 cards, **17 of 319** `DOUBLE_AUDITED` and **31 of 663** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=946`, `conditional=84`, `conditional_audited=48`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
 
-**Calibration is limited.** The Wave 52 blind benchmark reports 6/6 planted errors found and 0/6 false alarms on 12 manuscripts (`gpt-6.3-astra` and `claude-opus-5-6`). The missed-error rate on new proofs is unknown.
+**Calibration is limited.** The Wave 52 blind benchmark reports 6/6 planted errors found and 0/6 false alarms on 12 manuscripts (OpenAI and Anthropic language models). The missed-error rate on new proofs is unknown.
 
 ## 3. Headline results at a glance
 
@@ -54,8 +54,10 @@ The other cards are 115 cards marked `OPEN` and 90 falsified claims.
 | G | Random runners: full $`(k,M)`$ phase diagram (`THM_W46C_WINDOW` and companions) | `AUDITED` / `DOUBLE_AUDITED` | Clean | Sharpens Alon 2013 | Average case only |
 | H | Advances on Perarnau–Serra Problems 4, 7, 8, 10 and short-relation strict LRC (`THM_W41B_TRIPLES`) | `AUDITED` / `DOUBLE_AUDITED` | Clean | Beck–Everett; Yi–Gill–Kim–Bu | Sidon and primitive questions open |
 | I | First arrival: $`S_4=31/45`$, $`S_5=95/66`$, $`S_6=55/42`$ laps (`THM_W58C_SIX`); $`S_9\ge5050/3077`$ (`THM_W50O_LOWER`) | `AUDITED` / `DOUBLE_AUDITED` | Clean | Rifford; Bonfioli (integer lap count for six) | Growth with $`k`$ open |
-| J | Uniform free-shift margin $`a_k\ge1+10^{-300000000}/2`$ (`THM_W60C_EFFECTIVE_MARGIN`) | `AUDITED` | Clean | None found | Margin is tiny |
+| J | Free shift: $`a_k\ge1+\frac{1}{2}\cdot10^{-600}`$ for $`k\ge3`$, and $`a_6=48/35`$ (`THM_W65D_SIX_EXACT`) | Lean 4 verified ([Paper 2](native/formalizations/paper2_uniform_shift/README.md)) | Clean | None found | The uniform margin is tiny |
 | K | Unrestricted Fourier degree $`\Theta(m/\log m)`$ for radii $`\le c/m`$ (`THM_W64A_UNRESTRICTED`) | `AUDITED` | Clean | Cubature literature not yet checked | Sharp lower constant open |
+
+[Paper 2, Appendix A](paper/uniform-free-shift-separation/manuscript.tex) supersedes the margin $`10^{-300000000}/2`$ in `THM_W60C_EFFECTIVE_MARGIN`. The [Lean statements](native/formalizations/paper2_uniform_shift/lean/CheckStatements.lean) cover both results in J. Both historical cards remain `AUDITED`.
 
 ## 4. Result A: the universal bound
 
@@ -141,7 +143,7 @@ $`S_6=55/42`$ unattained (`THM_W58C_SIX`); arithmetic progressions cannot force 
 
 ### Waves 60–61
 
-Explicit free-shift margin (Result J) and $`101/100\le a_6\le48/35`$. Singer numerators have $`O_C(k\log k)`$ exceptional cuts (`THM_W60B_NUMERATORS`). A degree-111 test at 226 coordinates refutes part (2) of `OPEN_W20B_HIGHER_DEGREE_RESIDUAL` (`THM_HARMONIC_TAPER`, `THM_WEIGHTED_SPARSE_EXTENSION`). Six speeds with four zero, one half and one arbitrary start reach $`1/7`$. `BARRIER_W60C_UNALIGNED` stays `PROVED_UNAUDITED`.
+Earlier free-shift bounds (since sharpened in Result J): an explicit margin and $`101/100\le a_6\le48/35`$. Singer numerators have $`O_C(k\log k)`$ exceptional cuts (`THM_W60B_NUMERATORS`). A degree-111 test at 226 coordinates refutes part (2) of `OPEN_W20B_HIGHER_DEGREE_RESIDUAL` (`THM_HARMONIC_TAPER`, `THM_WEIGHTED_SPARSE_EXTENSION`). Six speeds with four zero, one half and one arbitrary start reach $`1/7`$. `BARRIER_W60C_UNALIGNED` stays `PROVED_UNAUDITED`.
 
 ### Wave 62
 
@@ -159,7 +161,7 @@ For six distinct offsets the global free-shift minimum is $`a_6=48/35`$, attaine
 
 ### Wave 66A–66F
 
-The general LRC sprint adds 15 audited results with clean dependencies and five open questions. Gemini Helium reviewed A, B, E and F. Codex gpt-6.2-sol reviewed C and D in a second pass. The general zero-phase problem remains open.
+The general LRC sprint adds 15 audited results with clean dependencies and five open questions. A Google language model reviewed A, B, E and F. An OpenAI language model reviewed C and D in a second pass. The general zero-phase problem remains open.
 
 - [66A](native/replays/wave66a/blueprint.md) shows that for fixed $`0<\varepsilon<1`$ and large $`N=k+1`$, any set with $`L(V)\le1/N`$ needs $`\Omega_\varepsilon(N/\log N)`$ dilates of $`[1,\lfloor(1-\varepsilon)N\rfloor]`$ to cover it.
 - [66B](native/replays/wave66b/blueprint.md) bounds inclusion-minimal blockers on $`[1,CN-1]`$ by $`3C-2`$, sharply for $`N\ge8C`$. At $`C=3,N=13`$ the fractional cover costs less than 12 while the integral minimum is 13. Stability remains open.
@@ -170,7 +172,7 @@ The general LRC sprint adds 15 audited results with clean dependencies and five 
 
 ### Wave 67A–67E
 
-GPT-6.2-sol reviewed all five bundles, including a second pass on 67E. The graph adds 12 audited results with unconditional dependencies and six open questions. General LRC remains open.
+An OpenAI language model reviewed all five bundles, including a second pass on 67E. The graph adds 12 audited results with unconditional dependencies and six open questions. General LRC remains open.
 
 - [67A](native/replays/wave67a/blueprint.md) gives a finite test for fixed families of affine grids with residue restrictions. A gap forces $`\Omega(N/\log N)`$ grids when $`L(V)\le1/N`$. Otherwise polylogarithmically many grids cover the consecutive set.
 - [67B](native/replays/wave67b/blueprint.md) generates minimal blockers at $`C=3`$ from 25 potentially overlapping Farey types. At $`N=13`$, the pitch-two bound rounds up to 11 against an integral minimum of 13. A six-row cut excludes every pitch-two optimum.
@@ -260,26 +262,28 @@ All nine new AI-audited theorems have unconditional dependencies in the graph. F
 
 ## 8. All ten Lean-verified claims
 
-"Static scan" means no `sorry`, `admit`, `axiom`, `native_decide` or `unsafe` outside the statement file, with a `CheckAxioms.lean`. **Only Gain55 has a build confirmed from CI.** The other nine live in eight packages that passed a local build, axiom check and Nanoda replay on 22 December 2026. [`lean-packages.yml`](.github/workflows/lean-packages.yml) now covers them but has not yet run on GitHub. Except for `THM_COPRIME_3Q`, they were not compared line by line with their card text. See [`native/Lean-claims.md`](native/Lean-claims.md) for the 25-package map. The same workflow covers 22 of the 25; the other three have their own. Four of the 22 cover parts of the Paper 1–3 manuscripts and add no claim card.
+"Static scan" means no `sorry`, `admit`, `axiom`, `native_decide` or `unsafe` outside the statement file, with a `CheckAxioms.lean`. Gain55 has its own CI workflow. The other nine cards span eight packages that passed a local build, axiom check and Nanoda replay on 22 December 2026. Of those nine, only `THM_COPRIME_3Q` was compared line by line with its card text.
+
+On 23 December 2026 [GitHub Actions run 51339918304](https://github.com/manthedan/lonely-runner/actions/runs/51339918304) passed all 22 standalone Lean 4.37 packages at `4a06bdb1`, including those eight. Four of the 22 formalize results from Papers 1–3 without adding claim cards. The [verification map](native/Lean-claims.md) lists all 25 packages, including the three with separate workflows.
 
 | Card | Statement | Location | Evidence |
 |---|---|---|---|
 | `THM_GAIN55` | Theorem A | [`gain55-preprint/lean/`](gain55-preprint/lean/) | External static scan, CI pass, statement read |
-| `THM_COPRIME_3Q` | Result B′, also for sets with few small-ratio pairs | [`coprime-clearance/lean`](native/formalizations/coprime-clearance/lean/) | Static scan, local build, statement read |
-| `THM_TWO_GRIDS` | Exact LRC for unions of two dilated intervals | [`two-grids/lean`](native/formalizations/two-grids/lean/) | Static scan, local build |
-| `THM_MISSING_1_D` | $`L>1/(N+1)`$ for replacements above $`N`$ omitting $`1`$ or some $`d\le2N/5`$, with few new speeds | [`missing-replacements/lean`](native/formalizations/missing-replacements/lean/) | Static scan, local build |
-| `THM_REPLACEMENT_RIGIDITY` | $`L\ge1/n`$ after one, or $`O(n/\log n)`$ for huge $`n`$, replacements in $`g\{1..n-1\}`$ | [`replacement-rigidity/lean`](native/formalizations/replacement-rigidity/lean/) | Static scan, local build |
-| `THM_MEDIANT_HYBRID` | Lower bound for $`p_N(G\cup R)`$ with $`G`$ in a dilated grid | [`mediant-hybrid/lean`](native/formalizations/mediant-hybrid/lean/) | Static scan, local build |
-| `THM_WITNESS_DENSITY_EQ` | $`s^2/24\le p_N\le4\sqrt s`$ for the rational witness density $`s`$ | [`band-laws/lean`](native/formalizations/band-laws/lean/) | Static scan, local build |
-| `THM_BAND_FOURSET_ONETHIRD` | Rational-time clearing criterion and a one-third band law | [`band-laws/lean`](native/formalizations/band-laws/lean/) | Static scan, local build |
-| `THM_WINDOW_FORCING_6C` | Counting inequalities forcing speeds into windows when $`p_N`$ is small | [`window-forcing/lean`](native/formalizations/window-forcing/lean/) | Static scan, local build |
-| `THM_POISSON_GAPS_152016` | Not about runners: Poisson pair correlations force $`\limsup`$ gap $`>1.52016235`$ | [`poisson-gaps/lean`](archive/legacy/poisson-gaps/lean/) | Static scan, local build |
+| `THM_COPRIME_3Q` | Result B′, also for sets with few small-ratio pairs | [`coprime-clearance/lean`](native/formalizations/coprime-clearance/lean/) | Static scan, local build and CI pass, statement read |
+| `THM_TWO_GRIDS` | Exact LRC for unions of two dilated intervals | [`two-grids/lean`](native/formalizations/two-grids/lean/) | Static scan, local build and CI pass |
+| `THM_MISSING_1_D` | $`L>1/(N+1)`$ for replacements above $`N`$ omitting $`1`$ or some $`d\le2N/5`$, with few new speeds | [`missing-replacements/lean`](native/formalizations/missing-replacements/lean/) | Static scan, local build and CI pass |
+| `THM_REPLACEMENT_RIGIDITY` | $`L\ge1/n`$ after one, or $`O(n/\log n)`$ for huge $`n`$, replacements in $`g\{1..n-1\}`$ | [`replacement-rigidity/lean`](native/formalizations/replacement-rigidity/lean/) | Static scan, local build and CI pass |
+| `THM_MEDIANT_HYBRID` | Lower bound for $`p_N(G\cup R)`$ with $`G`$ in a dilated grid | [`mediant-hybrid/lean`](native/formalizations/mediant-hybrid/lean/) | Static scan, local build and CI pass |
+| `THM_WITNESS_DENSITY_EQ` | $`s^2/24\le p_N\le4\sqrt s`$ for the rational witness density $`s`$ | [`band-laws/lean`](native/formalizations/band-laws/lean/) | Static scan, local build and CI pass |
+| `THM_BAND_FOURSET_ONETHIRD` | Rational-time clearing criterion and a one-third band law | [`band-laws/lean`](native/formalizations/band-laws/lean/) | Static scan, local build and CI pass |
+| `THM_WINDOW_FORCING_6C` | Counting inequalities forcing speeds into windows when $`p_N`$ is small | [`window-forcing/lean`](native/formalizations/window-forcing/lean/) | Static scan, local build and CI pass |
+| `THM_POISSON_GAPS_152016` | Not about runners: Poisson pair correlations force $`\limsup`$ gap $`>1.52016235`$ | [`poisson-gaps/lean`](archive/legacy/poisson-gaps/lean/) | Static scan, local build and CI pass |
 
 None of the ten depends on another card.
 
 ## 9. Audit, CI and novelty status
 
-**Checked for the Lean audit.** The `gain55` statement, solution and axiom files; escape-hatch scans of `gain55` and eight formalization branches; CI results through the GitHub API; transitive tiers over the whole graph. **Not done in that audit:** rebuilding Lean projects, human checking of any proof, or a full literature search. A later local pass on 22 December rebuilt the 18 Lean 4.37 packages that lacked a workflow. Green CI runs exist for the root package, local Gain55 (both Lean 4.34) and OddCubes (Lean 4.37). Routine formalization is paused.
+**Checked for the Lean audit.** The `gain55` statement, solution and axiom files; escape-hatch scans of `gain55` and eight formalization branches; CI results through the GitHub API; transitive tiers over the whole graph. **Not done in that audit:** rebuilding Lean projects, human checking of any proof, or a full literature search. A later local pass on 22 December rebuilt the 18 Lean 4.37 packages that lacked a workflow. Green CI runs exist for the root package, local Gain55 (both Lean 4.34) and OddCubes (Lean 4.37). The subsequent green run of [`lean-packages.yml`](.github/workflows/lean-packages.yml) at `4a06bdb1` covered all 22 remaining packages (Section 8). Routine formalization is paused.
 
 **Novelty of 25 flagship cards** (`novelty` field, checked 22 December 2026 against `native/literature.yaml` and a shallow `lit_radar` search). `new` means no prior statement of the headline was found. It is **not** a priority claim. `unknown` means a neighbouring literature has not been searched adequately. Other cards were not reviewed in this pass.
 
@@ -310,13 +314,23 @@ None of the ten depends on another card.
 **Actions.**
 
 1. Audit the main blockers: `THM_STRUCT_DUAL_FREIMAN`, `THM_GRID_INPUT`, `INPUT_TWELVE_SPEEDS`, `THM_DENSE_GRAPH_INPUT`.
-2. Confirm a green `lean-packages.yml` run for the eight packages, or downgrade nine cards to "Lean, unbuilt in CI".
+2. **Done.** Confirmed that the eight packages covering nine cards passed CI at `4a06bdb1` (Section 8).
 3. Send Theorem A, Result B and Result E to a human number theorist.
 4. Search the cubature and probability literature for the `unknown` cards, and compare the first-arrival cards with the works named in Section 9.
 
 ## Preprints and registry
 
-Four AI-assisted preprints await human review: [phase diagram](paper/phase-diagram/paper.pdf), [Sidon and short relations](paper/sidon-triples/paper.pdf), [shifts and defects](paper/defect-shifts/paper.pdf) and [the 5.5 percent gain](gain55-preprint/gain55.pdf). Palomar has registered `rank-three` (PALOMAR-2026-12-19-000264), `gain55` (PALOMAR-2026-12-21-000093) and `uniform-count` (PALOMAR-2026-12-22-000003); `defect-shifts` is awaiting review.
+All seven manuscripts are AI-assisted, unrefereed and awaiting independent human review. The earlier four are [phase diagram](paper/phase-diagram/paper.pdf), [Sidon and short relations](paper/sidon-triples/paper.pdf), [shifts and defects](paper/defect-shifts/paper.pdf) and [the 5.5 percent gain](gain55-preprint/gain55.pdf).
+
+Three further manuscripts have Lean 4 proofs of selected results. The [verification map](native/Lean-claims.md) records the scope and omissions for each.
+
+1. [The Fourier degree of slab-avoiding tests on the torus](paper/fourier-degree-theta-m-over-log-m/manuscript.tex)
+2. [Uniform separation for runners with a free common shift](paper/uniform-free-shift-separation/manuscript.tex)
+3. [How late can the first lonely time be?](paper/rifford-first-arrival/manuscript.tex)
+
+Palomar has registered `rank-three` (PALOMAR-2026-12-19-000264), `gain55` (PALOMAR-2026-12-21-000093), `uniform-count` (PALOMAR-2026-12-22-000003) and `defect-shifts` (PALOMAR-2026-12-24-000156).
+
+`fourier-degree-threshold` and `uniform-free-shift` passed hosted Palomar preflights in [`manthedan/lonely-runner-formal` at `26b0c8de`](https://github.com/manthedan/lonely-runner-formal/commit/26b0c8de). Registration remains unconfirmed for those two.
 
 ## References
 

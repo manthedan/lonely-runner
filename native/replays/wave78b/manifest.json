@@ -51,11 +51,11 @@
     }
   },
   "files": {
-    "blueprint.md": "5ce7823f7d075b6c5482ba6406d0b7e17881be928c03197a2509fc3ad07b268a",
+    "blueprint.md": "ff3790bc5998aed788265e8555a611c6ccabf7b5ac040d86e0a6ac1f5cb2e55a",
     "delta_claims.jsonl": "5f7c4bce87a9f5b2de96fe5a9802c65d4c8f5d93eb4bc84f5c74e44a691f8b28",
     "delta_objects.yaml": "8df9b2f3183c5b2cbb163f6ae365d2ce54d69d216dc3e950be0889808683cde7",
     "summary.md": "2c762edb48e9b0d576aa2383eaa8ce55f983a02c15f376e53fe01988669a7205",
     "verify.py": "f84d17b5ecb04212a361d2abb4e1688e083ebbdfaec04cf5c7ceebe1326bd76c",
-    "manifest.sha256": "55ceaee045bfb64807587e6ecff0132926b4ef212d46b56554c101d47d443ed4"
+    "manifest.sha256": "8b026dc2f18d3bc25f5b4481a5cd2fd80238f841b4eaf17c8e6bfca2214eda76"
   }
 }

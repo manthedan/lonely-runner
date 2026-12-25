@@ -1,0 +1,49 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W77C_PRIMITIVE",
+      "kind": "proto_definition",
+      "symbol": "τ(q,N)",
+      "definition": "At signed hit radius [−1/N,1/N), set c(d)=ceil(2d/N), b(d)=ceil(d/c(d)) and τ(q,N)=min(b(q),1+min_{p prime dividing q} b(p)). An outsider of order d=q/gcd(v,q) sees d equally spaced phases as the lift index runs modulo q.",
+      "invariants": [
+        "Fixing a lift index modulo d changes every other order e to e/gcd(e,d). Distinct orders can therefore be split into two nonempty groups.",
+        "If all orders coincide, primitivity forces order q. The threshold concerns blocking an individual fiber."
+      ],
+      "status": "audited",
+      "source": "Wave 77C blueprint.md Steps 3–5"
+    },
+    {
+      "id": "OBJ_W77C_SERIES",
+      "kind": "proto_definition",
+      "symbol": "S, Z_r, X_i, F(x) Σ W_r x^(−r)",
+      "definition": "For B=p^s<N<pB and J=s−w≥1, test all unit numerators over p^(R+1+i) for i=0,…,J−1. For depths d=R−ν_p(v)>w put r=d−s, z_r=count(r)/p^d, S=Σ_{r≥0} z_r, Z_r=z_r/S, X_i=Σ z_r {p^(i+r) B/N}. The nonnegative W_r are sampled weights approximating the digit convolutions. F is the power series of digit differences from the first disagreement.",
+      "invariants": [
+        "Under a cover with m<N/2, S≥1/(4p^(w+1)), Σ Z_r≤5p and Σ p^r Z_r≤2p^(w+2).",
+        "For p-ary digits b_i of B/N, zero at nonpositive indices, Σ Z_r b_(i+r)=(pX_(i−1)−X_i)/S.",
+        "On a real interval approaching one the sampled Laurent polynomial is bounded below by half, enabling interpolation for F."
+      ],
+      "status": "audited",
+      "source": "Wave 77C blueprint.md Steps 8–15"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W77C_CENTER",
+      "kind": "family",
+      "definition": "For m≥3 put q=m, N=2m+2, A=[1,m+1], D=(m+2)(m+1)², s₀=1/(m+2). Adjoin to qA the speeds 1+q(Di+e_i) for i=0,…,m−1, where 0≤e_i≤m+1 minimizes ‖(1+qe_i)/(q(m+2))+i/q‖ over integers. Wave 77C blueprint.md Step 7.",
+      "properties": [
+        "The protected center is strictly good and every lift there is blocked by an outsider.",
+        "There is a strictly clearing lift within the protected window by the free common shift criterion."
+      ]
+    },
+    {
+      "id": "EX_W77C_SHELL",
+      "kind": "family",
+      "definition": "For prime p, B=p^s, s≥1, (p−1)B+2≤N<pB, take all units in [1,pB/2] and fill to N−1 speeds with B(1+i p(N−1)), i starting at zero. Wave 77C blueprint.md Step 16.",
+      "properties": [
+        "R=s, with a strict majority of multiples of p. The first shell is covered with exactly (p−1)B/2 outsiders.",
+        "The time 1/(N−1) clears all speeds strictly at radius 1/N."
+      ]
+    }
+  ]
+}

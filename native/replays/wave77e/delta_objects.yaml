@@ -1,0 +1,26 @@
+{
+  "objects": [],
+  "counterexamples": [
+    {
+      "id": "EX_W77E_POLY_SIDON",
+      "kind": "family",
+      "definition": "For k>=4 take v_i=k^5+2k^2 i+i^2 for 0<=i<k.",
+      "properties": [
+        "Primitive, maximum below k^6, pair sums identify unordered pairs including doubles.",
+        "Full relation lattice has covolume ||v||_2, whence b_Lambda(2)=k-1 eventually.",
+        "Reduced pair heights exceed k^2/2, so B_{ck}=0 at D=2c/k.",
+        "At 1/(2k^5) the minimum distance is at least 1/2-1/k^2."
+      ]
+    },
+    {
+      "id": "EX_W77E_RECIPROCAL",
+      "kind": "family",
+      "definition": "For k>=2 take d=lcm(1,...,k) and V={d/i:1<=i<=k}.",
+      "properties": [
+        "Every pair has reduced height at most k.",
+        "For every fixed C>0 a nonempty intersection with g[1,floor(Ck)] requires g dividing d, d/g<=Ck^2 and every participating index dividing d/g.",
+        "Consequently the maximum such intersection is k^o(1)."
+      ]
+    }
+  ]
+}

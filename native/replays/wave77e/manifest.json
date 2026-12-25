@@ -1,0 +1,75 @@
+{
+  "wave_id": "wave77e",
+  "base_commit": "98a95dc3b710e2c5865cf98b5eb7b89d79335bbc",
+  "claim_ids": [
+    "THM_W77E_DUAL",
+    "BARRIER_W77E_POLYNOMIAL",
+    "THM_W77E_GRID_TEST",
+    "BARRIER_W77E_RECIPROCAL",
+    "THM_W77E_RANDOM",
+    "THM_W77E_DENSE",
+    "THM_W77E_GRID"
+  ],
+  "object_ids": [
+    "EX_W77E_POLY_SIDON",
+    "EX_W77E_RECIPROCAL"
+  ],
+  "audits": {
+    "THM_W77E_DUAL": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-77e-sol-v1",
+      "verdict": "ACCEPT",
+      "revisions_applied": false
+    },
+    "BARRIER_W77E_POLYNOMIAL": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-77e-sol-v1",
+      "verdict": "ACCEPT",
+      "revisions_applied": false
+    },
+    "THM_W77E_GRID_TEST": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-77e-sol-v1",
+      "verdict": "ACCEPT",
+      "revisions_applied": false
+    },
+    "BARRIER_W77E_RECIPROCAL": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-77e-sol-v1",
+      "verdict": "ACCEPT",
+      "revisions_applied": false
+    },
+    "THM_W77E_RANDOM": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-77e-sol-v1",
+      "verdict": "ACCEPT",
+      "revisions_applied": false
+    },
+    "THM_W77E_DENSE": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-77e-sol-v1",
+      "verdict": "ACCEPT",
+      "revisions_applied": false
+    }
+  },
+  "files": {
+    "blueprint.md": "904de0aa44cdd5333a0181c62710946002d47a57aefb5d8221edb0f55f467e61",
+    "delta_claims.jsonl": "cf8f128e5216725789172c8040e3506a58bcbd86ad9a55fa7386caf1e2cfe6ba",
+    "delta_objects.yaml": "8cff7c4899dd330a6837efbee9eac094d0092719431f99a575acb9f36e834f80",
+    "summary.md": "3a2c143d33f8de0af90275d3e55020b671c6395c720ea58257a1aa86a799aa91",
+    "verify.py": "0b9a34d39f3bec4f6f03de29fc765fbadd886157430b4712b4d54119af8830e3",
+    "manifest.sha256": "a5fc65161608c43e60d93374c2b4e6cc3282083411f7f2cbe61e380f3829f2de"
+  }
+}

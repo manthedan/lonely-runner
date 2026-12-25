@@ -1,0 +1,56 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W77D_THRESHOLD",
+      "kind": "proto_definition",
+      "symbol": "EC(c), PZ(c), SP(c)",
+      "definition": "EC(c) is THM_EFFECTIVE_COVER with the constant 1.504 replaced by c. PZ(c) asserts P=lim∫F=0 for every extraction of its Steps 2–4 along almost covers with limsup 2k_eff(V_N)/N ≤ c. SP(c) asserts that no such almost cover is height-sparse, meaning sup_g |V_N ∩ g[NT_N]|=o(N) for some T_N→∞.",
+      "invariants": [
+        "PZ(c) implies EC(c) for every finite c, since only Step 8 uses the constant beyond the finite bound of Step 10.",
+        "EC(c) implies SP(c) by the union bound p_N(U) ≥ 1−2|U|/N.",
+        "Any extraction with P>0 has q ≤ √(2c−3). This gives q<9/100 at c=188/125 and q<4581/10000 at c=16049/10000."
+      ],
+      "status": "audited",
+      "source": "Wave 77D blueprint.md Steps 5–8."
+    },
+    {
+      "id": "OBJ_W77D_VOID_BUDGET",
+      "kind": "proto_definition",
+      "symbol": "𝒟, v, μ(ε), ε(m*), I₀–I₃",
+      "definition": "𝒟 is the class of OBJ_W32A_DILATION laws with unit lengths, finite intensity m and R_d invariance for all d ≥ 1, including the empty process and without assuming coverage. v is the probability that Φ([−1/2,1/2]×Ẑ)=0. μ(ε)=inf{m: v ≤ ε} and ε(m*)=inf{v: m ≤ m*}. Ceiling means the infimum of m+q over feasible points with q=1−P. Apply (B) only for 0<m−μ<1, μ=53/100. I₀ is m ≥ 1, the Step 8 anchor and packing inequalities, and a gate count X with event A, Pr(A)=P, X ≥ 1 on A, E[X·1_A]=mP, E[X·1_{A^c}]=mq and E X(X−1)=m². I₁ adds that q=0 forces m>16049/10000. I₂ keeps m ≥ 1, the anchor and packing, and makes X a window count in 𝒟 with Pr(X=0) ≤ q. The proposed strengthening I₃ adds to I₂ that X ≥ 1 on A and E[X·1_A]=mP.",
+      "invariants": [
+        "Window counts in 𝒟 have E X=m and E X(X−1)=m².",
+        "Homogeneous Poisson laws lie in 𝒟, so ε(m*) ≤ e^(−m*).",
+        "The void-zero set {Φ(K₀)=0} is open for compact K₀, and R_d is continuous in law."
+      ],
+      "status": "audited",
+      "source": "Wave 77D blueprint.md Steps 9–12."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W77D_FACE_GAP",
+      "kind": "finite_tuple",
+      "definition": "Take q=1/100, P=99/100 and m=14941/10000. On A take X=1 with probability 2−m and X=2 with probability m−1. On A^c take X=85 with probability F_c/(85·84), where F_c=(m²−2P(m−1))/q, X=1 with probability m−85 times that, and X=0 otherwise.",
+      "properties": [
+        "The anchor holds since P²/2=9801/20000<4941/10000, and the packing step holds at b=9641/10000 with margin above 8·10⁻⁵.",
+        "X ≥ 1 on A, E[X·1_A]=mP, E[X·1_{A^c}]=mq, E X(X−1)=m² and Var X=m exactly.",
+        "K=85 is minimal for this {0,1,K} construction since K−1≥F_c/m by nonnegativity at 1, and q>0 keeps the W41D face inactive.",
+        "m+q=15041/10000, so the Step 8 window with all single-gate count constraints has ceiling at most 15041/10000.",
+        "Not claimed to be the window count of any law in 𝒟."
+      ]
+    },
+    {
+      "id": "EX_W77D_POISSON_VOID",
+      "kind": "point_process",
+      "definition": "Homogeneous Poisson centers of intensity (63/50) dx dn on ℝ×Ẑ with unit lengths, paired with q=2837/10000 and P=7163/10000.",
+      "properties": [
+        "It lies in 𝒟, with exact product pairs and R_d invariance for all d.",
+        "The window void e^(−63/50) is at most q, by the Taylor sum of e^(63/50) to 28 terms.",
+        "The anchor holds since 7163²/(2·10⁸)<26/100, and the packing step holds at b=73/100.",
+        "m+q=15437/10000<16049/10000, the I₂ ceiling witness.",
+        "It violates the coupling of I₃, since (3−m)P>2·Pr(X=1)+Pr(X=2)."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W77A_BLOCKS",
+      "kind": "proto_definition",
+      "symbol": "M(Π), W_S, h_S",
+      "definition": "In each denominator layer F_b(x,J)=1_{(b,J)=1}f(ρx/b,ρJ/b) with J in the profinite integers, average out units to get G_b(x,ν). M(Π) is the supremum of the summed integrals over absolutely continuous valuation couplings separately at each x,b, fixing the product marginal on each block of a measurable prime partition Π(x,b). Alternatively charge a majorant by a nonnegative sum of terms in ≤r valuations, allowing overlap, at product-law cost. W_S(x) sums w(x/m)/m for m coprime to S. Its cap h_S is the product of 1−1/p on S.",
+      "invariants": [
+        "A fixed pair allows the same two primes to interact at every position and layer, with all remaining blocks singletons. Each fixed-pair majorant term uses only a subset of one designated block.",
+        "For partitions, membership in the closed additive span of block functions at almost every x,b makes M equal raw mass.",
+        "The finite score restricts the blocks to primes through the cutoff and retains the full capped joint law inside each restricted block."
+      ],
+      "status": "audited",
+      "source": "Wave 77A blueprint.md Steps 1–3, 17 and 23"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W77A_PAIR",
+      "kind": "profinite_function",
+      "definition": "Wave 77A blueprint.md Steps 25–27. B=283585961/422702280. Take the Boolean mask of (0,3B] times the profinite integers prime to six.",
+      "properties": [
+        "Raw mass B. At every positive rational normalization the singleton score is at least 3B/2, with equality at one.",
+        "The mixed difference on valuations at two and three across zero and one is one in the interior at scale one. The score preserving their joint marginal at scale one is B.",
+        "Passes all Step 3 numerical tests but misses on an open set of frames."
+      ]
+    },
+    {
+      "id": "EX_W77A_GROUPS",
+      "kind": "family",
+      "definition": "Wave 77A blueprint.md Steps 26–27. Given rational 0<σ≤1 and integer m≥1 with 2^m σ≥1, form 7m successive groups of primes from 2, ending each at the first unit product ≤1/2. With union S take the mask (0,σ/h_S] on the profinite integers prime to S.",
+      "properties": [
+        "At every rational scale one absolutely continuous coupling per nonempty layer retains all ≤6-prime marginals and multiplies the mask expectation by 2^m relative to product measure. This coupled expectation lower-bounds every such majorant cost.",
+        "All Step 3 numerical tests hold even at σ=1/2. Miss is positive. The construction generalizes to any fixed marginal size."
+      ]
+    }
+  ]
+}

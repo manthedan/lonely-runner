@@ -1,0 +1,59 @@
+{
+  "wave_id": "wave77c",
+  "base_commit": "98a95dc3b710e2c5865cf98b5eb7b89d79335bbc",
+  "claim_ids": [
+    "THM_W77C_PRIMITIVE",
+    "THM_W77C_WINDOW",
+    "THM_W77C_SERIES",
+    "BARRIER_W77C_SHELL",
+    "OPEN_W77C_SUBLATTICE"
+  ],
+  "object_ids": [
+    "OBJ_W77C_PRIMITIVE",
+    "OBJ_W77C_SERIES",
+    "EX_W77C_CENTER",
+    "EX_W77C_SHELL"
+  ],
+  "audits": {
+    "THM_W77C_PRIMITIVE": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-77c-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W77C_WINDOW": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-77c-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W77C_SERIES": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-77c-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "BARRIER_W77C_SHELL": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-77c-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "b0a8bed6c4eab1ccdce92f6b54571f8b86d17a256bfbf9115b350ee242f21363",
+    "delta_claims.jsonl": "a01b7ed7a60c285b65137df8f720887edf9b6038e999a4f31042050a7b3c24b5",
+    "delta_objects.yaml": "8df3ae2582ba8b83ed14fb8fb0730d335db6f98b7039b68109bb1a73e8f3cf33",
+    "summary.md": "206f430854b9b211934c59d4e6039c0857c1dc03209d9be3e431b35607d262df",
+    "verify.py": "354922b7e2cbee3271e72f59dd6afa06fec0d8ac88d5b22a13ea03e2c4d242bd",
+    "manifest.sha256": "e0bc571dab6a0045b70ee171b59a9b4871a7dced8c1eafbb058df92b14f8204f"
+  }
+}

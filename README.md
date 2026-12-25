@@ -16,7 +16,7 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 - [`STATE.md`](STATE.md) — Honest <=5-page state of the project (Lean checks, transitive dependency caveats, and literature baselines).
 - [`native/Lean-claims.md`](native/Lean-claims.md) & [`native/reproduce_all.py`](native/reproduce_all.py) — Full 25-package Lean verification map and single master reproducibility runner (`--fast`, `--manifests-only`, `--wave`, `--from-scratch`).
-- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 235 folders through `wave76e/`.
+- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 240 folders through `wave77e/`.
 - [`native/PROTOCOL.md`](native/PROTOCOL.md) — Research workflow, review criteria and extended test instructions.
 - [`native/objects.yaml`](native/objects.yaml) — Canonical mathematical objects, new proto-definitions, and killer counterexamples (JSON-compatible YAML).
 - [`native/claims.jsonl`](native/claims.jsonl) — Machine-readable Implication & Obstruction DAG.
@@ -26,9 +26,11 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 ## Latest results
 
-[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1246 claims and 866 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
+[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1271 claims and 884 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
 
-The graph includes 673 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=956`, `conditional=84`, `conditional_audited=48`, `invalid=0`.
+The graph includes 697 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=988`, `conditional=74`, `conditional_audited=40`, `invalid=0`.
+
+**[Wave 77A–77E](STATE.md#wave-77a77e)** adds 21 AI-audited results, one unaudited grid proof and three open questions. [77A](native/blueprints/wave77a.md) proves the dilation and finite atlas bounds without the twelve-speed input. [77B](native/blueprints/wave77b.md) shows why matching limiting single and pair moments can still leave a clearance deficit. [77C](native/blueprints/wave77c.md) bounds exceptional sizes uniformly across prime bands. [77D](native/blueprints/wave77d.md) rules out collective coverage by independent finite-mass charts when none covers alone. [77E](native/blueprints/wave77e.md) clears three legacy structure audits.
 
 **[Wave 76A–76E](STATE.md#wave-76a76e)** adds eight AI-audited theorems, two AI-audited barriers and one open question. [Wave 76A](native/blueprints/wave76a.md) proves $`L(V)>1/(k+1)`$ for every $`k\ge3`$ when a strict majority of the distinct positive integer speeds share the highest 3-adic valuation. The threshold is sharp by $`\{1\}`$ and $`\{1,2\}`$.
 

@@ -1,0 +1,68 @@
+{
+  "wave_id": "wave77b",
+  "base_commit": "98a95dc3b710e2c5865cf98b5eb7b89d79335bbc",
+  "claim_ids": [
+    "THM_W77B_PEELING",
+    "THM_W77B_FIBER",
+    "THM_W77B_TRANSFERENCE",
+    "BARRIER_W77B_NAIVE_POISSON",
+    "BARRIER_W77B_PAIR_CEILING"
+  ],
+  "object_ids": [
+    "OBJ_W77B_RELATIVE_ENERGY",
+    "OBJ_W77B_FIBER",
+    "EX_W77B_ADJACENT_PAIR",
+    "EX_W77B_AP3",
+    "EX_W77B_PAIR_LAW"
+  ],
+  "audits": {
+    "THM_W77B_PEELING": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-77b-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W77B_FIBER": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-77b-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W77B_TRANSFERENCE": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-77b-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "BARRIER_W77B_NAIVE_POISSON": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-77b-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "BARRIER_W77B_PAIR_CEILING": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-77b-sol-v1",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "977f5895ccdc5e9d7b249295aaeac058e54d6d54d63527488d5c9871a18791ac",
+    "delta_claims.jsonl": "9653dc507022ad9d3299683a42d249837fe75cea9c761e7be7798f311f816da7",
+    "delta_objects.yaml": "851b0e6a506ef508b60a1f51920c487dc3967e0c983e7f946a7f4f4cdf7da23a",
+    "summary.md": "e66bec89112cbfc27faa944c405b46c396d11f61c41b9e66c4717aff3cabb4b7",
+    "verify.py": "d313126d18ddbd9459b93e907240c00afe82f611403e0d21220fa89acdd9309e",
+    "manifest.sha256": "b88b8600b398e16157a8263d837158c64ea66e594b4df5cfb1437ede517cde89"
+  }
+}

@@ -1,6 +1,6 @@
 # State of the Lonely Runner project
 
-*Draft, 24 December 2026, through Wave 76E. There are 1246 claim cards in `native/claims.jsonl`, 866 objects/counterexamples in `native/objects.yaml` and 235 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
+*Draft, 24 December 2026, through Wave 77E. There are 1271 claim cards in `native/claims.jsonl`, 884 objects/counterexamples in `native/objects.yaml` and 240 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
 
 **Bottom line.** The Lonely Runner Conjecture (LRC) is open and nothing here proves it. The strongest universal result is machine-checked: clearance $`>0.5275/k`$ for every speed set. No result has been reviewed by a human mathematician. AI systems produced the arguments, the audits and this summary. The cards are authoritative where this summary paraphrases.
 
@@ -20,20 +20,20 @@ LRC says $`L(V)\ge1/(k+1)`$, with equality at $`V=\{1,\dots,k\}`$. The trivial b
 |---|---|---:|
 | `LEAN_VERIFIED` | Lean 4 proof, no `sorry`, three standard axioms. Build evidence differs, see Section 8. | 10 |
 | `DOUBLE_AUDITED` | Promoted after a second AI review (definition below). **Not** human review. | 319 |
-| `AUDITED` | AI cross-audit, not promoted further. | 673 |
+| `AUDITED` | AI cross-audit, not promoted further. | 697 |
 | `LITERATURE` | Published peer-reviewed external theorem (`INPUT_SZEMEREDI`, `INPUT_FIVE_SPEEDS`). Proof not checked here. | 2 |
-| `PROVED_UNAUDITED` | Written proof, no cross-audit. | 15 |
-| `DRAFT_MAIN_REPO` | Older prose draft, never audited in this system. | 20 |
+| `PROVED_UNAUDITED` | Written proof, no cross-audit. | 14 |
+| `DRAFT_MAIN_REPO` | Older prose draft, never audited in this system. | 19 |
 | `DRAFT_REPLAYED` | Finite computations rerun, argument not audited. | 1 |
 
-The other cards are 116 cards marked `OPEN` and 90 falsified claims.
+The other cards are 119 cards marked `OPEN` and 90 falsified claims.
 
 **What `DOUBLE_AUDITED` records.** A card's audit record promoted it after a second AI review. In the companion bundles checked for this definition (Waves 53B, 55A, 55G, 59C, 59D, 59H, 61F), two AI reviewer runs accepted the result, usually from two different models, with amendments recorded there. Waves 59H and 61F say the original second-review text was not preserved. Two limits apply.
 
 - The tier is not a count of reviewers. Many Wave 61–64 results accepted by two cross-provider reviewers are recorded as `AUDITED` (for example `THM_W60C_EFFECTIVE_MARGIN` and `THM_W64A_UNRESTRICTED`).
 - On older cards the record is often not on the card: 241 of the 319 `source` fields do not mention an audit. Those histories were not re-verified for this document.
 
-**A tier is local.** Following `depends_on` transitively over all 1246 cards, **17 of 319** `DOUBLE_AUDITED` and **31 of 673** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=956`, `conditional=84`, `conditional_audited=48`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
+**A tier is local.** Following `depends_on` transitively over all 1271 cards, **17 of 319** `DOUBLE_AUDITED` and **23 of 697** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=988`, `conditional=74`, `conditional_audited=40`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
 
 **Calibration is limited.** The Wave 52 blind benchmark reports 6/6 planted errors found and 0/6 false alarms on 12 manuscripts (OpenAI and Anthropic language models). The missed-error rate on new proofs is unknown.
 
@@ -270,6 +270,16 @@ The eight new AI-audited theorems and two AI-audited barriers have unconditional
 - [76D](native/blueprints/wave76d.md) forces the unique multiple of 25 in a failing ten-speed corner to be divisible by 15,125. No eight other speeds can agree up to sign modulo 125. `OPEN_W76D_DEEP_ORBITS` asks whether all nine remaining powers of eleven can be excluded.
 - [76E](native/blueprints/wave76e.md) shows that either unrestricted outsider bound in `OPEN_W74E_COMPACT_LOADS` is equivalent to asymptotic clearance for the designated grid majority with arbitrary complement. A three-gate example preserves the separate rescaled laws and pair moments but violates joint dilation on a gate void and a fringe hit.
 
+### Wave 77A–77E
+
+All 21 new AI-audited results have unconditional dependencies in the graph. Three new questions remain open. The grid proof `THM_W77E_GRID` is unaudited and `THM_GRID_INPUT` remains a draft.
+
+- [77A](native/blueprints/wave77a.md) replaces the twelve-speed premise for the dilation and finite atlas conclusions with a ten-speed estimate of $`4/69`$. The block scores alone admit positive-miss examples. `OPEN_W77A_HIGHER_INTERACTIONS` asks how actual gate coverage restricts them.
+- [77B](native/blueprints/wave77b.md) gives the conditional fiber law for separated blocks. For aligned three-term progressions every conditional single and pair moment tends to its Poisson value while the clearance deficit tends to $`p_G(2/N^2)(1-4/N)>0`$ for $`N`$ at least six.
+- [77C](native/blueprints/wave77c.md) bounds exceptional sizes for strict clearance uniformly across prime valuation bands. `OPEN_W77C_SUBLATTICE` retains the unrestricted majority question.
+- [77D](native/blueprints/wave77d.md) proves that independent charts of finite total mass cover only if one covers alone. `OPEN_W77D_COUNT_JOIN` asks whether coupling a dilation-invariant remainder count to chart miss forces cost above $`16049/10000`$.
+- [77E](native/blueprints/wave77e.md) clears `THM_STRUCT_DUAL_FREIMAN`, `BARRIER_LOW_DET_NOT_ADDITIVE` and `THM_DENSE_GRAPH_INPUT`. For actual runner sets, small pair energy gives an all-size improvement past $`3/4`$ via Palm and an asymptotic implication at $`94/125`$.
+
 ## 8. All ten Lean-verified claims
 
 "Static scan" means no `sorry`, `admit`, `axiom`, `native_decide` or `unsafe` outside the statement file, with a `CheckAxioms.lean`. Gain55 has its own CI workflow. The other nine cards span eight packages that passed a local build, axiom check and Nanoda replay on 22 December 2026. Of those nine, only `THM_COPRIME_3Q` was compared line by line with its card text.
@@ -323,7 +333,7 @@ None of the ten depends on another card.
 
 **Actions.**
 
-1. Audit the main blockers: `THM_STRUCT_DUAL_FREIMAN`, `THM_GRID_INPUT`, `INPUT_TWELVE_SPEEDS`, `THM_DENSE_GRAPH_INPUT`.
+1. Audit the draft `THM_GRID_INPUT` and the unaudited `INPUT_TWELVE_SPEEDS` for older proofs that still cite it.
 2. **Done.** Confirmed that the eight packages covering nine cards passed CI at `4a06bdb1` (Section 8).
 3. Send Theorem A, Result B and Result E to a human number theorist.
 4. Search the cubature and probability literature for the `unknown` cards, and compare the first-arrival cards with the works named in Section 9.

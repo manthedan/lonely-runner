@@ -1,0 +1,86 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W78C_REGIME_CLASSIFICATION",
+      "kind": "proto_definition",
+      "symbol": "Test I, Test II, Branch IIa, IIb-1, IIb-2",
+      "definition": "Two-normalization classification of primitive large-k General LRC counterexample sequences V_k (|V_k|=k->infinity) via cardinality adelic atlas extraction (THM_ADELIC_ATLAS): Test I tests L(V_k)<=c/k for fixed rational 211/400<c<=94/125 at N_k=ceil(k/c) (giving p_{N_k}(V_k)<2c/N_k->0); Test II tests weak failure L(V_k)<=1/(k+1) at N_k=k+1 (distinguishing strict failure L(V_k)<1/(k+1)), split into Branch IIa (some chart U_{1,k} has p_{N_k}(U_{1,k})->0), Branch IIb-1 (no covering chart, sum sigma_i=0, w=1), and Branch IIb-2 (no covering chart, 0<sum sigma_i<=1/2, w>=r>=1/2).",
+      "invariants": [
+        "Exact rational sufficient-range ladder (not exact ceilings): 0 < 1/2 < 51/100 < 211/400 < 2/3 < 3/4 < 94/125 < 15061/20000 < 3873307/5045040 < 159/200 < 1601/2000 < 809/1000 < 1.",
+        "In Test I, Branch IIb is empty: sigma_1 in [51/100, c], complement mass <= 121/500 < 1/4, r <= 121/500 < 1/2, liminf |U_{1,k}|/k >= 255/376 > 2/3, limsup |V_k minus U_{1,k}|/k <= 121/376 < 1/3.",
+        "In Branch IIb, P>0 and P(1-2r)_+<=0 force r>=1/2, w>=1/2, and sum sigma_i<=1/2, excluding any finite grid majority >= (1/2+kappa)N_k; in IIb-1, limsup Q_{N_k}>1/8 (>=1/3 non-strict if translated-sparse)."
+      ],
+      "status": "audited",
+      "source": "Wave 78C blueprint.md Steps 9–10."
+    },
+    {
+      "id": "OBJ_W78C_GAP_KERNEL",
+      "kind": "proto_definition",
+      "symbol": "K_gap(k,r,x,lambda_0), K_Lip(r,s,N,eta)",
+      "definition": "Unified single-gap amplification factors for V=S disjoint union F (|S|=r, F nonempty, |F|=s=k-r>=1, N=k+1): K_gap(k,r,x,lambda_0) = 2rs(k+1)(1-lambda_0) / ((x(k+1)-r)(2r-k+1)^2 lambda_0) multiplying Gamma_1(F)/s <= Theta(s) = k^{o(1)}; and elementary Lipschitz gap factor K_Lip(r,s,N,eta) = 4rs(N+2)/(eta N(N-2s)) for N>=4, 1<=r<=N, 1<=s<N/2.",
+      "invariants": [
+        "At x=r/N' with integer N'<=(1-gamma)(k+1) and r>=(1/2+delta)(k+1), K_gap(k,r,r/N',lambda_0) < (1-gamma)(1-2delta)(1-lambda_0)/(4 gamma delta^2 lambda_0) (s is already inside K_gap).",
+        "At u=r/(k+1) in [1/2+delta,1), 2u(1-u)/(2u-1)^2 = (1-(2u-1)^2)/(2(2u-1)^2) is strictly decreasing in u.",
+        "Family (b) has untrimmed limiting width ratio (1/4)/(11/400) = 100/11 > 9 and fixed-margin ratio (1/4-delta-delta')/(11/400-delta-delta''); Family (c) covers [1/2+delta,1); K_Lip scales as Theta(N) for linear blocks with eta bounded below and N-2s=Theta(N).",
+        "Both simplified bounds assume r/(k+1)>=1/2+delta. When x(k+1)-r>=gamma_0(k+1) the bound is (1-4delta^2)(1-lambda_0)/(8 gamma_0 delta^2 lambda_0). For family (c) with E empty the coefficient is (1-gamma)(1-2delta)(1-eta)/(4 gamma delta^2 eta)."
+      ],
+      "status": "audited",
+      "source": "Wave 78C blueprint.md Steps 1–4."
+    },
+    {
+      "id": "OBJ_W78C_VALUATION_THRESHOLDS",
+      "kind": "proto_definition",
+      "symbol": "Delta(c), m_2^*(f_1)",
+      "definition": "For an almost-covering chart U_k of limiting raw mass >= 51/100 inside V_k (|V_k|=k<=cN_k), define Delta(c) = 51/100 - c/2 (forced mass of U_k escaping each p-adic top band) and m_2^*(f_1) = max{m in Z : integral_{nu_2(y)>=m} f_1(y) dy > c/2} for the weak horizontal profile f_1 in [0,1] on R_{>0} x A_f.",
+      "invariants": [
+        "Delta(c) >= 67/500 = 0.134 for c<=94/125 (>= 67/376 of k, requiring k>=4 for L<=c/k => L<1/(k+1)), Delta(3/4) = 27/200 = 0.135 (>= 9/50 of k), and Delta(1) = 1/100.",
+        "m_2^*(f_1) is finite by integrability of f_1 (integral f_1 in [51/100, c]) and measure zero of {y_2=0} on R_{>0} x A_f; Haar({y_f in K : nu_2(y_f)>=m}) = 2^{-m} for m>=0.",
+        "Compact clopen truncations force eventually R_2 >= nu_2(G_k) + m_2^*(f_1) + 4 for k>=2056 (+3 for k>=16) and eventually R_3 >= nu_3(G_k) + m + 1 for any fixed m in Z with integral_{nu_3=m} f_1 > c/2."
+      ],
+      "status": "audited",
+      "source": "Wave 78C blueprint.md Steps 7–8."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W78C_SMALL_INDEX_KILL",
+      "kind": "finite_family",
+      "definition": "For any g>=1, 0<rho<1/2, c>=rho (or c > c_G eps_G/(2(K+1)) in THM_W76C_DIVISION Step 4 with G=g), and N>=4, take A=g[1,floor(cN)]. Wave 78C blueprint.md Step 12.",
+      "properties": [
+        "Every time t with gt=(a+x/N)/j in W_rho (2<=j<=floor(rho N), gcd(a,j)=1, 0<x<rho) hits v=gj in A with ||vt||=x/N<rho/N<1/N.",
+        "In THM_W76C_DIVISION Step 4 (2Q<=j<=floor(c_G eps_G N/(2(K+1)))), v=Gj in A hits with ||vt||=x/N<=2 eps_G/N<1/(2N)<1/N.",
+        "Blocks dropping the lower cutoff c>0 in THM_W76C_MULTIGRID via W_rho-returns alone."
+      ]
+    },
+    {
+      "id": "EX_W78C_COPRIME_PLUS_AP",
+      "kind": "family",
+      "definition": "V = S disjoint union F with S pairwise coprime of size r near 0.6(k+1) and F = M[1, s] (s = k-r near 0.4(k+1)) with M > C(delta,delta') Theta(s) max(S). Wave 78C blueprint.md Step 2.",
+      "properties": [
+        "B_T(V) in THM_COPRIME_3Q normalization (D^2 |V|^2 exact_B_T(V, T/D)) is bounded away from zero independently of M due to internal ratios in F, blocking the low-energy trigger of THM_COPRIME_3Q once B_T(V)>eps.",
+        "r > 211(k+1)/400, blocking THM_W27A_SUBPOLY_SINGLE_GAP.",
+        "Cleared strictly (L(V)>1/(k+1)) by THM_W78C_GAP_AMPLIFIER(b)."
+      ]
+    },
+    {
+      "id": "EX_W78C_MULTIGRID_PLUS_GAP",
+      "kind": "family",
+      "definition": "V = A_0 disjoint union B_0 disjoint union E disjoint union F with |A_0|=floor(0.08N), |B_0|=floor(0.72N) in [M,2M] (M>=CN' max g_i, N'=floor(0.9N)), A_0 on J grids g_i[cN',CN'], and nonempty F arbitrary of size N-1-|A_0|-|B_0|-|E| with min(F) > 180((1-eta)/eta) Theta(s) max(S) for E empty. For 0<|E|<=(eta/4)N' require min(F)>180(2-eta)/eta Theta(s) max(S), S=A_0 union B_0 union E. Wave 78C blueprint.md Step 3.",
+      "properties": [
+        "At N=k+1, |B_0|/N' = 4/5 + O(1/N'); satisfies <= 809/1000 = theta(2) for all N>=100 (fails at N=25 where N'=22, |B_0|=18, 18/22 = 9/11 > 809/1000).",
+        "The displayed slow block exceeds both 211N/400 and 3N/4. The size of A_0 alone does not decide whether W76E applies.",
+        "Cleared strictly (L(V)>1/N) by THM_W78C_GAP_AMPLIFIER(c) for sufficiently large N."
+      ]
+    },
+    {
+      "id": "EX_W78C_HIGH_TAIL_NEAR_EXTREMAL",
+      "kind": "family",
+      "definition": "Sequence V_n of n-1 distinct positive integers retaining n-o(n) points of g_n'[1,n] (e.g. n-1-floor(n/loglog n)) with every outsider v in V_n minus g_n'[1,n] satisfying max(a_v,b_v)>n^8 where v/g_n'=a_v/b_v reduced. Wave 78C blueprint.md Step 6.",
+      "properties": [
+        "With floor(n/loglog n) outsiders the displayed example exceeds the THM_REPLACEMENT_RIGIDITY budget n/(101(1+log_2 n)).",
+        "Unbounded height outside THM_W62E_TRANSFER's [1,(2+1/256)n] box.",
+        "Has Lambda_{g_n'}(T_n) <= 2 log^2(2n)/n^2 -> 0, forcing L(V_n)>=1/n eventually by THM_W78C_NEAR_EXTREMAL_HIGH_TAIL."
+      ]
+    }
+  ]
+}

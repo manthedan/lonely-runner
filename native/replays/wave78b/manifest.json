@@ -1,0 +1,61 @@
+{
+  "wave_id": "wave78b",
+  "base_commit": "698714ade0daa951ee3897c5877719fecf50e6fe",
+  "claim_ids": [
+    "LEM_W78B_UNIFORM_PLANAR_SIEVE",
+    "LEM_W78B_ORDINARY_SPECTRUM",
+    "BARRIER_W78B_WEIGHTED_POISSON",
+    "OPEN_W78B_GRID_CLOSURES",
+    "THM_W78B_POLY_HEIGHT_DICHOTOMY",
+    "BARRIER_W78B_SUPERCRITICAL_KEFF",
+    "OPEN_W78B_POLY_SUPERCRITICAL_COVER"
+  ],
+  "object_ids": [
+    "OBJ_W78B_UNIFORM_SIEVE_SUP",
+    "OBJ_W78B_DIVISOR_DEFICIT",
+    "EX_W78B_RANK2_SUPERCRITICAL",
+    "EX_W78B_WEIGHTED_POISSON"
+  ],
+  "audits": {
+    "LEM_W78B_UNIFORM_PLANAR_SIEVE": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-78b-sol-v2",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "BARRIER_W78B_WEIGHTED_POISSON": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-78b-sol-v2",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "THM_W78B_POLY_HEIGHT_DICHOTOMY": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-78b-sol-v2",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    },
+    "BARRIER_W78B_SUPERCRITICAL_KEFF": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "codex/gpt-6.2-sol-xhigh",
+      "audit_id": "audit-78b-sol-v2",
+      "verdict": "MINOR_REVISION",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "5ce7823f7d075b6c5482ba6406d0b7e17881be928c03197a2509fc3ad07b268a",
+    "delta_claims.jsonl": "5f7c4bce87a9f5b2de96fe5a9802c65d4c8f5d93eb4bc84f5c74e44a691f8b28",
+    "delta_objects.yaml": "8df9b2f3183c5b2cbb163f6ae365d2ce54d69d216dc3e950be0889808683cde7",
+    "summary.md": "2c762edb48e9b0d576aa2383eaa8ce55f983a02c15f376e53fe01988669a7205",
+    "verify.py": "f84d17b5ecb04212a361d2abb4e1688e083ebbdfaec04cf5c7ceebe1326bd76c",
+    "manifest.sha256": "55ceaee045bfb64807587e6ecff0132926b4ef212d46b56554c101d47d443ed4"
+  }
+}

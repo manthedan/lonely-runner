@@ -1,0 +1,70 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_W78A_BOOLEAN_CORE",
+      "kind": "proto_definition",
+      "symbol": "Y_v, f_1, p_S",
+      "definition": "For a chart (f, pi) with finite raw mass sigma and conditionally independent primitive lines given (B, F, z), set Y_v = 1 - H_{A_v}(X_v, J_v, R_v z) in [0, 1]. For an independent-bit mask f: A_+ -> [0, 1], its Boolean core is f_1 = 1_{f = 1}. Given a measurable subset S of lines (or gate positions) with complement B, write p_S = Pr(S misses) and 2 sigma_B for the mean hit sum on B. The partition is fixed given (B,F,z). Y_v denotes line hit probability, distinct from vertical coordinate y_v. With q the conditional S-miss probability and Y the complementary hit sum, miss >= E[q exp(Y log(delta)/(1-delta))]. Apply Jensen under density q/p_S using E[qY] <= 2 sigma_B.",
+      "invariants": [
+        "E[sum_v Y_v] <= 2 sigma < infty forces only finitely many lines with Y_v >= 1/2 a.s.",
+        "Zero miss under conditional line independence forces max_v Y_v = 1 (attained) a.s.",
+        "If Y_v <= 1 - delta on B, then miss >= p_S * delta^(2 sigma_B / ((1 - delta) p_S)) whenever p_S > 0."
+      ],
+      "status": "audited",
+      "source": "Wave 78A blueprint.md Steps 1-4."
+    },
+    {
+      "id": "OBJ_W78A_MARGINAL_REPAIR",
+      "kind": "proto_definition",
+      "symbol": "f_{C,eps}, E, U_P",
+      "definition": "For integer B >= 1 and eps in (0, 1/10], set C = ceil(9B/(2 eps)), alpha = (1 + eps/2)/(2C), and enumerate Q_{>0} = {q_n}. Pick P_n with phi(Q_{P_n})/Q_{P_n} < eps / 2^(n+1) where Q_P = prod_{p <= P} p and U_P = {I in K : (I, Q_P) = 1}. Put E = union_n ((0, q_n] x q_n U_{P_n}) and f_{C,eps} = alpha * 1_{(0, C] x K} + (1 - alpha) * 1_E on A_+.",
+      "invariants": [
+        "Adelic modulus |q_n|_infty |q_n|_f = 1 gives Vol_{A_+}(E) < eps/2 and raw mass sigma < 1/2 + 3 eps / 4.",
+        "For every rational rho > 0, M(F_{rho,1}) is infinite. Each dyadic interval (2^(j-1),2^j] contributes at least (1-alpha)/4 from weight 2^(-j-1) at v_2=j and other repair-cutoff valuations zero.",
+        "For coprime c, g <= B and J in K, M_J = Delta * d_J divides c, giving Farey period <= B."
+      ],
+      "status": "audited",
+      "source": "Wave 78A blueprint.md Steps 5-8."
+    },
+    {
+      "id": "OBJ_W78A_HALF_EXTENSION",
+      "kind": "proto_definition",
+      "symbol": "R_c",
+      "definition": "For c in [1/2, 1), define R_c = {B = [[X, Z], [y_1, y_2]] in SL_2(R) : X, Z in (c, 1), y_1 < 0 < y_2}.",
+      "invariants": [
+        "R_c embeds injectively into SL_2(R)/SL_2(Z) for all c in [1/2, 1) and is disjoint from -R_c.",
+        "Under Haar measure dX dZ dy_1 / (zeta(2) X), mu(R_c) = (ln(1/c))^2 / zeta(2) = 6 (ln(1/c))^2 / pi^2.",
+        "Every rational column (a, b) != (0, 0) hitting (0, c] x [-1, 1] x K on R_c x SL_2(K) is impossible."
+      ],
+      "status": "audited",
+      "source": "Wave 78A blueprint.md Steps 9-11."
+    },
+    {
+      "id": "OBJ_W78A_ROUGH_FOURIER",
+      "kind": "proto_definition",
+      "symbol": "w_0, c_rough, lambda_M(m)",
+      "definition": "On [1/14, 1] put w_0(d) = w_{0, floor(14d)} with (w_{0,1..13}) = (1, 1/2, 1/6, 1/6, 0, 2/15, 0, 0, 0, 31/420, 0, 0, 0), R_0 = int_{1/14}^1 w_0(d) floor(1/d) dd = 263399/280280, W_0(x) = sum_{m >= 1} w_0(x/m)/m, and c_rough = R_0 / sup W_0 = 790197/905884. For finite conductor M and m >= 1, set g_m = gcd(m, M), M_0 = M/g_m, and lambda_M(m) = sum_{r=1}^{M-1} |E_{U in (Z/MZ)^x}[e(rmU/M)]|.",
+      "invariants": [
+        "sup_{x > 0} W_0(x) = 32353/30030 attained at floor(14x) = 13.",
+        "lambda_M(m) = g_m * 2^(omega(M/g_m)) - 1 by Holder's Ramanujan-sum identity.",
+        "max_{d | M} (d * 2^(omega(M/d)) - 1) = M - 1 for every M >= 1."
+      ],
+      "status": "audited",
+      "source": "Wave 78A blueprint.md Steps 12-16."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_W78A_MARGINAL_REPAIR",
+      "kind": "family",
+      "definition": "The Borel mask f_{C,eps} = alpha * 1_{(0, C] x K} + (1 - alpha) * 1_E on A_+ = (0, infty) x A_f from OBJ_W78A_MARGINAL_REPAIR. The countable set E is analytic in the proof. verify.py checks numerical ingredients and Farey baseline at B=3, eps=1/10.",
+      "properties": [
+        "Raw mass sigma(f_{C,eps}) < 1/2 + 3 eps / 4 < 1/2 + eps (approaching 1/2 as eps -> 0).",
+        "Satisfies THM_RATIONAL_DILATIONS Step 1 lower bound c_* = 3873307/5045040 at every rho in Q_{>0} simultaneously, THM_ADELIC_TANGENT Step 1 for all A, eta > 0 and b >= 1, and THM_ADELIC_FAREY Step 1 for all coprime c, g <= B, all s > 0, and all a > g.",
+        "Under independent-bit marking, THM_W78A_BOOLEAN_CORE forces miss(f_{C,eps}) >= (1 - eps) * (49/50)^(50 (1 + eps/2)/(1 - eps)) > 1/4 for all B >= 1 and eps in (0, 1/10]. No zero miss or speed-list realizability is claimed.",
+        "For every rational rho > 0, M(F_{rho,1}) is infinite. Each dyadic interval (2^(j-1),2^j] contributes at least (1-alpha)/4 from weight 2^(-j-1) at v_2=j and other repair-cutoff valuations zero.",
+        "AUDITED as the witness of BARRIER_W78A_MARGINAL_REPAIR."
+      ]
+    }
+  ]
+}

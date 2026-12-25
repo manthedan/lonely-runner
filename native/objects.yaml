@@ -6918,6 +6918,126 @@
       ],
       "status": "audited",
       "source": "Wave 77D blueprint.md Steps 9–12."
+    },
+    {
+      "id": "OBJ_W78A_BOOLEAN_CORE",
+      "kind": "proto_definition",
+      "symbol": "Y_v, f_1, p_S",
+      "definition": "For a chart (f, pi) with finite raw mass sigma and conditionally independent primitive lines given (B, F, z), set Y_v = 1 - H_{A_v}(X_v, J_v, R_v z) in [0, 1]. For an independent-bit mask f: A_+ -> [0, 1], its Boolean core is f_1 = 1_{f = 1}. Given a measurable subset S of lines (or gate positions) with complement B, write p_S = Pr(S misses) and 2 sigma_B for the mean hit sum on B. The partition is fixed given (B,F,z). Y_v denotes line hit probability, distinct from vertical coordinate y_v. With q the conditional S-miss probability and Y the complementary hit sum, miss >= E[q exp(Y log(delta)/(1-delta))]. Apply Jensen under density q/p_S using E[qY] <= 2 sigma_B.",
+      "invariants": [
+        "E[sum_v Y_v] <= 2 sigma < infty forces only finitely many lines with Y_v >= 1/2 a.s.",
+        "Zero miss under conditional line independence forces max_v Y_v = 1 (attained) a.s.",
+        "If Y_v <= 1 - delta on B, then miss >= p_S * delta^(2 sigma_B / ((1 - delta) p_S)) whenever p_S > 0."
+      ],
+      "status": "audited",
+      "source": "Wave 78A blueprint.md Steps 1-4."
+    },
+    {
+      "id": "OBJ_W78A_MARGINAL_REPAIR",
+      "kind": "proto_definition",
+      "symbol": "f_{C,eps}, E, U_P",
+      "definition": "For integer B >= 1 and eps in (0, 1/10], set C = ceil(9B/(2 eps)), alpha = (1 + eps/2)/(2C), and enumerate Q_{>0} = {q_n}. Pick P_n with phi(Q_{P_n})/Q_{P_n} < eps / 2^(n+1) where Q_P = prod_{p <= P} p and U_P = {I in K : (I, Q_P) = 1}. Put E = union_n ((0, q_n] x q_n U_{P_n}) and f_{C,eps} = alpha * 1_{(0, C] x K} + (1 - alpha) * 1_E on A_+.",
+      "invariants": [
+        "Adelic modulus |q_n|_infty |q_n|_f = 1 gives Vol_{A_+}(E) < eps/2 and raw mass sigma < 1/2 + 3 eps / 4.",
+        "For every rational rho > 0, M(F_{rho,1}) is infinite. Each dyadic interval (2^(j-1),2^j] contributes at least (1-alpha)/4 from weight 2^(-j-1) at v_2=j and other repair-cutoff valuations zero.",
+        "For coprime c, g <= B and J in K, M_J = Delta * d_J divides c, giving Farey period <= B."
+      ],
+      "status": "audited",
+      "source": "Wave 78A blueprint.md Steps 5-8."
+    },
+    {
+      "id": "OBJ_W78A_HALF_EXTENSION",
+      "kind": "proto_definition",
+      "symbol": "R_c",
+      "definition": "For c in [1/2, 1), define R_c = {B = [[X, Z], [y_1, y_2]] in SL_2(R) : X, Z in (c, 1), y_1 < 0 < y_2}.",
+      "invariants": [
+        "R_c embeds injectively into SL_2(R)/SL_2(Z) for all c in [1/2, 1) and is disjoint from -R_c.",
+        "Under Haar measure dX dZ dy_1 / (zeta(2) X), mu(R_c) = (ln(1/c))^2 / zeta(2) = 6 (ln(1/c))^2 / pi^2.",
+        "Every rational column (a, b) != (0, 0) hitting (0, c] x [-1, 1] x K on R_c x SL_2(K) is impossible."
+      ],
+      "status": "audited",
+      "source": "Wave 78A blueprint.md Steps 9-11."
+    },
+    {
+      "id": "OBJ_W78A_ROUGH_FOURIER",
+      "kind": "proto_definition",
+      "symbol": "w_0, c_rough, lambda_M(m)",
+      "definition": "On [1/14, 1] put w_0(d) = w_{0, floor(14d)} with (w_{0,1..13}) = (1, 1/2, 1/6, 1/6, 0, 2/15, 0, 0, 0, 31/420, 0, 0, 0), R_0 = int_{1/14}^1 w_0(d) floor(1/d) dd = 263399/280280, W_0(x) = sum_{m >= 1} w_0(x/m)/m, and c_rough = R_0 / sup W_0 = 790197/905884. For finite conductor M and m >= 1, set g_m = gcd(m, M), M_0 = M/g_m, and lambda_M(m) = sum_{r=1}^{M-1} |E_{U in (Z/MZ)^x}[e(rmU/M)]|.",
+      "invariants": [
+        "sup_{x > 0} W_0(x) = 32353/30030 attained at floor(14x) = 13.",
+        "lambda_M(m) = g_m * 2^(omega(M/g_m)) - 1 by Holder's Ramanujan-sum identity.",
+        "max_{d | M} (d * 2^(omega(M/d)) - 1) = M - 1 for every M >= 1."
+      ],
+      "status": "audited",
+      "source": "Wave 78A blueprint.md Steps 12-16."
+    },
+    {
+      "id": "OBJ_W78B_UNIFORM_SIEVE_SUP",
+      "kind": "proto_definition",
+      "symbol": "M(P_max, delta)",
+      "definition": "Prime-modulus uniform sieve supremum: for ceiling P_max >= 2 and short-band width 0 < delta <= 1/100, M(P_max, delta) = sup_{P in [2,P_max], T in GL_2(R), sum_p ||f_p||_2^2 = 1} S_{P,T}(f) / (P + V/P), where V = |det T|^{-1}, f_p are mean-zero functions on D_{p,2} = P^1(F_p) for primes p in [P,(1+delta)P] (vanishing allowed on subsets, extended by 0 when p | x), and S_{P,T}(f) = sum_{x in Z^2_prim} L(|Tx|) |sum_p f_p(x)|^2 with L(r) = sum_{n>=1} (2*pi*n^2*r^2 - 1) exp(-pi*n^2*r^2).",
+      "invariants": [
+        "Scoped to prime moduli only (does not cover rough composite moduli with prime powers, conductor projections, or shared-divisor errors).",
+        "No ceiling on V is needed: Cauchy-Schwarz and the primitive-point count give S_{P,T}(f)/(P+V/P) <= 2*C_diag*P <= 2*C_diag*P_max uniformly over all T in GL_2(R) with C_diag = 280.",
+        "Closed under the dual rescaling T -> T'/4 = (V/(4*P^2))T (volume 16*V' = 16*P^4/V) and under prime-subset truncation f -> f^{(>=s)}.",
+        "Bounded-modulus base case P in [2, P_0] holds directly with bound 2*C_diag*P_0."
+      ],
+      "status": "audited",
+      "source": "Wave 78B blueprint.md Steps 1-5 (rev. 2)."
+    },
+    {
+      "id": "OBJ_W78B_DIVISOR_DEFICIT",
+      "kind": "proto_definition",
+      "symbol": "alpha_v(V), D_own(V), m_eff(V,N), rho_V(v)",
+      "definition": "For finite nonempty V subset Z_{>0} and scale N > 0: divisor ownership alpha_v(V) = (1/v) sum_{q | v, no w in V with w < v and q | w} phi(q) in (0, 1]; divisor-ownership deficit D_own(V) = |V| - k_eff(V) = sum_{v in V} (1 - alpha_v(V)) >= 0; effective intensity m_eff(V,N) = 2*k_eff(V)/N; maximal proper gcd-ratio rho_V(v) = max_{w in V, w < v} gcd(v,w)/v (0 if v = min V).",
+      "invariants": [
+        "Exact partition identity: sum_{v in V} alpha_v(V) = k_eff(V).",
+        "k_eff is scale-invariant (k_eff(gV) = k_eff(V)), monotone (B subset A => k_eff(B) <= k_eff(A)), and subadditive (k_eff(A U B) <= k_eff(A) + k_eff(B)).",
+        "1 - alpha_v(V) >= rho_V(v), hence #{v in V : exists w < v with v/gcd(v,w) <= R} <= R * D_own(V) for every integer R >= 2.",
+        "|k_eff([1,m]) - (6/pi^2)*m| <= 2 + log m for every integer m >= 1."
+      ],
+      "status": "audited",
+      "source": "Wave 78B blueprint.md Step 11 (rev. 2)."
+    },
+    {
+      "id": "OBJ_W78C_REGIME_CLASSIFICATION",
+      "kind": "proto_definition",
+      "symbol": "Test I, Test II, Branch IIa, IIb-1, IIb-2",
+      "definition": "Two-normalization classification of primitive large-k General LRC counterexample sequences V_k (|V_k|=k->infinity) via cardinality adelic atlas extraction (THM_ADELIC_ATLAS): Test I tests L(V_k)<=c/k for fixed rational 211/400<c<=94/125 at N_k=ceil(k/c) (giving p_{N_k}(V_k)<2c/N_k->0); Test II tests weak failure L(V_k)<=1/(k+1) at N_k=k+1 (distinguishing strict failure L(V_k)<1/(k+1)), split into Branch IIa (some chart U_{1,k} has p_{N_k}(U_{1,k})->0), Branch IIb-1 (no covering chart, sum sigma_i=0, w=1), and Branch IIb-2 (no covering chart, 0<sum sigma_i<=1/2, w>=r>=1/2).",
+      "invariants": [
+        "Exact rational sufficient-range ladder (not exact ceilings): 0 < 1/2 < 51/100 < 211/400 < 2/3 < 3/4 < 94/125 < 15061/20000 < 3873307/5045040 < 159/200 < 1601/2000 < 809/1000 < 1.",
+        "In Test I, Branch IIb is empty: sigma_1 in [51/100, c], complement mass <= 121/500 < 1/4, r <= 121/500 < 1/2, liminf |U_{1,k}|/k >= 255/376 > 2/3, limsup |V_k minus U_{1,k}|/k <= 121/376 < 1/3.",
+        "In Branch IIb, P>0 and P(1-2r)_+<=0 force r>=1/2, w>=1/2, and sum sigma_i<=1/2, excluding any finite grid majority >= (1/2+kappa)N_k; in IIb-1, limsup Q_{N_k}>1/8 (>=1/3 non-strict if translated-sparse)."
+      ],
+      "status": "audited",
+      "source": "Wave 78C blueprint.md Steps 9–10."
+    },
+    {
+      "id": "OBJ_W78C_GAP_KERNEL",
+      "kind": "proto_definition",
+      "symbol": "K_gap(k,r,x,lambda_0), K_Lip(r,s,N,eta)",
+      "definition": "Unified single-gap amplification factors for V=S disjoint union F (|S|=r, F nonempty, |F|=s=k-r>=1, N=k+1): K_gap(k,r,x,lambda_0) = 2rs(k+1)(1-lambda_0) / ((x(k+1)-r)(2r-k+1)^2 lambda_0) multiplying Gamma_1(F)/s <= Theta(s) = k^{o(1)}; and elementary Lipschitz gap factor K_Lip(r,s,N,eta) = 4rs(N+2)/(eta N(N-2s)) for N>=4, 1<=r<=N, 1<=s<N/2.",
+      "invariants": [
+        "At x=r/N' with integer N'<=(1-gamma)(k+1) and r>=(1/2+delta)(k+1), K_gap(k,r,r/N',lambda_0) < (1-gamma)(1-2delta)(1-lambda_0)/(4 gamma delta^2 lambda_0) (s is already inside K_gap).",
+        "At u=r/(k+1) in [1/2+delta,1), 2u(1-u)/(2u-1)^2 = (1-(2u-1)^2)/(2(2u-1)^2) is strictly decreasing in u.",
+        "Family (b) has untrimmed limiting width ratio (1/4)/(11/400) = 100/11 > 9 and fixed-margin ratio (1/4-delta-delta')/(11/400-delta-delta''); Family (c) covers [1/2+delta,1); K_Lip scales as Theta(N) for linear blocks with eta bounded below and N-2s=Theta(N).",
+        "Both simplified bounds assume r/(k+1)>=1/2+delta. When x(k+1)-r>=gamma_0(k+1) the bound is (1-4delta^2)(1-lambda_0)/(8 gamma_0 delta^2 lambda_0). For family (c) with E empty the coefficient is (1-gamma)(1-2delta)(1-eta)/(4 gamma delta^2 eta)."
+      ],
+      "status": "audited",
+      "source": "Wave 78C blueprint.md Steps 1–4."
+    },
+    {
+      "id": "OBJ_W78C_VALUATION_THRESHOLDS",
+      "kind": "proto_definition",
+      "symbol": "Delta(c), m_2^*(f_1)",
+      "definition": "For an almost-covering chart U_k of limiting raw mass >= 51/100 inside V_k (|V_k|=k<=cN_k), define Delta(c) = 51/100 - c/2 (forced mass of U_k escaping each p-adic top band) and m_2^*(f_1) = max{m in Z : integral_{nu_2(y)>=m} f_1(y) dy > c/2} for the weak horizontal profile f_1 in [0,1] on R_{>0} x A_f.",
+      "invariants": [
+        "Delta(c) >= 67/500 = 0.134 for c<=94/125 (>= 67/376 of k, requiring k>=4 for L<=c/k => L<1/(k+1)), Delta(3/4) = 27/200 = 0.135 (>= 9/50 of k), and Delta(1) = 1/100.",
+        "m_2^*(f_1) is finite by integrability of f_1 (integral f_1 in [51/100, c]) and measure zero of {y_2=0} on R_{>0} x A_f; Haar({y_f in K : nu_2(y_f)>=m}) = 2^{-m} for m>=0.",
+        "Compact clopen truncations force eventually R_2 >= nu_2(G_k) + m_2^*(f_1) + 4 for k>=2056 (+3 for k>=16) and eventually R_3 >= nu_3(G_k) + m + 1 for any fixed m in Z with integral_{nu_3=m} f_1 > c/2."
+      ],
+      "status": "audited",
+      "source": "Wave 78C blueprint.md Steps 7–8."
     }
   ],
   "counterexamples": [
@@ -10046,6 +10166,81 @@
         "Every pair has reduced height at most k.",
         "For every fixed C>0 a nonempty intersection with g[1,floor(Ck)] requires g dividing d, d/g<=Ck^2 and every participating index dividing d/g.",
         "Consequently the maximum such intersection is k^o(1)."
+      ]
+    },
+    {
+      "id": "EX_W78A_MARGINAL_REPAIR",
+      "kind": "family",
+      "definition": "The Borel mask f_{C,eps} = alpha * 1_{(0, C] x K} + (1 - alpha) * 1_E on A_+ = (0, infty) x A_f from OBJ_W78A_MARGINAL_REPAIR. The countable set E is analytic in the proof. verify.py checks numerical ingredients and Farey baseline at B=3, eps=1/10.",
+      "properties": [
+        "Raw mass sigma(f_{C,eps}) < 1/2 + 3 eps / 4 < 1/2 + eps (approaching 1/2 as eps -> 0).",
+        "Satisfies THM_RATIONAL_DILATIONS Step 1 lower bound c_* = 3873307/5045040 at every rho in Q_{>0} simultaneously, THM_ADELIC_TANGENT Step 1 for all A, eta > 0 and b >= 1, and THM_ADELIC_FAREY Step 1 for all coprime c, g <= B, all s > 0, and all a > g.",
+        "Under independent-bit marking, THM_W78A_BOOLEAN_CORE forces miss(f_{C,eps}) >= (1 - eps) * (49/50)^(50 (1 + eps/2)/(1 - eps)) > 1/4 for all B >= 1 and eps in (0, 1/10]. No zero miss or speed-list realizability is claimed.",
+        "For every rational rho > 0, M(F_{rho,1}) is infinite. Each dyadic interval (2^(j-1),2^j] contributes at least (1-alpha)/4 from weight 2^(-j-1) at v_2=j and other repair-cutoff valuations zero.",
+        "AUDITED as the witness of BARRIER_W78A_MARGINAL_REPAIR."
+      ]
+    },
+    {
+      "id": "EX_W78B_RANK2_SUPERCRITICAL",
+      "kind": "family",
+      "definition": "For integer m >= 3 and d = 2*(m+1)*m^4, V_m = P_+(1, d; m, m) = {i + d*j : 1 <= i, j <= m}.",
+      "properties": [
+        "Cardinality k = m^2 and polynomial height H(V_m) = m*(d+1) <= 3*k^3.",
+        "Proper rank-2 progression: (i, j) -> i + d*j is injective on [-R*m, R*m]^2 for R = m^3.",
+        "S_ray(m) - H_m/(m+1) <= k_eff(V_m) <= S_ray(m) with S_ray(m) = sum_{r=1}^m (mu(r)/r)*floor(m/r)^2 = m^2/zeta(3) + O(m).",
+        "m_eff(V_m, k+1) -> 2/zeta(3) > 166/100 > 16049/10000 > 1504/1000 and D_own(V_m)/k -> 1 - 1/zeta(3) < 248/1000.",
+        "Large clearance: at t = 1/(2*(m+1)), ||v*t|| >= 1/(2*(m+1)) for all v in V_m, so L(V_m) >= 1/(2*(sqrt(k)+1)) > 1/(k+1) for all m >= 3."
+      ]
+    },
+    {
+      "id": "EX_W78B_WEIGHTED_POISSON",
+      "kind": "family",
+      "definition": "Weighted prime-divisor multiplier with q = r = f = 3, d = U = 1, L = P, tau = 0, nonprincipal character chi = chi_3 mod 3, alpha_p = conj(chi_3(p)) = chi_3(p) for primes p in [P, 2P] \\ {3}, and smooth 0 <= psi <= 1 supported in (1, 2) with psi = 1 on [6/5, 9/5].",
+      "properties": [
+        "Every n in supp(psi(./P)) satisfies P < n < 2P, so the unique prime p in [P, 2P] dividing n is p = n itself.",
+        "Thus c_3(n)*chi_3(n) = 1 for prime n in (P, 2P) \\ {3} and 0 for composite n, forcing lambda_{chi_3}(0) >= (1/2) * #{p prime in [6P/5, 9P/5]} >> P / log P >> sqrt(3).",
+        "At P = 10000, the plateau [12000, 18000] contains exactly 626 primes (none divisible by 3), giving exact lower bound |lambda_{chi_3}(0)| >= 313 > sqrt(3).",
+        "Refutes extending the ordinary Poisson bound |lambda_chi(tau)| <<_* sqrt(f) at U <<_* 1, f > 1 to weighted prime-divisor coefficients alpha_p."
+      ]
+    },
+    {
+      "id": "EX_W78C_SMALL_INDEX_KILL",
+      "kind": "finite_family",
+      "definition": "For any g>=1, 0<rho<1/2, c>=rho (or c > c_G eps_G/(2(K+1)) in THM_W76C_DIVISION Step 4 with G=g), and N>=4, take A=g[1,floor(cN)]. Wave 78C blueprint.md Step 12.",
+      "properties": [
+        "Every time t with gt=(a+x/N)/j in W_rho (2<=j<=floor(rho N), gcd(a,j)=1, 0<x<rho) hits v=gj in A with ||vt||=x/N<rho/N<1/N.",
+        "In THM_W76C_DIVISION Step 4 (2Q<=j<=floor(c_G eps_G N/(2(K+1)))), v=Gj in A hits with ||vt||=x/N<=2 eps_G/N<1/(2N)<1/N.",
+        "Blocks dropping the lower cutoff c>0 in THM_W76C_MULTIGRID via W_rho-returns alone."
+      ]
+    },
+    {
+      "id": "EX_W78C_COPRIME_PLUS_AP",
+      "kind": "family",
+      "definition": "V = S disjoint union F with S pairwise coprime of size r near 0.6(k+1) and F = M[1, s] (s = k-r near 0.4(k+1)) with M > C(delta,delta') Theta(s) max(S). Wave 78C blueprint.md Step 2.",
+      "properties": [
+        "B_T(V) in THM_COPRIME_3Q normalization (D^2 |V|^2 exact_B_T(V, T/D)) is bounded away from zero independently of M due to internal ratios in F, blocking the low-energy trigger of THM_COPRIME_3Q once B_T(V)>eps.",
+        "r > 211(k+1)/400, blocking THM_W27A_SUBPOLY_SINGLE_GAP.",
+        "Cleared strictly (L(V)>1/(k+1)) by THM_W78C_GAP_AMPLIFIER(b)."
+      ]
+    },
+    {
+      "id": "EX_W78C_MULTIGRID_PLUS_GAP",
+      "kind": "family",
+      "definition": "V = A_0 disjoint union B_0 disjoint union E disjoint union F with |A_0|=floor(0.08N), |B_0|=floor(0.72N) in [M,2M] (M>=CN' max g_i, N'=floor(0.9N)), A_0 on J grids g_i[cN',CN'], and nonempty F arbitrary of size N-1-|A_0|-|B_0|-|E| with min(F) > 180((1-eta)/eta) Theta(s) max(S) for E empty. For 0<|E|<=(eta/4)N' require min(F)>180(2-eta)/eta Theta(s) max(S), S=A_0 union B_0 union E. Wave 78C blueprint.md Step 3.",
+      "properties": [
+        "At N=k+1, |B_0|/N' = 4/5 + O(1/N'); satisfies <= 809/1000 = theta(2) for all N>=100 (fails at N=25 where N'=22, |B_0|=18, 18/22 = 9/11 > 809/1000).",
+        "The displayed slow block exceeds both 211N/400 and 3N/4. The size of A_0 alone does not decide whether W76E applies.",
+        "Cleared strictly (L(V)>1/N) by THM_W78C_GAP_AMPLIFIER(c) for sufficiently large N."
+      ]
+    },
+    {
+      "id": "EX_W78C_HIGH_TAIL_NEAR_EXTREMAL",
+      "kind": "family",
+      "definition": "Sequence V_n of n-1 distinct positive integers retaining n-o(n) points of g_n'[1,n] (e.g. n-1-floor(n/loglog n)) with every outsider v in V_n minus g_n'[1,n] satisfying max(a_v,b_v)>n^8 where v/g_n'=a_v/b_v reduced. Wave 78C blueprint.md Step 6.",
+      "properties": [
+        "With floor(n/loglog n) outsiders the displayed example exceeds the THM_REPLACEMENT_RIGIDITY budget n/(101(1+log_2 n)).",
+        "Unbounded height outside THM_W62E_TRANSFER's [1,(2+1/256)n] box.",
+        "Has Lambda_{g_n'}(T_n) <= 2 log^2(2n)/n^2 -> 0, forcing L(V_n)>=1/n eventually by THM_W78C_NEAR_EXTREMAL_HIGH_TAIL."
       ]
     }
   ]

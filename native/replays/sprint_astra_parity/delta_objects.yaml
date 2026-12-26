@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT_TRIANGLES",
+      "kind": "proto_definition",
+      "symbol": "A,B",
+      "status": "audited",
+      "source": "Sprint astra-parity proof, base 453570f1.",
+      "definition": "Within 2n<Q=2h+s≤3n, h the least positive signed inverse of a reduced numerator and s>0, omit rows with s<h−n. For h>n, h−s≤n, 2(h+s)≤H shorten by removing 2(h+s).",
+      "invariants": [
+        "Omitted and shortened triangles are disjoint.",
+        "Neither separation exhibits failure of the n−1 conjecture."
+      ]
+    }
+  ],
+  "counterexamples": []
+}

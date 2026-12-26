@@ -1,0 +1,29 @@
+{
+  "wave_id": "sprint2_four",
+  "base_commit": "453570f11c8d04491c97c481ebae74c5f38c6205",
+  "claim_ids": [
+    "THM_SPRINT2_FOUR_PACK"
+  ],
+  "object_ids": [
+    "OBJ_SPRINT2_FOUR_CENTERS"
+  ],
+  "audits": {
+    "THM_SPRINT2_FOUR_PACK": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "Opus 5.5 (four)",
+      "audit_id": "sprint2_four-THM_SPRINT2_FOUR_PACK",
+      "verdict": "ACCEPT",
+      "revisions_applied": false
+    }
+  },
+  "files": {
+    "blueprint.md": "33e91067b96ffc523e5f0c0a5168c8088448f6cd60a5531aa18a98d1701c277e",
+    "delta_claims.jsonl": "02dd62ebe3245a300ffcc95a330ccc5c1f86d06f055efbe0e15abbc3c50e9572",
+    "delta_objects.yaml": "c2c6b253d7c4d563cb8bde64b5d6f039bfd0f3bcc908bfa6affbbccaa4340559",
+    "reproduce.sh": "1b33d7038a475e3a74897b7026a1c5cc01b8c7c47f1d3ee0d49e21f690c1384b",
+    "results.txt": "537f49dedee4e30ecdca27cd99301478823c5e43c389e192316c06b5c6820548",
+    "verify.py": "df4e8ccd4f9eb9e9ddcee2052f1a1fbfaa4d4d0549f4c54bd5e395dd532ce9dd",
+    "manifest.sha256": "eb37be52bb253ca3b90295139dd7101c35ca4f87bbe04d44ddc661bf706d958a"
+  }
+}

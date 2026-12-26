@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT2_ODD_PROFILE",
+      "kind": "proto_definition",
+      "symbol": "f, g, r",
+      "definition": "Parity conditional densities of missing odd labels through n, vacant even orders d,2d for n<d≤2n and odd speeds above 2n.",
+      "invariants": [
+        "The scaled density is twice the mass per n.",
+        "The tail r is supported on [0,1/4]."
+      ],
+      "status": "audited",
+      "source": "Second sprint, native/blueprints/sprint2_odd.md"
+    }
+  ],
+  "counterexamples": []
+}

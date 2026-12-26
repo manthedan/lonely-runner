@@ -1,0 +1,3 @@
+ordinary rows, direct oracle, terminal rows 133099 1121 44879
+chain controls 31374
+envelope 35/46, product < 13/10, factor 91/92

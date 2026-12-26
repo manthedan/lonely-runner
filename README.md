@@ -26,9 +26,11 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 ## Latest results
 
-[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1375 claims and 967 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
+[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1393 claims and 983 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
 
-The graph includes 784 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=1076`, `conditional=73`, `conditional_audited=39`, `invalid=0`.
+The graph includes 800 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=1092`, `conditional=73`, `conditional_audited=39`, `invalid=0`.
+
+**[External Sprints 1–2](STATE.md#external-sprints-12)** add 16 AI-audited theorems and two falsified packing claims. For $`n-1`$ distinct positive integer speeds through $`\lfloor9n/4\rfloor`$, $`n\ge3`$, [strict clearance](native/blueprints/sprint2_clearance.md) exceeds $`1/n`$ if at least 499 times as many labels are missing in the lower half of $`[1,n]`$ as in the upper half. [Find a rational time](native/replays/sprint2_clearance/find_time.py) by passing the speeds as integer arguments.
 
 **[Wave 80E and Waves 82A–82D](STATE.md#wave-80e-and-waves-82a82d)** add 19 AI-audited results and three open questions. [82A](native/blueprints/wave82a.md) forces mass above 0.5365 for zero-miss charts with $`b=1`$ and height at most 17/5 at every conductor. [82C](native/blueprints/wave82c.md) excludes a single adelic lattice copy in dimensions six and seven at threshold 1.6049.
 

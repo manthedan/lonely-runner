@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT2_DEFICIT",
+      "kind": "proto_definition",
+      "symbol": "h",
+      "definition": "Denominator deficit from 2n or 3n in the corresponding open band.",
+      "invariants": [
+        "Positive integer below n.",
+        "A clear fraction in the band has margin at least h/(3n²)."
+      ],
+      "status": "audited",
+      "source": "Second sprint, native/blueprints/sprint2_clearance.md"
+    }
+  ],
+  "counterexamples": []
+}

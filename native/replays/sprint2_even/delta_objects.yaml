@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT2_VACANT_EVEN",
+      "kind": "proto_definition",
+      "symbol": "G",
+      "definition": "Even h in (n,2n] for which both h and 2h are absent.",
+      "invariants": [
+        "Each order outside G uses a distinct selected even above n.",
+        "G costs odd speeds in the ordinary and first-shift tests."
+      ],
+      "status": "audited",
+      "source": "Second sprint, native/blueprints/sprint2_even.md"
+    }
+  ],
+  "counterexamples": []
+}

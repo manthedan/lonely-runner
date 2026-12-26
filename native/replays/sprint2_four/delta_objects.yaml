@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT2_FOUR_CENTERS",
+      "kind": "proto_definition",
+      "symbol": "Z₀",
+      "definition": "Exterior speeds after removing the class 2 mod 4 through 2n.",
+      "invariants": [
+        "Centers divisible by four survive.",
+        "For fixed odd low hole the constructed trials require different surviving speeds."
+      ],
+      "status": "audited",
+      "source": "Second sprint, native/blueprints/sprint2_four.md"
+    }
+  ],
+  "counterexamples": []
+}

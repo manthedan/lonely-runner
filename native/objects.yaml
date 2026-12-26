@@ -7492,6 +7492,150 @@
       ],
       "status": "audited",
       "source": "Wave 82D blueprint.md Steps 10–15."
+    },
+    {
+      "id": "OBJ_SPRINT2_DEFICIT",
+      "kind": "proto_definition",
+      "symbol": "h",
+      "definition": "Denominator deficit from 2n or 3n in the corresponding open band.",
+      "invariants": [
+        "Positive integer below n.",
+        "A clear fraction in the band has margin at least h/(3n²)."
+      ],
+      "status": "audited",
+      "source": "Second sprint, native/blueprints/sprint2_clearance.md"
+    },
+    {
+      "id": "OBJ_SPRINT2_VACANT_EVEN",
+      "kind": "proto_definition",
+      "symbol": "G",
+      "definition": "Even h in (n,2n] for which both h and 2h are absent.",
+      "invariants": [
+        "Each order outside G uses a distinct selected even above n.",
+        "G costs odd speeds in the ordinary and first-shift tests."
+      ],
+      "status": "audited",
+      "source": "Second sprint, native/blueprints/sprint2_even.md"
+    },
+    {
+      "id": "OBJ_SPRINT2_PAIRED_HIGH_HOLES",
+      "kind": "proto_definition",
+      "symbol": "f, T, U",
+      "definition": "For n total runners and V a set of positive integers, f is the count of n/2<x≤n with x absent and 2x present divided by n. T counts selected speeds above n divided by n. U is the set of q∈[1,n] with q and 2q absent.",
+      "source": "Sprint 2 exterior blueprint Steps 1 and 4.",
+      "status": "audited",
+      "invariants": [
+        "The paired high holes map injectively to selected even speeds above n by doubling.",
+        "Membership in U excludes paired high holes."
+      ]
+    },
+    {
+      "id": "OBJ_SPRINT2_CHAIN_WINDOWS",
+      "kind": "proto_definition",
+      "symbol": "G(X), α, β",
+      "definition": "Within one class of odd prime divisibility, for 1/4≤β≤1/3 and β≤α≤1/2, allow odd roots in [max(0,1−4α+2β),α] and even levels in (0,2β]∪[1−β,3/4], in units of n. G(X) counts the relaxed maximum without adjacent levels on each doubling chain with all even levels through X allowed and the same odd roots, normalized by n times the class probability in the asymptotic limit.",
+      "source": "Sprint 2 exterior blueprint Steps 9–13.",
+      "status": "audited",
+      "invariants": [
+        "Adding a root increases the maximum exactly when the number of allowed even descendants is even for a contiguous initial segment.",
+        "At most one level of a chain lies in (1/2,3/4]."
+      ]
+    },
+    {
+      "id": "OBJ_SPRINT2_FOUR_CENTERS",
+      "kind": "proto_definition",
+      "symbol": "Z₀",
+      "definition": "Exterior speeds after removing the class 2 mod 4 through 2n.",
+      "invariants": [
+        "Centers divisible by four survive.",
+        "For fixed odd low hole the constructed trials require different surviving speeds."
+      ],
+      "status": "audited",
+      "source": "Second sprint, native/blueprints/sprint2_four.md"
+    },
+    {
+      "id": "OBJ_SPRINT2_RESERVED",
+      "kind": "proto_definition",
+      "symbol": "u, m",
+      "definition": "For the ordinary tests reserve every high double 2y with y absent and 15n/16<y≤n. Let u count unreserved speeds above n and m count other omissions.",
+      "invariants": [
+        "Under P1 and |V|<n, u<m.",
+        "A retained omission requires many unreserved trials."
+      ],
+      "status": "audited",
+      "source": "Second sprint, native/blueprints/sprint2_high.md"
+    },
+    {
+      "id": "OBJ_SPRINT2_UNPAIRED_BUDGET",
+      "kind": "proto_definition",
+      "symbol": "Aᵢ, Uᵢ",
+      "definition": "Separate omissions in parity i into low ones through n/2 and upper ones without doubles, leaving paired upper ones out.",
+      "invariants": [
+        "Each excluded upper omission consumes its own exterior double.",
+        "The even count is at most 39/40 of the number of selected exterior odd speeds up to o(n)."
+      ],
+      "status": "audited",
+      "source": "Second sprint, native/blueprints/sprint2_mixed.md"
+    },
+    {
+      "id": "OBJ_SPRINT2_ODD_PROFILE",
+      "kind": "proto_definition",
+      "symbol": "f, g, r",
+      "definition": "Parity conditional densities of missing odd labels through n, vacant even orders d,2d for n<d≤2n and odd speeds above 2n.",
+      "invariants": [
+        "The scaled density is twice the mass per n.",
+        "The tail r is supported on [0,1/4]."
+      ],
+      "status": "audited",
+      "source": "Second sprint, native/blueprints/sprint2_odd.md"
+    },
+    {
+      "id": "OBJ_S2_RPC_ODD_DEGREE",
+      "kind": "proto_definition",
+      "symbol": "d(x), d_i",
+      "definition": "On odd integers x,y <= 2M join coprime pairs, including the loop at 1 counted once. Let d(x) count neighbors and d_i be the nondecreasing rearrangement. Here M=floor((n+2)/4).",
+      "invariants": [
+        "For x odd, d(x) counts v divisible by 4 in (n,2n] and coprime to x, by the odd part of v/4.",
+        "d_i >= i for 1 <= i <= M."
+      ],
+      "status": "audited",
+      "source": "Sprint 2 packing, Steps 2-6. External at 453570f1."
+    },
+    {
+      "id": "OBJ_S2_P2_BLOCK_CAPACITY",
+      "kind": "proto_definition",
+      "symbol": "R(y), J(y), C(t)",
+      "definition": "On a block L<=n<=U<=6L/5, extend each chain at odd root y through floor(U/2). Put R(y)=max(phi(y),ceil(((L-y)phi(y)/y-(2^omega(y)-1))/3)). Put J(y)=ceil(L phi(y)/(8y)-(2*2^omega(y)-1)/3). Give y price R(y) and each even chain label x price min(R(y),max(J(y),phi(x))). Let C(t) be the largest double-free subset size of labels priced at most t.",
+      "invariants": [
+        "The cumulative histogram through t of min(R(y),max(J(y),4^j phi(y))) for 2*4^j y<=floor(U/2), plus R(y) for chains having an even number of even positions, equals C(t).",
+        "For every n in the block, C(t) upper bounds the capacity at threshold t from the two pure P2 families in Step 2."
+      ],
+      "status": "audited",
+      "source": "External Sprint 2 ranges at 453570f1, Steps 2, 3, 5."
+    },
+    {
+      "id": "OBJ_SPRINT_TRIANGLES",
+      "kind": "proto_definition",
+      "symbol": "A,B",
+      "status": "audited",
+      "source": "Sprint astra-parity proof, base 453570f1.",
+      "definition": "Within 2n<Q=2h+s≤3n, h the least positive signed inverse of a reduced numerator and s>0, omit rows with s<h−n. For h>n, h−s≤n, 2(h+s)≤H shorten by removing 2(h+s).",
+      "invariants": [
+        "Omitted and shortened triangles are disjoint.",
+        "Neither separation exhibits failure of the n−1 conjecture."
+      ]
+    },
+    {
+      "id": "OBJ_SPRINT_FOUR_WINDOWS",
+      "kind": "proto_definition",
+      "symbol": "L,2L,J,R",
+      "status": "audited",
+      "source": "Sprint stationary proof, base 453570f1.",
+      "definition": "L=(3/4,1), J=(4/5,6/5), R=(2−1/400,2). Test all reduced a/q for q/n∈L. For q/n∈R divisible by 4 test inverse numerators of odd h∈nJ coprime to q. The four comparison windows are L,2L,J,R.",
+      "invariants": [
+        "In the lower band only q and 2q can block.",
+        "For the specified upper tests only q,h,q−h can block."
+      ]
     }
   ],
   "counterexamples": [
@@ -11020,6 +11164,40 @@
       "properties": [
         "All prime predecessors occur. Neither d nor d₂ is nonincreasing. Both prefix comparisons of Step 10 hold although 2d₂ at C/2 from the right exceeds its prefix average.",
         "The limiting mass is s=3187/10500 with C²D²<4s−1<1/4 and the hit probability exceeds one half, passing the scalar sweep. The local row condition fails at D=2/15, e=4/15."
+      ]
+    },
+    {
+      "id": "EX_SPRINT2_ZERO_W_PLAIN",
+      "kind": "finite_family",
+      "definition": "For n=12m, m≥1, take even speeds in (n/2,n] and odd speeds in (2n/3,2n].",
+      "properties": [
+        "Size 11m, no even exterior speeds, every ordinary test through order 2n blocked. Sprint 2 exterior Step 17."
+      ]
+    },
+    {
+      "id": "EX_SPRINT2_ZERO_W_FIRST",
+      "kind": "finite_family",
+      "definition": "For n=12m, m≥1, take every speed in (n/2,n] and all odd speeds in (n,2n].",
+      "properties": [
+        "Size n, no even exterior speeds, every ordinary test through 2n and first shift through n blocked. Removing n loses O(n) indexed tests among these two families. Sprint 2 exterior Step 17."
+      ]
+    },
+    {
+      "id": "EX_S2_RPC_LOW_ONLY",
+      "kind": "family",
+      "definition": "For n=16k, k>=1, take S equal to all odds through n and all multiples of four in (n/2,n].",
+      "properties": [
+        "The residual P2+S1 packing number restricted to rows meeting low holes equals 2k.",
+        "There are 4k low holes and the unrestricted residual packing has size at least 4k."
+      ]
+    },
+    {
+      "id": "EX_S2_RPC_UNIFORM",
+      "kind": "family",
+      "definition": "For n=4m, m>=2, take every odd low hole and just n as even upper hole. Compare no odd upper holes with all odd upper holes.",
+      "properties": [
+        "Test indices residual for both choices have maximum packing m-1.",
+        "Each separate choice permits a packing of size m."
       ]
     }
   ]

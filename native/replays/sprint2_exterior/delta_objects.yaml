@@ -1,0 +1,46 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT2_PAIRED_HIGH_HOLES",
+      "kind": "proto_definition",
+      "symbol": "f, T, U",
+      "definition": "For n total runners and V a set of positive integers, f is the count of n/2<x≤n with x absent and 2x present divided by n. T counts selected speeds above n divided by n. U is the set of q∈[1,n] with q and 2q absent.",
+      "source": "Sprint 2 exterior blueprint Steps 1 and 4.",
+      "status": "audited",
+      "invariants": [
+        "The paired high holes map injectively to selected even speeds above n by doubling.",
+        "Membership in U excludes paired high holes."
+      ]
+    },
+    {
+      "id": "OBJ_SPRINT2_CHAIN_WINDOWS",
+      "kind": "proto_definition",
+      "symbol": "G(X), α, β",
+      "definition": "Within one class of odd prime divisibility, for 1/4≤β≤1/3 and β≤α≤1/2, allow odd roots in [max(0,1−4α+2β),α] and even levels in (0,2β]∪[1−β,3/4], in units of n. G(X) counts the relaxed maximum without adjacent levels on each doubling chain with all even levels through X allowed and the same odd roots, normalized by n times the class probability in the asymptotic limit.",
+      "source": "Sprint 2 exterior blueprint Steps 9–13.",
+      "status": "audited",
+      "invariants": [
+        "Adding a root increases the maximum exactly when the number of allowed even descendants is even for a contiguous initial segment.",
+        "At most one level of a chain lies in (1/2,3/4]."
+      ]
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_SPRINT2_ZERO_W_PLAIN",
+      "kind": "finite_family",
+      "definition": "For n=12m, m≥1, take even speeds in (n/2,n] and odd speeds in (2n/3,2n].",
+      "properties": [
+        "Size 11m, no even exterior speeds, every ordinary test through order 2n blocked. Sprint 2 exterior Step 17."
+      ]
+    },
+    {
+      "id": "EX_SPRINT2_ZERO_W_FIRST",
+      "kind": "finite_family",
+      "definition": "For n=12m, m≥1, take every speed in (n/2,n] and all odd speeds in (n,2n].",
+      "properties": [
+        "Size n, no even exterior speeds, every ordinary test through 2n and first shift through n blocked. Removing n loses O(n) indexed tests among these two families. Sprint 2 exterior Step 17."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Strict ties (n, a, sets) [(8, 3, 1), (24, 7, 2), (25, 7, 1), (26, 7, 1), (27, 7, 1), (28, 7, 2), (29, 7, 2), (30, 7, 1), (31, 7, 1), (32, 7, 1), (112, 25, 32), (113, 25, 32), (144, 25, 24), (145, 25, 24), (146, 25, 24), (147, 25, 24)]
+Distinct oracle checks for tied packings 305
+Strict pair orders 103996 and five n=4 cases
+Small complete upper intervals checked via exact_L and exact_p_N 480
+Strict blocks passed from 160 through 199999999

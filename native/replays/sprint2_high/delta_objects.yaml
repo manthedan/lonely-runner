@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT2_RESERVED",
+      "kind": "proto_definition",
+      "symbol": "u, m",
+      "definition": "For the ordinary tests reserve every high double 2y with y absent and 15n/16<y≤n. Let u count unreserved speeds above n and m count other omissions.",
+      "invariants": [
+        "Under P1 and |V|<n, u<m.",
+        "A retained omission requires many unreserved trials."
+      ],
+      "status": "audited",
+      "source": "Second sprint, native/blueprints/sprint2_high.md"
+    }
+  ],
+  "counterexamples": []
+}

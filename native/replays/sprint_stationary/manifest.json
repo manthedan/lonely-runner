@@ -1,0 +1,47 @@
+{
+  "wave_id": "sprint_stationary",
+  "base_commit": "453570f11c8d04491c97c481ebae74c5f38c6205",
+  "claim_ids": [
+    "THM_SPRINT_FOUR_INTERVALS",
+    "THM_SPRINT_PERIODIC_MARGIN"
+  ],
+  "object_ids": [
+    "OBJ_SPRINT_FOUR_WINDOWS"
+  ],
+  "audits": {
+    "THM_SPRINT_FOUR_INTERVALS": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "Gemini Helium (elementary)",
+      "audit_id": "sprint_stationary-THM_SPRINT_FOUR_INTERVALS",
+      "verdict": "ACCEPT",
+      "revisions_applied": false
+    },
+    "THM_SPRINT_PERIODIC_MARGIN": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "Astra (period)",
+      "audit_id": "sprint_stationary-THM_SPRINT_PERIODIC_MARGIN",
+      "verdict": "ACCEPT",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "637b59a799dfe64adac1c79b50644f81e8b617a230876c0f58ee637533e1c9eb",
+    "compare.py": "ee19020846fea84b1923c73bbe867d56345837611afffd054dd63422eaf744e4",
+    "compare.txt": "935a31c8dc381e8474b922b3b3e5e9210a1e763b5ccb29df8a7639dbfbec71f2",
+    "delta_claims.jsonl": "2f446d33d311c1457cac0322a0b512ec4b804fa110cce031e03afffdf35403ac",
+    "delta_objects.yaml": "2ba1c26def124bcd651169f02f800fbe5ce7b5687f5b289e2976a9f6e8973eb9",
+    "elementary.md": "3c2919ac58fe01687971e6dd0f4d400ee81cd2e82bcb6758db247c13c9a4aaac",
+    "elementary.py": "a0e02c9cbb23e90eb49058eb308f0dca88f077b355385a25d87a0497db98ee6e",
+    "elementary.txt": "1957e01b77a23fb1ee8dc2ed2b7aa03277b09ef7bf5955195f3a681c952de41f",
+    "periods.md": "5bb84e0ef790c5af12486c650343d0b6137f4d7142cdd6681b2c1fb24e882cfc",
+    "periods.py": "6be396f475d8aaad7eaf9d5993494d4d16f43b462633c59f290e17e418320adf",
+    "periods.txt": "13f9111219b7fddcda2861e53a7ef1028c7e8d354c11472831a34001bf83f6e0",
+    "provenance.md": "c9d509457fa434e8eb1a8789753be932982f2b784444d4180cab781ef91f9429",
+    "reproduce.sh": "ad0f4591fc1ef3833ea982d1bde704f7e7a416c18fc2ba8491a658b13c7fee07",
+    "results.txt": "dc3f6ad477930a3fd514e818ee0b1745c4dcc01823ec972d11d1050ff1bf2f6a",
+    "verify.py": "e3fb69ef0c33531dfce5b622dfc51e7646e0f496b965e757fd0a5729c88a7ac6",
+    "manifest.sha256": "676a1311b1db83db2eb8dc9fffaf93c57e399f7fe4e8169cc22581c1b5ed6f86"
+  }
+}

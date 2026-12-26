@@ -1,0 +1,7 @@
+Oracle controls passed, canonical sets 10
+Finite n=3..36 plain rows 14832 third shifts 5130 two-lift checks 2744
+micro boxes 4 minimum 6020833/1000000
+macro boxes 237 covered 7488 of 7488 minimum 192022711/96000000
+Exact minimal families n=3..40. Omitted and additional row counts [1063, 45]
+Simultaneous examples n 116 prescribed losses up to sign 2 1
+Upper endpoint n=3..25 and sharpness m=5,10,15

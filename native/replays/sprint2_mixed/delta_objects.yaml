@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT2_UNPAIRED_BUDGET",
+      "kind": "proto_definition",
+      "symbol": "Aᵢ, Uᵢ",
+      "definition": "Separate omissions in parity i into low ones through n/2 and upper ones without doubles, leaving paired upper ones out.",
+      "invariants": [
+        "Each excluded upper omission consumes its own exterior double.",
+        "The even count is at most 39/40 of the number of selected exterior odd speeds up to o(n)."
+      ],
+      "status": "audited",
+      "source": "Second sprint, native/blueprints/sprint2_mixed.md"
+    }
+  ],
+  "counterexamples": []
+}

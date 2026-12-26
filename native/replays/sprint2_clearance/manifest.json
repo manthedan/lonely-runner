@@ -1,0 +1,32 @@
+{
+  "wave_id": "sprint2_clearance",
+  "base_commit": "453570f11c8d04491c97c481ebae74c5f38c6205",
+  "claim_ids": [
+    "THM_SPRINT2_STRICT_WINDOW"
+  ],
+  "object_ids": [
+    "OBJ_SPRINT2_DEFICIT"
+  ],
+  "audits": {
+    "THM_SPRINT2_STRICT_WINDOW": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "Gemini Helium (clearance)",
+      "audit_id": "sprint2_clearance-THM_SPRINT2_STRICT_WINDOW",
+      "verdict": "ACCEPT",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "dc86a9fe3c86020fcba56922831c5e51c8b9fb6f0d4ea6166b3a0e07dc0a5381",
+    "delta_claims.jsonl": "0f47e1dfe02a07f621e050aae2b96c672749000ca5841e4c3ee7457911101d51",
+    "delta_objects.yaml": "c6e6cd131e50738986edd8ef34bd5487bb9617364ecdab9d8be09a776d126f22",
+    "find_time.py": "cc7a94dfe8013148aaf9558ba097da385e2b09196132f3e0e6c10fc395397a5c",
+    "intervals.txt": "7f36a96f3adaaf5eab23a4535d127b14a00f9a94395bf62f44b56cbd9f8ed4ba",
+    "reproduce.sh": "36a85d3b29647948d01e4ae00a168223b046af6809053eb9d14aa5bbd7e1b5a1",
+    "results.txt": "d7bbe05de1f1d86402d59b9f6a533922635a369602a3754197bc201a1406622a",
+    "strict.cpp": "7f2048668b5a540537c5a89e46f3fc4012e411c9c92e038ea72373afb08c28c2",
+    "verify.py": "18556989fcc78e1be44517a516fdaadf6a10cbb927acbbe81763ecba24e0df11",
+    "manifest.sha256": "dc85e1a762d63049e39d1fe41df142f87d240b8660ec93c293bb17814cb3e794"
+  }
+}

@@ -1,0 +1,15 @@
+Oracle canonical + 1347 clipped [('council', 234), ('trials', 561)] F_KILL, G2, 239/240 passed
+council n=3.. 72 [('P', 9298), ('R', 569), ('S', 2678)] max even/odd reuse [2, 1] max index multiplicity 1
+n=48 x=21 full council rows {55: [21, 55, 76], 65: [21, 65, 86, 107], 73: [21, 52, 73, 94]}
+trials n=3.. 72 [('A', 9648), ('B', 1147), ('E', 3327), ('T', 15575), ('Y', 1021)] max even/odd reuse [2, 2] max index multiplicity 2
+n=3.. 72 bare S3 pairs 1643 high even charges 1960 reservation trials 21702
+Low odd all/terminal orders 19517 6542 9/4 bare pairs 3688
+Two-window chain formula vs finite path DP 54
+Joint 3,5,7 normalized ratio upper 108514327/114114560 at i 399 final coefficient 7488/7525
+Right-trap necessary conditions n=3.. 36 [(0, 7612), (3, 1440)]
+Euler mean upper 1591/1200 coefficient 1591/1600 chain DP checks 1024
+Size 12 S1 misses (q,a) [] U size 0 exact L 3/32
+Size 16 S1 misses (q,a) [(11, 3), (13, 2)] U size 0 exact L 3/37
+Size 22 S1 misses (q,a) [] U size 7 exact L 4/75
+3m control m=1..20 and two zero-W families n=12m, m=1..6 passed
+Council 808 buckets, i=21..334, max at 127 raw gap floor x10^8 -122536

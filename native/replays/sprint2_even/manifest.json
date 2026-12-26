@@ -1,0 +1,29 @@
+{
+  "wave_id": "sprint2_even",
+  "base_commit": "453570f11c8d04491c97c481ebae74c5f38c6205",
+  "claim_ids": [
+    "THM_SPRINT2_EVEN_HOLES"
+  ],
+  "object_ids": [
+    "OBJ_SPRINT2_VACANT_EVEN"
+  ],
+  "audits": {
+    "THM_SPRINT2_EVEN_HOLES": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "Gemini Helium (even) and Opus 5.5 (even)",
+      "audit_id": "sprint2_even-THM_SPRINT2_EVEN_HOLES",
+      "verdict": "ACCEPT",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "eebc7c2e2b32e3cc9675fd9ec5b9ef6a9904f958b96e5ca160c2a86d4005dacf",
+    "delta_claims.jsonl": "be632aa2fc2a726ef6588ea526ffd6d1b4f5ac49f24cf3bb36d091ab3a49b324",
+    "delta_objects.yaml": "f69299801c4b4d8807387ea6ea235047f1e00a31b89278cdfe7b537f8339a3ac",
+    "reproduce.sh": "5d5832dd4eb6192964d3eb7a610483ed30bb9a93b13c2750dfd4ee6f77497fcf",
+    "results.txt": "34e8c70c5a17895dc0d360b45b6092990a8ceca2944263813c37f6f9533f7812",
+    "verify.py": "18a2311d20e078a0391be65e3a6e31de88afbfed06f3b54cd790f57fba9ab8f6",
+    "manifest.sha256": "84965225371dd7bd3c51d036af58405d2368938f03e821cf35db239e19f91600"
+  }
+}

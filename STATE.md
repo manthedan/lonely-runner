@@ -1,6 +1,6 @@
 # State of the Lonely Runner project
 
-*Draft, 25 December 2026, through Wave 82D. There are 1375 claim cards in `native/claims.jsonl`, 967 objects/counterexamples in `native/objects.yaml` and 261 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
+*Draft, 26 December 2026, through Wave 82D and External Sprints 1–2. There are 1393 claim cards in `native/claims.jsonl`, 983 objects/counterexamples in `native/objects.yaml` and 272 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
 
 **Bottom line.** The Lonely Runner Conjecture (LRC) is open and nothing here proves it. The strongest universal result is machine-checked: clearance $`>0.5275/k`$ for every speed set. No result has been reviewed by a human mathematician. AI systems produced the arguments, the audits and this summary. The cards are authoritative where this summary paraphrases.
 
@@ -20,20 +20,20 @@ LRC says $`L(V)\ge1/(k+1)`$, with equality at $`V=\{1,\dots,k\}`$. The trivial b
 |---|---|---:|
 | `LEAN_VERIFIED` | Lean 4 proof, no `sorry`, three standard axioms. Build evidence differs, see Section 8. | 10 |
 | `DOUBLE_AUDITED` | Promoted after a second AI review (definition below). **Not** human review. | 319 |
-| `AUDITED` | AI cross-audit, not promoted further. | 784 |
+| `AUDITED` | AI cross-audit, not promoted further. | 800 |
 | `LITERATURE` | Published peer-reviewed external theorem (`INPUT_SZEMEREDI`, `INPUT_FIVE_SPEEDS`). Proof not checked here. | 2 |
 | `PROVED_UNAUDITED` | Written proof awaiting audit clearance. | 15 |
 | `DRAFT_MAIN_REPO` | Older prose draft, never audited in this system. | 18 |
 | `DRAFT_REPLAYED` | Finite computations rerun, argument not audited. | 1 |
 
-The other cards are 133 cards marked `OPEN` and 90 falsified claims.
+The other cards are 136 cards marked `OPEN` and 92 falsified claims.
 
 **What `DOUBLE_AUDITED` records.** A card's audit record promoted it after a second AI review. In the companion bundles checked for this definition (Waves 53B, 55A, 55G, 59C, 59D, 59H, 61F), two AI reviewer runs accepted the result, usually from two different models, with amendments recorded there. Waves 59H and 61F say the original second-review text was not preserved. Two limits apply.
 
 - The tier is not a count of reviewers. Many Wave 61–64 results accepted by two cross-provider reviewers are recorded as `AUDITED` (for example `THM_W60C_EFFECTIVE_MARGIN` and `THM_W64A_UNRESTRICTED`).
 - On older cards the record is often not on the card: 241 of the 319 `source` fields do not mention an audit. Those histories were not re-verified for this document.
 
-**A tier is local.** Following `depends_on` transitively over all 1375 cards, **16 of 319** `DOUBLE_AUDITED` and **23 of 784** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=1076`, `conditional=73`, `conditional_audited=39`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
+**A tier is local.** Following `depends_on` transitively over all 1393 cards, **16 of 319** `DOUBLE_AUDITED` and **23 of 800** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=1092`, `conditional=73`, `conditional_audited=39`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
 
 **Calibration is limited.** The Wave 52 blind benchmark reports 6/6 planted errors found and 0/6 false alarms on 12 manuscripts (OpenAI and Anthropic language models). The missed-error rate on new proofs is unknown.
 
@@ -325,6 +325,14 @@ Sol’s AI reviews cleared 19 theorems and barriers. Three new questions remain 
 - [82B](native/blueprints/wave82b.md) shows that polynomial-height almost covers agreeing up to $`o(N)`$ speeds with a full proper symmetric rank-two box with growing sides agree up to $`o(N)`$ speeds with one dilated initial interval. The sparse sample existence question remains open.
 - [82C](native/blueprints/wave82c.md) excludes one adelic lattice copy in dimensions at least six at threshold 1.6049. `OPEN_W82C_RESIDUAL_COUNT_JOIN` retains windows in dimensions three through five and the realization problem.
 - [82D](native/blueprints/wave82d.md) extends the heavy chart exclusion through height 201/200 under positive translated-part miss, predecessor closure through prime 31 up to negligible exceptions and two prefix comparisons. [81D](native/blueprints/wave81d.md) Step 9 now takes both residues odd, so odd cell indices give even differences.
+
+### External Sprints 1–2
+
+These 11 packages add 16 AI-audited theorems and two falsified claims. Here $`n`$ counts all runners and the speed ceiling is $`H=\lfloor9n/4\rfloor`$ unless stated otherwise.
+
+- **Strict clearance.** For $`n-1`$ distinct positive integer speeds, let $`a,b`$ count missing labels in $`[1,n/2]`$ and $`(n/2,n]`$. For $`n\ge3`$ and $`a\ge499b`$, the [strict window proof](native/blueprints/sprint2_clearance.md) gives at least $`M=\max(1,(a-499b)^2/12000000)`$ reduced fractions of denominator strictly between $`n`$ and $`3n`$ with clearance above $`1/n`$, and $`p_n(V)\ge M^2/(40an^3)`$. The [ordinary packing proof](native/blueprints/sprint2_ranges.md) supplies the analytic bounds. [Parity and mixed packing](native/blueprints/sprint2_packing.md) includes counterexamples to requiring every row to meet a lower-half omission or requiring one uniform choice.
+- **Structure away from the grids.** For lists of size at most $`n+o(n)`$ a fixed linear distance from both grids, [four populations](native/blueprints/sprint2_mixed.md) must each have linear size if the ordinary and shifted tests miss only $`o(n^2)`$ indices. The proof combines the [first grid gap](native/blueprints/sprint2_high.md), [paired upper omissions](native/blueprints/sprint2_exterior.md), [modulo-four count](native/blueprints/sprint2_four.md), [even omissions](native/blueprints/sprint2_even.md) and [odd interior speeds and second grid gap](native/blueprints/sprint2_odd.md).
+- **Alternative tests.** The [parity proof](native/blueprints/sprint_astra_parity.md) is accompanied by an [ordinary-fraction reformulation](native/replays/sprint_astra_parity/triangle.md) for $`2n\le H\le18n/7`$. The [stationary profile](native/blueprints/sprint_stationary.md) and [six-step counting proof](native/replays/sprint_stationary/elementary.md) exclude sublinear periods across the full window. The [periodic margin](native/replays/sprint_stationary/periods.md) also allows translations, dilations and sparse edits.
 
 ## 8. All ten Lean-verified claims
 

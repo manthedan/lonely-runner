@@ -1,0 +1,8 @@
+3..159 passed. All ties (n, a, sets, minimum packing found): [(24, 7, 1, 7), (25, 7, 1, 8), (26, 7, 1, 7), (27, 7, 1, 7), (28, 7, 2, 7), (29, 7, 1, 8), (30, 7, 1, 7), (144, 25, 24, 29), (145, 25, 24, 28), (146, 25, 24, 30), (147, 25, 24, 29)]
+160..194 passed by direct counts.
+195..5000 passed in 34 blocks. Maximum occupied score: -475
+5001..199999999 passed in 59 blocks. Maximum occupied score: -33476
+32 patterns. Sum of discrepancy bounds: 323357/3003 envelope ratio: 2121793/2402400 at 2/9
+Euler upper bound: 118986197597325363823189561511/124997499987500000000000000000000 finite terms: 7541 ceil sum, floor mass scaled by 1000000000000000000 722885140718862157 944799329310497
+n >= 200000000 passed. Upper bound per nz: 45934233403/46080000000 < 997/1000
+All integer ranges passed.

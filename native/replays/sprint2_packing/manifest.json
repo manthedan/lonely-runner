@@ -1,0 +1,60 @@
+{
+  "wave_id": "sprint2_packing",
+  "base_commit": "453570f11c8d04491c97c481ebae74c5f38c6205",
+  "claim_ids": [
+    "THM_S2_RPC_PARITY",
+    "THM_S2_RPC_MIXED",
+    "FALSE_S2_RPC_LOW_ONLY",
+    "FALSE_S2_RPC_UNIFORM"
+  ],
+  "object_ids": [
+    "OBJ_S2_RPC_ODD_DEGREE",
+    "EX_S2_RPC_LOW_ONLY",
+    "EX_S2_RPC_UNIFORM"
+  ],
+  "audits": {
+    "THM_S2_RPC_PARITY": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "Gemini Helium (packing, mixed-packing and gap)",
+      "audit_id": "sprint2_packing-THM_S2_RPC_PARITY",
+      "verdict": "ACCEPT",
+      "revisions_applied": true
+    },
+    "THM_S2_RPC_MIXED": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "Gemini Helium (packing, mixed-packing and gap)",
+      "audit_id": "sprint2_packing-THM_S2_RPC_MIXED",
+      "verdict": "ACCEPT",
+      "revisions_applied": true
+    },
+    "FALSE_S2_RPC_LOW_ONLY": {
+      "status": "FALSIFIED",
+      "audit_status": "AUDITED",
+      "auditor": "Gemini Helium (packing, mixed-packing and gap)",
+      "audit_id": "sprint2_packing-FALSE_S2_RPC_LOW_ONLY",
+      "verdict": "ACCEPT",
+      "revisions_applied": true
+    },
+    "FALSE_S2_RPC_UNIFORM": {
+      "status": "FALSIFIED",
+      "audit_status": "AUDITED",
+      "auditor": "Gemini Helium (packing, mixed-packing and gap)",
+      "audit_id": "sprint2_packing-FALSE_S2_RPC_UNIFORM",
+      "verdict": "ACCEPT",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "e21a652e36d3ba2b54926801f115d609bf52a3a1d036f86d010fd35bd845e8c7",
+    "degree.py": "c0b779ff59c38de30711fa48d7d4c73f83f27a8316b95fb4cf02c49766beb968",
+    "delta_claims.jsonl": "369c9c4b018f6259d78c498b94740e1128675482864a8ed68cb55c721f7ea23a",
+    "delta_objects.yaml": "b8c768dc204410338e610e3e62c8955b3834bdcbbae2f26a78a9c361633e0510",
+    "look.py": "5e29e56beaa5c3e8575a50417e2d4b0a0c1733b08ce9c2e018df24d5d5045f01",
+    "reproduce.sh": "99ed2205153fb93ab66bc9d1897368669f61dea5311ad83f87c2b2c92b510fe0",
+    "results.txt": "e200cface27e284e44dcf68d1007019d9c6bb0f9437d81a1b583df25928c8490",
+    "verify.py": "72cfb5f231d555ccff051f9b7913a3e6e9c923640ad4530a2110160665c9c1dd",
+    "manifest.sha256": "6ce2aa176102a647134a4657e0caa266ccd961375224cf598b2ee4f5e372d275"
+  }
+}

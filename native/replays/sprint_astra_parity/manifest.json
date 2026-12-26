@@ -1,0 +1,42 @@
+{
+  "wave_id": "sprint_astra_parity",
+  "base_commit": "453570f11c8d04491c97c481ebae74c5f38c6205",
+  "claim_ids": [
+    "THM_SPRINT_PARITY",
+    "THM_SPRINT_TRIANGLE"
+  ],
+  "object_ids": [
+    "OBJ_SPRINT_TRIANGLES"
+  ],
+  "audits": {
+    "THM_SPRINT_PARITY": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "Gemini Helium (parity and ceiling)",
+      "audit_id": "sprint_astra_parity-THM_SPRINT_PARITY",
+      "verdict": "ACCEPT",
+      "revisions_applied": true
+    },
+    "THM_SPRINT_TRIANGLE": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "Gemini Helium (triangle and ceiling)",
+      "audit_id": "sprint_astra_parity-THM_SPRINT_TRIANGLE",
+      "verdict": "ACCEPT",
+      "revisions_applied": true
+    }
+  },
+  "files": {
+    "blueprint.md": "e54e6892ce34e04b1973616dfe97232546d285fa12c0e9878f9546a83c4aeea4",
+    "checkpoint.md": "f71f7aeb42e83b050937919a0b5b1ee658c138f26fe02baf3f5f5d74a0a849a5",
+    "delta_claims.jsonl": "6ec1e1ff1a439151c3e181e799f4511eb122560f6d2d704e5f11bf8a4462b29d",
+    "delta_objects.yaml": "eed35539413f72007614e366b4947eced7dee1624d4dc81b07cf80ee1ee88c6e",
+    "reproduce.sh": "03cb896964d04bc93e6bfb9a82ebe3e966fccdeaf30900224b60058126c5d4f2",
+    "results.txt": "06f8791c9c4d0eaeb3e5e0cecd30381de509eda10a52c12a7e08cef922ef8ee4",
+    "triangle.md": "84abb4528f908036625c9816fabb8c2d5aa710215bafae33dc8eaa7d1fe29711",
+    "triangle.py": "1edfdf870a9e42fc967c464627f17a39c432752c9dddf076069e623465c825e6",
+    "verify.py": "d97e0c5d56f55d655aedea57188837da53e11680c77dadf22c6fbff244652158",
+    "weights.json": "ff6bfbb5e159d070cd915fef133753cc3189af2044404fd189d67818a24cc83c",
+    "manifest.sha256": "3711fb95c49d39d131d7fd6f33f70ec6999d0f5fadbce1253054ef0cb6987715"
+  }
+}

@@ -1,0 +1,3 @@
+ordinary rows at the two scales 298 753
+odd-residue averaging spectra and one-sided bounds 32808
+polynomial factor, equality classes, summation coefficients 301 3 40

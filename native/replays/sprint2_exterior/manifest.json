@@ -1,0 +1,32 @@
+{
+  "wave_id": "sprint2_exterior",
+  "base_commit": "453570f11c8d04491c97c481ebae74c5f38c6205",
+  "claim_ids": [
+    "THM_SPRINT2_PAIRED_HIGH_HOLES"
+  ],
+  "object_ids": [
+    "OBJ_SPRINT2_PAIRED_HIGH_HOLES",
+    "OBJ_SPRINT2_CHAIN_WINDOWS",
+    "EX_SPRINT2_ZERO_W_PLAIN",
+    "EX_SPRINT2_ZERO_W_FIRST"
+  ],
+  "audits": {
+    "THM_SPRINT2_PAIRED_HIGH_HOLES": {
+      "status": "PROVED_AUDITED",
+      "audit_status": "AUDITED",
+      "auditor": "Gemini Helium (exterior)",
+      "audit_id": "sprint2_exterior-THM_SPRINT2_PAIRED_HIGH_HOLES",
+      "verdict": "ACCEPT",
+      "revisions_applied": false
+    }
+  },
+  "files": {
+    "blueprint.md": "2f17f0d28a1aba1c9a53f8adb636d5a7385eb0e59c2083806e79a7db505f07ff",
+    "delta_claims.jsonl": "0cb9a714e43c6c1b4b06dcf393b62b35e1f278f2eab3dc0fb2fdec23abc05df9",
+    "delta_objects.yaml": "cc9f1f33ac43a1fdbc121b70f4c1afa9e0ce3cd6fee68ef69b091d2028b59eee",
+    "reproduce.sh": "80ed7e84f339a2edcefd6e81d0c9f2a715876ac774b9f272ff13c99dcf258774",
+    "results.txt": "e472234f9a54899d05f0755ed7fb25e9866cd86fec19517a5563729bb6528e44",
+    "verify.py": "58f57f2b17ac0640ff0465886d4278b4c0825b28bb1ed31ec500f8ea84db0daf",
+    "manifest.sha256": "e2c01dd620a43aa79236696c8e73d3c422f5858f1a6ec0343eb1ed622ecf3e2e"
+  }
+}

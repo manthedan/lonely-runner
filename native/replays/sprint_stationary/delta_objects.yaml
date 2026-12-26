@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT_FOUR_WINDOWS",
+      "kind": "proto_definition",
+      "symbol": "L,2L,J,R",
+      "status": "audited",
+      "source": "Sprint stationary proof, base 453570f1.",
+      "definition": "L=(3/4,1), J=(4/5,6/5), R=(2−1/400,2). Test all reduced a/q for q/n∈L. For q/n∈R divisible by 4 test inverse numerators of odd h∈nJ coprime to q. The four comparison windows are L,2L,J,R.",
+      "invariants": [
+        "In the lower band only q and 2q can block.",
+        "For the specified upper tests only q,h,q−h can block."
+      ]
+    }
+  ],
+  "counterexamples": []
+}

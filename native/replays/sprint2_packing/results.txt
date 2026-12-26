@@ -1,0 +1,11 @@
+Rows n=3..100, oracle through 20. Odd x ordinary/shift, even x ordinary [13054, 4310, 8767]
+Odd coprime degree order, every M=1..4095 OK
+Odd degree moment, binomial and cutoff bounds OK
+Odd inverse totient count through 100000, tail coefficient 7152877/9600000 < 3/4 OK
+Partner intervals and greedy slack OK. Ordinary rows n=3..100 [7194, 767, 850, 333, 6775]
+Mixed regime. Chain envelope, base/tail/low0/low2/upper/supplement rows [2059, 800, 8528, 1096, 8028, 1396] OK
+Low-hole constraint n=16,32,48,64,80: tested, residual touching low, packed unrestricted 17218 1038 60
+Uniform packing obstruction n=4m, m=2..16, common residual rows 2836 OK
+Reserve colors / upper singletons / grid hits / dyadic budgets [590, 365, 67506, 3654] and exact chain capacity OK
+Sparse upper holes: odd-hole ordinary rows and chain envelope 26655 OK
+Packing cards match the installed graph and pass schema and DAG checks.

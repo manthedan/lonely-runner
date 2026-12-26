@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S2_P2_BLOCK_CAPACITY",
+      "kind": "proto_definition",
+      "symbol": "R(y), J(y), C(t)",
+      "definition": "On a block L<=n<=U<=6L/5, extend each chain at odd root y through floor(U/2). Put R(y)=max(phi(y),ceil(((L-y)phi(y)/y-(2^omega(y)-1))/3)). Put J(y)=ceil(L phi(y)/(8y)-(2*2^omega(y)-1)/3). Give y price R(y) and each even chain label x price min(R(y),max(J(y),phi(x))). Let C(t) be the largest double-free subset size of labels priced at most t.",
+      "invariants": [
+        "The cumulative histogram through t of min(R(y),max(J(y),4^j phi(y))) for 2*4^j y<=floor(U/2), plus R(y) for chains having an even number of even positions, equals C(t).",
+        "For every n in the block, C(t) upper bounds the capacity at threshold t from the two pure P2 families in Step 2."
+      ],
+      "status": "audited",
+      "source": "External Sprint 2 ranges at 453570f1, Steps 2, 3, 5."
+    }
+  ],
+  "counterexamples": []
+}

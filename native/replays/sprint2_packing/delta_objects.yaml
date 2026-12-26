@@ -1,0 +1,36 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S2_RPC_ODD_DEGREE",
+      "kind": "proto_definition",
+      "symbol": "d(x), d_i",
+      "definition": "On odd integers x,y <= 2M join coprime pairs, including the loop at 1 counted once. Let d(x) count neighbors and d_i be the nondecreasing rearrangement. Here M=floor((n+2)/4).",
+      "invariants": [
+        "For x odd, d(x) counts v divisible by 4 in (n,2n] and coprime to x, by the odd part of v/4.",
+        "d_i >= i for 1 <= i <= M."
+      ],
+      "status": "audited",
+      "source": "Sprint 2 packing, Steps 2-6. External at 453570f1."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_S2_RPC_LOW_ONLY",
+      "kind": "family",
+      "definition": "For n=16k, k>=1, take S equal to all odds through n and all multiples of four in (n/2,n].",
+      "properties": [
+        "The residual P2+S1 packing number restricted to rows meeting low holes equals 2k.",
+        "There are 4k low holes and the unrestricted residual packing has size at least 4k."
+      ]
+    },
+    {
+      "id": "EX_S2_RPC_UNIFORM",
+      "kind": "family",
+      "definition": "For n=4m, m>=2, take every odd low hole and just n as even upper hole. Compare no odd upper holes with all odd upper holes.",
+      "properties": [
+        "Test indices residual for both choices have maximum packing m-1.",
+        "Each separate choice permits a packing of size m."
+      ]
+    }
+  ]
+}

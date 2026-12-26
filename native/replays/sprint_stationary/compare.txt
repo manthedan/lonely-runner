@@ -1,0 +1,1 @@
+prior-implication affine endpoints checked

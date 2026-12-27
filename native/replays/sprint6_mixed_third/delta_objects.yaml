@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S6_MIDDLE_COVER_GRAPH",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "G",
+      "definition": "Vertices are conditional bin occupancies. An edge records a full rectangle of a strict triple where the third label is absent on class 3 modulo 6.",
+      "invariants": [
+        "The vertices of occupancy at least 4/5 cover every edge.",
+        "A covered vertex of occupancy X forces each neighbor Y to satisfy 4X+Y>=4."
+      ],
+      "source": "External Sprint 6 mixed/third proof."
+    }
+  ],
+  "counterexamples": []
+}

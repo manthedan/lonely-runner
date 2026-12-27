@@ -1,0 +1,20 @@
+finite (n,q,inverse) (96, 39, 1) hits [39, 78, 117, 156, 195]
+finite (n,q,inverse) (96, 51, 1) hits [51, 102, 153, 204]
+finite (n,q,inverse) (80, 183, 91) hits [1, 91, 92]
+finite (n,q,inverse) (80, 181, 80) hits [21, 80, 101, 160]
+finite (n,q,inverse) (80, 221, 41) hits [41, 82, 139, 180]
+geometry n 22 [('D2', 4), ('M', 42), ('M+', 28), ('T', 104), ('multiples', 140), ('pair', 38)]
+geometry n 24 [('D2', 8), ('M', 43), ('M+', 39), ('T', 124), ('multiples', 172), ('pair', 45)]
+geometry n 48 [('D2', 38), ('M', 185), ('M+', 142), ('T', 490), ('multiples', 696), ('pair', 191)]
+geometry n 96 [('D2', 160), ('M', 767), ('M+', 558), ('T', 2058), ('multiples', 2774), ('pair', 773)]
+geometry n 1347 [('D2', 1), ('M', 4), ('M+', 2), ('T', 25), ('multiples', 88), ('pair', 4)]
+oracle grids, 1347 anchor, F-kill and G2 passed, n=22 decoy p = 159848451164/3818363177475
+prime marginals and both centered Gram matrices checked for primes 5..31
+lift patterns 30 2y domination factors [(1, 4), (2, 26)]
+segments [('M', 18), ('M+', 11), ('T', 56)] distinct rows 1712 X-only replaced [[(0, 9), (2, 8)], [(1, 9), (3, 8)], [(2, 8), (1, 10)], [(2, 9), (4, 8)]]
+rectangles [('M', 10), ('T', 13)] dropped [(1, 10, 'y')] directed edges 132 vertices 52
+radial rows 74 graph rows 250 total 2036
+repaired.json.gz leaves 1559 branches 1558 depth 17 weights 129542 active rows 1054
+minimum (1152041666465, 'LRLRLRRR') denominator 12000000000 margin 8333293/2400000000
+uniformity: max deleted coefficient sum 6 max leaf weight sum 40687869238 integer gap 41666465 loss at most 183095411571/15625000 delta 1/1000000000000000000
+REVIEW EXACT CHECKS PASSED

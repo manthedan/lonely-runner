@@ -1,0 +1,15 @@
+{
+  "wave_id": "sprint8_sparse",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_S8_SPARSE_COST"
+  ],
+  "files": {
+    "blueprint.md": "5ea13e0b60a33ae30a8e6e2c5be28b66397f098c3d0a6f8ea22567b583e875d9",
+    "delta_claims.jsonl": "56901db245b79738c178d215718534753e364d28c3d58e7293a6130a87d25fbd",
+    "delta_objects.yaml": "a089521775d1c5242c80dc0c4dcaf9c829e1c23615127ca6336b489a3d6dd352",
+    "reproduce.sh": "43025a3c1cef854a4b79177c7f2ce1e94b3564ff7fe29c1a9f13d323afc5ddf8",
+    "results.txt": "54c6427eac574d8e0bb577442eaf7af6165c65f9a919bef35cd5b5680ee6ea00",
+    "verify.py": "119879477009b6e855a88816764ea30070df928219b9ae4dc072f83cd2119452"
+  }
+}

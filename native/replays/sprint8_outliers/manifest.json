@@ -1,0 +1,15 @@
+{
+  "wave_id": "sprint8_outliers",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_S8_OUTLIERS_TWO"
+  ],
+  "files": {
+    "blueprint.md": "5759fcad6e4fd47a5088c3d41c0e5a81582c847a8030d5fa15c61d37df409702",
+    "delta_claims.jsonl": "45aa75f2fba84ed1ebafb19dbb0c8bc968e2018c584b0bfe9650e3c9be2955d6",
+    "delta_objects.yaml": "efb2767a141472b50aa50c33c95a5c1c3c374f159f2f43176f515527ce144336",
+    "reproduce.sh": "43025a3c1cef854a4b79177c7f2ce1e94b3564ff7fe29c1a9f13d323afc5ddf8",
+    "results.txt": "21e571ea6906eb649ca62bf5e58e14542ccb2a9f15dfc90feda93a3ac6afb669",
+    "verify.py": "94ae9bfc0039b47fbe7d03d135039c5a6345d7c69a1c9f788aaa6ddbddcae934"
+  }
+}

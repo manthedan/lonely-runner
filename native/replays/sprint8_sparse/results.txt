@@ -1,0 +1,11 @@
+shell 2 5 2
+shell 4 4 24
+shell 5 3 30
+oracle 70 1/11025
+triples 70 157 154 1 unsigned failures 1
+oracle 150 1/38500
+triples 150 337 323 1 unsigned failures 2
+triples 500 1000 988 4 unsigned failures 4
+triples 500 1125 1113 4 unsigned failures 4
+triples 500 1410 1404 2 unsigned failures 2
+SPARSE COST CONTROLS PASSED

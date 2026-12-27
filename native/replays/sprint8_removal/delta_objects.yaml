@@ -1,0 +1,15 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S8_REMOVAL",
+      "kind": "proto_definition",
+      "symbol": "Q_n",
+      "definition": "Uniform disjoint-label primitive solution from a matching followed by uniform choice of a preimage under the sum of kernel directions.",
+      "invariants": [
+        "Each proper set of coordinates has law bounded above by a constant times product uniform, although the entire law need not."
+      ],
+      "status": "audited",
+      "source": "Sprint 8 removal Steps 3–8."
+    }
+  ]
+}

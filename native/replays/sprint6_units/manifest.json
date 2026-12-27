@@ -1,0 +1,17 @@
+{
+  "wave_id": "sprint6_units",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_S6_BOTH_UNIT_CLASSES"
+  ],
+  "files": {
+    "blueprint.md": "d0dc81b90c418d623a5571764e560a4fd4d3dd3a0c88e403e347c1e574d99d5d",
+    "delta_claims.jsonl": "954677f5a5a31a4f42a9acd6981b589523631bd37df5cc0fe6024ac54c2821c2",
+    "delta_objects.yaml": "2a23da799eabf254f1cde11dc88cede2d5b0bb55076daccc8856ae365994e7ae",
+    "reproduce.sh": "cae5ef0957cd6fea6cc9f0a6b895a7a473d9a0cd16a4e4f9cf577c5a21676571",
+    "results.txt": "cbdc3c6b8424e4fe9a5ee09411baf02b54c45da3bdce6a44e8b3f93e862a67de",
+    "system.py": "a8ea36986431f55fd932a49c783a51a7f874c7a4134d8cdc4f8468c6755d5bb8",
+    "tree.json.gz": "ba6817a50325e937b67c6bf512c43673c18547ea87aa9b871d9087ffd68c657e",
+    "verify.py": "5a3dc49e3a38f005535a56d40bb5bac01d4ada29e6d3393d7e1f174da350cd42"
+  }
+}

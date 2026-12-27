@@ -1,0 +1,4 @@
+ordinary even b through 105984 direct checks 82 exceptions [2, 6]
+exceptional small d checks 15 48 large lists 3
+finite oracle checks 499 at or past half 351 additional controls 3
+two large positive gap controls

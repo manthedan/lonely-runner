@@ -1,0 +1,7 @@
+totient square, gap cells 32768 8883
+H, floor on beta, modes, common modulus 2 1/2 9 120
+H, floor on beta, modes, common modulus 3 1/2 13 2520
+H, floor on beta, modes, common modulus 5 2/3 13 2520
+H, floor on beta, modes, common modulus 12 1/8 194 139440750459424954329067617870624607113600
+ordered reflected words, tilings on exactly half the units 726 44
+alternating-radius controls, all inverse witnesses 87826

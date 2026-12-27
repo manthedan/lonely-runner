@@ -1,0 +1,10 @@
+all endpoints and midpoints, reflected {'D': 626, 'D3': 550, 'Ma': 973, 'Mb': 149, 'T': 814, 'Ua': 643, 'Ub': 329, 'large': 7687, 'pure2': 310, 'pure3': 470, 'pure4': 383}
+actual time 16 36 1171/9856 (8, 17, 25, 34)
+actual time 16 36 1293/9856 (8, 15, 23)
+actual time 100 190 13267/1320000 (99, 100)
+only missed strict list 17 (1, 18, 19, 36, 37) clear measure 13/5491
+only missed strict list 17 (1, 18, 19, 37, 38) clear measure 1/510
+catalogue cells 52 incidences {'D': 1, 'Fb': 2, 'Fs': 4, 'Ma': 9, 'Mb': 6, 'T': 13, 'Ua': 1, 'Ub': 4}
+twice areas D=9/64 Fb=1/64 Fs=1/32 Ma=1045/2688 Mb=7/48 T=25/32 Ua=5/32 Ub=3/64
+continuous cells 95 incidences {'D': 4, 'Fb': 9, 'Fs': 16, 'Ma': 30, 'Mb': 21, 'T': 121, 'Ua': 5, 'Ub': 18, 'ray': 60}
+PASS: geometry catalogue and continuous dominance

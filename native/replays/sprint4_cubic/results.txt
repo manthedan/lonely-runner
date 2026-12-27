@@ -1,0 +1,3 @@
+all direct oracle masses through n=22 4092 nonzero coefficients by order [0, 107, 230, 98]
+coprime pair intervals 66536
+larger lists checked 16

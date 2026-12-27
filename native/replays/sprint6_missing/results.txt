@@ -1,0 +1,33 @@
+native controls 10 plus 1347, F_KILL, 239/240, G2
+case n size H k selected_k misses_P1 P2 S1 S3 ordinary at_k zero_p
+grid1 22 22 22 43 0 0 0 0 0 0 0 1
+grid2 22 22 44 43 0 0 0 0 0 0 0 1
+1347 5 4 7 9 0 4 0 4 0 0 0 1
+n22 22 22 47 43 1 0 0 0 0 4 0 0
+3m 3 2 6 5 1 0 0 0 1 0 0 0
+3m 6 5 12 11 1 0 0 0 1 2 0 0
+3m 9 8 18 17 1 0 0 0 3 4 0 0
+3m 12 11 24 23 1 0 0 0 3 4 0 0
+3m 15 14 30 29 1 0 0 0 6 10 0 0
+equality 74 73 144 139 0 36 0 36 0 0 0 1
+translated 48 48 96 89 1 0 0 0 117 686 0 0
+reversed 48 48 71 89 0 180 0 72 26 216 0 0
+3grid 3 2 6 5 0 0 0 2 2 0 0 1
+3grid 4 3 9 7 0 2 0 3 1 0 0 1
+3grid 6 5 15 11 0 0 0 2 2 0 0 1
+3grid 9 8 24 17 0 0 0 4 6 0 0 1
+3grid 12 11 33 23 0 0 0 2 4 0 0 1
+3grid 22 21 63 43 0 10 0 15 6 0 0 1
+3grid 30 29 87 59 0 0 0 4 8 0 0 1
+3grid 45 44 132 89 0 0 0 16 24 0 0 1
+mixed 22 21 41 43 0 22 0 13 1 14 0 0
+mixed 57 56 111 113 0 150 0 72 20 154 0 0
+intermediate 57 56 131 113 0 36 82 54 2 134 0 0
+intermediate D witness h=22, s=4, B(22)=1, B(30)=0, winners 105 131 26
+direct row checks [('C299', 105), ('core', 1359), ('defect', 220), ('extra', 1436), ('lower', 67), ('reflected', 142), ('shift', 83), ('upper', 331)]
+integer identities (d,e,terms) [(1, 2, 864), (1, 4, 240), (2, 4, 216), (2, 8, 60), (4, 8, 54)]
+three-source cases 5 lost if retaining only starting B 26
+integer gcd triples 18974 local sieve cases 3104
+4096 residue sets, survivors before Step 11 [(), (1, 3, 5, 7, 9, 11), (3, 7, 11)]
+signed grid and cylinder controls 636
+in-memory graph ['THM_S6_SINGLE_LEFT_CONTACT'] unconditional, one object

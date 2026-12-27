@@ -1,0 +1,32 @@
+Reviewed manifest 443d2b6700a193dbd1c4bdfc4bf13b5ef20ec1cf9a4b32634c795476e39138ba certificate 547b9bdad046449970ef9f3fbb6ca4ac466d5d3f404cf21f8b841d82124a0e24
+PASS native controls, grids, 1347, n=22, 3m, n=74 equality
+PASS 12 one-unit triples, 4 native and 8 under review
+PASS +/- primitive couplings, counterexample ray 1 H4 1/2
+C S N rows frozen_nz scale match_nz upper draft_loss raw_loss fixed_loss fixed_threshold
+9/4 012 8 48 8 1 8 0 0 0 0 10/3
+9/4 045 8 48 8 1 8 0 0 0 0 10/3
+9/4 013 8 144 16 1 16 0 0 0 0 10/3
+9/4 035 8 144 16 1 16 0 0 0 0 10/3
+9/4 123 8 192 24 1 24 0 1/72 1/72 1/72 2
+9/4 345 8 192 24 1 24 0 1/72 1/72 1/72 2
+9/4 134 8 144 16 1 16 0 1/72 1/72 1/72 2
+9/4 235 8 144 16 1 16 0 1/72 1/72 1/72 2
+7/3 012 12 90 12 1 12 0 0 0 0 40/9
+7/3 045 12 90 12 1 12 0 0 0 0 40/9
+7/3 013 12 270 26 2 24 0 1/81 1/81 1/81 8/3
+7/3 035 12 270 27 2 24 0 1/81 1/81 1/81 8/3
+7/3 123 12 360 36 1 36 0 7/324 1/36 1/36 4/9
+7/3 345 12 360 36 1 36 0 7/324 1/36 1/36 4/9
+7/3 134 12 270 26 2 24 0 1/81 1/81 1/81 8/3
+7/3 235 12 270 27 2 24 0 1/81 1/81 1/81 8/3
+12/5 012 10 56 10 1 10 0 0 0 0 10/3
+12/5 045 10 56 10 1 10 0 0 0 0 10/3
+12/5 013 15 366 36 1 36 4 0 0 0 5
+12/5 035 15 366 36 1 36 4 0 0 0 5
+12/5 123 30 1812 94 1 94 4 1/180 1/36 1/120 7
+12/5 345 30 1812 94 1 94 4 1/180 1/36 1/120 7
+12/5 134 10 168 20 1 20 0 1/45 1/45 1/45 2/3
+12/5 235 10 168 24 2 20 0 1/45 1/45 1/45 2/3
+PASS all 24 cases. Totals {'rows': 7840, 'frozen': 654, 'matched': 640, 'costs_changed': 4}
+Strict lattice witnesses 377 minimum normalized contradiction gap 1/324
+Leakage bound 182 times outside mass, hence outside mass at least 1/58968

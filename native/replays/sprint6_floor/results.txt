@@ -1,0 +1,7 @@
+unit_mean_prices ((546092, 486292), 527240)
+unit_mean_slots (76, 20, 63, 927, 5392, 237)
+unit_charges (97, 25, 7376, 83)
+unit_geometry (2680, 2493, 5173, 258, 2461)
+Upper comparison in millionths at 23/8 875088
+Pure ordinary 7013 pure third shift 1761 signed slots 4380
+PASS finite unit means

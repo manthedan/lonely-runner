@@ -1,0 +1,18 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S6_TWO_ACTIVATIONS",
+      "kind": "proto_definition",
+      "symbol": "X(i,r)",
+      "definition": "At height floor(9n/4), take the limiting active fraction on bin (in/24,(i+1)n/24) and residue r mod 6. For d below n, activity means d selected or d>n/2 and 2d selected. For odd v above n, activity means v selected or v<9n/8, 3 not dividing v and 2v selected. Join low and high variables when ordinary coprime tests have only those activations after discounting one negligible middle class e in {2,4}.",
+      "invariants": [
+        "Low double witnesses end at 2n. High double witnesses are above 2n and prime to three.",
+        "For each edge with means X,Y the inequality 16X+16Y-15XY>=16 holds under the hypotheses of Step 6.",
+        "Negating all residue labels transports the edge graph for e=4 to that for e=2."
+      ],
+      "status": "audited",
+      "source": "Sprint 6 asymmetric/blueprint.md Steps 5-7. External draft against fd415a45."
+    }
+  ],
+  "counterexamples": []
+}

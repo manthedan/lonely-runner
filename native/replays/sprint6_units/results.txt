@@ -1,0 +1,38 @@
+Euler moments, endpoints, gaps, mod-3 permutation and split CRT checks passed
+ordinary rows 34915 Fraction comparisons 1113 cross-band triples 2754
+class 1 rectangle realizations at q=v+h, v 60 36
+class 5 rectangle realizations at q=v+h, v 60 36
+both signs, linear rows 5289 nonlinear pairs 94
+grid mixture linear pass, nonlinear violations 47
+grid mixture linear pass, nonlinear violations 47
+both signs, base rows used 744 min weighted contradiction 6112201933/52224
+per tree: nodes depth leaves positive_weights 91 12 46 4548
+G2, 239/240, F_KILL including two-sided saturation, wave10 and 1347 passed
+name n size fits ordinary_misses p(V) class1_selected/available class5_selected/available
+EX_CONSEC_12 12 12 True 0 0 0/2 0/1
+EX_DOUBLES_12 12 12 True 0 0 0/2 0/1
+EX_TRIPLES_PLUS1_12 12 12 False 0 0 0/2 0/1
+EX_TWOGRID_ZERO 4 4 True 0 0 0/0 0/1
+EX_N12_CAP 12 12 True 0 0 2/2 1/1
+EX_N32_OUTLIER 32 32 True 4 2879/12019968 3/4 4/4
+EX_V6PP_12 12 12 False 24 13679/178296 2/2 1/1
+EX_ODDS_2N_12 12 12 True 25 33151/312018 2/2 1/1
+EX_COPRIME_POWERS_12 12 12 False 12 47211499/1162874480 2/2 1/1
+EX_SQRT_GRIDS_4x4 16 16 False 106 1387/7392 0/2 0/2
+1347 5 4 True 0 0 1/1 0/0
+truncated_odds 48 48 True 216 810577989722061789306921209/19172875798899291567789365220 4/6 4/6
+upper_half 48 48 True 686 2196287336324805297821046733/18601906612899590083995091200 6/6 6/6
+only1 96 96 True 1036 324027693080656764754285644261244835273600531126455337/11313371497320414761755653595774898811867960301134355200 12/12 0/12
+only5 96 96 True 1082 3964799513516819402119905795089151112152157872735871/132128780586916636026696747655825122058078105095408000 0/12 12/12
+grid1 40 40 True 0 0 0/5 0/5
+grid2 40 40 True 0 0 0/5 0/5
+n22 22 22 True 4 50254498428867869/4363733940950584200 2/3 2/3
+3m 3 2 True 0 1/9 0/0 1/1
+3m 6 5 True 2 2/55 0/1 0/0
+3m 9 8 True 4 257/6120 1/1 0/1
+3m 15 14 True 10 9668473/297148500 1/2 1/2
+3m 33 32 True 46 1931802980020629277/69920766817327087200 2/4 2/4
+sprint4_tight 74 73 True 0 0 0/9 0/9
+near_unit_collar 80 80 True 252 972988658311046595707662043134929889699/145634550256874812214291345039496874464000 0/10 0/10
+collar labels 151 157 163 167 169
+in-memory graph THM_S6_BOTH_UNIT_CLASSES

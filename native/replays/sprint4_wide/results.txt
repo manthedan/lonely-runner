@@ -1,0 +1,7 @@
+grid 24 base rows 10456 box variables 364
+range 0 180 systems 1 largest final value 56417/10000000000
+range 180 200 systems 64 largest final value 9995148737/10000000000
+range 200 225 systems 64 largest final value 9983239181/10000000000
+range 225 1000 systems 64 largest final value 9993756203/10000000000
+covered 256 decisions with 193 systems 2958 duals 700979 positive weights
+density contradiction passed

@@ -1,0 +1,8 @@
+125 sample size and square bounds
+ordinary inward lists 2448
+frame identities 3444
+sharp 80 40 2 1/40320 scaled 400/63
+sharp 96 48 3 11/785088 scaled 19008/1363
+sharp 114 56 2 1/101232 scaled 43904/6327
+sharp 99 44 1 44389/883919520 scaled 976558/228285
+MESH CONTROLS PASSED

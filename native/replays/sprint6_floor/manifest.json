@@ -1,0 +1,15 @@
+{
+  "wave_id": "sprint6_floor",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_S6_FINITE_UNIT_MEAN"
+  ],
+  "files": {
+    "blueprint.md": "29eea260081d5a12f94bdb7b435c7104c8b316049d80abadd70bf60e12971988",
+    "delta_claims.jsonl": "4afa38831a45541dcfb0849727a1b68ec9628dd645f1071b79ef2179278ac46a",
+    "delta_objects.yaml": "89049671153e3cf97902b173a71f3a0127dc61663ff6343e24e7fe4aa1df8d69",
+    "reproduce.sh": "3112c5dd3281d74e9fed38c1efd80be44a6c01edb62e0ba8c662e69b564c3782",
+    "results.txt": "1b9b672f20e990b5ae3f60b9a3a53641734f02bf2dc268404f460b0f2228b54f",
+    "verify.py": "1548eec8f310fe6551b9316abfae7aefaa9a8c7bebd81d3923baa098488922ed"
+  }
+}

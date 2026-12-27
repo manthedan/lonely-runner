@@ -1,0 +1,28 @@
+{
+  "wave_id": "sprint6_support",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_S6_ORDINARY_THREE_REPAIRED",
+    "THM_S6_ORDINARY_FIVE",
+    "THM_S6_ACTUAL_FIVE",
+    "THM_S6_CORRECTED_TRIPLES"
+  ],
+  "files": {
+    "astra-ordinarythree-review/repaired.json.gz": "cb159bcdc924ecb9a4ee30593f4d7d85dde5488b536c1658aafe65d61fc70a87",
+    "astra-ordinarythree-review/report.md": "c2dff2e024221d25cd1b189306c65c2827ef8e4c6257592e84c5f55cbdfcfc50",
+    "astra-ordinarythree-review/results.txt": "b74b699a3019cf34214858f226eb345d493c31abf34e76001d89031c64ba6a2b",
+    "astra-ordinarythree-review/verify_review.py": "784e4a5ac5cf660187e8ecc692e56efc7714ee1c9f3afc991c5e290d5661a6f1",
+    "astra-third-review/frozen-certificate.json": "547b9bdad046449970ef9f3fbb6ca4ac466d5d3f404cf21f8b841d82124a0e24",
+    "astra-third-review/report.md": "271bac65259863b1b48990d0b80adbde20282bc4d6343a8a1d8f62355818a883",
+    "astra-third-review/results.txt": "9335f62673db7a651365aefbb6815e98c0bc3986c1e14d6c422b585a36ed3dd3",
+    "astra-third-review/reviewed.sha256": "443d2b6700a193dbd1c4bdfc4bf13b5ef20ec1cf9a4b32634c795476e39138ba",
+    "astra-third-review/verify.py": "a12f4c4999d06a987421d5cd39c4c9b14621be39d4ab2731566ec11a5e08a705",
+    "blueprint.md": "c78e0f3f1d40a9e33513df1c81d302f94486bf4f975a6ee0211d584a03fba099",
+    "delta_claims.jsonl": "34efcbd4dcd7cf1c502497da6f8701d5921a65d8e8becf5e90b6ee849d6f773d",
+    "delta_objects.yaml": "e932cc9adfe7f60225b14fc4f1d4be492e2f03c0f14bb106655e5746af9fef23",
+    "inputs.txt": "c4b08667c7ef0931e0197707dff2c77bd2298ab7142a655dcc0c86f28ea8b3c7",
+    "reproduce.sh": "a8b8321fc10eac8bf3269a05f9e4ca29461e51d08ae1ddc0f6e2efd21c702016",
+    "results.txt": "35ab8a86102a0ff943c827739455203ba18c7bd0194ceec7fd81d5c0b3b21b5f",
+    "verify.py": "ceb7d2b50151a950eee403f5a46a51c5d709425129750701b13f69bb587f1008"
+  }
+}

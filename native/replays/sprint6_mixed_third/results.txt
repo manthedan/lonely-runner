@@ -1,0 +1,13 @@
+PASS oracle canonical, 1347, G2, F_KILL, 239/240 and near-unit costs (13,13), (8,9)
+n22 22 22 P1 P2 S1 S3 ordinary 0 0 0 0 4 p 50254498428867869/4363733940950584200
+3m 3 2 P1 P2 S1 S3 ordinary 0 0 0 1 0 p 1/9
+3m 6 5 P1 P2 S1 S3 ordinary 0 0 0 1 2 p 2/55
+3m 9 8 P1 P2 S1 S3 ordinary 0 0 0 3 4 p 257/6120
+3m 12 11 P1 P2 S1 S3 ordinary 0 0 0 3 4 p 304879/10383120
+grid 12 12 P1 P2 S1 S3 ordinary 0 0 0 0 0 p 0
+grid 12 12 P1 P2 S1 S3 ordinary 0 0 0 0 0 p 0
+grid 22 22 P1 P2 S1 S3 ordinary 0 0 0 0 0 p 0
+grid 22 22 P1 P2 S1 S3 ordinary 0 0 0 0 0 p 0
+tight 74 73 P1 P2 S1 S3 ordinary 36 0 36 0 0 p 0
+PASS variables 126 rows 1838 used 757 edges 70 leaves 438 minimum 96001480443/1000000000 budget 96
+PASS integrated graph THM_S6_MIDDLE_THREE unconditional at self, inputs unconditional

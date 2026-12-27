@@ -1,0 +1,12 @@
+Oracle controls passed, including 32 closed-grid endpoint ties
+Order comparison identity checks 28812
+All eight doubled open areas agree. Non-pure pairs remaining below 2/3: 0
+Below one, two remaining inputs by shape {'D': 2, 'Fs': 3, 'Ma': 6, 'Mb': 10, 'T': 9, 'Ua': 1}
+Mesh edges 110 checked all 64 upper assignments: {'1': 1, '11/8': 2, '13/12': 1, '13/8': 2, '139/96': 1, '151/96': 2, '155/96': 1, '163/96': 1, '167/96': 2, '179/96': 1, '19/12': 1, '23/12': 1, '29/24': 2, '3/2': 2, '35/24': 2, '4/3': 2, '43/24': 2, '5/3': 1, '5/4': 2, '7/4': 1, '9/8': 2, 'infinite': 32}
+Mb triangle odd price gap verified: 3/2 < 2
+Dyadic run formula vs independent dynamic programming 8190 paths
+Allowed omission mass, modulus 1 = 4/9
+Allowed omission mass, modulus 2 = 1/3
+Allowed omission mass, modulus 2 = 0
+Allowed omission mass, modulus 10 = 58/225
+Alternating shell endpoint covers checked on 2<=N<=48

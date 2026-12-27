@@ -1,0 +1,16 @@
+{
+  "wave_id": "sprint8_reduction",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_S8_REDUCTION_BANDS",
+    "THM_S8_REDUCTION_THRESHOLD"
+  ],
+  "files": {
+    "blueprint.md": "b9c3e226f3bba654a41bf1f055fb8678a78151133bf8cbb95de8701026fd3880",
+    "delta_claims.jsonl": "9adadf48dafae4e5a68ee33ebe89274e69e1479b1ddf7242650c7152a597dcdc",
+    "delta_objects.yaml": "093e7b50262ae24ca1c94864b1d6f8c71615c01f76c4aab78bfd06bf93b0f7fd",
+    "reproduce.sh": "43025a3c1cef854a4b79177c7f2ce1e94b3564ff7fe29c1a9f13d323afc5ddf8",
+    "results.txt": "ee44e520c4a50e220514429a044e644a9c7175d612b15745e5442baec25dcd26",
+    "verify.py": "c3300da49cb3e7c6fe57746021eefac6c63128adc7e8b3f12e8939a0936872f5"
+  }
+}

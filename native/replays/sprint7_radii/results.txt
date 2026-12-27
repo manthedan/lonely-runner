@@ -1,0 +1,10 @@
+Step 3 nonnegative combination of slacks = (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(-5, 1)) in (1,a,z,c,w)
+Periods 1.. 16 denominator 3 G pruning False scanned 9222 all steps 460 asymmetric 62 nonintegral 312 local = full = list 53
+Periods 1.. 64 denominator 2 G pruning True scanned 5220 all steps 5220 asymmetric 956 nonintegral 2662 local = full = list 307
+CRT unit choices 64482 four-offset obstruction checked, high masks [(), (3, 9)]
+Four conductor checks and 16 conditional product tests
+Oracle controls 12 weak tests incl. endpoints 7736 misses 177
+Strict hits including endpoints: grids, prime-filtered dilations, full dilations 95890 45812 76712
+Left exclusions for odd g prime to 3, odd g divisible by 3, d=2,4,8 and right exclusions 32 16 24 12 6 96
+Nonmultiple edited label residue bounds 22819
+PASS sprint7_radii

@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S6_SPLIT_UNIT_FILTER",
+      "kind": "proto_definition",
+      "symbol": "J, K, T, r",
+      "definition": "For integer P>=3 take M with prime divisors exactly the primes <=P and nonempty W of units mod M all congruent to e=1 or all to e=5 mod 6. On G=6Z/MZ let T f(x) average f(x+a-e) over a in W. Require norm <=1/4 on mean-zero L2(G) with uniform measure. J consists of integers h in (n,7n/4) reducing into W, and K of those in J with product over odd prime divisors of h of 1-1/p greater than 1-1/P. Put r(A)=|A intersect V|/|A|, zero when empty.",
+      "invariants": [
+        "All units of M in either prescribed class e give an admissible filter.",
+        "Adjoining full unit sets at new primes >=5 preserves the centered norm bound."
+      ],
+      "status": "audited",
+      "source": "Sprint 6 units/blueprint.md Step 2, external draft at fd415a45."
+    }
+  ],
+  "counterexamples": []
+}

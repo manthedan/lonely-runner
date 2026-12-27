@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S8_GEOMETRY_CATALOGUE",
+      "kind": "proto_definition",
+      "symbol": "G(9/4)",
+      "definition": "The ordinary list catalogue of geometry/blueprint.md Steps 5–6. Test the initial double at root ratio in (0,3/8) or (3/4,1), the initial triple on (3/8,3/4), and the eight ordered coprime families T,D,Ua,Ub,Ma,Mb,Fb,Fs on the exact domains there. The last two together test {|d-e|,d,e,d+e,2d} at coprime integer inputs with 1<d/n<9/8, 2-d/n<e/n<9/8 and d≠e.",
+      "invariants": [
+        "Generic reductions to two-generator sublists can always use determinant ±1.",
+        "Every listed shape has a positive-measure domain and no proper listed subtest off the boundary lines."
+      ],
+      "status": "audited",
+      "source": "External Sprint 8 geometry/blueprint.md Steps 5–10 at fd415a45."
+    }
+  ],
+  "counterexamples": []
+}

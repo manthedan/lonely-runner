@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S6_REFLECTED_DIFFERENCES",
+      "kind": "proto_definition",
+      "symbol": "W_d(i)=B_{i+d}−D_i",
+      "definition": "On an arithmetic progression x+is, set B_i=1_V(k−x−is), D_i=1_V(k+x+is). For d in {1,2,4,8}, the difference between the signed list counts at omitted orders k−ds and k for h=x+is, where the lists are (h,q−h,q+h), is W_d(i)−W_d(i−d).",
+      "invariants": [
+        "Suppose d<e are two such powers with e/d≤4, and the differences vanish for both powers and −8≤i≤56. Then B_0=B_24=B_48 by summing the differences twice.",
+        "The period comparison on bits needs no independence of the two reflected membership fields."
+      ],
+      "status": "audited",
+      "source": "Sprint 6 missing, Steps 5–6. External draft."
+    }
+  ],
+  "counterexamples": []
+}

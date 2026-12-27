@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S8_ROUNDING_CUT",
+      "kind": "proto_definition",
+      "symbol": "P(U)",
+      "definition": "At height 9/4 fix any measurable binary upper mask U on (2/3,9/4) × profinite integers. In OBJ_S8_GEOMETRY_CATALOGUE discard hit lists and erase unselected upper entries from the rest. Price is infinite for positive-measure empty residuals. Otherwise A below b=2/3 removes pure singletons and the roots of singleton demands on positive-measure fibers of partners. With μ length times Haar and D(x,j)=(2x,2j), set P(U)=μ(U)+b−Σ_{k≥1}(−1)^{k−1} μ(⋂_{i=0}^{k−1} D^{−i}A).",
+      "invariants": [
+        "The series converges absolutely and gives an exact rational for rational interval-residue masks when finite.",
+        "Residual pairs lie only on pure doubling paths. An omission from each alternate vertex of a free run, starting at its highest position, attains the minimum selected mass."
+      ],
+      "status": "audited",
+      "source": "External Sprint 8 rounding/blueprint.md Steps 7–10, with the list domains in geometry/blueprint.md Steps 5–6."
+    }
+  ],
+  "counterexamples": []
+}

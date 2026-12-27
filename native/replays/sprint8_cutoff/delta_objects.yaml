@@ -1,0 +1,16 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S8_CUTOFF_PROJECTION",
+      "kind": "proto_definition",
+      "symbol": "Y in {x,y−x}",
+      "definition": "For generic inverse coordinates 0<x<y/2, B<y<2C, project to a denominator Y=x or y−x with 1<Y<B and floor(Y)y+C<ceil(y)Y. Complete Y to a unimodular pair by reducing the first row modulo Y up to sign.",
+      "invariants": [
+        "Every composed output label below height C has x coefficient of magnitude strictly less than ceil(y).",
+        "A successful projection gives D or a unimodular M in the initial-band reduction."
+      ],
+      "status": "audited",
+      "source": "External Sprint 8 cutoff/blueprint.md Steps 2–3."
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+lists 32764 strict witnesses 32734 gap lists 30 exact oracle 124
+multiple simultaneous gaps through 1200 7 first examples [(74, [70, 72]), (284, [280, 282]), (494, [490, 492])]

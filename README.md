@@ -26,9 +26,11 @@ python3 native/test_regressions.py --fast                  # fast smoke regressi
 
 ## Latest results
 
-[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1393 claims and 983 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
+[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1435 claims and 1005 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
 
-The graph includes 800 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=1092`, `conditional=73`, `conditional_audited=39`, `invalid=0`.
+The graph includes 842 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=1134`, `conditional=73`, `conditional_audited=39`, `invalid=0`.
+
+**[External Sprints 4, 6, 7 and 8](STATE.md#external-sprints-4-6-7-and-8)** add 42 AI-audited results in 27 packages. [The two-replacement theorem](native/blueprints/sprint8_outliers.md) (`THM_S8_OUTLIERS_TWO`) resolves `OPEN_W20A_R2_CLASSIFICATION`. For $`n\ge9`$ it classifies equality after replacing two speeds in a scaled grid of $`n-1`$ speeds, with no upper bound on the insertions. The original question keeps its historical `OPEN` status.
 
 **[External Sprints 1–2](STATE.md#external-sprints-12)** add 16 AI-audited theorems and two falsified packing claims. For $`n-1`$ distinct positive integer speeds through $`\lfloor9n/4\rfloor`$, $`n\ge3`$, [strict clearance](native/blueprints/sprint2_clearance.md) exceeds $`1/n`$ if at least 499 times as many labels are missing in the lower half of $`[1,n]`$ as in the upper half. [Find a rational time](native/replays/sprint2_clearance/find_time.py) by passing the speeds as integer arguments.
 

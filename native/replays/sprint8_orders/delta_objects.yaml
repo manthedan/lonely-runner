@@ -1,0 +1,16 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S8_ORDERS_SHEAR",
+      "kind": "proto_definition",
+      "symbol": "W_s",
+      "definition": "W_s=s(C-e)/d+A_s e^2, A_s the centered representative of Ls modulo 2d for |s|<d, L=d-1 or d-2 according to even or odd d.",
+      "invariants": [
+        "L a unit modulo 2d",
+        "Antisymmetric on the indicated index range"
+      ],
+      "status": "audited",
+      "source": "External Sprint 8 orders/blueprint.md Step 2."
+    }
+  ]
+}

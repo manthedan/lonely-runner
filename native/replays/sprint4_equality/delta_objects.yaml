@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT4_DOUBLE_GAP",
+      "kind": "proto_definition",
+      "symbol": "G_n(y)",
+      "definition": "The set of integers z in [n-y,2(n-y)) coprime to y, for n/2<y<n.",
+      "invariants": [
+        "An empty set implies y even.",
+        "At a failing gap the test denominator 2y+z is strictly below 2n."
+      ],
+      "status": "audited",
+      "source": "Fourth sprint, equality/blueprint.md"
+    }
+  ],
+  "counterexamples": []
+}

@@ -1,0 +1,4 @@
+a65dcc78c12cd1c0b78e1f55cc6071dba3496f08c4c1db6afae8119e94d50694  ../sprint6_units/manifest.sha256
+58553a4d81b746ae0a7618266f1987bc46714f8c30b5bed64748cd758265dabc  ../sprint6_asymmetric/manifest.sha256
+aaa262bd01fd1967e5abedd4811ccf8f895aa1e9bc84084a3bb730e19bb175f0  ../sprint6_floor/manifest.sha256
+e17fcac40a82453dffdf43384e05a561ec771382a463ebaefc31c11dd4a537ad  ../sprint6_mixed_third/manifest.sha256

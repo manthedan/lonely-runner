@@ -1,0 +1,15 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S8_MESH",
+      "kind": "proto_definition",
+      "symbol": "N0",
+      "definition": "For height bound A, modulus M, bin denominator D, R=4(A+1), r=1/(32R^3), B=8192 AMD/r, set N0=B(1+ceil(log2 B)).",
+      "invariants": [
+        "One scale at or above N0 suffices to test the underlying bins."
+      ],
+      "status": "audited",
+      "source": "Sprint 8 mesh Steps 1–5."
+    }
+  ]
+}

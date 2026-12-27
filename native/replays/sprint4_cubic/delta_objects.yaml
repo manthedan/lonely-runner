@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT4_CUBIC_ERASER",
+      "kind": "proto_definition",
+      "symbol": "z(q,r)",
+      "definition": "For distinct coprime q,r in (n/2,n) take the unique even number among q+r, q+2r, 2q+r. Its half is the potential third replacement index if below n, and the empty symbol otherwise.",
+      "invariants": [
+        "The midpoint is the sole possibility for an odd pair.",
+        "In a mixed pair only the odd index is doubled inside this sum."
+      ],
+      "status": "audited",
+      "source": "Fourth sprint, cubic/blueprint.md"
+    }
+  ],
+  "counterexamples": []
+}

@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S7_UNIT_RADII",
+      "kind": "proto_definition",
+      "symbol": "R_i, A(u)",
+      "definition": "Let R_i be real, nonnegative and L-periodic on the integers, R_0>0. For every unit u modulo L require the cells of centers j and lengths R_{ju}>0 to tile the line in order. A(u) is the union of their closed middle two thirds.",
+      "invariants": [
+        "Every pair of active labels i,j has R_i+R_j≤2 gcd(i−j,L).",
+        "Scaling all lengths and active labels by a common positive integer preserves the tests after scaling the period too."
+      ],
+      "status": "audited",
+      "source": "External Sprint 7 radii/blueprint.md at fd415a45 Steps 1–5."
+    }
+  ],
+  "counterexamples": []
+}

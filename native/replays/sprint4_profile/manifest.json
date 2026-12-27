@@ -1,0 +1,18 @@
+{
+  "wave_id": "sprint4_profile",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_SPRINT4_FRACTIONAL_PROFILE",
+    "THM_SPRINT4_COMPLETE_UPPER_ODD"
+  ],
+  "files": {
+    "blueprint.md": "7df7ec1dda052b5efca21a4bfaa62ce40c8e185c2eb78c0ebeb8e8f79b8ed7ca",
+    "delta_claims.jsonl": "73507bee0f374ad811bbb2cbffffa8761450afe072e28ad7a9544323f7d6292c",
+    "delta_objects.yaml": "7451459de399d59ffe02591d4af61d9c3a1dffeba4f764e0a8c7770c10bd7ba3",
+    "duals.json": "f71ce9fa41be294330cd670c2a2211da2b92521f5af4101dee4f5fb6ea2cae4d",
+    "ledger.py": "763431779d0bf6ed8d56f911bd43e4ac175b71cb63dc3abdf7fdbe9a93635d4e",
+    "reproduce.sh": "53855cae6b82a54e45e201a0db663781bed6bf0631d31ba2ab7a9f1f9f0f3f3a",
+    "results.txt": "5640a60db8eac3f814910e1d052a8b53241ffbc395189d7fbf747360d62f810e",
+    "verify.py": "82e13a4b365739cd4bf568d4902ccbdf9218606538def86176cda1854ebf52c0"
+  }
+}

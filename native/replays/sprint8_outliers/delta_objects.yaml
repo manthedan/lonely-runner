@@ -1,0 +1,16 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S8_OUTLIERS_ENDPOINT",
+      "kind": "proto_definition",
+      "symbol": "e(F)",
+      "definition": "For q₁>q₂ two partnered holes and F a unit modulo q₂ in [d₂,k₂d₂), record a single integer e with eF≡k₁q₁ mod q₂ and |k₁q₁x−ne|≤q₂ at both x=1/k₂ and x=d₂/F, if it exists.",
+      "invariants": [
+        "If 2kᵢdᵢ<n then eF=k₁(q₁−q₂) and F≥k₁d₁. If additionally gcd(q₁,q₂)>1 then at most one such F admits this certificate."
+      ],
+      "status": "audited",
+      "source": "External Sprint 8 outliers/blueprint.md Step 11."
+    }
+  ],
+  "counterexamples": []
+}

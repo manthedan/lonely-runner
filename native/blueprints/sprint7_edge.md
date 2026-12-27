@@ -1,0 +1,21 @@
+# The sharp height for one free order with two left bands
+
+**1. Claim.** In [low Step 1](sprint7_low.md) take 2≤C<3. Just the two ordinary left bands 2−α<q/n<2 and 3−α<q/n<3 suffice for all the equivalences, for any fixed 0<α<1. In particular at height 9/4 the existence of one free k per n with k/n→2 from below, φ(k)/k→1 and o(n) missed reduced numerators at k is equivalent to o(n) edits from the nearer of the two grids. Also equivalent is a signed unit tiling at every weak limit, with the direction allowed to depend on the limit. The height 3 is the first failure for this statement about arbitrarily narrow bands, even for n−1 speeds, gcd one, and k prime with every reduced trial hit strictly. This endpoint example does not impose all orders through 3n.
+
+**2. The substitute for the right band.** Consider a convergent extraction with a tiling direction s and notation F as in [fan](sprint7_fan.md). Take any compact interval of order ratios strictly inside (max(C,3−α),3). For all sufficiently small positive x, if h/n is close to x and q/n is in this interval, the only hits at an inverse of h are h and 2h. Indeed q−2h exceeds the height, and the signed numerator index has magnitude at most two. Therefore
+
+    F(x,r)+F(2x,2r) ≥ 1      a.e. for all sufficiently small positive x and Haar marks r.   (4)
+
+For completeness, take h in class r mod P! and q in class 1 mod P! and average over the two intervals. By the CRT tail argument of fan Step 4 the nonprimitive loss is at most Σ_{p>P}1/p² in the limit. Coprime failures cost o(n²) on the fixed rectangle. The h contributions converge to the respective class means in r mod P! and 2r mod 2P!, averaged over the h interval and its double. Shrink the h interval by differentiation and increase P by cylinder differentiation. This proves (4).
+
+All other terms of fan (2) are nonnegative. Thus (4) suffices for fan Steps 5–7, which use only the left band below 2, tiling, and inequality (2). In particular there is an effective common interval period, a positive zero interval on each limit, and β>0 as in [gap Step 10](sprint7_gap.md). Now low applies. A free order gives the tiling hypothesis by gap Step 2, and β>0 gives the sequence of free orders by fan Step 2, neither using the additional band. This proves Step 1 below three.
+
+**3. Endpoint example.** Take unbounded odd primes p≥11 and n=(p+1)/2. Put k=p=2n−1, d=⌊n/2⌋ and
+
+    V = {k−h : 1≤h≤d} ∪ {k+h : d<h≤n−1}.
+
+The blocks are consecutive within themselves, distinct and positive. Their total size is n−1, the gcd is one, and the maximum is 3n−2. No multiple of k occurs. Each signed inverse pair ±h modulo k, 1≤h≤n−1, has exactly one representative, so every reduced numerator is hit strictly at k. For all fixed 0<α≤1/2 every other order immediately below 2n in the band belongs to V. So does every order immediately below 3n in the band except possibly 3n−1. This costs at most O(n) misses. The prime filter gives β=0 since k is the only possible free order sufficiently close to 2n. For any grid of fixed step g≥2 at most (n−1)/g+2 selected speeds are divisible by g. For step 1 they are all above n. Thus there is linear separation even from the third grid.
+
+The signed limiting indicator is independent of the mark and supported on ±((3/2,2)∪(5/2,3)), with endpoints immaterial. Its translates by two tile because the four intervals project modulo two onto the consecutive half-unit quarters of the circle of length two. In particular even all tiling directions need not give a positive filtered fraction under these two bands at height three.
+
+**4. Failure on the missing side.** For any 0<ε<1/4 take 2+3ε/4<q/n<2+ε and ε/8<h/n<ε/4. At an inverse of h the only possible positive lifts are among h,2h,q,q±h,q±2h, since 2q−2h is too large. The first two are below n. All the others are strictly between 2n and 5n/2 with fixed margins on an interior rectangle, hence outside the blocks for large n. The coprime rectangle count gives Ω_ε(n²) misses in every fixed band immediately above 2n. The distance is at least 3/q there, so disjoint arcs of radius c_ε/n² also give positive limiting lower clear measure. This obstruction concerns the choice of band, with no assertion about almost-covers.

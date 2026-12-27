@@ -1,0 +1,6 @@
+grid 24 base rows 8353 box variables 316
+caps in units of 8192 7563 7522 7249 7011 6707 6473 6208 6130 6241 6312 6438 6339
+caps in units of 8192 5449 5371 5159 5016 4816 4491 4374 4421 4622 4781 4980 5049
+upper bound on low omission density 15387/10000000000
+verified 43 duals 7843 positive weights
+density contradiction passed

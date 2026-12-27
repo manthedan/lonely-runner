@@ -1,0 +1,4 @@
+box comparisons and exact deficit checks 883 11
+pushforwards, including nonprimitive coefficients 752
+prime-power direction counts 24
+ordinary inverse lists above two 5852

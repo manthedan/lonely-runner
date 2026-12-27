@@ -1,0 +1,7 @@
+exhaustive comparisons 3048
+small-denominator sides and distinct fractions 228 1604
+exact hole families 64 and capped pairs 20
+family 16 32 [12] misses 4
+family 20 80 [15] misses 8
+family 32 72 [24, 26, 28, 30] misses 40
+family 47 64 [42, 45] misses 36

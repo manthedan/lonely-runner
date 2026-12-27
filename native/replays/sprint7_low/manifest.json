@@ -1,0 +1,15 @@
+{
+  "wave_id": "sprint7_low",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_S7_POSITIVE_FREE_GRID"
+  ],
+  "files": {
+    "blueprint.md": "f9e56fe699a6fe41d9e00c8c90d9c48dbe998324448ab6020d4c9dc75c40fc92",
+    "delta_claims.jsonl": "5469339197e308f4c4cba52392747cd9f58c176f11f94e63d844c48356c85824",
+    "delta_objects.yaml": "f2e437774e89066bf843c145b1487cb3968b2f08393aa76d05754ef1cf392543",
+    "reproduce.sh": "43025a3c1cef854a4b79177c7f2ce1e94b3564ff7fe29c1a9f13d323afc5ddf8",
+    "results.txt": "f926839771647ec133b9adcbeeaba431fd724177adc06efa95f22123797791bd",
+    "verify.py": "8106e4aa42a0e2df8cf2577033c0bb29457b064335c8e8eedb5e4abe27d77ac4"
+  }
+}

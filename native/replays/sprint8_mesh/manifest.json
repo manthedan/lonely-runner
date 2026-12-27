@@ -1,0 +1,17 @@
+{
+  "wave_id": "sprint8_mesh",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_S8_MESH_UNIVERSAL",
+    "THM_S8_MESH_FRAMES",
+    "THM_S8_MESH_SHARP"
+  ],
+  "files": {
+    "blueprint.md": "a1b02906f545fe27d11f6b5e0a4b558e7df41f0e95005da14618a109cb202136",
+    "delta_claims.jsonl": "059e34ddba138d3c067042d578d0eeb69130c9ea6a2baa31fffed9fc0107bdbf",
+    "delta_objects.yaml": "26d0d827c750f06e4abe22e4955e357b11b95a262ca36d7703e7d2be6922483a",
+    "reproduce.sh": "43025a3c1cef854a4b79177c7f2ce1e94b3564ff7fe29c1a9f13d323afc5ddf8",
+    "results.txt": "b8666e1313198d5f4c770931aa2d6a384e6f75aeb7615d61e3e3f53ba0bd717b",
+    "verify.py": "2b71e2f02a95600cec61d89bfbfde8a1f095c9038f35bb7a2402eda67c7dd35d"
+  }
+}

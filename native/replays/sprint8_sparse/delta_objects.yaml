@@ -1,0 +1,15 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S8_SPARSE",
+      "kind": "proto_definition",
+      "symbol": "r",
+      "definition": "Minimum number of additional distinct speeds through H required to ensure L<1/n.",
+      "invariants": [
+        "For the specified triples the minimum for L≤1/n is the same."
+      ],
+      "status": "audited",
+      "source": "Sprint 8 sparse Steps 1–7."
+    }
+  ]
+}

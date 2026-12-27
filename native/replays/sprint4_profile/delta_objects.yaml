@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT4_PROFILE",
+      "kind": "proto_definition",
+      "symbol": "L_p(t), K_p(t), F_r(h)",
+      "definition": "Mod-four omission density and essential upper value of the odd-prime totient ratio, together with one common mod-four allocation of high weights. The normalization for each residue is 4/n.",
+      "invariants": [
+        "L_p is dominated by the distribution function of the mark evaluated at K_p.",
+        "Affine tests with nonconstant images can be integrated along lines."
+      ],
+      "status": "audited",
+      "source": "Fourth sprint, profile/blueprint.md"
+    }
+  ],
+  "counterexamples": []
+}

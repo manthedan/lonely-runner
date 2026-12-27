@@ -1,0 +1,15 @@
+{
+  "wave_id": "sprint8_cutoff",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_S8_CUTOFF_ALL"
+  ],
+  "files": {
+    "blueprint.md": "899d35771de753267716ada63c132dd18b6a6ed08690772f9abd9173de72f0f0",
+    "delta_claims.jsonl": "f747ae37b8fd0c7a3d1f182a8b333e4cd9dce151f6fd30e60b327050ee1efc69",
+    "delta_objects.yaml": "f6808aabc64a16695f4309966759cb3e2e885c8d7752e9d5dac91493ea04991e",
+    "reproduce.sh": "43025a3c1cef854a4b79177c7f2ce1e94b3564ff7fe29c1a9f13d323afc5ddf8",
+    "results.txt": "73db2af53c97dcfbc4ef42a63a11b7d4e04448941f5730fb5e9a57ce7b87c6e0",
+    "verify.py": "bec2ead0f4c149e3c5de2b6fcffc65bc6b12cd9363ffca6f19d57c6e29c1152c"
+  }
+}

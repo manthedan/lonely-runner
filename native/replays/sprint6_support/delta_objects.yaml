@@ -1,0 +1,16 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S6_MIDDLE_COUNTS",
+      "kind": "proto_definition",
+      "symbol": "m_r",
+      "definition": "Selected class r modulo six in (n,7n/4), counted with weight 1/n per label.",
+      "invariants": [
+        "A full class has limiting count 1/8. Both grids have zero middle odd mass."
+      ],
+      "status": "audited",
+      "source": "Sixth external sprint, support against fd415a45."
+    }
+  ],
+  "counterexamples": []
+}

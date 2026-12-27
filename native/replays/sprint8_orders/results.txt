@@ -1,0 +1,2 @@
+residue cases d=4..160 [322495, 207511, 833926, 1183]
+d n H holes candidates first strict miss q h numerator min residue 5 20000 45000 20 399264 87997 26349 63407 5

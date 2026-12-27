@@ -1,0 +1,16 @@
+{
+  "wave_id": "sprint7_gap",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_S7_ROUGH_GAP"
+  ],
+  "files": {
+    "blueprint.md": "6517e94f57006becffc328c1e2a9c91190755609dc06ee46d9035bf24181bf63",
+    "corrected.md": "d35249b140608176507ed89fd6dce6e33d4885dc1677b3a49f95d07f35fed47b",
+    "delta_claims.jsonl": "591214bc84c00faf241111356c546d0fa15785de441178cf6570523e234127b7",
+    "delta_objects.yaml": "f2e437774e89066bf843c145b1487cb3968b2f08393aa76d05754ef1cf392543",
+    "reproduce.sh": "43025a3c1cef854a4b79177c7f2ce1e94b3564ff7fe29c1a9f13d323afc5ddf8",
+    "results.txt": "5dbfce5853aa22208e8bbb011e23a889dd75966913ebe624b3a7a252265b6957",
+    "verify.py": "be19d520327463ddb5dab7d18ab117abab6cc28b0a4d47873732d0b90e282983"
+  }
+}

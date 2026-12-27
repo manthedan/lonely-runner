@@ -7636,6 +7636,264 @@
         "In the lower band only q and 2q can block.",
         "For the specified upper tests only q,h,q−h can block."
       ]
+    },
+    {
+      "id": "OBJ_SPRINT4_PROFILE",
+      "kind": "proto_definition",
+      "symbol": "L_p(t), K_p(t), F_r(h)",
+      "definition": "Mod-four omission density and essential upper value of the odd-prime totient ratio, together with one common mod-four allocation of high weights. The normalization for each residue is 4/n.",
+      "invariants": [
+        "L_p is dominated by the distribution function of the mark evaluated at K_p.",
+        "Affine tests with nonconstant images can be integrated along lines."
+      ],
+      "status": "audited",
+      "source": "Fourth sprint, profile/blueprint.md"
+    },
+    {
+      "id": "OBJ_SPRINT4_DOUBLE_GAP",
+      "kind": "proto_definition",
+      "symbol": "G_n(y)",
+      "definition": "The set of integers z in [n-y,2(n-y)) coprime to y, for n/2<y<n.",
+      "invariants": [
+        "An empty set implies y even.",
+        "At a failing gap the test denominator 2y+z is strictly below 2n."
+      ],
+      "status": "audited",
+      "source": "Fourth sprint, equality/blueprint.md"
+    },
+    {
+      "id": "OBJ_SPRINT4_UPPER_DECISIONS",
+      "kind": "proto_definition",
+      "symbol": "sigma_i",
+      "definition": "For each of the six bins of length 1/24 from 1/2 to 3/4, compare the essential supremum of either unpaired even mark with 5161/8192.",
+      "invariants": [
+        "A low branch caps both unpaired densities.",
+        "A high branch forces occupancy on common odd high intervals."
+      ],
+      "status": "audited",
+      "source": "Fourth sprint, wide/blueprint.md"
+    },
+    {
+      "id": "OBJ_SPRINT4_CUBIC_ERASER",
+      "kind": "proto_definition",
+      "symbol": "z(q,r)",
+      "definition": "For distinct coprime q,r in (n/2,n) take the unique even number among q+r, q+2r, 2q+r. Its half is the potential third replacement index if below n, and the empty symbol otherwise.",
+      "invariants": [
+        "The midpoint is the sole possibility for an odd pair.",
+        "In a mixed pair only the odd index is doubled inside this sum."
+      ],
+      "status": "audited",
+      "source": "Fourth sprint, cubic/blueprint.md"
+    },
+    {
+      "id": "OBJ_S6_SPLIT_UNIT_FILTER",
+      "kind": "proto_definition",
+      "symbol": "J, K, T, r",
+      "definition": "For integer P>=3 take M with prime divisors exactly the primes <=P and nonempty W of units mod M all congruent to e=1 or all to e=5 mod 6. On G=6Z/MZ let T f(x) average f(x+a-e) over a in W. Require norm <=1/4 on mean-zero L2(G) with uniform measure. J consists of integers h in (n,7n/4) reducing into W, and K of those in J with product over odd prime divisors of h of 1-1/p greater than 1-1/P. Put r(A)=|A intersect V|/|A|, zero when empty.",
+      "invariants": [
+        "All units of M in either prescribed class e give an admissible filter.",
+        "Adjoining full unit sets at new primes >=5 preserves the centered norm bound."
+      ],
+      "status": "audited",
+      "source": "Sprint 6 units/blueprint.md Step 2, external draft at fd415a45."
+    },
+    {
+      "id": "OBJ_S6_TWO_ACTIVATIONS",
+      "kind": "proto_definition",
+      "symbol": "X(i,r)",
+      "definition": "At height floor(9n/4), take the limiting active fraction on bin (in/24,(i+1)n/24) and residue r mod 6. For d below n, activity means d selected or d>n/2 and 2d selected. For odd v above n, activity means v selected or v<9n/8, 3 not dividing v and 2v selected. Join low and high variables when ordinary coprime tests have only those activations after discounting one negligible middle class e in {2,4}.",
+      "invariants": [
+        "Low double witnesses end at 2n. High double witnesses are above 2n and prime to three.",
+        "For each edge with means X,Y the inequality 16X+16Y-15XY>=16 holds under the hypotheses of Step 6.",
+        "Negating all residue labels transports the edge graph for e=4 to that for e=2."
+      ],
+      "status": "audited",
+      "source": "Sprint 6 asymmetric/blueprint.md Steps 5-7. External draft against fd415a45."
+    },
+    {
+      "id": "OBJ_S6_MIDDLE_COVER_GRAPH",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "G",
+      "definition": "Vertices are conditional bin occupancies. An edge records a full rectangle of a strict triple where the third label is absent on class 3 modulo 6.",
+      "invariants": [
+        "The vertices of occupancy at least 4/5 cover every edge.",
+        "A covered vertex of occupancy X forces each neighbor Y to satisfy 4X+Y>=4."
+      ],
+      "source": "External Sprint 6 mixed/third proof."
+    },
+    {
+      "id": "OBJ_S6_MIDDLE_COUNTS",
+      "kind": "proto_definition",
+      "symbol": "m_r",
+      "definition": "Selected class r modulo six in (n,7n/4), counted with weight 1/n per label.",
+      "invariants": [
+        "A full class has limiting count 1/8. Both grids have zero middle odd mass."
+      ],
+      "status": "audited",
+      "source": "Sixth external sprint, support against fd415a45."
+    },
+    {
+      "id": "OBJ_S6_REFLECTED_DIFFERENCES",
+      "kind": "proto_definition",
+      "symbol": "W_d(i)=B_{i+d}−D_i",
+      "definition": "On an arithmetic progression x+is, set B_i=1_V(k−x−is), D_i=1_V(k+x+is). For d in {1,2,4,8}, the difference between the signed list counts at omitted orders k−ds and k for h=x+is, where the lists are (h,q−h,q+h), is W_d(i)−W_d(i−d).",
+      "invariants": [
+        "Suppose d<e are two such powers with e/d≤4, and the differences vanish for both powers and −8≤i≤56. Then B_0=B_24=B_48 by summing the differences twice.",
+        "The period comparison on bits needs no independence of the two reflected membership fields."
+      ],
+      "status": "audited",
+      "source": "Sprint 6 missing, Steps 5–6. External draft."
+    },
+    {
+      "id": "OBJ_S7_UNIT_RADII",
+      "kind": "proto_definition",
+      "symbol": "R_i, A(u)",
+      "definition": "Let R_i be real, nonnegative and L-periodic on the integers, R_0>0. For every unit u modulo L require the cells of centers j and lengths R_{ju}>0 to tile the line in order. A(u) is the union of their closed middle two thirds.",
+      "invariants": [
+        "Every pair of active labels i,j has R_i+R_j≤2 gcd(i−j,L).",
+        "Scaling all lengths and active labels by a common positive integer preserves the tests after scaling the period too."
+      ],
+      "status": "audited",
+      "source": "External Sprint 7 radii/blueprint.md at fd415a45 Steps 1–5."
+    },
+    {
+      "id": "OBJ_S7_ORDERED_CUTS",
+      "kind": "proto_definition",
+      "symbol": "d_i, R_i, U_n",
+      "definition": "In an L-periodic signed interval model I_{−i}=−I_i with ordered cells 2i−I_i partitioning the line, let d_i be the right endpoint of the last active cell up to index i and R_i=d_i−2i. The asymmetric U_n consists of odd labels and multiples of six through n, plus all labels congruent to 5 modulo six through 3n.",
+      "invariants": [
+        "Cuts repeat across empty labels. For active i one has I_i=[−R_i,2−R_{i−1}].",
+        "For U_n the cuts are 1,5,7,11 modulo 12 and the opposite direction fails."
+      ],
+      "status": "audited",
+      "source": "External Sprint 7 asym/blueprint.md Steps 1,3,8 at fd415a45."
+    },
+    {
+      "id": "OBJ_S8_OUTLIERS_ENDPOINT",
+      "kind": "proto_definition",
+      "symbol": "e(F)",
+      "definition": "For q₁>q₂ two partnered holes and F a unit modulo q₂ in [d₂,k₂d₂), record a single integer e with eF≡k₁q₁ mod q₂ and |k₁q₁x−ne|≤q₂ at both x=1/k₂ and x=d₂/F, if it exists.",
+      "invariants": [
+        "If 2kᵢdᵢ<n then eF=k₁(q₁−q₂) and F≥k₁d₁. If additionally gcd(q₁,q₂)>1 then at most one such F admits this certificate."
+      ],
+      "status": "audited",
+      "source": "External Sprint 8 outliers/blueprint.md Step 11."
+    },
+    {
+      "id": "OBJ_S8_PAIRED",
+      "kind": "proto_definition",
+      "symbol": "A",
+      "definition": "Minimum of k_j d_j over all other insertions hitting the right endpoint at any failed unit in the earliest failed gap.",
+      "invariants": [
+        "Under the equality hypothesis, every unit F of that first failed gap must have p-free part at least A for p the least prime not dividing the failed hole."
+      ],
+      "status": "audited",
+      "source": "Sprint 8 paired Steps 3–5."
+    },
+    {
+      "id": "OBJ_S8_REMOVAL",
+      "kind": "proto_definition",
+      "symbol": "Q_n",
+      "definition": "Uniform disjoint-label primitive solution from a matching followed by uniform choice of a preimage under the sum of kernel directions.",
+      "invariants": [
+        "Each proper set of coordinates has law bounded above by a constant times product uniform, although the entire law need not."
+      ],
+      "status": "audited",
+      "source": "Sprint 8 removal Steps 3–8."
+    },
+    {
+      "id": "OBJ_S8_FAREY_HOLES",
+      "kind": "proto_definition",
+      "symbol": "E",
+      "definition": "For n≥4 let E be a nonempty subset of the integers in [2,n−1]. Remove every multiple of every q in E from [1,H], where the q have a common prime and satisfy 2H(n-q)<n(H-q).",
+      "invariants": [
+        "Every inverse residue lift at a primitive center with denominator q in E remains selected."
+      ],
+      "status": "audited",
+      "source": "Sprint 8 farey Step 6."
+    },
+    {
+      "id": "OBJ_S8_SPARSE",
+      "kind": "proto_definition",
+      "symbol": "r",
+      "definition": "Minimum number of additional distinct speeds through H required to ensure L<1/n.",
+      "invariants": [
+        "For the specified triples the minimum for L≤1/n is the same."
+      ],
+      "status": "audited",
+      "source": "Sprint 8 sparse Steps 1–7."
+    },
+    {
+      "id": "OBJ_S8_ORDERS_SHEAR",
+      "kind": "proto_definition",
+      "symbol": "W_s",
+      "definition": "W_s=s(C-e)/d+A_s e^2, A_s the centered representative of Ls modulo 2d for |s|<d, L=d-1 or d-2 according to even or odd d.",
+      "invariants": [
+        "L a unit modulo 2d",
+        "Antisymmetric on the indicated index range"
+      ],
+      "status": "audited",
+      "source": "External Sprint 8 orders/blueprint.md Step 2."
+    },
+    {
+      "id": "OBJ_S8_REDUCTION_LIST",
+      "kind": "proto_definition",
+      "symbol": "L(X)",
+      "definition": "For X=(x,y) with 0<x<y/2 and 0<y<2C, the integral coefficient rows (i,j) with |i|<y and 0<ix+jy<C.",
+      "invariants": [
+        "Finite off y=0",
+        "Constant on open cells after trimming y away from zero"
+      ],
+      "status": "audited",
+      "source": "External Sprint 8 reduction/blueprint.md Steps 2–4."
+    },
+    {
+      "id": "OBJ_S8_CUTOFF_PROJECTION",
+      "kind": "proto_definition",
+      "symbol": "Y in {x,y−x}",
+      "definition": "For generic inverse coordinates 0<x<y/2, B<y<2C, project to a denominator Y=x or y−x with 1<Y<B and floor(Y)y+C<ceil(y)Y. Complete Y to a unimodular pair by reducing the first row modulo Y up to sign.",
+      "invariants": [
+        "Every composed output label below height C has x coefficient of magnitude strictly less than ceil(y).",
+        "A successful projection gives D or a unimodular M in the initial-band reduction."
+      ],
+      "status": "audited",
+      "source": "External Sprint 8 cutoff/blueprint.md Steps 2–3."
+    },
+    {
+      "id": "OBJ_S8_GEOMETRY_CATALOGUE",
+      "kind": "proto_definition",
+      "symbol": "G(9/4)",
+      "definition": "The ordinary list catalogue of geometry/blueprint.md Steps 5–6. Test the initial double at root ratio in (0,3/8) or (3/4,1), the initial triple on (3/8,3/4), and the eight ordered coprime families T,D,Ua,Ub,Ma,Mb,Fb,Fs on the exact domains there. The last two together test {|d-e|,d,e,d+e,2d} at coprime integer inputs with 1<d/n<9/8, 2-d/n<e/n<9/8 and d≠e.",
+      "invariants": [
+        "Generic reductions to two-generator sublists can always use determinant ±1.",
+        "Every listed shape has a positive-measure domain and no proper listed subtest off the boundary lines."
+      ],
+      "status": "audited",
+      "source": "External Sprint 8 geometry/blueprint.md Steps 5–10 at fd415a45."
+    },
+    {
+      "id": "OBJ_S8_ROUNDING_CUT",
+      "kind": "proto_definition",
+      "symbol": "P(U)",
+      "definition": "At height 9/4 fix any measurable binary upper mask U on (2/3,9/4) × profinite integers. In OBJ_S8_GEOMETRY_CATALOGUE discard hit lists and erase unselected upper entries from the rest. Price is infinite for positive-measure empty residuals. Otherwise A below b=2/3 removes pure singletons and the roots of singleton demands on positive-measure fibers of partners. With μ length times Haar and D(x,j)=(2x,2j), set P(U)=μ(U)+b−Σ_{k≥1}(−1)^{k−1} μ(⋂_{i=0}^{k−1} D^{−i}A).",
+      "invariants": [
+        "The series converges absolutely and gives an exact rational for rational interval-residue masks when finite.",
+        "Residual pairs lie only on pure doubling paths. An omission from each alternate vertex of a free run, starting at its highest position, attains the minimum selected mass."
+      ],
+      "status": "audited",
+      "source": "External Sprint 8 rounding/blueprint.md Steps 7–10, with the list domains in geometry/blueprint.md Steps 5–6."
+    },
+    {
+      "id": "OBJ_S8_MESH",
+      "kind": "proto_definition",
+      "symbol": "N0",
+      "definition": "For height bound A, modulus M, bin denominator D, R=4(A+1), r=1/(32R^3), B=8192 AMD/r, set N0=B(1+ceil(log2 B)).",
+      "invariants": [
+        "One scale at or above N0 suffices to test the underlying bins."
+      ],
+      "status": "audited",
+      "source": "Sprint 8 mesh Steps 1–5."
     }
   ],
   "counterexamples": [

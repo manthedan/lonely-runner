@@ -1,0 +1,15 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S8_FAREY_HOLES",
+      "kind": "proto_definition",
+      "symbol": "E",
+      "definition": "For n≥4 let E be a nonempty subset of the integers in [2,n−1]. Remove every multiple of every q in E from [1,H], where the q have a common prime and satisfy 2H(n-q)<n(H-q).",
+      "invariants": [
+        "Every inverse residue lift at a primitive center with denominator q in E remains selected."
+      ],
+      "status": "audited",
+      "source": "Sprint 8 farey Step 6."
+    }
+  ]
+}

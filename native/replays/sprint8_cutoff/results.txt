@@ -1,0 +1,7 @@
+Upper: eliminated 2398 complementary linear systems, low heights and d=4..64
+Lower: 3 small-height cells, 87 sparse sources, 117635 admissible-shape matrix trials; all 29 switches admit a unimodular projection
+Abstract: (2) impossible for 87291 triples (d,m,r) through d=64, 31713 with short J; 61 switch controls recover A=-1
+Finite n,H,q,h 12 25 47 18 strict below q; misses at q 2 clear measure 1/3300
+Finite n,H,q,h 26 57 113 34 strict below q; misses at q 2 clear measure 17/41496
+Finite n,H,q,h 15 40 79 33 strict below q; misses at q 2 clear measure 11/11700
+Finite n,H,q,h 24 76 151 54 strict below q; misses at q 2 clear measure 17/68400

@@ -1,0 +1,4 @@
+excluded counts by size [1, 6, 15, 20, 15, 5, 0] remaining masks [(1, 2, 3, 4, 5), (0, 1, 2, 3, 4, 5)]
+grid controls, reduced rows 13328
+separation supplied by the upper unit classes 5/144
+support implications OK

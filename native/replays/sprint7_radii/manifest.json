@@ -1,0 +1,16 @@
+{
+  "wave_id": "sprint7_radii",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_S7_UNIT_RADII",
+    "THM_S7_ORDINARY_TWO_THREE"
+  ],
+  "files": {
+    "blueprint.md": "d52a5173bc967fb8f7bac986849fe5744925f8f47336b95128998fa02eb8fc7f",
+    "delta_claims.jsonl": "2c78a4f01f286f89ff94df90175d2c9b462265fd336be8302ae93662d25093da",
+    "delta_objects.yaml": "47dc9a5dd16b302a1789daabd91a178814ed7b0cc775a13dee2c2ac4d5917db2",
+    "reproduce.sh": "12e331ca60e1e6a92f3b058f914a0d174b4cf43a0a5ac8ded16213d992e2a9c9",
+    "results.txt": "2ee60f1858191d626a7cfd28855b5a7c0987f9140f9728eabcd2a0f1c1713cd3",
+    "verify.py": "6c18d2a20f6ccb93da68776dae285f44a4681de01696fb201b39f5fec7babe2d"
+  }
+}

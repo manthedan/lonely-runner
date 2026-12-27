@@ -1,0 +1,16 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S8_REDUCTION_LIST",
+      "kind": "proto_definition",
+      "symbol": "L(X)",
+      "definition": "For X=(x,y) with 0<x<y/2 and 0<y<2C, the integral coefficient rows (i,j) with |i|<y and 0<ix+jy<C.",
+      "invariants": [
+        "Finite off y=0",
+        "Constant on open cells after trimming y away from zero"
+      ],
+      "status": "audited",
+      "source": "External Sprint 8 reduction/blueprint.md Steps 2–4."
+    }
+  ]
+}

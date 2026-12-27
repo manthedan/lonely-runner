@@ -1,0 +1,15 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S8_PAIRED",
+      "kind": "proto_definition",
+      "symbol": "A",
+      "definition": "Minimum of k_j d_j over all other insertions hitting the right endpoint at any failed unit in the earliest failed gap.",
+      "invariants": [
+        "Under the equality hypothesis, every unit F of that first failed gap must have p-free part at least A for p the least prime not dividing the failed hole."
+      ],
+      "status": "audited",
+      "source": "Sprint 8 paired Steps 3–5."
+    }
+  ]
+}

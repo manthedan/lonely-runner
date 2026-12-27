@@ -1,0 +1,9 @@
+Oracle: canonical sets 10 two grids, F_KILL, 239/240, G2, 1347
+Six rows: surviving cut comparisons after 0..6 rows 24165 3385 634 280 148 136 0
+Ordered cells [(-1, 1), (1, 5), (5, 7), (7, 11), (11, 13)] reverse overlap, strict full tests n=2..72 incl. endpoints
+Negative and dilation controls at n=47 (scale, strict misses) [(1, 208), (2, 316), (4, 328), (8, 64), (16, 0), (32, 0), (48, 0)]
+Blocked units 16 of 32 all remaining units tile
+Weak misses in short bands at insufficient dilations 16
+Primitive n 30035 size 30034 free k 58081 all odd coprime Q>2t tested 5761
+Immediately above 3: direct rational samples for epsilon=1/2,1/8,1/32 14
+PASS sprint7_asym exact controls

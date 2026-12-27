@@ -1,0 +1,3 @@
+uniform proper faces with singular complete matching 9
+finite repairs, zero original measure, equality requiring additions 1002 29 15
+strict lists and inward perturbations 10933

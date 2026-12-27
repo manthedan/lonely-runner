@@ -1,0 +1,17 @@
+{
+  "wave_id": "sprint6_mixed_third",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_S6_MIDDLE_THREE"
+  ],
+  "files": {
+    "blueprint.md": "f3759055ff0ecf571af450186eb00e703601ddee819324c04acb06ed1d6acfc4",
+    "certificate.json": "bb604c8fc223dc32347a43069064893ac3373f72c05eaed04281dd3045da260c",
+    "delta_claims.jsonl": "add00babba16343a9b8958821aa186e0306b6056a975f5db13c5e48e376afeeb",
+    "delta_objects.yaml": "0af715d21f2eb3240a2be5bcb0da6fe2c4c24319cb5f44c61a208dc43f3e64cd",
+    "reproduce.sh": "36754df455d22df3880b53c7824afac70f806c7d8d7b2a507d696788583bb4e9",
+    "results.txt": "c83bfe87b83632d0bb229b5c55fb014ecb0c12b000c5026ee7bac1d03fe44e2e",
+    "rows.py": "515d47319c819fc626c421ba0255a841d16d679daa595c4e1febdf351e611acd",
+    "verify.py": "302137db2fe9143ac10d3fc4daf2eecd3f6a7e2e88d9d18c1b30855bc4bb1f7f"
+  }
+}

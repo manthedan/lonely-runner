@@ -10,6 +10,7 @@
     "delta_objects.yaml": "9f0c9322c15cb2735d97a71b8ac7f2e848bfbf482f7b45e00fbd24447773a0b8",
     "reproduce.sh": "e82f1259290ccbb71b51131904c35d806dd71b4ac78855c8278ed36bc31a042a",
     "results.txt": "8847a3106af0d0cbd3e6c35b503da74ee6960decaa33b305e0c9def89cf4bed0",
-    "verify.py": "3d1f13a0b93ea9f2141655be5ef322774445e5f20e31eb874b69c0a8ac65b19e"
+    "verify.py": "3d1f13a0b93ea9f2141655be5ef322774445e5f20e31eb874b69c0a8ac65b19e",
+    "manifest.sha256": "a579c7a49693df558e8594f5553f69ae1129f6ccfb739ce5714a52cdc51054dc"
   }
 }

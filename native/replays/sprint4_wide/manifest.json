@@ -14,6 +14,7 @@
     "results.txt": "cb085af69ee0ce0aed30c8d8400d5d0daed5c1489571f300ba74a42e37e4efde",
     "rich.py": "27f0fabe95b003e3907a16e1da59074b3d0515331ac6c9e1e699e6a5a4d96e60",
     "unpaired.md": "bef5dd362c19c021b1c9ad6630403f41ad3440aeefb696a8bccbfb88ecf7397a",
-    "verify.py": "a37639af56e43ea2eb1f146f42033adab5198027c146e4becaeac28c58336e9f"
+    "verify.py": "a37639af56e43ea2eb1f146f42033adab5198027c146e4becaeac28c58336e9f",
+    "manifest.sha256": "1d449a1747d2550f5b64794d04e7c096ddae8f30503fdd4f595877c4b42c8de5"
   }
 }

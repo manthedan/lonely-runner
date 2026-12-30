@@ -11,6 +11,7 @@
     "formula.py": "f5d1cb4c4a23deb47a912ef08ccbc4f7b1afbc71c6064f5311b16c6631c5f8cb",
     "reproduce.sh": "53855cae6b82a54e45e201a0db663781bed6bf0631d31ba2ab7a9f1f9f0f3f3a",
     "results.txt": "82cfd3f36f549bb1fead739281409df21ddceaaceeab31be71a855cc23b20e22",
-    "verify.py": "5bba5ba5f47bbf00beccf87b80237f76c2476a3ca8ef0658f965c9e0b42e4bde"
+    "verify.py": "5bba5ba5f47bbf00beccf87b80237f76c2476a3ca8ef0658f965c9e0b42e4bde",
+    "manifest.sha256": "da467292662dd579935e5c39830a1222236e00b4b18df887beb9334bb6db7178"
   }
 }

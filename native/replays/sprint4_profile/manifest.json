@@ -13,6 +13,7 @@
     "ledger.py": "763431779d0bf6ed8d56f911bd43e4ac175b71cb63dc3abdf7fdbe9a93635d4e",
     "reproduce.sh": "53855cae6b82a54e45e201a0db663781bed6bf0631d31ba2ab7a9f1f9f0f3f3a",
     "results.txt": "5640a60db8eac3f814910e1d052a8b53241ffbc395189d7fbf747360d62f810e",
-    "verify.py": "82e13a4b365739cd4bf568d4902ccbdf9218606538def86176cda1854ebf52c0"
+    "verify.py": "82e13a4b365739cd4bf568d4902ccbdf9218606538def86176cda1854ebf52c0",
+    "manifest.sha256": "ceb05e3d420876177bbc1d2154c04f77e1886db7bb4bbe791959fb95d03b39f8"
   }
 }

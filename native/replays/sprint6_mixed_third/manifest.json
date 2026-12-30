@@ -12,6 +12,7 @@
     "reproduce.sh": "36754df455d22df3880b53c7824afac70f806c7d8d7b2a507d696788583bb4e9",
     "results.txt": "c83bfe87b83632d0bb229b5c55fb014ecb0c12b000c5026ee7bac1d03fe44e2e",
     "rows.py": "515d47319c819fc626c421ba0255a841d16d679daa595c4e1febdf351e611acd",
-    "verify.py": "302137db2fe9143ac10d3fc4daf2eecd3f6a7e2e88d9d18c1b30855bc4bb1f7f"
+    "verify.py": "302137db2fe9143ac10d3fc4daf2eecd3f6a7e2e88d9d18c1b30855bc4bb1f7f",
+    "manifest.sha256": "e17fcac40a82453dffdf43384e05a561ec771382a463ebaefc31c11dd4a537ad"
   }
 }

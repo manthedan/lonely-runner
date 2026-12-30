@@ -24,6 +24,7 @@ jobs:
             scripts
             .github
             breakthroughs
+            archive/legacy/bounded-height
             archive/legacy/raw-center-tail
             archive/legacy/scale-mass
             archive/legacy/theta-sieve

@@ -12,6 +12,7 @@
     "results.txt": "cbdc3c6b8424e4fe9a5ee09411baf02b54c45da3bdce6a44e8b3f93e862a67de",
     "system.py": "a8ea36986431f55fd932a49c783a51a7f874c7a4134d8cdc4f8468c6755d5bb8",
     "tree.json.gz": "ba6817a50325e937b67c6bf512c43673c18547ea87aa9b871d9087ffd68c657e",
-    "verify.py": "5a3dc49e3a38f005535a56d40bb5bac01d4ada29e6d3393d7e1f174da350cd42"
+    "verify.py": "5a3dc49e3a38f005535a56d40bb5bac01d4ada29e6d3393d7e1f174da350cd42",
+    "manifest.sha256": "a65dcc78c12cd1c0b78e1f55cc6071dba3496f08c4c1db6afae8119e94d50694"
   }
 }

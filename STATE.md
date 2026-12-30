@@ -415,7 +415,9 @@ Three further manuscripts have Lean 4 proofs of selected results. The [verificat
 
 Palomar has registered `rank-three` (PALOMAR-2026-12-19-000264), `gain55` (PALOMAR-2026-12-21-000093), `uniform-count` (PALOMAR-2026-12-22-000003) and `defect-shifts` (PALOMAR-2026-12-24-000156).
 
-`fourier-degree-threshold` and `uniform-free-shift` passed hosted Palomar preflights in [`manthedan/lonely-runner-formal` at `26b0c8de`](https://github.com/manthedan/lonely-runner-formal/commit/26b0c8de). Registration remains unconfirmed for those two.
+The Palomar registration for `uniform-free-shift` is live as [PALOMAR-2026-12-25-000152](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000152&version=1).
+
+In `manthedan/lonely-runner-formal`, `fourier-degree-threshold` ([`cfd06788`](https://github.com/manthedan/lonely-runner-formal/commit/cfd06788)) and `rifford-first-arrival` ([`873f853b`](https://github.com/manthedan/lonely-runner-formal/commit/873f853b)) both passed hosted Palomar preflight and editorial review with 0 blockers and 0 warnings. Registration consent has been submitted for both, and both registrations are queued.
 
 ## References
 

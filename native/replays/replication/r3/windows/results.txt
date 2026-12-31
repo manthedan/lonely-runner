@@ -1,0 +1,11 @@
+oracle canonical 10 zero length 2 extra controls 4
+W4 common conditioning vs G3, comparisons and strict inflations 64512 27239
+Steps 4/6/10 prefix groups, nonsingleton projected groups, moment tests 2206 236 36
+S4/L5 actual sampling and density, prime order trials, trims, excessive prefixes, class tests 36 486 109 19656
+Step 15 load bounds, noncoprime c/f matches, exact third moments 1338 305 12
+Step 25 full ordinary races and interior boundary/cell tests 31 173
+Step 25b all outsiders order six, nonzero lifts checked on entire components 15
+Step 26 isolated base, both outcomes, full ordinary races 24
+C6-8 core, orders, classes, permutations, minimum last load 10 217 120 449247/271960832
+L9 thin-piece obstruction, J=3,5,17,81,257,625
+L10-12 fragmented base, periods, directions, uniform survival 31104 7 5310/5681

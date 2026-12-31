@@ -1,0 +1,21 @@
+Q 72 families including empty 2048 strict mark comparisons 2047
+Q 225 families including empty 256 strict mark comparisons 255
+Q 315 families including empty 2048 strict mark comparisons 2047
+exponent 8 nine rows, valuation cells 80 optimal cost equals separate bills True
+exponent 64 nine rows, valuation cells 80 optimal cost equals separate bills True
+exponent 256 nine rows, valuation cells 80 optimal cost equals separate bills True
+copies 2718/17017 16928/19635 replication r=3..64, full labels 124/135 < 58/63
+all three-vertex hypergraphs, two clones per vertex, cost and avoidance tests 384
+N=608 full 607-speed checks -1 4164 of 4725 dual cost 703/4725
+N=608 full 607-speed checks 1 4164 of 4725 dual cost 703/4725
+exterior parity 142 lists, clipped Farey cells 8000
+strict cutoff b=N/8 and unreduced 6/9 each give 2/3, even Q=6 also gives 2/3
+central switches with repeated b, even Q 48 I 11/15 ratio per mille (floor) 787
+central switches with repeated b, even Q 49 I 11/15 ratio per mille (floor) 805
+ignored numerators P_z=1, actual lift fraction at z=1/3 48/77
+large numerator mean-loss bounds 26
+threshold limit 1/2 last switch 13/28 zero cost at 27/56 I 53/91
+threshold limit 1/3 last switch 13/40 zero cost at 79/240 I 316429/374374
+finite sharpness witness N=1024 m=16, a=2, b in [3, 5, 1031, 1033, 1039, 1049, 1051, 1061, 1063, 1069, 1087, 1091, 1093, 1097, 1103, 1109] relative length > I + 1/5
+boundary 1024 16 small primes [3, 5] I 8/15 certified tail cells 1278 tail contribution to final ratio exceeds 51/1000
+boundary 24576 64 small primes [3, 5, 7] I 16/35 certified tail cells 112118 tail contribution to final ratio exceeds 77/1000

@@ -1,0 +1,25 @@
+A3 full oracle comparisons 306 multiple fractional center masks 3 zero strict 0
+E3 strict zero closed 1/8 at N=8. E2 binary improvement at N=212 107/23150400
+B7 2000 low pointwise miss t=5,15 and signed t=5 length deficit 7/2997 8/4995 -2647/149850
+B7 2002 low pointwise miss t=5,15 and signed t=5 length deficit 1/600 2/1875 1/600
+A2 one omitted partner with only {2,3}, N, floor(excess P * 10^6) 42 325057
+A2 one omitted partner with only {2,3}, N, floor(excess P * 10^6) 76 323623
+A2 one omitted partner with only {2,3}, N, floor(excess P * 10^6) 142 336523
+E1 four exceptional races at m=5 and the N=14 central overlap
+E2 first primorial N 2312 all four binary choices improved
+A3 primitive Q bits, numerator bits, floor(10^9 p) (4, 7, 40130240)
+A3 primitive Q bits, numerator bits, floor(10^9 p) (616, 2542, 9224188)
+X3 full oracle races 4 Y2 binary identities 96
+B6-7 six simultaneous comparisons with uses t=5,15, forbidden at 3, overlapping old pairs 11 8 4 27
+Y root type 0 between billionths 243576440 243576441
+Y root type 1 between billionths 220847231 220847232
+Y strict saving between 114030 and 114031 millionths
+C1 six upper bounds rounded up to millionths 171219 147657 193938 445654 297103 242109
+B3 slice and index implications with fixed t,g 5952
+C2 odd survivors 136 last 1155 maximum high bound and t 25297/270270 15
+C2 refined odd survivors 5 7 9 11 13 15 21 25 27 33 35 39 45
+C3-C4 independent x integrals, full cover leaves, depth, floor(margin*10^6) 155 10 532
+H7 short tail maximum upper (divisor sieve) and t 88165377527/1650000000000 495
+H9 coarse pairs, subdivided pairs, floor(margin*10^6) 297 15 5056
+H9 derivative envelopes at step 1/8 (5, 0) (7, 0) (9, 0) (15, 0) (21, 0) (5, 1) (7, 1) (9, 1) (11, 1) (13, 1) (15, 1) (21, 1) (25, 1) (33, 1) (35, 1)
+Alternate irregular full races, oriented pairs, contacts with j >= q, cap tests 4 28 10 8

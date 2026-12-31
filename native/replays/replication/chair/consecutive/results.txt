@@ -1,0 +1,10 @@
+Full oracle arbitrary-speed cases 414 with nonzero pair part 306
+Three independent methods 7
+Menu 50 4 16 unique winner (2, 2, 2, 2)
+Menu 68 6 64 unique winner (2, 2, 2, 2, 2, 2)
+Menu 105 8 256 unique winner (2, 2, 2, 2, 2, 2, 2, 2)
+Menu 113 4 1296 unique winner (2, 2, 2, 2)
+Menu 171 4 2401 unique winner (2, 2, 2, 2)
+Assignments 4033
+Four adjacent pair controls
+Row transition identities checked

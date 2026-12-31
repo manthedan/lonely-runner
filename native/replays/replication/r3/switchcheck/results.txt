@@ -1,0 +1,21 @@
+Physical N-1 races 131 zeros 2 slab equalities 2 k observed [-4, -3, -2, -1, 0, 1]
+X degree-four coefficient 47/584100
+Y root type 0 strictly between billionths 243576440 243576441
+Y root type 1 strictly between billionths 220847231 220847232
+Y saving strictly between millionths 114030 114031 and Z numerical bounds verified
+Z6 literal low credit misses width 7/2997 at N=2000 i=1 l=6, eight point checks
+Z8 primorial control m 2 N bits 12
+Z8 primorial control m 6 N bits 38
+Z8 primorial control m 12 N bits 89
+Z8 primorial control m 24 N bits 183
+Z8 primorial control m 48 N bits 392
+Z8 at N=212 binary gap 107/23150400
+H exceptional raw lengths checked for m from 3 to 7
+U unrestricted full races 8 off-diagonal reductions of the j=0 threshold 3 positive hits with j>=q 155
+U smooth moments through m=4096 and independent progressions, candidate counts [18, 16, 24, 16, 11]
+A arbitrary full races 8 rows without any multiple 16 speeds divisible by multiple holes 1 positive truncation losses 2
+A irregular full races 5 oriented double cells 26 capped comparisons 10
+H rough density > 19/100 tail through 2047 peak upper 5343513/100000000 at 495
+H integral envelopes needing subdivision, type 0 [5, 7, 9, 15, 21]
+H integral envelopes needing subdivision, type 1 [5, 7, 9, 11, 13, 15, 21, 25, 33, 35]
+H pairs 312 minimum certified margin > 1/300 smallest bound at (5, 0)

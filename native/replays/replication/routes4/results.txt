@@ -1,0 +1,5 @@
+Chair synthesis, conditional routes only
+Sources 35 rules 52 tests 17
+Results lost when both interval routes are disabled bounded_limit exceptional_sharpness free_limit interval_transfer positive_limit strict_upper
+Results lost without the inverse fraction step arc arc_plus free_arc_lower masked_inverse
+Requested losses

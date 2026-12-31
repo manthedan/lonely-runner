@@ -1,0 +1,24 @@
+Scattered full races, lift intervals, strict length below/above central prediction 828 8892 760 3
+above 11 2 (4, 9) [1, 3] 29/308 307/3465
+below 5 1 (1,) [11] 6/55 1/5
+closed 5 2 (3, 4) [1, 3] 0 7/30 1/5 1/5
+Two low holes sharing one row, N, actual and central 19 2263/53295 46/969
+Individual residual tests including large-numerator inequalities 1273
+Active primes [2, 3, 5, 7]
+Price, mass, cost, sharp coefficient times Euler product 6415/47571 10490170/6992937 10490170/6992937 3024966/5245085
+Omitted prime and strict gap in scaled lower bound 2 1778631702771/22008733325780
+Omitted prime and strict gap in scaled lower bound 3 249074461769/5502183331445
+Omitted prime and strict gap in scaled lower bound 5 5046335658/948652298525
+Omitted prime and strict gap in scaled lower bound 7 72893772/5502183331445
+Active primes [3, 5, 7]
+Price, mass, cost, sharp coefficient times Euler product 4865/45992 15125/11498 15125/11498 41127/60500
+Omitted prime and strict gap in scaled lower bound 3 702065659/9443445000
+Omitted prime and strict gap in scaled lower bound 5 825252207/39347687500
+Omitted prime and strict gap in scaled lower bound 7 6719133/3587045000
+Finite allocation cross-checks 6
+Mean terminal row count before extra resource (2, 3, 5, 7) 10895/6321
+Mean terminal row count before extra resource (3, 5, 7) 280/129
+Limiting CK times exp(1+h), all and odd 7/(3+2 sqrt(2)) 56/39
+Prime competition actual and central 11 13/693 20/693 40/2079 40/2079
+Prime competition actual and central 15 1171/96525 1666/96525 3332/289575 3332/289575
+Prescribed reductions and excluded primes, checked sites 84

@@ -1,0 +1,21 @@
+Hypothetical routes. No result receives a review grade.
+Source hashes 27 scenarios 10
+Rejected in either wave H3unrestricted binary_exact finite_rule no_gcd rank_two_unsplit same_primes
+Disabled A6_8
+Earlier targets recovered through a second route allocation limiting_optimum prefix_inverse prefix_law sharp_missing_count
+Currently lost individual_large_budget one_order_charged
+Disabled U2_5
+Earlier targets recovered through a second route
+Currently lost arbitrary_locations finite_transition optimized_locations rare_endpoint scattered_lower
+Disabled residues
+Earlier targets recovered through a second route
+Currently lost allocation arbitrary_locations finite_transition individual_large_budget limiting_optimum one_order_charged optimized_locations prefix_inverse prefix_law rare_endpoint residual_charge scattered_lower sharp_missing_count
+Disabled harmony
+Earlier targets recovered through a second route
+Currently lost finite_transition harmonic_approx limiting_optimum optimized_locations prefix_inverse prefix_law rare_endpoint sharp_missing_count
+Disabled X
+Earlier targets recovered through a second route
+Currently lost binary_thresholds exact_cut six_choices
+Disabled none
+Earlier targets recovered through a second route
+Currently lost

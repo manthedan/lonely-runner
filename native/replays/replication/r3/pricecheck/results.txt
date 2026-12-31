@@ -1,0 +1,37 @@
+U exact closed-only list, N=5 Q=2, (strict, model, core) 0 7/30 0
+U (N,Q,H,extras), (strict, model, core) (11, 2, [4, 9], [1, 3]) 29/308 307/3465 233/2772
+U (N,Q,H,extras), (strict, model, core) (19, 5, [2, 3], [6, 1]) 46/969 46/969 46/969
+U (N,Q,H,extras), (strict, model, core) (21, 5, [18, 19, 20], [342, 1, 3]) 232015981/6110804700 59985382/1527701175 191651657/6110804700
+U (N,Q,H,extras), (strict, model, core) (19, 2, [18], [2587]) 203244/24746645 14838/1616615 203244/24746645
+U positive full lower, actual 37 1 [1] [1009] 25/1369 953/37333
+U positive full lower, actual 53 6 [2] [4] 17/8427 1/159
+U positive full lower, actual 67 12 [1, 2] [121, 725] 449/26934 145883/5642472
+Finite prime comparison (q, steps, strict, central) 30 2 7 14130731/6685349671 129402960/46797447697 21567160/6685349671 129402960/46797447697
+Finite prime comparison (q, steps, strict, central) 15 3 7 725/48048 3615/224224 1205/64064 3615/224224
+J/V primitive trial 14 210 [9, 10, 11, 12, 13] [1365, 910, 546, 390, 1] strict 892861/8026200
+J/V primitive trial 14 105 [10, 11, 12, 13] [455, 273, 195, 1] strict 2180431/24078600
+J/V primitive trial 14 6 [11, 12, 13] [39, 26, 1] strict 11929/171990
+J/V primitive trial 14 15 [11, 12, 13] [65, 39, 1] strict 71543/859950
+R4 at 101, common model and strict difference 21869148339356091849557885804169977867/5927405638216296459274338975140187423600 383/11753875
+U/R totals [('lifts', 59263), ('positive full lower', 3), ('positive outer', 354), ('positive single-site lower', 18), ('races', 873), ('row-site', 8400), ('same', 58), ('sites', 2404), ('strict gain', 16), ('strict loss', 799), ('terminal repetitions', 15)]
+J3 denominator tuples with repetitions and composites 4992
+J/K (support, solved price, selected mass = row mass, C*K, terminal rows) [2, 3, 5, 7] 6415/47571 10490170/6992937 3024966/5245085 10895/6321
+  missing prime, C-scaled lower gap 2 1778631702771/22008733325780
+  missing prime, C-scaled lower gap 3 249074461769/5502183331445
+  missing prime, C-scaled lower gap 5 5046335658/948652298525
+  missing prime, C-scaled lower gap 7 72893772/5502183331445
+V all 1/M tilted mean in basis (1,rho), C*e*K_inf 4/7 6/7 7/(3+2 sqrt(2))
+J/K (support, solved price, selected mass = row mass, C*K, terminal rows) [3, 5, 7] 4865/45992 15125/11498 41127/60500 280/129
+  missing prime, C-scaled lower gap 3 702065659/9443445000
+  missing prime, C-scaled lower gap 5 825252207/39347687500
+  missing prime, C-scaled lower gap 7 6719133/3587045000
+V odd 1/M tilted mean, 5 fraction, C*e*K_inf 39/35 105/208 56/39
+K/V CRT fixtures, depths, largest prime cutoff 3 450 604
+P finite full assignments and multiple exchanges 8 40
+P forced-prime model (p, odd, sites, k, normalized dual gap) 7 False 290 29 1/1591520
+P forced-prime model (p, odd, sites, k, normalized dual gap) 7 True 290 29 1/1591520
+P forced-prime model (p, odd, sites, k, normalized dual gap) 11 False 2090 209 1/31156048
+P forced-prime model (p, odd, sites, k, normalized dual gap) 11 True 2090 209 1/31156048
+P forced-prime model (p, odd, sites, k, normalized dual gap) 13 False 23090 2309 3/1562444884
+P forced-prime model (p, odd, sites, k, normalized dual gap) 13 True 23090 2309 3/1562444884
+PASS exact finite controls only

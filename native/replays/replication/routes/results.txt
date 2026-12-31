@@ -1,0 +1,27 @@
+Opening arguments only. Every inferred conclusion is hypothetical.
+Fingerprints 11 rehearsals 9
+Rejected routes: H3unrestricted, rank_two_unsplit
+allocation via B2
+basic_prime_estimates via E2
+fixed_rank_obstruction via C7
+fixed_rank_price via F1
+graph_base via graph
+individual_large_budget via B6
+larger_existence_range via S1
+limiting_optimum via B8
+log_exponent_sharp via C1
+matroid_base via matroid
+multiples_tradeoff via D1
+one_order_charged via A6_8
+polynomial_rounding via rounding
+prefix_inverse via A11
+prefix_law via A9_10
+sharp_H3_boundary via H3counterexample
+sharp_missing_count via D2_4
+small_budget_H3 via H3original,B6_specialized
+strict_on_short_window via W5,S1_specialized
+strong_h3 via NO ROUTE
+translated_unsplit via NO ROUTE
+translated_with_slack via leaf_subdivision
+typical_lift via W4
+Lost on request: none

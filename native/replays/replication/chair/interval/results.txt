@@ -1,0 +1,8 @@
+E1 gamma strictly between 5712/100000 and 5714/100000
+G3 shifted unions vs conditional upper law 494283
+S3 projected classes 34050
+S4 artificial cap 1/3, distorted prefixes, risky prefixes, marginal tests 9 5 546
+D1 all subsets of [15,30], optimum for 1,4,8,16 labels 1/15 71/323 88511/260015 1070937/2414425
+C2-C6 N, Q, surviving per base, hit count for one direction 147456 190747 190234 171
+C10 prescribed base demand, odd counts tested 99
+F11-12 small classes tested and lift counts by k mod 6 72 [1536, 1538, 1537, 1538, 1538, 1538]

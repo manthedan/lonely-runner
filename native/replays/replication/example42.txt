@@ -1,0 +1,7 @@
+Omitted (41, 40, 39, 38, 37) unique best multipliers among 32 (2, 2, 2, 2, 2)
+Before 14530879/4957267770 after 12120851/3050626320
+Admitted 12329/9939384 excluded 1/5040 change 34523/33131280
+Omitted (40, 38, 36, 34, 32) unique best multipliers among 32 (3, 2, 2, 2, 2)
+Before 6569527/1777688640 after 5954003/1777688640
+Admitted 1/5040 excluded 1/1836 change -89/257040
+Checked 64 full races and the four changed intervals up to endpoints.

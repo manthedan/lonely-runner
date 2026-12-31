@@ -1,0 +1,8 @@
+Additional reserve density at least 502118 millionths
+Absolute bound leaves 119 last 945 coarse test leaves [3, 5, 7, 9, 11]
+Multiplier 3 leaves 36 depth 8 certified millionths 1231
+Multiplier 5 leaves 8 depth 6 certified millionths 5172
+Multiplier 7 leaves 6 depth 5 certified millionths 46578
+Multiplier 9 leaves 5 depth 4 certified millionths 5252
+Multiplier 11 leaves 6 depth 5 certified millionths 42947
+Total leaves 61

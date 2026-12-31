@@ -1,0 +1,6 @@
+Unrestricted menu checked against two independent methods 9
+Finite binary barrier at 212 107/23150400
+Base and lift clips 416 isolated at N=8 (Fraction(1, 8), Fraction(1, 8))
+Simultaneous width inequalities 9216
+Finite same-center overlap 14 8 [12]
+One exception at steps 1 and 2 13 limiting extra P in millionths (346573, 346574) (693147, 693148)

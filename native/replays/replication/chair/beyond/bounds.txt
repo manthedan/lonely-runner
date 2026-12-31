@@ -1,0 +1,35 @@
+Incoming 1/3 1/2 upper bound in thousandths 172
+Incoming 1/5 1/3 upper bound in thousandths 148
+Incoming 1/7 1/3 upper bound in thousandths 194
+Incoming 0 1/2 upper bound in thousandths 446
+Incoming 0 1/3 upper bound in thousandths 298
+Incoming 1/4 1/2 upper bound in thousandths 243
+Bounded odd cases after divisor test 136 last 1155
+Low cases after interval test [5, 7, 9, 11, 13, 15, 21, 25, 27, 33, 35, 39, 45]
+Rows 5 0 leaves 7 depth 4 guaranteed millionths 11614
+Rows 5 1 leaves 27 depth 10 guaranteed millionths 639
+Rows 7 0 leaves 5 depth 4 guaranteed millionths 10801
+Rows 7 1 leaves 9 depth 7 guaranteed millionths 918
+Rows 9 0 leaves 17 depth 9 guaranteed millionths 794
+Rows 9 1 leaves 14 depth 9 guaranteed millionths 589
+Rows 11 0 leaves 1 depth 0 guaranteed millionths 7070
+Rows 11 1 leaves 5 depth 4 guaranteed millionths 997
+Rows 13 0 leaves 1 depth 0 guaranteed millionths 18803
+Rows 13 1 leaves 4 depth 3 guaranteed millionths 532
+Rows 15 0 leaves 7 depth 6 guaranteed millionths 5260
+Rows 15 1 leaves 20 depth 8 guaranteed millionths 543
+Rows 21 0 leaves 6 depth 5 guaranteed millionths 6606
+Rows 21 1 leaves 7 depth 6 guaranteed millionths 1029
+Rows 25 0 leaves 1 depth 0 guaranteed millionths 23427
+Rows 25 1 leaves 5 depth 4 guaranteed millionths 2135
+Rows 27 0 leaves 1 depth 0 guaranteed millionths 9436
+Rows 27 1 leaves 1 depth 0 guaranteed millionths 6291
+Rows 33 0 leaves 1 depth 0 guaranteed millionths 11485
+Rows 33 1 leaves 5 depth 4 guaranteed millionths 2587
+Rows 35 0 leaves 1 depth 0 guaranteed millionths 20177
+Rows 35 1 leaves 6 depth 5 guaranteed millionths 3450
+Rows 39 0 leaves 1 depth 0 guaranteed millionths 25982
+Rows 39 1 leaves 1 depth 0 guaranteed millionths 11101
+Rows 45 0 leaves 1 depth 0 guaranteed millionths 14494
+Rows 45 1 leaves 1 depth 0 guaranteed millionths 3490
+Total certified leaves 155

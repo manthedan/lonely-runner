@@ -1,0 +1,9 @@
+Review 5,11: cyclic label lift, unequal prices, zero dual row, D=4, m= 3/2 edges= 96 positive tests= 260
+Review 7-9: 14-of-28, interactions per row= 3432 m= 115/729 repair in (0,m)
+G4-G8: (rows, mean capped path discount times terminal q) [(9, '14/27'), (15, '9/10'), (16, '1')]
+G12-G17: two blocks, mean discount= 7/8 one path, target, actual at exp(-t/2)=2/3: 67/243 25/81 79/243
+P4-P6: m= 169/512 D=8 edges= 169 E[1/Y] below 23/100, two-copy row coefficient below c^6
+P7-P9: projected costs by number of active z [0, 4, 8, 8, 2] mixed heavy check passed
+P10-P11: threshold=5, removed=2, core=8, overlap sum=7 per retained row
+P13-P15: all nonempty simple labelled graphs on 5 vertices of max degree <=3: 767 and unequal-rate mixed rows
+P16: all 255 nonempty tripartite systems with two labels per part, unequal rates

@@ -1,0 +1,10 @@
+Q 72 nonempty families 2047
+Q 225 nonempty families 255
+Q 315 nonempty families 2047
+15 and 63: actual avoidance 58/63 naive independent 124/135
+max exponent 8 three pairs, nine rows, both orders passed
+max exponent 64 three pairs, nine rows, both orders passed
+max exponent 256 three pairs, nine rows, both orders passed
+disjoint copies 255255 costs 1/7 41/2431 combined 2718/17017 avoidance 16928/19635
+N 608 Q 4725 sign -1 strict lifts 4164 avoidance 1388/1575 cost 703/4725
+N 608 Q 4725 sign 1 strict lifts 4164 avoidance 1388/1575 cost 703/4725

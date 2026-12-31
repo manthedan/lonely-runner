@@ -1,0 +1,31 @@
+Prefix lengths vs oracle and greedy vs all allocations 95 380
+Endpoint z=1/2 on both signs at (16,2),(17,1),(17,2): excluded, excluded, included
+Actual N, rows, I, center, upper 24 [(2, 3)] 1 7/552 0
+Actual N, rows, I, center, upper 33 [(2, 3), (8, 3)] 2/3 1/99 301434152263/28822483339650
+Actual N, rows, I, center, upper 27 [(1, 2), (4, 3), (7, 6)] 2/3 1/81 148413973/8031343320
+Actual N, rows, I, center, upper 25 [(2, 3), (23, 3)] 2/3 19/1725 814811/72747675
+Actual N, rows, I, center, upper 25 [(4, 3), (23, 3)] 2/3 19/1725 518971/48498450
+Actual N, rows, I, center, upper 21 [(342, 5), (1, 5), (3, 5)] 1 386/17955 8161457/290990700
+Actual N, rows, I, center, upper 18 [(1, 2), (5, 2)] 1 5/204 83509/6891885
+Actual N, rows, I, center, upper 31 [(10, 3), (12, 5)] 14/15 61/4650 36366092753/3112145536500
+Actual N, rows, I, center, upper 28 [(1, 4), (13, 4)] 1 25/1512 23023261/3603807900
+Odd-Q ideal, greedy actual, competitor actual 16 637/23760 1709/61776 116489/5250960
+Odd-Q ideal, greedy actual, competitor actual 25 1241641/48498450 37170064/1673196525 24222607/1115464350
+Positive error Q,N,m,I, floor(1000*(ratio-I)) 111546435 128 8 384/1001 332
+Negative error Q,N,m,I, floor(1000*(I-ratio)) 2 64 7 1 472
+Per-order zero-residual lengths before overlaps, N=21, row 342/5 4/3705 213667/71891820
+Fixed Q, m=2, ordinary and primitive central optima 45 8/15 2/3
+Fixed Q, m=2, ordinary and primitive central optima 75 8/15 16/25
+Fixed Q, m=2, ordinary and primitive central optima 105 8/15 68/105
+Exhaustive denominator tests, including powers and repeats 156
+Q=2, m=1: inert row a=1 on the entire center at N=26,27
+Rational central gap bound through m=35
+Three-row gap controls including partial activation and composite tests 1760
+Unique predicted winners within eight central candidates at N=26..241 216
+Full oracle, N=26,27 all eight candidates. N=101 ideal > greedy > alternate, difference 383/11753875
+Extra contacts beyond fixed-u limit at finite N (N,s,u,primes) [(152, 150, 17, (11,)), (152, 150, 13, (11,)), (157, 153, 19, (11,))]
+Affine residual vs full cell clipping N=149,152,157, examples and clipped small wings 9 16
+Bounds on expected counts above third, fourth ceilings (2, 3, 5, 7) 5/6 649/546
+Scaled upper scores only, N,m, prime counts (including fourth) 65536 512 [223, 222, 67, 0]
+Bounds on expected counts above third, fourth ceilings (3, 5, 7, 11) 6/7 189125/177177
+Scaled upper scores only, N,m, prime counts (including fourth) 65536 512 [262, 175, 75, 0]

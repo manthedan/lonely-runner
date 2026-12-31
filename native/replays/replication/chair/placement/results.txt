@@ -1,0 +1,10 @@
+Complete-list oracle and corrected placements 77
+Single moved location N, m, kept depth, exact gain, ppm 45 5 4 -53861/397071675 -69681
+Single moved location N, m, kept depth, exact gain, ppm 81 9 7 -2658287979833/25058743341231600 -57444
+Single moved location N, m, kept depth, exact gain, ppm 92 10 9 32122948817/2350436873344560 7126
+Single moved location N, m, kept depth, exact gain, ppm 100 11 11 1614479873501801/31428597849112464000 27858
+Single moved location N, m, kept depth, exact gain, ppm 150 14 13 74996656184987059/991327609008415980000 68691
+Arithmetic placement N, m, restored sites, saved ppm 302501 50 5 17241
+Arithmetic placement N, m, restored sites, saved ppm 1210001 100 10 31568
+Arithmetic placement N, m, restored sites, saved ppm 4840001 200 20 27457
+Arithmetic placement N, m, restored sites, saved ppm 19360001 400 40 28880

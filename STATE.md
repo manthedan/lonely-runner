@@ -1,6 +1,6 @@
 # State of the Lonely Runner project
 
-*Draft, 30 December 2026, through Wave 82D and selected results from External Sprints 1–2, 4 and 6–8. There are 1435 claim cards in `native/claims.jsonl`, 1005 objects/counterexamples in `native/objects.yaml` and 299 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
+*Draft, 31 December 2026, through Wave 82D and selected results from External Sprints 1–2, 4, 6–8 and the replication sprint. There are 1463 claim cards in `native/claims.jsonl`, 1015 objects/counterexamples in `native/objects.yaml` and 300 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
 
 This page says what is true now. [HISTORY.md](HISTORY.md) records what each wave and sprint added.
 
@@ -22,20 +22,20 @@ LRC says $`L(V)\ge1/(k+1)`$, with equality at $`V=\{1,\dots,k\}`$. The trivial b
 |---|---|---:|
 | `LEAN_VERIFIED` | Lean 4 proof, no `sorry`, three standard axioms. Build evidence differs, see Section 8. | 10 |
 | `DOUBLE_AUDITED` | Promoted after a second AI review (definition below). **Not** human review. | 319 |
-| `AUDITED` | AI cross-audit, not promoted further. | 842 |
+| `AUDITED` | AI cross-audit, not promoted further. | 864 |
 | `LITERATURE` | Published peer-reviewed external theorem (`INPUT_SZEMEREDI`, `INPUT_FIVE_SPEEDS`). Proof not checked here. | 2 |
 | `PROVED_UNAUDITED` | Written proof awaiting audit clearance. | 15 |
 | `DRAFT_MAIN_REPO` | Older prose draft, never audited in this system. | 18 |
 | `DRAFT_REPLAYED` | Finite computations rerun, argument not audited. | 1 |
 
-The other cards are 130 open questions, 6 superseded questions (answered, kept as history) and 92 falsified claims.
+The other cards are 132 open questions, 6 superseded questions (answered, kept as history) and 96 falsified claims.
 
 **What `DOUBLE_AUDITED` records.** A card's audit record promoted it after a second AI review. In the companion bundles checked for this definition (Waves 53B, 55A, 55G, 59C, 59D, 59H, 61F), two AI reviewer runs accepted the result, usually from two different models, with amendments recorded there. Waves 59H and 61F say the original second-review text was not preserved. Two limits apply.
 
 - The tier is not a count of reviewers. Many Wave 61–64 results accepted by two cross-provider reviewers are recorded as `AUDITED` (for example `THM_W60C_EFFECTIVE_MARGIN` and `THM_W64A_UNRESTRICTED`).
 - On older cards the record is often not on the card: 241 of the 319 `source` fields do not mention an audit. Those histories were not re-verified for this document.
 
-**A tier is local.** Following `depends_on` transitively over all 1435 cards, **16 of 319** `DOUBLE_AUDITED` and **23 of 842** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=1134`, `conditional=73`, `conditional_audited=39`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
+**A tier is local.** Following `depends_on` transitively over all 1463 cards, **16 of 319** `DOUBLE_AUDITED` and **23 of 864** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=1156`, `conditional=73`, `conditional_audited=39`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
 
 **Calibration is limited.** The Wave 52 blind benchmark reports 6/6 planted errors found and 0/6 false alarms on 12 manuscripts (OpenAI and Anthropic language models). The missed-error rate on new proofs is unknown.
 
@@ -112,6 +112,8 @@ For $`V_N\subset[1,CN]`$ with $`\vert V_N\vert\le N+o(N)`$ and $`p_N\to0`$, the 
 - **Superseded.** Peng (arXiv:2612.20846v1) proves LRC to height $`(2+\varepsilon)n`$ with tiny absolute $`\varepsilon`$, which covers the qualitative targets just above $`2n`$.
 - **At $`C=9/4`$.** Odd mod-4 strips are closed through $`1/3`$ (Waves 36B/38D). A binary survivor of mass $`223/224`$ passes the O-triangle tests and needs $`L^1\ge33/224`$ repair (`THM_W45C_REPAIR`). The full-line LP has sharp repair cost $`31/112`$ against its reference (Wave 55E). Feasibility is unresolved (`OPEN_W36B_SATURATED_WINDOW`).
 - **All $`C`$.** `OPEN_CASE1_ALL_CN` is open. `THM_SMALL_DOUBLING_REDUCTION` shows bounded-height stability is equivalent to stability for small-doubling sets of any height.
+
+**After actual changes to a progression.** [The two replacement theorems](native/blueprints/replication.md) (`THM_REPLICATION_TERMINAL` and `THM_REPLICATION_EVEN`) give the sharp leading strict length for $`m\to\infty`$, $`m=o(N)`$ omissions at the last $`m`$ indices or at indices $`N-2i`$ for even $`N`$. The inserted speeds may have arbitrary height and must lie outside the entire original progression. The optimum when the omitted positions are free remains open (`OPEN_REPLICATION_LIMIT`).
 
 ## 7. Unbounded height, one gap and barriers
 

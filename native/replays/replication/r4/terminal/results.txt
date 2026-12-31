@@ -1,0 +1,27 @@
+F2 density ppm 502118 harmonic screen 79 525 draft screen 119 945 after bands [3, 5, 7, 9, 11]
+F3 chord certificate d 3 leaves 33 depth 5 margin ppm 1085
+F3 chord certificate d 5 leaves 9 depth 4 margin ppm 8036
+F3 chord certificate d 7 leaves 7 depth 3 margin ppm 42852
+F3 chord certificate d 9 leaves 7 depth 3 margin ppm 44287
+F3 chord certificate d 11 leaves 7 depth 3 margin ppm 37446
+D5 local residue counts 1680
+D2 D5 D8 [('boundary', 10), ('even multiplier odd delta', 10), ('interior', 58), ('marked fractional contacts', 3), ('odd delta', 26), ('pair attack', 6), ('positive pair races', 47), ('primitive', 32), ('projection decreases', 32), ('projection increases', 1), ('projections', 42), ('reducible centers', 2008), ('signed races', 50)]
+P2 exact subset comparisons 140
+P2 finite N, kept depth, gain ppm 45 4 -69681
+P2 finite N, kept depth, gain ppm 81 7 -57444
+P2 finite N, kept depth, gain ppm 92 9 7126
+P2 finite N, kept depth, gain ppm 100 11 27858
+P2 finite N, kept depth, gain ppm 150 13 68691
+P2 arithmetic placement m, saved ppm 50 17241
+P2 arithmetic placement m, saved ppm 100 31568
+P2 arithmetic placement m, saved ppm 200 27457
+P2 arithmetic placement m, saved ppm 400 28880
+P3 collision completions 27 positive extra 27
+P2 P4 exact prime law period 15015 negative moments and three mixture quantiles
+Finite optimum fails N, m, exact saving 31 3 34886959/428784496140
+Finite optimum fails N, m, exact saving 31 4 34886959/428784496140
+Finite optimum fails N, m, exact saving 211 7 42078392728804614370829652847533225566608840297870356814449522090440627238695833573/1285649891990780143149402870111225347194194475777639528869582563892499761825946309410160
+One-site sign reversal in both families for five even m
+Score policy strictly beaten for four even L with one unchanged depth
+D1 exceptional-site terms in two primitive races
+D8 projection need not decrease price 128597/10531092 2707/203490

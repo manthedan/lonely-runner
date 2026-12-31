@@ -1,0 +1,9 @@
+Cells and direct oracle lengths 25716 272
+Single rows, large numerators, nonzero contacts 632 6 31674
+Greedy N,m,allocation,Q,oracle,ideal,trimming cap 16 2 [(2, 3), (14, 3)] 3 1709/61776 637/23760 1/52
+Greedy N,m,allocation,Q,oracle,ideal,trimming cap 25 3 [(23, 2), (2, 3), (22, 3)] 6 113826859/3936933000 4828823/171171000 8/525
+Greedy N,m,allocation,Q,oracle,ideal,trimming cap 32 4 [(29, 2), (2, 3), (29, 3), (28, 3)] 6 336594496253/16742440915200 2681568443/133228972800 2593/140400
+Greedy N,m,allocation,Q,oracle,ideal,trimming cap 43 5 [(2, 3), (39, 2), (41, 2), (38, 3), (2, 5)] 30 296631858445134383/14129382238203632400 170659915518403/9314029161637200 2377/167055
+N=17 distinct two-row races, exact min, ideal, max 153 65143/2670360 5903/204204 3411/68068
+Pure prefix examples, actual below trimmed central estimate, multiple orders affecting cells 21 2 3
+CRT constructions with prescribed missing orders and a strict time 84

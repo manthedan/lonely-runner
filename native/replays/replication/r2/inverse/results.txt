@@ -1,0 +1,11 @@
+A4-A5, A9: prefixes, gaps, discrete discrepancy runs 100 3778 220
+A6-A7: single rows, positive repetition costs, max numerator/contact count bits 145 6 1264 1259
+A8-A11: actual races, all-center overestimates, assignments changing value 11 1 2
+D2-D4: exact CRT allocations and odd witnesses, largest N bits 110 281
+Rigidity: private wings, small row tests, positive links, weighted repeats 343 2538 20 3
+Rigidity: low orders, wings across all orders, unit-order wings 77 461 6
+Rigidity: full races, masking intervals, forced strict, nontrivial ties 176 803 168 2
+Rigidity: one-hole lengths, nontrivial ties, largest primorial N bits 120 4 169
+Rigidity: arbitrary-deletion races, positive lower estimates, multi-test wings 36 36 14
+Rigidity: undetected composite denominators 15,1225. Two-prime certificates 80
+Rigidity: nested primorial depths [2, 8, 30038] last N bits 86377

@@ -1,0 +1,11 @@
+Step 9  rank two at 19/30: 31480328353/122472000000 > 257/1000 > 6168272342953862752019/24061522716000000000000
+Steps 5–9  loopless labelled matroids on four elements: 27 weight cases: 945 hazard equalities: 40
+Step 3  two triangles and fractional 81/100 integral 576/625
+Step 3  two triangles or fractional 9/5 integral 48/25
+Step 10  2-of-3 substitution, fractional 129/100
+Step 15  six odd primes, cloned prices 19468/85085 19468/85085
+Steps 10a/14  normalized rank 2 D 2 edges 10 m 5/2 variance at p=1/(D+1) 15/2
+Steps 10a/14  normalized rank 3 D 3 edges 36 m 4/3 variance at p=1/(D+1) 8
+Steps 11–13  all 1023 nonempty triple families on five vertices; positive repair test on 16-of-32
+Step 14  all 31 nonempty divisor families for 45
+Steps 16–18  a=4, m_J < 10^-54, K_J > 10^12, K_(3J) < 10^-6

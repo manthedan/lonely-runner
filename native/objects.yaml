@@ -7894,6 +7894,68 @@
       ],
       "status": "audited",
       "source": "Sprint 8 mesh Steps 1–5."
+    },
+    {
+      "id": "OBJ_REPLICATION_CENTRAL",
+      "kind": "proto_definition",
+      "symbol": "C_q",
+      "definition": "For an omitted index q, d=N-q. Let R_q=max{1/l: l>=1, lq<N, lq retained}. With Z uniform mod Q put D_q=max(R_q,max{b_i q/a_i: q divides a_i and b_i divides Z}). Empty maxima are zero. C_q=2/(Nq) times the sum of E[(d/F-D_q)_+] over d<=F<N coprime to q.",
+      "invariants": [
+        "One shared Z at a fixed q accounts for simultaneous exact contacts.",
+        "The sum can include q=1.",
+        "If q>N/2 then R_q=0."
+      ],
+      "status": "audited",
+      "source": "native/replays/replication/chair/scattered/blueprint.md U1–4"
+    },
+    {
+      "id": "OBJ_REPLICATION_THRESHOLDS",
+      "kind": "proto_definition",
+      "symbol": "theta_c, sigma",
+      "definition": "For N=2n and q_i=N-2i set c_i=0 when 3 divides n-i and 1 otherwise, gamma_0=1/2, gamma_1=1/3. The unique y in (1/9,1/3) solving (log(3/2)-1/6-c/36)y=gamma_c((1-3y)/6+(2y/3)log((1-y)/(2y))) is theta_c. Triple Qq_i when i/m<theta_{c_i}, otherwise double. Define sigma by Y1 equation (10).",
+      "invariants": [
+        "0.114030<sigma<0.114031 relative to doubling the same even omissions.",
+        "The corresponding rule for consecutive omissions is to double at every position."
+      ],
+      "status": "audited",
+      "source": "native/replays/replication/chair/switch/even.md Y1–6, chair/consecutive/blueprint.md D1–8"
+    },
+    {
+      "id": "OBJ_REPLICATION_DISCOUNTS",
+      "kind": "proto_definition",
+      "symbol": "M_k",
+      "definition": "For terminal omissions H, w_q is C_q with D_q set to zero. Select k sites and assign nonnegative integer counts j_q with sum at most k. A site with count j contributes w_q times the product of (1-1/p) over the first j primes dividing Q but not q in increasing order, stopping if exhausted. M_k is the minimum sum of selected contributions.",
+      "invariants": [
+        "M_0=0.",
+        "A prime may be used at different sites.",
+        "A prime dividing every omitted index gives no discount."
+      ],
+      "status": "audited",
+      "source": "native/replays/replication/chair/layers/blueprint.md L1"
+    },
+    {
+      "id": "OBJ_REPLICATION_COVER",
+      "kind": "proto_definition",
+      "symbol": "K(B)",
+      "definition": "For a finite family B of divisors b>1 of Q, minimize the sum of 1/h over sets of divisors h>1 such that for every b in B some selected h divides b. Let P(B) be the probability that no b divides an integer uniform mod Q.",
+      "invariants": [
+        "Adding rows cannot decrease K or increase P.",
+        "The squarefree subfamily consists of actual squarefree members."
+      ],
+      "status": "audited",
+      "source": "native/replays/replication/references/previous/Copies.typ `1–3, r1/audit/blueprint.md `2–6"
+    },
+    {
+      "id": "OBJ_REPLICATION_PAYMENTS",
+      "kind": "proto_definition",
+      "symbol": "K, f",
+      "definition": "On a finite family of nonempty rows B of size at most r with positive vertex prices w_i, nonempty S costs the product of w_i over S. Cover every row by total payment coefficient at least one on its subsets. K minimizes total cost with binary coefficients and f with nonnegative real coefficients.",
+      "invariants": [
+        "f<=K.",
+        "Only nonempty subsets of rows need be priced."
+      ],
+      "status": "audited",
+      "source": "native/replays/replication/r1/product/blueprint.md `1,11–13"
     }
   ],
   "counterexamples": [
@@ -11456,6 +11518,50 @@
       "properties": [
         "Test indices residual for both choices have maximum packing m-1.",
         "Each separate choice permits a packing of size m."
+      ]
+    },
+    {
+      "id": "EX_REPLICATION_CUT23",
+      "kind": "finite_family",
+      "definition": "At N=23, Q=1, remove 21 and 22. For each choose its double or triple, with S indexing triples.",
+      "properties": [
+        "p(empty)+p(both)-p(first)-p(second)=1/1449.",
+        "The length function violates submodularity in these variables."
+      ]
+    },
+    {
+      "id": "EX_REPLICATION_MISSING_PARTNER",
+      "kind": "family",
+      "definition": "Use Q=1, N=2^m+2m, q_i=N-2i. In the threshold list replace only 2q_m by 3q_{m-1}, keeping 2q_{m-1}.",
+      "properties": [
+        "For large m no replacement is divisible by q_m.",
+        "The excess N^2 p_N/m^2 over the optimum tends to 2 log 2."
+      ]
+    },
+    {
+      "id": "EX_REPLICATION_DOUBLE31",
+      "kind": "finite_family",
+      "definition": "For N=31, Q=1, m=3, keep 1 through 27. Compare insertions (60,58,56) to (31,58,56).",
+      "properties": [
+        "Replacing 60 by 31 saves exactly 34886959/428784496140 in strict length."
+      ]
+    },
+    {
+      "id": "EX_REPLICATION_BOTH_SIGNS",
+      "kind": "finite_family",
+      "definition": "Take Q=3 and H={N-2,N-1}, k=1. Optimize over all insertion heights.",
+      "properties": [
+        "pi_1-pi_0-M_1=-1/2268 at N=9.",
+        "pi_1-pi_0-M_1=2/1485 at N=11."
+      ]
+    },
+    {
+      "id": "EX_REPLICATION_SIGN42",
+      "kind": "finite_family",
+      "definition": "At N=42 and Q=1 remove the last five indices, or remove 40,38,36,34,32. Start with all doubles and triple only the largest missing index.",
+      "properties": [
+        "The signed differences in strict length are 34523/33131280 and -89/257040 respectively.",
+        "The latter difference is 1/5040-1/1836 from the windows at 40 and 34. Both experiments lie outside the size hypothesis for the cut formula."
       ]
     }
   ]

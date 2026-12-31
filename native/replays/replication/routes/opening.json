@@ -1,0 +1,338 @@
+{
+  "sha256": {
+    "chair/interval/blueprint.md": "18b942996ddcad2d5815badd30ca805f7c8925b5f71839d73bea0910761d7cea",
+    "chair/interval/copies.md": "7dc37e1af7cbfac6b06260236ab148d2be3bff16af7f0ee8bfeb5e4c388016a4",
+    "chair/interval/survival.md": "ea80b44fa769922085755adbdd4d29485e6ab9918518752c6dfa8bb642f1a3a6",
+    "chair/interval/price.md": "b317d2714b009363113fbb7cf6d2a35736edff0d61ed5a43cc445f0b970483cf",
+    "chair/interval/multiples.md": "dda30595d8425b217b941c516c06e147f780b623be938dcda4a673a6b84f4b73",
+    "chair/farey/blueprint.md": "c55a8030dfefa2ea6bbdcc870baa84bf3d61b287da2b02fb2fe05612ebda394a",
+    "chair/farey/allocation.md": "1eeb3f35a9758b0beca2fa548ee8aae3d33cd12a41ab614fe1324ba362d971fe",
+    "chair/farey/deficit.md": "f4875c29b9890b46650de8bff65840442607b796284ebf503d96c5473f7b250f",
+    "r1/audit/blueprint.md": "caa4d87b6054d0047a6e68d5fef41319fc8c8a02ba193feb6985af69afa071f9",
+    "r1/product/blueprint.md": "bab314d7ee3fe2c0c4c258c55131c462220422aecf26115045661e91cba706b5",
+    "r1/obstruction/blueprint.md": "9275f066a39b20d62c9ffb41b613b267480cf121f4cc753740a3993cd56a1462"
+  },
+  "sources": {
+    "E2": "chair/interval/blueprint.md",
+    "W4": "chair/interval/blueprint.md",
+    "W5": "chair/interval/blueprint.md",
+    "S1": "chair/interval/survival.md",
+    "S1_specialized": "chair/interval/survival.md",
+    "D1": "chair/interval/multiples.md",
+    "C1": "chair/interval/copies.md",
+    "C7": "chair/interval/copies.md",
+    "F1": "chair/interval/price.md",
+    "H3original": "r1/audit/blueprint.md",
+    "H3unrestricted": "r1/audit/blueprint.md",
+    "H3counterexample": "r1/audit/blueprint.md",
+    "A6_8": "chair/farey/blueprint.md",
+    "A9_10": "chair/farey/blueprint.md",
+    "A11": "chair/farey/blueprint.md",
+    "D2_4": "chair/farey/deficit.md",
+    "B2": "chair/farey/allocation.md",
+    "B6": "chair/farey/allocation.md",
+    "B6_specialized": "chair/farey/allocation.md",
+    "B8": "chair/farey/allocation.md",
+    "rank_two_unsplit": "r1/obstruction/blueprint.md",
+    "leaf_subdivision": "r1/obstruction/blueprint.md",
+    "rounding": "r1/product/blueprint.md",
+    "matroid": "r1/product/blueprint.md",
+    "graph": "r1/product/blueprint.md"
+  },
+  "rules": [
+    [
+      "E2",
+      "basic_prime_estimates",
+      []
+    ],
+    [
+      "W4",
+      "typical_lift",
+      [
+        "basic_prime_estimates"
+      ]
+    ],
+    [
+      "W5",
+      "strict_on_short_window",
+      [
+        "typical_lift"
+      ]
+    ],
+    [
+      "S1",
+      "larger_existence_range",
+      [
+        "basic_prime_estimates"
+      ]
+    ],
+    [
+      "S1_specialized",
+      "strict_on_short_window",
+      [
+        "larger_existence_range"
+      ]
+    ],
+    [
+      "D1",
+      "multiples_tradeoff",
+      [
+        "basic_prime_estimates"
+      ]
+    ],
+    [
+      "C1",
+      "log_exponent_sharp",
+      [
+        "typical_lift",
+        "multiples_tradeoff"
+      ]
+    ],
+    [
+      "C7",
+      "fixed_rank_obstruction",
+      [
+        "basic_prime_estimates"
+      ]
+    ],
+    [
+      "F1",
+      "fixed_rank_price",
+      [
+        "typical_lift",
+        "larger_existence_range",
+        "fixed_rank_obstruction"
+      ]
+    ],
+    [
+      "H3original",
+      "small_budget_H3",
+      []
+    ],
+    [
+      "H3unrestricted",
+      "strong_h3",
+      [
+        "small_budget_H3"
+      ]
+    ],
+    [
+      "H3counterexample",
+      "sharp_H3_boundary",
+      [
+        "small_budget_H3",
+        "basic_prime_estimates"
+      ]
+    ],
+    [
+      "A6_8",
+      "one_order_charged",
+      []
+    ],
+    [
+      "A9_10",
+      "prefix_law",
+      [
+        "one_order_charged"
+      ]
+    ],
+    [
+      "A11",
+      "prefix_inverse",
+      [
+        "prefix_law"
+      ]
+    ],
+    [
+      "D2_4",
+      "sharp_missing_count",
+      [
+        "prefix_inverse",
+        "basic_prime_estimates"
+      ]
+    ],
+    [
+      "B2",
+      "allocation",
+      [
+        "one_order_charged"
+      ]
+    ],
+    [
+      "B6",
+      "individual_large_budget",
+      [
+        "one_order_charged"
+      ]
+    ],
+    [
+      "B6_specialized",
+      "small_budget_H3",
+      [
+        "individual_large_budget"
+      ]
+    ],
+    [
+      "B8",
+      "limiting_optimum",
+      [
+        "allocation",
+        "prefix_law",
+        "basic_prime_estimates"
+      ]
+    ],
+    [
+      "rank_two_unsplit",
+      "translated_unsplit",
+      []
+    ],
+    [
+      "leaf_subdivision",
+      "translated_with_slack",
+      []
+    ],
+    [
+      "rounding",
+      "polynomial_rounding",
+      []
+    ],
+    [
+      "matroid",
+      "matroid_base",
+      [
+        "polynomial_rounding"
+      ]
+    ],
+    [
+      "graph",
+      "graph_base",
+      [
+        "polynomial_rounding"
+      ]
+    ]
+  ],
+  "rejected": {
+    "H3unrestricted": "r1/audit §§14–15",
+    "rank_two_unsplit": "r1/obstruction §§6–9"
+  },
+  "rehearsals": [
+    [
+      [
+        "W4"
+      ],
+      [
+        "strict_on_short_window",
+        "larger_existence_range",
+        "prefix_law"
+      ],
+      [
+        "typical_lift",
+        "log_exponent_sharp"
+      ]
+    ],
+    [
+      [
+        "S1"
+      ],
+      [
+        "strict_on_short_window",
+        "log_exponent_sharp"
+      ],
+      [
+        "larger_existence_range",
+        "fixed_rank_price"
+      ]
+    ],
+    [
+      [
+        "W4",
+        "S1"
+      ],
+      [
+        "allocation"
+      ],
+      [
+        "strict_on_short_window"
+      ]
+    ],
+    [
+      [
+        "A9_10"
+      ],
+      [
+        "one_order_charged",
+        "allocation",
+        "individual_large_budget"
+      ],
+      [
+        "prefix_inverse",
+        "limiting_optimum"
+      ]
+    ],
+    [
+      [
+        "A6_8"
+      ],
+      [
+        "small_budget_H3",
+        "sharp_H3_boundary",
+        "typical_lift"
+      ],
+      [
+        "prefix_law",
+        "allocation"
+      ]
+    ],
+    [
+      [
+        "H3original"
+      ],
+      [
+        "small_budget_H3",
+        "allocation"
+      ],
+      [
+        "strong_h3"
+      ]
+    ],
+    [
+      [
+        "D1"
+      ],
+      [
+        "fixed_rank_price",
+        "typical_lift"
+      ],
+      [
+        "log_exponent_sharp"
+      ]
+    ],
+    [
+      [
+        "graph"
+      ],
+      [
+        "matroid_base",
+        "translated_with_slack"
+      ],
+      [
+        "graph_base",
+        "translated_unsplit"
+      ]
+    ],
+    [
+      [
+        "E2"
+      ],
+      [
+        "prefix_law",
+        "prefix_inverse",
+        "allocation"
+      ],
+      [
+        "typical_lift",
+        "limiting_optimum"
+      ]
+    ]
+  ]
+}

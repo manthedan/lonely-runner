@@ -1,0 +1,10 @@
+Exact analytic inequalities passed
+Full races with variable multipliers 43
+Exceptional first choice, maximum m and bits 512 4335
+Menu instance 212 2 winner (5, 2) binary gap 107/23150400
+Menu instance 116 3 winner (2, 2, 2) binary gap 0
+Menu instance 154 4 winner (3, 2, 2, 2) binary gap 0
+Menu instance 166 4 winner (3, 2, 2, 2) binary gap 0
+Menu instance 214 5 winner (3, 2, 2, 2, 2) binary gap 0
+Menu instance 236 6 winner (3, 2, 2, 2, 2, 2) binary gap 0
+Menu combinations 1170

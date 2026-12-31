@@ -1,0 +1,9 @@
+Directed comparisons, lower 585 upper 288 nonzero signs 24 264 whole-list oracle calls 450
+Finite S1 uniform k, N, m, sum of saved multiples checked 40034 1 1
+Finite S1 uniform k, N, m, sum of saved multiples checked 120098 3 6
+Finite S1 uniform k, N, m, sum of saved multiples checked 320258 8 36
+Finite S1 uniform k, N, m, sum of saved multiples checked 680546 17 153
+Actual list change minus finite price 14 3 -4/3003
+Actual list change minus finite price 15 2 118/45045
+Actual list change minus finite price 17 3 -1/3060
+Actual list change minus finite price 20 5 53/57000

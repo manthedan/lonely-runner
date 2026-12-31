@@ -1,0 +1,78 @@
+optimum N Q H k 5 2 (4,) 0 price 2/45 rows (18,) bounds 64 0 pair checks 0
+optimum N Q H k 5 2 (4,) 1 price 1/15 rows (1,) bounds 144 0 pair checks 0
+true pi_k - pi_0 - M_k 5 2 1 -1/9
+optimum N Q H k 6 2 (5,) 0 price 1/30 rows (20,) bounds 60 0 pair checks 0
+optimum N Q H k 6 2 (5,) 1 price 5/72 rows (5,) bounds 153 0 pair checks 0
+true pi_k - pi_0 - M_k 6 2 1 -1/30
+optimum N Q H k 9 2 (7, 8) 0 price 19/756 rows (28, 32) bounds 218 121 pair checks 51
+optimum N Q H k 9 2 (7, 8) 1 price 31/630 rows (7, 28) bounds 334 306 pair checks 442
+optimum N Q H k 9 2 (7, 8) 2 price 1/18 rows (1, 7) bounds 389 273 pair checks 218
+true pi_k - pi_0 - M_k 9 2 1 -17/756
+true pi_k - pi_0 - M_k 9 2 2 -25/378
+optimum N Q H k 9 3 (7, 8) 0 price 19/756 rows (42, 48) bounds 328 181 pair checks 51
+optimum N Q H k 9 3 (7, 8) 1 price 158/2835 rows (16, 42) bounds 586 781 pair checks 1278
+optimum N Q H k 9 3 (7, 8) 2 price 2/27 rows (2, 7) bounds 1108 458 pair checks 592
+true pi_k - pi_0 - M_k 9 3 1 -1/2268
+true pi_k - pi_0 - M_k 9 3 2 -79/1620
+optimum N Q H k 10 5 (8, 9) 0 price 7/360 rows (80, 90) bounds 775 416 pair checks 127
+optimum N Q H k 10 5 (8, 9) 1 price 1094/23625 rows (1, 135) bounds 2258 0 pair checks 0
+true pi_k - pi_0 - M_k 10 5 1 -1/216
+optimum N Q H k 11 3 (9, 10) 0 price 2/165 rows (54, 60) bounds 389 227 pair checks 116
+optimum N Q H k 11 3 (9, 10) 1 price 68/2079 rows (20, 54) bounds 658 720 pair checks 1851
+true pi_k - pi_0 - M_k 11 3 1 2/1485
+optimum N Q H k 9 1 (8,) 0 price 1/72 rows (16,) bounds 61 0 pair checks 0
+optimum N Q H k 11 1 (10,) 0 price 1/110 rows (20,) bounds 81 0 pair checks 0
+optimum N Q H k 13 1 (12,) 0 price 152/25025 rows (25,) bounds 113 0 pair checks 0
+first S1 m parity N depths E 1 1 2529 (361,) (37,)
+first S1 m parity N depths E 1 0 2572 (366,) (37,)
+first S1 m parity N depths E 2 1 5097 (721, 725) (73, 73)
+first S1 m parity N depths E 2 0 5114 (726, 730) (73, 73)
+first S1 m parity N depths E 3 1 7683 (1081, 1085, 1091) (109, 109, 109)
+first S1 m parity N depths E 3 0 7688 (1086, 1090, 1096) (109, 109, 109)
+long S2 m N qualifying 1 40034 3
+long S2 m N qualifying 4 160130 9
+long S2 m N qualifying 9 360290 19
+dual g odd nu r=b CK required product 1 False 6415/47571 10490170/6992937 3024966/5245085 210
+  omit 2 C times certified gap 1778631702771/22008733325780
+  omit 3 C times certified gap 249074461769/5502183331445
+  omit 5 C times certified gap 5046335658/948652298525
+  omit 7 C times certified gap 72893772/5502183331445
+dual g odd nu r=b CK required product 1 True 4865/45992 15125/11498 41127/60500 105
+  omit 3 C times certified gap 702065659/9443445000
+  omit 5 C times certified gap 825252207/39347687500
+  omit 7 C times certified gap 6719133/3587045000
+finite n Q M S rows 19 210 8417/437580 (18, 17) (0, 2)
+dual g odd nu r=b CK required product 2 False 4865/45992 15125/11498 123381/121000 105
+  omit 3 C times certified gap 702065659/6295630000
+  omit 5 C times certified gap 2475756621/78695375000
+  omit 7 C times certified gap 20157399/7174090000
+dual g odd nu r=b CK required product 2 True 4865/45992 15125/11498 123381/121000 105
+  omit 3 C times certified gap 702065659/6295630000
+  omit 5 C times certified gap 2475756621/78695375000
+  omit 7 C times certified gap 20157399/7174090000
+finite n Q M S rows 38 210 40295729927546/6797926184209875 (36, 34) (0, 2)
+D existing double 22
+D full pressure 51
+S1 congruences 39066
+S2 budgets 18
+allocations 3656
+boundary ell*d 8
+discarded positive D or pair 296
+duplicated prime 17
+extra tall races 5
+harmonic samples 132
+literal minima 90
+lower 410
+multi-site rows 62
+nonzero costs 156
+offsite positive 130
+oracle full races 356
+other-coordinate charges 3
+paired lifts 159
+repeated integral 118
+reserved contacts 252
+row strips 205
+short charges 144
+uniform lift branches 9
+upper 295
+PASS

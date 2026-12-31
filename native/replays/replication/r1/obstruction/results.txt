@@ -1,0 +1,15 @@
+Q=12 families 512 slack 272 strict split gain 92
+fair walk 0 hit 1
+fair walk 1 hit 3/4
+fair walk 2 hit 19/32
+fair walk 3 hit 501/1024
+fair walk 4 hit 217621/524288
+fair walk 5 hit 24737096085/68719476736
+fair walk 6 hit 187448427418984793493/590295810358705651712
+all contiguous gaps and midpoint inequalities through d=9
+block 3 5 1 Q 3375 rows 90 priced cylinders 203 K 22/225 hit=split 2/25
+race N 33750 moving 33749 Q 3375 survive +/- 3105 3105
+block 3 5 2 Q 759375 rows 900 priced cylinders 2178 K 2684/50625 hit=split 1924/50625
+block 11 13 1 Q 2924207 rows 14157 priced cylinders 17343 K 1179/20449 hit=split 909/20449
+race N 150 moving 149 Q 15 survive +/- 0 0
+fresh rank-three distinct rows 1675 K 2/10403 parity gate K=1 and 0<P<1/2

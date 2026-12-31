@@ -1,0 +1,11 @@
+Races checked against the project oracle and the set comparison 36
+Lifted inverse identities 2666
+Nonzero cube and exact splitting checks 547 complete local histograms 7026
+Translated positive strip families 336
+All-double support within 1/8 of zero at multiplier 60 protected length at least 913079/213846594000
+All-double support within 1/8 of zero at multiplier 840 protected length at least 2456708896193/155390437795500180000
+Duplicated-site checks 25
+Later paired insertions excluded, single and pair intervals 27075 2765
+One exceptional site concentrated at zero, cells 1509
+Per-source divisor bounds 384
+Sieved local scores, congruence repetitions 765 full race comparisons 32 extra tower sites 2

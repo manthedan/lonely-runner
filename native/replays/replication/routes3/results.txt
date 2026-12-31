@@ -1,0 +1,10 @@
+Frozen sources 24 assumption tests 11
+Minimal failures of size at most two, for the routes modeled here
+even_step_one U4 X Y low mean A+alternate B+H B+H9 C+H C+H9 alternate+even_all alternate+specialize
+even_general A U4 X Y even_all low mean B+H B+H9 C+H C+H9
+terminal_general A D D8 F U4 X mean
+moving_sites A D D8 F P U4 X mean
+additive L U4 U5 X
+terminal_coefficient A D D8 F J L T1 U4 U5 X eval1 mean
+even_coefficient A J L T2 U4 U5 X Y eval2 even_all low mean B+H B+H9 C+H C+H9
+Requested losses

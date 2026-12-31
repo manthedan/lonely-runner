@@ -1,0 +1,21 @@
+First signed obstruction 23 mixed 1/1449
+One switch improvement 182 11/634452
+Independent full races, zero-length races, cut optimizations 144 2 10
+Two-hole signs tested 109
+Degree four example 60 47/584100
+Degree four example 66 53/785070
+Degree four example 72 59/1027512
+Degree four example 78 5/101178
+Optimum by min cut 1282 16 arcs 35 switches 4 ppm saved 115703 prefix ppm 0
+Optimum by min cut 3282 41 arcs 134 switches 9 ppm saved 102897 prefix ppm 32923
+Optimum by min cut 7202 90 arcs 515 switches 20 ppm saved 106543 prefix ppm 30415
+Optimum by min cut 12802 160 arcs 1506 switches 37 ppm saved 113156 prefix ppm 36335
+Root 0 ppm bracket 243576 243577
+Root 1 ppm bracket 220847 220848
+Relative saving ppm bracket 114030 114031
+Even sequence m, optimal saved ppm, regret ppm, symmetric difference 14 88765 0 0
+Even sequence m, optimal saved ppm, regret ppm, symmetric difference 29 107475 525 1
+Even sequence m, optimal saved ppm, regret ppm, symmetric difference 49 111352 0 0
+Even sequence m, optimal saved ppm, regret ppm, symmetric difference 72 105735 0 0
+Even sequence m, optimal saved ppm, regret ppm, symmetric difference 108 108004 0 0
+Even sequence m, optimal saved ppm, regret ppm, symmetric difference 160 114753 0 0

@@ -6,6 +6,12 @@ For the current card of any claim named here, run `python3 native/query_graph.py
 
 Add a new entry directly below this line and leave the older ones as they are.
 
+## Replication sprint, 31 December 2026
+
+[One replacement can cover two omissions](native/blueprints/replication.md). Among arbitrary new integer speeds, doubling gives the sharp leading minimum of strict safe length for consecutive terminal omissions. For omissions at $`N-2i`$ on an even grid, tripling a specified subset saves about 11.4% over doubling those same omissions. [The exact 42-runner example](native/replays/replication/Example.md) shows the sign reversal.
+
+The [review map and replay](native/replays/replication/blueprint.md) cover 22 AI-audited results, four falsified strengthenings and two open questions. In particular, one missing partner can spoil near minimality. The proposed limit when the positions are free has no independent review. Unrestricted Lonely Runner remains open.
+
 ## External Sprints 4, 6, 7 and 8
 
 **External Sprints 4, 6, 7 and 8** add 42 AI-audited results in 27 packages. [The two-replacement theorem](native/blueprints/sprint8_outliers.md) (`THM_S8_OUTLIERS_TWO`) resolves `OPEN_W20A_R2_CLASSIFICATION`. For $`n\ge9`$ it classifies equality after replacing two speeds in a scaled grid of $`n-1`$ speeds, with no upper bound on the insertions. The original question keeps its historical `OPEN` status.

@@ -1,0 +1,10 @@
+excluded 9 2 3 blocked through 0 nodes 1627
+excluded 9 2 27 blocked through 27 nodes 3412
+excluded 10 2 9 blocked through 0 nodes 37013
+excluded 10 2 49 blocked through 30 nodes 7543
+excluded 11 2 5 blocked through 0 nodes 20807
+excluded 11 2 69 blocked through 33 nodes 25100
+excluded 12 2 7 blocked through 0 nodes 116471
+excluded 12 2 19 blocked through 36 nodes 13294
+excluded 13 2 1 blocked through 0 nodes 8213
+excluded 13 2 87 blocked through 39 nodes 73191

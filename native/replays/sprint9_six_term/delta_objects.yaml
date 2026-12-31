@@ -1,0 +1,50 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S9_SIX_TERM_SYSTEM",
+      "kind": "proto_definition",
+      "symbol": "K_v, R(K)",
+      "definition": "For n−1 distinct positive integer speeds V (n counts the stationary observer) and v∈V, K_v={t∈[0,1] : ‖wt‖≥1/n for all w∈V∖{v}}. With h=min(6,n), the six-term system has one real unknown per component of K_v and, for each multiset of at most h components whose interval sum contains an integer m, the equation that the unknowns sum to m. Deletion v passes if the system is solvable over the reals and rejects otherwise. R(K)=inf over integers u≥1 of max over t∈K of ‖ut‖.",
+      "invariants": [
+        "A rejecting deletion has R(K_v)≥1/h.",
+        "The reflected component has value 1 minus the value of the component.",
+        "A certificate on a subset made of intervals transfers to K_v."
+      ],
+      "status": "audited",
+      "source": "native/blueprints/sprint9_six_term.md, opening paragraph and Steps 2–3"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_S9_SIXTY_DELETE_20",
+      "kind": "finite_set",
+      "definition": "n=60 (observer included), V=([1,59]∖{57})∪{114}, deleted speed 20.",
+      "properties": [
+        "K₂₀ has 36 closed components, 16 of them single points.",
+        "The six-term system has a unique solution: the nearest multiple of 1/1200 to each midpoint; rank 36 modulo 1009.",
+        "Q=1200, E=1/2400, QE=1/2.",
+        "Least radius of an integer mask containing K₂₀: 47/246 with centre 0 (u=850), 65/342 with centre 1/2 (u=800).",
+        "With seven terms the system is inconsistent."
+      ]
+    },
+    {
+      "id": "EX_S9_SIXTY_W",
+      "kind": "finite_set",
+      "definition": "n=60 (observer included), W=[1,61]∖{4,11}.",
+      "properties": [
+        "Least radius of an integer mask containing the full safe set is 154/885 (u=44, centre 0).",
+        "Deletions 22, 44, 61 pass by nearest multiples of 1/44; deletion 23 rejects because S+S+K₂₃ is the whole circle."
+      ]
+    },
+    {
+      "id": "EX_S9_FOUR_INTERVALS",
+      "kind": "finite_family",
+      "definition": "n=36. Intervals A=[65/432,179/1188], B=[109/252,187/432], C=[469/1044,971/2160], D=[613/1260,71/144], with the sums B+5D′∋3, C+5D′∋3, C+2D+B′∋2, 3A+C′+D+D′∋2, A+2B+2D∋2 (primes are reflections in 1/2) and weights 53, −39, 41, 2, −6.",
+      "properties": [
+        "Exactly 63 positive integers clear all four intervals at 1/36; 2 is not one of them.",
+        "The weighted equations sum to 0=1.",
+        "Covers the 65,536 races of THM_S9_SIX_TERM_FAMILY after deleting 2."
+      ]
+    }
+  ]
+}

@@ -8633,6 +8633,32 @@
       ],
       "status": "audited",
       "source": "External Sprint 10 (29 December 2026); native/blueprints/sprint10_marked.md Step 1."
+    },
+    {
+      "id": "OBJ_S9_SIX_TERM_SYSTEM",
+      "kind": "proto_definition",
+      "symbol": "K_v, R(K)",
+      "definition": "For n−1 distinct positive integer speeds V (n counts the stationary observer) and v∈V, K_v={t∈[0,1] : ‖wt‖≥1/n for all w∈V∖{v}}. With h=min(6,n), the six-term system has one real unknown per component of K_v and, for each multiset of at most h components whose interval sum contains an integer m, the equation that the unknowns sum to m. Deletion v passes if the system is solvable over the reals and rejects otherwise. R(K)=inf over integers u≥1 of max over t∈K of ‖ut‖.",
+      "invariants": [
+        "A rejecting deletion has R(K_v)≥1/h.",
+        "The reflected component has value 1 minus the value of the component.",
+        "A certificate on a subset made of intervals transfers to K_v."
+      ],
+      "status": "audited",
+      "source": "native/blueprints/sprint9_six_term.md, opening paragraph and Steps 2–3"
+    },
+    {
+      "id": "OBJ_S9_WITNESS_COUNT",
+      "kind": "proto_definition",
+      "symbol": "K(V), d-admissible",
+      "definition": "For n−1 distinct positive integers V⊆[1,3n] with gcd 1 (n counts the stationary observer), K(V) is the number of reduced fractions a/q, 0≤a<q≤6n, with n·min(av mod q, −av mod q)>q for every v∈V; a/q and (q−a)/q count separately. V is d-admissible if for every step G≥1 at least d of G,2G,…,⌊n/2⌋G are absent from V.",
+      "invariants": [
+        "Equality times are not counted.",
+        "K(V)=0 exactly when the strict safe set is empty, for the lists of the search (n≤21).",
+        "Rates ε with the same ⌈εn⌉ give the same class."
+      ],
+      "status": "audited",
+      "source": "native/blueprints/sprint9_witness.md, opening paragraph"
     }
   ],
   "counterexamples": [
@@ -12453,6 +12479,57 @@
       "properties": [
         "Every selected hit is a core hit.",
         "At N=32 the joint probability of core clearance and a selected hit is 0; it is 3871/57200 after replacing each 2q by 10q."
+      ]
+    },
+    {
+      "id": "EX_S9_SIXTY_DELETE_20",
+      "kind": "finite_set",
+      "definition": "n=60 (observer included), V=([1,59]∖{57})∪{114}, deleted speed 20.",
+      "properties": [
+        "K₂₀ has 36 closed components, 16 of them single points.",
+        "The six-term system has a unique solution: the nearest multiple of 1/1200 to each midpoint; rank 36 modulo 1009.",
+        "Q=1200, E=1/2400, QE=1/2.",
+        "Least radius of an integer mask containing K₂₀: 47/246 with centre 0 (u=850), 65/342 with centre 1/2 (u=800).",
+        "With seven terms the system is inconsistent."
+      ]
+    },
+    {
+      "id": "EX_S9_SIXTY_W",
+      "kind": "finite_set",
+      "definition": "n=60 (observer included), W=[1,61]∖{4,11}.",
+      "properties": [
+        "Least radius of an integer mask containing the full safe set is 154/885 (u=44, centre 0).",
+        "Deletions 22, 44, 61 pass by nearest multiples of 1/44; deletion 23 rejects because S+S+K₂₃ is the whole circle."
+      ]
+    },
+    {
+      "id": "EX_S9_FOUR_INTERVALS",
+      "kind": "finite_family",
+      "definition": "n=36. Intervals A=[65/432,179/1188], B=[109/252,187/432], C=[469/1044,971/2160], D=[613/1260,71/144], with the sums B+5D′∋3, C+5D′∋3, C+2D+B′∋2, 3A+C′+D+D′∋2, A+2B+2D∋2 (primes are reflections in 1/2) and weights 53, −39, 41, 2, −6.",
+      "properties": [
+        "Exactly 63 positive integers clear all four intervals at 1/36; 2 is not one of them.",
+        "The weighted equations sum to 0=1.",
+        "Covers the 65,536 races of THM_S9_SIX_TERM_FAMILY after deleting 2."
+      ]
+    },
+    {
+      "id": "EX_S9_WITNESS_13",
+      "kind": "finite_set",
+      "definition": "n=13 (observer included), V={1,2,3,5,7,8,9,10,11,12,17,19}.",
+      "properties": [
+        "2-admissible; the unique minimizer of K at n=13, d=2.",
+        "K=2: the strict witnesses through denominator 78 are 6/25 and 19/25.",
+        "Requiring no witness through denominator 39 raises the minimum to 88, attained by {1,7,8,9,22,23,29,30,31,36,37,38}."
+      ]
+    },
+    {
+      "id": "EX_S9_TWO_MULTIPLE_FAMILY",
+      "kind": "family",
+      "definition": "For 24|n: V=[1,n−1]∖{even x : n/4≤x<n/2}∪{3n−n/8+1,…,3n}.",
+      "properties": [
+        "n−1 speeds, contains 1, n/8-admissible, every x≤n/2 has x or 2x in V.",
+        "m₁=n/8 and no speed lies in (5n/4,5n/2), so K₁≥n²/192−O(n log n).",
+        "At n=24, 48, 96: K₁=30, 120, 468 and K=168, 670, 2636."
       ]
     }
   ]

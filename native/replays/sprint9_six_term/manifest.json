@@ -1,0 +1,22 @@
+{
+  "wave_id": "sprint9_six_term",
+  "base_commit": "c87e930c7bb86c22f7d27bd0bf7ac010cb61493d",
+  "claim_ids": [
+    "OPEN_S9_SIX_TERM_DELETION",
+    "THM_S9_SIX_TERM_ROUNDING",
+    "THM_S9_SIX_TERM_FAMILY",
+    "THM_S9_SIX_TERM_63",
+    "THM_S9_SIX_TERM_SIXTY",
+    "FALSE_S9_SIX_TERM_CONVERSE"
+  ],
+  "files": {
+    "blueprint.md": "6526ac986ee0c379ddceecae973ff238a3c34ee7def0ee7c588e8fb4cbeeeea2",
+    "verify.py": "42130e3e20532f1dcca48cb880f928d7aa9b2b13ec634135c89d15bd7bd03d1d",
+    "reproduce.sh": "468fba16c210bcb604550641e9ee60188ba5d7ecf815d60f461f672b3b6e5d82",
+    "results.txt": "56e07e9a284725b8a3e51833048a3b1aeb527ede91dcf1c8ca3e9cc6d9f84cbe",
+    "delta_claims.jsonl": "8eb01d346397a9ec52c7f3568703477b0258444927b49efb897f799947935b73",
+    "delta_objects.yaml": "80402b9fd86557a6cdcfabf40269e12db5dcdb8f152075a539c8ae3105d0b8b9",
+    "review.md": "56cb6c86ed6045eaa311e9a95e6b1c9aad5791953b3e41f59c4067f2a25437ff",
+    "manifest.sha256": "809f1d90d3ce2e4fac7669e67557007dc8e51becf0535f2aae911aa6c155dead"
+  }
+}

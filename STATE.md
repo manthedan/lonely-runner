@@ -1,6 +1,6 @@
 # State of the Lonely Runner project
 
-*Draft, 31 December 2026, through Wave 82D and selected results from External Sprints 1–10 and the replication sprint. There are 1594 claim cards in `native/claims.jsonl`, 1093 objects/counterexamples in `native/objects.yaml` and 357 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
+*Draft, 31 December 2026, through Wave 82D and selected results from External Sprints 1–10 and the replication sprint. There are 1603 claim cards in `native/claims.jsonl`, 1100 objects/counterexamples in `native/objects.yaml` and 359 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
 
 This page says what is true now. [HISTORY.md](HISTORY.md) records what each wave and sprint added.
 
@@ -22,20 +22,20 @@ LRC says $`L(V)\ge1/(k+1)`$, with equality at $`V=\{1,\dots,k\}`$. The trivial b
 |---|---|---:|
 | `LEAN_VERIFIED` | Lean 4 proof, no `sorry`, three standard axioms. Build evidence differs, see Section 8. | 10 |
 | `DOUBLE_AUDITED` | Promoted after a second AI review (definition below). **Not** human review. | 319 |
-| `AUDITED` | AI cross-audit, not promoted further. | 988 |
+| `AUDITED` | AI cross-audit, not promoted further. | 994 |
 | `LITERATURE` | Published peer-reviewed external theorem (`INPUT_FIVE_SPEEDS`, `INPUT_KMY_VARIANCE`, `INPUT_SIEGEL_WALFISZ`, `INPUT_SZEMEREDI`). Proof not checked here. | 4 |
 | `PROVED_UNAUDITED` | Written proof awaiting audit clearance. | 15 |
 | `DRAFT_MAIN_REPO` | Older prose draft, never audited in this system. | 18 |
 | `DRAFT_REPLAYED` | Finite computations rerun, argument not audited. | 1 |
 
-The other cards are 130 open questions, 11 superseded questions (answered, kept as history) and 98 falsified claims. Six theorems counted in the table are marked superseded because a later theorem contains them.
+The other cards are 132 open questions, 11 superseded questions (answered, kept as history) and 99 falsified claims. Six theorems counted in the table are marked superseded because a later theorem contains them.
 
 **What `DOUBLE_AUDITED` records.** A card's audit record promoted it after a second AI review. In the companion bundles checked for this definition (Waves 53B, 55A, 55G, 59C, 59D, 59H, 61F), two AI reviewer runs accepted the result, usually from two different models, with amendments recorded there. Waves 59H and 61F say the original second-review text was not preserved. Two limits apply.
 
 - The tier is not a count of reviewers. Many Wave 61–64 results accepted by two cross-provider reviewers are recorded as `AUDITED` (for example `THM_W60C_EFFECTIVE_MARGIN` and `THM_W64A_UNRESTRICTED`).
 - On older cards the record is often not on the card: 241 of the 319 `source` fields do not mention an audit. Those histories were not re-verified for this document.
 
-**A tier is local.** Following `depends_on` transitively over all 1594 cards, **16 of 319** `DOUBLE_AUDITED` and **23 of 988** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=1282`, `conditional=73`, `conditional_audited=39`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
+**A tier is local.** Following `depends_on` transitively over all 1603 cards, **16 of 319** `DOUBLE_AUDITED` and **23 of 994** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=1288`, `conditional=73`, `conditional_audited=39`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
 
 **Calibration is limited.** The Wave 52 blind benchmark reports 6/6 planted errors found and 0/6 false alarms on 12 manuscripts (OpenAI and Anthropic language models). The missed-error rate on new proofs is unknown.
 

@@ -1,0 +1,39 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S9_WITNESS_COUNT",
+      "kind": "proto_definition",
+      "symbol": "K(V), d-admissible",
+      "definition": "For n−1 distinct positive integers V⊆[1,3n] with gcd 1 (n counts the stationary observer), K(V) is the number of reduced fractions a/q, 0≤a<q≤6n, with n·min(av mod q, −av mod q)>q for every v∈V; a/q and (q−a)/q count separately. V is d-admissible if for every step G≥1 at least d of G,2G,…,⌊n/2⌋G are absent from V.",
+      "invariants": [
+        "Equality times are not counted.",
+        "K(V)=0 exactly when the strict safe set is empty, for the lists of the search (n≤21).",
+        "Rates ε with the same ⌈εn⌉ give the same class."
+      ],
+      "status": "audited",
+      "source": "native/blueprints/sprint9_witness.md, opening paragraph"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_S9_WITNESS_13",
+      "kind": "finite_set",
+      "definition": "n=13 (observer included), V={1,2,3,5,7,8,9,10,11,12,17,19}.",
+      "properties": [
+        "2-admissible; the unique minimizer of K at n=13, d=2.",
+        "K=2: the strict witnesses through denominator 78 are 6/25 and 19/25.",
+        "Requiring no witness through denominator 39 raises the minimum to 88, attained by {1,7,8,9,22,23,29,30,31,36,37,38}."
+      ]
+    },
+    {
+      "id": "EX_S9_TWO_MULTIPLE_FAMILY",
+      "kind": "family",
+      "definition": "For 24|n: V=[1,n−1]∖{even x : n/4≤x<n/2}∪{3n−n/8+1,…,3n}.",
+      "properties": [
+        "n−1 speeds, contains 1, n/8-admissible, every x≤n/2 has x or 2x in V.",
+        "m₁=n/8 and no speed lies in (5n/4,5n/2), so K₁≥n²/192−O(n log n).",
+        "At n=24, 48, 96: K₁=30, 120, 468 and K=168, 670, 2636."
+      ]
+    }
+  ]
+}

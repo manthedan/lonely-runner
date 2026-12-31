@@ -1,0 +1,25 @@
+stored lists 87 all admissible, K recomputed two ways, window bounds hold
+n  d,K at rate 1/8, 1/6, 1/4;  K with no witness through 3n (rate 1/8);  lists at 1/8
+8 1,0 2,0 2,0 0 1
+9 2,4 2,4 3,14 28 2
+10 2,10 2,10 3,10 50 2
+11 2,6 2,6 3,6 70 1
+12 2,8 2,8 3,10 20 1
+13 2,2 3,6 4,18 88 1
+14 2,10 3,10 4,18 118 13
+15 2,14 3,20 4,20 70 2
+16 2,12 3,18 4,24 156 1
+17 3,20 3,20 5,40 214 1
+18 3,20 3,20 5,36 232 2
+19 3,22 4,24 5,34 172 3
+20 3,16 4,22 5,24 284 2
+21 3,20 4,24 6,48 218 1
+n=13 unique minimizer: strict witnesses through 78 are [(6, 25), (19, 25)]
+n=8: no strict witness through 48; equality times 1/8 3/8 5/8 7/8
+family n 24 omissions 3 m [3, 0, 0, 0] B [0, 3, 3] window bound 18 K_1 30 K 168
+family n 48 omissions 6 m [6, 0, 0, 0] B [0, 6, 6] window bound 74 K_1 120 K 670
+family n 96 omissions 12 m [12, 0, 0, 0] B [0, 12, 12] window bound 294 K_1 468 K 2636
+Establishes: every stored list is admissible and has the stated K; the table equals the
+stored search output; the finite window inequality holds on all these lists.
+Does not establish: minimality (that is the exhaustive search exact.cpp, cross-checked
+by crosscheck.py for n=9..13 at rate 1/8 only), nor any bound for large n.

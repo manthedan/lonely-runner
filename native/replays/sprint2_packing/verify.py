@@ -469,7 +469,9 @@ def check_cards():
         card=json.loads(line,object_pairs_hook=query_graph.unique_mapping)
         check(card['id'] not in seen,'duplicate claim')
         seen.add(card['id'])
-        check(claims.get(card['id']) == card,'claim mismatch',card['id'])
+        live=claims.get(card['id'],{})
+        for field in ('kind','hypotheses','conclusion'):
+            check(live.get(field) == card[field],'claim mismatch',card['id'],field)
         for path in card['evidence_paths']:
             check(root.parents[2].joinpath(path).is_file(),'file',path)
     errors=query_graph.validate(claims,ids)

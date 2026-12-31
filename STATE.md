@@ -28,7 +28,7 @@ LRC says $`L(V)\ge1/(k+1)`$, with equality at $`V=\{1,\dots,k\}`$. The trivial b
 | `DRAFT_MAIN_REPO` | Older prose draft, never audited in this system. | 18 |
 | `DRAFT_REPLAYED` | Finite computations rerun, argument not audited. | 1 |
 
-The other cards are 136 cards marked `OPEN` and 92 falsified claims.
+The other cards are 130 open questions, 6 superseded questions (answered, kept as history) and 92 falsified claims.
 
 **What `DOUBLE_AUDITED` records.** A card's audit record promoted it after a second AI review. In the companion bundles checked for this definition (Waves 53B, 55A, 55G, 59C, 59D, 59H, 61F), two AI reviewer runs accepted the result, usually from two different models, with amendments recorded there. Waves 59H and 61F say the original second-review text was not preserved. Two limits apply.
 
@@ -164,7 +164,7 @@ None of the ten depends on another card.
 
 ## 10. Open bridges, wording and next actions
 
-**Flagship questions.** Eight cards carry `open_tier: flagship`.
+**Flagship questions.** Six open cards carry `open_tier: flagship`.
 
 - `OPEN_CASE1_ALL_CN`: exclude Case 1 for every fixed height $`C>2`$. Known: excluded for $`2<C\le2+1/256`$ without conductor or divisor hypotheses (`THM_W62E_TRANSFER`, `AUDITED`); Case 1 at $`C=7/3`$ forces mass $`\ge1/1600`$ on $`(1,16/9)`$ (`THM_W79E_C73_MIDDLE`, `AUDITED`); at $`C\in\{9/4,7/3,12/5\}`$, 14 of 15 mod-6 middle support pairs are excluded (`THM_W80E_MIDDLE_AND_MOD6`, `AUDITED`). Missing: any unconditional exclusion past $`2+1/256`$, the pair $`\{1,5\}`$ and mixed profiles.
 - `OPEN_COPRIME_EXACT_LRC`: $`L\ge1/(k+1)`$ for every pairwise coprime size. Known: $`c/k`$ for each $`c<3/4`$ and $`k\ge k_0(c)`$ (`THM_COPRIME_3Q`, `LEAN_VERIFIED`); clearance above $`1/k`$ for $`k\ge\lceil e^{10^{10007}}\rceil`$ (`THM_W39A_EFFECTIVE_COPRIME`, `AUDITED`); smaller sizes reduce to a finite procedure that has not been run here (`THM_W39A_COPRIME_FINITE_REDUCTION`, `AUDITED`). Missing: the remaining sizes below that cutoff.
@@ -172,9 +172,10 @@ None of the ten depends on another card.
 - `OPEN_W78B_POLY_SUPERCRITICAL_COVER`: can a polynomial-height almost cover have $`\limsup m_{\mathrm{eff}}>1504/1000`$? Known: at or below that cutoff, almost-covering sublists of size $`\ge(1/2-o(1))N`$ lie on grids of length $`NT_k`$ (`THM_W78B_POLY_HEIGHT_DICHOTOMY`, `AUDITED`); bounded-rank tight mass $`1/2\le c\le94/125+d`$ gives a single-grid subcover of relative size $`\ge211/400`$ (`THM_W81B_ALL_RANK_SWEEP`, `AUDITED`); almost covers within $`o(N)`$ of a full injective rank-two box are within $`o(N)`$ of $`g[1,N]`$ (`THM_W82B_FULL_RANK_TWO`, `AUDITED`). Missing: general supercritical sequences.
 - `OPEN_ADELIC_JOINING`: must one positive-mass chart of an arbitrary-height almost cover have zero miss alone? Known: independent charts of finite total mass cover a gate only through one heavy chart (`THM_W77D_SHEPP`, `AUDITED`); if the progression-tight part has limiting size $`cN`$ and positive limiting miss $`P`$, then $`c<1/2`$ and $`4c-1\le(1-P)^2`$ (`THM_W80D_PARTIAL_SWEEP`, `AUDITED`). Missing: how the sparse remainder depends on the charts, including `OPEN_W82C_RESIDUAL_COUNT_JOIN`.
 - `OPEN_W35A_DIL_EXISTENCE`: does a dilation-invariant unit-interval covering process exist at finite intensity $`m`$? Known: $`m>16049/10000`$ (`THM_W41D_DIL_BOUND`, `DOUBLE_AUDITED`); a unit-window multiplicity bound $`B\le4`$ is impossible (`THM_W35A_BOUNDED_MULT`, `AUDITED`); covering at finite intensity is equivalent to voids tending to zero at bounded intensity (`THM_W77D_VOID_GAP`, `AUDITED`). Missing: existence or exclusion at any finite $`m`$ above that bound, in particular $`m<2`$.
-- `OPEN_W78B_GRID_CLOSURES` and `OPEN_W79B_GRID_ASSEMBLY`: settled for the ordinary one-list route. `THM_W80B_GRID_INPUT_COMPLETE` (`AUDITED`) proves `THM_GRID_INPUT` (`AUDITED`). The two cards are still `OPEN`, and their text predates that proof. Not covered: the weighted completion of the archived argument, whose Poisson estimate fails (`BARRIER_W78B_WEIGHTED_POISSON`, `AUDITED`).
 
-**Other open questions.** `python3 native/query_graph.py --topics` lists the broad ones, and `--topic ID --open` lists what is filed under one of them. Some settled questions keep their `OPEN` card, so read the newest theorems under a question before working on it.
+**Flagship questions now answered.** `OPEN_W78B_GRID_CLOSURES` and `OPEN_W79B_GRID_ASSEMBLY` asked what the ordinary one-list route still needed. `THM_W80B_GRID_INPUT_COMPLETE` (`AUDITED`) proves `THM_GRID_INPUT` (`AUDITED`) on that route, and `THM_W80B_PRIME_PATH_GRAPH` (`AUDITED`) covers the branch-parity and prime-path graphs. Not covered: the weighted completion of the archived argument, whose Poisson estimate fails (`BARRIER_W78B_WEIGHTED_POISSON`, `AUDITED`).
+
+**Other open questions.** `python3 native/query_graph.py --topics` lists the broad ones, and `--topic ID --open` lists what is filed under one of them. Fully answered questions are marked superseded and left out. A listed question can still be partly answered, so read the newest theorems under it before working on it.
 
 **Safe to say.** "A Lean-verified proof that $`L(V)>0.5275/k`$ for all $`k\ge2`$, the largest explicit constant we are aware of, following Hu–Jing." "A Lean-verified proof that large pairwise coprime sets clear $`c/k`$ for every $`c<3/4`$." "A catalogue of proved obstructions to several proof strategies."
 

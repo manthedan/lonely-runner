@@ -187,7 +187,7 @@ def _check_state_scope(state_text, claims, errors):
             errors.append(f"STATE.md:{lineno}: move this wave entry to the top of HISTORY.md")
     section = "\n".join(line for _, line in _section_lines(lines, "## 10. "))
     for cid, card in claims.items():
-        if card.get("open_tier") == "flagship" and f"`{cid}`" not in section:
+        if card.get("open_tier") == "flagship" and query_graph.is_open(card) and f"`{cid}`" not in section:
             errors.append(f"STATE.md:1: Section 10 does not mention the flagship question `{cid}`")
 
 

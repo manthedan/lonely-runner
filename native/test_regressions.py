@@ -77,12 +77,14 @@ class Regressions(unittest.TestCase):
         card = next(iter(query_graph.load_claims().values()))
         for field, value in [("unknown", 1), ("lifecycle", []), ("citation", " "),
                              ("novelty", "bad"), ("open_tier", "bridge"),
+                             ("lifecycle", "superseded"), ("superseded_by", "THM_GAIN55"),
                              ("evidence_paths", ["a", "a"]), ("evidence_paths", ["../a"])]:
             with self.assertRaises(ValueError):
                 query_graph.check_claim(dict(card, **{field: value}))
-        for field in ("superseded_by", "parent_wall"):
-            broken = dict(card, **{field: "MISSING"}, depends_on=[], killed_by=[])
-            self.assertTrue(query_graph.validate({card["id"]: broken}, set()))
+        for field, extra in [("superseded_by", {"lifecycle": "superseded"}), ("parent_wall", {})]:
+            broken = dict(card, **{field: "MISSING"}, **extra, depends_on=[], killed_by=[])
+            self.assertIn(f"dangling {field} MISSING",
+                          "\n".join(query_graph.validate({card["id"]: broken}, set())))
 
     def test_lookup(self):
         def card(cid, conclusion, **fields):
@@ -105,6 +107,14 @@ class Regressions(unittest.TestCase):
         ]:
             with self.subTest(topic=topic, words=words):
                 self.assertEqual([c["id"] for c in query_graph.look_up(cards, topic, words)], expected)
+        # An answered question leaves the open list, but not while the answer is unaudited.
+        cards["OPEN_NARROW"].update(lifecycle="superseded", superseded_by="THM_NESTED")
+        self.assertEqual(query_graph.validate(cards, set()), [])
+        self.assertEqual([i for i, c in cards.items() if query_graph.is_open(c)], ["OPEN_WIDE"])
+        self.assertEqual(query_graph.status_counts(cards), {"OPEN": 1, "OPEN (superseded)": 1, "AUDITED": 2})
+        cards["THM_NESTED"]["status"] = "PROVED_UNAUDITED"
+        self.assertEqual(query_graph.validate(cards, set()),
+                         ["OPEN_NARROW: superseded by THM_NESTED, which is conditional"])
         cards["OPEN_WIDE"]["parent_wall"] = "OPEN_NARROW"
         self.assertTrue(any("parent_wall loop" in e for e in query_graph.validate(cards, set())))
 
@@ -117,12 +127,16 @@ class Regressions(unittest.TestCase):
             self.assertEqual(proc.returncode, code, proc.stderr)
             return proc.stdout
 
-        # The start-up command must fit in one tool result and name every flagship question.
+        # The start-up command must fit in one tool result and name every open flagship question.
         start = query("--summary", "--topics")
         self.assertLess(len(start), 10_000)
         for cid, card in claims.items():
             if card.get("open_tier") == "flagship":
-                self.assertIn(f"- {cid} ", start)
+                self.assertEqual(f"- {cid} " in start, query_graph.is_open(card))
+        listed = query("--open")
+        for cid, card in claims.items():
+            if card["status"] == "OPEN":
+                self.assertEqual(f"\n- {cid}: " in listed, query_graph.is_open(card))
         # A long lookup is shortened, says so, and can still list everything.
         for args in [("--topic", "OPEN_CASE1_ALL_CN"), ("--find", "cover")]:
             short, full = query(*args), query(*args, "--all")

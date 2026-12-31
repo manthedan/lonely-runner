@@ -31,7 +31,11 @@ python3 oracle.py
    `claims.jsonl`, never from the frozen copies in `replays/`. Use `parent_wall` for triage
    and `depends_on` only for proof dependencies. Set `parent_wall` on every new card to the
    open question it belongs to, because `query_graph.py --topic` relies on it. Omit it only
-   for a broad question or a claim that fits none. Cite literature and replays.
+   for a broad question or a claim that fits none. When a theorem answers every part of an
+   open question, add `"lifecycle": "superseded"` and `superseded_by` to the question's card.
+   The card keeps status `OPEN` as history, but the open lists and counts leave it out.
+   Validation refuses this while the theorem rests on unaudited work. If any part is left,
+   keep the question open and say in its text which part. Cite literature and replays.
    List every proof dependency, including drafts and unaudited cards. Never leave one
    out to avoid a blocker.
 4. **Audit first.** Allow at most two active unaudited results per wall. At the limit,

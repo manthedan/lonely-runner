@@ -18,7 +18,7 @@ python3 native/query_graph.py --show THM_GAIN55                   # full cards b
 Without `--topic` or `--find`, `--open --barriers --killed` prints about 180 KB, more than one tool result holds.
 
 ## Where things go
-- **`native/claims.jsonl`** is the only current record of a claim. Set `parent_wall` on every new card to the open question it belongs to, because `--topic` relies on it.
+- **`native/claims.jsonl`** is the only current record of a claim. Set `parent_wall` on every new card to the open question it belongs to, because `--topic` relies on it. When a theorem answers a whole question, mark the question superseded (`native/PROTOCOL.md`, rule 3).
 - **`STATE.md`** says what is true now. Change it when a headline result, a barrier or a flagship question changes, not for every wave.
 - **`HISTORY.md`** is the log. Add one entry at the top for each wave or sprint.
 - **`native/replays/<wave>/`** is frozen evidence. Its copies of claim cards keep their old wording and status, so never quote a claim from there.

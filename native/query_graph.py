@@ -115,6 +115,8 @@ def check_claim(card):
             raise ValueError(f"Invalid {field}")
     if "open_tier" in card and card["status"] != "OPEN":
         raise ValueError("Only OPEN cards have open_tier")
+    if ("superseded_by" in card) != (card.get("lifecycle") == "superseded"):
+        raise ValueError("superseded_by and lifecycle=superseded go together")
     for path in card.get("evidence_paths", []):
         if (pathlib.PureWindowsPath(path).anchor or ".." in pathlib.Path(path).parts
                 or chr(92) in path or chr(0) in path):
@@ -234,6 +236,10 @@ def validate(claims, obj_ids):
         for cid, (tier, path) in results.items():
             if tier == "invalid":
                 errors.append(f"{cid}: invalid via {' -> '.join(path)} [FALSIFIED]")
+        for cid, c in claims.items():
+            tier = results.get(c.get("superseded_by"), ("unconditional",))[0]
+            if c["status"] == "OPEN" and tier != "unconditional":
+                errors.append(f"{cid}: superseded by {c['superseded_by']}, which is {tier}")
     return errors
 
 
@@ -256,6 +262,17 @@ def compute_transitive_assurance(claims):
                           key=lambda item: (item[0] != "invalid", len(item[1])))
     return {cid: state for cid, state in states.items()
             if claims[cid]["kind"] in ("theorem", "barrier")}
+
+
+def is_open(card):
+    """An unanswered question. An answered one keeps status OPEN as history, marked superseded."""
+    return card["status"] == "OPEN" and card.get("lifecycle") != "superseded"
+
+
+def status_counts(claims):
+    """Cards per status, with superseded questions counted apart from open ones."""
+    return Counter("OPEN (superseded)" if c["status"] == "OPEN" and not is_open(c) else c["status"]
+                   for c in claims.values())
 
 
 def assurance_summary(claims, results):
@@ -283,10 +300,11 @@ def transitive_deps(claims, target):
 LOOKUP_CHARS = 15_000
 LOOKUP_ROWS = 20
 SECTIONS = {
-    "open": ("OPEN QUESTIONS", lambda c: c["status"] == "OPEN"),
+    "open": ("OPEN QUESTIONS", is_open),
     "barriers": ("PROVED BARRIERS", lambda c: c["kind"] == "barrier"),
     "killed": ("FALSIFIED CLAIMS (DO NOT REPEAT)", lambda c: c["status"] == "FALSIFIED"),
     "theorems": ("THEOREMS", lambda c: c["kind"] == "theorem"),
+    "superseded": ("SUPERSEDED QUESTIONS", lambda c: c["status"] == "OPEN" and not is_open(c)),
 }
 
 
@@ -315,9 +333,10 @@ def look_up(claims, topic=None, words=""):
 def print_topics(claims):
     print("\n=== BROAD AND FLAGSHIP OPEN QUESTIONS (look one up with --topic ID) ===")
     for cid, c in claims.items():
-        if c["status"] == "OPEN" and ("parent_wall" not in c or c.get("open_tier") == "flagship"):
+        if is_open(c) and ("parent_wall" not in c or c.get("open_tier") == "flagship"):
             below = [claims[i] for i in under_topic(claims, cid)]
-            counts = ", ".join(f"{sum(map(keep, below))} {name}" for name, (_, keep) in SECTIONS.items())
+            counts = ", ".join(f"{sum(map(keep, below))} {name}" for name, (_, keep) in SECTIONS.items()
+                               if name != "superseded")
             tier = f" [{c['open_tier']}]" if "open_tier" in c else ""
             print(f"- {cid}{tier} ({counts}): {shorten(c['conclusion'], 160, placeholder='…')}")
     loose = sum("parent_wall" not in c and c["status"] != "OPEN" for c in claims.values())
@@ -386,8 +405,7 @@ def main():
     lookup = args.topic is not None or args.find is not None
     if args.validate or args.summary or not any([
             args.open, args.killed, args.barriers, args.deps, args.topics, lookup, args.show]):
-        counts = Counter(c["status"] for c in claims.values())
-        print(f"DAG VALID: {len(claims)} claims, {len(obj_ids)} objects/counterexamples, 0 dangling references, 0 cycles | {dict(counts)}")
+        print(f"DAG VALID: {len(claims)} claims, {len(obj_ids)} objects/counterexamples, 0 dangling references, 0 cycles | {dict(status_counts(claims))}")
 
         print(assurance_summary(claims, results))
 
@@ -418,9 +436,12 @@ def main():
     if args.open:
         print("\n=== OPEN BRIDGES ===")
         for cid, c in claims.items():
-            if c["status"] == "OPEN":
+            if is_open(c):
                 print(f"- {cid}: {c['conclusion']}")
                 print(f"    deps={c['depends_on']} | {c['source']}")
+        done = [f"{cid} (by {c['superseded_by']})" for cid, c in claims.items() if SECTIONS["superseded"][1](c)]
+        if done:
+            print("Superseded, so not listed: " + ", ".join(done))
 
     if args.barriers:
         print("\n=== PROVED BARRIERS ===")

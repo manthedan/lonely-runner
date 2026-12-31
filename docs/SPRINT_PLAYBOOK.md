@@ -148,7 +148,8 @@ python3 native/lint_repo.py
 ```
 
 Before running the checks, add one entry for the wave at the top of
-[HISTORY.md](../HISTORY.md) with its results, blockers and review status. Update the counts in
+[HISTORY.md](../HISTORY.md) with its results, blockers and review status. Mark each question the
+wave fully answers as superseded ([protocol](../native/PROTOCOL.md), rule 3). Update the counts in
 [STATE.md](../STATE.md). Change the rest of it only if a headline result, a barrier or a
 flagship question changed. Inspect the staged diff for private paths and
 unrelated edits. After an authorized push, verify the remote SHA and record

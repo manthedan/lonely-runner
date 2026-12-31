@@ -1,0 +1,18 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_ORIGINAL_MIDPOINT_TEST",
+      "kind": "proto_definition",
+      "symbol": "B_K(V,W)",
+      "definition": "For N≥5 and W⊂V, N/2<|W|≤|V|≤N, use the raw x, b_v=(1−vx)₊ and r_N of OBJ_FULL_CUTOFF_TRIPLES on W. At uniform t let D count all distinct centers hit by V at full radius 1/N. Elect the smallest speed at each center in V. Count in Z just the winners v∈W with |vt−n|<b_v/N. Set B_K(V,W)=E[(Z)₃ 1_{D≤K}].",
+      "invariants": [
+        "The shortening depends only on the raw speeds in W.",
+        "The election and full-count cutoff use V.",
+        "B_K(V,W)≤T_K(W), with equality at W=V."
+      ],
+      "status": "proved_unaudited",
+      "source": "Original midpoint test, proof/blueprint.md Steps 1–2."
+    }
+  ],
+  "counterexamples": []
+}

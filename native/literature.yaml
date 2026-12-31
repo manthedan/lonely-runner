@@ -7,8 +7,22 @@
 # Scope: papers cited by claim cards, blueprints, replays (by id or link), project papers,
 # STATE.md and CATALOG.md, plus an arXiv search for "lonely runner". References that occur
 # only under archive/ and results named without a citation are not listed.
-updated_at: "2026-12-23"
+updated_at: "2026-12-31"
 entries:
+  - id: "hexagon:2612.11205"
+    year: 2026
+    date: "2026-12-29"
+    authors:
+      - "Luca Pezzullo"
+    title: "Stability and inverse stability for the Lonely Runner problem near dilated arithmetic progressions"
+    venue_or_source: "hexagon:2612.11205v1, https://hexagonmath.org/2612.11205v1"
+    checked_at: "2026-12-31"
+    status: complementary
+    repo_links:
+      - THM_FRONTIER_REPLICATION_LIMIT
+      - THM_REPLICATION_TERMINAL
+      - THM_NEAR_DILATES
+    summary: "AI-assisted preprint. In the notation of the project, Theorems 1.1 and 1.2 give clearance at least 1/N for 700m <= N, strict in specified cases, and an inverse estimate giving the quadratic order of the minimum for N^epsilon <= m <= N/700. The free-location result addresses the leading coefficient and agreement of near minimizers for m=o(N) with log* N=o(m)."
   - id: "arxiv:2612.20846"
     year: 2026
     date: "2026-12-13"

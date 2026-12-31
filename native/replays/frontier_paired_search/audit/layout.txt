@@ -1,0 +1,21 @@
+Staged just the eight delta evidence files. Python 3.12.3
+as proposed
+exact exit 0
+Paired minimum in N^2 units 13/9
+Depth and multiplier ((1, 3), (3, 2))
+Unrestricted equality certified by zero or size test False
+order exit 1
+ModuleNotFoundError: No module named 'recommend'
+original exit 1
+ModuleNotFoundError: No module named 'recommend'
+with extra local recommend.py
+exact exit 0
+Paired minimum in N^2 units 13/9
+Depth and multiplier ((1, 3), (3, 2))
+Unrestricted equality certified by zero or size test False
+order exit 0
+Depths in entry order [1, 2]
+original exit 0
+Depths in entry order [1, 2]
+Default decimal integer digit limit 4300
+4301 decimal digits, exit 2 search.py: error: argument N: invalid int value: '1000000000000000000000

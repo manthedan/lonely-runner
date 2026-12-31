@@ -1,0 +1,13 @@
+selector canonical 10 additional 973
+tall 20 m 20 bits 415 median 39/400 majority max 3/16
+tall 21 m 20 bits 456 median 13/147 majority max 25/147
+tall 60 m 60 bits 3646 median 119/3600 majority max 7/48
+tall 61 m 60 bits 3767 median 119/3721 majority max 525/3721
+tall 100 m 100 bits 10078 median 199/10000 majority max 11/80
+tall 101 m 100 bits 10279 median 199/10201 majority max 1375/10201
+strict equality, size threshold and rank arithmetic passed
+root motions both signs and kink 444/445 1 76/75
+N 7 K 4 V (23, 24, 25, 26, 28, 29, 30) prefix (23, 24, 26, 28, 29, 30)
+B 503123/933800 reelect 515303/933800 T 107171/163415 at start 18979/34684 uncut 58085/65366 mean 946501/738920
+length 4 tie ascending vs descending 55977/494914 2305496/8987825
+common cells 11256 pairs 148 PASS

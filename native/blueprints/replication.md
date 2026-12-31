@@ -66,7 +66,7 @@ By [A7](../replays/replication/chair/beyond/blueprint.md) and D8, being within $
 
 [Both signs occur](../replays/replication/r4/additive/blueprint.md). [T1–4](../replays/replication/chair/layers/transition.md) combines Steps 2, 7 and 8 for $`k=o(m)`$ and evaluates the crossover under the additional growth hypothesis in T2.
 
-**Step 9.** [P1–4](../replays/replication/chair/placement/blueprint.md) uses the consecutive comparison. Allowing $`m`$ omissions among the last $`(1+\delta)m`$ positions decreases the first coefficient by $`b_*(1-8/\pi^2)\delta+o(\delta)`$ for the lower and upper limits as $`\delta\downarrow0`$ after the large-parameter limit. Convergence for arbitrary locations remains [open](../replays/replication/chair/windowtest/limit.md).
+**Step 9.** [P1–4](../replays/replication/chair/placement/blueprint.md) uses the consecutive comparison. Allowing $`m`$ omissions among the last $`(1+\delta)m`$ positions decreases the first coefficient by $`b_*(1-8/\pi^2)\delta+o(\delta)`$ for the lower and upper limits as $`\delta\downarrow0`$ after the large-parameter limit. The [free-location theorem](replication_limit.md) gives convergence under the additional condition $`\log^* N=o(m)`$.
 
 ## 6. Independent results on shared divisibility tests
 

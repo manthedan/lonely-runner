@@ -1,0 +1,5 @@
+Candidate files 37 manifest sha256 857bafd4e1c6ce79762d226c92276bd82f3d0bb3b0284400d5befcea6ed9bb32
+Replay files bound 35 export 0b4626126a12a1918d2c43e3ccc4c1673dc3a7e7
+Candidate card matches brief THM_REPLICATION_CALIBRATION evidence paths 24
+Candidate card matches brief THM_FRONTIER_REPLICATION_LIMIT evidence paths 28
+Six current card matches, verbatim target hypotheses, exact dependencies

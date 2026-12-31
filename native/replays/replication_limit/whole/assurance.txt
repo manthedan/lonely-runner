@@ -1,0 +1,7 @@
+DAG VALID: 1603 claims, 1100 objects/counterexamples, 0 dangling references, 0 cycles | {'LEAN_VERIFIED': 10, 'DRAFT_REPLAYED': 1, 'AUDITED': 994, 'FALSIFIED': 99, 'DRAFT_MAIN_REPO': 18, 'DOUBLE_AUDITED': 319, 'PROVED_UNAUDITED': 15, 'OPEN': 132, 'OPEN (superseded)': 11, 'LITERATURE': 4}
+unconditional=1288, conditional=73, conditional_audited=39, invalid=0
+unconditional: LEM_PREFIX_SIEVE
+unconditional: LEM_SHELL_TOWER
+unconditional: THM_REPLICATION_CENTERS
+unconditional: THM_REPLICATION_CELLS
+unconditional: THM_REPLICATION_UNPAIRED

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "r07/bits/verify.py", line 243, in size_and_menus
+    check(91**2>8192 and 24*(91*13+14)<7*4096)
+  File "r07/bits/verify.py", line 21, in check
+    raise ArithmeticError(msg)
+ArithmeticError: ()

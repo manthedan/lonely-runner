@@ -2,6 +2,8 @@
 
 Sprint 10 follow-up, 29 December 2026. The proof below is complete in this file, elementary, and assumes no structural result on near coverage. No second reader reviewed it in the sprint; Step 19 says what was checked on import. Throughout, $`N`$ is the integer in the radius $`1/N`$; when $`m=N-1`$ it counts the stationary runner. $`t`$ is uniform on the circle, limits are $`N\to\infty`$ with everything else fixed unless stated, and no bound is effective. Nothing here decides the Lonely Runner Conjecture.
 
+See also the [original-list test](frontier_cutoff.md) for the consequence of this bound on selected majority prefixes of almost covers. The bound remains open.
+
 ## Question and result
 
 **Step 1 [definitions; OBJ_FULL_CUTOFF_TRIPLES, OPEN_FIXED_CUTOFF_TRIPLES].** Fix $`N\ge5`$ and $`N/2<m=|W|\le N`$ distinct positive integer speeds. Let $`x>0`$ solve $`\sum_{v\in W}\min(vx,1)=(2m-N)/5`$. The left side increases strictly up to saturation. Use $`b_v=(1-vx)_+`$, $`r_N=2\sum b_v/N=1+3(2m/N-1)/5`$. At a uniform time $`t\bmod1`$ count different rational centers $`a/v\bmod1`$ hit by $`|vt-a|<1/N`$ in $`D`$, and by $`|vt-a|<b_v/N`$ in $`Z`$. At a shared center the smallest speed has the widest arc at both widths. Define

@@ -1,0 +1,5 @@
+Midpoint cut on N=13, W=high block. B 37538075794/141086924875 T 37538075794/141086924875 r 74/65
+N=12, original [192,202], K=11, p>1/8, B-r^3>1/2, S>2/3. K=10 makes B-r^3 negative.
+B_K(V,W) <= T_K(W) on 1008 original-list tests, strict in 13
+Cutoff margins 16/875 58/425 both exceed 3/200
+Stationary recurrence estimate on 247 binary periodic words with a miss, mesh 7

@@ -1,0 +1,15 @@
+EX_CONSEC_12 N 12 m 12 star 2/3 p 0
+EX_DOUBLES_12 N 12 m 12 star 2/3 p 0
+EX_TRIPLES_PLUS1_12 N 12 m 12 star 7/12 p 0
+EX_TWOGRID_ZERO N 4 m 4 star 9/16 p 0
+EX_N12_CAP N 12 m 12 star 7/18 p 0
+EX_N32_OUTLIER N 32 m 32 star 399/1024 p 2879/12019968
+EX_V6PP_12 N 12 m 12 star 7/18 p 13679/178296
+EX_ODDS_2N_12 N 12 m 12 star 2/3 p 33151/312018
+EX_COPRIME_POWERS_12 N 12 m 12 star 55/144 p 47211499/1162874480
+EX_SQRT_GRIDS_4x4 N 16 m 16 star 37/128 p 1387/7392
+Strict radius attained at N=8,m=7 with p=0; size equality 211/400 passed
+K=8 exact B with a saturated largest speed: 139709/363545 106591/189805
+Mixed 1024-bit-scale grid and outliers: degrees, prefixes and weights only
+Exact controls clipped=31 excess_pairs=728 floor_cases=55 mixed=357 positive_B=158 strict_B_T=33 sweeps=106 thresholds=206 weight_pairs=860
+PASS finite controls only; K=4,8 diagnostic, no test of stipulated liminfs.

@@ -1,0 +1,23 @@
+closed-only N=7; N=13 mixed 1/117 < all 15 pure doubles, minimum 3/286
+mixed N,m,s,u,k (13, 2, 1, 0, 0) zero sites [] max nonzero x1000 floor 1300 P6,P7 increase (False, True)
+single zero contact, P(V_D clear but V blocked) 42080610044253712656222348852333/3306729319884235842000215211400 > 12
+large central N,m,s,u,k (151, 2, 1, 1, 1) zero sites [127] max nonzero x1000 floor 0 P6,P7 increase (True, True)
+four sites N,m,s,u,k (37, 5, 1, 1, 1) zero sites [28, 30, 35, 36] max nonzero x1000 floor 130 P6,P7 increase (False, True)
+shared lifts N,m,s,u,k (25, 6, 4, 4, 4) zero sites [23] max nonzero x1000 floor 691 P6,P7 increase (False, True)
+q=23 positive chart h=11 z=3/5: union 8/12 vs summed marginals 19/12
+boundary N,m,s,u,k (32, 6, 4, 3, 0) zero sites [] max nonzero x1000 floor 0 P6,P7 increase (False, True)
+both increases N,m,s,u,k (83, 4, 1, 0, 0) zero sites [] max nonzero x1000 floor 606 P6,P7 increase (True, True)
+N=83 exact P_D-P 49433389/160187328 P_B-P_D 83/82
+discard half N,m,s,u,k (33, 4, 2, 0, 0) zero sites [] max nonzero x1000 floor 379 P6,P7 increase (False, True)
+discard half N,m,s,u,k (65, 8, 4, 0, 0) zero sites [] max nonzero x1000 floor 1101 P6,P7 increase (False, True)
+discard half N,m,s,u,k (97, 12, 6, 0, 0) zero sites [] max nonzero x1000 floor 1141 P6,P7 increase (False, True)
+primitive control N,m,s,u,k (31, 4, 1, 1, 1) zero sites [] max nonzero x1000 floor 164 P6,P7 increase (False, True)
+primitive control N,m,s,u,k (31, 4, 1, 1, 0) zero sites [] max nonzero x1000 floor 209 P6,P7 increase (False, True)
+primitive control N,m,s,u,k (31, 4, 1, 1, 1) zero sites [27, 30] max nonzero x1000 floor 233 P6,P7 increase (False, True)
+giant digits a,b (88, 1) N,m,s,u,k (31, 4, 1, 1, 0) zero sites [] max nonzero x1000 floor 167 P6,P7 increase (False, True)
+giant digits a,b (88, 1) N,m,s,u,k (31, 4, 1, 1, 1) zero sites [] max nonzero x1000 floor 167 P6,P7 increase (False, True)
+giant digits a,b (88, 87) N,m,s,u,k (31, 4, 1, 1, 1) zero sites [27, 29, 30] max nonzero x1000 floor 167 P6,P7 increase (False, True)
+giant digits a,b (88, 138) N,m,s,u,k (31, 4, 1, 1, 1) zero sites [27, 29, 30] max nonzero x1000 floor 167 P6,P7 increase (False, True)
+giants use periodic lift integral, no full-height oracle sweep
+R=5, 60 shifted rank counts, template minus m [-2, -1, 0, 1] ties at 1 30 max jump discrepancy bound 14/5
+A1 moments 1,2,20 through 3000 + tails, 16 masks, excess bound x10^6 floor 4682 cap and price OK

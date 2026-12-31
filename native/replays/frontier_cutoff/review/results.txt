@@ -1,0 +1,32 @@
+Canonical lists 10 sublist controls 19
+Examples use the lowest additive degrees, smaller speeds first on ties.
+name N m K, original B, W cutoff only, W cutoff + re-election, start cutoff, joint
+full EX_N32_OUTLIER 32 17 4 102332927219314555/411744826426699584 12558706949906623/50212783710573120 12558706949906623/50212783710573120 102332927219314555/411744826426699584 198897713992883326231/837900721778333653440
+joint EX_N12_CAP 12 7 4 2275703/7354710 2275703/7354710 2275703/7354710 2275703/7354710 14371937/58837680
+owner EX_V6PP_12 12 7 4 289069/2143485 289069/2143485 1331513/8573940 289069/2143485 30750101/473710185
+time EX_N32_OUTLIER 32 31 4 858690469793394721480679897/2707219821568781424156451200 858690469793394721480679897/2707219821568781424156451200 858690469793394721480679897/2707219821568781424156451200 856654356506295042041137097/2707219821568781424156451200 18111931876918783371542551/57600421735505987748009600
+Genuine strict equality controls
+(1, 2, 3, 4) 5 0 r 34/25 B_n 0
+(1, 2, 3, 4, 5, 7, 12) 8 0 r 29/20 B_n 39/595
+(1, 3, 4, 7) 5 0 r 34/25 B_n 26/125
+Unbounded family 1..7 plus 560*8^80, x 3/140 positive two-end hits for the last speed, zero same-lift hits
+Ladder n=17 nonsparse W, triple zero, p(G) 151/255 suppression in reverse direction 79/60
+Illustrative degree cut 102 103 1/2 100 E(R)/n^3 66351/1092727
+Illustrative degree cut 103 103 1/2 0 E(R)/n^3 52/10609
+Illustrative degree cut 103 103 1/2 0 E(R)/n^3 52/10609
+Mixed equal-sum bounds 1260 splits
+Polynomial controls 1000 periodic words 1013
+Real mesh 5 G singletons 4 last label F, F&Z=0, delayed, pair defect 3/5 23/700 9/700 -1
+Real mesh 8 G singletons 7 last label F, F&Z=0, delayed, pair defect 3/4 499/9240 43/3696 -100381/99225
+Real mesh 10 G singletons 9 last label F, F&Z=0, delayed, pair defect 4/5 103/2520 7/900 -1267169/1254400
+Frozen shifts on actual prefixes 19 strict differences at 4 14 mass checks 10201
+Exact affine model, h u N 3 4 12 miss 37/288 uncut 3928/1125 K=4 35625569/23328000 r^3 512/125
+Exact affine model, h u N 3 6 20 miss 15827/100000 uncut 470936/140625 K=4 21974076326237/19683000000000 r^3 50653/15625
+Exact affine model, h u N 4 5 20 miss 49649/375000 uncut 496/125 K=4 515902245733/337500000000 r^3 512/125
+Exact affine model, h u N 5 4 21 miss 111043297/771895089 uncut 21141/6250 K=4 35927399548492937161/22054145400000000000 r^3 157464/42875
+Actual block list N h u 19 3 6 height bits 204 E/N^3 2190/6859
+Actual block list N h u 64 7 9 height bits 577 E/N^3 44499/262144
+Actual block list N h u 201 8 25 height bits 827 E/N^3 139000/902289
+Actual block list N h u 511 9 56 height bits 1080 E/N^3 2559384/19061833
+Totient sums u=4..149, 3<=h<=5 exact integration, 4 high integer controls
+I_K finite lower bound, h u N K 201 8192 1646592 8192 excess >1/25, miss >1/8, max degree <1/100

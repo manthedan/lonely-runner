@@ -6,6 +6,13 @@ For the current card of any claim named here, run `python3 native/query_graph.py
 
 Add a new entry directly below this line and leave the older ones as they are.
 
+## Optimal replacements in a progression, 31 December 2026
+
+- **Free placement.** The [free-location proof](native/blueprints/replication_limit.md) answers `OPEN_REPLICATION_LIMIT`. After $`m`$ replacements in $`Q[1,N-1]`$, with $`m\to\infty`$, $`m=o(N)`$ and $`\log^* N=o(m)`$, doubling suitably placed omissions gives the optimal leading strict safe length. It improves strictly on terminal placement. Any two near minimizers agree up to $`o(m)`$ omissions and insertions. Speeds outside $`Q\mathbb Z`$ and arbitrarily tall replacements are allowed.
+- **Exact finite search.** The [search program and proof](native/blueprints/frontier_paired_search.md) give a paired minimum and an attaining list of index changes for $`N>4m`$. An explicit size condition identifies this with the unrestricted optimum. For each fixed positive $`m`$ the condition holds for all sufficiently large $`N`$ and the bit cost is polynomial in the length of $`N`$.
+- **Ordinary races.** The [original-list test](native/blueprints/frontier_cutoff.md) uses pair-sum frequencies. In an almost cover, either the high-degree labels almost cover at the requested accuracy, or a fixed list of majority ranks detects an excess of simultaneous hits. The required upper bound at a fixed cutoff and the Lonely Runner Conjecture remain open.
+- **Audit and sources.** Fresh AI reviews used one model family under the sprint instructions. The [placement](native/replays/replication_limit/audit_report.md) and [degree](native/replays/frontier_cutoff/audit_report.md) reviews include blind reconstructions. The [program review](native/replays/frontier_paired_search/audit_report.md) records the repaired installation and limits on large examples. These results have no human or formal verification. Added `INPUT_KMY_VARIANCE` to the premises of `THM_POLYNOMIAL_HEIGHT_MAJORITY` because [equation (11)](archive/legacy/polynomial-height/denominators.md) uses it directly. All earlier assurance classifications are unchanged.
+
 ## External Sprint 10 (29 December 2026, merged on 31 December)
 
 **External Sprint 10** adds 22 AI-audited theorems, eight barriers and one question in eight packages. It also gives a card to an older theorem of this project that it uses. Everything was checked as for Sprints 3 and 5 below. In this entry $`N`$ counts all runners and speeds may have any size. Each speed $`v`$ blocks an arc around every point $`a/v`$, and the *overlap* at radius $`c/N`$ is the length of the times that lie in the arcs of two different points.

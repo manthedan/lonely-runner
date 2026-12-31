@@ -1,0 +1,4 @@
+Divisor, reduced, exact-band survivors 596 123 40 [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 25, 26, 29, 30, 31, 33, 34, 35, 37, 38, 39, 41, 43, 45, 46, 47, 51, 55, 57, 65]
+Submitted t, even bounds, odd moments, near leaves, far cases 38 14528 24320 2987 608
+Independent lower bounds on submitted partition in billionths 118032 4569846
+Smallest improvement over submitted leaf bound in trillionths 19364

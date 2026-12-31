@@ -1,0 +1,5 @@
+Independent order prefixes, ambiguous cuts, multi-entry batches, shorter windows 674 16 209 16
+N=59 sink at 7 exceeds 2 but 14 -> 7 keeps 7 in the price-2 minimum
+Prime screen across dyadic boundaries: N, D, price-2 limit 966436 241608 64
+N=14 ambiguous zero cut, N=18 incompatible optimal double sets confirmed
+N=78 sum rejection, full unscreened evaluations and B 4836 442/475

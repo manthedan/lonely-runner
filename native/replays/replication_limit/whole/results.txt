@@ -1,0 +1,20 @@
+Oracle canonical dilation x3 10 and four controls
+Oracle vs lifted charts and floor integration 244 paired and mixed races
+N=13 mixed vs best doubles in P 13/9 39/22
+Shared q=17 lift union 1/2 P 723803/68068 one row at q=20,24 P 1407475/114114
+Huge insertions and scales 1, 10^90+3: integrated P errors vs 39/41 retention <10^-85
+Adverse Q=2, N, m, depth, prime 22011 2 2000 20011
+Floor P(original), P(keep), P(fill) 434 850 851 floor increases 415 416 vs 36
+Primorial race depths [2] N bits 4 strict P=0, weak equality
+Primorial race depths [2, 8] N bits 15 strict P=0, weak equality
+Primorial race depths [2, 8, 30038] N bits 86377 strict P=0, weak equality
+Equal exact positive price with added (depth,t) ((4, 3), (2314, 2), (2314, 3)) N bits 9857
+Equal exact positive price with added (depth,t) ((4, 401), (4, 2)) N bits 14772
+Constants: orders (1, 2, 4, 8, 12, 20) stop loss upper per billion 4682359
+Large-t gains: all 16 masks, corners and far >259/1000
+First integer screen at scale 10000000 survivors 156 maximum 420
+Support-only second screen 40 [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 25, 26, 29, 30, 31, 33, 34, 35, 37, 38, 39, 41, 43, 45, 46, 47, 51, 55, 57, 65]
+Ternary cover leaves 4070 maximum depth 6
+Near minimum certified millionths floor, t, mask, l, r 125 13 11 77/648 11/81
+Far minimum certified millionths floor, t, mask 4569 3 1
+PASS exact checks, no asymptotic or formal inference from isolated races

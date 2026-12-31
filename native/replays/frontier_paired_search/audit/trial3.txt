@@ -1,0 +1,6 @@
+First passing L for m=1, tied zero multipliers at d=2 2883585 152
+m=10 test falls from pass to fail at L=2^25
+E13 direct remainders and two giant paired prices OK
+Oracle menu tests including exact cost ties 91
+Independent order prefixes, ambiguous cuts, multi-entry batches, shorter windows 674 16 209 16
+N=14 ambiguous zero cut, N=18 incompatible optimal double sets confirmed

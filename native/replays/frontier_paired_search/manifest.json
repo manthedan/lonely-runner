@@ -1,0 +1,37 @@
+{
+  "wave_id": "frontier_paired_search",
+  "base_commit": "0b4626126a12a1918d2c43e3ccc4c1673dc3a7e7",
+  "claim_ids": [
+    "THM_FRONTIER_PAIRED_SEARCH"
+  ],
+  "files": {
+    "audit/blueprint.md": "1cb3adf1238d712e7a5b1b81d2ccaeb478dd399d577387a956b4a3361e614a1f",
+    "audit/layout.txt": "a831ecec1f0a06350df88cc49aca6273f2f24e97939c9dcebd7d42cb22230623",
+    "audit/results.txt": "150853e10757c1cfa59ca2c325d63005e63f6d64389008442ba3898e609db42e",
+    "audit/sources.md": "4bd7d2dc4eb2f65c724c7a613491177823be18368fa7ebaef4cbbf4239d61714",
+    "audit/trial1.txt": "6e1a938c4d93aaa5d66e5d96bf324e539bbe37f9233ad4c6552ae78d3cfd04f9",
+    "audit/trial2.txt": "cadc49ce78919be5166ab26234cae2937c255e3d4b8e7050227b7fb89734a937",
+    "audit/trial3.txt": "5b8095e3b9040d5cfd3f3e41b05c721c2586ec2d49c7e9739afdc790567c5f90",
+    "audit/trial4.txt": "99c3f7f25dfdd2c6a31e689beb5bf9c84e7ce0dcd0a01e83afb9fecc36dc1a03",
+    "audit/verify.py": "a813af06699fdeeac8b7014df85583bcebd6478af93eaf06498fc6adaecfde4b",
+    "audit_report.md": "12a0e191acd8755258e5a526029432e702d17bbedc380cfea6918f5a0108c088",
+    "blueprint.md": "1edf8e40be4a575de166ee2f0e56d49e7024d379e8724e6e202c60771e2a0bf5",
+    "cli.py": "6d58e6d6854a4b4c30f68e78b2f508cb46da202e01673511bd8c0562fcd4421d",
+    "delta_claims.jsonl": "9ce489f7dd3fb593b051824b41ef3291fcad0dc2a0cbea6d8bac0abb266fe7f6",
+    "delta_objects.yaml": "89049671153e3cf97902b173a71f3a0127dc61663ff6343e24e7fe4aa1df8d69",
+    "digit_io.py": "cc7b5c339cbeee8c460af96ed27626906af64a7f3f79a921df4d6fb7f6191e3a",
+    "first-trial.txt": "d2a69839cd631d656ddc0c397d2e159de6b0682432539b5676087e47b739e890",
+    "inputs.jsonl": "b889f6668373d8c0f92bf634175c640777e7e2754243c1e8f56c2df7e7cb03b8",
+    "isolated/blueprint.md": "b806d3fd3ba16b854115d088a57f7b153aa285bf82ccd27552057b9f43aa5ed5",
+    "isolated/results.txt": "df4e72524ea69affc21592e7338f175daec2691ab19aa82996df417b7e4d76dc",
+    "isolated/verify.py": "80b38cfc7e79c92888d19b3fec856270a9bcb4793584da59462cebd939413d64",
+    "orders.md": "99b93d4867b1aa0d6e7f17e52121b3651d63da03d2e6d9872dcdac4ee5650547",
+    "paired_flow.py": "fddf8ec5bbcc775c9ab86a23a4c622b05d25e83550d3618f4eaeb3dba9a01c0f",
+    "postfix.diff": "094b2f5ed083bbd3ea26a4f3ee0336aff30e75529d21c303350b95277d9ebf73",
+    "reproduce.sh": "2f60e866994bf4d1af84d2e82cd1441ce225744c65a3844e82fb4df8d72aa0ef",
+    "results.txt": "675ee386bc6d5f06224c4d8b7bc81f1562b2813c40c14c801510d291abbcacd5",
+    "search.py": "4c555cdb912445111bb5bc52964263ae31bfe19b48ca4776e8905b1577e33da0",
+    "sources.md": "2d7497e0f0b7fc3d99730378184301e5d230f01c433bf98c4407af2e95cfa5bb",
+    "verify.py": "6fa085d0bcade83d27ed3251d78965295d0bad86f60b8d8bea7533eea85c6e3e"
+  }
+}

@@ -1,0 +1,12 @@
+Canonical and exact equality controls passed. All-double oracle lists, positive pair totals, midpoint cuts 62 45 64
+Finite closed formula also matched original charts on three 184-digit heights
+Far-single cofactor 1, numerator 189, (denominator,c) pairs [(401, 409), (409, 401)] and two simultaneous blockers at z 377/802
+Full-period source/row parity tests over 30030 : positive, excluded, earlier 13 (two moments) 125 55 11520
+Independent logarithm, moment and tail controls passed. Excess upper millionths 4683
+R=7 height ratio bracket in units of 10^-8 205242935 205242936
+At R=79 and m=1 both depths 1 and 2 are selected for N 1072548255780224302633028184712
+Independent parity screen and direct reduced sums (1338, 10395) (123, 231)
+Independent support screen 40 [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 25, 26, 29, 30, 31, 33, 34, 35, 37, 38, 39, 41, 43, 45, 46, 47, 51, 55, 57, 65]
+Individually checked submitted row records 16352
+Reversed integration probes, accepted intervals, submitted leaves 5526 3083 2987
+Independent lower bounds, millionths and responsible boxes 118 (13, 3, Fraction(143, 1024), Fraction(297, 2048)) 4569 (3, 1)

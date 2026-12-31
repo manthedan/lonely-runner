@@ -1,0 +1,7 @@
+Inputs, program and helper hashes, canonical dilations 10
+Integrated noncentral bounds up to 4097-bit physical speeds 90
+N=21 Q=3 shared 80/3, assigned double loss 7/80
+One 20/3 row, four unpaired charges, total 4/3
+Dependent lift weight 5/4 on either side, redundant integral partner, N=401 clipped anchors 1
+All paired races at selected sizes and budgets, minima 1522 21
+N=13 m=2 unpaired 13/68 < paired 13/9, N=6 m=1 unpaired ties B at 6/5

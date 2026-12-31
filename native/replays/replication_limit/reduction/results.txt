@@ -1,0 +1,30 @@
+Strict length zero at equality: N=8 at td=N/2, N=14 at td<N/2.
+N=13 insert 13,20,22 instead of 10,11,12. Stage 1 P 7561/2310 to 52/15 directed gain 273/110
+N=13 insert 20,36 instead of 10,12. Mixed P 13/9 best doubled P 39/22
+Same three omissions N=29, Q=1, w=Q*2^320+1. P before 33118/12285 after in 9 to 10
+Same three omissions N=29, Q=170141183460469231731687303715884105728, w=Q*2^320+1. P before 33118/12285 after in 9 to 10
+Same three omissions N=29, Q=4934094320353607720218931807760639066112, w=Q*2^320+1. P before 33118/12285 after in 9 to 10
+N=86, Q=2^127, omit 43,84,85 in grid units, add 43*2^521+1 and two doubles. P in 113 to 114 after projection 348601/148155
+N=89, all doubled, replace depth 3 by 18. P 1932101/823020 to 179692686557743/16752699763800
+canonical 10
+center_sites 198
+compared_whole_list 76
+different_denominators_same_center 3
+first_failure_strips 122
+giant_row_integrals 12
+independent_row_integrals 88
+later_discarded 17
+later_only 13
+local_bounds 423
+nonintegral 43
+physical_oracle 201
+price_rise_stage_1 1
+price_rise_stage_2 1
+price_rise_stage_3 64
+projections 66
+rank_controls 6
+shared_rows 10
+strict_gain_stage_1 45
+strict_gain_stage_2 3
+strict_gain_stage_3 64
+PASS. Finite directed comparisons and rank controls only. No calibration audit.

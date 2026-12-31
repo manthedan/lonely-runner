@@ -1,0 +1,8 @@
+midpoint and owner comparisons 744
+reciprocal 6 void 2/15 maximum degree 9 of 36
+reciprocal 8 void 25/168 maximum degree 16 of 64
+reciprocal 9 void 317/1890 maximum degree 18 of 81
+direction 31 bits 962 best aperture 1 good pairs 253
+direction 37 bits 1370 best aperture 1 good pairs 351
+direction 41 bits 1682 best aperture 1 good pairs 435
+matched center count 278

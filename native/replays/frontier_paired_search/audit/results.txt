@@ -1,0 +1,17 @@
+Inputs, program and helper hashes, canonical dilations 10
+First passing L for m=1, tied zero multipliers at d=2 2883585 152
+m=10 test falls from pass to fail at L=2^25
+E13 direct remainders and two giant paired prices OK
+Oracle menu tests including exact cost ties 91
+Integrated noncentral bounds up to 4097-bit physical speeds 90
+N=21 Q=3 shared 80/3, assigned double loss 7/80
+One 20/3 row, four unpaired charges, total 4/3
+Dependent lift weight 5/4 on either side, redundant integral partner, N=401 clipped anchors 1
+All paired races at selected sizes and budgets, minima 1522 21
+N=13 m=2 unpaired 13/68 < paired 13/9, N=6 m=1 unpaired ties B at 6/5
+N=78 sum rejection, full unscreened evaluations and B 4836 442/475
+Independent order prefixes, ambiguous cuts, multi-entry batches, shorter windows 674 16 209 16
+N=59 sink at 7 exceeds 2 but 14 -> 7 keeps 7 in the price-2 minimum
+Prime screen across dyadic boundaries: N, D, price-2 limit 966436 241608 64
+N=14 ambiguous zero cut, N=18 incompatible optimal double sets confirmed
+PASS. Finite controls including true races, no proof by enumeration.

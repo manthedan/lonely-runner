@@ -1,0 +1,13 @@
+Canonical dilations, complete paired placements, CLI minima 10 349 6
+Unrestricted competitor at N=5 Q=2 removes 8, adds 18, P=10/9 below B=5/4
+Unpaired lift controls: weight 6/5 joint avoidance 4/15, physical prices 325739084461/8318177010 1326904873774/17289697425
+Reduced outsider Q=3, direct periodic reductions 1,2,5 and analytic row bits 32775
+Both order rules vs exhaustive subsets, prefixes 138
+Decimal boundaries 639/640/641, 4299/4300/4301 and 200001 digits, stdin hex bits 4194307
+Positive exact CLI, hex fraction component bits 16385 16385
+Positive witness and modular certificate only, bits 4194305
+Large order price 1, tail from 228592 direct odd screens 228582 exact fallback [13]
+4301 decimal digits and stdin hex original full first batch [1, 2, 3, 4, 6, 9] tested prefix [1, 2, 3]
+4301 decimal digits and stdin hex order full first batch [3, 6, 9] tested prefix [3, 6, 9]
+4301 digits at limit 640, searched zero at depth 3
+PASS. Exact finite controls.

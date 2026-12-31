@@ -1,0 +1,13 @@
+Canonical dilations, barrier controls 10 4
+Physical cell totals vs oracle 122 changed by erasing wraps 4
+N=13 mixed and best of all 15 doubled lengths 1/117 (Fraction(3, 286), 1, 2)
+N=182 fixed-position triple gain in P 143/249
+Interior physical witnesses, Q digits 8 101
+Wrap N=14, even pair midpoint, excluded 3, both sides of 13, far 401, first stop 3 before 7, even single midpoint
+First divisor joint counts 28160 cases with mutually exclusive positive 3-stop and 3-flag 96
+Modulo 2310 attack flag counts 15360 payer masks incl parity over budget without g 30
+Conditional odd weights 144 strict overpayments at exhausted product incl z=0 32
+Strict rank tie excluded, strict partner tie excluded, Y equality in near band
+Large N exact-to-leading comparisons 25 plus three rational sublevel tests
+Ledger diagnostics [('5 only', 1), ('absent partners', 21), ('cofactor', 7), ('even', 1), ('far', 1), ('fractional', 80), ('lower', 3), ('near', 76), ('negative edges', 2), ('odd', 125), ('overlap', 12), ('pure cut', 1), ('upper', 7)]
+First omitted prime 409 at R=401, sieved excess 1/409

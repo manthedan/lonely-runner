@@ -1,0 +1,7 @@
+Oracle controls passed. Q=3, N=5 full progression has L=1/5 and P=0.
+Trial cutoff 7: mass 1, interaction 0, weighted first moment ratio 27/28.
+Anchored small races: 2385 nonempty core comparisons: 2397
+Strict pairing boundary, shared lift union 2/3, two-site contact and minimum multiplier passed.
+N=151 Q=2: floor(1000 P), floor(1000 P_core), floor(1000 difference): 17349 25451 8101
+Dropping exact coincidences fails: difference > 8, coincident lift share 1/2, distinct overlap 0.
+N=7: heights 84 and 8484 both give P=5. All positive multiples of 84 follow by alignment.

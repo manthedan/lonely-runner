@@ -1,0 +1,11 @@
+Canonical, barriers and finite cell vs oracle races 10 4 57
+N=923790, ten consecutive doubles, floor of scaled P/m^2 (10^12) 71361353272
+Depth nine multiplier, N digits, floor of scaled P/m^2 (10^12) 3 9 67047623142
+Depth nine multiplier, N digits, floor of scaled P/m^2 (10^12) 13 47 67047619047
+Depth nine multiplier, N digits, floor of scaled P/m^2 (10^12) 401 1534 67047619047
+Active internal contacts across tests [('early', 443), ('overlap', 140), ('suffix', 88), ('wrap', 2)]
+Moment bounds through 4000 + tail, stop loss upper billionths 4682359
+Large t income floors in millionths 259016 438043
+Divisor, reduced, exact-band survivors 596 123 40 [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 25, 26, 29, 30, 31, 33, 34, 35, 37, 38, 39, 41, 43, 45, 46, 47, 51, 55, 57, 65]
+Near leaves, deepest split, far cases 2856 9 640
+Minimum certified margin in millionths, near and far 107 4569

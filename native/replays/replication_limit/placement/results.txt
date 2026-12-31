@@ -1,0 +1,16 @@
+Canonical dilations 10 and four adversarial controls passed
+N=13 mixed beats finite all-double minimum 1/117 3/286
+Parity and mask rows 8 period 510510 formal stop-moment coefficients 60
+Partner densities both directions and payer budgets passed
+Early stop actual contact 6 digit N, m 270 q mask 65, correct vs lost-later-flags at x=4/3 1 59/200
+Early stop actual contact 107 digit N, m 270 q mask 65, correct vs lost-later-flags at x=4/3 1 59/200
+R=5 exact rank ties for all 15 residues at half and full mass
+R=7 active directed cut with M between 21059/16800 52771/42000 unique blocker depth 1021
+Lift row digits 3 2 contacts [17, 18] direct oracle
+Lift row digits 3 2 contacts [17, 18] direct oracle
+Lift row digits 2 1 contacts [] direct oracle
+Lift row digits 2 1 contacts [] direct oracle
+Lift row digits 102 101 contacts [18] integrated only
+Lift row digits 102 101 contacts [17, 18] integrated only
+Lift row digits 202 101 contacts [] integrated only
+Nested contact union 1/19

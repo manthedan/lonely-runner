@@ -8659,6 +8659,32 @@
       ],
       "status": "audited",
       "source": "native/blueprints/sprint9_witness.md, opening paragraph"
+    },
+    {
+      "id": "OBJ_REPLICATION_DOUBLING_PRICE",
+      "kind": "proto_definition",
+      "symbol": "Γ₂, γ_R, M, W, ρ, a_i, H_R^*",
+      "status": "audited",
+      "definition": "For independent prime flags r_p of mean 1/p use W=product_{2<p≤R}(1−1/p)^{r_p}, K(r,s)=(1−r₂)product_{2<p≤R}(1−r_p s_p), b=log 2−1/2. Use Lebesgue positions x>0 and the flag law. Let γ_R be the infimum at mass one, 0≤h≤1, of b integral xWh plus the double integral over 0<e<x/2 of K(r,s)e/(x−e) h(x,r)(1−h(e,s)). Γ₂ is the same infimum using all primes. Iterate the positive roots of D_f(x,r)=b in Step 3 from f=1 to obtain ρ for R, M=Eρ, a_i=i M/(m ρ(r_i)), H_R^*={1≤i<N:a_i<1}, r_i the divisibility flags of N−i.",
+      "invariants": [
+        "1≤ρ≤(51/50)/W",
+        "γ_R=b/(2M)",
+        "γ_R decreases weakly to Γ₂"
+      ],
+      "source": "THM_REPLICATION_CALIBRATION, lower blueprint Steps 2–5 and 12."
+    },
+    {
+      "id": "OBJ_ORIGINAL_MIDPOINT_TEST",
+      "kind": "proto_definition",
+      "symbol": "B_K(V,W)",
+      "definition": "For N≥5 and W⊂V, N/2<|W|≤|V|≤N, use the raw x, b_v=(1−vx)₊ and r_N of OBJ_FULL_CUTOFF_TRIPLES on W. At uniform t let D count all distinct centers hit by V at full radius 1/N. Elect the smallest speed at each center in V. Count in Z just the winners v∈W with |vt−n|<b_v/N. Set B_K(V,W)=E[(Z)₃ 1_{D≤K}].",
+      "invariants": [
+        "The shortening depends only on the raw speeds in W.",
+        "The election and full-count cutoff use V.",
+        "B_K(V,W)≤T_K(W), with equality at W=V."
+      ],
+      "status": "audited",
+      "source": "Original midpoint test, proof/blueprint.md Steps 1–2."
     }
   ],
   "counterexamples": [

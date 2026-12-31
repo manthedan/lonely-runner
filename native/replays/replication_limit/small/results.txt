@@ -1,0 +1,7 @@
+strict paired win, n,m,omissions and multipliers,best paired,best legal doubles 13 2 ((1, 3), (3, 2)) 13/9 39/22
+small N, free problems, fixed sets, tested lists 16 44 196 2074
+strict finite improvements over doubles, fixed and free 11 1
+N=13 exhaustive across all doubles, strict lengths 15 (Fraction(3, 286), (1, 2)) 1/117
+mixed strict intervals [(Fraction(1, 13), Fraction(19, 234)), (Fraction(215, 234), Fraction(12, 13))]
+N=182, fixed positions, gain from a triple 143/249
+dilation controls 4

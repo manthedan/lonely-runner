@@ -1,0 +1,40 @@
+{
+  "wave_id": "frontier_cutoff",
+  "base_commit": "0b4626126a12a1918d2c43e3ccc4c1673dc3a7e7",
+  "claim_ids": [
+    "THM_CUTOFF_OR_TIGHT",
+    "THM_FRONTIER_SORTED_CUTOFF"
+  ],
+  "files": {
+    "audit_report.md": "c4d90b49d84fa177edadfb098829235ed1c32643cc1ccb88accf05122df1cc71",
+    "blindorder/blueprint.md": "ef273c0c4ab773294525cdb1032e29e02e5dfd60eeef1dc24746fb1da6519892",
+    "blindorder/results.txt": "3db7fb5cbf0772bf542b7bdc9cdb8727758fade68104eff51c89e58b2ce795ab",
+    "blindorder/verify.py": "e0758c5aee31076b63d14b4b05af02d399b9847773028274fd7867f531cbc859",
+    "blueprint.md": "04ace00fbc44f793d3f5ec1d65fc8fd420c11c9facc21f82fa02cc3ffb8786a9",
+    "bridge/notes.md": "469d075df0f3a04a195988e08d5f7578ddffdb5e28924b344b2780afccb3782a",
+    "bridge/results.txt": "b470c6ebd74b201832e47f84069a36d7a3326fbdb29a419bf7b05f8008c4357d",
+    "bridge/verify.py": "0ac2579f4e8ce0be61f78895539ec1acd9d1090a5f4602cd5526ca23a275c082",
+    "degree/results.txt": "e7a35fac0853bc0cf13308294d188b60ec3428282e3ed2d0ce4c197a0793c946",
+    "degree/verify.py": "aba878ac57454af8a36fc92753de883963ae4b3703f851a1a9258633811213fa",
+    "delta_claims.jsonl": "dd6e06666f3abeaecee8e7d22d37ff92783e39802866f0f94340ca439eb2fc0a",
+    "delta_objects.yaml": "b41011bf16af712cb04943e0b7d6aa2efdbeb824cda0a8652d7d44088179d956",
+    "inputs.jsonl": "022addb78746215e55e04431a5c2af21fe5f8f6ba2636fa48e724ea9527cdb83",
+    "moments/blueprint.md": "c3375183c73a47faec7112713a54eab24c3abb0dfd874d438299a392bfd5ca0d",
+    "moments/results.txt": "f792a078e42e57babbf6ac987cc7d49bb424121ae8d12a9c02603e24f54cdd19",
+    "moments/verify.py": "2eaee3b66248fa6421f89465687cb595d890d9140bea58db4d1f708832adaad5",
+    "postfix.diff": "18497a42fda79f4fece16b1cbb6754ccb6c89bc7708517d8cb9b5e68ae0aacdf",
+    "proof/blueprint.md": "6044ed185eeb93a5b3c89d7e7511348fad7770f85330a34769a5654b89e40fef",
+    "proof/results.txt": "9ee7f00791329a32445e7bca7465c7969efb65a0de786f22a8a76928140c7b2c",
+    "proof/verify.py": "4fb0c87c2bb95e35ab503eef13587a04d1991e2001ad8ad229fae7ff2a78edb7",
+    "reproduce.sh": "f4d6d679fc57a780962feef3aabb18a07940d63b8bdf834cd2efb34ced6a80eb",
+    "results.txt": "141f4486f349cd9e0bf618ac006385acd36fa51f698af9a42b49f2320d1341c5",
+    "review/blueprint.md": "ea4e2207325f8b78d9d4f550b46be366395dff96b7c209c623a170e02629277b",
+    "review/results.txt": "20e090f8ce27980d7c6797c07eef091ce32f8248d1153a3090518d316fc5f0e0",
+    "review/verify.py": "72c0662d858f1ec1fdef1ee35a3bb2d1cd43f80e76464d83604a808dffe23eee",
+    "sorted/blueprint.md": "d9e251e07fb447519ea77aceaeb3a1dc418a310e3b3878dfd371f578718a3310",
+    "sorted/results.txt": "14f430753c1a7b92264693064357fa91772813e64095ac99b0a53dfea48232bd",
+    "sorted/verify.py": "9f7c35fe0f0fef0857aaa4d0f1501a08877d138bdadbfb1a2e206bf5fda013ff",
+    "sources.md": "1029037e6a9290a8277d511bdebc1d3ab5dd25efcf3438b911480265b3c30da6",
+    "verify.py": "b55c16bc6ea133d6a985b593cc529ac63b7f3131859c81765c75635e29d386b9"
+  }
+}

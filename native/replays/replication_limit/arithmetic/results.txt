@@ -1,0 +1,14 @@
+Oracle dilation tests 10 and four barrier/equality checks
+Exact ordinary races 61 including N=182 finite and word savings 143/249 11/21 other disagreements with word 59
+Large-N exact charts 11 marked contacts, absolute word errors < 10^-65
+A1 orders 1 2 4 8 12 20 excess upper millionths 4683 full filter lower millionths 186156
+A9 divisor tail from 20736 including draft cutoff 524288
+A2-A3 all masks and payer budgets, knots 18 near/far floors for t>=18 (millionths) 259016 438043
+Step 8 mean checks 96 and 16 controls beyond finite support
+A4-A6 mod 2310 parity/flag cases 480 earlier stops 65754 omission loss lower millionths 24143
+A6 exact CRT cases through 23 1280 with possible delayed stops 736
+A10 harmonic screens 432 1260 then 156 420
+A10 explicit band survivors 38 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 19 20 21 22 23 25 26 29 30 31 33 34 35 37 38 39 41 43 46 47 51 55 65
+A11 near ternary leaves 3932 depth 6 far checks 608
+Smallest certified floor, millionths, t, mask, near interval 125 13 11 77/648 11/81
+Smallest far floor, millionths, t, mask 4569 3 1

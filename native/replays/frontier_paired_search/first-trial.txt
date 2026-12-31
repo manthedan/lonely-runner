@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "verify.py", line 164, in <module>
+    require(CANONICAL_SETS and exact_L([1,2,3])==F(1,4))
+  File "search.py", line 13, in require
+    raise ArithmeticError(detail)
+ArithmeticError: ()

@@ -1,0 +1,12 @@
+Oracle canonical dilation tests 10 and four barrier controls
+First-prime residue moment identities 1600 cofactor supplies earlier prime on 109488 residues
+Sieve price and partner gain identities 80 480 payer bounds 16
+Full races 72 finite vs leading differences among first 70 70
+N=182 even depths 2 and 16, switch at 2 saves 143/249 in N^2 units, word saving 11/21
+9 large-N chart tests at 121 digits, absolute errors below 10^-50
+Total internal pair, odd, even, overlapping and earlier-prime contacts [914, 912, 837, 287, 389]
+Moment orders (1, 2, 4, 8, 12, 20) stop-loss upper millionths 4683
+Divisor sieve survivors 156 largest 420
+Fine tests 38 [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 25, 26, 29, 30, 31, 33, 34, 35, 37, 38, 39, 41, 43, 46, 47, 51, 55, 65]
+Masks per t 16 leaves 2987 maximum depth 9
+Least certified millionths near and far 117 4569

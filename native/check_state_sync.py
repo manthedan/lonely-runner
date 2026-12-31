@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify lockstep consistency across STATE.md, README.md, native/Lean-claims.md, and claims.jsonl.
+"""Verify lockstep consistency across STATE.md, HISTORY.md, README.md, native/Lean-claims.md, and claims.jsonl.
 
 Stdlib-only and safe under `python3 -OB` (zero asserts, zero binary floats, zero eval/exec).
 """
@@ -26,6 +26,7 @@ TIER_ROW_RE = re.compile(r"^\|\s*`([A-Z_]+)`\s*\|.*\|\s*(\d+)\s*\|\s*$")
 COND_FRAC_RE = re.compile(r"\*\*(\d+)\s+of\s+(\d+)\*\*\s+`(DOUBLE_AUDITED|AUDITED)`")
 MD_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 BACKTICK_PATH_RE = re.compile(r"`([^`\s]+)`")
+WAVE_HEADING_RE = re.compile(r"#+ (?:External )?(?:Waves?|Sprints?)\b")
 
 REQUIRED_TIERS = (
     "LEAN_VERIFIED",
@@ -40,7 +41,7 @@ DRAFT_STATUSES = {"DRAFT_REPLAYED", "DRAFT_MAIN_REPO", "PROVED_UNAUDITED"}
 DRAFT_KEYWORDS = ("0.53565", "0.5355", "gain71")
 QUALIFIER_RE = re.compile(r"\b(conditional|unaudited|draft|drafts)\b", re.IGNORECASE)
 CHECKED_PREFIXES = ("native/", "archive/legacy/", "gain55-preprint/", "odd-cubes/")
-TRACKED_DOCS = ("STATE.md", "README.md", "native/Lean-claims.md")
+TRACKED_DOCS = ("STATE.md", "HISTORY.md", "README.md", "native/Lean-claims.md")
 
 
 def _git_stdout(repo_root, *args):
@@ -176,6 +177,18 @@ def _check_state_counts(state_text, claims, assurance, errors):
                 f"STATE.md:1: missing transitive conditional count for {tier} "
                 f"(expected '**{exp_cond} of {exp_tot}** `{tier}`')"
             )
+
+
+def _check_state_scope(state_text, claims, errors):
+    """STATE.md holds the current position. The log of waves belongs in HISTORY.md."""
+    lines = state_text.splitlines()
+    for lineno, line in enumerate(lines, 1):
+        if WAVE_HEADING_RE.match(line):
+            errors.append(f"STATE.md:{lineno}: move this wave entry to the top of HISTORY.md")
+    section = "\n".join(line for _, line in _section_lines(lines, "## 10. "))
+    for cid, card in claims.items():
+        if card.get("open_tier") == "flagship" and f"`{cid}`" not in section:
+            errors.append(f"STATE.md:1: Section 10 does not mention the flagship question `{cid}`")
 
 
 def _check_claim_ids(doc_texts, claims, errors):
@@ -453,6 +466,7 @@ def run_checks(repo_root=REPO_ROOT):
 
     if state_text is not None:
         _check_state_counts(state_text, claims, assurance, errors)
+        _check_state_scope(state_text, claims, errors)
     lean_ids = [cid for cid, c in claims.items() if c["status"] == "LEAN_VERIFIED"]
     for cid in lean_ids:
         if claims[cid]["depends_on"]:

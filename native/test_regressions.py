@@ -17,6 +17,7 @@ from unittest.mock import patch
 
 import check_state_sync
 import check_verifier_ast
+import lint_repo
 import oracle
 import query_graph
 import reproduce_all
@@ -82,6 +83,72 @@ class Regressions(unittest.TestCase):
         for field in ("superseded_by", "parent_wall"):
             broken = dict(card, **{field: "MISSING"}, depends_on=[], killed_by=[])
             self.assertTrue(query_graph.validate({card["id"]: broken}, set()))
+
+    def test_lookup(self):
+        def card(cid, conclusion, **fields):
+            return dict(dict(id=cid, kind="theorem", status="AUDITED", hypotheses="h", source="s",
+                             conclusion=conclusion, depends_on=[], killed_by=[]), **fields)
+
+        question = dict(kind="open_bridge", status="OPEN")
+        cards = {c["id"]: c for c in [
+            card("OPEN_WIDE", "Is the first lap short?", **question),
+            card("OPEN_NARROW", "Six speeds?", parent_wall="OPEN_WIDE", **question),
+            card("THM_NESTED", "Coprime pairs cover.", parent_wall="OPEN_NARROW"),
+            card("THM_LOOSE", "Overlapping bands.")]}
+        self.assertEqual(query_graph.validate(cards, set()), [])
+        # A question also finds what is filed under its narrower questions.
+        self.assertEqual(query_graph.under_topic(cards, "OPEN_WIDE"), {"OPEN_NARROW", "THM_NESTED"})
+        for topic, words, expected in [
+            ("OPEN_NARROW", "", ["OPEN_NARROW", "THM_NESTED"]), ("OPEN_NARROW", "speeds", ["OPEN_NARROW"]),
+            (None, "COVER pair", ["THM_NESTED"]), (None, "cover band", []), (None, "lap", ["OPEN_WIDE"]),
+            (None, "thm_loose", ["THM_LOOSE"]), (None, "(", []),
+        ]:
+            with self.subTest(topic=topic, words=words):
+                self.assertEqual([c["id"] for c in query_graph.look_up(cards, topic, words)], expected)
+        cards["OPEN_WIDE"]["parent_wall"] = "OPEN_NARROW"
+        self.assertTrue(any("parent_wall loop" in e for e in query_graph.validate(cards, set())))
+
+    def test_lookup_output(self):
+        claims = query_graph.load_claims()
+
+        def query(*args, code=0):
+            cmd = [sys.executable, "-OB", str(query_graph.DIR / "query_graph.py"), *args]
+            proc = subprocess.run(cmd, capture_output=True, text=True)
+            self.assertEqual(proc.returncode, code, proc.stderr)
+            return proc.stdout
+
+        # The start-up command must fit in one tool result and name every flagship question.
+        start = query("--summary", "--topics")
+        self.assertLess(len(start), 10_000)
+        for cid, card in claims.items():
+            if card.get("open_tier") == "flagship":
+                self.assertIn(f"- {cid} ", start)
+        # A long lookup is shortened, says so, and can still list everything.
+        for args in [("--topic", "OPEN_CASE1_ALL_CN"), ("--find", "cover")]:
+            short, full = query(*args), query(*args, "--all")
+            self.assertLess(len(short), 25_000)
+            self.assertIn("older cards are left out", short)
+            self.assertNotIn("left out", full)
+            self.assertGreater(full.count("\n- "), short.count("\n- "))
+        dead = query("--topic", "OPEN_CASE1_ALL_CN", "--killed")
+        self.assertIn("FALSIFIED CLAIMS", dead)
+        self.assertNotIn("THEOREMS", dead)
+        self.assertIn("No card matches.", query("--find", "zzzz"))
+        shown = query("--show", "THM_GAIN55", "BARRIER_W23B_ALLV_AMPLIFY")
+        for cid in ("THM_GAIN55", "BARRIER_W23B_ALLV_AMPLIFY"):
+            self.assertIn(json.dumps(claims[cid]["conclusion"], ensure_ascii=False), shown)
+        query("--topic", "OPEN_MISSING", code=2)
+
+    def test_lint_link_check(self):
+        with patch.object(lint_repo.importlib.util, "find_spec", return_value=None):
+            self.assertEqual(lint_repo.start_link_check(), (None, "install markdown-it-py==3.0.0"))
+        with tempfile.TemporaryDirectory() as tmp, patch.object(lint_repo, "REPO_ROOT", Path(tmp)):
+            self.assertEqual(lint_repo.start_link_check(), (None, "scripts/check_links.py is missing"))
+            script = Path(tmp) / "scripts" / "check_links.py"
+            script.parent.mkdir()
+            script.write_text("raise SystemExit('broken link')")
+            links, skipped = lint_repo.start_link_check()
+            self.assertEqual((links.communicate()[0].strip(), links.returncode, skipped), ("broken link", 1, ""))
 
     def test_source_dependencies(self):
         base = dict(next(iter(query_graph.load_claims().values())), killed_by=[], depends_on=[])
@@ -277,6 +344,7 @@ class Regressions(unittest.TestCase):
             (tmp_path / "native").mkdir()
             shutil.copy2(real_root / "native" / "claims.jsonl", tmp_path / "native" / "claims.jsonl")
             shutil.copy2(real_root / "STATE.md", tmp_path / "STATE.md")
+            shutil.copy2(real_root / "HISTORY.md", tmp_path / "HISTORY.md")
             shutil.copy2(real_root / "README.md", tmp_path / "README.md")
             shutil.copy2(real_root / "native" / "Lean-claims.md", tmp_path / "native" / "Lean-claims.md")
             # Include sparse-omitted toolchain pins in fixtures without copying Lean sources.
@@ -319,6 +387,10 @@ class Regressions(unittest.TestCase):
                 ("STATE.md", "## 8.", "## 8. LEM_UNKNOWN"),
                 ("STATE.md", "| `THM_GAIN55` |", "| `THM_GAIN55` | extra |"),
                 ("STATE.md", f"| {dt} |", f"| {dt + 1} |"),
+                ("STATE.md", "## 8.", "### Waves 99A–99B\n\n## 8."),
+                ("STATE.md", "## 8.", "### External Sprint 9\n\n## 8."),
+                ("STATE.md", "- `OPEN_ADELIC_JOINING`:", "- Joining:"),
+                ("HISTORY.md", "# History", "# History `THM_FAKE_999`"),
                 ("README.md", "| Poisson pair", "| Poisson pair | extra |"),
                 ("README.md", "| Problem |", "| Topic |"),
                 ("native/Lean-claims.md", "## 2.", "### 2."),

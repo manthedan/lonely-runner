@@ -7,8 +7,11 @@ Enforces:
   3. native/claims.jsonl + native/objects.yaml pass DAG validation (0 dangling edges, 0 cycles).
   4. Every script in native/replays passes the exact-arithmetic AST check.
   5. native/oracle.py passes all exact-arithmetic adversarial checks.
+  6. scripts/check_links.py finds no broken local link, as in CI. It needs markdown-it-py and
+     a full checkout. Without them the result line says that links were not checked.
 """
 import hashlib
+import importlib.util
 import json
 import pathlib
 import subprocess
@@ -160,8 +163,22 @@ def check_subcommand(script_name, args, errors):
         errors.append(f"{script_name} failed:\n{proc.stdout}\n{proc.stderr}".strip())
 
 
+def start_link_check():
+    """Start the link check in the background, or return the reason this checkout cannot run it."""
+    script = REPO_ROOT / "scripts" / "check_links.py"
+    if not script.is_file():
+        return None, "scripts/check_links.py is missing"
+    if importlib.util.find_spec("markdown_it") is None:
+        return None, "install markdown-it-py==3.0.0"
+    if (REPO_ROOT / ".git").exists() and any(row.startswith("S ") for row in git("ls-files", "-t").splitlines()):
+        return None, "sparse checkout"
+    return subprocess.Popen([sys.executable, "-B", str(script)], cwd=REPO_ROOT, text=True,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT), ""
+
+
 def main():
     errors = []
+    links, skipped = start_link_check()  # the slowest check, so it runs beside the others
     readme_lines = check_readme(errors)
     n_dirs = check_top_level_dirs(errors)
     check_subcommand("query_graph.py", ["--validate"], errors)
@@ -171,6 +188,10 @@ def main():
         check_subcommand("generate_indexes.py", ["--check"], errors)
         check_subcommand("check_state_sync.py", ["--check"], errors)
     check_subcommand("oracle.py", [], errors)
+    if links:
+        output, _ = links.communicate()
+        if links.returncode != 0:
+            errors.append(f"check_links.py failed:\n{output}".strip())
 
     if errors:
         print("REPO LINT FAILED:")
@@ -179,7 +200,8 @@ def main():
         sys.exit(1)
     print(
         f"REPO LINT PASSED: README.md={readme_lines} lines (<={MAX_README_LINES}), "
-        f"top-level dirs={n_dirs} (0 unauthorized), DAG valid, oracle green."
+        f"top-level dirs={n_dirs} (0 unauthorized), DAG valid, oracle green, "
+        + (f"links NOT checked ({skipped})." if skipped else "links OK.")
     )
 
 

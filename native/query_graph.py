@@ -5,6 +5,7 @@ import json
 import pathlib
 import re
 from collections import Counter, deque
+from textwrap import shorten
 
 from graphlib import CycleError, TopologicalSorter
 
@@ -210,6 +211,12 @@ def validate(claims, obj_ids):
         for field in ("parent_wall", "superseded_by"):
             if field in c and c[field] not in claims:
                 errors.append(f"{cid}: dangling {field} {c[field]}")
+        seen, up = {cid}, c.get("parent_wall")
+        while up in claims and up not in seen:
+            seen.add(up)
+            up = claims[up].get("parent_wall")
+        if up in seen:
+            errors.append(f"{cid}: parent_wall loop through {up}")
         for dep in c.get("depends_on", []):
             if dep not in claims:
                 errors.append(f"{cid}: dangling depends_on '{dep}'")
@@ -271,6 +278,75 @@ def transitive_deps(claims, target):
     return sorted(seen)
 
 
+# A lookup prints matching cards in full while they fit in one tool result. Past that
+# it shortens each one, shows the newest few of each kind and says how many it left out.
+LOOKUP_CHARS = 15_000
+LOOKUP_ROWS = 20
+SECTIONS = {
+    "open": ("OPEN QUESTIONS", lambda c: c["status"] == "OPEN"),
+    "barriers": ("PROVED BARRIERS", lambda c: c["kind"] == "barrier"),
+    "killed": ("FALSIFIED CLAIMS (DO NOT REPEAT)", lambda c: c["status"] == "FALSIFIED"),
+    "theorems": ("THEOREMS", lambda c: c["kind"] == "theorem"),
+}
+
+
+def under_topic(claims, topic):
+    """IDs filed below a question, directly or through its narrower questions."""
+    children = {}
+    for cid, c in claims.items():
+        children.setdefault(c.get("parent_wall"), []).append(cid)
+    found, stack = set(), list(children.get(topic, []))
+    while stack:
+        cid = stack.pop()
+        if cid not in found:
+            found.add(cid)
+            stack.extend(children.get(cid, []))
+    return found
+
+
+def look_up(claims, topic=None, words=""):
+    """Cards under a question (itself included) that have a word starting with each search word."""
+    ids = claims.keys() if topic is None else under_topic(claims, topic) | {topic}
+    starts = [re.compile(r"(?<![a-z0-9])" + re.escape(w)) for w in words.lower().split()]
+    return [c for cid, c in claims.items() if cid in ids and all(
+        s.search(f"{cid} {c['hypotheses']} {c['conclusion']} {c['source']}".lower()) for s in starts)]
+
+
+def print_topics(claims):
+    print("\n=== BROAD AND FLAGSHIP OPEN QUESTIONS (look one up with --topic ID) ===")
+    for cid, c in claims.items():
+        if c["status"] == "OPEN" and ("parent_wall" not in c or c.get("open_tier") == "flagship"):
+            below = [claims[i] for i in under_topic(claims, cid)]
+            counts = ", ".join(f"{sum(map(keep, below))} {name}" for name, (_, keep) in SECTIONS.items())
+            tier = f" [{c['open_tier']}]" if "open_tier" in c else ""
+            print(f"- {cid}{tier} ({counts}): {shorten(c['conclusion'], 160, placeholder='…')}")
+    loose = sum("parent_wall" not in c and c["status"] != "OPEN" for c in claims.values())
+    print(f"{loose} claims are filed under no question. --find WORDS searches every card.")
+
+
+def print_lookup(claims, cards, sections, show_all=False):
+    full = sum(len(c["conclusion"]) for c in cards) <= LOOKUP_CHARS
+    hidden = 0
+    for title, keep in sections:
+        rows = [c for c in reversed(cards) if keep(c)]  # newest first
+        if rows:
+            print(f"\n=== {title} ({len(rows)}) ===")
+        shown = rows if full or show_all else rows[:LOOKUP_ROWS]
+        hidden += len(rows) - len(shown)
+        for c in shown:
+            below = len(under_topic(claims, c["id"])) if c["status"] == "OPEN" else 0
+            note = f", {below} filed under it" if below else ""
+            if "superseded_by" in c:
+                note += f", superseded by {c['superseded_by']}"
+            text = c["conclusion"] if full else shorten(c["conclusion"], 200, placeholder="…")
+            print(f"- {c['id']} [{c['status']}{note}]: {text}")
+    if not cards:
+        print("No card matches.")
+    elif not full:
+        print("\nLong results are shortened. --show ID prints a full card."
+              + (f" {hidden} older cards are left out: narrow the search or add --all." if hidden else ""))
+
+
 def main():
     global DIR
     p = argparse.ArgumentParser(description="Validate & query LRC LLM-native claims DAG")
@@ -280,6 +356,11 @@ def main():
     p.add_argument("--open", action="store_true")
     p.add_argument("--killed", action="store_true")
     p.add_argument("--barriers", action="store_true")
+    p.add_argument("--topics", action="store_true", help="List the broad and flagship open questions")
+    p.add_argument("--topic", metavar="CLAIM_ID", help="Look up one open question and everything filed under it")
+    p.add_argument("--find", metavar="WORDS", help="Look up cards that contain all these words")
+    p.add_argument("--all", action="store_true", help="List every match of a long --topic or --find result")
+    p.add_argument("--show", metavar="CLAIM_ID", nargs="+", help="Print these cards in full")
     p.add_argument("--deps", metavar="CLAIM_ID")
     p.add_argument("--assurance", action="store_true")
     args = p.parse_args()
@@ -298,10 +379,13 @@ def main():
     errors = validate(claims, obj_ids)
     if errors:
         p.error("\n".join(errors))
-    if args.deps and args.deps not in claims:
-        p.error(f"Unknown claim id: {args.deps}")
+    for cid in filter(None, [args.deps, args.topic, *(args.show or [])]):
+        if cid not in claims:
+            p.error(f"Unknown claim id: {cid}")
     results = compute_transitive_assurance(claims)
-    if args.validate or args.summary or not any([args.open, args.killed, args.barriers, args.deps]):
+    lookup = args.topic is not None or args.find is not None
+    if args.validate or args.summary or not any([
+            args.open, args.killed, args.barriers, args.deps, args.topics, lookup, args.show]):
         counts = Counter(c["status"] for c in claims.values())
         print(f"DAG VALID: {len(claims)} claims, {len(obj_ids)} objects/counterexamples, 0 dangling references, 0 cycles | {dict(counts)}")
 
@@ -311,6 +395,25 @@ def main():
         for cid, (tier, path) in results.items():
             detail = f"{' -> '.join(path)} [{claims[path[-1]]['status']}]" if path else cid
             print(f"{tier}: {detail}")
+
+    if args.topics:
+        print_topics(claims)
+
+    if lookup:
+        # The kind flags narrow a lookup. Without a lookup they list every card of that kind.
+        kinds = [k for k in ("open", "barriers", "killed") if getattr(args, k)] or list(SECTIONS)
+        sections = [SECTIONS[k] for k in kinds]
+        cards = [c for c in look_up(claims, args.topic, args.find or "")
+                 if any(keep(c) for _, keep in sections)]
+        print_lookup(claims, cards, sections, args.all)
+        args.open = args.barriers = args.killed = False
+
+    for cid in args.show or []:
+        print(f"\n=== {cid} ===")
+        print(json.dumps(claims[cid], ensure_ascii=False, indent=2))
+        if cid in results:
+            tier, path = results[cid]
+            print(f"Assurance: {tier}" + (f" through {' -> '.join(path)}" if path else ""))
 
     if args.open:
         print("\n=== OPEN BRIDGES ===")

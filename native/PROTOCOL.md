@@ -6,7 +6,7 @@
 ```bash
 BASE=https://raw.githubusercontent.com/manthedan/lonely-runner/main/native
 for f in PROTOCOL.md objects.yaml claims.jsonl query_graph.py oracle.py lint_repo.py generate_indexes.py check_verifier_ast.py; do curl -fsSL "$BASE/$f" -o "$f"; done
-python3 query_graph.py --validate --open
+python3 query_graph.py --summary --topics
 python3 oracle.py
 ```
 
@@ -27,8 +27,11 @@ python3 oracle.py
    result and blocks publication. Historical conditional results remain queryable.
    Lifecycle and novelty never upgrade audit status or remove proof dependencies.
 3. **Verbatim cards.** Copy exact card IDs and lemma statements into briefs,
-   including hypotheses. Never paraphrase a lemma. Use `parent_wall` for triage
-   and `depends_on` only for proof dependencies. Cite literature and replays.
+   including hypotheses. Never paraphrase a lemma. Take cards from
+   `claims.jsonl`, never from the frozen copies in `replays/`. Use `parent_wall` for triage
+   and `depends_on` only for proof dependencies. Set `parent_wall` on every new card to the
+   open question it belongs to, because `query_graph.py --topic` relies on it. Omit it only
+   for a broad question or a claim that fits none. Cite literature and replays.
    List every proof dependency, including drafts and unaudited cards. Never leave one
    out to avoid a blocker.
 4. **Audit first.** Allow at most two active unaudited results per wall. At the limit,
@@ -85,7 +88,7 @@ card changes. Lint runs the generator in `--check` mode.
 ## Verification & Synthesis Rules (`ds-frontier` Borrow)
 
 1. **Manuscript ↔ DAG lockstep (`native/check_state_sync.py`):**
-   Run `python3 -OB native/check_state_sync.py --check` (wired into `native/lint_repo.py`) after any edit to `claims.jsonl`, `STATE.md`, `README.md`, or `native/Lean-claims.md`. Enforces exact counts, transitive conditional fractions, claim ID existence, Lean-card completeness, package paths in STATE §8 and the Lean map, and anti-overclaim qualifiers in `README.md`.
+   Run `python3 -OB native/check_state_sync.py --check` (wired into `native/lint_repo.py`) after any edit to `claims.jsonl`, `STATE.md`, `HISTORY.md`, `README.md`, or `native/Lean-claims.md`. Enforces exact counts, transitive conditional fractions, claim ID existence, the flagship list in STATE §10, no wave log in `STATE.md`, Lean-card completeness, package paths in STATE §8 and the Lean map, and anti-overclaim qualifiers in `README.md`.
 2. **Master reproducibility runner (`native/reproduce_all.py`):**
    Run `python3 -OB native/reproduce_all.py --fast` before merging (verifies SHA256s across every `native/replays/*/manifest.json` plus DAG, state-sync, lint, oracle, and smoke regressions under `-OB`). Use `--wave <wave_id>` for isolated temp-dir replay of a single wave or `--from-scratch --jobs 2` to run waves containing `reproduce.sh` in parallel. Run only trusted scripts. Each gets a private copy of the current native files (excluding replays), not a sandbox. Historical delta checks such as `wave33a_fable/verify.py` require the pre-merge claims and objects. On merged data a collision is an expected failure. Replay against the original base to test disjointness, since deleting matching IDs would mask real conflicts.
 3. **Dedicated simplification waves & multi-paradigm collision prompts:**

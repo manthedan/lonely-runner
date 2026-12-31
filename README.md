@@ -7,90 +7,24 @@ An active multi-agent mathematical research repository targeting the **Lonely Ru
 Query the current claims and run the exact counterexamples with the following commands (stdlib Python only — no PyYAML required for `objects.yaml`).
 
 ```bash
-python3 native/lint_repo.py                                # verify repo hygiene, DAG & oracle
-python3 native/query_graph.py --validate --assurance       # DAG check + transitive assurance summary
-python3 native/query_graph.py --open --barriers --killed   # active open bridges & dead ends
+python3 native/lint_repo.py                                # verify repo hygiene, DAG, links & oracle
+python3 native/query_graph.py --summary --topics           # card counts & the broad open questions
+python3 native/query_graph.py --topic OPEN_CASE1_ALL_CN    # one question & everything filed under it
+python3 native/query_graph.py --find "covering pair"       # cards that contain all these words
 python3 native/oracle.py                                   # exact Fraction adversarial battery
 python3 native/test_regressions.py --fast                  # fast smoke regressions
 ```
 
-- [`STATE.md`](STATE.md) — Honest <=5-page state of the project (Lean checks, transitive dependency caveats, and literature baselines).
+- [`STATE.md`](STATE.md) — What is proved, refuted and open now, with Lean checks, transitive dependency caveats and literature baselines.
+- [`HISTORY.md`](HISTORY.md) — What each wave and sprint added, newest first.
 - [`native/Lean-claims.md`](native/Lean-claims.md) & [`native/reproduce_all.py`](native/reproduce_all.py) — Full 25-package Lean verification map and single master reproducibility runner (`--fast`, `--manifests-only`, `--wave`, `--from-scratch`).
-- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) now has 247 folders through `wave79d/`.
-- [`native/PROTOCOL.md`](native/PROTOCOL.md) — Research workflow, review criteria and extended test instructions.
+- [`native/replays/INVENTORY.md`](native/replays/INVENTORY.md) — Inventory through `wave46d/`. The [replay archive](native/replays/) also holds the later waves. Replays are frozen evidence, so the claim cards copied in them can be out of date.
+- [`native/PROTOCOL.md`](native/PROTOCOL.md) & [`docs/SPRINT_PLAYBOOK.md`](docs/SPRINT_PLAYBOOK.md) — Research workflow, review criteria, extended test instructions, and how to run a sprint.
 - [`native/objects.yaml`](native/objects.yaml) — Canonical mathematical objects, new proto-definitions, and killer counterexamples (JSON-compatible YAML).
 - [`native/claims.jsonl`](native/claims.jsonl) — Machine-readable Implication & Obstruction DAG.
 - [`native/blueprints/`](native/blueprints/) — Compact numbered proof blueprints for new claims.
 - [`FRONTIER_INDEX.md`](FRONTIER_INDEX.md) — Concise human-readable narrative overview.
 - [`CATALOG.md`](CATALOG.md) — Full historical catalog of all 731 archived preprint directories (721 legacy directories organized under [`archive/legacy/`](archive/legacy/), every existing link preserved).
-
-## Latest results
-
-[Sprint playbook](docs/SPRINT_PLAYBOOK.md) · 1435 claims and 1005 objects/counterexamples. The two `LITERATURE` inputs are `INPUT_SZEMEREDI` and `INPUT_FIVE_SPEEDS`.
-
-The graph includes 842 `AUDITED` and 319 `DOUBLE_AUDITED` cards. Transitive assurance is `unconditional=1134`, `conditional=73`, `conditional_audited=39`, `invalid=0`.
-
-**[External Sprints 4, 6, 7 and 8](STATE.md#external-sprints-4-6-7-and-8)** add 42 AI-audited results in 27 packages. [The two-replacement theorem](native/blueprints/sprint8_outliers.md) (`THM_S8_OUTLIERS_TWO`) resolves `OPEN_W20A_R2_CLASSIFICATION`. For $`n\ge9`$ it classifies equality after replacing two speeds in a scaled grid of $`n-1`$ speeds, with no upper bound on the insertions. The original question keeps its historical `OPEN` status.
-
-**[External Sprints 1–2](STATE.md#external-sprints-12)** add 16 AI-audited theorems and two falsified packing claims. For $`n-1`$ distinct positive integer speeds through $`\lfloor9n/4\rfloor`$, $`n\ge3`$, [strict clearance](native/blueprints/sprint2_clearance.md) exceeds $`1/n`$ if at least 499 times as many labels are missing in the lower half of $`[1,n]`$ as in the upper half. [Find a rational time](native/replays/sprint2_clearance/find_time.py) by passing the speeds as integer arguments.
-
-**[Wave 80E and Waves 82A–82D](STATE.md#wave-80e-and-waves-82a82d)** add 19 AI-audited results and three open questions. [82A](native/blueprints/wave82a.md) forces mass above 0.5365 for zero-miss charts with $`b=1`$ and height at most 17/5 at every conductor. [82C](native/blueprints/wave82c.md) excludes a single adelic lattice copy in dimensions six and seven at threshold 1.6049.
-
-**[Waves 81A–81D](STATE.md#waves-81a81d)** add 15 AI-audited results and three open questions. [81A](native/blueprints/wave81a.md) extends the all-conductor height bound to 3 for zero-miss charts with $`b=1`$. [81B](native/blueprints/wave81b.md) proves the additive cylinder independently and gives a single-grid subcover of relative size at least $`211/400`$ in the bounded-rank regime described in the state report. [81C](native/blueprints/wave81c.md) excludes single adelic lattice copies in dimensions at least eight and tightens the four-count bound. [81D](native/blueprints/wave81d.md) gives a local exclusion test for heavy unit-height charts.
-
-**[Wave 79E and Waves 80A–80D](STATE.md#wave-79e-and-waves-80a80d)** add 19 AI-audited results and four open questions. [80B](native/blueprints/wave80b.md) closes the grid assembly and promotes `THM_GRID_INPUT`, completing **4 of 4 foundational structure audits**. [79E](native/blueprints/wave79e.md) bounds Case 1 middle mass at $`C=7/3`$. [80A](native/blueprints/wave80a.md) bounds unit-cell spillover, [80C](native/blueprints/wave80c.md) proves contiguous support, and [80D](native/blueprints/wave80d.md) removes speed bands from the partial sweep bound.
-
-**[Wave 79A–79D](STATE.md#wave-79a79d)** adds 18 AI-audited results and three open questions. [79A](native/blueprints/wave79a.md) bounds primitive-ray mass. [79B](native/blueprints/wave79b.md) proves the rough-composite sieve and label-cut spectrum. [79C](native/blueprints/wave79c.md) excludes the planar Haar lattice with an interval section. [79D](native/blueprints/wave79d.md) studies simultaneous chart avoidance and recurrent bursts.
-
-**[Wave 78A–78C](STATE.md#wave-78a78c)** adds 15 AI-audited results, one unaudited proof and four open questions. [78A](native/blueprints/wave78a.md) studies zero-miss charts. [78B](native/blueprints/wave78b.md) proves a prime-modulus planar sieve and a polynomial-height dichotomy. [78C](native/blueprints/wave78c.md) separates the asymptotic and exact-LRC cases in the Master Reduction Theorem.
-
-**[Wave 77A–77E](STATE.md#wave-77a77e)** adds 21 AI-audited results, one unaudited grid proof and three open questions. [77A](native/blueprints/wave77a.md) proves the dilation and finite atlas bounds without the twelve-speed input. [77B](native/blueprints/wave77b.md) shows why matching limiting single and pair moments can still leave a clearance deficit. [77C](native/blueprints/wave77c.md) bounds exceptional sizes uniformly across prime bands. [77D](native/blueprints/wave77d.md) rules out collective coverage by independent finite-mass charts when none covers alone. [77E](native/blueprints/wave77e.md) clears three legacy structure audits.
-
-**[Wave 76A–76E](STATE.md#wave-76a76e)** adds eight AI-audited theorems, two AI-audited barriers and one open question. [Wave 76A](native/blueprints/wave76a.md) proves $`L(V)>1/(k+1)`$ for every $`k\ge3`$ when a strict majority of the distinct positive integer speeds share the highest 3-adic valuation. The threshold is sharp by $`\{1\}`$ and $`\{1,2\}`$.
-
-**[Wave 75A–75E](STATE.md#wave-75a75e)** adds nine AI-audited theorems and five open questions. [Wave 75B](native/blueprints/wave75b.md) proves $`k`$ distinct positive integer speeds have $`L(V)>1/(k+1)`$ for $`k\ge2056`$ if at least $`\lceil k/2\rceil+2`$ speeds have 2-adic valuation within three of the maximum. [Wave 75C](native/blueprints/wave75c.md) excludes a stationary lift of the last of three projected contact tables from Wave 73C.
-
-**[Wave 74A–74E](STATE.md#wave-74a74e)** adds nine AI-audited theorems and five open questions. [Wave 74B](native/blueprints/wave74b.md) settles the remaining odd sizes. For every $`k\ge16`$, if more than half of the $`k`$ distinct positive integer speeds have 2-adic valuation within two of the maximum, then $`L(V)>1/(k+1)`$.
-
-**[Wave 73A–73E](STATE.md#wave-73a73e)** adds ten AI-audited results and five open questions. [Wave 73D](native/blueprints/wave73d.md) proves clearance of at least $`1/10`$ for any nine distinct positive integer speeds with seven zero starts, one half start and one arbitrary real start. [Wave 73B](native/blueprints/wave73b.md) proves strict clearance under a strict majority in the top three 2-adic levels for every even $`k\ge16`$ and every odd $`17\le k\le2^{33}-1`$.
-
-**[Wave 72A–72E](STATE.md#wave-72a72e)** adds ten AI-audited results and five open questions. [Wave 72D](native/blueprints/wave72d.md) settles the remaining nine-speed case. For any nine distinct positive integer speeds with eight zero starts and one arbitrary start, some time gives clearance at least $`1/10`$.
-
-**[Wave 71A–71E](STATE.md#wave-71a71e)** adds ten AI-audited results and six open questions. For odd $`17\le k\le32767`$, a strict majority in the top three 2-adic levels gave strict clearance except possibly at $`k=19`$.
-
-**[Wave 69A–69E](STATE.md#wave-69a69e)** adds 13 AI-audited results and five open questions. Eight speeds with seven zero starts and one arbitrary start admit clearance at least $`1/9`$. For every $`k\ge16`$, a strict majority in the two highest adjacent 2-adic levels gives strict LRC. Other results address covering cuts, mixed speed bands, grid covers and edits to smooth seeds.
-
-**[Wave 68A–68E](STATE.md#wave-68a68e)** adds 11 AI-audited results and five questions. Wave 68C resolves the mixed-band question for sufficiently large sets, and 68D proves clearance of at least $`1/8`$ for seven speeds with five zero starts, one half start and one arbitrary start. The other results bound the first covering closure, extend strict clearance to two dyadic levels under size conditions, and constrain grid covers and edits to smooth seeds.
-
-**[Wave 67A–67E](STATE.md#wave-67a67e)** adds 12 AI-audited results and six open questions. For $`k\ge4`$ speeds, strict LRC holds when more than half have maximal 2-adic valuation. The wave also classifies affine grid covers and minimal blockers, constructs translated windows, and limits possible failures for edited progressions and selected nonzero starts.
-
-**[Wave 66A–66F](STATE.md#wave-66a66f)** adds 15 AI-audited results and five open questions on general LRC. Short grid covers, 2-adic valuations and divisor grids give sufficient conditions for strict zero-phase clearance. The sprint also determines the sharp size bound for minimal blockers, treats selected half starts and proves LRC for edits confined to one smooth core under size and height restrictions. General LRC remains open.
-
-**[Wave 65D](STATE.md#wave-65d)** determines the global free-shift constant $`a_6=48/35`$. Exactly the six-term arithmetic progressions attain it. The [proof and replay](native/replays/wave65d/blueprint.md) impose no diameter bound.
-
-**[Wave 64](STATE.md#wave-64)** settles the unrestricted Fourier degree at $`\Theta(m/\log m)`$ for coordinate radii at most $`c/m`$ with fixed $`c>0`$. The sharp lower leading constant remains open.
-
-**[Wave 62](STATE.md#wave-62)** proves clearance of at least $`1/7`$ for six distinct positive integer speeds when at most two starts are nonzero after a common time translation.
-
-**[Waves 60–61](STATE.md#waves-6061)** give an explicit uniform free-shift margin and a counterexample of degree at most 111 to the proposed sign-free degree bound at 226 coordinates. Six distinct positive integer speeds with four zero starts, one half start and one arbitrary start attain clearance at least $`1/7`$.
-
-**[Waves 58–59](STATE.md#waves-5859)** prove a uniform gap $`\inf_{k\ge3}a_k>1`$ for the free-shift problem and settle all sufficiently large square-order Singer lifts. Seven distinct positive integer speeds with at most one arbitrary start after translation attain clearance at least $`1/8`$.
-
-**[Waves 56–57](STATE.md#waves-5657)** settle the five-speed first-arrival supremum and rule out rank-two crossing below one. After a time translation, five speeds with at most two nonzero starts attain clearance at least $`1/6`$, and six speeds with at most one attain at least $`1/7`$.
-
-**[Waves 54–55](STATE.md#waves-5455)** add 22 AI-audited theorems and barriers. Five speeds attain clearance at least $`1/6`$ for every half start, even with one arbitrary phase change. The [coprime audit](native/replays/wave55g/blueprint.md) clears the remaining local draft inputs to the polynomial-height majority theorem.
-
-**Waves 50, 56 and 58 · Rifford’s first-lap problem.** Let $`S_k`$ be the supremum of the first time all runners reach distance $`1/(k+1)`$ or more from the origin, measured in laps of the slowest runner.
-
-- **Four speeds.** The supremum $`S_4=31/45`$ is unattained. The strict bound for real speeds in `THM_W50A_FOUR` resolves `OPEN_W50O_FOURTAIL`.
-- **Five speeds.** The unrestricted supremum $`S_5=95/66`$ is unattained for both real and integer speeds (`THM_W56A_FIVE`).
-- **Six speeds.** The supremum $`S_6=55/42`$ is unattained for both real and integer speeds. Three open intervals of fastest-to-slowest ratios permit arrival after $`6/7`$ (`THM_W58C_SIX`).
-- **Nine speeds.** An explicit nine-speed set gives $`S_9\ge 5050/3077`$ (`THM_W50O_LOWER`).
-- **General case.** `THM_W50A_DECIDE` decides finiteness for each fixed $`k\ge 2`$. `THM_W50O_GAP` gives a residue test for earliest possible arrival and an upper bound for separated speeds. Fixed additive perturbations of dilated consecutive speeds eventually arrive in less than one lap (`BARRIER_W50O_CONSECUTIVE`). Growth with $`k`$ remains open.
-
-**Wave 51 · Integrity.** A 12-speed example gives $`k\bar L=6409391227/19884636200<32/99`$, refuting the proposed mean-window infimum (`FALSE_W51_MEAN_32_99`). Ten restored dependencies on six cards changed assurance. Validation now checks stated proof inputs against `depends_on`. The AST checker rejects inexact math and requires a visible `Fraction` operand for division in replays from Wave 51 onward.
-
-**[Waves 52–53](STATE.md#waves-5253)** add 16 AI-audited theorems and barriers on exceptional lifts, shifted covers, Sidon cuts and marked dilation models. The corrected local replacement rule gives $`\limsup c_k\le 2888791/2916000`$. The [frontier index](FRONTIER_INDEX.md) lists all verification tiers.
 
 ## Best Current Verified & Audited Bounds
 

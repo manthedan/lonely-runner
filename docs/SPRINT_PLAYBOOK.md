@@ -7,11 +7,12 @@ and [the current state](../STATE.md) before choosing a question.
 
 ```sh
 python3 native/lint_repo.py
-python3 native/query_graph.py --open --barriers --killed
-python3 native/query_graph.py --validate --assurance
+python3 native/query_graph.py --summary --topics
+python3 native/query_graph.py --topic OPEN_CASE1_ALL_CN   # any question from the list
 ```
 
 - Pick an open bridge and write down the exact hypotheses and quantifiers.
+  Read everything filed under it, including its barriers and dead ends.
 - Check the oracle for counterexamples. Find the ceiling of a proposed family
   before investing in a sharper constant.
 - Record the base commit, claim IDs, allowed files and required evidence.
@@ -146,7 +147,9 @@ python3 native/check_state_sync.py
 python3 native/lint_repo.py
 ```
 
-Update README and STATE with the same counts, blockers and review status
-before running the checks. Inspect the staged diff for private paths and
+Before running the checks, add one entry for the wave at the top of
+[HISTORY.md](../HISTORY.md) with its results, blockers and review status. Update the counts in
+[STATE.md](../STATE.md). Change the rest of it only if a headline result, a barrier or a
+flagship question changed. Inspect the staged diff for private paths and
 unrelated edits. After an authorized push, verify the remote SHA and record
 the workflow links, unresolved questions and next independent review.

@@ -1,0 +1,30 @@
+{
+  "wave_id": "sprint9_pair_laws",
+  "base_commit": "c87e930c7bb86c22f7d27bd0bf7ac010cb61493d",
+  "claim_ids": [
+    "INPUT_SIEGEL_WALFISZ",
+    "THM_S9_ONE_HIT",
+    "THM_S9_PRIME_KERNEL",
+    "THM_S9_PAIR_LAWS",
+    "FALSE_S9_SAME_LAW_ALL_HEIGHTS"
+  ],
+  "files": {
+    "blueprint.md": "b1dc36bc51ae266ffb64bbbcc2d6a1b2024688039a93032210e4d8db27c66d54",
+    "verify.py": "f5f9716d1f0bb691c6ec3e5364f621ce51929b748f5da8d835a3aabda8e821ad",
+    "reproduce.sh": "468fba16c210bcb604550641e9ee60188ba5d7ecf815d60f461f672b3b6e5d82",
+    "results.txt": "a633cc9cd5fb36b321390ed73ab07d21f43349402724fd8426e5461ed5210ffa",
+    "chain.md": "8df965353dbcde063df0149c0db719bfcb79eea1bbb31563ea1d6c74f9c54da9",
+    "challenge.md": "5ed3fe8aabd6ddb6824529fbe74467e7c47e821b6724fd7ad7c5b6b5a58f89b7",
+    "delta_claims.jsonl": "91daaa4218c053c24a6b9287787bca56cd4431692e57f087b5c0f06efdfd12d2",
+    "delta_objects.yaml": "b9722134aadaa20449b3c4be0fdf188ce485d571664826cd11d51140dc4e8441",
+    "direct.md": "f27b2b967c9fe85de555521e354c759cadf56806e494b92995d16b8b6432777a",
+    "inputs.md": "e64266f0a289a2931cd7907d758c8400c0e5104c1d512fe94cdbb8ab313ec343",
+    "kernel.md": "9d914b8e66bdf6da58d9b201ce8d093a783b446bc2f87133ee25cbb9f6ab8595",
+    "ledger.md": "7b90da42fe030ab7d56ccf142ceb0fbdd466b90e7f9cc86a51b49b397c41058d",
+    "one_hit.md": "6fa8fd1db2936196a4da49b06beed4dfebaf1f00d0035ffe61a5a41ffaf57b26",
+    "primes.md": "f7d4af9f78234f5527d1566183476c30d5278030dc517b9d75b25da9cb6ab559",
+    "review.md": "039ecaa866b6eba2de7f240e84f55ca562f6e7b06cf64ac41964b11774f0b270",
+    "test211.md": "77f6ea4f0c05b448bb9c9abf91bdad8c8b2b393574a0e978daf5d0da0feccfec",
+    "manifest.sha256": "6a882d1f9d105cac2f68d14f9c3566482e69caee413d8b1ee618b9d3f1378dc8"
+  }
+}

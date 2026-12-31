@@ -1,0 +1,20 @@
+{
+  "wave_id": "sprint9_orders",
+  "base_commit": "c87e930c7bb86c22f7d27bd0bf7ac010cb61493d",
+  "claim_ids": [
+    "THM_S9_ORDERS"
+  ],
+  "files": {
+    "blueprint.md": "a546871896b93bf6a677fc9a68640520bbb85f397a4e4d343621ea11c8f51932",
+    "verify.py": "7d311d941b94235a5f495560d2a690306e8b87a20849a59c3ba6626ed7bd018c",
+    "reproduce.sh": "468fba16c210bcb604550641e9ee60188ba5d7ecf815d60f461f672b3b6e5d82",
+    "results.txt": "5cf1b578e913f18e78d5ae4ead217f6c9eadc19e947802a86091733aa685e5e0",
+    "delta_claims.jsonl": "7517b4171a627b0dd5111f967de30878b33249452d25838cf57b1bb9ab7e6094",
+    "delta_objects.yaml": "487768ea36be40d54114fe121ad98b471824fbd6a85262e7e09b4db483c06377",
+    "orders.md": "0656c42f735d18c29976a3917cc750780cebc40876db38093c715f8f7284fa57",
+    "orders_review.md": "a5db5b5f0cac412a227c0d166a019de651418a718b4757cb9991b70dd572da6b",
+    "review.md": "7415c4161836d1eb7f1bb63b7975e7a5c3f730f6995185f4b1c17e2a79f30b6d",
+    "rough.md": "9f70128b38884b85f63115609b3a2a5318198d2b42a96d69f6a9ac46bf8ecd2b",
+    "manifest.sha256": "581e642721721a579331f09a013019da54c699f7690dcec537d66c3df0488fbb"
+  }
+}

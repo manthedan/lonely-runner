@@ -1,0 +1,41 @@
+== marked_checks.py: sprint program for marked.md, frames.md, polynomial.md
+Prime cube checks 19 tuples 320048
+Short integer cubes 12494 inclusive half-span obstruction at modulus 8
+Balanced primitive residue rows 4903
+Nonempty signed chart lines matched 1034
+Masked sweep comparisons 84 primitive blocks 516
+Primitive obstruction 128 385 selected 24 base 115579/147840 on units 1
+Single congruence regular and deleted 44430286570053255873251/113734187984879487014080 651210563677556510340161/1251076067833674357154880
+All indices, primitive hit centered and shifted by one residue 293760258582220979724481/779891574753459339525120 64393060225537534579/156541865667093404160
+== adjacent_checks.py: sprint program for adjacent.md, shear.md
+Cubic and quadratic cap checked 257
+Moment obstruction supported on 1 and 4 2 4 8
+Canonical project cases with two real lifts and oracle agreement 40
+Core [9, 11, 13, 15] step 1 parent and active means 271/1430 271/2860 clear 8843/11440 active and clear 0
+Core [9, 11, 13, 15] step 5 parent and active means 271/1430 271/2860 clear 8843/11440 active and clear 3871/57200
+Nonmonotone mask 13 support [0, 1, 2, 3, 4] downward edges to [0, 1, 2]
+Nonmonotone mask 19 support [0, 1, 2, 3, 4] downward edges to [0, 1, 2]
+Nonmonotone mask 23 support [0, 1, 2, 3, 4] downward edges to [0, 1, 2]
+Negative bound at 1/(32 n^2) 13 -327229892216350352213/4028757855519795718320
+Signed sweep lower bound 13 departures 197/10816 pair cost 8555327389497783269/516507417374332784400 difference 44315097009305455237/26858385703465304788800
+== review_checks.py: the reviewer's independent controls and counterexamples
+Sieved square residues at 24 and 24*2^k, translated classes 32
+Boundary N, selected, uniform, tiny offset, D=1 clipped 72 4 1987/2160 8/9 43/180
+Boundary N, selected, uniform, tiny offset, D=1 clipped 120 6 7769/8400 11/12 77/300
+Boundary N, selected, uniform, tiny offset, D=1 clipped 216 10 102292093/110270160 717/776 1703/6480
+Boundary N, selected, uniform, tiny offset, D=1 clipped 312 14 11075466659/11932281504 469/507 10553070301/40944103200
+Band B,A,N, nonunit restricted mass over all j 3 11 32 1/88
+Band B,A,N, nonunit restricted mass over all j 3 143 384 4735/247104
+Band B,A,N, nonunit restricted mass over all j 5 29 48 9/2320
+Band B,A,N, nonunit restricted mass over all j 7 53 64 79/35616
+Original numerators, nonunit corrections 944 104
+Noncentral exposure bound over varying scales 3154
+Ladder N, mean on circle, mean on F, scaled grid joint 6 3/5 59/50 5/36
+Ladder N, mean on circle, mean on F, scaled grid joint 8 113/168 5/4 11/72
+Ladder N, mean on circle, mean on F, scaled grid joint 10 55/84 2377/1932 161/1125
+Ladder N, mean on circle, mean on F, scaled grid joint 12 17713/23760 11309/8712 209/1350
+Arbitrary numerator control N, selected centers, lacking a covering core hit 6 468 0
+Arbitrary numerator control N, selected centers, lacking a covering core hit 8 2560 0
+Arbitrary numerator control N, selected centers, lacking a covering core hit 10 37440 0
+This run establishes, exactly: finite instances of the examples of Steps 5 and 11, the cube and residue identities, and agreement with the project oracle on small races.
+It does not establish (P), (R), (A), (B) or the shear argument of Steps 2, 3, 6-9, which are limiting statements with no rate, nor the input THM_RETAINED_SIZE.

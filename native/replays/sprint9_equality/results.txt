@@ -1,0 +1,13 @@
+matched lists at step 1, n=3..24, up to 3 replacements: 2102
+  zero length: 24  all deficits nonunits yet positive length: 67
+matched lists at step 2 n=3..14, up to 2 replacements: 100
+matched lists at step 3 n=3..14, up to 2 replacements: 100
+n=10 deficits=(2,) multipliers=(2,) length=1/240 isolated=4 (off grid 0) reduced grid=4 nonunits=True
+n=9 deficits=(2,) multipliers=(2,) length=4/189 isolated=6 (off grid 2) reduced grid=6 nonunits=False
+n=74 deficits=(4, 2) multipliers=(2, 2) length=0 isolated=36 (off grid 0) reduced grid=36 nonunits=True
+n=74 deficits=(2, 3) multipliers=(2, 2) length=637/1891440 isolated=36 (off grid 2) reduced grid=36 nonunits=False
+even n=6..40, n-1 replaced by 2(n-1) (deficit 1, a unit, 2*1<n/2): extra isolated point (n-1)/(2n)
+Established for the lists enumerated: the reduced grid is safe, it is exactly the set of
+isolated safe points when all deficits are nonunits, a unit deficit gives positive length,
+and zero length gives safe set = reduced grid. Not established: the theorem for other n or
+more replacements, and nothing about the asymptotic matching theorem (Steps 6-8).

@@ -1,0 +1,16 @@
+n=74 insert 140: strict length 0, closed safe set = reduced 74-grid, points 36
+n=74 insert 141: strict length 3494428553612824113053524/2728970551217288740876639983
+n=74 insert 141: strictly safe closed intervals (A+z/74)/70, z in [1/9,3/10], A = 19 31 43 length 17/466200
+n=74 insert 141: no single mask for u <= 741 (longer images cannot fit); least u compatible with three anchors and two left endpoints 1295
+n=74 insert 141: largest mask load of the mixed law, 1<=u<=2589, all centres: 2/3 attained at u=333, centre 18/37; bound for u>=2590: 809/1258
+n=74 insert 141: fractional cost between 3/2 and 145/73
+n=70, 66 replaced by 132: closed safe strip for inverse 5 607/3080 69/350
+n=70, 66 replaced by 132: closed safe strip for inverse 7 6581/9240 349/490
+n=70: no u=35k, k<14, brings both right endpoints within 2/70 of the anchor phase
+tower with 1 omitted labels: n has bit length 16 and every n-d_j is divisible by (2d_j)!
+tower with 2 omitted labels: n has bit length 1198170 and every n-d_j is divisible by (2d_j)!
+n=120, q=110, F=13: inserted 233 hits t = 9131/10800 at distance 77/10800 (why Step 5 takes F >= sqrt n)
+Establishes: Steps 13-17 at n=74 in full (the lower bound for u>=2590 and the
+1295 argument are also proved in the blueprint), the n=70 control of Step 12, and
+the divisibility in Step 11 for h=1,2. Does not establish: the asymptotic theorem of
+Steps 1-10, whose threshold n0 is not explicit; no race in its range is enumerated.

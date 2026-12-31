@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S10_VALUATION_HEIGHT",
+      "kind": "proto_definition",
+      "symbol": "λ, f, h_0, h",
+      "definition": "λ is the image under x→(ν_p(x))_p of the Haar measure on ∪_L L⁻¹Ẑ that gives Ẑ mass one. For lists R_N, integers d_N and boxes R_j={v: j!v/d_N∈ℤ, v≤jNd_N}, f is a subsequential limit density of the points (v/(d_NN), ν(v/d_N)) of weight 1/N against ds dλ; h_0(y) is the essential supremum of {s: f(s,y)>0} and h(y)=sup_{k≥1}h_0(y−ν(k)).",
+      "invariants": [
+        "0≤f≤1; h(y+ν(k))≥h(y).",
+        "If D_1→0: h(y)+h(z)≤Π_p p^{min(y_p,z_p)} for almost every pair, and 2∫h dλ≤1.",
+        "If also |B|→6/π²: h=D/2 on the valuations of DẐ for a rational D and 0 elsewhere, and d_ND is eventually an integer."
+      ],
+      "status": "audited",
+      "source": "Sprint 10 sprint10_packing/blueprint.md Steps 3–6 and 10–12."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_S10_PARITY",
+      "kind": "family",
+      "definition": "At scale N: the odd integers up to N/4 together with the even integers up to 3N/4, about N/2 speeds.",
+      "properties": [
+        "Every pair has v+w≤N·gcd(v,w), so D_1=0.",
+        "The covered length tends to 11/(12ζ(2))=11/(2π²)<6/π². Exact unions at N=16,24,32: 139/240, 247/420, 10543/18480, against 361/560, 5749/9240, 36979/60060 for the half-grid.",
+        "So a full label count with no double hits does not characterise equality in THM_S10_PACKING."
+      ]
+    }
+  ]
+}

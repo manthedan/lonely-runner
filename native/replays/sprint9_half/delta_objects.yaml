@@ -1,0 +1,31 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S9_ROW_PROFILE",
+      "kind": "proto_definition",
+      "symbol": "f_b(U,J)",
+      "definition": "For a sequence of speed sets and a step G: for each denominator b, the weak limit density (mass 1/n per speed) of the numerators u of speeds G·u/b in lowest terms, as a function of U=u/n>0 and of the image J of u in the profinite integers, with respect to Lebesgue measure times Haar probability.",
+      "invariants": [
+        "0≤f_b≤1 and f_b is supported on gcd(J,b)=1.",
+        "A prefix G[1,⌊n/2⌋] present up to o(n) gives f_1=1 on 0<U<1/2.",
+        "A hit of the trial t=(A+z/n)/(Gq) is a column (b,r,m): u=r·h+m·q, b | r·l+m·A, |zU−r|<b·q/n, where h≡−A⁻¹ mod q and l=(hA+1)/q."
+      ],
+      "status": "audited",
+      "source": "External Sprint 9 sprint9_half/blueprint.md Steps 3–4."
+    },
+    {
+      "id": "OBJ_S9_CRITICAL_SLOPE",
+      "kind": "proto_definition",
+      "symbol": "λ(y,α,γ,A)=m/r",
+      "definition": "At the order x=1/2 and angle z=1, approached from x<1/2 and z>1: the common value m/r of all columns (b,r,m) of positive value at the point (y,α,γ) for the lift A, where the tail columns have total value exactly 1.",
+      "invariants": [
+        "λ(y+1/2,α+γ,γ,A)=λ(y,α,γ,A)−1.",
+        "λ is nonincreasing in y for almost every (α,γ,A).",
+        "If the profile f_1 vanishes on 1/2<U<1, then λ is 0 on odd α and −1 on even α for 1/2<y<1."
+      ],
+      "status": "audited",
+      "source": "External Sprint 9 sprint9_half/blueprint.md Steps 6 and 10."
+    }
+  ],
+  "counterexamples": []
+}

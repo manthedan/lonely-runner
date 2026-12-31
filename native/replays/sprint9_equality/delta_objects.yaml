@@ -1,0 +1,38 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S9_MATCHED_LIST",
+      "kind": "proto_definition",
+      "symbol": "D·W, deficits d, multipliers l_d",
+      "definition": "For integers n≥3 and D≥1: a set D·W of n−1 distinct positive integers, where W is obtained from [1,n−1] by replacing k≥0 distinct indices n−d by l_d(n−d) with integers l_d≥2 and 0<l_d·d<n/2. The numbers d are the deficits.",
+      "invariants": [
+        "The replacement is injective: l(n−d) lies in (ln−n/2, ln), which determines l and then d.",
+        "Every a/(Dn) with gcd(a,n)=1 is a closed safe time at radius 1/n.",
+        "The strict safe length is zero only if every deficit is a nonunit modulo n, and then the closed safe set is exactly the reduced grid."
+      ],
+      "status": "audited",
+      "source": "External Sprint 9 sprint9_equality/blueprint.md Steps 1–5."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_S9_NONUNIT_POSITIVE_LENGTH",
+      "kind": "finite_set",
+      "definition": "n=10 with speeds [1,9] where 8 is replaced by 16: {1,2,3,4,5,6,7,9,16}.",
+      "properties": [
+        "The only deficit is 2, a nonunit modulo 10, yet the strict safe length at radius 1/10 is 1/240.",
+        "The isolated closed safe points are exactly 1/10, 3/10, 7/10, 9/10.",
+        "So nonunit deficits do not imply zero length."
+      ]
+    },
+    {
+      "id": "EX_S9_UNIT_DEFICIT_EXTRA_POINTS",
+      "kind": "finite_set",
+      "definition": "n=9 with speeds [1,8] where 7 is replaced by 14: {1,2,3,4,5,6,8,14}.",
+      "properties": [
+        "The deficit 2 is a unit modulo 9; the strict safe length at radius 1/9 is 4/189.",
+        "Two isolated closed safe points lie off the reduced grid a/9."
+      ]
+    }
+  ]
+}

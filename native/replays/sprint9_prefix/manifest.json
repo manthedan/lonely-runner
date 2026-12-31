@@ -1,0 +1,21 @@
+{
+  "wave_id": "sprint9_prefix",
+  "base_commit": "c87e930c7bb86c22f7d27bd0bf7ac010cb61493d",
+  "claim_ids": [
+    "THM_S9_PREFIX_RECOVERY",
+    "THM_S9_PREFIX_SAFE",
+    "OPEN_S9_SHORT_PREFIX"
+  ],
+  "files": {
+    "blueprint.md": "7c97ecb50ae750159dab4e12073074187a7d22d3827782e25a96e12054bee86b",
+    "verify.py": "f55ed41d60754ef51f533454679b502243a65fbc1728bd69d308c5a27d13920b",
+    "reproduce.sh": "468fba16c210bcb604550641e9ee60188ba5d7ecf815d60f461f672b3b6e5d82",
+    "results.txt": "509762bde0ee3835d4f2bcd607122149225d628624dc6bf2200e18592fa43c93",
+    "cost.md": "ab1ded75fbee13101fdaf3881f172ff7a56f09705f9bca49e08bd8fd12739f7b",
+    "delta_claims.jsonl": "2aa7c27796bb283d41a26564cbd3890844440cf73004876be3a971ea5af94139",
+    "delta_objects.yaml": "40ff370eb50a76ea27a8e9662b2417a60616562377142b797c988bd176dbb5f1",
+    "position.md": "a35b1081150b6e08965a4b58d86551f36ded0e36b91a45f80d77e4565e701460",
+    "review.md": "c0eb03686cc78e12aa754f062e5118d99b77d80b59318ccafd15fd9d950700a9",
+    "manifest.sha256": "4cdeda81a5dd6dc0f286e2e9234a45f130fb94c7b93d2db4a85c211a88cf14cc"
+  }
+}

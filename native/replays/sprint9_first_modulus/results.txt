@@ -1,0 +1,40 @@
+relaxed optimum 20 12
+relaxed optimum 105 48
+paid prefix sizes and orders certified [(0, 9778), (2, 19), (3, 69), (4, 52), (5, 36), (6, 16), (7, 12), (8, 4), (9, 8), (10, 3), (11, 1)]
+subset sums inspected 54948 unresolved [4620, 5460, 7140, 7980, 9240, 9660]
+max charge per pair 3=1 4=1 5=1 6=1 7=1 8=1 10=1/2 11=5/6 13=1 14=1 20=1 22=5/6 28=1
+gcd classes [1, 2, 3, 5, 6, 10, 15, 30]
+minimum survivors at cost <1 4620 [2384, 2400, 2520, 2400, 2880, 2400, 2700, 3600]
+minimum survivors at cost <1 5460 [2784, 2880, 3024, 2880, 3456, 2880, 3240, 4320]
+minimum survivors at cost <1 7140 [3584, 3584, 4032, 3840, 4608, 3840, 4320, 5760]
+minimum survivors at cost <1 7980 [4032, 4032, 4536, 4320, 5184, 4320, 4860, 6480]
+minimum survivors at cost <1 9240 [4680, 4800, 5040, 4800, 5760, 4800, 5400, 7200]
+minimum survivors at cost <1 9660 [4928, 4928, 5544, 5280, 6336, 5280, 5940, 7920]
+order 3 images 0..b-1 from [1, 2] pairs 501201200640192030722048
+order 5 images 0..b-1 from [1, 2, 4] pairs 334167533813482691415040
+order 23 images 0..b-1 from [1, 2, 4, 8, 16, 7, 14, 11, 22, 13, 17, 19] pairs 83533533440032005121175
+order 29 images 0..b-1 from [1, 2, 4, 8, 16, 7, 14, 28, 11, 22, 13, 17, 19] pairs 77107877021568004726470
+D 10005 rows 1000000000000000000000000 pairs 996010144915274731984733 bound 996089791196351254979584 L 31 n mod D 2216 anchor survivors 4928
+order 3 images 0..b-1 from [1, 2] pairs 5014016811204481075343368192
+order 5 images 0..b-1 from [1, 2, 4] pairs 3343012008270080844916060160
+order 23 images 0..b-1 from [1, 2, 4, 8, 16, 7, 14, 11, 22, 13, 17, 19] pairs 835669468534080179232234700
+order 37 images 0..b-1 from [1, 2, 4, 8, 16, 7, 14, 11, 22, 13, 17, 19, 29] pairs 771387201723766319283595107
+D 12765 rows 10000000000000000000000000000 pairs 9964085489732408418775258159 bound 9964882271128297954815758336 L 41 n mod D 7424 anchor survivors 6336
+whole races: D n model-upper (max, max-on-open-cells, at-1/n)
+1 7 1 (1, 0, 1)
+4 15 3 (3, 3, 3)
+12 40 8 (8, 8, 8)
+15 32 8 (8, 8, 3)
+15 224 8 (8, 8, 8)
+20 12 16 (16, 16, 16)
+20 243 14 (14, 14, 8)
+20 189 14 (14, 14, 14)
+105 352 56 (56, 56, 56)
+without coprime L: D=4 n=6 (3, (4, 4, 4))
+larger edit regime: D=2 n=36 k 10 (1, 1, 1)
+small whole-race tests 870 strictly below model upper 842
+Establishes: the finite model has 2*B_D >= D for every D <= 10004 (forcing, relaxed
+pricing and the six special orders); the 10005 and 12765 patterns have fewer pairs than
+rows and leave only the units; small whole races respect the model upper bound.
+Does not establish: the asymptotic reduction of races to the finite model (blueprint
+Steps 2-6), and nothing about ordinary safety of any race.

@@ -1,0 +1,19 @@
+oracle sets 11 zero strict length 6 dilated ladder 1/12 at 1/72
+unit projections 3255 shared primes in r,G,q 1190 central 247
+weighted grid checks 2384 closed endpoint incidences 233 sharp bounds 30
+gcd history [90720, 15120, 2520, 420, 70] larger gcd-normalized list 14 orders 26 to 27
+central rows 8 union 15/58 sum > 1 True at half-width 1/2 2/29
+moving grid n*distance old,target,new 2049/2048 1025/1024 2057/2048
+large primes of a [] band 105 regular band 0 charged union 0
+large primes of a [11, 13, 19, 29] band 321 regular band 216 charged union 952
+distinct smooth witnesses 699 at N 16777216 primes in slice 17
+least-hit masks 140 strict slower contacts 1428 lifted prime tests 1565
+upper edge checks 765 m=6 p=101 n*cost 73447/24240
+partial sieve projections 906 nonunit central cases 197 shared 128
+fan numerator 42420 cofactor bound 42 distinct records 10
+fan numerator 151920 cofactor bound 151 distinct records 10
+fan numerator 196608 cofactor bound 196 distinct records 5
+fan numerator 46189 cofactor bound 46 distinct records 4
+This run replays the order reviewer's finite checks: unit projections, closed grid endpoint counts, the gcd history
+of the normalization in blueprint Step 2, nested central hits and band splits. Some lines test the reviewer's supplementary notes.
+It does not check any asymptotic step of the order theorem.

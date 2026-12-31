@@ -1,0 +1,21 @@
+Ladder controls 6, scaled controls 6 (both scale choices)
+Odd band 120 m 60 D global, U single, U double 1283820260014634/247222539707108875 46588990686580403980346034877/1148217666627916609952435208000 0
+Odd band 120 m 109 D global, U single, U double 1283820260014634/247222539707108875 100749375359447958516534608840069/131541276456960488783716127652576000 0
+Odd bands 12 including 6 full races, inverse windows 46
+Squarefree padding identities and strict witnesses 11
+Independent congruence vs oracle and endpoint sweeps 36
+Zero 211 241 global 36120/50851 joint 0
+Zero 211 271 global 42420/57181 joint 0
+Zero 241 271 global 48720/65311 joint 0
+N = 38 factorial, global joint unit and elected global floors per million (980769, 346153, 115384, 980769)
+N = 106 factorial, global joint unit and elected global floors per million (994047, 488095, 309523, 994047)
+N = 434 factorial, global joint unit and elected global floors per million (998611, 491666, 380555, 998611)
+N = 266 factorial, global joint unit and elected global floors per million (997950, 602459, 377049, 997950)
+N = 582 factorial, global joint unit and elected global floors per million (999097, 611913, 518050, 999097)
+Marginal primitive-row tests 112 including coincident rows 308
+Translated congruences 3132 nonempty lifts 78 positive pairs 47 oracle comparisons 12
+Half-grid p and upper endpoint per 1000 in (392,393) and (657,659)
+Multiple blocks 8 whole-list sweeps, lift fraction identities 1095
+Established: the odd band of Step 9 has zero double length on U and positive double length globally (N=120, both m),
+its padded full races clear strictly, the translated congruences of Step 6 have the stated lifts, and the ladder controls.
+Not established: the transfer (T) itself, which is asymptotic and rests on the imported repo theorems.

@@ -1,0 +1,18 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S5_MISSING_STRIP",
+      "kind": "proto_definition",
+      "symbol": "A, B, D; T",
+      "definition": "For an odd missing order k with k/n→2 and one selected label in all but o(n) of the lists {h,k−h,k+h,2k−h}, and a fixed parity: A(x), B(x), D(x) are the indicators that x, k−x, k+x are selected, for 0<x<(a+b)n, a=C−2. T is the essential supremum of the limiting missing density of that parity on (0,a).",
+      "invariants": [
+        "A+B+D=1 for all but o(n) labels x of the parity.",
+        "For coprime x and q=k−(x−y) with 0<x−y<bn, off o(n²) pairs: A(x)=0 and B(2x−y)=0 imply D(y)=1.",
+        "If B vanishes above t and labels are missing just below t, then D=1 on (t−b,t)."
+      ],
+      "status": "audited",
+      "source": "External Sprint 5 (26 December 2026), descent supplement Steps 3–5."
+    }
+  ],
+  "counterexamples": []
+}

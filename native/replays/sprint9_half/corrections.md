@@ -1,0 +1,5 @@
+# Scope correction for Windows §8 (already applied to windows.md in this package)
+
+4. In [Windows](windows.md) the bounded-divisor comparison explicitly requires M(v)→∞ where v/D=a/h is reduced and M(v)=max(h,a/n). The statement is used in that range. For w=v/l integral with l bounded put d=gcd(a,l). The new numerator is a/d and the denominator is hl/d. If gcd(a,q)≤M(v)/l then both indicators are one, and if gcd(a,q)>l² M(v) both are zero. The exceptional annulus has vanishing density by §5 only in the stated divergent regime. This is distinct from a height restriction on the whole list.
+
+5. In the independent example, n=202 and v=606 give hit probability 1/101 whereas w=303 has zero hit probability on the same selected windows. This is why the audit of §8 asks to repeat the hypothesis there. The scope patch also spells out the two divisibilities in full. It passed dry-run and scratch-copy application, changing SHA-256 cb32beb529b21839f468d63f737cc699fb32bf2abcf09e3ea8eb4ec8c4047f1b to dc8d870fbee92896b00bc5ba030d4850d8f498087c71e5ed809efaaf8bbf6221. No use in Coverage changes.

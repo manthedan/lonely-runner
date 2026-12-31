@@ -1,0 +1,43 @@
+Canonical controls 10 and EX_239_240, G2, F_KILL, 1347 passed
+control n, size, strict misses, weak misses, p>0 22 22 76 74 True
+control n, size, strict misses, weak misses, p>0 74 73 36 0 False
+control n, size, strict misses, weak misses, p>0 3 2 10 8 True
+control n, size, strict misses, weak misses, p>0 6 5 12 12 True
+control n, size, strict misses, weak misses, p>0 15 14 66 64 True
+control n, size, strict misses, weak misses, p>0 33 32 288 280 True
+control n, size, strict misses, weak misses, p>0 57 56 738 722 True
+n, thrice costs prefix, original, extension 511 1305 1517 1517
+n, thrice costs prefix, original, extension 512 1307 1520 1520
+n, thrice costs prefix, original, extension 1023 2616 3041 3041
+n, thrice costs prefix, original, extension 1024 2619 3046 3046
+n, thrice costs prefix, original, extension 4095 10467 12172 12290
+n, thrice costs prefix, original, extension 4096 10470 12177 12295
+n, thrice costs prefix, original, extension 10000 25557 29724 29976
+n, thrice costs prefix, original, extension 20003 51118 59451 59939
+All-rays failure at n=480 [199, 391, 590, 981] order 1571 weights in thirds 1 2 1 0
+n, odds size, Full, missed minimal, weak misses through 2H 4 4 12 2 1
+n, odds size, Full, missed minimal, weak misses through 2H 12 12 92 8 109
+n, odds size, Full, missed minimal, weak misses through 2H 22 22 279 14 307
+n, odds size, Full, missed minimal, weak misses through 2H 40 39 887 26 1077
+n, odds size, Full, missed minimal, weak misses through 2H 64 62 2204 42 2741
+n, odds size, Full, missed minimal, weak misses through 2H 92 90 4522 60 5743
+n=2..52,64,72,74,92 [('Full', 38954), ('S4 good', 4413), ('S4 total', 4422), ('endpoints', 181502), ('minimal family misses', 1824), ('missed minimal', 1080), ('stop S1', 491), ('stop minus', 4911)]
+sharp n, Q, one witness numerator 12 53 10
+sharp n, Q, one witness numerator 32 143 10
+sharp n, Q, one witness numerator 52 233 10
+sharp n, Q, one witness numerator 72 323 10
+sharp n, Q, one witness numerator 92 413 10
+sharp n, Q, one witness numerator 112 503 10
+box n, 1/t, removed, S1 candidates, P2 candidates, high misses +/- paired, minimal, inner 50000 1000 36 142 94 23 23 7
+box n, 1/t, removed, S1 candidates, P2 candidates, high misses +/- paired, minimal, inner 50001 1000 40 178 117 28 28 4
+box n, 1/t, removed, S1 candidates, P2 candidates, high misses +/- paired, minimal, inner 50002 1000 40 179 119 32 32 7
+box n, 1/t, removed, S1 candidates, P2 candidates, high misses +/- paired, minimal, inner 50003 1000 40 177 118 27 27 3
+box n, 1/t, removed, S1 candidates, P2 candidates, high misses +/- paired, minimal, inner 100003 2000 40 183 120 30 30 3
+n, raw triples, clear even triples indexed, S3 pairs, ordinary pairs 80 5 0 6 7
+n, raw triples, clear even triples indexed, S3 pairs, ordinary pairs 160 21 0 46 51
+n, raw triples, clear even triples indexed, S3 pairs, ordinary pairs 320 100 11 196 219
+n, raw triples, clear even triples indexed, S3 pairs, ordinary pairs 640 398 94 870 963
+Independent orders checks passed
+Establishes: on n=2..52,64,72,74,92 that every plus endpoint row contains a row of the shifted family T
+and the minimal-row counts; the six exact cutoff examples n=12,...,112; five interval examples.
+Does not establish: the statements for all n, the o(n^2) counting equivalence or the measure bounds.

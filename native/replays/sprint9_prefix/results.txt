@@ -1,0 +1,8 @@
+hit congruence and position rule (Step 2): label-trial pairs checked: 193950
+no prefix hit in the window eta<D<min(1-lambda,x) (Step 3): trials checked: 4352
+n=4..24: [1,n-1] has strict length 0 and L=1/n; [1,n] has L=1/(n+1)<1/n (n speeds, no safe time)
+n=40, 38 replaced by 76: strict length 1/4560  L = 2/79
+n=40, 37 replaced by 74: strict length 17/14800  L = 2/77
+Established: the exact congruence form of a hit, the position rule r*d = r*n-u mod q, and the
+prefix-free window, on the finite ranges above; and the two extremal lists that limit the theorem.
+Not established: any limit statement. The recovery theorem is asymptotic and rests on the proof files.

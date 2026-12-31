@@ -1,0 +1,24 @@
+{
+  "wave_id": "sprint10_one_speed",
+  "base_commit": "c87e930c7bb86c22f7d27bd0bf7ac010cb61493d",
+  "claim_ids": [
+    "THM_S10_ONE_SPEED",
+    "BARRIER_S10_SCALED_GRID_PAIRS"
+  ],
+  "files": {
+    "blueprint.md": "7f52c63487f97e40c8408c0066d087491938a13805e1df496ff7f53c59db53f1",
+    "verify.py": "3481d901a8c49011bfff2c3e11ad102c30e07aabb9bd173c2bc34fca4cba797e",
+    "reproduce.sh": "468fba16c210bcb604550641e9ee60188ba5d7ecf815d60f461f672b3b6e5d82",
+    "results.txt": "d4084f036bb5d4a1181acd00c2f4d99867ee8f3175760088869ab332ce231cdc",
+    "delta_claims.jsonl": "a43238b5fe9c94ad4bf2c4c6bde6a8dc539df5ae3184bdfe5b34bf06ac5f3fd9",
+    "delta_objects.yaml": "8451d2ed802fa8f9ea963d747f140191e29d7632e27e8835b9da5a6aa8d1004b",
+    "import_check.md": "8ee53c9d8bc022db1baa936c25db5288fe702195c1f4dfd2ef71531fae4c09ef",
+    "methods.md": "d6ced02cac7491c7a329a6d2759fc3b350bff43cc479c630756f9a4b48420fe4",
+    "methods_checks.py": "2a2868169683f296b9c78013e392caaaa1c110346193c4661835b8c16b4ab31b",
+    "pairs.md": "48208177fc13342ee75f5b0d5e271725844b82f49d9d15b3b779dff33f1e37dd",
+    "pairs_checks.py": "b2bf912a4feeceb3c79c96840af77ee2d2a07ed185fa9666a2ca5bd4feab8539",
+    "review.md": "00b298b5ebb97fd5b63f387451b72dca71fbf58ebf35eec1502961dff04ec617",
+    "review_checks.py": "f8fcbd9f0767b5f08d501851a2a0c79bdba026f2019694f7d931332305958b78",
+    "manifest.sha256": "c51998c9eac613afd4a30ec80dc2cff4d1a116b887ae6ae357f3de14b9d2c7cb"
+  }
+}

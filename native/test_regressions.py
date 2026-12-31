@@ -215,7 +215,7 @@ class Regressions(unittest.TestCase):
         card = claims["INPUT_SZEMEREDI"]
         query_graph.check_claim(card)
         self.assertEqual({i for i, c in claims.items() if c["status"] == "LITERATURE"},
-                         {"INPUT_SZEMEREDI", "INPUT_FIVE_SPEEDS"})
+                         {"INPUT_SZEMEREDI", "INPUT_FIVE_SPEEDS", "INPUT_KMY_VARIANCE", "INPUT_SIEGEL_WALFISZ"})
         self.assertIn("10.37236/1602", claims["INPUT_FIVE_SPEEDS"]["citation"])
         direct = claims["THM_W50A_BOUND_DIRECT"]
         self.assertIn("INPUT_FIVE_SPEEDS", direct["depends_on"])

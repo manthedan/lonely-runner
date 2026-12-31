@@ -1,0 +1,26 @@
+{
+  "wave_id": "sprint9_first_modulus",
+  "base_commit": "c87e930c7bb86c22f7d27bd0bf7ac010cb61493d",
+  "claim_ids": [
+    "THM_S9_FIRST_BELOW_HALF"
+  ],
+  "files": {
+    "blueprint.md": "153c5b2b6fd06ba816e2df2d92d8daddb97b463f101be2f6090a823e01da2a76",
+    "verify.py": "701e480e5b1fa68594c7d99338341c4ef2cdb0f6bb054f6a85cb8a8b2d67f34a",
+    "reproduce.sh": "468fba16c210bcb604550641e9ee60188ba5d7ecf815d60f461f672b3b6e5d82",
+    "results.txt": "d3b393561e70b1f7d20fad780eaa791e57da290bf01b5bfb43d6f11199cfbeae",
+    "below.md": "693d1b9bd0c78e6fb82493543731f3cdc314998a93e375d414de0bc6fa466bd3",
+    "delta_claims.jsonl": "77d301c32fcc1dc5b46b8cd45494ef4ccc7aba6de7df39d757be297db45bff06",
+    "delta_objects.yaml": "cd2d3acd28116c6af5d125ffbba59ca4c8f1a37ba9f8d0b171ce393479df8231",
+    "first.md": "c1061d1ac1b39397d606311073b4b5d94464a0242a0dbbcd1ba360569ceb30a9",
+    "length.md": "37bc9d4d10a05d70c8ac2974d3dfb6e4060e3ac2b4e8e8488e59e4c5c91ffde8",
+    "orbits.md": "b9b37cee4406c963990472749dd29879facb13f651630317c266048bbea16435",
+    "orders.md": "da25d3bd464200011f0e6b0552bef20d3cd0b6d5f578be1b1721e4c5974e284b",
+    "packing.md": "73909665b54af4ac8b10216e55ab48148ad59cf30b7a4dbe8d9600cf45fef895",
+    "replication.md": "f0a26894fc87ef07eced527fd1f17c621c34155434f02ad06ad389ede99182dd",
+    "review.md": "d9afbf3be02742db7115d32aafae3f7dd2e55a2ee2194d38e19569eebc920809",
+    "sharp.md": "0ba2dd9d463609d341fe9a4a565a2b7373b7c620e331177ce49fccfa35614cbe",
+    "universal.md": "b7fb0bc6536e07555115d530f438c270ad80a4c91c09c4bf89ea9ba81877124d",
+    "manifest.sha256": "24ce31699ed67d13d1ed636a57857c3115d2ae4469623ca90aa9babc2b85725c"
+  }
+}

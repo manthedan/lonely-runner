@@ -1,0 +1,9 @@
+n=5..30, G=2: [1,n-1] and 2[1,n-1] both contain 2[1,floor(n/2)] up to one index, differ in
+  at least (n-1)/2 speeds each way, have strict length 0 and L=1/n
+row form of a hit (Step 4): label-trial pairs checked: 528540
+n=12, G=2, q=6, h=1: lifts [5, 11] ; label v=7 (u=7, b=2) is hit at (lift, z): [(5, '1/2'), (5, '3/4'), (5, '1'), (5, '11/10'), (5, '3/2')]
+  so whether a label is hit depends on the lift, through the condition b | r*l + m*A
+n=4..20: the n speeds [1,n] contain the half prefix and have no time at distance 1/n,
+  so the count n-1 in the final statement cannot be raised to n
+Established: the finite identities and the examples above. Not established: any step of the
+limiting argument, which rests on the proof files and on the cited variance theorem.

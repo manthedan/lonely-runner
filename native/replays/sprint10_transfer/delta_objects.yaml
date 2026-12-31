@@ -1,0 +1,15 @@
+{
+  "objects": [],
+  "counterexamples": [
+    {
+      "id": "EX_S10_ODD_BAND",
+      "kind": "family",
+      "definition": "At scale N: g=1, m=⌊N/2⌋ and R the odd integers r with 4N/3<r<3N/2, about N/12 speeds at bounded height. Checked exactly at N=120 with m=60 and m=109.",
+      "properties": [
+        "On U (times strictly clear of {1,…,m}) at most one centre of R is active, so Pr(U and X≥2)=0.",
+        "Pr(X≥2) stays bounded below; at N=120 it is 1283820260014634/247222539707108875. Pr(U and X≥1) also stays bounded below.",
+        "R violates the separation hypothesis (S) of THM_S10_TRANSFER. It can be padded to N−1 speeds that clear strictly at 1/(N−1)."
+      ]
+    }
+  ]
+}

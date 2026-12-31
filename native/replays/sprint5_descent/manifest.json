@@ -1,0 +1,19 @@
+{
+  "wave_id": "sprint5_descent",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_S5_HEIGHT_DESCENT"
+  ],
+  "files": {
+    "blueprint.md": "25f31eff976c5f096dfe268971824d106b575fc7264f9350e27a0a954f20304d",
+    "verify.py": "38fb418dae50e654574ccccac9b4f3555063cc00a538544f7b50d3707bb11609",
+    "reproduce.sh": "468fba16c210bcb604550641e9ee60188ba5d7ecf815d60f461f672b3b6e5d82",
+    "results.txt": "14a17e79f54978c9ab28f9c42030072e7ea417fd55ac7f38688f0263df4fe665",
+    "contact.md": "09b1034c6f993c80221866013ed14ec8c71199f200d3768d1f8b4677597ea729",
+    "delta_claims.jsonl": "2016ad3663a50564b4300456f70d5efb6a7feea89e81f2aea886bce5faf31832",
+    "delta_objects.yaml": "b8e968f312c329c0eb156d5a525c05c1685c2e0bef2f96e761c24fd30e0907d9",
+    "lower.md": "e71d1e8b1272dfab49f9665f522397f02fc4dfed98e862d61a41c48c4d270edc",
+    "review.md": "68175f0253a05aaeab6f2167446b2747209500bcb0b24d14f337ebb796551dc1",
+    "manifest.sha256": "5240596bf37424c5f40d77c6a597efebbc3c6c9cb607c015f7ba259784d59d05"
+  }
+}

@@ -1,0 +1,5 @@
+[('inverse rows', 35015), ('margins', 144), ('reflections', 31), ('terminal rows', 5466)]
+PASS descent
+Establishes: the margin inequalities of blueprint Steps 2-10 for a=2/3-1/j, 7<=j<=150, and on nine n and four a
+the exact hit lists of the inverse rows (Step 7), the reversed-cutoff reflection (Step 5) and the terminal even rows (Step 10).
+Does not establish: any limiting, density or o(n) counting step. Those are analytic.

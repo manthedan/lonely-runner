@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S9_TRIAL_POSITION",
+      "kind": "proto_definition",
+      "symbol": "d ≡ n + A⁻¹ (mod q), D=d/n",
+      "definition": "For a trial time t=(A+z/n)/(Gq) with gcd(A,q)=1 and z slightly above 1: the least nonnegative residue d of n+A⁻¹ modulo q. It is the index deficit n−m of the progression index m that t would hit.",
+      "invariants": [
+        "A progression index m≤λn is hit only if d≡n−m (mod q); none is hit when ηn<d<min((1−λ)n,q) and 1<z<1+η.",
+        "A label G·u/b hit through an integer r≠0 coprime to q has r·d≡r·n−u (mod q)."
+      ],
+      "status": "audited",
+      "source": "External Sprint 9 sprint9_prefix/blueprint.md Steps 2–3."
+    },
+    {
+      "id": "OBJ_S9_TAIL_LAW",
+      "kind": "proto_definition",
+      "symbol": "ν on data (b,U,w)",
+      "definition": "For a sequence of speed sets and a step G: a weak limit of the measures giving mass 1/n to each speed outside the prescribed prefix, recorded as (b, U=u/n, w) where v/G=u/b is in lowest terms and w is the system of residues of u modulo every fixed integer.",
+      "invariants": [
+        "At fixed b the U-marginal has density at most 1, so ν has no atoms in U.",
+        "Under the hypotheses of THM_S9_PREFIX_RECOVERY its total mass is 1−λ and it is carried by b=1, λ≤U≤1."
+      ],
+      "status": "audited",
+      "source": "External Sprint 9 sprint9_prefix/blueprint.md Steps 6–8."
+    }
+  ],
+  "counterexamples": []
+}

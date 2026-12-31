@@ -1,0 +1,19 @@
+{
+  "wave_id": "sprint10_packing",
+  "base_commit": "c87e930c7bb86c22f7d27bd0bf7ac010cb61493d",
+  "claim_ids": [
+    "THM_S10_PACKING",
+    "THM_S10_PACKING_EQUALITY"
+  ],
+  "files": {
+    "blueprint.md": "6d05f24efc1609c407df0b84c33d77721e3a36db3d209d9c946366d51393cbf3",
+    "verify.py": "403a940b443568623b4c762945f04ffc0666901d7ca37a78bd73d6753a14ed07",
+    "reproduce.sh": "468fba16c210bcb604550641e9ee60188ba5d7ecf815d60f461f672b3b6e5d82",
+    "results.txt": "b9aa9de3d76769e1841ad9e2b55614450aaab722118712f4d3e202c8dd63ffa3",
+    "delta_claims.jsonl": "954867953aa859cc92afe76fdf9245db05752360d2853542927821193bcace6a",
+    "delta_objects.yaml": "f8dadc3e8fff6529c3bfea957d0db12a33c7db77f63bc78be779dcc619371f2b",
+    "packing.md": "b756a704589cc51f494c46d2072eae4fd932d79440d6efce3fe5d4d8458d5935",
+    "review.md": "b7119099dd5b51156497d3f7f9c777406e9dc9519a376b4134d4bb984ee742e9",
+    "manifest.sha256": "9064268870c880c1a3d15b79a24671ff637f7261c3ae22610245a04c8bf2879e"
+  }
+}

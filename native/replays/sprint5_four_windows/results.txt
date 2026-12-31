@@ -1,0 +1,16 @@
+extra trials n=3..84,90,96,101,112,120,135,168 [('S3 pair', 2840), ('both pair', 790), ('both singleton', 2001), ('order x', 22389), ('ordinary pair', 3940)]
+layout breakpoints 1/4 1/3 3/8 2/5 1/2
+primes 563 last 4093 moment upper bounds in millionths 1296014 1773638
+probability rounding TV bound 3837281 units of 1000000000000000000000000000000
+identical 8193 CDF ceilings 8e5067067141a2a31e3d71a55b2354fbe2ef5a8406414f2c1928457e26140cc5
+classes x root bins 1408 unique thresholds 87 pre-packing mass 4083/8192 tail 13/8192 post-packing cap 2737/8192
+cell count 49584 envelope checksum 67c092e73408bbdbf14e311c59a788fb30e57613ed7460a221c832c1f66c1ada
+largest four (gap, w right endpoint, m left endpoint, envelope)
+-25075/3145728 1/4 85/128 758285/3145728
+-6877/786432 257/1024 85/128 189731/786432
+-4941/524288 129/512 85/128 126643/524288
+-661/65536 259/1024 85/128 15851/65536
+Establishes: the row lists of blueprint Steps 3-4 for the listed n, the length identities of Step 5
+and a negative gap in all 49,584 cells of Step 6 for 1/64 < w <= 1/2.
+Does not establish: the weak-limit, support and mark-law arguments, the case w <= 1/64,
+or the four-window theorem THM_S5_FUSION_BANDS that the proof starts from.

@@ -1,0 +1,36 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S10_SIGNED_FAMILY",
+      "kind": "proto_definition",
+      "symbol": "f_v, ℓ_v, M(E)",
+      "definition": "For fixed C<∞, a finite set of signed rows: a row at a positive integer speed v and center j/v tests N(vt−j)∈I_v with I_v⊂[−C,C] a deterministic interval of length ℓ_v on one assigned side of zero. On each side the speeds are distinct, the kept numerators of v are a Boolean function of gcd(j,v) nonincreasing under divisibility, at most one row is kept per center, and the kept fractions satisfy Σf_v≤CN. M(E)=Σ_{v∈E}f_vℓ_v/N over both signs. No bound on the number or heights of speeds.",
+      "invariants": [
+        "Ordinary intervals with unequal left and right radii ≤C/N are included by electing the widest wing on each side, ties to the least speed.",
+        "Monotonicity of the masks is needed for the pair estimate."
+      ],
+      "status": "audited",
+      "source": "External Sprint 10 (29 December 2026); native/blueprints/sprint10_contacts.md Step 1."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_S10_LCM_CELLS",
+      "kind": "family",
+      "definition": "B={N+1,…,2N}, G=lcm(B), speeds G/b with phase radius 1/(2b), strips of length s/G at offsets ±1/(2G) by the parity of b.",
+      "properties": [
+        "Cells of length 1/G with disjoint interiors, several rows per center.",
+        "Total strip means ≤s, raw distinct-center cross mass ≫s; exact for N=2,…,6 in verify.py."
+      ]
+    },
+    {
+      "id": "EX_S10_PRIME_CELLS",
+      "kind": "family",
+      "definition": "Primes p>N² with reciprocal sum →∞, G their product, speeds G/p with phase radius 1/(2p).",
+      "properties": [
+        "Elected count is 0 or 1; missed length ∏(1−1/p)→0; M_X→1.",
+        "Σf_v≫N²."
+      ]
+    }
+  ]
+}

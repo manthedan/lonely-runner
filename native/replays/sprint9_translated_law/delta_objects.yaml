@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S9_HOLE_TRIAL",
+      "kind": "proto_definition",
+      "symbol": "t=(U+Y/n)/(Dq)",
+      "definition": "For integers n≥3, D≥1 and a hole q=n−d∈[1,n−1] (Dq missing from the list): a trial is t=(U+Y/n)/(Dq) with U one of the D residues mod Dq of the class UF≡−1 mod q for an integer F∈[d,n) prime to q, and real Y with d/(2n)<Y<1, FY<d, and Y>1/2 when q<n/2.",
+      "invariants": [
+        "‖Djt‖>1/n for every integer 1≤j<n other than q.",
+        "A speed (p/h)·D with gcd(p,h)=1, h|D has ‖(p/h)Dt‖≤1/n only if pU≡−e mod hq and |pY−ne|≤hq for an integer e."
+      ],
+      "status": "audited",
+      "source": "Sprint 9 translated law blueprint Step 5."
+    }
+  ],
+  "counterexamples": []
+}

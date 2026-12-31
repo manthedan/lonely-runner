@@ -1,0 +1,36 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S10_BOUNDED_SELECTION",
+      "kind": "proto_definition",
+      "symbol": "M_N",
+      "definition": "A set M_N⊂[1,CN]∩ℤ, C≥1 fixed, obtained by a bounded number of Boolean operations from conditions q/N∈J_N and {P_N(q)}∈I_N, where J_N and I_N⊂[0,1) are intervals and P_N real polynomials of bounded degree. Coefficients, endpoints and endpoint conventions may vary with N; the number of conditions, the degree and C are fixed before N→∞.",
+      "invariants": [
+        "Includes initial segments, unions of boundedly many intervals and congruence classes to a modulus in a bounded number of conditions.",
+        "Arbitrary deletions of o(N) indices are not selections of bounded complexity."
+      ],
+      "status": "audited",
+      "source": "External Sprint 10 (29 December 2026); native/blueprints/sprint10_marked.md Step 1."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_S10_ROUGH_DENOMINATOR",
+      "kind": "family",
+      "definition": "T→∞, h=⌊loglog T⌋, D the product of the primes in (T²,T^h], N=⌈D/T⌉, m/N→θ∈(0,1), β=1; variants: M={q≤m: gcd(q,D)>1}; numerator j+1 for the full grid; A=pD with a prime p>D^T and M={q≤m: p∤q}; D=N, β=1/4, M=[1,⌊N/2⌋].",
+      "properties": [
+        "φ(D)/D→0 while D/N→∞.",
+        "The first, second and fourth variants each violate one hypothesis of THM_S10_PRIMITIVE_SAMPLING and its conclusion; the third satisfies all hypotheses of THM_S10_MARKED_HIT and makes its d>S term tend to 1."
+      ]
+    },
+    {
+      "id": "EX_S10_DOUBLED_CORE",
+      "kind": "family",
+      "definition": "Odd q∈(N/4,N/2]: core speeds q; at speed 2q the parent mask keeps numerators coprime to q and the selection keeps the even ones.",
+      "properties": [
+        "Every selected hit is a core hit.",
+        "At N=32 the joint probability of core clearance and a selected hit is 0; it is 3871/57200 after replacing each 2q by 10q."
+      ]
+    }
+  ]
+}

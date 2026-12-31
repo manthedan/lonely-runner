@@ -1,0 +1,18 @@
+{
+  "wave_id": "sprint10_transfer",
+  "base_commit": "c87e930c7bb86c22f7d27bd0bf7ac010cb61493d",
+  "claim_ids": [
+    "THM_S10_TRANSFER"
+  ],
+  "files": {
+    "blueprint.md": "52b4ce1c802224bde709b9230878143d0a67963a3a18ba8d4b915d45956d114e",
+    "verify.py": "f9613e0a0eb39a4256771168394a200ccd6f50ea595242dcbc4d4d396deb8857",
+    "reproduce.sh": "468fba16c210bcb604550641e9ee60188ba5d7ecf815d60f461f672b3b6e5d82",
+    "results.txt": "b9f4419c990143d1fb5f54be87ddb838306ca90f22a7bca1f4a4fb33d87148c3",
+    "delta_claims.jsonl": "b60e498f76960ea75d8d041377815b81c8d7ffee4806825261482b0149bd465c",
+    "delta_objects.yaml": "0ebd88eb276aaeba8e86a125224c9c68667d4b15a0ccccfcc863356ba739e812",
+    "review.md": "ba9c95542012c4222611e92ae6af385360891cea20cf34d120d1504d02832479",
+    "transfer.md": "41fac16574c25d7d78934f913eb2c68d200f7453e4b9a91c3b75ba9564354a1b",
+    "manifest.sha256": "e4c3256576ad16791ea187930e7b036cbeb6a2b1a92c095581d2f231b26fb680"
+  }
+}

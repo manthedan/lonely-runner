@@ -1,0 +1,31 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S5_PRIME_ALLOCATION",
+      "kind": "proto_definition",
+      "symbol": "M(n,g,m;u)",
+      "definition": "For 3n/4<q<n, d=n−q, R_q=(2n/q)Σ_{d≤F<n, gcd(F,q)=1}d/F. Choose u distinct such q and for each a set P_q of primes dividing g but not q, with Σ|P_q|≤m; γ_q=∏_{p∈P_q}(1−1/p). M(n,g,m;u) is the minimum of Σγ_qR_q, and M(n,g,u)=M(n,g,u;u). A prime may be used at several q.",
+      "invariants": [
+        "A rational number computable by a table over (number of q chosen, primes used).",
+        "For g a prime power p^a every chosen q with p∤q gets the factor 1−1/p; sort after multiplying.",
+        "u²·log(en/u)/log(e+log n)^(1/u) ≪ M(n,g,u) ≤ 3u²·log(en/u)."
+      ],
+      "status": "audited",
+      "source": "External Sprint 5 (26 December 2026), minimum.md §1."
+    },
+    {
+      "id": "OBJ_S5_FIXED_R_ENVELOPE",
+      "kind": "proto_definition",
+      "symbol": "B_i(r)",
+      "definition": "For i∈{1,2} let S be all primes (i=1) or the odd primes (i=2). For r distinct positive integers d_1,…,d_r let m_p be the largest number of them in one residue class modulo p. B_i(r) is the minimum over such sets of (∏d_j)·∏_{p∈S}(1−1/p)^(m_p−1).",
+      "invariants": [
+        "Only primes dividing a difference d_j−d_k matter.",
+        "The objective is ≥√(∏d_j)/2^r, so d_j≤(2^r·r!)² suffices.",
+        "B_1(2)=3/2 at {1,3}; B_2(2)=2 at {1,2}."
+      ],
+      "status": "audited",
+      "source": "External Sprint 5 (26 December 2026), transition.md §8."
+    }
+  ],
+  "counterexamples": []
+}

@@ -1,0 +1,25 @@
+{
+  "wave_id": "sprint9_translated_law",
+  "base_commit": "c87e930c7bb86c22f7d27bd0bf7ac010cb61493d",
+  "claim_ids": [
+    "THM_S9_SHIFT_COUNT",
+    "THM_S9_TRANSLATED_LAW"
+  ],
+  "files": {
+    "blueprint.md": "7ba80cc5013d739411e49cf5b2b6f61958ca142a5e6db61b262ff4f1eca6dd15",
+    "verify.py": "b92a50f363bde93cb1ca214b343821d69e021916a57b4d135364d248f25c4491",
+    "reproduce.sh": "468fba16c210bcb604550641e9ee60188ba5d7ecf815d60f461f672b3b6e5d82",
+    "results.txt": "9a532e78a73b0c9d11108024ab5c119dbed320ba22bdceb969b193108b72cb4e",
+    "correction.md": "496585fba1874ff10d392189e67fa018558e3ff720e6fd39de435f899f3708b6",
+    "delta_claims.jsonl": "ab959bf535a0160cdffb3930b1d81cdef3eeb3a36850c735714684c0ac626d84",
+    "delta_objects.yaml": "d9fcb24660cd96a642df12afd5f57ff455b07cd4308167aa7d64bdf31438b60f",
+    "orbits_length.md": "8d1e07e35ba6dc70704ff4da71c2c663ec115dff5342d2fc0a0bb90d1227f675",
+    "orbits_packing.md": "62f9eb00a518245d8a9390644cc76461e60a1386f50efd3202ac51750b4ebc9b",
+    "resistance.md": "9f2228f2ba8cf906d6f8da1cb8713877a7c93d32e08438db79c0e5da55c82532",
+    "review.md": "2def3e6a1714791d450ed13ca52971e6523eceb8a008d617147c1856d99c5dad",
+    "shift.md": "4a4d8896076a3dc61461728ff74ebfaf51c4e8a776421326308f53e6f69cc97a",
+    "shift_review.md": "ae2b64c7161bec978806c6d0ff8a4f456c1802a21710029eb5c373fbd80709af",
+    "tower_review.md": "8e385f934fbc93a7c59a69721b42702127757ed9329287c1f9a26ef06c4f3fd6",
+    "manifest.sha256": "aa052fec50541a2fe697ae29acf63b366b438a7398203747312b9a1dc86005fc"
+  }
+}

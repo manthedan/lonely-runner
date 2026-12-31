@@ -1,0 +1,31 @@
+{
+  "wave_id": "sprint10_marked",
+  "base_commit": "c87e930c7bb86c22f7d27bd0bf7ac010cb61493d",
+  "claim_ids": [
+    "THM_S10_PRIMITIVE_SAMPLING",
+    "THM_S10_MARKED_HIT",
+    "BARRIER_S10_PRIMITIVE_SELECTION",
+    "THM_S10_ADJACENT_COUNTS",
+    "BARRIER_S10_SEPARATION_NEEDED"
+  ],
+  "files": {
+    "blueprint.md": "53732d059d93492cc48f6976787730cdc4496defecd4f2218d0b35fcbab3fde5",
+    "verify.py": "4b6405bd1fb1fcccc0e5af293a85430f971cea3481f3c7b694886c73e377b467",
+    "reproduce.sh": "468fba16c210bcb604550641e9ee60188ba5d7ecf815d60f461f672b3b6e5d82",
+    "results.txt": "1a1d1b03836eeb87aa44422b57442ebb402cde69d71379ced945de0711623966",
+    "adjacent.md": "10fd371dee4fd4f4f19b66e74dc2df6c38f5c0c6bd2338d456336f034218d350",
+    "adjacent_checks.py": "55afc1d2bd9d545c04f99c5728211bf46ee11b7c279d7a82419990fe1c62b7ec",
+    "delta_claims.jsonl": "1e5535e6c54ad3aacccc85a00cce36473c9066a9d8fe489878a7f2cefc76ea99",
+    "delta_objects.yaml": "0d7d5564c0ec35c82bb40220a7f7d1939dd11cd3803b4ec63e43f872b558ae92",
+    "frames.md": "5de79223d1294a1c03132ba12060e13e9a6a750faa0e86cd8a5cb6d270297665",
+    "import_check.md": "a29140ca88af70582f32bdf2f16a41f69e6f01c1eddf8523c59c76ffd34826b4",
+    "marked.md": "5f5844176844bbe205c3e0fec78fa6eb459eabe9f22b2545ad56e4325141d71d",
+    "marked_checks.py": "2deed1d503c449e013b70494861bcd1ca9af79f7d4aeb754ec5bfee0b7480c49",
+    "polynomial.md": "cff964ef70e077ea9c84b9b31c79e135db22de863ee6f97cfe6ebfd0b433e2e9",
+    "review.md": "801206b757454e007585584dffe20e20ec717c43aa68197fe195574ac0eb4e1e",
+    "review_checks.py": "58759faa0f18efb2bbbd2db56b0ebb32b72e1837a2311b33fbce0a3b576584e1",
+    "shear.md": "d1a84bb6adf207ce094dca4afb2384d565df098172a995c52de8493fabf2158b",
+    "stress.md": "6ea8a19a61558fccf649de253ec6acf3b5d6c3ee25566137e2bd8417fa6e44d3",
+    "manifest.sha256": "4633a5930a092ab857ba048a5943c78cbf16ba7bc718f4697b0a0ad76786ddb8"
+  }
+}

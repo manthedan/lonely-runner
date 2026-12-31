@@ -1,0 +1,38 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S9_MASK_COST",
+      "kind": "proto_definition",
+      "symbol": "N(V), C(V)",
+      "definition": "For n−1 distinct positive integer speeds V (n counts the stationary observer) with closed safe set S(V) at threshold 1/n, a mask is M(u,θ)={t : ‖ut−θ‖≤1/n} with u a positive integer and θ real. N(V) is the least number of masks whose union contains S(V). C(V) is the infimum of the total weight of finitely many nonnegatively weighted masks covering every point of S(V) with weight at least 1.",
+      "invariants": [
+        "C(V)≤N(V).",
+        "C(V)≥1 when S(V) is non-empty.",
+        "If a probability law on S(V) gives every mask at most λ then C(V)≥1/λ."
+      ],
+      "status": "audited",
+      "source": "native/blueprints/sprint9_replacement.md, opening paragraph and Step 9"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_S9_SEVENTY_FOUR",
+      "kind": "finite_family",
+      "definition": "n=74 (observer included). W=[1,73]∖{70}. V₀=W∪{140} and V₁=W∪{141}.",
+      "properties": [
+        "S(V₀) is the 36 reduced points a/74; one mask covers it.",
+        "S(V₁) has strict safe length 3494428553612824113053524/2728970551217288740876639983 and needs exactly two masks.",
+        "3/2≤C(V₁)≤145/73; the mixed law of Step 17 gives every mask at most 2/3, attained at u=333, centre 18/37."
+      ]
+    },
+    {
+      "id": "EX_S9_GCD_BLOCK_NEEDED",
+      "kind": "family",
+      "definition": "n=70·2^j with any j≥0, V=([1,n−1]∖{n−4})∪{2n−8}. Here 5 and 7 are units modulo n−4, so the gcd condition of THM_S9_REPLACEMENT_FAMILY fails with I empty.",
+      "properties": [
+        "N(V)=2 although no label was moved by one unit.",
+        "At j=0 (n=70, 66 replaced by 132) the closed safe strips for inverses 5 and 7 are [607/3080,69/350] and [6581/9240,349/490], and no frequency 35k, k<14, covers both."
+      ]
+    }
+  ]
+}

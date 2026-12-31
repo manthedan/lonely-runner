@@ -8357,6 +8357,282 @@
       ],
       "status": "audited",
       "source": "Sprint 5, traces."
+    },
+    {
+      "id": "OBJ_S5_MISSING_STRIP",
+      "kind": "proto_definition",
+      "symbol": "A, B, D; T",
+      "definition": "For an odd missing order k with k/n→2 and one selected label in all but o(n) of the lists {h,k−h,k+h,2k−h}, and a fixed parity: A(x), B(x), D(x) are the indicators that x, k−x, k+x are selected, for 0<x<(a+b)n, a=C−2. T is the essential supremum of the limiting missing density of that parity on (0,a).",
+      "invariants": [
+        "A+B+D=1 for all but o(n) labels x of the parity.",
+        "For coprime x and q=k−(x−y) with 0<x−y<bn, off o(n²) pairs: A(x)=0 and B(2x−y)=0 imply D(y)=1.",
+        "If B vanishes above t and labels are missing just below t, then D=1 on (t−b,t)."
+      ],
+      "status": "audited",
+      "source": "External Sprint 5 (26 December 2026), descent supplement Steps 3–5."
+    },
+    {
+      "id": "OBJ_S5_MIDPOINT_RESERVE",
+      "kind": "proto_definition",
+      "symbol": "D, R",
+      "definition": "For V⊆[1,⌊9n/4⌋]: D is the set of odd y∈(3n/4,n] missing from V, and R the set of selected even v∈(3n/2,2n] whose half is not in D. Joint coprime midpoint closure of D means (y+s)/2∈D for all coprime y,s∈D.",
+      "invariants": [
+        "For y∈D and odd missing s with (H−y)/2<s<2n−y, gcd(y,s)=1, the row at the inverse of y modulo y+s is {y,s,y+s}.",
+        "A set of odd labels in (3n/4,n] with o(n²) failures of joint coprime midpoint closure has o(n²) coprime pairs."
+      ],
+      "status": "audited",
+      "source": "External Sprint 5 (26 December 2026), corrected midpoint descent Steps 1–3."
+    },
+    {
+      "id": "OBJ_S5_PRIME_ALLOCATION",
+      "kind": "proto_definition",
+      "symbol": "M(n,g,m;u)",
+      "definition": "For 3n/4<q<n, d=n−q, R_q=(2n/q)Σ_{d≤F<n, gcd(F,q)=1}d/F. Choose u distinct such q and for each a set P_q of primes dividing g but not q, with Σ|P_q|≤m; γ_q=∏_{p∈P_q}(1−1/p). M(n,g,m;u) is the minimum of Σγ_qR_q, and M(n,g,u)=M(n,g,u;u). A prime may be used at several q.",
+      "invariants": [
+        "A rational number computable by a table over (number of q chosen, primes used).",
+        "For g a prime power p^a every chosen q with p∤q gets the factor 1−1/p; sort after multiplying.",
+        "u²·log(en/u)/log(e+log n)^(1/u) ≪ M(n,g,u) ≤ 3u²·log(en/u)."
+      ],
+      "status": "audited",
+      "source": "External Sprint 5 (26 December 2026), minimum.md §1."
+    },
+    {
+      "id": "OBJ_S5_FIXED_R_ENVELOPE",
+      "kind": "proto_definition",
+      "symbol": "B_i(r)",
+      "definition": "For i∈{1,2} let S be all primes (i=1) or the odd primes (i=2). For r distinct positive integers d_1,…,d_r let m_p be the largest number of them in one residue class modulo p. B_i(r) is the minimum over such sets of (∏d_j)·∏_{p∈S}(1−1/p)^(m_p−1).",
+      "invariants": [
+        "Only primes dividing a difference d_j−d_k matter.",
+        "The objective is ≥√(∏d_j)/2^r, so d_j≤(2^r·r!)² suffices.",
+        "B_1(2)=3/2 at {1,3}; B_2(2)=2 at {1,2}."
+      ],
+      "status": "audited",
+      "source": "External Sprint 5 (26 December 2026), transition.md §8."
+    },
+    {
+      "id": "OBJ_S5_SHIFT_FAMILY",
+      "kind": "proto_definition",
+      "symbol": "T, S_j, Full",
+      "definition": "At height H=⌊9n/4⌋ the strict row at real t is E(t)={v∈[1,H]∩ℤ: ‖vt‖<1/n} and Full is the family of inclusion-minimal rows. S_j(q≤Q) is the family of times (b+1/(jn))/q with b/q reduced, 0≤b<q≤Q. T=S₁(q≤H)∪S₂(q≤n)∪S₃(q≤n)∪S₄(q≤n).",
+      "invariants": [
+        "Every plus endpoint (k+1/n)/v equals (b+1/(mn))/q with m=gcd(k,v), mq≤H.",
+        "For m≥5 the row contains q,2q,3q, and some S₄ row at order q is exactly that triple.",
+        "A plus endpoint with m=2 and q>n contains the row of an S₁ time or of an endpoint that is not again of this type."
+      ],
+      "status": "audited",
+      "source": "External Sprint 5 (26 December 2026), orders.md §2."
+    },
+    {
+      "id": "OBJ_S9_DELETION_LAW",
+      "kind": "proto_definition",
+      "symbol": "K_I, B_u",
+      "definition": "For n≥3 (runners including the stationary one), V a set of n−1 distinct positive integers and I⊆V: K_I={t∈ℝ/ℤ : ‖vt‖≥1/n for all v∈V∖I}, with n not lowered when labels are deleted. B_u={t : ‖ut‖<1/n} for a positive integer u. A law on K_I is a Borel probability measure μ on ℝ/ℤ with μ(K_I)=1; its charge (load, cost) at u is μ(B_u).",
+      "invariants": [
+        "K_∅ is the closed safe set S. For I={i,j}, μ(S)≥1−μ(B_i)−μ(B_j).",
+        "If S=∅ then every law on K_{i,j} has μ(B_i)+μ(B_j)≥1."
+      ],
+      "status": "audited",
+      "source": "Sprint 9 pair laws blueprint, notation and Step 1."
+    },
+    {
+      "id": "OBJ_S9_HOLE_TRIAL",
+      "kind": "proto_definition",
+      "symbol": "t=(U+Y/n)/(Dq)",
+      "definition": "For integers n≥3, D≥1 and a hole q=n−d∈[1,n−1] (Dq missing from the list): a trial is t=(U+Y/n)/(Dq) with U one of the D residues mod Dq of the class UF≡−1 mod q for an integer F∈[d,n) prime to q, and real Y with d/(2n)<Y<1, FY<d, and Y>1/2 when q<n/2.",
+      "invariants": [
+        "‖Djt‖>1/n for every integer 1≤j<n other than q.",
+        "A speed (p/h)·D with gcd(p,h)=1, h|D has ‖(p/h)Dt‖≤1/n only if pU≡−e mod hq and |pY−ne|≤hq for an integer e."
+      ],
+      "status": "audited",
+      "source": "Sprint 9 translated law blueprint Step 5."
+    },
+    {
+      "id": "OBJ_S9_ORDER_LIST",
+      "kind": "proto_definition",
+      "symbol": "Y",
+      "definition": "For V, a seed X⊆V with M=max X, G₀=gcd X, and growth functions f,g: put F=⌊min(√(log n),(log g(n))^(1/4))⌋, f₀=min(f(n),n⁶), start with G=G₀ and, while more than n/√F labels v∈V with v≤M·f₀ have v/G of reduced denominator in (1,F], divide G by the lcm of these denominators. Y={v/G : v∈V, G|v, v≤M·f₀}. An order r is witnessed if r divides a member of Y.",
+      "invariants": [
+        "At most √F divisions, log(G₀/G)≤F^(3/2)·log F.",
+        "gcd Y=1 and X/G⊆Y once f₀≥1."
+      ],
+      "status": "audited",
+      "source": "Sprint 9 orders blueprint Step 1."
+    },
+    {
+      "id": "OBJ_S9_TRIAL_POSITION",
+      "kind": "proto_definition",
+      "symbol": "d ≡ n + A⁻¹ (mod q), D=d/n",
+      "definition": "For a trial time t=(A+z/n)/(Gq) with gcd(A,q)=1 and z slightly above 1: the least nonnegative residue d of n+A⁻¹ modulo q. It is the index deficit n−m of the progression index m that t would hit.",
+      "invariants": [
+        "A progression index m≤λn is hit only if d≡n−m (mod q); none is hit when ηn<d<min((1−λ)n,q) and 1<z<1+η.",
+        "A label G·u/b hit through an integer r≠0 coprime to q has r·d≡r·n−u (mod q)."
+      ],
+      "status": "audited",
+      "source": "External Sprint 9 sprint9_prefix/blueprint.md Steps 2–3."
+    },
+    {
+      "id": "OBJ_S9_TAIL_LAW",
+      "kind": "proto_definition",
+      "symbol": "ν on data (b,U,w)",
+      "definition": "For a sequence of speed sets and a step G: a weak limit of the measures giving mass 1/n to each speed outside the prescribed prefix, recorded as (b, U=u/n, w) where v/G=u/b is in lowest terms and w is the system of residues of u modulo every fixed integer.",
+      "invariants": [
+        "At fixed b the U-marginal has density at most 1, so ν has no atoms in U.",
+        "Under the hypotheses of THM_S9_PREFIX_RECOVERY its total mass is 1−λ and it is carried by b=1, λ≤U≤1."
+      ],
+      "status": "audited",
+      "source": "External Sprint 9 sprint9_prefix/blueprint.md Steps 6–8."
+    },
+    {
+      "id": "OBJ_S9_MATCHED_LIST",
+      "kind": "proto_definition",
+      "symbol": "D·W, deficits d, multipliers l_d",
+      "definition": "For integers n≥3 and D≥1: a set D·W of n−1 distinct positive integers, where W is obtained from [1,n−1] by replacing k≥0 distinct indices n−d by l_d(n−d) with integers l_d≥2 and 0<l_d·d<n/2. The numbers d are the deficits.",
+      "invariants": [
+        "The replacement is injective: l(n−d) lies in (ln−n/2, ln), which determines l and then d.",
+        "Every a/(Dn) with gcd(a,n)=1 is a closed safe time at radius 1/n.",
+        "The strict safe length is zero only if every deficit is a nonunit modulo n, and then the closed safe set is exactly the reduced grid."
+      ],
+      "status": "audited",
+      "source": "External Sprint 9 sprint9_equality/blueprint.md Steps 1–5."
+    },
+    {
+      "id": "OBJ_S9_MASK_COST",
+      "kind": "proto_definition",
+      "symbol": "N(V), C(V)",
+      "definition": "For n−1 distinct positive integer speeds V (n counts the stationary observer) with closed safe set S(V) at threshold 1/n, a mask is M(u,θ)={t : ‖ut−θ‖≤1/n} with u a positive integer and θ real. N(V) is the least number of masks whose union contains S(V). C(V) is the infimum of the total weight of finitely many nonnegatively weighted masks covering every point of S(V) with weight at least 1.",
+      "invariants": [
+        "C(V)≤N(V).",
+        "C(V)≥1 when S(V) is non-empty.",
+        "If a probability law on S(V) gives every mask at most λ then C(V)≥1/λ."
+      ],
+      "status": "audited",
+      "source": "native/blueprints/sprint9_replacement.md, opening paragraph and Step 9"
+    },
+    {
+      "id": "OBJ_S9_LIFT_MODEL",
+      "kind": "proto_definition",
+      "symbol": "B_D, R_D(H)",
+      "definition": "Fix an integer D≥1. A pattern is a finite non-empty set A of distinct positive integers (rows) with a set Z of pairs (p,h), p≥1, 1<h|D, gcd(p,h)=1, |Z|<|A|. The pair (p,h) places h on row d when d|p and 1≤p/d<h. H_d is the set of orders placed on d and R_D(H) is the number of residues j mod D divisible by no h∈H. B_D is the minimum over all patterns of max over d∈A of R_D(H_d).",
+      "invariants": [
+        "φ(D)≤B_D≤D, and the minimum is attained.",
+        "2B_D≥D for D≤10004; B_10005=4928; a pattern at 12765 leaves 6336.",
+        "No bound on the number of rows or the size of p enters."
+      ],
+      "status": "audited",
+      "source": "native/blueprints/sprint9_first_modulus.md, opening and Steps 6–7"
+    },
+    {
+      "id": "OBJ_S10_DOUBLES",
+      "kind": "proto_definition",
+      "symbol": "X_c, M_c, B_c, D_c",
+      "definition": "For a finite set V of distinct positive integers, a scale N≥2 and c>0: a centre is a point x of ℝ/ℤ with vx∈ℤ for some v∈V, its owner is the least such v, and its arc is the open arc of radius c/(N·owner) about x. X_c(t) is the number of centres whose arc contains t, M_c its mean over uniform t, B_c={X_c>0} and D_c=Pr(X_c≥2). Several speeds sharing a centre count once. For a sublist the owners are recomputed inside it (internal election).",
+      "invariants": [
+        "M_c=cM_1 and M_1≤2|V|/N; |B_1|=1−p_N(V).",
+        "X_c is nondecreasing in c and under adding speeds; for |V|≤N, |D_c−D_{c′}|≤2|c−c′|.",
+        "Invariant under V→gV. D_{1/2}(g{1,…,N−1})=0.",
+        "v owns a/v exactly when no smaller speed is divisible by v/gcd(a,v): a Boolean mask decreasing under divisibility of gcd(a,v)."
+      ],
+      "status": "audited",
+      "source": "Sprint 10 sprint10_two_radius/blueprint.md Notation and Step 2. The least-speed election is older (INPUT_GRID_MEAN)."
+    },
+    {
+      "id": "OBJ_S10_VALUATION_HEIGHT",
+      "kind": "proto_definition",
+      "symbol": "λ, f, h_0, h",
+      "definition": "λ is the image under x→(ν_p(x))_p of the Haar measure on ∪_L L⁻¹Ẑ that gives Ẑ mass one. For lists R_N, integers d_N and boxes R_j={v: j!v/d_N∈ℤ, v≤jNd_N}, f is a subsequential limit density of the points (v/(d_NN), ν(v/d_N)) of weight 1/N against ds dλ; h_0(y) is the essential supremum of {s: f(s,y)>0} and h(y)=sup_{k≥1}h_0(y−ν(k)).",
+      "invariants": [
+        "0≤f≤1; h(y+ν(k))≥h(y).",
+        "If D_1→0: h(y)+h(z)≤Π_p p^{min(y_p,z_p)} for almost every pair, and 2∫h dλ≤1.",
+        "If also |B|→6/π²: h=D/2 on the valuations of DẐ for a rational D and 0 elsewhere, and d_ND is eventually an integer."
+      ],
+      "status": "audited",
+      "source": "Sprint 10 sprint10_packing/blueprint.md Steps 3–6 and 10–12."
+    },
+    {
+      "id": "OBJ_S10_WIDEST_ELECTION",
+      "kind": "proto_definition",
+      "symbol": "α_v, M, X, p",
+      "definition": "For a finite set of distinct positive integer speeds at radius 1/N, keep at each rational center only the interval of the smallest speed having that center. The kept numerators of v are a Boolean function of gcd(j,v), nonincreasing under divisibility. α_v is the fraction of numerators mod v kept, M=2Σα_v/N the retained mean, X(t) the number of kept intervals containing t, p=Pr(X=0) the strict safe length.",
+      "invariants": [
+        "The union of intervals is unchanged by the election.",
+        "A sublist with its masks frozen satisfies the hypotheses of THM_RETAINED_SIZE."
+      ],
+      "status": "audited",
+      "source": "External Sprint 10 (29 December 2026); native/blueprints/sprint10_windows.md Step 1."
+    },
+    {
+      "id": "OBJ_S10_TERMINAL_FRACTION",
+      "kind": "proto_definition",
+      "symbol": "d_b(I), D(η)",
+      "definition": "For a kept interval I of length ℓ_I, 0<b≤1/2 and one fixed end, d_b(I) is the fraction of the last (or first) bℓ_I of I that is also covered by a kept interval at a different center. D(η) is the total length over one period of the kept intervals with d_b(I)≤η.",
+      "invariants": [
+        "0≤d_b(I)≤1.",
+        "D(1) is the retained mean M."
+      ],
+      "status": "audited",
+      "source": "External Sprint 10 (29 December 2026); native/blueprints/sprint10_windows.md Step 4."
+    },
+    {
+      "id": "OBJ_S10_SIGNED_FAMILY",
+      "kind": "proto_definition",
+      "symbol": "f_v, ℓ_v, M(E)",
+      "definition": "For fixed C<∞, a finite set of signed rows: a row at a positive integer speed v and center j/v tests N(vt−j)∈I_v with I_v⊂[−C,C] a deterministic interval of length ℓ_v on one assigned side of zero. On each side the speeds are distinct, the kept numerators of v are a Boolean function of gcd(j,v) nonincreasing under divisibility, at most one row is kept per center, and the kept fractions satisfy Σf_v≤CN. M(E)=Σ_{v∈E}f_vℓ_v/N over both signs. No bound on the number or heights of speeds.",
+      "invariants": [
+        "Ordinary intervals with unequal left and right radii ≤C/N are included by electing the widest wing on each side, ties to the least speed.",
+        "Monotonicity of the masks is needed for the pair estimate."
+      ],
+      "status": "audited",
+      "source": "External Sprint 10 (29 December 2026); native/blueprints/sprint10_contacts.md Step 1."
+    },
+    {
+      "id": "OBJ_FULL_CUTOFF_TRIPLES",
+      "kind": "proto_definition",
+      "symbol": "T_K(W), r_N",
+      "definition": "For N≥5 and N/2<m=|W|≤N distinct positive integer speeds let x>0 solve Σ_{v∈W}min(vx,1)=(2m−N)/5, b_v=(1−vx)₊ and r_N=2Σb_v/N=1+3(2m/N−1)/5. At uniform t, D counts the distinct rational centers a/v hit by |vt−a|<1/N and Z those hit by |vt−a|<b_v/N. T_K(W)=E[Z(Z−1)(Z−2)·1_{D≤K}]. The benchmark r_N³ counts every label before merging.",
+      "invariants": [
+        "Unaffected by common dilation of W.",
+        "Zero at cutoffs below three and nondecreasing in K."
+      ],
+      "status": "audited",
+      "source": "External Sprint 10 (29 December 2026), follow-up experiment; native/blueprints/sprint10_fixed_cutoff.md Step 1."
+    },
+    {
+      "id": "OBJ_S9_ROW_PROFILE",
+      "kind": "proto_definition",
+      "symbol": "f_b(U,J)",
+      "definition": "For a sequence of speed sets and a step G: for each denominator b, the weak limit density (mass 1/n per speed) of the numerators u of speeds G·u/b in lowest terms, as a function of U=u/n>0 and of the image J of u in the profinite integers, with respect to Lebesgue measure times Haar probability.",
+      "invariants": [
+        "0≤f_b≤1 and f_b is supported on gcd(J,b)=1.",
+        "A prefix G[1,⌊n/2⌋] present up to o(n) gives f_1=1 on 0<U<1/2.",
+        "A hit of the trial t=(A+z/n)/(Gq) is a column (b,r,m): u=r·h+m·q, b | r·l+m·A, |zU−r|<b·q/n, where h≡−A⁻¹ mod q and l=(hA+1)/q."
+      ],
+      "status": "audited",
+      "source": "External Sprint 9 sprint9_half/blueprint.md Steps 3–4."
+    },
+    {
+      "id": "OBJ_S9_CRITICAL_SLOPE",
+      "kind": "proto_definition",
+      "symbol": "λ(y,α,γ,A)=m/r",
+      "definition": "At the order x=1/2 and angle z=1, approached from x<1/2 and z>1: the common value m/r of all columns (b,r,m) of positive value at the point (y,α,γ) for the lift A, where the tail columns have total value exactly 1.",
+      "invariants": [
+        "λ(y+1/2,α+γ,γ,A)=λ(y,α,γ,A)−1.",
+        "λ is nonincreasing in y for almost every (α,γ,A).",
+        "If the profile f_1 vanishes on 1/2<U<1, then λ is 0 on odd α and −1 on even α for 1/2<y<1."
+      ],
+      "status": "audited",
+      "source": "External Sprint 9 sprint9_half/blueprint.md Steps 6 and 10."
+    },
+    {
+      "id": "OBJ_S10_BOUNDED_SELECTION",
+      "kind": "proto_definition",
+      "symbol": "M_N",
+      "definition": "A set M_N⊂[1,CN]∩ℤ, C≥1 fixed, obtained by a bounded number of Boolean operations from conditions q/N∈J_N and {P_N(q)}∈I_N, where J_N and I_N⊂[0,1) are intervals and P_N real polynomials of bounded degree. Coefficients, endpoints and endpoint conventions may vary with N; the number of conditions, the degree and C are fixed before N→∞.",
+      "invariants": [
+        "Includes initial segments, unions of boundedly many intervals and congruence classes to a modulus in a bounded number of conditions.",
+        "Arbitrary deletions of o(N) indices are not selections of bounded complexity."
+      ],
+      "status": "audited",
+      "source": "External Sprint 10 (29 December 2026); native/blueprints/sprint10_marked.md Step 1."
     }
   ],
   "counterexamples": [
@@ -11999,6 +12275,184 @@
       "definition": "Three exact finite U0 P,S1,S3 covers refuting unguarded Step 1/2 wording: (a) n=6, V=[1,13]\\{4,7} has P2(11,4) high {7,11} with 7 unselected (refutes high subseteq E_1); (b) n=8, V=[1,18]\\{3,7,8} has P2(11,3) high {11,14} with 14 = 2*7 forced by B_o (refutes selected in E_1 x E_{0,2} without B_o = empty); (c) n=6, V=[1,13]\\{1} has |E| = 7 > 1 = C(6) - 1 (refutes dropping |V| <= n - 1).",
       "properties": [
         "exact U0 and P,S1,S3 cover checks in joint-revised/verify.py Checks 1-2"
+      ]
+    },
+    {
+      "id": "EX_S9_PAIR_211",
+      "kind": "finite_set",
+      "definition": "n=211, g=13, W=2n²(n−1)+1=18698821, V=13·([1,210]∖{2,3})∪{W,13W} (210 speeds), I={1625,1651}, anchor t₀=1/(13·211). Laws: mass 1/3 at t₀ and 1/3 on each of two displaced grid positions, averaged over the first five or all sixteen rows (p,k,J₁,J₂) of the table in verify.py.",
+      "properties": [
+        "t₀ is an isolated point of the closed safe set; the strict length of [1,210]∖{2,3} at radius 1/211 is 1459/264594.",
+        "The five-row law has charge ≤7/18 at every u≤211² and ≥400562197/758723295>1/2 at u=3146221.",
+        "The sixteen-row law on the same K_I has charge ≤211/528 at every positive integer u.",
+        "Conditioning the lift inside each position gives 24/209 where joint conditioning gives 288/2693."
+      ]
+    },
+    {
+      "id": "EX_S9_NONUNIT_POSITIVE_LENGTH",
+      "kind": "finite_set",
+      "definition": "n=10 with speeds [1,9] where 8 is replaced by 16: {1,2,3,4,5,6,7,9,16}.",
+      "properties": [
+        "The only deficit is 2, a nonunit modulo 10, yet the strict safe length at radius 1/10 is 1/240.",
+        "The isolated closed safe points are exactly 1/10, 3/10, 7/10, 9/10.",
+        "So nonunit deficits do not imply zero length."
+      ]
+    },
+    {
+      "id": "EX_S9_UNIT_DEFICIT_EXTRA_POINTS",
+      "kind": "finite_set",
+      "definition": "n=9 with speeds [1,8] where 7 is replaced by 14: {1,2,3,4,5,6,8,14}.",
+      "properties": [
+        "The deficit 2 is a unit modulo 9; the strict safe length at radius 1/9 is 4/189.",
+        "Two isolated closed safe points lie off the reduced grid a/9."
+      ]
+    },
+    {
+      "id": "EX_S9_SEVENTY_FOUR",
+      "kind": "finite_family",
+      "definition": "n=74 (observer included). W=[1,73]∖{70}. V₀=W∪{140} and V₁=W∪{141}.",
+      "properties": [
+        "S(V₀) is the 36 reduced points a/74; one mask covers it.",
+        "S(V₁) has strict safe length 3494428553612824113053524/2728970551217288740876639983 and needs exactly two masks.",
+        "3/2≤C(V₁)≤145/73; the mixed law of Step 17 gives every mask at most 2/3, attained at u=333, centre 18/37."
+      ]
+    },
+    {
+      "id": "EX_S9_GCD_BLOCK_NEEDED",
+      "kind": "family",
+      "definition": "n=70·2^j with any j≥0, V=([1,n−1]∖{n−4})∪{2n−8}. Here 5 and 7 are units modulo n−4, so the gcd condition of THM_S9_REPLACEMENT_FAMILY fails with I empty.",
+      "properties": [
+        "N(V)=2 although no label was moved by one unit.",
+        "At j=0 (n=70, 66 replaced by 132) the closed safe strips for inverses 5 and 7 are [607/3080,69/350] and [6581/9240,349/490], and no frequency 35k, k<14, covers both."
+      ]
+    },
+    {
+      "id": "EX_S9_MODULUS_10005",
+      "kind": "family",
+      "definition": "D=10005=3·5·23·29. Rows: the 10^24 points of a six-prime exponent box; pairs of orders 3, 5, 23, 29 as in first.md §§7–9 (996010144915274731984733 pairs). For L>29 coprime to D the race of blueprint Step 5 has n=L·max A.",
+      "properties": [
+        "Every row receives all four prime orders, so exactly the 4928 units survive.",
+        "The race has at most 10^24−1 exceptions, independent of n, and L_D(V)=4928.",
+        "The race is safe at 1/n with 4928 safe lifts."
+      ]
+    },
+    {
+      "id": "EX_S10_OVERFULL",
+      "kind": "finite_family",
+      "definition": "V={1,…,N} at scale N, for 4≤N≤39 in the exact check and for every N by the pigeonhole and spacing arguments.",
+      "properties": [
+        "p_N=0 and D_{1/2}=0, but L(V)=1/(N+1)<1/N and no time is closed-safe at 1/N.",
+        "So the closed-time conclusion needs at most N−1 speeds, while the two-radius equivalence allows N."
+      ]
+    },
+    {
+      "id": "EX_S10_ISOLATED_SWITCH",
+      "kind": "finite_family",
+      "definition": "At N=212 replace 210 by 1050 in {1,…,211}; likewise at N=422 replace 420 by 2100.",
+      "properties": [
+        "N=212: p_N=0, D_{1/4}=179931/818036450 and exactly 104=φ(212) isolated closed-safe times. N=422: p_N=0, D_{1/4}=712806/6513533075, 210 isolated times.",
+        "Zero strict safe length does not witness failure: L=1/N here."
+      ]
+    },
+    {
+      "id": "EX_S10_SPLIT",
+      "kind": "finite_family",
+      "definition": "For even N the N−1 speeds {1,…,N/2}∪{N+1,…,3N/2−1}; checked exactly at N=20,40,60.",
+      "properties": [
+        "D_{1/4}=0 but p_N is bounded below (≥1/1360 at N=20), and the list is not near any g{1,…,N−1}.",
+        "So D_{1/4}→0 alone does not give the grid; the hypothesis p_N→0 is needed."
+      ]
+    },
+    {
+      "id": "EX_S10_PARITY",
+      "kind": "family",
+      "definition": "At scale N: the odd integers up to N/4 together with the even integers up to 3N/4, about N/2 speeds.",
+      "properties": [
+        "Every pair has v+w≤N·gcd(v,w), so D_1=0.",
+        "The covered length tends to 11/(12ζ(2))=11/(2π²)<6/π². Exact unions at N=16,24,32: 139/240, 247/420, 10543/18480, against 361/560, 5749/9240, 36979/60060 for the half-grid.",
+        "So a full label count with no double hits does not characterise equality in THM_S10_PACKING."
+      ]
+    },
+    {
+      "id": "EX_S10_ODD_BAND",
+      "kind": "family",
+      "definition": "At scale N: g=1, m=⌊N/2⌋ and R the odd integers r with 4N/3<r<3N/2, about N/12 speeds at bounded height. Checked exactly at N=120 with m=60 and m=109.",
+      "properties": [
+        "On U (times strictly clear of {1,…,m}) at most one centre of R is active, so Pr(U and X≥2)=0.",
+        "Pr(X≥2) stays bounded below; at N=120 it is 1283820260014634/247222539707108875. Pr(U and X≥1) also stays bounded below.",
+        "R violates the separation hypothesis (S) of THM_S10_TRANSFER. It can be padded to N−1 speeds that clear strictly at 1/(N−1)."
+      ]
+    },
+    {
+      "id": "EX_S10_LADDER_ENDS",
+      "kind": "family",
+      "definition": "V={1,…,N−1} at radius 1/N, right halves (b=1/2) of the kept intervals at reduced centers a/q, q<N.",
+      "properties": [
+        "The only other kept interval meeting the right half at a/q is at the neighbor of denominator r with N−q≤r<N, ar≡−1 mod q, and covers the fraction (q+r−N)/r of it.",
+        "D(η)/M→η·log(1/η)/(1−η) for fixed 0<η<1; strict safe length 0."
+      ]
+    },
+    {
+      "id": "EX_S10_TOP_HALF_GRID",
+      "kind": "family",
+      "definition": "N even, G=(N/2,N)∩ℤ, R={1,…,N/2}, radius 1/N.",
+      "properties": [
+        "Pr(G clear)=2161/5940 at N=12 and 410804707/1235591280 at N=24; liminf≥1/18.",
+        "Exactly one elected center of R is hit almost everywhere on the survivors of G."
+      ]
+    },
+    {
+      "id": "EX_S10_LCM_CELLS",
+      "kind": "family",
+      "definition": "B={N+1,…,2N}, G=lcm(B), speeds G/b with phase radius 1/(2b), strips of length s/G at offsets ±1/(2G) by the parity of b.",
+      "properties": [
+        "Cells of length 1/G with disjoint interiors, several rows per center.",
+        "Total strip means ≤s, raw distinct-center cross mass ≫s; exact for N=2,…,6 in verify.py."
+      ]
+    },
+    {
+      "id": "EX_S10_PRIME_CELLS",
+      "kind": "family",
+      "definition": "Primes p>N² with reciprocal sum →∞, G their product, speeds G/p with phase radius 1/(2p).",
+      "properties": [
+        "Elected count is 0 or 1; missed length ∏(1−1/p)→0; M_X→1.",
+        "Σf_v≫N²."
+      ]
+    },
+    {
+      "id": "EX_S10_SCALED_GRIDS",
+      "kind": "family",
+      "definition": "Even N≥6, m=N/2: speeds {1,…,m}∪{Li: 1≤i≤m−1} with L=N·lcm(1,…,m), or L=N⁴, at radius 1/N.",
+      "properties": [
+        "The two grids are exactly independent for L=N·lcm(1,…,m).",
+        "Ordered pair count of the second grid on the survivors of the first is (2/ζ(2))·log N+O(1); strict safe length →(1−1/ζ(2))²."
+      ]
+    },
+    {
+      "id": "EX_S10_FIVE_OUTCOME_LAW",
+      "kind": "point_process",
+      "definition": "D∈{1,…,5} with probabilities (2/3,0,0,1/3,0)+(−2,3,3,−7,3)/10000. Given D=d, Z is Binomial(d,4/5), except at d=4 where Z=2,3,4 have probabilities 6/25, 8/25, 11/25. Inner slots uniform given Z; points independent and uniform in their assigned regions of [−1,1].",
+      "properties": [
+        "E D=2, E D(D−1)=4; conditional factorial moments of Z given D=d are 4d/5 and 16d(d−1)/25.",
+        "E[Z(Z−1)(Z−2)·1_{D≤4}]−(8/5)³=8779/156250."
+      ]
+    },
+    {
+      "id": "EX_S10_ROUGH_DENOMINATOR",
+      "kind": "family",
+      "definition": "T→∞, h=⌊loglog T⌋, D the product of the primes in (T²,T^h], N=⌈D/T⌉, m/N→θ∈(0,1), β=1; variants: M={q≤m: gcd(q,D)>1}; numerator j+1 for the full grid; A=pD with a prime p>D^T and M={q≤m: p∤q}; D=N, β=1/4, M=[1,⌊N/2⌋].",
+      "properties": [
+        "φ(D)/D→0 while D/N→∞.",
+        "The first, second and fourth variants each violate one hypothesis of THM_S10_PRIMITIVE_SAMPLING and its conclusion; the third satisfies all hypotheses of THM_S10_MARKED_HIT and makes its d>S term tend to 1."
+      ]
+    },
+    {
+      "id": "EX_S10_DOUBLED_CORE",
+      "kind": "family",
+      "definition": "Odd q∈(N/4,N/2]: core speeds q; at speed 2q the parent mask keeps numerators coprime to q and the selection keeps the even ones.",
+      "properties": [
+        "Every selected hit is a core hit.",
+        "At N=32 the joint probability of core clearance and a selected hit is 0; it is 3871/57200 after replacing each 2q by 10q."
       ]
     }
   ]

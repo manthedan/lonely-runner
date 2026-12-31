@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S9_DELETION_LAW",
+      "kind": "proto_definition",
+      "symbol": "K_I, B_u",
+      "definition": "For n≥3 (runners including the stationary one), V a set of n−1 distinct positive integers and I⊆V: K_I={t∈ℝ/ℤ : ‖vt‖≥1/n for all v∈V∖I}, with n not lowered when labels are deleted. B_u={t : ‖ut‖<1/n} for a positive integer u. A law on K_I is a Borel probability measure μ on ℝ/ℤ with μ(K_I)=1; its charge (load, cost) at u is μ(B_u).",
+      "invariants": [
+        "K_∅ is the closed safe set S. For I={i,j}, μ(S)≥1−μ(B_i)−μ(B_j).",
+        "If S=∅ then every law on K_{i,j} has μ(B_i)+μ(B_j)≥1."
+      ],
+      "status": "audited",
+      "source": "Sprint 9 pair laws blueprint, notation and Step 1."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_S9_PAIR_211",
+      "kind": "finite_set",
+      "definition": "n=211, g=13, W=2n²(n−1)+1=18698821, V=13·([1,210]∖{2,3})∪{W,13W} (210 speeds), I={1625,1651}, anchor t₀=1/(13·211). Laws: mass 1/3 at t₀ and 1/3 on each of two displaced grid positions, averaged over the first five or all sixteen rows (p,k,J₁,J₂) of the table in verify.py.",
+      "properties": [
+        "t₀ is an isolated point of the closed safe set; the strict length of [1,210]∖{2,3} at radius 1/211 is 1459/264594.",
+        "The five-row law has charge ≤7/18 at every u≤211² and ≥400562197/758723295>1/2 at u=3146221.",
+        "The sixteen-row law on the same K_I has charge ≤211/528 at every positive integer u.",
+        "Conditioning the lift inside each position gives 24/209 where joint conditioning gives 288/2693."
+      ]
+    }
+  ]
+}

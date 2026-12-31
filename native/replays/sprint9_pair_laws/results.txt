@@ -1,0 +1,13 @@
+n g W 211 13 18698821 anchor 1/2743 erased (1625, 1651)
+normalized core strict length 1459/264594
+moving positions 32 all private on core for entire displacement
+accepted first-ban fraction local 24/209 global 288/2693
+g does not divide output, all-law upper 7/18
+both laws through H 44521 upper 7/18
+five grids at u 3146221 lower 400562197/758723295
+sixteen grids for u=g*v, n does not divide v, split at 354480 upper 211/528
+sixteen grids for u=g*n*m, m through 10500 maximum raw sum 149590568/51065587 at 1147 upper 119861927/303489318 tail upper 136674196/347279625
+simultaneous sixteen-grid bound 211/528
+This run checks the 211-runner example of blueprint Step 13 exactly: the closed anchor, the 32 private positions,
+the two conditioning orders, the bound 7/18 through n^2, the failure of the five-grid law at u=3146221 and the bound 211/528 at every output.
+It does not check any asymptotic step of the equivalence, the prime estimates or the majority input.

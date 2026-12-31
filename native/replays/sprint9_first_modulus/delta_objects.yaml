@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S9_LIFT_MODEL",
+      "kind": "proto_definition",
+      "symbol": "B_D, R_D(H)",
+      "definition": "Fix an integer D≥1. A pattern is a finite non-empty set A of distinct positive integers (rows) with a set Z of pairs (p,h), p≥1, 1<h|D, gcd(p,h)=1, |Z|<|A|. The pair (p,h) places h on row d when d|p and 1≤p/d<h. H_d is the set of orders placed on d and R_D(H) is the number of residues j mod D divisible by no h∈H. B_D is the minimum over all patterns of max over d∈A of R_D(H_d).",
+      "invariants": [
+        "φ(D)≤B_D≤D, and the minimum is attained.",
+        "2B_D≥D for D≤10004; B_10005=4928; a pattern at 12765 leaves 6336.",
+        "No bound on the number of rows or the size of p enters."
+      ],
+      "status": "audited",
+      "source": "native/blueprints/sprint9_first_modulus.md, opening and Steps 6–7"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_S9_MODULUS_10005",
+      "kind": "family",
+      "definition": "D=10005=3·5·23·29. Rows: the 10^24 points of a six-prime exponent box; pairs of orders 3, 5, 23, 29 as in first.md §§7–9 (996010144915274731984733 pairs). For L>29 coprime to D the race of blueprint Step 5 has n=L·max A.",
+      "properties": [
+        "Every row receives all four prime orders, so exactly the 4928 units survive.",
+        "The race has at most 10^24−1 exceptions, independent of n, and L_D(V)=4928.",
+        "The race is safe at 1/n with 4928 safe lifts."
+      ]
+    }
+  ]
+}

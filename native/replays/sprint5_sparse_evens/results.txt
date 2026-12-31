@@ -1,0 +1,22 @@
+reciprocal moment bound below 1297973/1000000 and 13/10: True
+ordinary substitutions n=3..90 [('A-extra', 85), ('Afour1', 9114), ('Afour2', 2551), ('Afour3', 580), ('Aodd1', 18378), ('Aodd2', 2554), ('Aodd3', 1107), ('G-extra', 114), ('G0', 29635), ('G1', 1717), ('G2', 7223), ('G3', 1500), ('U1', 997), ('U2', 6054), ('U3', 7060), ('Ufour', 7078)]
+G scalar (also checking nonbinding u=1 splits) 29 -31/12040
+Z scalar 381 floor(1e9*max gap) -3767774 at 20873634283/68108451840
+ordinary extension checks passed
+iterated descent and two exact P2 realizations per D [('maximum depth', 3), ('pairs', 1957776), ('subsets', 49648), ('terminal pairs', 1486464)]
+all varying odd partners / upper evens 17 6 5 [('V', 2048), ('inside midpoint', 512), ('outside D^2', 1024), ('paired charges', 1792)]
+all varying odd partners / upper evens 22 7 6 [('V', 8192), ('inside midpoint', 4096), ('outside D^2', 6144), ('paired charges', 7168)]
+all varying odd partners / upper evens 25 8 7 [('V', 32768), ('inside midpoint', 24576), ('outside D^2', 32768), ('paired charges', 53248)]
+all varying odd partners / upper evens 32 10 8 [('V', 262144), ('inside midpoint', 327680), ('outside D^2', 524288), ('paired charges', 491520)]
+P2 covers n, |D|, |A|, |B|, B high odd 22 1 21 24 2
+P2 covers n, |D|, |A|, |B|, B high odd 48 2 46 54 4
+P2 covers n, |D|, |A|, |B|, B high odd 74 3 71 83 6
+P2 covers n, |D|, |A|, |B|, B high odd 101 4 97 113 8
+P2 covers n, |D|, |A|, |B|, B high odd 192 8 184 216 16
+first-grid replacement misses 400 79 704 1/352
+first-grid replacement misses 1200 1871 2104 1/1052
+Establishes: the mean bound 13/10 of blueprint Step 2; for n=3..90 the G, A and U
+packings of ordinary.md Steps 4, 8, 9; both scalar inequalities (Steps 5, 10) exactly;
+the midpoint encoding on 49,648 sets D and the charges on all assignments at n=17,22,25,32.
+Does not establish: the o(n) and weak-limit arguments, the small odd orders, the g=0
+orders or the final upper odd rows of ordinary.md Steps 2, 6, 11, or any statement for large n.

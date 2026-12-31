@@ -1,0 +1,21 @@
+{
+  "wave_id": "sprint9_equality",
+  "base_commit": "c87e930c7bb86c22f7d27bd0bf7ac010cb61493d",
+  "claim_ids": [
+    "THM_S9_MATCHED_EQUALITY_SET",
+    "THM_S9_ZERO_LENGTH_MATCHED",
+    "THM_S9_PREFIX_EQUALITY"
+  ],
+  "files": {
+    "blueprint.md": "f02c590cd48c36faf2bc77a89a25c99ec4d8876d6fedd7b3806df89b9b4da976",
+    "verify.py": "c353e9b8833c951676ebc32c2e5f033fc009b3886200647cf59da607e403ad91",
+    "reproduce.sh": "468fba16c210bcb604550641e9ee60188ba5d7ecf815d60f461f672b3b6e5d82",
+    "results.txt": "274a5c0ba11de56c00e3dabe12e1088fb35e35ebdc020ee5c8851a1e44473cb1",
+    "delta_claims.jsonl": "2c02972fb87c45825e719810dd987096e7a29cec4f1788b4d9438b8d9ce99476",
+    "delta_objects.yaml": "8d63fff4b8df24e293b5f2e1d33f09b65a6a36bfd2d38e03fea7bba1db7ace93",
+    "equality.md": "2ff18f879329916d317615f6cf26665250cd1280ee975a91cff8caec0715f043",
+    "matching.md": "8805b43a371fc478b55a1867dcd7e13360390405ff56c72172bf36f5098960a8",
+    "review.md": "e28ef1f6a19b60f86db3d30a89e14647f6b1be0e86512d4e3e13f17cb2b69729",
+    "manifest.sha256": "3018a4070a27b45584c1799907c145d6fbfe55c2d91bd690dab66d685cbee132"
+  }
+}

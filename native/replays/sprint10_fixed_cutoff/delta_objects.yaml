@@ -1,0 +1,27 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_FULL_CUTOFF_TRIPLES",
+      "kind": "proto_definition",
+      "symbol": "T_K(W), r_N",
+      "definition": "For N≥5 and N/2<m=|W|≤N distinct positive integer speeds let x>0 solve Σ_{v∈W}min(vx,1)=(2m−N)/5, b_v=(1−vx)₊ and r_N=2Σb_v/N=1+3(2m/N−1)/5. At uniform t, D counts the distinct rational centers a/v hit by |vt−a|<1/N and Z those hit by |vt−a|<b_v/N. T_K(W)=E[Z(Z−1)(Z−2)·1_{D≤K}]. The benchmark r_N³ counts every label before merging.",
+      "invariants": [
+        "Unaffected by common dilation of W.",
+        "Zero at cutoffs below three and nondecreasing in K."
+      ],
+      "status": "audited",
+      "source": "External Sprint 10 (29 December 2026), follow-up experiment; native/blueprints/sprint10_fixed_cutoff.md Step 1."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_S10_FIVE_OUTCOME_LAW",
+      "kind": "point_process",
+      "definition": "D∈{1,…,5} with probabilities (2/3,0,0,1/3,0)+(−2,3,3,−7,3)/10000. Given D=d, Z is Binomial(d,4/5), except at d=4 where Z=2,3,4 have probabilities 6/25, 8/25, 11/25. Inner slots uniform given Z; points independent and uniform in their assigned regions of [−1,1].",
+      "properties": [
+        "E D=2, E D(D−1)=4; conditional factorial moments of Z given D=d are 4d/5 and 16d(d−1)/25.",
+        "E[Z(Z−1)(Z−2)·1_{D≤4}]−(8/5)³=8779/156250."
+      ]
+    }
+  ]
+}

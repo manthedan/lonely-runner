@@ -1,0 +1,43 @@
+Oracle canonical sets 10 1347, F_KILL, G2, 239/240, near-unit costs [(13, 13), (8, 9)]
+case n |V| r P1 P2 S1 S3 ordinary p
+grid 12 12 5 0 0 0 0 0 0
+grid 12 12 0 0 0 0 0 0 0
+22 22 22 13 0 0 0 0 4 50254498428867869/4363733940950584200
+3m 3 2 2 0 0 0 1 0 1/9
+3m 6 5 4 0 0 0 1 2 2/55
+3m 9 8 5 0 0 0 3 4 257/6120
+3m 12 11 7 0 0 0 3 4 304879/10383120
+tight 74 73 37 36 0 36 0 0 0
+Full-height prices 740 with 4q=H and H+1 9 8
+Exact minima over r=0..n-1 at n 3 0 0 0
+Exact minima over r=0..n-1 at n 4 0 1/24 0 3/56
+Exact minima over r=0..n-1 at n 5 0 1/50 0 0 97/2475
+Exact minima over r=0..n-1 at n 6 0 1/40 1/30 0 0 5/99
+Exhaustive lists |V|<=n-1 3094
+Doubled optima, finite price gaps, first-rank switches 92 83 12
+n=10 raw R_8 R_9, net e_8 e_9 248/63 69/14 248/63 69/28
+n=8 r=1 V [1, 2, 4, 6, 8, 10, 14] n^2 p 32/35 M 14/5
+Allocation and realization (incl. fixed outsider variant) 351 actual measures 51 optima stacking primes, reusing a prime, leaving slack 8 26 41
+Outsiders screened 444 full price comparisons 44
+j=0, 0<j<b, j>=b incidences, multiple incidences per outsider, pairing equalities (inc. both choices) 118 693 2581 472 4
+Primorial n, outsiders at q=n-1, actual measures, unique best outsider, loss 7 9 9 14 2
+Primorial n, outsiders at q=n-1, actual measures, unique best outsider, loss 31 39 39 62 2
+Primorial n, outsiders at q=n-1, actual measures, unique best outsider, loss 211 264 1 422 2
+period and height 2310 12
+i r B all minimizers candidates 1 1 1 [(1,)] 1
+i r B all minimizers candidates 1 2 3/2 [(1, 3)] 2
+i r B all minimizers candidates 1 3 8/3 [(1, 2, 4)] 9
+i r B all minimizers candidates 1 4 5 [(1, 2, 3, 5)] 31
+i r B all minimizers candidates 1 5 14 [(1, 2, 3, 5, 7)] 380
+i r B all minimizers candidates 1 6 112/3 [(1, 2, 3, 4, 5, 7)] 2592
+period and height 1155 12
+i r B all minimizers candidates 2 1 1 [(1,)] 1
+i r B all minimizers candidates 2 2 2 [(1, 2)] 1
+i r B all minimizers candidates 2 3 16/3 [(1, 2, 4)] 1
+i r B all minimizers candidates 2 4 16 [(1, 2, 3, 4)] 1
+i r B all minimizers candidates 2 5 896/15 [(1, 2, 3, 4, 7)] 5
+i r B all minimizers candidates 2 6 2048/7 [(1, 2, 3, 4, 5, 8)] 45
+Establishes: the exact price e_q on 740 full-height lists, all 3,094 lists for n=3..6, the doubled-grid
+and allocation constructions of minimum.md on the listed n, and the constants B_1(r), B_2(r) for r<=6.
+Does not establish: any asymptotic statement. The o(1) terms, the limit law (A) and the CRT
+constructions of transition.md are analytic, and the strip estimates are inputs.

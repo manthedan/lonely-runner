@@ -1,0 +1,18 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S5_SHIFT_FAMILY",
+      "kind": "proto_definition",
+      "symbol": "T, S_j, Full",
+      "definition": "At height H=⌊9n/4⌋ the strict row at real t is E(t)={v∈[1,H]∩ℤ: ‖vt‖<1/n} and Full is the family of inclusion-minimal rows. S_j(q≤Q) is the family of times (b+1/(jn))/q with b/q reduced, 0≤b<q≤Q. T=S₁(q≤H)∪S₂(q≤n)∪S₃(q≤n)∪S₄(q≤n).",
+      "invariants": [
+        "Every plus endpoint (k+1/n)/v equals (b+1/(mn))/q with m=gcd(k,v), mq≤H.",
+        "For m≥5 the row contains q,2q,3q, and some S₄ row at order q is exactly that triple.",
+        "A plus endpoint with m=2 and q>n contains the row of an S₁ time or of an endpoint that is not again of this type."
+      ],
+      "status": "audited",
+      "source": "External Sprint 5 (26 December 2026), orders.md §2."
+    }
+  ],
+  "counterexamples": []
+}

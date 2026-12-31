@@ -1,0 +1,27 @@
+{
+  "wave_id": "sprint10_windows",
+  "base_commit": "c87e930c7bb86c22f7d27bd0bf7ac010cb61493d",
+  "claim_ids": [
+    "INPUT_KMY_VARIANCE",
+    "THM_S10_TERMINAL_OVERLAP",
+    "BARRIER_S10_TERMINAL_LADDER",
+    "THM_S10_GRID_WINDOWS",
+    "BARRIER_S10_WINDOWS_FULL_GRID",
+    "THM_S10_GRID_WINDOWS_REAL"
+  ],
+  "files": {
+    "blueprint.md": "8d08fa57b4cbb5561fbc556e09a136ccf5d574aa816c03a37456509108cd9617",
+    "verify.py": "4cb4f0799c7236cabe72f53c777251b61730e22bd17371f784b2d018c626693f",
+    "reproduce.sh": "468fba16c210bcb604550641e9ee60188ba5d7ecf815d60f461f672b3b6e5d82",
+    "results.txt": "7e49efb7d5a39c23ddb705031d8ecf1f8a48f7123ef1e7ad403558431479a914",
+    "chair_checks.py": "d18810ff9e1cefcf98163a7b245c9cdb8ed20a124127739beaba6d3833b26d0d",
+    "delta_claims.jsonl": "cb29b24dee5ebf65312482a0c4eb67a74cae6ebba9f6e1f404d6ed4946228695",
+    "delta_objects.yaml": "7a3508adc2f09d9e64f2c48948e892bebe59c28ff0e5e45304ff2b4755635397",
+    "import_check.md": "5a5476b0b2e9751b68fffc60b5004294a5d8543e320584504007d15b4cf8d97d",
+    "review.md": "ca9a1c5961f75c9e1d990f9d43a09cb7c6accd54b31295c2d6dfac86a2c73556",
+    "review_checks.py": "ae8f0618b48a1bf5149b9481da581b9f38b8409cbdfb309b6bd5e708520c4a24",
+    "terminal.md": "b80ae36f8fd0aadb3a9eec96abde14f2e6ddb1f3c2eae432081d8b828b4b6254",
+    "windows.md": "9d7741f2cd920e7f8f01e101c243ccdf26219652c4fbc90074293bfc9c7c36d1",
+    "manifest.sha256": "30b43a16dec2892ea87f57d0f56f132b0af695319f1d71efcfc9b30ab814abe7"
+  }
+}

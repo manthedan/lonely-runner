@@ -1,0 +1,14 @@
+{
+  "objects": [],
+  "counterexamples": [
+    {
+      "id": "EX_S10_SCALED_GRIDS",
+      "kind": "family",
+      "definition": "Even N≥6, m=N/2: speeds {1,…,m}∪{Li: 1≤i≤m−1} with L=N·lcm(1,…,m), or L=N⁴, at radius 1/N.",
+      "properties": [
+        "The two grids are exactly independent for L=N·lcm(1,…,m).",
+        "Ordered pair count of the second grid on the survivors of the first is (2/ζ(2))·log N+O(1); strict safe length →(1−1/ζ(2))²."
+      ]
+    }
+  ]
+}

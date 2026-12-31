@@ -1,0 +1,12 @@
+canonical boundary budgets 11 with positive trimmed length 8
+slow frequencies 288 rounded block tests 672 partial 384
+small-gap scales 30 unit inverses 21109 rare rows 9
+n 48 shell [] edge [11] length 25/127512 isolated 16 intervals 4 after w 18 after w,n 2
+n 468 shell [] edge [] length 1/654264 isolated 144 intervals 2 after w 144 after w,n 0
+all 10 units at D 3960 kept 5/9 product 116122699/349920000
+rational blocks 600 tiling overcounts 129 double hits below n 66
+whole-set test n 32 total 197/7680 outside 3/4480 mass at speed one 1343/1379
+whole-set test n 162 total 985531663/166027942080 outside 453463/6149183040 mass at speed one 973288162/985531663
+This run replays the tower reviewer's finite checks: the trial arithmetic of blueprint Steps 3-5 on small cases and the
+two doubled-hole races n=48 and n=468. The remaining lines test supplementary notes of the reviewer that no card here uses.
+It does not check the counting estimate, the sieve steps or any asymptotic constant of the theorem.

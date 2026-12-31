@@ -1,0 +1,28 @@
+{
+  "wave_id": "sprint10_two_radius",
+  "base_commit": "c87e930c7bb86c22f7d27bd0bf7ac010cb61493d",
+  "claim_ids": [
+    "THM_NEAR_DILATES",
+    "THM_S10_RATIONAL_FAMILY",
+    "THM_S10_HEIGHT_CAP",
+    "THM_S10_TWO_RADIUS",
+    "THM_S10_HALF_RADIUS",
+    "THM_S10_CLOSED_TIME",
+    "THM_S10_PAIR_TEST"
+  ],
+  "files": {
+    "blueprint.md": "fca270e899d412091cc5917216c120099c067ee37e1181d642bbac478a9999f8",
+    "verify.py": "8b0e5c5d838976d36f31af930c1eb6f724767c94770f47ea27579af477a1af5b",
+    "reproduce.sh": "468fba16c210bcb604550641e9ee60188ba5d7ecf815d60f461f672b3b6e5d82",
+    "results.txt": "6073caeb6c7342f3ea07477fb0e7cf6384636c981e56d96321d03ea81e53c047",
+    "arithmetic.md": "cd0480519e99d90c7e7205d2520fe19c32b8c9e88414916983c04cf10a0e71ed",
+    "closed_sets.py": "6e5a39186f3a2491b7959d4033056218f9bf33c006f9e3351d8d79451239cc1d",
+    "delta_claims.jsonl": "9b3cd5d57778f5739c79b295d0ac76d60052699a58c06122c00d274a6c038a9a",
+    "delta_objects.yaml": "7cb57da660dc2cf9f527ff4295c959af6f82a07d622351fdb69885f30924fe28",
+    "equality.md": "928c6c524a1924adadfb3164725e9d25bfd05e2a37e766e2256f930280620c43",
+    "reconstruction.md": "bc1eaa8c5481cfe8a02c63b47d92e4fbf485a24d7a504b44d05ee3b34afc07b7",
+    "recovery.md": "b8d3d1bb0a4a2c4279425bf86e65d3ebd914972f02598bb06919923078f0621c",
+    "review.md": "c31f803fa474f2a7da068bc117e15c48279b02e05937fab44c6f4fe620568c09",
+    "manifest.sha256": "e5d77dcf3797b920f27df77df0379c490b8d4747447676e1a24b416072442f87"
+  }
+}

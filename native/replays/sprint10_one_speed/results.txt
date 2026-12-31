@@ -1,0 +1,35 @@
+== methods_checks.py: sprint program for methods.md (its last block tests the omitted section 1)
+The four-window obstruction passed for k=1..80, direct counts for k=1..6.
+The Farey line identity passed in 288 cases.
+== pairs_checks.py: sprint program for pairs.md
+N 6 single_normalization 1 floor(1000 * pair moment) 333 floor(1000 * predicted main term) 444 floor(1000 * safe length) 138
+N 8 single_normalization 1 floor(1000 * pair moment) 583 floor(1000 * predicted main term) 562 floor(1000 * safe length) 152
+N 12 single_normalization 1 floor(1000 * pair moment) 988 floor(1000 * predicted main term) 694 floor(1000 * safe length) 154
+N 20 single_normalization 1 floor(1000 * pair moment) 1631 floor(1000 * predicted main term) 810 floor(1000 * safe length) 157
+N 120 single_normalization 1 floor(1000 * pair moment) 3789 floor(1000 * predicted main term) 966 floor(1000 * safe length) 153
+N 240 single_normalization 1 floor(1000 * pair moment) 4666 floor(1000 * predicted main term) 983 floor(1000 * safe length) 154
+N 480 single_normalization 1 floor(1000 * pair moment) 5515 floor(1000 * predicted main term) 991 floor(1000 * safe length) 153
+N 960 single_normalization 1 floor(1000 * pair moment) 6366 floor(1000 * predicted main term) 995 floor(1000 * safe length) 153
+N 1920 single_normalization 1 floor(1000 * pair moment) 7219 floor(1000 * predicted main term) 997 floor(1000 * safe length) 153
+== review_checks.py: the reviewer's independent controls
+Oracle, signed Farey and inverse-coordinate checks {'axis': 496, 'blocks': 1707, 'cases': 434, 'cutoff': 8, 'fractional elections': 12, 'lines': 5651, 'negative': 678, 'outside': 505}
+Orbit and additive/inverse energy q=1..80, total quadruples 344144
+Inverse shear, signed vectors and frozen-scale matrices 11088
+Frozen intervals 240 negative controls rejecting larger width 37
+Small-c and large-c paths including exceptional equalities passed through 2^-256
+Exact d=S=2 at N=A=8, B=1, conditional overlaps m=3,4 are 1 and 0
+Compact residue factorization checks 6046
+A=2p, p 11 floor(1000 P) at N=A and N=A-2 227 564
+A=2p, p 101 floor(1000 P) at N=A and N=A-2 247 718
+A=2p, p 1009 floor(1000 P) at N=A and N=A-2 249 745
+No divisor in (m,N], A 521 N 520 floor(1000 P) 487 floor(1000 p) 391
+No divisor in (m,N], A 1001 N 1000 floor(1000 P) 354 floor(1000 p) 391
+No divisor in (m,N], A 1147 N 1146 floor(1000 P) 464 floor(1000 p) 391
+Nonunits blocked at A 7429 N 3714 weight surviving gcd cutoff 6336/7429
+N 6 ladder floor(1000 E[X|U]) 1180 lcm-grid floor(1000 E[X|U]) 500
+N 12 ladder floor(1000 E[X|U]) 1298 lcm-grid floor(1000 E[X|U]) 577
+N 24 ladder floor(1000 E[X|U]) 1315 lcm-grid floor(1000 E[X|U]) 594
+N 32 ladder floor(1000 E[X|U]) 1321 lcm-grid floor(1000 E[X|U]) 584
+Ladder, lcm and polynomial scales checked at 8 even N
+This run establishes, exactly: the integer line formula of Step 5 against the project oracle in the listed cases, the joint law of Step 9 for small N and the divisor identities of (2) and (3) at the listed N, and the fifth-power bound of Step 4(a) through modulus 80.
+It does not establish the limit law (1) of Step 2 or the asymptotics in (2) and (3), nor the input THM_W72E_LIFT_UNIONS.

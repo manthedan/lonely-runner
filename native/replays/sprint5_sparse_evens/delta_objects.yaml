@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S5_MIDPOINT_RESERVE",
+      "kind": "proto_definition",
+      "symbol": "D, R",
+      "definition": "For V⊆[1,⌊9n/4⌋]: D is the set of odd y∈(3n/4,n] missing from V, and R the set of selected even v∈(3n/2,2n] whose half is not in D. Joint coprime midpoint closure of D means (y+s)/2∈D for all coprime y,s∈D.",
+      "invariants": [
+        "For y∈D and odd missing s with (H−y)/2<s<2n−y, gcd(y,s)=1, the row at the inverse of y modulo y+s is {y,s,y+s}.",
+        "A set of odd labels in (3n/4,n] with o(n²) failures of joint coprime midpoint closure has o(n²) coprime pairs."
+      ],
+      "status": "audited",
+      "source": "External Sprint 5 (26 December 2026), corrected midpoint descent Steps 1–3."
+    }
+  ],
+  "counterexamples": []
+}

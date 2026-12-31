@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S9_ORDER_LIST",
+      "kind": "proto_definition",
+      "symbol": "Y",
+      "definition": "For V, a seed X⊆V with M=max X, G₀=gcd X, and growth functions f,g: put F=⌊min(√(log n),(log g(n))^(1/4))⌋, f₀=min(f(n),n⁶), start with G=G₀ and, while more than n/√F labels v∈V with v≤M·f₀ have v/G of reduced denominator in (1,F], divide G by the lcm of these denominators. Y={v/G : v∈V, G|v, v≤M·f₀}. An order r is witnessed if r divides a member of Y.",
+      "invariants": [
+        "At most √F divisions, log(G₀/G)≤F^(3/2)·log F.",
+        "gcd Y=1 and X/G⊆Y once f₀≥1."
+      ],
+      "status": "audited",
+      "source": "Sprint 9 orders blueprint Step 1."
+    }
+  ],
+  "counterexamples": []
+}

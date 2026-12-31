@@ -1,0 +1,47 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S10_DOUBLES",
+      "kind": "proto_definition",
+      "symbol": "X_c, M_c, B_c, D_c",
+      "definition": "For a finite set V of distinct positive integers, a scale N≥2 and c>0: a centre is a point x of ℝ/ℤ with vx∈ℤ for some v∈V, its owner is the least such v, and its arc is the open arc of radius c/(N·owner) about x. X_c(t) is the number of centres whose arc contains t, M_c its mean over uniform t, B_c={X_c>0} and D_c=Pr(X_c≥2). Several speeds sharing a centre count once. For a sublist the owners are recomputed inside it (internal election).",
+      "invariants": [
+        "M_c=cM_1 and M_1≤2|V|/N; |B_1|=1−p_N(V).",
+        "X_c is nondecreasing in c and under adding speeds; for |V|≤N, |D_c−D_{c′}|≤2|c−c′|.",
+        "Invariant under V→gV. D_{1/2}(g{1,…,N−1})=0.",
+        "v owns a/v exactly when no smaller speed is divisible by v/gcd(a,v): a Boolean mask decreasing under divisibility of gcd(a,v)."
+      ],
+      "status": "audited",
+      "source": "Sprint 10 sprint10_two_radius/blueprint.md Notation and Step 2. The least-speed election is older (INPUT_GRID_MEAN)."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_S10_OVERFULL",
+      "kind": "finite_family",
+      "definition": "V={1,…,N} at scale N, for 4≤N≤39 in the exact check and for every N by the pigeonhole and spacing arguments.",
+      "properties": [
+        "p_N=0 and D_{1/2}=0, but L(V)=1/(N+1)<1/N and no time is closed-safe at 1/N.",
+        "So the closed-time conclusion needs at most N−1 speeds, while the two-radius equivalence allows N."
+      ]
+    },
+    {
+      "id": "EX_S10_ISOLATED_SWITCH",
+      "kind": "finite_family",
+      "definition": "At N=212 replace 210 by 1050 in {1,…,211}; likewise at N=422 replace 420 by 2100.",
+      "properties": [
+        "N=212: p_N=0, D_{1/4}=179931/818036450 and exactly 104=φ(212) isolated closed-safe times. N=422: p_N=0, D_{1/4}=712806/6513533075, 210 isolated times.",
+        "Zero strict safe length does not witness failure: L=1/N here."
+      ]
+    },
+    {
+      "id": "EX_S10_SPLIT",
+      "kind": "finite_family",
+      "definition": "For even N the N−1 speeds {1,…,N/2}∪{N+1,…,3N/2−1}; checked exactly at N=20,40,60.",
+      "properties": [
+        "D_{1/4}=0 but p_N is bounded below (≥1/1360 at N=20), and the list is not near any g{1,…,N−1}.",
+        "So D_{1/4}→0 alone does not give the grid; the hypothesis p_N→0 is needed."
+      ]
+    }
+  ]
+}

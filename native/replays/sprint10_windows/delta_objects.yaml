@@ -1,0 +1,48 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S10_WIDEST_ELECTION",
+      "kind": "proto_definition",
+      "symbol": "α_v, M, X, p",
+      "definition": "For a finite set of distinct positive integer speeds at radius 1/N, keep at each rational center only the interval of the smallest speed having that center. The kept numerators of v are a Boolean function of gcd(j,v), nonincreasing under divisibility. α_v is the fraction of numerators mod v kept, M=2Σα_v/N the retained mean, X(t) the number of kept intervals containing t, p=Pr(X=0) the strict safe length.",
+      "invariants": [
+        "The union of intervals is unchanged by the election.",
+        "A sublist with its masks frozen satisfies the hypotheses of THM_RETAINED_SIZE."
+      ],
+      "status": "audited",
+      "source": "External Sprint 10 (29 December 2026); native/blueprints/sprint10_windows.md Step 1."
+    },
+    {
+      "id": "OBJ_S10_TERMINAL_FRACTION",
+      "kind": "proto_definition",
+      "symbol": "d_b(I), D(η)",
+      "definition": "For a kept interval I of length ℓ_I, 0<b≤1/2 and one fixed end, d_b(I) is the fraction of the last (or first) bℓ_I of I that is also covered by a kept interval at a different center. D(η) is the total length over one period of the kept intervals with d_b(I)≤η.",
+      "invariants": [
+        "0≤d_b(I)≤1.",
+        "D(1) is the retained mean M."
+      ],
+      "status": "audited",
+      "source": "External Sprint 10 (29 December 2026); native/blueprints/sprint10_windows.md Step 4."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_S10_LADDER_ENDS",
+      "kind": "family",
+      "definition": "V={1,…,N−1} at radius 1/N, right halves (b=1/2) of the kept intervals at reduced centers a/q, q<N.",
+      "properties": [
+        "The only other kept interval meeting the right half at a/q is at the neighbor of denominator r with N−q≤r<N, ar≡−1 mod q, and covers the fraction (q+r−N)/r of it.",
+        "D(η)/M→η·log(1/η)/(1−η) for fixed 0<η<1; strict safe length 0."
+      ]
+    },
+    {
+      "id": "EX_S10_TOP_HALF_GRID",
+      "kind": "family",
+      "definition": "N even, G=(N/2,N)∩ℤ, R={1,…,N/2}, radius 1/N.",
+      "properties": [
+        "Pr(G clear)=2161/5940 at N=12 and 410804707/1235591280 at N=24; liminf≥1/18.",
+        "Exactly one elected center of R is hit almost everywhere on the survivors of G."
+      ]
+    }
+  ]
+}

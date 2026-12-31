@@ -1,0 +1,24 @@
+Equal raw count, N 8 half-grid union 2/3 parity union 2/3
+Equal raw count, N 16 half-grid union 361/560 parity union 139/240
+Equal raw count, N 24 half-grid union 5749/9240 parity union 247/420
+Equal raw count, N 32 half-grid union 36979/60060 parity union 10543/18480
+Endpoint comparisons 8
+Nonintegral time multipliers 9
+Separated grids, dilation 96 miss minus product 0
+Separated grids, dilation 4096 miss minus product -1/147456
+Scaled divisor residuals 5
+L 2 normalized merged, middle, raw 11/12 1 1
+L 6 normalized merged, middle, raw 5/8 5/8 2/3
+charge 1 96300
+charge 2 76971
+charge 3 145911
+charge 4 18093
+isolated loss tests 2
+isotone 38532
+packings 27754
+raw ties losing 21
+sharp 42
+Established: on finite lists, union = merged mean when no two centres are active, the half-grid and parity-list unions,
+the projection at nonintegral time multipliers, and on 38,532 finite isotone profiles the chain I<=T<=J of Step 7
+and the loss inequality of Step 9 with constant 3+5p^2.
+Not established: the limit 6/pi^2, the valuation-measure limits of Steps 3-6, or the equality case (Steps 10-12).

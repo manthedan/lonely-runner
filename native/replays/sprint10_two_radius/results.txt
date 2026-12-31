@@ -1,0 +1,35 @@
+zero strict length and quarter doubles 5 (1, 3, 4, 7) clearance 1/5
+zero strict length and quarter doubles 5 (1, 2, 3, 4) clearance 1/5
+zero strict length and quarter doubles 5 (1, 2, 3, 4, 5) clearance 1/6
+zero strict length and quarter doubles 8 (1, 2, 3, 4, 5, 6, 7) clearance 1/8
+zero strict length and quarter doubles 8 (1, 2, 3, 4, 5, 6, 7, 8) clearance 1/9
+zero strict length and quarter doubles 13 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12) clearance 1/13
+zero strict length and quarter doubles 13 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13) clearance 1/14
+D alone insufficient and hole test 20 miss lower bounds 1/1360 30089/1856400
+D alone insufficient and hole test 40 miss lower bounds 8651/12566400 442675957/26225628000
+D alone insufficient and hole test 60 miss lower bounds 2046043/2361340800 170983914260773/9560559393863280
+scaled grids 6 36 quarter D 11/864
+scaled grids 6 1296 quarter D 347/15552
+scaled grids 8 96 quarter D 173/9216
+scaled grids 8 4096 quarter D 4423/196608
+scaled grids 12 720 quarter D 11501/518400
+scaled grids 12 20736 quarter D 341189/14929920
+pair integrals 200 N^2 times D on (1,4N) 1/8
+integrated lift controls [('central b>1', 136), ('e=1', 387), ('large e', 107), ('lifts', 799184), ('rows', 835), ('shared-prime rows', 68), ('small e>1', 106)]
+denominator clearing 19452 half-branch exceptions 337
+upper orders 38 violations with alpha=1/32 44992
+edits 0 count,p0,extra,positive with only nonunit holes 21 21 0 0
+edits 1 count,p0,extra,positive with only nonunit holes 180 2 96 28
+edits 2 count,p0,extra,positive with only nonunit holes 678 0 573 28
+N 74 g 1 edits [(70, 140), (72, 144)] p 0 isolated 36 grid 36 extra isolated []
+N 74 g 3 edits [(70, 140), (72, 144)] p 0 isolated 108 grid 108 extra isolated []
+N 10 g 1 edits [(8, 16)] p 1/240 isolated 4 grid 4 extra isolated []
+N 10 g 1 edits [(9, 18)] p 1/90 isolated 4 grid 4 extra isolated ['11/20', '9/20']
+one switch at N 212 p 0 isolated 104 D 179931/818036450 N*D 359862/7717325
+one switch at N 422 p 0 isolated 210 D 712806/6513533075 N*D 1425612/30869825
+36 overfull lists have zero strict length and no isolated time at scale N.
+Established: on the listed finite cases, the ladder and overfull controls (zero strict length, zero quarter doubles),
+the pair overlap bound 1/(4N^2) with N^2 D=1/8 on (1,4N), the residue-count bound (7) and its window cases over all lifts,
+the denominator clearing with cap 6720 and its half-radius branch, the forced violations above 2N, and the exact closed
+safe sets of matched lists (reduced a/N only when every hole shares a factor with N).
+Not established: any limit, the order-sampling tail estimates, the imported repo theorems, or the near-dilates input.

@@ -1,0 +1,14 @@
+native measures and inverted coefficients 1756
+k n degree top coefficient 2 8 3 -1/70
+k n degree top coefficient 3 12 4 5/1296
+k n degree top coefficient 4 13 4 1/156
+k n degree top coefficient 5 10 4 2/225
+k n degree top coefficient 6 21 5 -1/630
+k n degree top coefficient 7 16 5 -1/420
+k n degree top coefficient 8 29 6 1/1624
+k n degree top coefficient 9 22 6 2/2079
+k n degree top coefficient 10 37 7 -1/3330
+k n degree top coefficient 11 28 7 -1/2079
+mixed 40 degree 5 coefficient -1/3375
+sharpness constructions 5520
+PASS

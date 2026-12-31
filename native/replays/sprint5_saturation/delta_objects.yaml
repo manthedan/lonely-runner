@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S5_COPRIME_EVENTS",
+      "kind": "proto_definition",
+      "symbol": "U, u_r, t_r",
+      "definition": "On odd r in profinite Haar measure put P_r={s:gcd(s,r)=1}, ρ(r)=m(P_r), Q(r)=E[∫₀^(9/4) f(x,s)dx | s∈P_r]. For a measurable event U on odd prime divisibility bits, take v Haar conditioned on P_r. Define u_r=Pr[r−v∈U], t_r=Pr[r−v∈U, r−2v∈U, 3∤r−2v]. Membership in U ignores the binary coordinate.",
+      "invariants": [
+        "The two output bits at an odd p not dividing r are mutually exclusive and each has probability 1/p. At p dividing r both vanish.",
+        "Both probabilities are smallest at r=1 when U is decreasing in divisibility."
+      ],
+      "status": "audited",
+      "source": "Sprint 5 saturation blueprint Steps 2, 5 and 10."
+    }
+  ],
+  "counterexamples": []
+}

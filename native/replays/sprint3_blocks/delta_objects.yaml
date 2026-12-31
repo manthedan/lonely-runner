@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT3_BLOCKS",
+      "kind": "proto_definition",
+      "symbol": "(i,p,j,s)",
+      "definition": "For e=10⁻⁵ an omitted x with |x/n−i/16|≤e, x≡p mod8, λ(x)≥1−e and ordinary denominator h≡s mod8 coprime to x with j/16+4e<h/n<(j+1)/16−4e. Use the four types and 43 groups in Step 2.",
+      "invariants": [
+        "The non-strict blockers meet [1,n] only at x",
+        "With one x per type all high parts are disjoint and avoid multiples of eight in (n,2n]"
+      ],
+      "status": "audited",
+      "source": "Sprint 3, blocks proof"
+    }
+  ],
+  "counterexamples": []
+}

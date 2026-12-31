@@ -1,0 +1,17 @@
+{
+  "wave_id": "sprint5_dyadic_duplicates",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_SPRINT5_LEFT_COPRIME"
+  ],
+  "files": {
+    "blueprint.md": "6e0a1a82a50115f5f0494adf7fde3486b49fd8924513554790885f9bce578de9",
+    "verify.py": "54d34248d44217ec65d506b260ff52f5f0773ce437d6b96ab899402ea0c41b17",
+    "reproduce.sh": "4ee9fcfa011a76096dfb6e20da56280f1bbb4295f024c4da1a5e8efb4dd438df",
+    "results.txt": "ec208a71b246f2cce28b0b17cff89ae35b6ed0d3c224298f42952b56de0f4bfa",
+    "delta_claims.jsonl": "0115eff59f99e785de4503db85c4d2ad529ccf206add4740ba2029f77dd0a8c6",
+    "delta_objects.yaml": "89049671153e3cf97902b173a71f3a0127dc61663ff6343e24e7fe4aa1df8d69",
+    "review.md": "d36a98583b814cd277f912f84bccd9936d056199fc1c8bbcb6c1f815f8bb07d5",
+    "manifest.sha256": "4a9773208d1a92b5ed2512886231b1836b14a3b5a986b158d9a4798d2908ca95"
+  }
+}

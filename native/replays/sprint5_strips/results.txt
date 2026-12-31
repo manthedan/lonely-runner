@@ -1,0 +1,7 @@
+exhaustive grids and edits 6096 native oracle 6068 below/equal/above 3660 882 1554
+canonical checks 30
+lift distributions 1134 actual lifts 22792 nonzero cuts 11994
+fourth moment shells 1196
+balanced CRT constructions 418
+nonintegral outsiders 47554 doubled-grid lift counts passed
+PASS

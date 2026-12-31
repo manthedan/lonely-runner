@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S5_UPPER_EVEN_MARKS",
+      "kind": "proto_definition",
+      "symbol": "P_i",
+      "definition": "For bin i on the 24-bin-per-unit mesh through 3/2, take the essential supremum of the odd-part totient ratio on omitted even labels through 1 or on unpaired even orders from 1 to 3/2, in the joint weak limit. Use zero on empty bins.",
+      "invariants": [
+        "The same selected odd profile serves all bins and all local tests.",
+        "One limiting location per bin suffices, with shared endpoint integrals."
+      ],
+      "status": "audited",
+      "source": "Sprint 5 upper Steps 5, 10."
+    }
+  ],
+  "counterexamples": []
+}

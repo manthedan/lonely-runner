@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT5_LIFT_PRICES",
+      "kind": "proto_definition",
+      "symbol": "R(t)",
+      "definition": "At height floor(9n/4), for a multiple h of four with n<h<2n, set t=h/n and R(t)=max(t/4,1-t/2). Compare requirements at order h and at inverses of h/2 in odd orders.",
+      "invariants": [
+        "R has density 6 on (1/3,1/2) under uniform t in (1,2).",
+        "The predecessor price factor min(t/4,1/2-t/8) is (1-R(t))/2."
+      ],
+      "status": "audited",
+      "source": "Sprint 5, reflection proof Steps 4-5"
+    }
+  ],
+  "counterexamples": []
+}

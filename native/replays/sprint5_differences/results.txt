@@ -1,0 +1,27 @@
+Euler moments, endpoints, gap constants and coupling Gram matrices passed
+ordinary rows 34915 Fraction comparisons 1113 cross-band triples 2635
+base rows 2780 used 766 nonlinear pairs 100
+nodes depth leaves positive_weights 667 16 334 23843
+G2, 239/240, F_KILL including two-sided saturation, wave10 and 1347 passed
+name n size fits ordinary_misses p(V) rough_selected/available_P5
+EX_CONSEC_12 12 12 True 0 0 0/1
+EX_DOUBLES_12 12 12 True 0 0 0/1
+EX_TRIPLES_PLUS1_12 12 12 False 0 0 0/1
+EX_TWOGRID_ZERO 4 4 True 0 0 0/0
+EX_N12_CAP 12 12 True 0 0 1/1
+EX_N32_OUTLIER 32 32 True 4 2879/12019968 4/4
+EX_V6PP_12 12 12 False 24 13679/178296 1/1
+EX_ODDS_2N_12 12 12 True 25 33151/312018 1/1
+EX_COPRIME_POWERS_12 12 12 False 12 47211499/1162874480 1/1
+EX_SQRT_GRIDS_4x4 16 16 False 106 1387/7392 0/2
+grid1 40 40 True 0 0 0/4
+grid2 40 40 True 0 0 0/4
+n22 22 22 True 4 50254498428867869/4363733940950584200 1/2
+3m 3 2 True 0 1/9 0/0
+3m 6 5 True 2 2/55 0/1
+3m 9 8 True 4 257/6120 1/2
+3m 15 14 True 10 9668473/297148500 0/2
+3m 33 32 True 46 1931802980020629277/69920766817327087200 2/4
+sprint4_tight 74 73 True 0 0 0/7
+near_unit_collar 80 80 True 252 972988658311046595707662043134929889699/145634550256874812214291345039496874464000 0/8
+collar labels 151 157 163 167 169

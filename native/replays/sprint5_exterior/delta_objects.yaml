@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT5_REFLECTION_SIEVE",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "A(p0,k)",
+      "definition": "Odd marks avoiding an odd prime p0, with sum of reciprocal prime divisors above 10^12 at most 10^-6, and k(sT+T^2/2)<=1-s-T for s the largest reciprocal prime divisor and T the sum of the others. Use s=T=0 on units.",
+      "invariants": [
+        "Deleting divisors can only improve all membership tests.",
+        "One, two and three simultaneous reflections r-h, r-2h, r-4h can be counted on coprime slots by deleting the primes of r from a common experiment."
+      ],
+      "source": "Sprint 5, exterior proof Steps 2–6"
+    }
+  ],
+  "counterexamples": []
+}

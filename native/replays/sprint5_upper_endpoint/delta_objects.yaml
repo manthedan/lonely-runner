@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S5_PARITY_ENDPOINT",
+      "kind": "proto_definition",
+      "symbol": "R",
+      "definition": "Remove from speeds outside the doubled grid each double of a missing even order above n. The remaining set is R.",
+      "invariants": [
+        "Its size is controlled by lower even omissions and unpaired upper omissions.",
+        "An outside image in class two modulo four belongs to R. An image divisible by eight outside R comes from a missing multiple of four."
+      ],
+      "status": "audited",
+      "source": "Sprint 5 upper/endpoint Steps 4–6."
+    }
+  ],
+  "counterexamples": []
+}

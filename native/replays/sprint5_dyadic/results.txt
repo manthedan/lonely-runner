@@ -1,0 +1,17 @@
+native oracle controls 10 plus 1347, F_KILL (including two-sided strip), 239/240, G2
+finite list   n size P1 P2 S1 S3 ordinary p=0
+grid1 22 22 0 0 0 0 0 True
+grid2 22 22 0 0 0 0 0 True
+n22 22 22 0 0 0 0 4 False
+3m 3 2 0 0 0 1 0 False
+3m 6 5 0 0 0 1 2 False
+3m 9 8 0 0 0 3 4 False
+3m 12 11 0 0 0 3 4 False
+3m 15 14 0 0 0 6 10 False
+sprint4 74 73 36 0 36 0 0 True
+near-unit strip n=120 covered 11 odd class omissions confined to 3
+n=3..32 ordinary rows, two lifts, P, L below, L above, short jumps 30924 1758 4983 848 390 303
+modular jumps and three uniform marginals checked at 3,5,7,11,13,17
+narrow slabs 16 endpoint scores 48 minimum W/e 384149399/64000000
+wide slabs 7 even cases 93 odd exclusions 103 max per case 7 weights 55598
+minimum mass bounds, even cases 96001209263/96000000000 odd exclusions 96005674639/96000000000

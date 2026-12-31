@@ -1,0 +1,18 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S5_STRIP_PRICE",
+      "kind": "proto_definition",
+      "symbol": "E_q",
+      "definition": "For q∈D, d=n−q take uniform U≡1 mod q modulo gq. Let Z=max({gq/v:v∈V,gq divides vU}∪{0}). E_q=(2n/q)Σ_{d≤F<n,(q,F)=1} E[(d/F−Z)_+].",
+      "invariants": [
+        "E_q≥0.",
+        "The law of Z is identical above each unit class modulo q.",
+        "At pure deletion, the part of n²p from a unique primitive denominator q is E_q."
+      ],
+      "status": "audited",
+      "source": "Sprint 5, strips."
+    }
+  ],
+  "counterexamples": []
+}

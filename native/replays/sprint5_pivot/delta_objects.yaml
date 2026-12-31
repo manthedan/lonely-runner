@@ -1,0 +1,18 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT5_FOLDED_PIVOT",
+      "kind": "proto_definition",
+      "symbol": "y*(V,n)",
+      "definition": "For integral n>=3, V a set of integers in [1,floor(9n/4)], G=2[1,n], D={1<=j<=n : 2j absent from V}, m=|D|, R=D minus {n} nonempty and W=V minus G, choose any maximizer y of phi(y)/y on R. If 16y<=15n use increasing n+y<q<127n/64 coprime to 2y, b the inverse of 2y modulo q. If 16y>15n use q=2y and increasing 1<=z<y coprime to q, b the inverse of z modulo q. All numerators are reduced in [1,q-1].",
+      "invariants": [
+        "Every candidate avoids all retained grid speeds at closed hit threshold 1/n.",
+        "For fixed y each outsider blocks at most three eligible q in the lower branch. In the upper branch an even outsider blocks none, and an odd outsider blocks at most one sign representative z.",
+        "If |V|<=n-1 and 2^22 m<=n, a strict witness with n<q<=2n-2 occurs within the first 3|W|+1 eligible candidates in the lower branch or |W|+1 in the upper branch."
+      ],
+      "status": "audited",
+      "source": "Sprint 5 pivot proof Steps 1-7."
+    }
+  ],
+  "counterexamples": []
+}

@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT3_PRIVATE_DOUBLE",
+      "kind": "proto_definition",
+      "symbol": "(x,y,t)",
+      "definition": "For x∈A, y∈B with 2y∈V, a P2 or S1 index at t whose strict blockers in [1,n]∪V are exactly x and 2y.",
+      "invariants": [
+        "Restoring y and removing 2y clears the modified V at this index at threshold ≥1/n",
+        "Restoring other upper omissions does not block this index"
+      ],
+      "status": "audited",
+      "source": "Sprint 3, incidence proof"
+    }
+  ],
+  "counterexamples": []
+}

@@ -1,0 +1,3 @@
+modular rows and two decoys [('lower orders', 122), ('seed and fill rows', 26876), ('signed rows', 50829), ('terminal evens', 9507), ('triples', 5496)]
+reflections [('collisions', 29), ('disjoint lists', 2071), ('jumps', 13903), ('paths', 81509)]
+PASS contact and lower bands

@@ -1,0 +1,6 @@
+Disjoint row tests, direct oracle 428053 2528
+Mask, endpoint and collision checks passed
+Minimum bucket 833
+Combined ramp slope, intervals, right endpoint, ratio ceiling in billionths 191/39 4161 273256734 998351576
+Tail allowance, final ceiling in billionths 13/24540 998881323
+Doubled grid singletons, positive contacts, safe arc trials 915 311 819

@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT3_STRIPES",
+      "kind": "proto_definition",
+      "symbol": "M_g(x)",
+      "definition": "Maximum count of P2 and S1 rows meeting [1,n] only at x, with disjoint nonempty parts above n avoiding 4g mod 8 in (n,2n].",
+      "invariants": [
+        "A single selected speed above n can meet at most one retained row",
+        "Only the first and last centers on different progressions can cause a conflict in Step 4"
+      ],
+      "status": "audited",
+      "source": "Sprint 3, stripes proof"
+    }
+  ],
+  "counterexamples": []
+}

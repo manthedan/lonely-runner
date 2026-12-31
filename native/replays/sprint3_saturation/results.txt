@@ -1,0 +1,16 @@
+native oracle controls 10 canonical sets and four named examples
+block 30 rows 71 width 6 packing=fractional 10 tau 13 witness [1, 2, 5, 7, 10, 13, 14, 16, 19, 22, 23, 25, 27]
+block 30 rows 71 width 3 packing=fractional 10 tau 13 witness [1, 2, 5, 7, 10, 13, 14, 16, 19, 22, 23, 25, 27]
+block 21 rows 35 width 6 packing=fractional 7 tau 8 witness [0, 3, 5, 8, 13, 18, 42, 52]
+block 21 rows 35 width 3 packing=fractional 7 tau 9 witness [0, 3, 5, 6, 8, 11, 14, 15, 18]
+ordinary progression sample blocks 12 native exact rows 636
+two-hole greedy packing 400 101 149 [99, 49, 24] total 172
+two-hole greedy packing 400 101 298 [50, 23, 24, 49, 23] total 169
+two-hole greedy packing 400 101 292 [50, 23, 24, 49, 21] total 167
+unguarded parity reuses 804
+exact partial-chain maxima 2087
+third shifts 1988 vacant units 186 terminal controls 160
+endpoint control 23 size 22 P2,S1 hits [478, 172]
+endpoint control 71 size 70 P2,S1 hits [4598, 1564]
+endpoint control 263 size 262 P2,S1 hits [63032, 21160]
+PASS finite certificates and controls only

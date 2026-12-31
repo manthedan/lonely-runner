@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT3_OTHER_HALF_SWAP",
+      "kind": "proto_definition",
+      "symbol": "ρ(x)",
+      "definition": "For odd x, the product over prime p dividing x of (1−2/p). It bounds from below the relative density of v with gcd(x,v(v+y))=1 inside any fixed class modulo eight, allowing both replacements at v.",
+      "invariants": [
+        "Each odd prime removes at most two classes",
+        "In the case 4 divides y, omitting the right-end swaps with v+y+x≤H and v+y+x≡4 mod 8 separates all extra images above 2n"
+      ],
+      "status": "audited",
+      "source": "Sprint 3, other-half proof Steps 5–8"
+    }
+  ],
+  "counterexamples": []
+}

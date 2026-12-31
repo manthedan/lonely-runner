@@ -1,0 +1,5 @@
+Disjoint row tests, direct oracle 213928 1267
+Mask, endpoint and collision checks passed
+Minimum bucket 833
+Residue, ramp slope, intervals, worst right endpoint, ratio floor in billionths 0 123/26 4161 272711040 995979832
+Residue, ramp slope, intervals, worst right endpoint, ratio floor in billionths 4 191/39 4161 224642466 991652834

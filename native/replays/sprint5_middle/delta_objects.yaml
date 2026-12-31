@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT5_COPRIME_CONTRACTION",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "K",
+      "definition": "Independent prime coupling of two Haar marks in a primitive residue pair mod 6. At p>=5 the three divisibility patterns 10,01,00 have probabilities 1/p,1/p,1-2/p with independent conditional lifts.",
+      "invariants": [
+        "Primitive almost surely and absolutely continuous against product Haar in the residue classes.",
+        "The conditional expectation operator on centered functions has norm at most 1/4."
+      ],
+      "source": "Sprint 5, middle proof"
+    }
+  ],
+  "counterexamples": []
+}

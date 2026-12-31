@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S5_FOUR_REFLECTIONS",
+      "kind": "proto_definition",
+      "symbol": "U, Q, x,y,z,j",
+      "definition": "For m=105 or 165 use odd marks U coprime to m. For profinite Haar μ put Q(r)=E[∫₀^(9/4) f(x,s)dx | gcd(s,r)=1]. With omitted odd q near 2n and D=q−2n, use z=x+y, j=x+2y, u=q−2y, v=2z−q with max(D/2,(D+n/4)/4)<u,v<D. Require x≡2 mod 4 and y odd.",
+      "invariants": [
+        "When (x,y)=1 and 5/44≤D/n≤1/4 the sheared inverse time in Step 9 can hit only x,y,z,2z,j through height ⌊9n/4⌋.",
+        "The residue tables assign four primitive directions into separate terms of the signed count at q."
+      ],
+      "status": "audited",
+      "source": "Sprint 5 saturation/next Steps 1 and 8–12."
+    }
+  ],
+  "counterexamples": []
+}

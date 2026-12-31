@@ -1,0 +1,81 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S3_FULL_CHAIN_CAP",
+      "kind": "proto_definition",
+      "symbol": "C_full(n)",
+      "status": "audited",
+      "definition": "For integer n >= 3, C_full(n) = floor((n + 2)/4) + sum_{k >= 1, 4^k <= n} floor((n + 2^{2k})/2^{2k+1}) is the exact maximum size of A sqcup B_e in a double-free set S subseteq [1, n] with A = S cap [1, floor(n/2)], B_e = {y in S cap (floor(n/2), n] : y even}. Distinct from the forced set F (size n - |A|), the extras budget |E| <= |A| - 1 (valid iff |V| <= n - 1), and the 2-adic budget |E| + |B_e^odd| <= C(n) + |V| - n (<= C(n) - 1 under |V| <= n - 1).",
+      "invariants": [
+        "C(n) <= C_full(n) for all n >= 3",
+        "12 * C_full(n) <= 5n + 6 * bitlen(n) + 12",
+        "C(120) = 40 and C_full(120) = 50, attained by F4 = F6"
+      ],
+      "source": "Sprint 3, joint proof Step 1; exact DP check in its verify.py Check 1."
+    },
+    {
+      "id": "OBJ_S3_P2_XY_ROW",
+      "kind": "proto_definition",
+      "symbol": "P2(x+y)",
+      "status": "audited",
+      "definition": "For odd x in [1, floor(n/2)], even y in (floor(n/2), n], gcd(x, y) = 1, and q = x + y > n, the two-hole P2 row at a/q with ax == 1 mod q has high part {q, q+x, 2q-x, 2q, 2q+x} cap (n, H] (H = floor(9n/4), 3q-x > 5n/2 > H, 2n <= H). Avoids (n, 2n] cap 4Z when y in 4Z; unique (n, 2n] cap 4Z element y+2x when y in 2+4Z; collapses to odd and 2 mod 4 candidates {x+y, y+2x} when 2y+x > H. Outside the strip Sigma_x, S1(d=y, ax==-1 mod y) has high part contained in P2(x+y).",
+      "invariants": [
+        "q odd in (n, floor(3n/2)] and q + x = y + 2x <= 2n",
+        "S1(d=y, ax==-1 mod y) \\ P2(x+y) = {v + 2x} iff v = x + y in Sigma_x",
+        "At n=17, S={1,4,5,6,7,16}, P2(23,7,(7,16)) strictly raises tau* (59/8 -> 15/2 paid, 75/11 -> 7 free_G)"
+      ],
+      "source": "Sprint 3, joint proof Steps 3 and 6; checked in its verify.py Checks 2, 4, 6."
+    },
+    {
+      "id": "OBJ_S3_T5_TTERM_PACKINGS",
+      "kind": "proto_definition",
+      "symbol": "(T5), (T_term)",
+      "status": "audited",
+      "definition": "Two M=1 pairwise-disjoint P2 single-hole packings: (T5) for even y in (floor(n/2), n] using odd q in (n+y, 2n] with gcd(q, y) = 1 (pure odd rows {q-y, q, q+y} cap (n, H], empty at y = n); and (T_term) for x in [1, floor(n/2)] using all q in (2n-x, 2n] with gcd(q, x) = 1 (phi(x) disjoint rows {q-x, q, q+x} cap (n, H]), paired with the localized coprime forced-double charge on (2n-2x, 2n] cap G.",
+      "invariants": [
+        "Pairwise disjoint high parts (M = 1) for each fixed y or x",
+        "For odd x, q -> unique even label in {q-x, q} bijects to evens in (2n-2x, 2n] preserving gcd(., x)",
+        "For even x, all (T_term) candidates <= 2n are odd (zero B loss)"
+      ],
+      "source": "Sprint 3, joint proof Steps 4-5; checked in its verify.py Check 3."
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "EX_S3_N17_AB_GAIN",
+      "kind": "finite_set",
+      "definition": "At n = 17 (H = 38), double-free S = {1, 4, 5, 6, 7, 16} (A = {1, 4, 5, 6, 7}, B_e = {16}, B_o = empty, G = {24, 32} with 32 = 2*16 forced). Adding AB rows to 1A+1B raises tau*_res strictly from 59/8 to 15/2 (paid) and from 75/11 to 7 (free_G), with unique positive AB dual row P2(q=23, x=7, y=16) (high {23, 30} vs S1(16, 7) high {23, 30, 37}; v = 23 in Sigma_7).",
+      "properties": [
+        "refutes blanket AB redundancy",
+        "strip exceptional pair (x, y) = (7, 16) at n = 17",
+        "exact primal/dual certs in joint-revised/extra_certs.json"
+      ]
+    },
+    {
+      "id": "EX_S3_F2_120_LP",
+      "kind": "finite_family",
+      "definition": "F2_35sm_G2: A_1 = odd multiples of 3 or 5 in [1, floor(n/2)], B_e = G/2, A_0 = B_o = empty. At n = 60, ALL tau*_res = 103/4 < 28 = (1 - 1/15)(n/2); at n = 120, ALL tau*_res = 53 < 56 = (1 - 1/15)(n/2) (both paid and free_G, and matched by 1A+1B, A+T5, and A+S1B). Asymptotically, the universal half-weight bound gives paid cost <= (n - |B_e|)/2 = (11/24 + o(1))n < 7n/15.",
+      "properties": [
+        "kills CONJ_S3_PRIME_HALF_LP_FLOOR finitely and asymptotically",
+        "exact primal/dual certs in joint-revised/extra_certs.json and lp_certs.json"
+      ]
+    },
+    {
+      "id": "EX_S3_A1_MOD15_FAMILY",
+      "kind": "family",
+      "definition": "B = A_0 = empty and A_1 = odd multiples of 15 in [1, floor(n/2)] (|A| = n/60 + O(1)). Setting weight 1/2 on every w in (n, 2n] coprime to 15 hits every residual P2 and S1 row, giving paid cost <= 4n/15 + O(1) < n/3 < 7n/15 (at n=60: <= 16; at n=120: 128 rows, paid <= 32, free_G <= 29).",
+      "properties": [
+        "kills CONJ_S3_PRIME_HALF_LP_FLOOR subset-direction heuristic",
+        "exact Fraction check in joint-revised/verify.py Check 6"
+      ]
+    },
+    {
+      "id": "EX_S3_STEP2_CANDIDATE_AND_CAP",
+      "kind": "finite_family",
+      "definition": "Three exact finite U0 P,S1,S3 covers refuting unguarded Step 1/2 wording: (a) n=6, V=[1,13]\\{4,7} has P2(11,4) high {7,11} with 7 unselected (refutes high subseteq E_1); (b) n=8, V=[1,18]\\{3,7,8} has P2(11,3) high {11,14} with 14 = 2*7 forced by B_o (refutes selected in E_1 x E_{0,2} without B_o = empty); (c) n=6, V=[1,13]\\{1} has |E| = 7 > 1 = C(6) - 1 (refutes dropping |V| <= n - 1).",
+      "properties": [
+        "exact U0 and P,S1,S3 cover checks in joint-revised/verify.py Checks 1-2"
+      ]
+    }
+  ]
+}

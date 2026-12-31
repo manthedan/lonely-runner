@@ -1,0 +1,7 @@
+Masks with complementary phase 106429
+Run inequalities passed
+Short joins checked 1152
+Changing residues, rows and direct checks 56187 866
+Best residue and interval rules 43008
+Replacement trials, safe, low and high counts, largest ordinary multiplicity 17547 16153 9191 27001 2
+Fourth multiple exceptional multiplicity and first example 16 (9, 10, 20, [1, 3])

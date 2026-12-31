@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S5_SWITCH_CLAUSE",
+      "kind": "proto_definition",
+      "symbol": "A(t),B(t)",
+      "definition": "A is the set of original blockers and B the set of switch indices with blocking replacements.",
+      "invariants": [
+        "Away from boundary contacts, when no unswitchable speed blocks and A and B are disjoint, the integrand is ∏_{j∈A}X_j ∏_{j∈B}(1−X_j).",
+        "At a contributing open cell with upper-half switches only, 1≤|A|≤2."
+      ],
+      "status": "audited",
+      "source": "Sprint 5, switches."
+    }
+  ],
+  "counterexamples": []
+}

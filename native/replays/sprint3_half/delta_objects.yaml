@@ -1,0 +1,18 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT3_HALF_SWAP",
+      "kind": "proto_definition",
+      "symbol": "L(d,v)",
+      "definition": "For n<v<n+d, 2d<v, v+d∈(H/2,2n), H<2v+d<3n and gcd(d,v)=1, the row using the shifted test at order v−d with inverse −d.",
+      "invariants": [
+        "Low blocker d",
+        "High blockers v,v+d,2v clipped at H",
+        "Same as the non-strict ordinary row at order 2v+d, inverse v"
+      ],
+      "status": "audited",
+      "source": "Sprint 3, half proof"
+    }
+  ],
+  "counterexamples": []
+}

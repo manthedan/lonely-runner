@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT3_CENTER_REPLACEMENT",
+      "kind": "proto_definition",
+      "symbol": "U(a,d)",
+      "definition": "Union length a+min(a,|d|) for the two intervals of centers h≡2 modulo 4 which can conflict with ordinary trials on a missing even y. The radius x of the center trials is an odd low omission.",
+      "invariants": [
+        "Each odd endpoint v≤2n can conflict with at most one center via v=h±x.",
+        "An even upper hole congruent to 2 modulo 4 also gives one class of trials with no conflicts."
+      ],
+      "status": "audited",
+      "source": "Sprint 3, center replacements, Steps 7–9."
+    }
+  ],
+  "counterexamples": []
+}

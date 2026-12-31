@@ -1,0 +1,31 @@
+F_KILL incl two-sided, G2, 239/240, wave10, 1347 passed
+control n size height_ok p(V) ordinary_misses
+EX_CONSEC_12 12 12 True 0 0
+EX_DOUBLES_12 12 12 True 0 0
+EX_TRIPLES_PLUS1_12 12 12 False 0 0
+EX_TWOGRID_ZERO 4 4 True 0 0
+EX_N12_CAP 12 12 True 0 0
+EX_N32_OUTLIER 32 32 True 2879/12019968 4
+EX_V6PP_12 12 12 False 13679/178296 24
+EX_ODDS_2N_12 12 12 True 33151/312018 25
+EX_COPRIME_POWERS_12 12 12 False 47211499/1162874480 12
+EX_SQRT_GRIDS_4x4 16 16 False 1387/7392 106
+1347 5 4 True 0 0
+n22 22 22 True 50254498428867869/4363733940950584200 4
+3m_1 3 2 True 1/9 0
+3m_2 6 5 True 2/55 2
+3m_3 9 8 True 257/6120 4
+3m_5 15 14 True 9668473/297148500 10
+3m_11 33 32 True 1931802980020629277/69920766817327087200 46
+sprint4_tight 74 73 True 0 0
+coprime_contacts 5920 5370 2960 2424 5616
+unit_charges 97 25 7376 83
+third_payments 79066 21644 10780 10864 483 5325
+shifted rows ('beyond', 81) ('clear_shift', 9770) ('contacts', 41) ('negative', 13091) ('nonprime', 1598) ('orders', 2675) ('paid', 3320) ('pair_hits', 1424) ('pair_terms', 3228) ('ternary', 1) ('ties', 1)
+outward lift candidates, escapes, contacts 175879 5616 925
+conditional bit laws 167 2672 693/1024
+protected primes (3, 5) gap 3/5
+protected primes (3, 5, 13) gap 1/13
+protected primes (3, 5, 11) gap -1/55
+protected primes (3, 5, 7) gap -13/35
+totient tail probability upper bound <  7/100

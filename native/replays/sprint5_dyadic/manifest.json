@@ -1,0 +1,20 @@
+{
+  "wave_id": "sprint5_dyadic",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_SPRINT5_LEFT_CONTACT",
+    "THM_SPRINT5_DETECTABLE_FOUR"
+  ],
+  "files": {
+    "blueprint.md": "2133350203992ea6a1d20375970a2b387a67e7c10a8262f25da81dd63f61df29",
+    "verify.py": "ad04df6c2235ba6904e596c967cbeefd5156f3f78737903b316a4195e5683a11",
+    "reproduce.sh": "b77e3ca294ed13c5a521e167bb145069cae14b8a67bce86c89a2a9c6f6e7c717",
+    "results.txt": "9d5f0d6cfd4d520753483df6a2e37a6f57c1d8eee331a431d49dd1373aac5418",
+    "delta_claims.jsonl": "e78f1d2bfae464998c653f7e85340c6660b1a6981b419ea321f24479830be8c1",
+    "delta_objects.yaml": "39d1accba9140b60ea796cc6632fd6e7a7672dc8f55f31cd367768cd1e361f29",
+    "ledger.py": "9385d7d10f0a896b8607cf9def215dd1f188fde70d913402397f3197fb0d6f3b",
+    "review.md": "ddfc55c4344d421c32797f5f8500c9dc851b3ca4739888514ff1f4324f57b7e7",
+    "weights.json.gz": "1b99f3f1d9d702b26473f9bff37007c57aa3848a64f8729035202deb9151fe0f",
+    "manifest.sha256": "3140d30f7c297b31882f08a6b193b4646ba443becb52cd4d23bd4d17250f44a3"
+  }
+}

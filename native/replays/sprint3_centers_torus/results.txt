@@ -1,0 +1,5 @@
+exhaustive primes, shift-set pairs 3 5 45
+exhaustive primes, shift-set pairs 5 7 945
+exhaustive primes, shift-set pairs 3 11 3069
+ordered pairs of increments checked 62666
+weight, sharp local ceiling, ppm floor 25917178583/39419059680 13/120 164770

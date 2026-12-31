@@ -1,0 +1,17 @@
+{
+  "wave_id": "sprint5_reflection_odd",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_SPRINT5_EVEN_PAIR_UPPER_DOUBLES"
+  ],
+  "files": {
+    "blueprint.md": "198b8e01fcd9404c70cc2477c4800fc5bbd21720294217901e17b3f5cae09320",
+    "verify.py": "0b5dd75544a67551eb0aa9ed8007b3a2d6e01f3cdebaf27a2d8f3470038441b1",
+    "reproduce.sh": "7b67a8cc0bd63e7f95b76ee4ba2d3d9f523760d05f1f17aefd848ab6617b642d",
+    "results.txt": "eebd0099fc953b85bf50842445d78950b199aeb2988de642b7b6875f8e959e45",
+    "delta_claims.jsonl": "1034a16c87d7f8b2b67f7379333dd65cb49cf13d034cdd57293de9267f9f7df5",
+    "delta_objects.yaml": "89049671153e3cf97902b173a71f3a0127dc61663ff6343e24e7fe4aa1df8d69",
+    "review.md": "5be4c375de0da52427c04ccf52af1571cb51356f3a41d247013ccce5e1ee6145",
+    "manifest.sha256": "bd53ed5927c3cd2e49755acd3ab5a5c08a6783931a95d9a9e7e3a5acf604d86d"
+  }
+}

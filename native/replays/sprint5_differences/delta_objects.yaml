@@ -1,0 +1,16 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT5_DIFFERENCE_COUPLING",
+      "kind": "proto_definition",
+      "symbol": "J(P), K(P), r(W)",
+      "definition": "Odd h in (9n/8,3n/2) divisible by no odd prime through P form J(P). Those in that interval with product over odd prime divisors of 1-1/p exceeding 1-1/P form K(P). For W nonempty set r(W)=|V intersect W|/|W|, and use 0 when empty. Couple d,v of opposite parities by taking their residues modulo the odd primorial through P uniformly conditional on v-d (or v+d) being a unit.",
+      "invariants": [
+        "The marginals are uniform and the operator norm on centered functions is at most 1/2."
+      ],
+      "status": "audited",
+      "source": "Sprint 5 differences proof Steps 1 and 6."
+    }
+  ],
+  "counterexamples": []
+}

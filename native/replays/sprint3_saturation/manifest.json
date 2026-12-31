@@ -1,0 +1,19 @@
+{
+  "wave_id": "sprint3_saturation",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_SPRINT3_INTEGRAL_PROGRESSIONS",
+    "THM_SPRINT3_SATURATION_DEFICIT"
+  ],
+  "files": {
+    "blueprint.md": "3fabb4d0d6e1fb766fa078c6a517ee718c7c388abecea1225365a73256dcef74",
+    "verify.py": "29e67a5e63593b38b02dd4c6d610a9975b317a73c0bf523b0ef1d6e693f3c9da",
+    "reproduce.sh": "c229b1e0c62e79e677349f61978939e5decf802abb6a0bd6662383757af2d084",
+    "results.txt": "c0dc742c1ada6ca4ae0e851496b4a6ee406375f1ebe13c6319fbea50d2a221c9",
+    "delta_claims.jsonl": "3c774c77b19f783de1e588469723f9f48e966095e6ac7d0e24986d3d2ab5e2e6",
+    "delta_objects.yaml": "d893e40a45aa1f876029e4959e30395d3480f766bf8f5c4b37fe5c83d0410684",
+    "oracle.log": "77e1c07852e8206ddcca248693d597f7ad93c700cda8c65a2e1670a2a16407ab",
+    "review.md": "e2aab1516a8eafd0898a50084a7cdbfd403762bbb9a96be700ce80780dd81476",
+    "manifest.sha256": "0998a9136fb9de49a56e3fe6af8cf123fb9bb1082d0b85ba77b5f00d24505eaf"
+  }
+}

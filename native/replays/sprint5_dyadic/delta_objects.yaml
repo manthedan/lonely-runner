@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT5_EVEN_JUMPS",
+      "kind": "proto_definition",
+      "symbol": "h ↝ z",
+      "definition": "For odd k not divisible by 3, let h<z be in the same even class modulo 4. Allow a jump when gcd(h,z−k)=gcd(h/2,z/2−k)=gcd(h+k,z−k)=1.",
+      "invariants": [
+        "For concatenation h ↝ y ↝ z, at most four residues are forbidden at any odd prime. At 3 a residue survives when h/k precedes or equals z/k in the ordering (1,2,0) modulo 3.",
+        "For k approaching 2n from the left and a short interior interval the two-step comparison orders the six even classes modulo 12 under the contact hypotheses."
+      ],
+      "status": "audited",
+      "source": "Sprint 5, dyadic Steps 4–7."
+    }
+  ],
+  "counterexamples": []
+}

@@ -1,0 +1,4 @@
+center rows, pair cases, paired upper trials 37532 1552 15150
+negative controls n=21, n=12 passed
+residue, range, denominator, stride, steps, max depth 0 2560 2680 4000 2 847 19
+residue, range, denominator, stride, steps, max depth 2 2560 2680 4000 2 660 11

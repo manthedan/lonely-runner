@@ -1,0 +1,5 @@
+deficient subsets by size 0..7 [1, 14, 48, 53, 44, 22, 7, 1]
+unique largest with 5,7 [12, 27, 54, 57, 72, 87, 102]
+explicit Hall obstructions at 36 and 34
+interval length, matching, product bounds passed
+20 ordered two-prime controls

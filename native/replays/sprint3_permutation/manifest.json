@@ -1,0 +1,19 @@
+{
+  "wave_id": "sprint3_permutation",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_SPRINT3_RESIDUE_PRICE",
+    "THM_SPRINT3_RESIDUE_GAP"
+  ],
+  "files": {
+    "blueprint.md": "f217d401cb7349bdf8865106f541c4360dfa3f6df8d17c8e7690328d00e37920",
+    "verify.py": "b24f9e314be68168f51bea014ef2f14c97d9c7b27af8356607f1c41502920cac",
+    "reproduce.sh": "44ebbe1632a5d96265e1147accab1e32773d369e029904cc38915960122c77b6",
+    "results.txt": "f50356b36d2e06f24529ddbcf1fb85b0fc0f5c83b35288e7041f2d9c6a372bda",
+    "delta_claims.jsonl": "143aa7ac97c7e0567cad0ae877a1a29a4ff2966cb323ab441996fd41986d1190",
+    "delta_objects.yaml": "0394af0a6af8b86ad2a67832c63abca6192576445fe12fae39d8e910f2a8eba0",
+    "oracle.log": "77e1c07852e8206ddcca248693d597f7ad93c700cda8c65a2e1670a2a16407ab",
+    "review.md": "7fa84b5e07d064a13eaaf5b1e097be863df4ddea7e92721b6bacef59dd785ed7",
+    "manifest.sha256": "217000596f2dd1c4ef6a3b5b322f7ee2ed8021dace7b9ceac32ff3d43edb7af1"
+  }
+}

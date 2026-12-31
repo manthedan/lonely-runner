@@ -1,0 +1,19 @@
+{
+  "wave_id": "sprint3_stripes",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_SPRINT3_STRIPES_PACKING",
+    "THM_SPRINT3_STRIPES_STABILITY",
+    "THM_SPRINT3_STRIPES_MIXTURE"
+  ],
+  "files": {
+    "blueprint.md": "34dfb7821506d984e25fbd4055d7999518c6c5e0cb57e001422ef48287199091",
+    "verify.py": "c8b33c819c4c70bbe3ef87eba97297d63039dbb31232717eed289d430e2d26b0",
+    "reproduce.sh": "ee26e8f3439633b736fe4b556bb2d8973dddf86a112adf7778a99259607231b6",
+    "results.txt": "8c71d7913c01de1a75232e9a76ba18737324bc764f1247bd0875e0fd461aed96",
+    "delta_claims.jsonl": "b69f33edd6c81fe88459ff50964ac3c483bb985a065ed0f367fbb6fc24dfe68e",
+    "delta_objects.yaml": "4353a76e6f565802c3282cb3648d803c54486efcffa7418c54dc2b427ef2f2be",
+    "review.md": "592b69fb8e4f1827f7427c24976629eb571a438df47c7d9658bfe0db9fa1aa61",
+    "manifest.sha256": "62a8f7af5206bdf508aef153943cef916ca2bea96cd7f82cabb390b0077b5082"
+  }
+}

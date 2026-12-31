@@ -1,0 +1,19 @@
+{
+  "wave_id": "sprint3_eight",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_SPRINT3_EIGHT_WINDOW",
+    "THM_SPRINT3_EIGHT_STABILITY"
+  ],
+  "files": {
+    "blueprint.md": "2ed21374f87670390002f85958df184fbd7c7008b86c369f8c61470758da2898",
+    "verify.py": "cd059e3b54b714887ab100abcfb9dc56d315d5030274ec60780bad185e9066da",
+    "reproduce.sh": "2aca9196d4ff5a36db0575a74ffc5b4069e4ecb7758233c143878a38b97ef0c5",
+    "results.txt": "ef69dfde1bd876aab0164157c08a37a5c286aef0a5b4b2b9f5211de2b5fad911",
+    "delta_claims.jsonl": "c402a3c985f20f284c6a0650db3d628e182a861cfb473a83b8473e4eec5c6ca4",
+    "delta_objects.yaml": "6c5dc7735b927cf411e9a934b63ca6ad79991151f1ec24c5e7a662ac933b78fd",
+    "review.md": "b6414864ea19e157e92bcbe0dc8dedb9838da930f4a53ad0f4ea681c38330c51",
+    "witness.py": "47a9a6111104b7ff7351ea4b83586de9c1e83af961ec06548b912975b34849ea",
+    "manifest.sha256": "9f771fc11a79a2e0a82f2cc1279a2052cbb82075cdf20e65283ffd325b317028"
+  }
+}

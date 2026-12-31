@@ -1,0 +1,2 @@
+finite transition matrices checked 28446
+CRT product 840 admissible residues 120 density among odd labels 2/7

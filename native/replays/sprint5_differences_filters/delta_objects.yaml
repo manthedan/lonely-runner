@@ -1,0 +1,16 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT5_DIFFERENCE_FILTERS",
+      "kind": "proto_definition",
+      "symbol": "J_W(P), K_W(P)",
+      "definition": "For every prime p<=P take a positive power m_p of p. At odd p allow any subset W_p of units of size >=2m_p/3. At 2 allow any subset W_2 of odd residues of size >=m_2/3. J_W(P) consists of h in (9n/8,3n/2) with h mod m_p in W_p for all p<=P. K_W(P) additionally requires the product over odd prime divisors of h of 1-1/p to exceed 1-1/P.",
+      "invariants": [
+        "The centered transition norms for the conditioned difference and sum are at most 1/2."
+      ],
+      "status": "audited",
+      "source": "Sprint 5 differences/filters proof Steps 1-3."
+    }
+  ],
+  "counterexamples": []
+}

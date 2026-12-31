@@ -1,0 +1,17 @@
+{
+  "wave_id": "sprint5_upper_endpoint",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_S5_PARITY_ENDPOINT"
+  ],
+  "files": {
+    "blueprint.md": "57420ee44b07cb1c2ceb20c5308dca74eb183e34070a37a8691f9a8adb632d03",
+    "verify.py": "3276f7711e3a8b7030a94df81a4501721197c9aaed35e4d50afbb4504f62043e",
+    "reproduce.sh": "468fba16c210bcb604550641e9ee60188ba5d7ecf815d60f461f672b3b6e5d82",
+    "results.txt": "d66b40c47b416b5b07b0c7637eec2d687e4b8cb4df829585e9bcb6828d9eea3c",
+    "delta_claims.jsonl": "6704cb0b4067e3673c27581406bcb6c1a71c87af1b09b2300f87b4609d901bbb",
+    "delta_objects.yaml": "f3bda0ca7ce52b89a0065fe931f606a5da06cae9e5cfcbd483d47da5e4cc7d73",
+    "review.md": "e5da1ee9fc0288d5594d470d041c01cd84418436d91bff2398341c4994c91d72",
+    "manifest.sha256": "21f799e95e71ea0e7c85ac9f83a11f3d4a20f47dcf4f06ef71f9f5939a087d58"
+  }
+}

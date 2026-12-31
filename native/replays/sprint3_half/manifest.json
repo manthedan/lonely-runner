@@ -1,0 +1,19 @@
+{
+  "wave_id": "sprint3_half",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_SPRINT3_HALF_PACKING",
+    "THM_SPRINT3_HALF_CLEAR",
+    "THM_SPRINT3_DOUBLE_SELECTION"
+  ],
+  "files": {
+    "blueprint.md": "860009f255b55952b31f6f11713c66e5cf3ab66a171c9dbc1028646bf9d5a23f",
+    "verify.py": "a2547a49f5f2a2071cde47852ca6fd61badc09174673879890f38f1dcbcd3682",
+    "reproduce.sh": "ee26e8f3439633b736fe4b556bb2d8973dddf86a112adf7778a99259607231b6",
+    "results.txt": "3509edd847e42beb3ddac9d4de9990e4943a2a840c95ded40a0089fb13393192",
+    "delta_claims.jsonl": "e198875faff91b9e22ca2e9ad6d9ba427642214cc8a75aff17ea3842e9ad4926",
+    "delta_objects.yaml": "17d4519871ce52e03b4d12bc6dad60526057e811a9883be9cd7f7e3c76b3bd77",
+    "review.md": "3a20f7485934b8c00a97c1e632ff7341800041aa68272fe28a8ffa229a08d498",
+    "manifest.sha256": "8208b2ef0223067f6e84b724b3557cb1ddba94e51ca3050cd85c9e15e0f0a821"
+  }
+}

@@ -1,0 +1,5 @@
+Combined packings, rows, direct checks of both conventions 8404 165499 430
+Rows by type {'yL': 37972, 'yP': 101252, 'xL': 7688, 'xP': 5416, 'second': 13171}
+Dyadic root tests 28919
+Sharp chord excess and maximizing argument -8/1755 5/39
+Half-order controls passed

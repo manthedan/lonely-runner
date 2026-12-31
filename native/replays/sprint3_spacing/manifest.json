@@ -1,0 +1,20 @@
+{
+  "wave_id": "sprint3_spacing",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_SPRINT3_VARIABLE_RESIDUES",
+    "THM_SPRINT3_DIRECTIONAL_PAIRS",
+    "THM_SPRINT3_PROFILE_OVERLAP",
+    "THM_SPRINT3_REPLACING_SPEEDS"
+  ],
+  "files": {
+    "blueprint.md": "e1f2b3a05ed2bad42e80aed6c571e080686004110f2fa489d142c96c73c70382",
+    "verify.py": "b0fb27cc60d208974a9884f4bcaaee1a060bca949ff35c88ec75ae5be84e1990",
+    "reproduce.sh": "ee26e8f3439633b736fe4b556bb2d8973dddf86a112adf7778a99259607231b6",
+    "results.txt": "73f6baa051b6a42cb050049038809b0ac09e885bb17a1c16531d2c4d5ffac2d9",
+    "delta_claims.jsonl": "e68c5d54670cb1e21f3556cbe9eff004d7908cb5faaf139803509ceb8bc21ced",
+    "delta_objects.yaml": "2f05f5b0aae73d5655cd19c605ced23d9b88aca4aa343e620450d67e36354efb",
+    "review.md": "21e2458954a5d8891f1833053c18bb1fcb2263d6ac0493fe9f30112573a352be",
+    "manifest.sha256": "e730b90abcf903d6e7ada76daa91cfc2f840f46a350a7f93515b86448057defb"
+  }
+}

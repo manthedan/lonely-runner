@@ -1,0 +1,17 @@
+{
+  "wave_id": "sprint5_differences_filters",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_SPRINT5_FILTERED_DIFFERENCES"
+  ],
+  "files": {
+    "blueprint.md": "d524b06938d4a2588b46136a72a191b32be48b7614da6e2a397ba378bef7ea6c",
+    "verify.py": "cd7faba629bd8e52913b96287780c35469a7aa26cf1962957de2dc2e4685ebb6",
+    "reproduce.sh": "dc61fd3bd3aab6c5eb912be1ca1379b251bc3eedd954d251a3c06eff8c64b879",
+    "results.txt": "22bb08f379eb6d85f0db6b319c4966444fd1bd9dbad78586ed0c285d7d71df9d",
+    "delta_claims.jsonl": "12fb3e96234f86b3a026e909dba0e925fa01322ba6821d488127a394180ec728",
+    "delta_objects.yaml": "21c65155bf6cbfac6c9a89756f1a8fc4089f78fbe7ff6eed4bdcaa1977773a8c",
+    "review.md": "790af80fcffd7708ca2dca23a811f37e50005548301eccefceab0bf1b2057d90",
+    "manifest.sha256": "3f9dd77f0559c53eebcaacfb51221961976149933f6c953af7023c9e48bcb6de"
+  }
+}

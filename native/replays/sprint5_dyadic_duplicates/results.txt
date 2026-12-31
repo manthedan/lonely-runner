@@ -1,0 +1,2 @@
+n=16..59 eight lists per eligible order 808 extra unit-list hits 128
+two forbidden residue counts verified through 31

@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT3_DIRECTIONAL",
+      "kind": "proto_definition",
+      "symbol": "N(x)",
+      "definition": "For a low omission x use those majority upper omissions y coprime to x with 2y selected, for which a test index at order ≥δn hits only x,2y in [1,n]∪V and both remain hits with every other distance strictly clear on its right interval of length δ/n².",
+      "invariants": [
+        "Each y can be tested separately",
+        "An odd multiple of 2d switches residue modulo four for odd d"
+      ],
+      "status": "audited",
+      "source": "Sprint 3, spacing proof"
+    }
+  ],
+  "counterexamples": []
+}

@@ -1,0 +1,17 @@
+{
+  "wave_id": "sprint3_centers_residues",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_SPRINT3_CENTER_HALL"
+  ],
+  "files": {
+    "blueprint.md": "d932b58bf85da3d1ae70f229f06ba0e661b64b904b9d77b1dd108f11040b1282",
+    "verify.py": "98fa654cd4c2197e6bf86cd207859a04c99f682c24df64d0a815581fec302436",
+    "reproduce.sh": "e01d93e0536ec41dfe09d3a811d9a3e99e01c0d9f63330f27938e72de13c2479",
+    "results.txt": "5ffedacb2a03119b1e595cc91fed9e06c6ceacd2a2cff48e019662969cf125cb",
+    "delta_claims.jsonl": "1432842552cb9c0a5f779852a56f487e1e38de04edd0d3efbe37bdfecb23a3fe",
+    "delta_objects.yaml": "6913d1ea219536664bcbce799cde1c32911093103743c33088f1efe1216b0967",
+    "review.md": "213eb96c818c71c42496783fd1506c4f9d4025f2787d9ab17b4e6915e42efbd9",
+    "manifest.sha256": "c532312176a8e2673d534f4912d14d54ac3639572f92d8e345926e5af7f9166e"
+  }
+}

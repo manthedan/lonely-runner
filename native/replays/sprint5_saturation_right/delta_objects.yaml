@@ -1,0 +1,16 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S5_RIGHT_PREFIX",
+      "kind": "proto_definition",
+      "symbol": "A(d), P, L",
+      "definition": "A(d)=∫₂^{2+d} E[f(y,s)|s odd]dy. For omitted odd q=2n+D set P={q−v: 0<v≤D, v even} and L={q−v: D<v≤2D, ν₂(v) positive even}.",
+      "invariants": [
+        "Both reflection sets consist of odd integers. Their overlap with selected multiples used to count noncoprime labels is confined to triples of odd h in (n/2,3n/4)."
+      ],
+      "status": "audited",
+      "source": "Sprint 5 saturation/right Steps 1–4."
+    }
+  ],
+  "counterexamples": []
+}

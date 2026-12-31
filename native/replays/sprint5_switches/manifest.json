@@ -1,0 +1,18 @@
+{
+  "wave_id": "sprint5_switches",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_S5_SWITCH_DEGREE"
+  ],
+  "files": {
+    "blueprint.md": "f03f19ba12c1b251af203f3f8587750e1427fde70f6d4df7739fa23d1c5e67d5",
+    "verify.py": "a8de7c67d2b9f8fc715ad1290b365e28452850d157be98c9353ebdd869475bf0",
+    "reproduce.sh": "50d08a40288bd909bc0186304d0f14fe1f3e000996237f9895379462871599fe",
+    "results.txt": "4ba1e666d346a0e41f5884411eda2d1259cd2f54dc121c0dba9eaf93d90c57e8",
+    "delta_claims.jsonl": "e52381f6edfa5ed2f0468ca69daf0eb54b1b8dd3777d2a8a7e207a03bb3208ef",
+    "delta_objects.yaml": "ccec515a1d4a50c8ed1785ab7a2fc3842993e62eaccf4ca07a8c098d47ecb1af",
+    "law.py": "a6353033693011d631b7dade6c4518db6e4fd7dd1f4e88f58d34e1964f36df8d",
+    "review.md": "1f6e43b2041730b7b4f9c1c9b056032c9888a96a479656ea362e39314be08eaa",
+    "manifest.sha256": "fea1cb8246cd7223e3cc4e4530991f346d6aff55f10267c7480cd82d89d25144"
+  }
+}

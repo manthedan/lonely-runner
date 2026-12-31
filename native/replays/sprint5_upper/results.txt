@@ -1,0 +1,26 @@
+oracle barriers including two-sided mass checked
+control n size fits upper-odds doubled-gaps indexed-misses ordinary-misses
+EX_CONSEC_12 12 12 True 3 6 0 0
+EX_DOUBLES_12 12 12 True 0 0 0 0
+EX_TRIPLES_PLUS1_12 12 12 False 1 8 5 0
+EX_TWOGRID_ZERO 4 4 True 1 1 2 0
+EX_N12_CAP 12 12 True 2 7 8 0
+EX_N32_OUTLIER 32 32 True 7 22 35 4
+EX_V6PP_12 12 12 False 2 10 5 24
+EX_ODDS_2N_12 12 12 True 3 12 24 25
+EX_COPRIME_POWERS_12 12 12 False 3 11 16 12
+EX_SQRT_GRIDS_4x4 16 16 False 3 10 86 106
+1347 5 4 True 1 4 8 0
+n22 22 22 True 0 13 0 4
+3m 3 2 True 0 2 1 0
+3m 6 5 True 0 4 1 2
+3m 9 8 True 0 5 3 4
+3m 12 11 True 0 7 3 4
+sprint4 74 73 True 18 38 72 0
+doubled-minus-last 22 21 True 0 1 25 0
+finite trials P L-high L-low Q T G R 7329 1092 2180 1170 2921 7324 1141
+grid 24 rows 18070 columns 2041
+bin cap certificates 23 total positive multipliers 4114
+sum of odd bin means at most 27944 / 100000000000000
+normalized odd mass at most 3493/300000000000000 below 1/200
+doubled-grid substitution verified in 18165 rows

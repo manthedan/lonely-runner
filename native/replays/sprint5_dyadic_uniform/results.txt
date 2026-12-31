@@ -1,0 +1,4 @@
+n=3..65 four low and two terminal trial counts 1698 1735 1728 1591 1034 2142
+near-unit control n 22 odd labels below 2n with loss <1/16 9
+near-unit control n 74 odd labels below 2n with loss <1/16 29
+reciprocal-loss tail controls passed

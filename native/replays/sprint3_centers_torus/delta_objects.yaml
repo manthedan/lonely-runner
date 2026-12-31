@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT3_TORUS_MATCHING",
+      "kind": "proto_definition",
+      "symbol": "D(A,B)",
+      "definition": "Deficiency of the two-coordinate bipartite graph with horizontal shifts A off row zero and vertical shifts B off column zero, counting the isolated origin.",
+      "invariants": [
+        "When the horizontal shift is unique, the deficiency of any matching is the number of paths on its missing horizontal arrows.",
+        "Two distinct increments in each direction suffice for a matching of the full nonzero array."
+      ],
+      "status": "audited",
+      "source": "Sprint 3 two-prime addendum Steps 1–5."
+    }
+  ],
+  "counterexamples": []
+}

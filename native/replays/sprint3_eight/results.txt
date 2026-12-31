@@ -1,0 +1,6 @@
+Oracle rows in and outside the narrow window 823
+Larger trials 153366
+Strict example n, omissions in each half, x, time, distance 404 134 35 101 701/708 1/354
+Multiple omissions and distinct centers 4200 [1049, 1051] 2872
+Finite pairs, minimum slack in 1/20000 units 91852 28513
+Asymptotic slope after charges 1/15000

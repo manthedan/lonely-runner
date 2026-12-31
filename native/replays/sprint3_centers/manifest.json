@@ -1,0 +1,18 @@
+{
+  "wave_id": "sprint3_centers",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_SPRINT3_CENTER_PACKING",
+    "THM_SPRINT3_CENTER_CLEARANCE"
+  ],
+  "files": {
+    "blueprint.md": "b326f4f4fa0ae83037b288d17881b3d26d0bd14029d7bf5481cbb64053a8c911",
+    "verify.py": "6278231ef9f97e9e513c607350a5a6e688fcddfbbd174b0c8f1640d98a7d7017",
+    "reproduce.sh": "1de876c9b936178dd3c6eff6557a60ed821ca134893f0eb0942d7334025419e9",
+    "results.txt": "49a5cc0ca65b503db9999169cd8bda34e6d82d81b93752a0a7faf2b68aa3f048",
+    "delta_claims.jsonl": "aeb447a950e623244270ac84b409e8c755d8824039c776e06ffafd7133e45485",
+    "delta_objects.yaml": "3bc43bf023d1db5a95a71178b57a94aeb454c7440103273a2c66ae46f8acb811",
+    "review.md": "b2e4ebaa1ace6543db8446dac9408c80797df89b1e5dee327647be3164c3d583",
+    "manifest.sha256": "70253d8de50b906aeb9988d1cf98135493b578cda2041f4c27aebbee3c209f7d"
+  }
+}

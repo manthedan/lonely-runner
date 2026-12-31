@@ -1,0 +1,6 @@
+pure deletions and group bounds 2044
+paired and unpaired mixtures 455
+neutral insertions 300
+dilation-independent pure prices 1020
+mixed enclosures 504 large lift law passed
+PASS

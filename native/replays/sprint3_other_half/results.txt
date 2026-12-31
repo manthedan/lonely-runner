@@ -1,0 +1,9 @@
+Canonical sets, within height, in-window candidates 10 6 0
+F_KILL, G2_BARRIER, 239_240 and COPRIME_1347 controls passed
+Without the mod 8 exception: n=16 x=5 y=8 v=23 common label 36
+Packings, rows, distinct rows directly checked in both conventions 8933 182485 452
+Positions by type [('left', 5302), ('middleL', 6500), ('middleP', 4590), ('refL', 39623), ('refP', 103068), ('right', 3505)]
+Complete doubling example n, x, y, |A|, packing, strict time, minimum distance 512 131 256 171 174 241/902 1/451
+Joint CRT checks 1060
+Dyadic roots 31374
+Tail mean < 27/25, vertices, maximum excess, maximizing u 17 -47/10500 5/24

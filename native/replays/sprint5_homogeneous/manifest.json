@@ -1,0 +1,18 @@
+{
+  "wave_id": "sprint5_homogeneous",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_S5_HOMOGENEOUS_GRIDS"
+  ],
+  "files": {
+    "blueprint.md": "842f289430fe79fcdc1f950a5ce4a8749f68bcbe50bac04acbc2fc33eb555edf",
+    "verify.py": "93377393302f8a3d885ecbbd53e87f702fe61158b079fcee89c01c689bb5ff08",
+    "reproduce.sh": "16d0302126ccf99755b34ebd99e10a34253fa8a7ec01eaf74010fa115d78eee4",
+    "results.txt": "8506ce26533ba1a76c946633aa70c2e5fd8181f8cab7eef815381fcf26ece4c5",
+    "controls.py": "0323bd0d228bde0af68920c303007cff79e920cc45249c4fd86d863525c73f8f",
+    "delta_claims.jsonl": "98d5df9d3fc89d93aecce0bd3e31740271b6802c67fbd2ccf402e54afaf4caab",
+    "delta_objects.yaml": "c761d5af16cd9e669568057ed5a37dcf9c15ff4ba2266bf5c3ebe3d97faf5947",
+    "review.md": "fcefe9907df908dbe77ca6de5e67abb6d2bbd50b779693cd8b6408a9630d41af",
+    "manifest.sha256": "d018d74ade39a82f4000d241d5cee02fec11c770eebf1da273ad1cfff863b93f"
+  }
+}

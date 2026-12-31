@@ -1,0 +1,28 @@
+PASS oracle canonical, 1347, G2, F_KILL, 239/240 and near-unit costs (13,13), (8,9)
+n22 22 22 P1 P2 S1 S3 ordinary 0 0 0 0 4 p 50254498428867869/4363733940950584200
+3m 3 2 P1 P2 S1 S3 ordinary 0 0 0 1 0 p 1/9
+3m 6 5 P1 P2 S1 S3 ordinary 0 0 0 1 2 p 2/55
+3m 9 8 P1 P2 S1 S3 ordinary 0 0 0 3 4 p 257/6120
+3m 12 11 P1 P2 S1 S3 ordinary 0 0 0 3 4 p 304879/10383120
+grid 12 12 P1 P2 S1 S3 ordinary 0 0 0 0 0 p 0
+grid 12 12 P1 P2 S1 S3 ordinary 0 0 0 0 0 p 0
+grid 22 22 P1 P2 S1 S3 ordinary 0 0 0 0 0 p 0
+grid 22 22 P1 P2 S1 S3 ordinary 0 0 0 0 0 p 0
+tight 74 73 P1 P2 S1 S3 ordinary 36 0 36 0 0 p 0
+direct shifted sign trials, clear slots, covered negatives 666 4527 715
+slot geometry 5774 finite n,D checks
+lower 500 5 0 7751452466721032 10000000000000000
+lower 1250 5 0 7216442503342182 10000000000000000
+lower 1250 5 5 8156427604073255 10000000000000000
+lower 1250 5 7 7839576114811421 10000000000000000
+lower 1250 3 5 6441928495804130 10000000000000000
+lower 1250 3 7 6163740163423666 10000000000000000
+lower 1250 3 11 5935551187799854 10000000000000000
+lower 1250 3 0 5614409743365685 10000000000000000
+two-failure lower in millionths 38270 52917
+p0 5 triple lower in millionths 59587
+p0 7 triple lower in millionths 67020
+p0 11 triple lower in millionths 52809
+PASS single, double and triple lower bounds
+contact cap 251/100000 min left 31/12288 min right 121/48000
+contact cap 101/100000 min left 33/25600 min right 17/16000

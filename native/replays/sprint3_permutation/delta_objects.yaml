@@ -1,0 +1,18 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT3_RESIDUE_PRICE",
+      "kind": "proto_definition",
+      "symbol": "μ_w(m,D)",
+      "definition": "For fixed odd m≥3, symmetric D modulo m, join two copies of ℤ/m by (a,b) when b−a∈D and gcd(a,b,m)=1. Minimum vertex cover cost assigns weight w to the even copy and one to the odd copy. Here w=1 or 5/6.",
+      "invariants": [
+        "An oriented matching produces disjoint exterior parts of shifted rows with omitted low odd pivots near n/2.",
+        "A vertex cover supplies a hitting set when every omission through n is low, odd and supported in D.",
+        "The weight 5/6 excludes all speeds in (n,2n] with odd 2-adic valuation at least three."
+      ],
+      "status": "audited",
+      "source": "Sprint 3, permutation proof Steps 1–8."
+    }
+  ],
+  "counterexamples": []
+}

@@ -1,0 +1,24 @@
+Native controls 10 canonical, 1347, F_KILL incl. two-sided, G2, 239/240
+Both grids and exception n=3..25, 3m m=1..10, tight n=74, n=22 P1 P2 S1 S3 ordinary [0, 0, 0, 0, 4]
+Exact constants, sieve and moment prefixes through 4096, folded units and inverses through 256
+All y<n, all reduced rows 0/1 through q<3n, n=3..80 and 92,122,152 {'rows': 600236, 'native_counts': 7785, 'even_deletions': 869, 'sharp': 39, 'mod6': 16, 'mod30': 5}
+Below cutoff, direct full-height kernel comparisons {'rows': 58355, 'batches': 132385, 'exhausted': 4011} max L/U-even/U-odd [3, 0, 1]
+Invalid inputs rejected 15
+Progression oracle for sharp rank families k=1..16
+Full inputs n, D, W, maximizing labels, result (b,q,pivot,rank) or exception
+4194304 [4194304] [] [] EXCEPTION
+4194304 [1] [] [1] (2097154, 4194307, 1, 1)
+4194304 [255255] [] [255255] (4227583, 4449569, 255255, 1)
+4194304 [3932160] [] [3932160] (3882645, 8126467, 3932160, 1)
+4194304 [3932161] [] [3932161] (1, 7864322, 3932161, 1)
+4194305 [4194304] [] [4194304] (1, 8388608, 4194304, 1)
+4194332 [4194330] [] [4194330] (1, 8388660, 4194330, 1)
+12582912 [1, 12582912] [12582917] [1] (6291461, 12582921, 1, 4)
+12582912 [1, 12582912] [25165830] [1] (6291459, 12582917, 1, 2)
+12582912 [1, 2, 12582912] [12582917, 12582923] [1] (6291464, 12582927, 1, 7)
+12582913 [6, 12582912, 12582913] [25165819, 25165823] [6, 12582912] (14380471, 25165824, 12582912, 3)
+8388608 [2, 4] [] [2, 4] (3145730, 8388613, 4, 1)
+8388608 [1, 8388608] [8388613] [1] (4194309, 8388617, 1, 4)
+8388609 [8388608, 8388609] [1] [8388608] (11184811, 16777216, 8388608, 2)
+Full-size inputs 14 including streamed inputs 3 ties 2 direct mixed sweep n=8388608
+PASS finite checks

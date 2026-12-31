@@ -1,0 +1,18 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT3_EIGHT_ROWS",
+      "kind": "proto_definition",
+      "symbol": "P(n,x)",
+      "definition": "Number of selected orders of Step 4 for the near-quarter odd omission x.",
+      "invariants": [
+        "Pairwise disjoint high parts for each fixed x",
+        "Every retained high part avoids 8ℤ in (n,2n]",
+        "Every retained first-shift row of strict blockers also occurs at an ordinary denominator between 2n and 3n"
+      ],
+      "status": "audited",
+      "source": "Sprint 3, eight proof"
+    }
+  ],
+  "counterexamples": []
+}

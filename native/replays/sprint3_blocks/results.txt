@@ -1,0 +1,5 @@
+Groups and slots 43 128 rate 13420165797/40000000000
+Stress case, rows, labels, oracle 1024 19 57 3
+Stress case, rows, labels, oracle 2048 307 891 44
+Stress case, rows, labels, oracle 8192 1783 5194 0
+Three charged labels force both endpoints

@@ -1,0 +1,20 @@
+{
+  "wave_id": "sprint5_differences",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_SPRINT5_ROUGH_DIFFERENCES",
+    "THM_SPRINT5_ROUGH_EXACT"
+  ],
+  "files": {
+    "blueprint.md": "d5c5d7ac096b608cec135f2c387680a132e58e24beeac694e6518358b8553632",
+    "verify.py": "a25d2ccb7deba6601ec29da6aa3f54b13d4e7f3a4c9f19c9840451b57fff1c14",
+    "reproduce.sh": "ab716ae772dc1de043fbfb111483becc2473a898c8501d13999c140848c0906c",
+    "results.txt": "def79fef7953073c6d99e63b6c0b11509b7c8ffc8d1449e32fd3fe84bf70bb09",
+    "delta_claims.jsonl": "45751322de1da4035a637b8237a0d995ab807668ec5be8836a9aa802192d4f9a",
+    "delta_objects.yaml": "a0492abb933d18835ade5b66345cc9ed4b8a6289f3bac7917866323dc2d9dd08",
+    "review.md": "e18d1cdc34994a5e06e1030341b1989cf9ad1d6e221c30a2dbcdc56a2d025702",
+    "system.py": "ac339a200f380294d0d7d9929d1cb2ca088fcb7450ac1f10837393936683d154",
+    "tree.json.gz": "e40cc1c5867f4836d963bb4d66659900e9ec2860693e7bdbc22c4de860476684",
+    "manifest.sha256": "3c1c85736fe703863ee2b0cca2fa7be163f9290ff2b462deabb04c4c6f8c0412"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT3_SATURATION_BLOCK",
+      "kind": "proto_definition",
+      "symbol": "W_L(x)",
+      "definition": "Integral exterior cost of disjoint ordinary-order progressions of length L. With N starting positions and N' of them wholly above the second-lift cutoff in saturation Step 5, W_30=13N and W_21=8N+N'.",
+      "invariants": [
+        "Primary labels J+ix lie in (n,2n), secondary labels 2J+jx lie above 2n.",
+        "Different starts for a fixed x and system give disjoint label sets.",
+        "Before clipping, the two fractional costs per start are 10 and 7 while the integral costs are 13 and 8."
+      ],
+      "status": "audited",
+      "source": "Sprint 3, saturation proof Steps 3–6."
+    }
+  ],
+  "counterexamples": []
+}

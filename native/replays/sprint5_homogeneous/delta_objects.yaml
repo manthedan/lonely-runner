@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S5_CONDITIONED_ODD_SUM",
+      "kind": "proto_definition",
+      "symbol": "K_P",
+      "definition": "Draw independent uniform odd labels u,v from fixed positive-length intervals in units of n. Condition on (u+v)/2 being coprime to the product of odd primes through fixed P≥3. K_P is the limiting transition from the residues of u to the residues of v modulo that product.",
+      "invariants": [
+        "Each marginal is uniform. At a prime p the forbidden transition is v=−u modulo p.",
+        "On centered functions with the uniform L² norm the tensor product transition has norm at most 1/2."
+      ],
+      "status": "audited",
+      "source": "Sprint 5 homogeneous Steps 12–13, from Astra E4."
+    }
+  ],
+  "counterexamples": []
+}

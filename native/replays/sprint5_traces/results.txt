@@ -1,0 +1,4 @@
+CRT labels 240 bits 2599
+window checks [('A', 2084), ('B', 2084), ('QX', 5367), ('Sum', 865), ('YX', 9809), ('nonunit', 4788), ('pairs', 1587), ('scans', 17022)]
+admissible scalar tuples 384131
+PASS

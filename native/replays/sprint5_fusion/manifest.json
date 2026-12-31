@@ -1,0 +1,17 @@
+{
+  "wave_id": "sprint5_fusion",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_S5_FUSION_CONTACT"
+  ],
+  "files": {
+    "blueprint.md": "c7e53eddd97d137f7c8ed691ca35898a840adc7a41bee7272ae0bdc806e01752",
+    "verify.py": "dcb6256f46cad70041b0f0f911d64715c4fb1ce8d93d76fdc966752a4ccc5c7c",
+    "reproduce.sh": "2b2159f9de5d2ce177bb3e082d2f11eb28308c71bb3c7d0bc43635f7ec6afa17",
+    "results.txt": "5222b1334539160be75ceb819fa7a73640f1218cf477b406f444a661463f5862",
+    "delta_claims.jsonl": "ab80f7710fa9ba74e03e343161e6848fba11da5c220b16b02461de3595bb8b79",
+    "delta_objects.yaml": "265cbdf473130c539d233d51f2256c8427be09768146e82cf221da6a19dd24f6",
+    "review.md": "6434988f3ada8ecc0a2cc8253c43459d7abf042609934068ee93d61a798171aa",
+    "manifest.sha256": "72229a8695b20c35f7c4de0ebba2f9d28e8a4ab61e3b3dcf0b80fa494bbefa05"
+  }
+}

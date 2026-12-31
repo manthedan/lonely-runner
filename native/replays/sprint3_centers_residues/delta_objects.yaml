@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_SPRINT3_CENTER_TRANSLATIONS",
+      "kind": "proto_definition",
+      "symbol": "W",
+      "definition": "For odd m, choose distinct input residues a and output residues a−yₐ by using nearby even omissions of one class modulo four with gcd(a,yₐ,m)=1. W is the sum of λ outside m over assigned inputs divided by m.",
+      "invariants": [
+        "Each assigned terminal order contributes at most one row.",
+        "Within each odd class modulo four the assignment supplies asymptotic density W/4 away from the band boundaries."
+      ],
+      "status": "audited",
+      "source": "Sprint 3 local Hall addendum Step 6."
+    }
+  ],
+  "counterexamples": []
+}

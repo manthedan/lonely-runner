@@ -1,0 +1,17 @@
+{
+  "wave_id": "sprint5_exterior",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_SPRINT5_TWO_PRIME_DEFICITS"
+  ],
+  "files": {
+    "blueprint.md": "f9b202a4d03590666ddecee7ca27a64d7b318344aeb990bb2387f8af2c1e4c3e",
+    "verify.py": "93288eba4b45661593f8d3d0825fce84e7cf22c19d212d87861f4b9712cdd085",
+    "reproduce.sh": "83da0722f902984e5f724ef50222addef0b5f6e2fb7161d6d3661fef6f04b763",
+    "results.txt": "ba7f5f564061cfd6deb1a2e69072e64bd13aa12901571a1d76813456488dd058",
+    "delta_claims.jsonl": "f08027b90fe781331aad93213d98394678fe464b917640ed7dc20be34aed902e",
+    "delta_objects.yaml": "a1e59e087ff106f457c86733251d370c57d5ce8ea0b937fa86f2857d9ae4ada3",
+    "review.md": "008c66fe8b10b6526f262f6e2a867a034a71ffc3de4d8da2d1e81dc50eb8f674",
+    "manifest.sha256": "f8288afbf34d8672ca86f9c4e15a7ff724e46c5b3e3bfe7cf4e459ad832f57a8"
+  }
+}

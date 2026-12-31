@@ -1,0 +1,16 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S5_BOUNDARY_WINDOWS",
+      "kind": "proto_definition",
+      "symbol": "N(I), D(I)",
+      "definition": "Labels n+L I and 2n+L I with offsets I and diverging 1≤L≤n.",
+      "invariants": [
+        "Each coprimality relation among the summands in the five listed splits is detected by primes at most L."
+      ],
+      "status": "audited",
+      "source": "Sprint 5, traces."
+    }
+  ],
+  "counterexamples": []
+}

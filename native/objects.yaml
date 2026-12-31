@@ -7956,6 +7956,407 @@
       ],
       "status": "audited",
       "source": "native/replays/replication/r1/product/blueprint.md `1,11–13"
+    },
+    {
+      "id": "OBJ_SPRINT3_SATURATION_BLOCK",
+      "kind": "proto_definition",
+      "symbol": "W_L(x)",
+      "definition": "Integral exterior cost of disjoint ordinary-order progressions of length L. With N starting positions and N' of them wholly above the second-lift cutoff in saturation Step 5, W_30=13N and W_21=8N+N'.",
+      "invariants": [
+        "Primary labels J+ix lie in (n,2n), secondary labels 2J+jx lie above 2n.",
+        "Different starts for a fixed x and system give disjoint label sets.",
+        "Before clipping, the two fractional costs per start are 10 and 7 while the integral costs are 13 and 8."
+      ],
+      "status": "audited",
+      "source": "Sprint 3, saturation proof Steps 3–6."
+    },
+    {
+      "id": "OBJ_SPRINT3_STRIPES",
+      "kind": "proto_definition",
+      "symbol": "M_g(x)",
+      "definition": "Maximum count of P2 and S1 rows meeting [1,n] only at x, with disjoint nonempty parts above n avoiding 4g mod 8 in (n,2n].",
+      "invariants": [
+        "A single selected speed above n can meet at most one retained row",
+        "Only the first and last centers on different progressions can cause a conflict in Step 4"
+      ],
+      "status": "audited",
+      "source": "Sprint 3, stripes proof"
+    },
+    {
+      "id": "OBJ_SPRINT3_PRIVATE_DOUBLE",
+      "kind": "proto_definition",
+      "symbol": "(x,y,t)",
+      "definition": "For x∈A, y∈B with 2y∈V, a P2 or S1 index at t whose strict blockers in [1,n]∪V are exactly x and 2y.",
+      "invariants": [
+        "Restoring y and removing 2y clears the modified V at this index at threshold ≥1/n",
+        "Restoring other upper omissions does not block this index"
+      ],
+      "status": "audited",
+      "source": "Sprint 3, incidence proof"
+    },
+    {
+      "id": "OBJ_SPRINT3_RESIDUE_PRICE",
+      "kind": "proto_definition",
+      "symbol": "μ_w(m,D)",
+      "definition": "For fixed odd m≥3, symmetric D modulo m, join two copies of ℤ/m by (a,b) when b−a∈D and gcd(a,b,m)=1. Minimum vertex cover cost assigns weight w to the even copy and one to the odd copy. Here w=1 or 5/6.",
+      "invariants": [
+        "An oriented matching produces disjoint exterior parts of shifted rows with omitted low odd pivots near n/2.",
+        "A vertex cover supplies a hitting set when every omission through n is low, odd and supported in D.",
+        "The weight 5/6 excludes all speeds in (n,2n] with odd 2-adic valuation at least three."
+      ],
+      "status": "audited",
+      "source": "Sprint 3, permutation proof Steps 1–8."
+    },
+    {
+      "id": "OBJ_SPRINT3_DIRECTIONAL",
+      "kind": "proto_definition",
+      "symbol": "N(x)",
+      "definition": "For a low omission x use those majority upper omissions y coprime to x with 2y selected, for which a test index at order ≥δn hits only x,2y in [1,n]∪V and both remain hits with every other distance strictly clear on its right interval of length δ/n².",
+      "invariants": [
+        "Each y can be tested separately",
+        "An odd multiple of 2d switches residue modulo four for odd d"
+      ],
+      "status": "audited",
+      "source": "Sprint 3, spacing proof"
+    },
+    {
+      "id": "OBJ_S3_FULL_CHAIN_CAP",
+      "kind": "proto_definition",
+      "symbol": "C_full(n)",
+      "status": "audited",
+      "definition": "For integer n >= 3, C_full(n) = floor((n + 2)/4) + sum_{k >= 1, 4^k <= n} floor((n + 2^{2k})/2^{2k+1}) is the exact maximum size of A sqcup B_e in a double-free set S subseteq [1, n] with A = S cap [1, floor(n/2)], B_e = {y in S cap (floor(n/2), n] : y even}. Distinct from the forced set F (size n - |A|), the extras budget |E| <= |A| - 1 (valid iff |V| <= n - 1), and the 2-adic budget |E| + |B_e^odd| <= C(n) + |V| - n (<= C(n) - 1 under |V| <= n - 1).",
+      "invariants": [
+        "C(n) <= C_full(n) for all n >= 3",
+        "12 * C_full(n) <= 5n + 6 * bitlen(n) + 12",
+        "C(120) = 40 and C_full(120) = 50, attained by F4 = F6"
+      ],
+      "source": "Sprint 3, joint proof Step 1; exact DP check in its verify.py Check 1."
+    },
+    {
+      "id": "OBJ_S3_P2_XY_ROW",
+      "kind": "proto_definition",
+      "symbol": "P2(x+y)",
+      "status": "audited",
+      "definition": "For odd x in [1, floor(n/2)], even y in (floor(n/2), n], gcd(x, y) = 1, and q = x + y > n, the two-hole P2 row at a/q with ax == 1 mod q has high part {q, q+x, 2q-x, 2q, 2q+x} cap (n, H] (H = floor(9n/4), 3q-x > 5n/2 > H, 2n <= H). Avoids (n, 2n] cap 4Z when y in 4Z; unique (n, 2n] cap 4Z element y+2x when y in 2+4Z; collapses to odd and 2 mod 4 candidates {x+y, y+2x} when 2y+x > H. Outside the strip Sigma_x, S1(d=y, ax==-1 mod y) has high part contained in P2(x+y).",
+      "invariants": [
+        "q odd in (n, floor(3n/2)] and q + x = y + 2x <= 2n",
+        "S1(d=y, ax==-1 mod y) \\ P2(x+y) = {v + 2x} iff v = x + y in Sigma_x",
+        "At n=17, S={1,4,5,6,7,16}, P2(23,7,(7,16)) strictly raises tau* (59/8 -> 15/2 paid, 75/11 -> 7 free_G)"
+      ],
+      "source": "Sprint 3, joint proof Steps 3 and 6; checked in its verify.py Checks 2, 4, 6."
+    },
+    {
+      "id": "OBJ_S3_T5_TTERM_PACKINGS",
+      "kind": "proto_definition",
+      "symbol": "(T5), (T_term)",
+      "status": "audited",
+      "definition": "Two M=1 pairwise-disjoint P2 single-hole packings: (T5) for even y in (floor(n/2), n] using odd q in (n+y, 2n] with gcd(q, y) = 1 (pure odd rows {q-y, q, q+y} cap (n, H], empty at y = n); and (T_term) for x in [1, floor(n/2)] using all q in (2n-x, 2n] with gcd(q, x) = 1 (phi(x) disjoint rows {q-x, q, q+x} cap (n, H]), paired with the localized coprime forced-double charge on (2n-2x, 2n] cap G.",
+      "invariants": [
+        "Pairwise disjoint high parts (M = 1) for each fixed y or x",
+        "For odd x, q -> unique even label in {q-x, q} bijects to evens in (2n-2x, 2n] preserving gcd(., x)",
+        "For even x, all (T_term) candidates <= 2n are odd (zero B loss)"
+      ],
+      "source": "Sprint 3, joint proof Steps 4-5; checked in its verify.py Check 3."
+    },
+    {
+      "id": "OBJ_SPRINT3_EIGHT_ROWS",
+      "kind": "proto_definition",
+      "symbol": "P(n,x)",
+      "definition": "Number of selected orders of Step 4 for the near-quarter odd omission x.",
+      "invariants": [
+        "Pairwise disjoint high parts for each fixed x",
+        "Every retained high part avoids 8ℤ in (n,2n]",
+        "Every retained first-shift row of strict blockers also occurs at an ordinary denominator between 2n and 3n"
+      ],
+      "status": "audited",
+      "source": "Sprint 3, eight proof"
+    },
+    {
+      "id": "OBJ_SPRINT3_HALF_SWAP",
+      "kind": "proto_definition",
+      "symbol": "L(d,v)",
+      "definition": "For n<v<n+d, 2d<v, v+d∈(H/2,2n), H<2v+d<3n and gcd(d,v)=1, the row using the shifted test at order v−d with inverse −d.",
+      "invariants": [
+        "Low blocker d",
+        "High blockers v,v+d,2v clipped at H",
+        "Same as the non-strict ordinary row at order 2v+d, inverse v"
+      ],
+      "status": "audited",
+      "source": "Sprint 3, half proof"
+    },
+    {
+      "id": "OBJ_SPRINT3_OTHER_HALF_SWAP",
+      "kind": "proto_definition",
+      "symbol": "ρ(x)",
+      "definition": "For odd x, the product over prime p dividing x of (1−2/p). It bounds from below the relative density of v with gcd(x,v(v+y))=1 inside any fixed class modulo eight, allowing both replacements at v.",
+      "invariants": [
+        "Each odd prime removes at most two classes",
+        "In the case 4 divides y, omitting the right-end swaps with v+y+x≤H and v+y+x≡4 mod 8 separates all extra images above 2n"
+      ],
+      "status": "audited",
+      "source": "Sprint 3, other-half proof Steps 5–8"
+    },
+    {
+      "id": "OBJ_SPRINT3_CENTER_REPLACEMENT",
+      "kind": "proto_definition",
+      "symbol": "U(a,d)",
+      "definition": "Union length a+min(a,|d|) for the two intervals of centers h≡2 modulo 4 which can conflict with ordinary trials on a missing even y. The radius x of the center trials is an odd low omission.",
+      "invariants": [
+        "Each odd endpoint v≤2n can conflict with at most one center via v=h±x.",
+        "An even upper hole congruent to 2 modulo 4 also gives one class of trials with no conflicts."
+      ],
+      "status": "audited",
+      "source": "Sprint 3, center replacements, Steps 7–9."
+    },
+    {
+      "id": "OBJ_SPRINT3_CENTER_TRANSLATIONS",
+      "kind": "proto_definition",
+      "symbol": "W",
+      "definition": "For odd m, choose distinct input residues a and output residues a−yₐ by using nearby even omissions of one class modulo four with gcd(a,yₐ,m)=1. W is the sum of λ outside m over assigned inputs divided by m.",
+      "invariants": [
+        "Each assigned terminal order contributes at most one row.",
+        "Within each odd class modulo four the assignment supplies asymptotic density W/4 away from the band boundaries."
+      ],
+      "status": "audited",
+      "source": "Sprint 3 local Hall addendum Step 6."
+    },
+    {
+      "id": "OBJ_SPRINT3_TORUS_MATCHING",
+      "kind": "proto_definition",
+      "symbol": "D(A,B)",
+      "definition": "Deficiency of the two-coordinate bipartite graph with horizontal shifts A off row zero and vertical shifts B off column zero, counting the isolated origin.",
+      "invariants": [
+        "When the horizontal shift is unique, the deficiency of any matching is the number of paths on its missing horizontal arrows.",
+        "Two distinct increments in each direction suffice for a matching of the full nonzero array."
+      ],
+      "status": "audited",
+      "source": "Sprint 3 two-prime addendum Steps 1–5."
+    },
+    {
+      "id": "OBJ_SPRINT3_BLOCKS",
+      "kind": "proto_definition",
+      "symbol": "(i,p,j,s)",
+      "definition": "For e=10⁻⁵ an omitted x with |x/n−i/16|≤e, x≡p mod8, λ(x)≥1−e and ordinary denominator h≡s mod8 coprime to x with j/16+4e<h/n<(j+1)/16−4e. Use the four types and 43 groups in Step 2.",
+      "invariants": [
+        "The non-strict blockers meet [1,n] only at x",
+        "With one x per type all high parts are disjoint and avoid multiples of eight in (n,2n]"
+      ],
+      "status": "audited",
+      "source": "Sprint 3, blocks proof"
+    },
+    {
+      "id": "OBJ_S5_COPRIME_EVENTS",
+      "kind": "proto_definition",
+      "symbol": "U, u_r, t_r",
+      "definition": "On odd r in profinite Haar measure put P_r={s:gcd(s,r)=1}, ρ(r)=m(P_r), Q(r)=E[∫₀^(9/4) f(x,s)dx | s∈P_r]. For a measurable event U on odd prime divisibility bits, take v Haar conditioned on P_r. Define u_r=Pr[r−v∈U], t_r=Pr[r−v∈U, r−2v∈U, 3∤r−2v]. Membership in U ignores the binary coordinate.",
+      "invariants": [
+        "The two output bits at an odd p not dividing r are mutually exclusive and each has probability 1/p. At p dividing r both vanish.",
+        "Both probabilities are smallest at r=1 when U is decreasing in divisibility."
+      ],
+      "status": "audited",
+      "source": "Sprint 5 saturation blueprint Steps 2, 5 and 10."
+    },
+    {
+      "id": "OBJ_S5_FOUR_REFLECTIONS",
+      "kind": "proto_definition",
+      "symbol": "U, Q, x,y,z,j",
+      "definition": "For m=105 or 165 use odd marks U coprime to m. For profinite Haar μ put Q(r)=E[∫₀^(9/4) f(x,s)dx | gcd(s,r)=1]. With omitted odd q near 2n and D=q−2n, use z=x+y, j=x+2y, u=q−2y, v=2z−q with max(D/2,(D+n/4)/4)<u,v<D. Require x≡2 mod 4 and y odd.",
+      "invariants": [
+        "When (x,y)=1 and 5/44≤D/n≤1/4 the sheared inverse time in Step 9 can hit only x,y,z,2z,j through height ⌊9n/4⌋.",
+        "The residue tables assign four primitive directions into separate terms of the signed count at q."
+      ],
+      "status": "audited",
+      "source": "Sprint 5 saturation/next Steps 1 and 8–12."
+    },
+    {
+      "id": "OBJ_S5_RIGHT_PREFIX",
+      "kind": "proto_definition",
+      "symbol": "A(d), P, L",
+      "definition": "A(d)=∫₂^{2+d} E[f(y,s)|s odd]dy. For omitted odd q=2n+D set P={q−v: 0<v≤D, v even} and L={q−v: D<v≤2D, ν₂(v) positive even}.",
+      "invariants": [
+        "Both reflection sets consist of odd integers. Their overlap with selected multiples used to count noncoprime labels is confined to triples of odd h in (n/2,3n/4)."
+      ],
+      "status": "audited",
+      "source": "Sprint 5 saturation/right Steps 1–4."
+    },
+    {
+      "id": "OBJ_SPRINT5_REFLECTION_SIEVE",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "A(p0,k)",
+      "definition": "Odd marks avoiding an odd prime p0, with sum of reciprocal prime divisors above 10^12 at most 10^-6, and k(sT+T^2/2)<=1-s-T for s the largest reciprocal prime divisor and T the sum of the others. Use s=T=0 on units.",
+      "invariants": [
+        "Deleting divisors can only improve all membership tests.",
+        "One, two and three simultaneous reflections r-h, r-2h, r-4h can be counted on coprime slots by deleting the primes of r from a common experiment."
+      ],
+      "source": "Sprint 5, exterior proof Steps 2–6"
+    },
+    {
+      "id": "OBJ_SPRINT5_COPRIME_CONTRACTION",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "K",
+      "definition": "Independent prime coupling of two Haar marks in a primitive residue pair mod 6. At p>=5 the three divisibility patterns 10,01,00 have probabilities 1/p,1/p,1-2/p with independent conditional lifts.",
+      "invariants": [
+        "Primitive almost surely and absolutely continuous against product Haar in the residue classes.",
+        "The conditional expectation operator on centered functions has norm at most 1/4."
+      ],
+      "source": "Sprint 5, middle proof"
+    },
+    {
+      "id": "OBJ_S5_CONDITIONED_ODD_SUM",
+      "kind": "proto_definition",
+      "symbol": "K_P",
+      "definition": "Draw independent uniform odd labels u,v from fixed positive-length intervals in units of n. Condition on (u+v)/2 being coprime to the product of odd primes through fixed P≥3. K_P is the limiting transition from the residues of u to the residues of v modulo that product.",
+      "invariants": [
+        "Each marginal is uniform. At a prime p the forbidden transition is v=−u modulo p.",
+        "On centered functions with the uniform L² norm the tensor product transition has norm at most 1/2."
+      ],
+      "status": "audited",
+      "source": "Sprint 5 homogeneous Steps 12–13, from Astra E4."
+    },
+    {
+      "id": "OBJ_S5_UPPER_EVEN_MARKS",
+      "kind": "proto_definition",
+      "symbol": "P_i",
+      "definition": "For bin i on the 24-bin-per-unit mesh through 3/2, take the essential supremum of the odd-part totient ratio on omitted even labels through 1 or on unpaired even orders from 1 to 3/2, in the joint weak limit. Use zero on empty bins.",
+      "invariants": [
+        "The same selected odd profile serves all bins and all local tests.",
+        "One limiting location per bin suffices, with shared endpoint integrals."
+      ],
+      "status": "audited",
+      "source": "Sprint 5 upper Steps 5, 10."
+    },
+    {
+      "id": "OBJ_S5_PARITY_ENDPOINT",
+      "kind": "proto_definition",
+      "symbol": "R",
+      "definition": "Remove from speeds outside the doubled grid each double of a missing even order above n. The remaining set is R.",
+      "invariants": [
+        "Its size is controlled by lower even omissions and unpaired upper omissions.",
+        "An outside image in class two modulo four belongs to R. An image divisible by eight outside R comes from a missing multiple of four."
+      ],
+      "status": "audited",
+      "source": "Sprint 5 upper/endpoint Steps 4–6."
+    },
+    {
+      "id": "OBJ_SPRINT5_EVEN_JUMPS",
+      "kind": "proto_definition",
+      "symbol": "h ↝ z",
+      "definition": "For odd k not divisible by 3, let h<z be in the same even class modulo 4. Allow a jump when gcd(h,z−k)=gcd(h/2,z/2−k)=gcd(h+k,z−k)=1.",
+      "invariants": [
+        "For concatenation h ↝ y ↝ z, at most four residues are forbidden at any odd prime. At 3 a residue survives when h/k precedes or equals z/k in the ordering (1,2,0) modulo 3.",
+        "For k approaching 2n from the left and a short interior interval the two-step comparison orders the six even classes modulo 12 under the contact hypotheses."
+      ],
+      "status": "audited",
+      "source": "Sprint 5, dyadic Steps 4–7."
+    },
+    {
+      "id": "OBJ_SPRINT5_DIFFERENCE_COUPLING",
+      "kind": "proto_definition",
+      "symbol": "J(P), K(P), r(W)",
+      "definition": "Odd h in (9n/8,3n/2) divisible by no odd prime through P form J(P). Those in that interval with product over odd prime divisors of 1-1/p exceeding 1-1/P form K(P). For W nonempty set r(W)=|V intersect W|/|W|, and use 0 when empty. Couple d,v of opposite parities by taking their residues modulo the odd primorial through P uniformly conditional on v-d (or v+d) being a unit.",
+      "invariants": [
+        "The marginals are uniform and the operator norm on centered functions is at most 1/2."
+      ],
+      "status": "audited",
+      "source": "Sprint 5 differences proof Steps 1 and 6."
+    },
+    {
+      "id": "OBJ_SPRINT5_DIFFERENCE_FILTERS",
+      "kind": "proto_definition",
+      "symbol": "J_W(P), K_W(P)",
+      "definition": "For every prime p<=P take a positive power m_p of p. At odd p allow any subset W_p of units of size >=2m_p/3. At 2 allow any subset W_2 of odd residues of size >=m_2/3. J_W(P) consists of h in (9n/8,3n/2) with h mod m_p in W_p for all p<=P. K_W(P) additionally requires the product over odd prime divisors of h of 1-1/p to exceed 1-1/P.",
+      "invariants": [
+        "The centered transition norms for the conditioned difference and sum are at most 1/2."
+      ],
+      "status": "audited",
+      "source": "Sprint 5 differences/filters proof Steps 1-3."
+    },
+    {
+      "id": "OBJ_SPRINT5_LIFT_PRICES",
+      "kind": "proto_definition",
+      "symbol": "R(t)",
+      "definition": "At height floor(9n/4), for a multiple h of four with n<h<2n, set t=h/n and R(t)=max(t/4,1-t/2). Compare requirements at order h and at inverses of h/2 in odd orders.",
+      "invariants": [
+        "R has density 6 on (1/3,1/2) under uniform t in (1,2).",
+        "The predecessor price factor min(t/4,1/2-t/8) is (1-R(t))/2."
+      ],
+      "status": "audited",
+      "source": "Sprint 5, reflection proof Steps 4-5"
+    },
+    {
+      "id": "OBJ_SPRINT5_FOLDED_PIVOT",
+      "kind": "proto_definition",
+      "symbol": "y*(V,n)",
+      "definition": "For integral n>=3, V a set of integers in [1,floor(9n/4)], G=2[1,n], D={1<=j<=n : 2j absent from V}, m=|D|, R=D minus {n} nonempty and W=V minus G, choose any maximizer y of phi(y)/y on R. If 16y<=15n use increasing n+y<q<127n/64 coprime to 2y, b the inverse of 2y modulo q. If 16y>15n use q=2y and increasing 1<=z<y coprime to q, b the inverse of z modulo q. All numerators are reduced in [1,q-1].",
+      "invariants": [
+        "Every candidate avoids all retained grid speeds at closed hit threshold 1/n.",
+        "For fixed y each outsider blocks at most three eligible q in the lower branch. In the upper branch an even outsider blocks none, and an odd outsider blocks at most one sign representative z.",
+        "If |V|<=n-1 and 2^22 m<=n, a strict witness with n<q<=2n-2 occurs within the first 3|W|+1 eligible candidates in the lower branch or |W|+1 in the upper branch."
+      ],
+      "status": "audited",
+      "source": "Sprint 5 pivot proof Steps 1-7."
+    },
+    {
+      "id": "OBJ_S5_FUSION_CONTACT",
+      "kind": "proto_definition",
+      "symbol": "C(k), M(k)",
+      "definition": "At odd k, 0<e=3/2-k/n<1/16, take odd x coprime to k with 1/2+e<x/n<3/4-2e and set y=k-x. Count C(k) of such x with x,2x,y,k+x absent but 2y,k selected. Over all such x before membership restrictions, M(k) counts misses of the inverse of x at k together with the inverse of x at 2k (ordinary) or the third shift at x with numerator b satisfying 2by=-1 mod x (indexed).",
+      "invariants": [
+        "The two possible payments 2y and k+x lie on opposite sides of 2n.",
+        "For fixed k each map is injective in x."
+      ],
+      "status": "audited",
+      "source": "Sprint 5, fusion, Steps 2 and 8."
+    },
+    {
+      "id": "OBJ_S5_FUSION_BANDS",
+      "kind": "proto_definition",
+      "symbol": "L(t), D(z)",
+      "definition": "For 0<t<1/2 take L(t)=max(1/3,t,min(2t,1-2t)). D(z) is the probability that the product of (1-1/p) over independently included odd primes, each included with probability 1/p, is at most z.",
+      "invariants": [
+        "L(t) is at least 1/3.",
+        "D(z) is at most twice z squared for nonnegative z."
+      ],
+      "status": "audited",
+      "source": "Sprint 5, fusion bands, Steps 2 and 5-9."
+    },
+    {
+      "id": "OBJ_S5_STRIP_PRICE",
+      "kind": "proto_definition",
+      "symbol": "E_q",
+      "definition": "For q∈D, d=n−q take uniform U≡1 mod q modulo gq. Let Z=max({gq/v:v∈V,gq divides vU}∪{0}). E_q=(2n/q)Σ_{d≤F<n,(q,F)=1} E[(d/F−Z)_+].",
+      "invariants": [
+        "E_q≥0.",
+        "The law of Z is identical above each unit class modulo q.",
+        "At pure deletion, the part of n²p from a unique primitive denominator q is E_q."
+      ],
+      "status": "audited",
+      "source": "Sprint 5, strips."
+    },
+    {
+      "id": "OBJ_S5_SWITCH_CLAUSE",
+      "kind": "proto_definition",
+      "symbol": "A(t),B(t)",
+      "definition": "A is the set of original blockers and B the set of switch indices with blocking replacements.",
+      "invariants": [
+        "Away from boundary contacts, when no unswitchable speed blocks and A and B are disjoint, the integrand is ∏_{j∈A}X_j ∏_{j∈B}(1−X_j).",
+        "At a contributing open cell with upper-half switches only, 1≤|A|≤2."
+      ],
+      "status": "audited",
+      "source": "Sprint 5, switches."
+    },
+    {
+      "id": "OBJ_S5_BOUNDARY_WINDOWS",
+      "kind": "proto_definition",
+      "symbol": "N(I), D(I)",
+      "definition": "Labels n+L I and 2n+L I with offsets I and diverging 1≤L≤n.",
+      "invariants": [
+        "Each coprimality relation among the summands in the five listed splits is detected by primes at most L."
+      ],
+      "status": "audited",
+      "source": "Sprint 5, traces."
     }
   ],
   "counterexamples": [
@@ -11562,6 +11963,42 @@
       "properties": [
         "The signed differences in strict length are 34523/33131280 and -89/257040 respectively.",
         "The latter difference is 1/5040-1/1836 from the windows at 40 and 34. Both experiments lie outside the size hypothesis for the cut formula."
+      ]
+    },
+    {
+      "id": "EX_S3_N17_AB_GAIN",
+      "kind": "finite_set",
+      "definition": "At n = 17 (H = 38), double-free S = {1, 4, 5, 6, 7, 16} (A = {1, 4, 5, 6, 7}, B_e = {16}, B_o = empty, G = {24, 32} with 32 = 2*16 forced). Adding AB rows to 1A+1B raises tau*_res strictly from 59/8 to 15/2 (paid) and from 75/11 to 7 (free_G), with unique positive AB dual row P2(q=23, x=7, y=16) (high {23, 30} vs S1(16, 7) high {23, 30, 37}; v = 23 in Sigma_7).",
+      "properties": [
+        "refutes blanket AB redundancy",
+        "strip exceptional pair (x, y) = (7, 16) at n = 17",
+        "exact primal/dual certs in joint-revised/extra_certs.json"
+      ]
+    },
+    {
+      "id": "EX_S3_F2_120_LP",
+      "kind": "finite_family",
+      "definition": "F2_35sm_G2: A_1 = odd multiples of 3 or 5 in [1, floor(n/2)], B_e = G/2, A_0 = B_o = empty. At n = 60, ALL tau*_res = 103/4 < 28 = (1 - 1/15)(n/2); at n = 120, ALL tau*_res = 53 < 56 = (1 - 1/15)(n/2) (both paid and free_G, and matched by 1A+1B, A+T5, and A+S1B). Asymptotically, the universal half-weight bound gives paid cost <= (n - |B_e|)/2 = (11/24 + o(1))n < 7n/15.",
+      "properties": [
+        "kills CONJ_S3_PRIME_HALF_LP_FLOOR finitely and asymptotically",
+        "exact primal/dual certs in joint-revised/extra_certs.json and lp_certs.json"
+      ]
+    },
+    {
+      "id": "EX_S3_A1_MOD15_FAMILY",
+      "kind": "family",
+      "definition": "B = A_0 = empty and A_1 = odd multiples of 15 in [1, floor(n/2)] (|A| = n/60 + O(1)). Setting weight 1/2 on every w in (n, 2n] coprime to 15 hits every residual P2 and S1 row, giving paid cost <= 4n/15 + O(1) < n/3 < 7n/15 (at n=60: <= 16; at n=120: 128 rows, paid <= 32, free_G <= 29).",
+      "properties": [
+        "kills CONJ_S3_PRIME_HALF_LP_FLOOR subset-direction heuristic",
+        "exact Fraction check in joint-revised/verify.py Check 6"
+      ]
+    },
+    {
+      "id": "EX_S3_STEP2_CANDIDATE_AND_CAP",
+      "kind": "finite_family",
+      "definition": "Three exact finite U0 P,S1,S3 covers refuting unguarded Step 1/2 wording: (a) n=6, V=[1,13]\\{4,7} has P2(11,4) high {7,11} with 7 unselected (refutes high subseteq E_1); (b) n=8, V=[1,18]\\{3,7,8} has P2(11,3) high {11,14} with 14 = 2*7 forced by B_o (refutes selected in E_1 x E_{0,2} without B_o = empty); (c) n=6, V=[1,13]\\{1} has |E| = 7 > 1 = C(6) - 1 (refutes dropping |V| <= n - 1).",
+      "properties": [
+        "exact U0 and P,S1,S3 cover checks in joint-revised/verify.py Checks 1-2"
       ]
     }
   ]

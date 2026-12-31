@@ -1,0 +1,39 @@
+EX_F_KILL, G2, 239/240, two-sided examples and near-unit charges 97 25 7376 83
+control n size within-height ordinary P S1 S3 p-positive
+EX_CONSEC_12 12 12 1 0 0 0 0 0
+EX_DOUBLES_12 12 12 1 0 0 0 0 0
+EX_TRIPLES_PLUS1_12 12 12 0 0 0 2 3 0
+EX_TWOGRID_ZERO 4 4 1 0 2 0 0 0
+EX_N12_CAP 12 12 1 0 4 4 0 0
+EX_N32_OUTLIER 32 32 1 4 18 16 1 1
+EX_V6PP_12 12 12 0 24 0 0 5 1
+EX_ODDS_2N_12 12 12 1 25 17 4 3 1
+EX_COPRIME_POWERS_12 12 12 0 12 12 4 0 1
+EX_SQRT_GRIDS_4x4 16 16 0 106 54 18 14 1
+EX_COPRIME_1347 5 4 1 0 4 4 0 0
+n22 22 22 1 4 0 0 0 1
+sprint4 74 73 1 0 36 36 0 0
+3m 3 2 1 0 0 0 1 1
+3m 6 5 1 2 0 0 1 1
+3m 9 8 1 4 0 0 3 1
+3m 12 11 1 4 0 0 3 1
+height-boundary 9 8 0 0 0 4 6 0
+height-boundary 16 15 0 0 8 12 5 0
+height-boundary 23 22 0 0 22 31 15 0
+height-boundary 30 29 0 0 0 4 8 0
+finite rows with all boundary contacts, s 1 28822
+upper lower S3 YX A B QX sum 17106 7155 3630 495 66 66 276 28
+finite rows with all boundary contacts, s 1/2 585
+upper lower S3 YX A B QX sum 26 332 172 22 9 9 11 4
+finite rows with all boundary contacts, s 1/4 600
+upper lower S3 YX A B QX sum 26 338 172 19 13 13 13 6
+finite rows with all boundary contacts, s 1/8 586
+upper lower S3 YX A B QX sum 26 332 172 23 9 9 11 4
+endpoint checked for 32 words and 15 odd classes mod 30
+conditioned sum transition rows through prime 251 6079
+inverse square moment < 1783/1000, small-parameter bounds passed
+F(.600) upper, 1-F(.870) lower in millionths 122092 443231
+697 d cells, minimum lower bound for 1-F(1-d)-d in millionths 130225 at j 3
+58000 closed cells excluded, size overlap 251 53 29 23 22185 31745 1242 1905 755 168
+minimum coupling gap floored in billionths 2255763 at j k high overlap P 450 64 3 52 23
+Homogeneous parity replay passed.

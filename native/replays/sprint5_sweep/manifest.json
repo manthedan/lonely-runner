@@ -1,0 +1,18 @@
+{
+  "wave_id": "sprint5_sweep",
+  "base_commit": "fd415a457ea57c60f2c91c7027577ad0768629b2",
+  "claim_ids": [
+    "THM_S5_DELETION_SWEEP"
+  ],
+  "files": {
+    "blueprint.md": "2b5b8f5a39b38b7bcfd3494cce298b24f66dd15a12598d5ab0c420748e4aaa6c",
+    "verify.py": "0112e831cbcd91506c325880a3e0194723ef2afd4f2df4c9a6bf670377c9d02f",
+    "reproduce.sh": "7673d686aaea27eb4f93881e4cf4540de6e8b72458e64fce603b1696093287a1",
+    "results.txt": "a9535442a0f78d400d3b119c346d46848b1738385eb94b8074630e01f172f501",
+    "delta_claims.jsonl": "c890eb24eeacf488209f0f8eda51e9331d95fedc125b0b34f510e4f853d79160",
+    "delta_objects.yaml": "89049671153e3cf97902b173a71f3a0127dc61663ff6343e24e7fe4aa1df8d69",
+    "review.md": "507dabbb8d65edb7d217e5291d827c91053500c1c2c757bace26a65a6ff0d940",
+    "sweep.py": "61610e36a81d646bb512507b6448ac8cebcaefb9df98e5e638fef7df5b7bbee9",
+    "manifest.sha256": "a8fabf1d1e5a30425f70529ef311aefd4e3f91a7f953965a78dccabcc9fada9e"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S5_FUSION_BANDS",
+      "kind": "proto_definition",
+      "symbol": "L(t), D(z)",
+      "definition": "For 0<t<1/2 take L(t)=max(1/3,t,min(2t,1-2t)). D(z) is the probability that the product of (1-1/p) over independently included odd primes, each included with probability 1/p, is at most z.",
+      "invariants": [
+        "L(t) is at least 1/3.",
+        "D(z) is at most twice z squared for nonnegative z."
+      ],
+      "status": "audited",
+      "source": "Sprint 5, fusion bands, Steps 2 and 5-9."
+    }
+  ],
+  "counterexamples": []
+}

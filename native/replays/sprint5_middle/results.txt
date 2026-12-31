@@ -1,0 +1,14 @@
+PASS oracle canonical, 1347, G2, F_KILL, 239/240 and near-unit costs (13,13), (8,9)
+n22 22 22 P1 P2 S1 S3 ordinary 0 0 0 0 4 p 50254498428867869/4363733940950584200
+3m 3 2 P1 P2 S1 S3 ordinary 0 0 0 1 0 p 1/9
+3m 6 5 P1 P2 S1 S3 ordinary 0 0 0 1 2 p 2/55
+3m 9 8 P1 P2 S1 S3 ordinary 0 0 0 3 4 p 257/6120
+3m 12 11 P1 P2 S1 S3 ordinary 0 0 0 3 4 p 304879/10383120
+grid 12 12 P1 P2 S1 S3 ordinary 0 0 0 0 0 p 0
+grid 12 12 P1 P2 S1 S3 ordinary 0 0 0 0 0 p 0
+grid 22 22 P1 P2 S1 S3 ordinary 0 0 0 0 0 p 0
+grid 22 22 P1 P2 S1 S3 ordinary 0 0 0 0 0 p 0
+tight 74 73 P1 P2 S1 S3 ordinary 36 0 36 0 0 p 0
+PASS primitive residue orientations and both secants
+PASS height 9/4 bins 8 variables 40 leaves 8 max bound 195533539/100000000 threshold 2 loss 1/72
+PASS height 7/3 bins 12 variables 60 leaves 18 max bound 22704719/12500000 threshold 2 loss 11/648

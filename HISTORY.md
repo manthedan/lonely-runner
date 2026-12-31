@@ -6,6 +6,26 @@ For the current card of any claim named here, run `python3 native/query_graph.py
 
 Add a new entry directly below this line and leave the older ones as they are.
 
+## External Sprint 5 (26 December 2026, merged on 31 December)
+
+**External Sprint 5** adds 34 AI-audited theorems in 23 packages. It ran before Sprints 6–8 but was merged after them, so one of its theorems is already contained in a Sprint 6 theorem and is marked superseded. An independent AI check compared every proof with its card before the import. The `review.md` in each replay folder says what was checked and corrected. Below, $`n`$ counts all runners, and unless stated otherwise the lists have at most $`n+o(n)`$ speeds through $`\lfloor9n/4\rfloor`$ and either vanishing strict length or few missed tests.
+
+- **Rates instead of structure.** For every fixed height $`C<3`$, [constant rates within each parity](native/blueprints/sprint5_homogeneous.md) force one of the two grids. If the rates only have limits at $`1`$ and $`2`$, these limits satisfy [an inequality](native/blueprints/sprint5_traces.md) with equality for the two grids alone.
+- **One missing ingredient suffices for the doubled grid.** This holds with few odd labels in $`(n/2,n]`$ ([proof](native/blueprints/sprint5_upper.md)), with few odd speeds in all up to height $`3n`$ ([proof](native/blueprints/sprint5_upper_endpoint.md)), and with few evens missing together with their doubles and few upper odds whose double is missing ([proof](native/blueprints/sprint5_reflection_odd.md)). The ordinary grid follows from few missing upper evens, few selected multiples of four in $`(n,2n]`$ and few speeds above $`2n`$ ([proof](native/blueprints/sprint5_fusion_bands.md)).
+- **What a failure at $`9/4`$ must look like.** Somewhere in [a finite list of places](native/blueprints/sprint5_dyadic_uniform.md) many missing labels share a small prime factor and almost none is free of them. The list has [many odd speeds with few small prime factors](native/blueprints/sprint5_differences.md), [three middle classes modulo 6](native/blueprints/sprint5_middle.md) (also at $`7/3`$), [two prime deficits](native/blueprints/sprint5_exterior.md) and [a biased divisor for more than half of the odds](native/blueprints/sprint5_saturation.md). The prime sets $`\{3,5,7\}`$ and $`\{3,5,11\}`$ are [excluded under local detection](native/blueprints/sprint5_saturation_next.md).
+- **Deletions and insertions in a progression.** At any height there are [an exact formula for deletions and sharp orders for insertions](native/blueprints/sprint5_strips.md) and an $`O(n\log n)`$ [algorithm](native/blueprints/sprint5_sweep.md) for deletions. Through $`9n/4`$, [a linear-time search](native/blueprints/sprint5_pivot.md) finds a strictly safe time near $`2[1,n]`$.
+
+The checks also settled part of four open questions, whose texts now say what is left: `OPEN_W80E_S15_AND_MIXED`, `OPEN_W33B_BELOW_288`, `OPEN_W30B_BELOW_HALF_AFTER_THIRD` and `OPEN_W79E_UNIT_TILING_C94`.
+
+## External Sprint 3 (26 December 2026, merged on 31 December)
+
+**External Sprint 3** adds 30 AI-audited theorems, one falsified claim and one question in 13 packages, checked in the same way. Sprint 4 had already answered the question (`OPEN_S3_LINEAR_EXCESS_FREE_G`), and four theorems are contained in later ones and marked superseded. Lists are as above. A hole is a label of $`[1,n]`$ that $`V`$ omits.
+
+- **How many holes fit.** With few odd holes above $`n/2`$ and few holes $`q`$ whose double is missing too, [saturation](native/blueprints/sprint3_saturation.md) keeps their number below $`(5/12-c)n`$ through height $`3n`$. Under further conditions, [ordinary denominators alone](native/blueprints/sprint3_blocks.md) keep the lower holes and the upper holes $`\equiv2\pmod 4`$ together below $`(1/3-c)n`$.
+- **Doubles must be present.** [Removing residue classes](native/blueprints/sprint3_stripes.md), [exact incidence](native/blueprints/sprint3_incidence.md) and [nearby omissions](native/blueprints/sprint3_spacing.md) force many doubles of upper holes to be selected when there are many lower holes. Replacing such doubles by their halves opens strictly safe time in proportion to their number.
+- **Single holes that force safe time.** Given few holes of certain other kinds, they lie near $`n/4`$ ([proof](native/blueprints/sprint3_eight.md)), at $`n/2`$ ([proof](native/blueprints/sprint3_other_half.md)) and near $`2n/3`$ ([proof](native/blueprints/sprint3_centers.md)), with [local](native/blueprints/sprint3_centers_residues.md) and [two-prime](native/blueprints/sprint3_centers_torus.md) matching laws.
+- **A refuted shortcut.** The proposed prime floor for the linear program fails (`FALSE_S3_PRIME_HALF_LP_FLOOR`, [joint rows](native/blueprints/sprint3_joint.md)). A [residue graph](native/blueprints/sprint3_permutation.md) gives the obstruction at equality.
+
 ## Replication sprint, 31 December 2026
 
 [One replacement can cover two omissions](native/blueprints/replication.md). Among arbitrary new integer speeds, doubling gives the sharp leading minimum of strict safe length for consecutive terminal omissions. For omissions at $`N-2i`$ on an even grid, tripling a specified subset saves about 11.4% over doubling those same omissions. [The exact 42-runner example](native/replays/replication/Example.md) shows the sign reversal.

@@ -1,0 +1,4 @@
+complete small subset checks 2044
+direct formula checks 150
+dense and empty controls through 4096, five invalid inputs and 5001-digit ratio
+PASS

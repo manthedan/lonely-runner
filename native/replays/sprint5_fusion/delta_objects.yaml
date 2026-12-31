@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_S5_FUSION_CONTACT",
+      "kind": "proto_definition",
+      "symbol": "C(k), M(k)",
+      "definition": "At odd k, 0<e=3/2-k/n<1/16, take odd x coprime to k with 1/2+e<x/n<3/4-2e and set y=k-x. Count C(k) of such x with x,2x,y,k+x absent but 2y,k selected. Over all such x before membership restrictions, M(k) counts misses of the inverse of x at k together with the inverse of x at 2k (ordinary) or the third shift at x with numerator b satisfying 2by=-1 mod x (indexed).",
+      "invariants": [
+        "The two possible payments 2y and k+x lie on opposite sides of 2n.",
+        "For fixed k each map is injective in x."
+      ],
+      "status": "audited",
+      "source": "Sprint 5, fusion, Steps 2 and 8."
+    }
+  ],
+  "counterexamples": []
+}

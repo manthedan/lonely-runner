@@ -1,0 +1,174 @@
+# Independent Analytic Audit Report · `chair/council04/blueprint.md` (Steps 3–5 and Step 8 Signed Pair Estimate)
+
+1 January 2027 UTC · Wave 9 Analytic Review (`w09/lifts`, assignment `c4-assignments.md` §1 item 3) · Frozen base `b61f4777bf0c89eb70daacf93a7212f21e38d2ba` · Target: [`chair/council04/blueprint.md`](../../chair/council04/blueprint.md) (SHA-256 `5513ebfa21219b95070e259fbe77f296ccf86a82593a3c093382ec21f395ca75`). AI review only. No live graph edits, no claim promotion, no external literature dependency.
+
+## Executive Verdict
+
+- **Overall verdict on assigned analytic core (Steps 3–5 and Step 8 signed pair estimate):** **PASS WITH MINOR TIGHTENINGS** (no mathematical error or counterexample found; all core inequalities, lift counts, parity cases, adversarial concentration bounds, and uniformity in arbitrary dilation $g \ge 1$ and arbitrary extra heights hold as claimed; see [`postfix.diff`](postfix.diff) for surgical quantifier and exposition tightenings).
+- **Per-step verdicts:**
+  - **Step 3 (Cost of arbitrary extra speeds):** **PASS.** Every retained-grid inequality (including boundary equalities and $m=1, n$), nonzero-hit measure bound ($6gmC/n$ and $2gm/n$ at $x=0$), and $e=0$ single-prime restriction $P$ (composite denominators, primes shared with $m$, integral extras $kx < 1$, parity rule) is exact and uniform in $g$ and heights.
+  - **Step 4 (Uniform lift counts and two-stage discarding):** **PASS** (minor implicit step: $1 - 2/p \ge e^{-4/p}$ for $p \ge 3$, and explicit uniform $g \ge 1$ integrality note in [`postfix.diff`](postfix.diff)). Exact CRT counts hold for all four parities of $(g, m)$, arbitrary prime powers, primes shared with $m$, and arbitrarily huge dilations $g$ with zero $\tau(g)$ dependence. Worst-case adversarial concentration of discarded lifts onto a single target $H$ (even with $u_1 = u_2$) cannot kill the lift count.
+  - **Step 5 (Sums of inverse residues):** **PASS WITH MINOR TIGHTENING.** The fourth-moment bound, orbit lower bound, Fourier completion, and Parseval discrepancy are sound. Four quantifier/exposition points are tightened in [`postfix.diff`](postfix.diff): (i) explicitly cite the standing bound $m \le n$ from Step 3 (which is essential to make base losses $O(m n^{-\epsilon/2}) = o(\alpha^2 m/\tau(m)^2)$ uniformly across all $1 \le m \le n$); (ii) separate the $m$-only Kloosterman threshold $M_0(c)$ from $N_0(\epsilon, c)$ to eliminate any gap across bounded, oscillating, and arbitrarily slowly growing $m$ (and note that any fixed $0 < \delta < 1/2$ works independently of $\epsilon$, while $N_0$ depends on $\epsilon, c$); (iii) state the symmetry $K_m(v, u) = K_m(u, v)$ (equivalently $z = F \in U_m$) putting the interval frequency $u$ into the $(u, m)^{1/4}$ factor uniformly at $v = 0$; (iv) specify the half-open least-absolute system $-m/2 < u \le m/2$ so $u = m/2$ is not double-counted when $m$ is even.
+  - **Step 8 signed pair estimate:** **PASS** (explicit complement count $< 11n/100 < b/9 < b/5$ for all $n \ge 101$ and explicit error constant $4 \cdot 3^{\omega(b)}$ recorded in [`postfix.diff`](postfix.diff)). Holds for every admissible target $h \in 2(\mathbb Z/b\mathbb Z)$, including arbitrarily large $\gcd(h, b)$ (e.g. $h = 0$ or $h = b/2$), both parities of $(g, b)$, and worst-case adversarial base-residue deletions.
+- **Unchecked parts (outside scope of §1 item 3):** Steps 1–2 (closed-system setup, difference rigidity, and interval offset overlap), Steps 6–7 (global selection of $b$, maximal-multiple pairing, low-omission rows), Step 8 paragraph 1 ($c_b = 0$ via extended strip), Step 9 (final contradiction assembly), and the conditional combination with `chair/window05/blueprint.md` Step 9 (covered by separate reviewers in `c4-assignments.md` §1 items 2 and 5).
+
+---
+
+## 1. Conventions, Quantifiers, and Dependency Inventory
+
+- **Conventions:** $n$ counts the stationary observer; $V$ is a set of $n-1$ distinct positive integer speeds; $g \ge 1$ is an arbitrary positive integer dilation; $E = V \setminus g[1, n-1]$ has $|E| \le n^{1-\epsilon}$ for fixed $0 < \epsilon < 1$. The domain $K = \{t \in [0, 1] : \|wt\| \ge 1/n\ \forall w \in V \setminus \{v\}\}$ is **closed** (equality and isolated points count), so a hit is the **strict** inequality $\|wt\| < 1/n$. Coordinates are $t_m(U, x) = (U + x/n)/(gm) \pmod 1$ with $1 \le m \le n$ and $U \bmod gm$.
+- **Exact source and dependency check:**
+  - `base/archive/legacy/bounded-height/replacement.md` (§§1–3; audited card `THM_NEAR_DILATES`): Step 3 adapts §2's nonzero-hit bound $6gmC/n$ (replacing closed hits $\le m$ with strict hits $< m$, which removes boundary off-by-two issues at $x = 0$) and replaces §3's positive-association / $H(q)$ sieve with the strictly simpler single-prime exclusion $P$ ($|P| \le n+1$), which handles two-lift sums directly. Every step is rederived inline.
+  - `base/native/blueprints/THM_QUADRATIC_ISOLATION.md`: Background inspiration for inverse charts only; not depended on.
+  - `w01/glue/blueprint.md` (Steps 5–7), `w07/sparse/blueprint.md` (Step 8(b)), `w08/resonance/blueprint.md` (Step 13), and `w08/sparseref/audit_report.md` (§8(b)): Step 5 adapts the fourth-moment Kloosterman bound and Parseval discrepancy. Unlike `w01/glue` and `w07/sparse` (which use exact orbit size $\varphi(m/\gcd(u, v, m))$), Step 5 uses the coarser lower bound $\varphi(m/\gcd(u, m))$, which is valid and identical at $v = 0$. The `w08/sparseref` catch on reducing $I_F$ modulo $m$ and indexing $-m/2 < u \le m/2$ for even $m$ is incorporated in our [`postfix.diff`](postfix.diff).
+  - `base/native/blueprints/sprint9_six_term.md` (`OBJ_S9_SIX_TERM_SYSTEM`, `THM_S9_SIX_TERM_ROUNDING`, `FALSE_S9_SIX_TERM_CONVERSE`): Provides the six-term definition and rounding implication (Step 1); Steps 3–5 and Step 8 do not invoke any external theorem.
+  - **External facts:** None used in Steps 3–5 or Step 8. All prime-reciprocal, divisor, and totient bounds are proved elementarily inline (no PNT, no Mertens' theorem, no Kloosterman Weil bound). Thus `depends_on: []` in `delta_claims.jsonl` is accurate for the analytic core audited here.
+
+---
+
+## 2. Independent Reconstruction and Step-by-Step Audit
+
+### Step 3 — Cost of arbitrary extra speeds · **Verdict: PASS**
+
+1. **Retained grid clearance ($m < n$ and $m = n$):**
+   - For $1 \le m < n$, set $d = n - m \in [1, n-1]$. As $F$ ranges over $[d, n-1]$ (length $m$), the residues $F \bmod m$ are distinct; for $(F, m) = 1$, $U \equiv -F^{-1} \pmod m$ gives distinct units modulo $m$ (unique class $0 \bmod 1$ at $m = 1$).
+   - Let $1 \le w < n$ with $m \nmid w$ (vacuous at $m = 1$), and $0 < x < 1$, $xF \le d$. Write $wU \equiv r \pmod m$ with $1 \le r \le m-1$. Since $0 < wx/n < (n-1)/n < 1$, we have $gw \cdot t_m(U, x) \equiv (r + wx/n)/m \pmod 1 \in (r/m, (r+1)/m) \subset (0, 1)$. Its distance to $0$ exceeds $1/m > 1/n$. Its distance to $1$ is $(m - r - wx/n)/m$: if $r \le m-2$, this exceeds $(2 - 1)/m = 1/m > 1/n$; if $r = m-1$, then $wU \equiv -1 \equiv FU \pmod m$ gives $w \equiv F \pmod m$, and $w < n = d + m \le F + m$ forces $w \le F$, so $1 - wx/n \ge 1 - Fx/n \ge 1 - d/n = m/n$, yielding distance $\ge 1/n$ (including equality).
+   - For retained multiples $w = jm \in [1, n-1]$ with $j \ge 2$ (possible only when $2m \le n-1$, hence $m < n/2$; requiring $x \ge 1/2$ for $m \le n/2$ is slightly conservative at $m = n/2$ and valid): $gw \cdot t_m(U, x) \equiv jx/n \pmod 1$, and $x \in [1/2, 1)$ gives $1 \le jx < n-1$, so $\|jx/n\| \ge 1/n$ (equality at $j=2, x=1/2$, including $m=1$).
+   - At $m = n$, $x = 0$, $(U, n) = 1$: every $1 \le w < n$ has $n \nmid wU$, so $\|gw \cdot U/(gn)\| = \|wU/n\| \ge 1/n$.
+   - Note $t_m(U, x) \in (0, 1)$ whenever $0 \le U < gm$: for $m < n$ because $0 < x < 1$ (even at $m = 1, U = 0$); for $m = n \ge 2$ because $(U, n) = 1 \implies U \ge 1$.
+2. **Nonzero hits ($e \ne 0$) for arbitrary $w \in E$:**
+   - Write $w/g = a/b$ in lowest terms, so $a, b \ge 1$, $(a, b) = 1$, and $b \mid g$ (since $w \in \mathbb Z$). A hit $\|w t_m(U, x)\| < 1/n$ gives $k \in \mathbb Z$ with $|(aU + ax/n)/(bm) - k| < 1/n$. Putting $e = bmk - aU$ yields (2): $aU \equiv -e \pmod{bm}$ and $|(a/b)x - ne/b| < m$.
+   - Necessarily $h = (a, bm) = (a, m)$ divides $e$. Each qualifying $e$ gives $h$ solutions $U \bmod bm$, hence exactly $h \cdot (gm)/(bm) = hg/b$ lifts $U \bmod gm$ (exact since $b \mid g$).
+   - On $0 \le x \le C$, a hit requires $-bm/n < e < b(m + (a/b)C)/n$. Setting $L = bm/(nh)$ and $R = b(m + (a/b)C)/(nh) \ge L > 0$, the number of nonzero multiples $e = hj$ in $(-hL, hR)$ is $(\lceil L \rceil - 1) + (\lceil R \rceil - 1) < L + R \le 2R = 2b(m + (a/b)C)/(nh)$ for **all** $C \ge 0$ (strictly $< 2bm/(nh)$ at $C = 0$ because the hit inequality is strict!).
+   - For $C > 0$, each $(e, U)$ blocks $x$-length $\le \min(C, 2m/(a/b))$, and $(m + w'C)\min(C, 2m/w') \le 3mC$ for all $w' = a/b > 0, C > 0$ (split at $w'C = 2m$). Total $e \ne 0$ hit length summed over all $U \bmod gm$ is $\le \frac{2g}{n} \cdot 3mC = 6gmC/n$, completely independent of $a, b, w$ and valid even at tiny scales $C = \Theta(d/n) = \Theta(1/n)$.
+   - At $x = 0$, total $e \ne 0$ hits over $U \bmod gm$ is strictly $< (2bm/(nh))(hg/b) = 2gm/n$.
+3. **Zero hits ($e = 0$), composite denominators, overlapping primes, and parity:**
+   - At $e = 0$, (2) reads $bm \mid aU$ and $(a/b)x < m$. Since $(U, m) = 1$, $m \mid a$; since $(a, b) = 1$, $b \mid U$.
+   - **Overlapping prime with $m$:** If any prime $p \mid \gcd(b, m)$, then $(a, b) = 1 \implies p \nmid a$ and $(U, m) = 1 \implies p \nmid U$, so $p \nmid aU$ while $p^2 \mid bm$. Thus $e = 0$ is impossible even if $b$ is composite and has other prime factors coprime to $m$ (any resulting hits at those primes have $e \ne 0$, already counted in $6gmC/n$).
+   - **Composite denominator $b > 1$ coprime to $m$:** Forbidding $p \mid U$ for a **single** prime $p \mid b$ forces $b \nmid U$ and kills $e = 0$ even when $U$ is divisible by all other primes of $b$ and of $g$. Since $b \mid g$ and $(b, m) = 1$, we have $p \mid g$ and $(p, m) = 1$.
+   - **Integral extras ($b = 1, a = km$):** $e = 0$ requires $kx < 1$ (strict; equality $kx = 1$ clears). Handled explicitly in Steps 6–8 ($k \ge 2, x \ge 1/2$ in Step 6 low; $k \ge 101, x \ge 12/1000$ in Step 6 high; no $kgn$ in Step 7 at $b=n$; $kd \ge n/2, x \ge (41/20)d/n \implies kx \ge 41/40 > 1$ in Step 8).
+   - **Parity and $|P|$:** Adding $2$ to $P$ whenever $2 \mid g$ and $m$ is odd ensures every $p \in P$ satisfies $p \mid g$ and $(p, m) = 1$, and $|P| \le |E| + 1 \le n^{1-\epsilon} + 1 \le n + 1$. Checking all four parities of $(g, m)$: when $gm$ is even, either $2 \mid m$ (so $(U, m) = 1 \implies U$ odd) or $2 \nmid m, 2 \mid g$ (so $2 \in P \implies U$ odd).
+
+---
+
+### Step 4 — Uniform lift counts, parity, and adversarial concentration · **Verdict: PASS**
+
+1. **Exact CRT counts for one and two lifts (all four parities, prime powers, overlapping primes):**
+   - Fix permitted base residues $u_1, u_2 \bmod m$, signs $\sigma_1, \sigma_2 \in \{+1, -1\}$, and a target $H \bmod gm$ with $H \equiv \sigma_1 u_1 + \sigma_2 u_2 \pmod m$ and compatible parity ($H$ even when $gm$ is even). Write $H \equiv \sigma_1 u_1 + \sigma_2 u_2 + K m \pmod{gm}$ ($K \in \mathbb Z/g\mathbb Z$).
+   - Parametrize lifts by $U_i = u_i + k_i m \pmod{gm}$ ($k_i \in \mathbb Z/g\mathbb Z$). The equation $\sigma_1 U_1 + \sigma_2 U_2 \equiv H \pmod{gm}$ uniquely determines $k_2 \equiv \sigma_2(K - \sigma_1 k_1) \pmod g$ from $k_1 \bmod g$, and modulo every $p \in P$ (since $p \mid g$) gives $U_2 \equiv \sigma_2(H - \sigma_1 U_1) \pmod p$.
+   - Since $(p, m) = 1$ for every $p \in P$, the conditions $p \nmid U_1$ and $p \nmid U_2$ forbid $k_1 \equiv -u_1 m^{-1} \pmod p$ and $k_1 \equiv (\sigma_1 H - u_1) m^{-1} \pmod p$. Thus $c_p = 1$ if $p \mid H$ and $c_p = 2$ if $p \nmid H$. Crucially, if $2 \in P$ (so $2 \mid g, m$ odd), compatible parity forces $2 \mid H$, so the two forbidden classes coincide and $c_2 = 1$.
+   - Factor $g = \prod_{p \mid g} p^{e_p}$. Primes $p \mid g$ with $p \notin P$ (including all primes dividing $\gcd(g, m)$ and arbitrarily many unused primes of $g$) impose zero constraints on $k_1 \bmod p^{e_p}$. For $p \in P$, the constraint depends only on $k_1 \bmod p$, leaving $p^{e_p - 1}(p - c_p) = p^{e_p}(1 - c_p/p)$ lifts. By CRT, the **exact** integer counts are:
+     $$N_{\text{one}}(u_1) = g \prod_{p \in P}\left(1 - \frac{1}{p}\right), \qquad N_{\text{two}}(u_1, u_2; H) = g \prod_{p \in P}\left(1 - \frac{c_p}{p}\right) \ge \frac{g}{2}\prod_{p \in P \setminus \{2\}}\left(1 - \frac{2}{p}\right).$$
+2. **Elementary product bound without PNT:**
+   - For $n \ge 2$ and $\sigma = 1 + 1/\log n$, every $p \le n$ has $p^{\sigma - 1} \le n^{1/\log n} = e$, so $e^{-1}\sum_{p \le n} 1/p \le \sum_{p \le n} p^{-\sigma} \le \sum_{p \le n} -\log(1 - p^{-\sigma}) = \log\prod_{p \le n}(1 - p^{-\sigma})^{-1} \le \log\sum_{k \ge 1} k^{-\sigma} \le \log(1 + \log n)$ (using unique factorization of $n$-smooth integers and $\sum_{k \ge 1} k^{-\sigma} \le 1 + \int_1^\infty t^{-\sigma} dt = 1 + \log n$).
+   - Primes $p \in P$ with $p > n$ contribute $\sum_{p \in P, p > n} 1/p \le (n+1)/n \le 2$.
+   - **Implicit link verified:** For every odd prime $p \ge 3$, $x = 2/p \in (0, 2/3]$, and convexity of $-\log(1 - x)$ gives $-\log(1 - x) \le \frac{3\ln 3}{2} x < 2x$, hence $1 - 2/p \ge e^{-4/p}$ (equivalently $(1 - 2/p)(1 + 4/p + 8/p^2) = 1 + 2/p - 16/p^3 > 1$ for all $p \ge 3$). Therefore:
+     $$\frac{1}{2}\prod_{p \in P \setminus \{2\}}\left(1 - \frac{2}{p}\right) \ge \frac{e^{-8}}{2}(1 + \log n)^{-4e} = n^{-o(1)},$$
+     completely independent of $g$, $m$, and $\tau(g)$.
+3. **Two-stage discarding, different loss scales, adversarial concentration, and small/large $g$:**
+   - Every positive interval $I \subset [0, C]$ in the blueprint has $|I| \ge c_0 C$ with fixed $c_0 \in \{22/47, 2/5, 2/43, 99/140\}$ (minimum $c_0 = 2/43$ in Step 8 short). By Step 3, summing relative hit length $\text{loss}(U)/|I|$ over all $U \bmod gm$ and $w \in E$ gives $\le (6/c_0) gm |E|/n \le (6/c_0) gm n^{-\epsilon}$.
+   - **Stage 1:** Discarding allowed $U$ with relative loss $> n^{-\epsilon/4}$ removes at most $(6/c_0) gm n^{-3\epsilon/4}$ lifts (at most $(6/c_1 + 6/c_2) gm n^{-3\epsilon/4}$ under the Step 8 joint rule for short + extended intervals; at most $2 gm n^{-\epsilon} \le 2 gm n^{-3\epsilon/4}$ for point centers $x = 0$).
+   - **Stage 2:** Discarding any base residue with $> g n^{-\epsilon/4}$ discarded lifts removes at most $C_1 m n^{-\epsilon/2}$ base residues (explicitly $C_1 \le 138$ even under the Step 8 joint rule).
+   - **Adversarial concentration & arbitrary $g \ge 1$:** Fix any two retained base residues $u_1, u_2$ (including $u_1 = u_2$) and any compatible target $H \bmod gm$. On solutions of $\sigma_1 U_1 + \sigma_2 U_2 \equiv H \pmod{gm}$, each coordinate uniquely determines the other. Hence even if an adversary concentrates 100% of the $\le g n^{-\epsilon/4}$ discarded lifts of $u_1$ and $\le g n^{-\epsilon/4}$ discarded lifts of $u_2$ onto disjoint allowed pairs representing $H$ (or, when $u_1 = u_2$, each discarded lift destroys at most 2 pairs), at most $2 g n^{-\epsilon/4}$ pairs are lost. Since $N_{\text{two}}(u_1, u_2; H)$ is an **exact integer** $\ge g \cdot \frac{e^{-8}}{2}(1 + \log n)^{-4e}$ with zero additive error, for all $n \ge N_1(\epsilon)$ (independent of $g, m$!) the surviving count is at least $g(\frac{e^{-8}}{2}(1 + \log n)^{-4e} - 2 n^{-\epsilon/4}) > 0$, hence an integer $\ge 1$ **for every $g \ge 1$ simultaneously** (at small $g < n^{\epsilon/4}$, $g n^{-\epsilon/4} < 1$ forces zero discarded lifts on retained base residues; at large or primorial $g$, the linear-in-$g$ lower bound beats $2g n^{-\epsilon/4}$ uniformly).
+   - **Longer signed sums ($k \ge 3$):** Fix surviving allowed lifts for the first $k-2$ base residues (possible by the 1-lift bound). When $gm$ is even, all allowed lifts are odd, so subtracting $k-2$ signed odd lifts from a target $H$ of parity $k \bmod 2$ leaves a remaining target $H'$ that is even (compatible parity for the last 2 terms) and congruent mod $m$ to the signed sum of the last 2 base residues; apply the 2-lift conclusion.
+
+---
+
+### Step 5 — Sums of inverse residues · **Verdict: PASS WITH MINOR TIGHTENING**
+
+1. **Fourth moment, cubic elimination, fibers, and 3-factorizations:**
+   - For $K_m(u, v) = \sum_{z \in U_m} e_m(uz + v z^{-1})$, orthogonality gives $\sum_{u, v \bmod m} |K_m(u, v)|^4 = m^2 E_m$ where $E_m$ counts $(a, b, c, d) \in U_m^4$ with $a + b \equiv c + d$ and $a^{-1} + b^{-1} \equiv c^{-1} + d^{-1} \pmod m$.
+   - Multiplying the inverse congruence by $abcd \in U_m$ and substituting $d \equiv a + b - c \pmod m$ yields $-(a + b)(a - c)(b - c) \equiv 0 \pmod m$.
+   - Under $(a, b, c) \mapsto (X, Y, Z) := (a+b, a-c, b-c) \in (\mathbb Z/m\mathbb Z)^3$, we have $2c \equiv X - Y - Z \pmod m$, giving at most $\gcd(2, m) \le 2$ choices for $c$ (regardless of $v_2(m)$), after which $a, b, d$ are uniquely determined.
+   - Any triple with $m \mid XYZ$ is covered by a factorization $m = m_1 m_2 m_3$ with $m_1 \mid X, m_2 \mid Y, m_3 \mid Z$ (allocate $p$-adic valuations greedily prime by prime). There are $\prod_{p^e \parallel m} \binom{e+2}{2} \le \prod_{p^e \parallel m} (e+1)^2 = \tau(m)^2$ ordered factorizations, each allowing $(m/m_1)(m/m_2)(m/m_3) = m^2$ triples. Thus $E_m \le 2 m^2 \tau(m)^2$ and $\sum_{u,v} |K_m(u, v)|^4 \le 2 m^4 \tau(m)^2$.
+2. **Divisor/totient bounds and unit orbits:**
+   - $\tau(m) = m^{o(1)}$ via $e + 1 \le p^{\eta e}$ for $p \ge 2^{1/\eta}$ and bounded factors at primes $< 2^{1/\eta}$. Also $m/\varphi(m) = \prod_{p^e \parallel m} p/(p-1) \le \prod (e+1) = \tau(m)$ for all $m \ge 1$.
+   - For $z \in U_m$, substituting $y = zx$ gives $K_m(zu, z^{-1}v) = K_m(u, v)$. The stabilizer of $(u, v)$ is $z \equiv 1 \pmod{m/\gcd(u, v, m)}$. Since $U_m \to U_{m/d}$ is surjective prime by prime via CRT, the exact orbit size is $\varphi(m/\gcd(u, v, m)) \ge \varphi(m/\gcd(u, m))$. Using $k/\varphi(k) \le \tau(k) \le \tau(m)$ gives
+     $$|K_m(u, v)| \le 2^{1/4} m^{3/4} \tau(m)^{3/4} (u, m)^{1/4} = m^{3/4 + o(1)} (u, m)^{1/4}.$$
+3. **Fourier completion, symmetry at $v = 0$, and Parseval discrepancy:**
+   - Let $I_F$ be $M$ consecutive integers with $cm \le M \le m$, $\alpha = M/m \in [c, 1]$. Reduction mod $m$ is injective onto $\bar I_F \subset \mathbb Z/m\mathbb Z$. Expand $1_{\bar I_F}(y) = \sum_{-m/2 < u \le m/2} c_u e_m(-uy)$ (half-open range avoids double-counting $u = m/2$ for even $m$). Here $c_0 = \alpha$ and for $u \ne 0$, $|c_u| \le (m|\sin(\pi u/m)|)^{-1} \le 1/(2|u|)$.
+   - For $A_0 = \{-F^{-1} \bmod m : F \in \bar I_F \cap U_m\}$ and $h = 1_{A_0} - \alpha 1_{U_m}$, substituting $z = F \in U_m$ (equivalently $K_m(v, u) = K_m(u, v)$) gives for **every** $v \bmod m$ (including $v = 0$):
+     $$\widehat h(v) = \sum_{F \in U_m} (1_{\bar I_F}(F) - \alpha) e_m(-v F^{-1}) = \sum_{\substack{-m/2 < u \le m/2 \\ u \ne 0}} c_u K_m(-u, -v).$$
+   - Since $(-u, m) = (|u|, m)$ and $\sum_{1 \le u \le m} (u, m)^{1/4}/u \le \sum_{h \mid m} h^{-3/4} H_{\lfloor m/h \rfloor} \le \tau(m)(1 + \log m)$, we get uniformly $|\widehat h(v)| \le B_m := 2^{1/4} m^{3/4} \tau(m)^{7/4} (1 + \log m)$.
+   - For any sign pair $(\sigma_1, \sigma_2) \in \{\pm 1\}^2$, let $r(s)$ and $U_{\text{pair}}(s)$ count ordered solutions to $\sigma_1 a_1 + \sigma_2 a_2 \equiv s \pmod m$ in $A_0^2$ and $U_m^2$. Factoring $\widehat r(v) - \alpha^2 \widehat{U_{\text{pair}}}(v) = \widehat h(\sigma_1 v)\widehat{1_{A_0}}(\sigma_2 v) + \alpha \widehat{1_{U_m}}(\sigma_1 v)\widehat h(\sigma_2 v)$ and applying Parseval ($\sum_v |\widehat{1_S}(v)|^2 = m|S| \le m^2$, inversion factor $1/m$) gives:
+     $$\sum_{s \bmod m} (r(s) - \alpha^2 U_{\text{pair}}(s))^2 \le 4 m B_m^2 \le 4\sqrt 2\, m^{5/2} \tau(m)^{7/2} (1 + \log m)^2.$$
+   - At every admissible $s \in 2(\mathbb Z/m\mathbb Z)$, local exclusions (at most $2$ classes per odd $p \mid m$, exactly $1$ at $p = 2$) give $U_{\text{pair}}(s) \ge \frac{\gcd(2,m)\varphi(m)^2}{2m} \ge \frac{m}{2\tau(m)^2}$ (and $\ge 1$ for all $m \ge 1$, including $m = 1, 2, 3, 4, 6$). Thus at most $E_{\text{Kloost}} \le 64\sqrt 2\, c^{-4} m^{1/2} \tau(m)^{15/2} (1 + \log m)^2 = m^{1/2 + o_m(1)}$ admissible residues have $r(s) < \frac{1}{2}\alpha^2 U_{\text{pair}}(s)$.
+4. **Tightening for bounded, slowly growing, and linear $m \le n$:**
+   - Removing $L_{\text{base}} \le C_1 m n^{-\epsilon/2}$ base residues destroys at most $2 L_{\text{base}}$ ordered pairs **per target $s$**.
+   - **Essential standing hypothesis ($m \le n$):** Because $1 \le m \le n$, we have $\max_{1 \le m \le n} \tau(m)^2 = n^{o(1)} = o(n^{\epsilon/2})$. Hence once $n \ge N_0(\epsilon, c)$, we have $2 C_1 m n^{-\epsilon/2} < \frac{c^2 m}{8\tau(m)^2} \le \frac{1}{4}\alpha^2 U_{\text{pair}}(s)$ and $C_1 m n^{-\epsilon/2} < \frac{c m}{4\tau(m)}$ **uniformly for all $1 \le m \le n$**.
+   - **Closing the bounded-vs-slowly-growing split:** First fix $M_0(c)$ (independent of $n, g, \epsilon$) so that for all $m \ge M_0(c)$, $B_m \le \frac{c m}{2\tau(m)}$ and $E_{\text{Kloost}} < \min(\frac{c m}{4\tau(m)}, \frac{m}{8})$. Then choose $N_0(\epsilon, c)$ so that in addition to the uniform bounds above, for all $m < M_0(c)$ we have $C_1 m n^{-\epsilon/2} < 1$ (zero base losses!) and $n \ge 25 M_0(c)$ (so Step 6 has full period $[n-q, n)$ for every $q < M_0(c)$). Then **every** $m \in [1, n]$ (bounded, oscillating, arbitrarily slowly growing, or linear) is covered uniformly:
+     - If $m \ge M_0(c)$: $|A| \ge \frac{c m}{4\tau(m)} > E_{\text{Kloost}}$, and every residue outside the $\le E_{\text{Kloost}}$ Kloosterman exceptions keeps $\ge \frac{1}{4}\alpha^2 U_{\text{pair}}(s) > 0$ pairs. Thus missed residues number $\le E_{\text{Kloost}} = m^{1/2+o_m(1)} < \min(|A|, m/8)$ (in fact $O(m^{1-\delta})$ for any fixed $0 < \delta < 1/2$, independent of $\epsilon$).
+     - If $m < M_0(c)$: full period, zero base losses, $A = U_m$, zero exceptions in $2(\mathbb Z/m\mathbb Z)$.
+   - Lifting to $gm$ via Step 4: for every parity combination of $(g, m)$, each covered base difference in $A - A$ lifts to all compatible elements of $H = 2(\mathbb Z/(gm)\mathbb Z)$ ($g$ lifts if $m$ even or $gm$ odd; $g/2$ even lifts if $g$ even and $m$ odd), preserving density $> 3/4$ in $H$ for Step 2, and covering every 3-term and 4-term parity class modulo $gm$.
+
+---
+
+### Step 8 — Signed pair estimate · **Verdict: PASS**
+
+1. **Exact local count $bD$ and arbitrary $\gcd(h, b)$:**
+   - Here $b < n$, $d = n - b$, $0 < d < n/100$ (which forces $n \ge 101$), and $h \in 2(\mathbb Z/b\mathbb Z)$ is **any** admissible target (even if $2 \mid b$; arbitrary if $b$ is odd).
+   - Counting ordered pairs $(u, v) \in U_b^2$ with $u + v \equiv h \pmod b$ factors by CRT over $p^e \parallel b$: each prime $p \mid b$ forbids $u \equiv 0 \pmod p$ and $u \equiv h \pmod p$, i.e. $c_p = 1$ class when $p \mid h$ (including $p = 2$ whenever $2 \mid b$) and $c_p = 2$ classes when $p \nmid h$. Thus the exact count is $b D$ with $D = \prod_{p \mid b}(1 - c_p/p) \ge \frac{1}{2\tau(b)^2} = b^{-o(1)}$. Larger $\gcd(h, b)$ strictly **increases** $D$ (maximal $D = \varphi(b)/b$ at $h \equiv 0 \pmod b$).
+2. **Bijection $u \equiv -F^{-1} \pmod b$:**
+   - Writing $u \equiv -F^{-1} \pmod b$ ($F \in U_b$), we have $v = h - u \equiv F^{-1}(hF + 1) \in U_b \iff F \in U_b$ and $hF + 1 \in U_b$.
+   - For each $p \mid b$: $F \not\equiv 0 \pmod p$ is always required; $hF \not\equiv -1 \pmod p$ is vacuous when $p \mid h$ ($c_p = 1$) and forbids the single nonzero class $F \equiv -h^{-1} \pmod p$ when $p \nmid h$ ($c_p = 2$). Thus the valid set $S_h \subset \mathbb Z/b\mathbb Z$ is defined by forbidding $c_p \in \{1, 2\}$ classes mod $p$ for each $p \mid b$, with the exact same local density $D$.
+3. **Complement geometry and inclusion-exclusion:**
+   - Put $M = \lfloor 9n/20 \rfloor$. Since $0 < d < n/100$ and $b = n - d > 99n/100$, we have $0 < d \le M < b - M \le b - d < b$ for every $n \ge 101$. Hence $[d, M]$ and $-[d, M] \equiv [b-M, b-d] \pmod b$ are **disjoint** modulo $b$ (so signs $\sigma_1, \sigma_2 \in \{\pm 1\}$ are uniquely determined!).
+   - The complement of $R = [d, M] \cup -[d, M] \pmod b$ in $\mathbb Z/b\mathbb Z$ is the disjoint union of **two** cyclic intervals:
+     $$I_0 = \{-(d-1), \dots, d-1\} \pmod b\quad (|I_0| = 2d - 1), \qquad I_1 = \{M + 1, \dots, b - M - 1\} \pmod b\quad (|I_1| = b - 2M - 1).$$
+   - Total missed residues: $|I_0| + |I_1| = b + 2d - 2M - 2 < (n - d) + 2d - 9n/10 = n/10 + d < 11n/100 < b/9 < b/5$ for **every** $n \ge 101$.
+   - On any cyclic interval $J$ of length $L$, inclusion-exclusion over subsets $T$ of the $\omega(b)$ prime divisors of $b$ yields $|J \cap S_h| = L D + \eta_J$ with $|\eta_J| \le \sum_T \prod_{p \in T} c_p = \prod_{p \mid b}(1 + c_p) \le 3^{\omega(b)}$ (strictly smaller when $\gcd(h, b)$ has prime factors of $b$). Summing over $I_0, I_1$ gives $|(I_0 \cup I_1) \cap S_h| < bD/5 + 2 \cdot 3^{\omega(b)}$.
+   - Swapping $u$ and $v$ gives the identical bound for $F_v = -v^{-1} \notin R$. Subtracting both from $bD$ leaves at least $\frac{3}{5} bD - 4 \cdot 3^{\omega(b)}$ ordered pairs $(u, v)$ with both $F_u, F_v \in R$, where $3^{\omega(b)} \le 4^{\omega(b)} \le \tau(b)^2 = b^{o(1)}$.
+4. **Adversarial base deletions, lifting, and reflection:**
+   - Removing the Step 4 discarded base set $B_{\text{bad}}$ ($|B_{\text{bad}}| = O(b n^{-\epsilon/2})$) and $-B_{\text{bad}}$ removes at most $2|B_{\text{bad}}|$ values of $u$ and at most $2|B_{\text{bad}}|$ values of $v$, destroying at most $4|B_{\text{bad}}| = O(b n^{-\epsilon/2})$ ordered pairs for fixed $h$.
+   - Since $b > 99n/100$, $\frac{3}{5} bD \ge \frac{3}{10} b/\tau(b)^2 = b^{1-o(1)}$ strictly dominates $4 \cdot 3^{\omega(b)} + 4|B_{\text{bad}}|$ for large $n$.
+   - Any surviving pair $(u, v) = (\sigma_1 a_1, \sigma_2 a_2)$ ($a_1, a_2 \in A$) lifts by Step 4 to **every** even target $H \bmod gb$ (every $H \bmod gb$ if $gb$ is odd) with $H \equiv h \pmod b$, even when $a_1 = a_2$ (e.g. $h = 0, \sigma_1 = -\sigma_2$). Reflecting a surviving positive-offset time $t_b(U, x) \in K$ yields $1 - t_b(U, x) \equiv (-U + (-x)/n)/(gb) \pmod 1$ with error $-f(t_b(U, x)) = -x/(ngb)$ (using $c_b = 0$).
+
+---
+
+## 3. Failures in `sources.md` and `trial.txt`, Audit of `council04/verify.py`, and Preserved Failures
+
+1. **`trial.py` / `trial.txt` narrow-interval failure:** In `chair/council04/trial.txt`, restricting to positive differences $a_1 - a_2 \equiv -2 \pmod b$ on the narrow interval $[d, \lfloor n/14 \rfloor]$ fails on 110 of 2,670 tested $(b, d)$ pairs, including $(9156, 92)$ and $(9288, 93)$ (0 pairs). This reflects the fundamental limitation of Step 5's $L^2$ Kloosterman bound: it allows an exceptional set of up to $b^{1/2+o(1)}$ targets, which can contain the fixed Step 9 target $h \equiv -2 \pmod b$. Step 8's wider signed range $[d, 9n/20] \cup -[d, 9n/20]$ rescues all 10 sampled failure cases we independently re-checked (confirming exact counts `844` at `(9156, 92)` and `1170` at `(9288, 93)`).
+2. **Scope gap in `chair/council04/verify.py` (acknowledged in `sources.md`):** Line 117 of `chair/council04/verify.py` filters lifts by `gcd(U, g*m) == 1` rather than the proof's single-prime set $P$, and tests only $g \in \{1, 2, 6, 30\}$ and $h \equiv -2 \pmod b$. Our independent verifier removes that restriction: it tests the actual $P$-exclusion on a 416-digit primorial $g = \prod_{p \le 1000} p$ (where naive unit-lift density collapses below $1/115$ while Step 4's $P$-density stays $9/182$), and constructs new integer-race adversaries **explicitly forcing non-unit lifts divisible by primes of $g \setminus P$** (`7 | U`).
+3. **Preserved finite-scale failures in our independent tests:**
+   - *Step 8 primorial threshold:* At the 6-prime primorial $b = 30030 = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13$, $h = -2$, the asymptotic inclusion-exclusion lower bound $\frac{3}{5} bD - 4 \cdot 3^{\omega(b)} = 891 - 2916 = -2025 < 0$ is vacuous, even though the exact signed pair count at $d = 300$ is `1170 > 0`. At the 7-prime primorial $b = 510510$, the lower bound turns strictly positive: $13365 - 8748 = +4617 > 0$.
+   - *Step 6 finite-chart failure outside $q \le n/25$:* At $n = 60, q = 6$, using the asymptotic Step 6 interval $I = [1/2, 94/100]$ forces $F \in [54, 57]$, which contains only **one** unit modulo $6$ ($F = 55$), yielding difference coverage $1/3 \le 3/4$ on $2(\mathbb Z/(gm)\mathbb Z)$. Once $n \ge 25q = 150$ (e.g. our Race A at $n = 160, q = 6$), $[n-q, n-1]$ is a full period and full coverage holds. This distinguishes finite-chart failure from asymptotic validity.
+
+---
+
+## 4. Independent Exact Verification (`verify.py` & `reproduce.sh`)
+
+All checks use pure `int` and `Fraction` arithmetic (no `float`, no `assert`, visible `Fraction` operand on every `/`), pass `check_verifier_ast.py --strict`, and produce byte-identical output across two `python3 -OB -S verify.py` runs via `reproduce.sh` (using `cpu-run -p lonely-runner -t 1 -n midnight-w09-lifts`).
+
+| Suite | What was checked independently | Key exact output (`results.txt`) |
+|---|---|---|
+| **Step 3** | 7,432 retained grid checks (boundary equalities, $m=1, n$); 10 exact $e \ne 0$ hit integrals (cross-checking direct crossing enumeration vs $O(1)$ periodic primitive, up to $w = 10^{30}+13$, tiny $C = 43/2000$, shared-prime composite $b=14$ giving $0$ zero hits, coprime composite $b=35$ forbidding only $5$ while allowing $7 \mid U$); 6 point-center $x=0$ checks | `grid_checks=7432`, `nz_cases=10`, `max_nz_over_6gmC_n ≈ 1/3`, `x0_checks=6` |
+| **Step 4** | 8,624 exact brute-force two-lift counts across all 4 parities of $(g, m)$, prime powers, overlapping primes, $m=1$, $u_1=u_2$; worst-case adversarial concentration on single $H$ (`1755 - 2*800 = 155`); 416-digit primorial $g = \prod_{p \le 1000} p$ CRT lift construction with $17\cdot 19\cdot 23 \mid U_1$; exact rational check of $1 - 2/p \ge e^{-4/p}$ for odd $p \le 500$ | `exact_pairs_checked=8624`, `adv_surv=155/1755`, `huge_g_digits=416`, `step4_density=9/182`, `naive_lt_1_115=True` |
+| **Step 5** | Exact fourth moment $E_m \le 2m^2 \tau(m)^2$ on 97 moduli (up to $m = 420$); algebraic cubic & fiber check $\le \gcd(2, m)$; 7,906 exact unit orbit sizes $|\mathcal O(u, v)| = \varphi(m/(u,v,m)) \ge \varphi(m/(u,m))$; 132 exact `Fraction` Parseval discrepancies on all 4 sign pairs; Step 6 $q \le n/25$ full-period transition & bounded $m \le 30$ coverage | `E_m_moduli=97`, `max_E_over_2m2tau2=1/2`, `orbit_checks=7906`, `parseval_checks=132` |
+| **Step 8** | 10/10 `trial.txt` narrow-interval failures reproduced and rescued (`844`, `1170`); 45 exact inclusion-exclusion checks including large $\gcd(h, b)$ ($h = 0, b/2$, composite divisors) and odd/even $b$; primorial $b = 30030$ (`lb=-2025, actual=1170`) vs $b = 510510$ (`lb=4617`); adversarial base deletion (`lost=78 <= 120, surv=262`) | `trial_rescued=10/10`, `targets_checked=45`, `primorial_30030_lb=-2025 actual=1170`, `primorial_510510_lb=4617`, `adv_del_lost=78_le_120_surv=262` |
+| **Adversaries** | 3 new genuine integer races using $P$-restrictions only (forcing $7 \mid U$): **Race A** ($n=160, g=210, q=6, b=151$, composite $b=14, 35$, huge $2^{100}$ extra), **Race B** ($n=200, g=210, b=199$, borderline $kd=n/2$, Step 8 signed pair + $c_b=0$ row), **Race C** ($n=25, g=15$, odd $g$, $P=\emptyset$, using $U=0$ at $m=1$); preserved finite-chart failure at $(60, 6)$; `oracle.exact_p_N` cross-check | `RaceA(div7_q=48, div7_b=1752)`, `RaceB(div7_1=12, div7_b=1068)`, `RaceC(U0_used=True)`, `finite_fail_60_6_units=[55]`, `oracle_pN_14=1549/24255` |
+
+Reproduction command: `sh SPRINT_ROOT/w09/lifts/reproduce.sh` (verifies `inputs.sha256`, runs `--strict` AST check, two byte-identical `-OB -S` runs matched against `results.txt`, and `patch --dry-run` of `postfix.diff`).
+
+---
+
+## 5. Reviewed Input Hashes (`inputs.sha256`)
+
+All 26 entries of `chair/council04/inputs.sha256` and all 35 entries of `chair/council04/manifest.sha256` passed `sha256sum -c`. Key reviewed files frozen in [`inputs.sha256`](inputs.sha256):
+
+| Reviewed file | SHA-256 |
+|---|---|
+| [`chair/council04/blueprint.md`](../../chair/council04/blueprint.md) | `5513ebfa21219b95070e259fbe77f296ccf86a82593a3c093382ec21f395ca75` |
+| [`chair/council04/sources.md`](../../chair/council04/sources.md) | `63f538d89d5162e186d641e43d531df9b438641d7650537fed443e534eeb24d1` |
+| [`chair/council04/trial.py`](../../chair/council04/trial.py) | `854ec7fe938b18c5e5d591fbd53e04204e66da3460ddbae6d47a162511b8dc4d` |
+| [`chair/council04/trial.txt`](../../chair/council04/trial.txt) | `1c5986b56a1594164602e212f03c82086222c7f4fdc21da7dabeef2d4f61b12b` |
+| [`chair/council04/verify.py`](../../chair/council04/verify.py) | `325650227d542c7e8836f1f57202962e019c5a17304f64cdf4813dd4696465b1` |
+| [`chair/council04/delta_claims.jsonl`](../../chair/council04/delta_claims.jsonl) | `7a254bf7ee5e4a4cf4d1e5077df03a4d892359c1cc9d4f7740b3c5c0b262d7e3` |
+| [`base/archive/legacy/bounded-height/replacement.md`](../../base/archive/legacy/bounded-height/replacement.md) | `0219f0a83789966eb2cee2f9a570c4ec272200af60dfd6567c347df994b6dec5` |
+| [`w01/glue/blueprint.md`](../../w01/glue/blueprint.md) | `b280111cab36aac5071712b3129cd7365ea0c8544ef5a1cdf6bd8fad507cd1ed` |
+| [`w07/sparse/blueprint.md`](../../w07/sparse/blueprint.md) | `e18b004efd5c6b0658626ca5d2152a66612b31b5e3e901a036ef810f370a0073` |
+| [`w08/resonance/blueprint.md`](../../w08/resonance/blueprint.md) | `90fc1beac65f8db38137cab874751632ffbba9f1db649e81aaaa5f46e4dcd530` |
+| [`w08/sparseref/audit_report.md`](../../w08/sparseref/audit_report.md) | `4b95fc16b1ca8bda293a65b33b274ecc2951480d35a36af30d7e23957de04131` |
+| [`base/native/oracle.py`](../../base/native/oracle.py) | `a017c51f9cca9806aa3777fde1eb264fa39ad67f6eb9dba99e0da875bfad532b` |
+| [`base/native/check_verifier_ast.py`](../../base/native/check_verifier_ast.py) | `44a56eb089b403ee8c7dac9425aedd786fa393635ef428a46c02a55692f560c4` |
+| [`base/native/claims.jsonl`](../../base/native/claims.jsonl) | `df098012dd2cff5e4d0655936d69f828d36d5c3e4020b7d27a1335434796be72` |
+| [`base/native/objects.yaml`](../../base/native/objects.yaml) | `c9800b5cef5b806ed2a78929f78fe30bca485be242d5b891ae79aad76c514a04` |

@@ -1,0 +1,117 @@
+# Final referee · three strict times (W, `midnight_window`) · wave 10
+
+**Referee.** Claude Fable 5.2 (Anthropic), via Claude Code. Offline, no subagents, no git, writes only in `D/w10/window`. Work ran 04:11–04:26 UTC, 1 January 2027 (deadline 04:42:55). Frozen base b61f4777bf0c89eb70daacf93a7212f21e38d2ba.
+
+**Object reviewed.** The eight staged files of `D/chair/stage09/overlay/native/replays/midnight_window` at the hashes in [inputs.sha256](inputs.sha256) (blueprint 82a97c94…, card 05927cc2…, verify.py 93afb227…, results 6abaec99…, sources e39d85b5…). They equal the hashes in the staging manifest, which verifies.
+
+**Prior exposure.** None before this task. This was not a blind assignment. I read the staged blueprint first and re-derived Steps 2, 3 and 9 on my own. At about 04:13 I saw the headline lines of the wave 9 combined audit (including its "pass with wording repairs" verdict) while extracting its issue list, which the assignment asks me to compare. Steps 4–8 and 10 were re-derived after that exposure, from the staged text only. I did not read the wave 9 or wave 8 proofs of any step, nor their verifier code.
+
+## Verdict
+
+**ACCEPT as a mathematically sound draft; no repair needed; no postfix.diff.** I found no gap in Steps 1–10, in the card, or in the four critical points. The staged editorial amendments are editorial (no new mathematical step), and each wave 8 and wave 9 issue is resolved in the staged bytes, with two cosmetic deviations noted in §4. Everything below is one referee's single pass in about half an hour; limits are in §7. This is not a promotion, and the card stays `PROVED_UNAUDITED`.
+
+| Named item | Verdict |
+|---|---|
+| Critical divisor loss (Step 4 survival exp(−2H_q); Step 2 factor φ(h)^(−1/2); Step 3 gcd (q,c_0) and divisor count) | **PASS** |
+| Simultaneous dilation (all g lifts, arbitrary g, frequencies not divisible by g; mixed dilations in Step 9) | **PASS** |
+| Absolute Fourier control (sup over every nonzero k, uniform in V, g and the restriction lists, bounded P) | **PASS** |
+| Universality after deletion (every v∈V, closed K_v, cap h=6) | **PASS** |
+| Card `THM_MIDNIGHT_NEAR_TRIPLES` | **PASS**, matches Steps 1, 9, 10 |
+| sources.md | **PASS**, attributions of *adaptation* unreviewed (§7) |
+| verify.py and results.txt | **PASS**, strict AST ok, two optimized runs byte-identical to staged results |
+| Editorial amendments in `edits/window.diff` | **EDITORIAL, ACCEPTED**, two cosmetic notes |
+
+## 1. Step-by-step audit of the staged blueprint
+
+Conventions checked throughout: n counts the observer; A is the **open** strict set at radius 1/n for all of V; K_v is the **closed** set for V∖{v} at the same 1/n; t=(U+x/n)/(gq) with U mod gq, so gt lives on ℝ/gℤ.
+
+1. **Step 1, statement. PASS.** (2) is what Steps 2–8 prove and (3) and the rejection follow from Step 9. |V|=n−1 gives ℓ=r because both V and g[1,n−1] have n−1 elements. The quantifier order is: β, κ fixed; then c, ρ, ξ, n_0; then all n≥n_0, all V, g with (1). The n^(o(1)) is a function of n depending only on β, κ. Note E3 in §4 on the phrase "ρ shrinking".
+2. **Step 2, intervals and (4). PASS.** Disjointness: UF≡−1 mod q forces (U,q)=1, so U/q has exact denominator q and two base fractions differ by ≥1/(qq′)>1/(nq). Allowed lifts at q are a union of classes mod Dq, so the sum over lifts vanishes unless (g/D)|k, that is h|D, hence (h,q)=1. CRT splits the character. The mask {u mod D : b∤u for all listed b} is invariant under units of ℤ/D; units of ℤ/D map onto units of ℤ/h; so the φ(h) coefficients of exact order h are equal and Parseval gives modulus ≤ (density/φ(h))^(1/2) ≤ φ(h)^(−1/2). Normalisation g·(1/(ngq)) gives (4). Tails: |k|/g>n^4 costs ≤ g n²/(π|k|) < n^(−2); h>n^4 costs ≤ φ(h)^(−1/2) ≤ n^(−2+o(1)); otherwise |c_0|=|k|h/g ≤ n^8.
+3. **Step 3, inverse residues. PASS.** I re-expanded the elimination: with d=a+b−c the inverse condition is −(a+b)(a−c)(b−c)≡0. The map to the three factors has fibres ≤2 (2c is determined). Every zero product is covered by an ordered factorisation q=q_1q_2q_3 (take q_1=(s,q), then (x,q/q_1), then the rest), each with q² value triples, and there are ≤τ(q)² of them. Orbit size φ(q/(q,u,v)) is right (stabiliser is z≡1 mod q/(q,u,v)). So |K|^4 ≤ 2q³τ(q)³(q,v). Completion needs the j-interval to have length ≤q, which the staged text now states. Summation over holes: for each exact gcd e|c_0 the numbers q/e are distinct, ≤r of them, and τ(c_0)=n^(o(1)) because 0<|c_0|≤n^8.
+4. **Step 4, costs. PASS.** Retained speeds: for wU≡ρ mod q only ρ=0 (w=mq, m≥2, needs mx>1) and ρ=q−1 (w≡F, so w≤F since F+q≥n, needs xF<d) can threaten. Insertion a/b: I re-derived (5) from |v(nU+x)−m·ngq|≤gq with e=mbq−aU. Nonzero e: multiples of j=(a,q), ≤2(aC+bq)/(nj) of them, gj/b lifts each, length ≤min(C,2bq/a); both cases of the split give ≤6qC/n. Zero e: forces q|a, b|U, lx≤b. Restrictions cover ld<2bn; for ld≥2bn, x>d/(2n) gives lx>b. Each nonintegral insertion meets ≤2b values of l, so adds ≤2 to ΣH_q. Survival ≥∏(1−1/b)≥exp(−2H_q): lifts are uniform mod D, capped prime valuations are independent, the events are decreasing, Harris applies. (6) follows.
+5. **Step 5, diagonal choice and counting. PASS.** The negation of the claim gives a sequence with r=o(n), ℓ≤r+o(r) on which every bounded-P construction fails; Steps 6–8 each contradict it with a fixed P and a fixed constant. The second moment of q/φ(q) on intervals, the coprime count with error 2^(ω(qP)), and (7) by dyadic ranges are correct; n^(o(1))=o(r) uses r≥n^κ.
+6. **Step 6, unpaired holes. PASS.** k=⌈kq/n⌉ makes the pairing injective. Nonintegral insertions ≤ℓ−(r−u)≤u+o(r). Holes with H_q>4 number <u/2+o(r). For q≤n/3 the range [d,n) is a full residue system, M_q=q/(6b_*) exactly, xF<2n/3≤d. For q>n/3 I checked both cases of Y: range length ≥n/8, end ≤n, x>d/(2n), x>1/2 when q≤n/2, lx>ld/Y≥1 by nonpairing and l≥2, M_q≥d/(12b_*)−error. Loss ≤ constant·r b_*/n ≤ constant·θ.
+7. **Step 7, large multipliers. PASS.** kd<n/2 gives q>3n/4; minimality of k removes every integral multiplier below m; 3md/4−d≥md/4 for m≥2; loss ≤192e²(1+o(1))/A_0; length per hole ≥A_0 r/(12e²Kn²). The three exception counts leading to (8) are each O_β(r/K)+o_K(r) with constants free of K.
+8. **Step 8, common sieve. PASS.** xF<15d/16; integral multipliers have l≥2 so lx>4/3. For a paired insertion k′(n−d′): ax>n forces e≥1; e<3k′/4+1; eF≡k′(d−d′) mod q becomes an equality once r=o(n); then 0<e<k′ but (k′,F)=1 forces k′|e. The remaining R insertions are O_β(r/K)+o_K(r). My test T4 reproduces exactly this mechanism and keeps the unsieved numerators as a failing control.
+9. **Step 9, all targets and rejection. PASS.** Remainder ≤E·‖1_T‖₂‖1_S‖₂; union bound gives (1−3β)s³−4Es; E/s²≤n^(3+o(1))r^(−13/4)/c²→0 exactly when κ>12/13. Rejection: reflection row a_C+a_(1−C)=1 is a two-term row; for two triples with equal sums mod 1 the six components C(t_i), C(1−s_i) have a sum containing the integer 3+j, which gives equality of Σf; the quotient K_v³→𝕋 is closed, so the descended function is continuous; finitely many values plus connectedness gives a continuous real lift of the identity, which is impossible. Repetitions are allowed by the object ("multiset of at most h components"). The arc statement for κ>4/5 is also right (triangle coefficients are nonnegative with sum 1).
+10. **Step 10, obstruction. PASS.** Pigeonhole gives a missing q with ‖qt‖≤1/n; a reduced denominator would be a hole below n/2, impossible for r<n/4; speed 2q forces x>1/2; F retained forces F<2d≤2r. At most 3r numerators, 6r² intervals of length ≤1/(2n(n−r)), so the stated bound holds with room. The remark on the order of (2) and (3) uses the same lists and is correct.
+
+## 2. The four critical points
+
+1. **Critical divisor loss.** Three places lose something to divisors, and all three are controlled. (a) Dropping lifts with b|U keeps a fraction ≥exp(−2H_q), and ΣH_q≤2·(nonintegral insertions). (b) The restricted mask costs nothing in Fourier size: its order-h coefficient is ≤φ(h)^(−1/2)≤1. (c) The gcd (q,c_0) costs (q,c_0)^(1/4) per hole and the number of exact gcds is τ(c_0)=n^(o(1)). T1 checks (a) and (b) exactly on 1438 mask and order pairs; the largest value of φ(h)·|coefficient|² found is 1/4.
+2. **Simultaneous dilation.** The strips use all g lifts of every base fraction. Without restrictions S is invariant under t→t+1/g and only multiples of g matter; with restrictions only k with h|D_q contribute at hole q, and then (h,q)=1. Nothing in the bound depends on g or on τ(g). T3 runs g=6 with nonintegral insertions 33, 28, 25, 915, 602 and integral 132, 540.
+3. **Absolute Fourier control.** The bound holds for every nonzero integer k, including k not divisible by g and |k| beyond any power of n, by the three-way split in Step 2.
+4. **Universality after deletion.** A⊂K_v for every v, so A+A+A=𝕋 gives K_v+K_v+K_v=𝕋 for every v at once, and Step 9 rejects. The audited card THM_S9_SIX_TERM_SIXTY (c) states the same covering criterion for n≥6, so the inline proof agrees with an audited statement. It is not needed as a dependency.
+
+## 3. Card, sources, verifier, results
+
+* **Card.** Hypotheses and conclusion match Step 1, (2), (3), the rejection sentence and Step 10. `parent_wall` OPEN_S9_SIX_TERM_DELETION exists and stays open: the theorem covers only lists near a dilate with n^κ≤r≤ρn beyond an ineffective n_0. `depends_on: []` is acceptable because Step 9 proves the implication from the object definition.
+* **sources.md.** Its numerical statements agree with results.txt (order 81 at n=89 loses 1/2; n=160, r=2 gives 1441/1339840). It says finite tests cannot prove the asymptotic claims, which is correct.
+* **verify.py.** Read in full. Strict AST check passes. It tests the fourth-moment count for q≤64, mask invariance and exact-order energy, two real strip instances against `native.oracle.exact_p_N`, and the Step 10 cover on seven lists. Each check matches a claim in the text.
+* **results.txt.** Two `python3 -OB -S` runs of the staged verifier are byte-identical to each other and to the staged file, which is also identical to the wave 8 and wave 9 replays of `window05`.
+
+## 4. Editorial amendments in `S/edits/window.diff`
+
+The diff touches three files. Blueprint: 156 changed lines. verify.py: four added lines (path bootstrap), nothing removed. Card: one line replaced.
+
+| Amendment | Source issue | Class | Verdict |
+|---|---|---|---|
+| "ineffective" c, ρ, ξ, n_0 in Step 1 and card | w08 N1, w09 Step 1 (i) | editorial | resolved |
+| hypotheses beside "every deletion rejects" (\|V\|=n−1, ℓ=r, n≥6, h=6) | w08 N2, w09 (ii) | editorial (scope) | resolved |
+| a→m, A→A_0, B→B_0, K→K_v | w08 N3, w09 N3 extended | editorial | resolved, see E2 |
+| "(of length at most q, since d≤F<n)" in Step 3 | w06/lifts H1, patched in w09 | editorial (names an implicit input) | resolved, and true |
+| Step 9: K_v defined, clopen components, f(1−t)=−f(t), "arc of positive length" | w09 Step 9 | editorial | resolved; f(1−t) is the correct form on (0,1) |
+| "Step N" headings, `$$` delimiters, links turned to plain text, header line dropped | staging | editorial | no mathematical change |
+| verify.py path bootstrap | staging | editorial | output unchanged |
+| w08 N4 (crude ≫1/√K) | — | no change needed | agreed |
+| w08 N6 (no full g>1 union) | — | test gap | now covered by my T3 (finite only) |
+| w08 N7 (adaptation sources unread) | — | open | still unread by me |
+
+Every "+" line of the wave 9 `postfix.diff` is present in the staged blueprint after normalising whitespace and delimiters. Deviations:
+
+* **E1 (cosmetic).** The wave 9 postfix put the Sprint 9 Steps 1–3 citation in the card's `source`. The staged card points to the blueprint and sources.md instead, and adds `evidence_paths`. The object and cap are named in the card's conclusion and Sprint 9 is named in Step 9, so w08 N5 is met in substance.
+* **E2 (cosmetic).** Letters still reused across steps: h (reduced denominator in Step 2, cap min(6,n) in Steps 1 and 9, the latter added by the amendment); T and B (constants in (7), sets in Step 9); K(u,v) in Step 3 against the cap K; u, e, C, Y. No step is ambiguous.
+* **E3 (wording).** "ρ shrinking as β→0" is a caution, not something the proof establishes as necessary. "ρ may depend on β and κ" would be exact.
+* **E4 (record).** sources.md (rewritten), reproduce.sh, delta_objects.yaml and manifest.json differ from `chair/window05` or are new, and are not in `window.diff`. I read their staged bytes. results.txt is identical.
+
+## 5. Independent exact test
+
+[verify.py](verify.py) is my own, with no code from the staged verifier and no oracle import. Integers and Fractions only. Strict AST check passes ([ast_check_own.txt](ast_check_own.txt)); two optimized runs are byte-identical ([results.txt](results.txt), [second.txt](second.txt)).
+
+* **T1** masks on D∈{12,30,36,60,72,210}: unit invariance, survival ≥∏(1−1/b), units lift to every h|D, and the exact-order energy by Ramanujan sums. 1438 checks.
+* **T2** moduli 2–48: every unit quadruple with equal sums and inverse sums satisfies the cubic factor, and the count is ≤2q²τ(q)² (largest ratio 3105/8836).
+* **T3** n=12, g=6, holes 11, 10, 7, 5, insertions 33, 28, 132, 25, 915, 602, 540. For every lift of every tested numerator: no retained speed hits; each hit has the form (5); zero hits occur only with q|a and b|U; after the restrictions no zero hit survives; per-insertion cost over all gq lifts is ≤6qC/n; survivors ≥g∏(1−1/b); 175 midpoints confirm clearance directly from the definition. Physical length 53/2464, of which 156758267/10470176640 is lost (about 70%). This instance is far from the asymptotic regime, so the loss fraction says nothing about β.
+* **T4** n=4000, K=5, P=30, holes d=60…99 paired with k′=2+d mod 4. Sieved numerators: 8040 tests, 0 hits. Unsieved control: 11400 tests, 8 hits, each with eF=k′(d−d′), 0<e<k′ and (k′,F)>1.
+* **T5** the lists of Step 10 for (n,r) = (13,1), (17,2), (22,3), (29,4), (30,1), (40,2), (41,5). I compute the strict set from its definition (no oracle) and check that every component lies in a strip (U+x/n)/q or its reflection with (U,q)=1, 1/2≤x≤1 and numerator F<2r or F a hole, that at most 6r² strips are used (24 of 150 at n=41), and that the length is ≤6r²/(2n(n−r)). My strict lengths at (30,1) and (40,2), 1/870 and 9/9880, equal the staged verifier's, which obtains them through the oracle.
+
+**Preserved failing controls.** The 19 lifts dropped by the restrictions in T3 all carried a central hit. The window (1/4,1/2) at order 11 is lost entirely to the integral double 132. The unsieved numerators in T4 are hit 8 times. The first version of T3 (four insertions only) passed too; I enlarged it because its hit intervals were wider than the strips.
+
+## 6. Adversaries against the statement
+
+* Known passing deletions in the graph (THM_S9_SIX_TERM_SIXTY: n=60, V=([1,59]∖{57})∪{114}, deletion 20 passes) have r=1, far below n^κ. They do not meet (1) and cannot contradict an ineffective threshold. They do show that the lower bound on r or the threshold is needed.
+* Step 10 gives lists with ℓ=r, g=1 where the strict triple sum misses targets for r=o(n^(1/3)). The range between n^(1/3) and n^(12/13) is open, as the draft says.
+* No finite computation can test the existential constants. I did not attempt a six-term solvability computation.
+
+## 7. Limits and unchecked parts
+
+1. One pass of about 30 minutes. Each inference in Steps 2–10 was re-derived once, none twice.
+2. Not read: THM_QUADRATIC_ISOLATION, `w01/glue`, the early window study, `sprint9_six_term.md`. The proof does not use them; the statements in Step 1 and sources.md that it *adapts* them are unreviewed. For the object I used the definition in `base/native/objects.yaml`.
+3. Step 10: my T5 checks the strip structure and the count on seven lists with n≤41. The triple-sum length bound is then the union bound; on actual lists it was checked only by the staged replay.
+4. Harris's inequality and the Ramanujan-sum identity are standard facts used from memory, not looked up.
+5. Project startup on the frozen base (lint, graph summary and topics, topic OPEN_S9_SIX_TERM_DELETION, oracle) was run at 04:24, after the proof audit and not before it. All four exit 0: [work/startup_lint.txt](work/startup_lint.txt), [work/startup_graph.txt](work/startup_graph.txt), [work/topic_six_term.txt](work/topic_six_term.txt), [work/startup_oracle.txt](work/startup_oracle.txt). I did not read `AGENTS.md`, `PROTOCOL.md`, `STATE.md` or the sprint playbook of the base in this session beyond the project rules given to me.
+6. Novelty, the numerical onset n_0 and the PROTOCOL queue cap are outside this review.
+
+## 8. Audit trail
+
+1. 04:11 read `decisions/10-common.md`, `RESEARCH.md`, `10-start.md`, `PROJECTS_DIR/GPU-POLICY.md`, `stage09/guide.md`.
+2. 04:11 read all eight staged files; copied them byte-for-byte to `tree/native/replays/midnight_window` with `base/native/oracle.py` and `check_verifier_ast.py`.
+3. 04:11 `cpu-run -p lonely-runner -t 1 -n midnight-w10-window -- …` strict AST and two runs of the staged verifier: [work/staged_ast.txt](work/staged_ast.txt), [work/staged_run1.txt](work/staged_run1.txt), [work/staged_run2.txt](work/staged_run2.txt), [work/staged_rc.txt](work/staged_rc.txt).
+4. 04:12–04:18 re-derived Steps 2–10; looked up OBJ_S9_SIX_TERM_SYSTEM and the six-term cards in `decisions/10-cards.jsonl`.
+5. 04:13, 04:19 extracted the wave 9 and wave 8 issue lists and compared `w09/combined/postfix.diff` with the staged text line by line.
+6. 04:18–04:19 wrote and ran my test (T1–T4) twice through `cpu-run`; enlarged T3 after the first pass.
+7. 04:20 hashed inputs; verified `stage09/manifest.sha256` (exit 0); compared untouched package files with `chair/window05`.
+8. 04:24 added T5 and reran: strict AST exit 0, two runs exit 0 and byte-identical ([rc.txt](rc.txt)).
+9. 04:24 project startup runs on the frozen base.
+10. 04:25 ran `reproduce.sh` end to end ([work/reproduce_run.txt](work/reproduce_run.txt)) and froze [manifest.sha256](manifest.sha256).
+
+Replay: `sh reproduce.sh` in this folder. Inventory and hashes: [manifest.sha256](manifest.sha256).

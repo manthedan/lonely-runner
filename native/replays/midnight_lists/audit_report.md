@@ -1,0 +1,20 @@
+# Independent review of elected triples
+
+1. **Decision.** Accept the first theorem for small additive energy and deterministic bounded lists. The sublist uses the election of the full list. Helium checked Steps 1–12 and 17 after the corrections identified by Fable in wave 9. Astra also checked the two amended arguments. Restrict to covered records before computing loads. Adaptive lists are excluded. The original calibration comparison here assumes the whole list.
+2. **Second theorem.** Accept with the specified valuation, pair and size hypotheses. Neon checked the earlier application and Fable accepted Steps 13–19 and P1–P9 conditional on the first result and the variance input. Astra rechecked the application and the [published variance theorem](https://doi.org/10.1215/00127094-2024-0055) against [Theorem 2 and its remark](https://arxiv.org/pdf/2404.14628v2#page=3). The all-mass bound in the remark is needed in P5. The report distinguishes the available manuscript from the publisher's version.
+3. **Objections.** P3 fixes the labels before sampling time and sums only over labels divisible by the prime when charging divisible numerators. Selection based on the time can violate the identity. The proof of P9 uses the low-singleton estimate before the conclusion for all triples. Step 18 specifies the order of limits. F6's unverified comparison has been omitted. Neither card uses it. Step 20 is outside both claims.
+4. **Finite evidence.** The technical review found a missing ordering of a pair in the shared-modulus diagnostic. Both reduced entries are now tested, and direct enumeration checks the maximum. Seven of ten charge counts and two maxima changed. The physical gate scores and proposed mathematical statements are unchanged. The new test and the independent technical correction are separate implementations.
+5. **Dependencies.** The first result needs no imported theorem. The second uses the first and INPUT_KMY_VARIANCE. The unconditional fixed-cutoff question for arbitrary small-energy lists remains open.
+
+## Review record
+
+The [input and output hashes](eligibility.json) record the original files and the approved scope. The [diff](postfix.diff) is relative to the submitted proof and tests. [Earlier changes](previous.diff) precede this review. The evidence files preserve the independent reports as text. Paths in those transcripts refer to the original research folders. Machine paths and trailing whitespace are normalized. Original hashes are recorded separately. Earlier status labels describe the submission at the time of review. The live graph is authoritative.
+
+- Wave 09, triples, claude-fable-5-2 · [audit_report.md](evidence/09-triples-audit_report.txt) · [inputs.sha256](evidence/09-triples-inputs.sha256.txt) · [postfix.diff](evidence/09-triples-postfix.diff.txt)
+- Wave 09, panel, gemini-4-neon-xhigh · [audit_report.md](evidence/09-panel-audit_report.txt) · [inputs.sha256](evidence/09-panel-inputs.sha256.txt) · [postfix.diff](evidence/09-panel-postfix.diff.txt)
+- Wave 10, list, gemini-helium-xhigh · [audit_report.md](evidence/10-list-audit_report.txt) · [inputs.sha256](evidence/10-list-inputs.sha256.txt) · [postfix.diff](evidence/10-list-postfix.diff.txt)
+- Wave 10, panel, claude-fable-5-2 · [audit_report.md](evidence/10-panel-audit_report.txt) · [inputs.sha256](evidence/10-panel-inputs.sha256.txt) · [postfix.diff](evidence/10-panel-postfix.diff.txt)
+- Wave 10, columns, gpt-6.3-astra · [audit_report.md](evidence/10-columns-audit_report.txt) · [inputs.sha256](evidence/10-columns-inputs.sha256.txt) · [postfix.diff](evidence/10-columns-postfix.diff.txt)
+- Wave 10, technical, gpt-6.3-astra · [audit_report.md](evidence/10-technical-audit_report.txt) · [inputs.sha256](evidence/10-technical-inputs.sha256.txt) · [postfix.diff](evidence/10-technical-postfix.diff.txt)
+
+All reviews here used AI systems. Human review and a determination of priority remain outstanding. The finite [replay](reproduce.sh) checks examples, with the asymptotic arguments in the [numbered proof](blueprint.md).

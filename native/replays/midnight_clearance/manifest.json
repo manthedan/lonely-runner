@@ -1,0 +1,31 @@
+{
+  "wave_id": "midnight_clearance",
+  "base_commit": "b61f4777bf0c89eb70daacf93a7212f21e38d2ba",
+  "claim_ids": [
+    "THM_MIDNIGHT_ACTUAL_CLEARANCE_TAIL"
+  ],
+  "source_origin": "chair/clearance09",
+  "files": {
+    "audit_report.md": "7082da977f07f2dcacfbe282bf06a9aa322e41a9714c22702a9c9a671cca12f3",
+    "blueprint.md": "ea8fb1998dbd1afc12cca2cc5fadf00184a8991068d560878d736d5a507e4418",
+    "delta_claims.jsonl": "da232617e867ab04af4856bee6754e95322ec127a31e4b7b6d574243d794554c",
+    "delta_objects.yaml": "89049671153e3cf97902b173a71f3a0127dc61663ff6343e24e7fe4aa1df8d69",
+    "dependencies.jsonl": "24bf28f9bcc93caf5932b5c39dcf1d9911bdc8ed7d9155572d46d26bf32d58e5",
+    "eligibility.json": "50acb3200b56c2a3f6af721ae5630c31a4a75401bdc3807d312aa4cf689e358c",
+    "evidence/10-tail-audit_report.txt": "8a2f81dd164a8542a05165555952b2ddb4f359f92581a703367521425723e39c",
+    "evidence/10-tail-inputs.sha256.txt": "12a852b17c6c729ff554cf4c882b204eed3d7d2ae82d8d2110e705c6913c1c5a",
+    "evidence/10-tail-postfix.diff.txt": "93fb139108304cc2a107c7d0b2b9c6b9938da3d55dc310ac4da8959ad8783f34",
+    "evidence/10-tailblind-audit_report.txt": "20fcd30397294ec9c4e3b71fb7fc2d3b90c1c790bd917d02c3ad0f29d13ef6cb",
+    "evidence/10-tailblind-blueprint.txt": "859cfcad089ff76e9daa9e8a8a5f5ef43ab632443645f2e77faa968a2a970b07",
+    "evidence/10-tailblind-inputs.sha256.txt": "a6cccc9ebfd4b2f20a1e5a48f33813f3d10b1ff2ecdbd101a94134452d062590",
+    "evidence/10-tailblind-postfix.diff.txt": "0351fc36d18289a81ea2c2422377828182676067c6818b1c797eb54543b836e0",
+    "postfix.diff": "3cfa3d76f9652e1715a2d1e32c37b5304ab125b961d3270adc53ac51174c5417",
+    "reproduce.sh": "06ce9ef545cb0b8ce2b5acba5177c765961963187884a96f712be4d61fbc99c9",
+    "results.txt": "5dc02cc520985ccb15ca9787c4d1f2cfe7a957cb4b24e4b00a9a2cc6145874aa",
+    "sources.md": "e792bcfb089521966feae1fdef0382639a6702a2d7b5f6cdd6ffcc60ad8fa758",
+    "trial-run.log": "85254b8afc092cb11a0bd3fee99c2219db8b68d3696b36cfe1deedf4c0e5cf47",
+    "trials/broader/results.txt": "3aa4e161a477055847c70475a463111bd8c76d0c8622c88bc2ce8f9bf301832a",
+    "trials/first-passing.txt": "5b33c65e23b97b30a1e4688acb59dd6f964f61ce31fcfe30167e1abde6c30b45",
+    "verify.py": "e8867e4c07264d5f2a7c1fe981c186fd65faff417cb242d1e9edd2ea3bfc3ef6"
+  }
+}

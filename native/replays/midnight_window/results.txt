@@ -1,0 +1,14 @@
+fourth moment counts 63 unit-invariant mask order checks 498
+strip 31 6 5 central moduli [2, 3, 6] lifts 8 loss share 1/8
+strip 31 6 23 central moduli [2] lifts 12 loss share 1/6
+strip 89 1 83 central moduli [] lifts 1 loss share 0
+strip 89 1 81 central moduli [] lifts 2 loss share 1/2
+physical lift integrations 23
+matched 30 1 strict length 1/870 triple length 1/145 closure of strict triple fills circle False
+matched 40 2 strict length 9/9880 triple length 19/1040 closure of strict triple fills circle False
+matched 64 3 strict length 51241/76245120 triple length 42843/1058960 closure of strict triple fills circle False
+matched 89 8 strict length 3406179849619/2974735650589560 triple length 2226810187813481/2974735650589560 closure of strict triple fills circle False
+matched 160 2 strict length 107/2009760 triple length 1441/1339840 closure of strict triple fills circle False
+matched 48 10 strict length 91444088693/11791541773440 triple length 1 closure of strict triple fills circle True
+matched 60 13 strict length 1224018310305664943/143767664861164344000 triple length 1 closure of strict triple fills circle True
+all tests passed

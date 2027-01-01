@@ -1,0 +1,30 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_MIDNIGHT_ELECTED_ROW_LISTS",
+      "kind": "proto_definition",
+      "symbol": "a(t;u,v,w), F, R_uv",
+      "definition": "W⊆V integer labels. For three distinct winning centers at Haar time t write a for the primitive integer row orthogonal to their speed vector (u,v,w) and numerator vector (n_u,n_v,n_w), defined up to sign. F=max_i |a_i|. On each ordered pair specify a deterministic (independent of Haar time t) finite set R_uv of nonzero signed rational ratios, reciprocal on reversal. A row is covered when a_i/a_j belongs to R_ij on all three pairs.",
+      "invariants": [
+        "Distinct winning centers imply no zero coefficient.",
+        "Changing the time lift preserves the row.",
+        "The election uses all speeds and precedes any triple restriction."
+      ],
+      "status": "proved_unaudited",
+      "source": "Midnight w08 five, blueprint.md Steps 1–5."
+    },
+    {
+      "id": "OBJ_MIDNIGHT_VALUATION_PANEL",
+      "kind": "proto_definition",
+      "symbol": "α, θ_i, m_i, e_i, S",
+      "definition": "At distinct primes p_i with minimum tending to infinity take positive weights θ_i summing to one, integers m_i≥0, e_i≥1. Each speed v in the part has ν_{p_i}(v)≤m_i (bit one) or ν_{p_i}(v)≥m_i+e_i (bit zero). For all but o(N²) ordered pairs the weighted joint bit frequencies differ uniformly by o(1) from the product of Bernoulli(α) laws for fixed 0<α<1. Set S=min_i e_i log(p_i)/θ_i. Singleton mass of a triple is the sum of weights of columns carrying exactly one bit one.",
+      "invariants": [
+        "No restriction on the residues within either valuation range.",
+        "Ordinary nondivisibility is m_i=0, e_i=1."
+      ],
+      "status": "proved_unaudited",
+      "source": "Midnight w08 five, blueprint.md Steps 13–19."
+    }
+  ],
+  "counterexamples": []
+}

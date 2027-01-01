@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Exact referee controls for the revised THM_MIDNIGHT_ODD_LOW_INTERVALS.
+
+Integers and Fractions only. Prints PASS/FAIL lines, exits 1 on any FAIL.
+"""
+from fractions import Fraction as F
+from math import gcd
+import sys
+
+OUT = []
+BAD = []
+
+
+def rec(name, ok, detail=""):
+    OUT.append(("PASS " if ok else "FAIL ") + name + ((" | " + detail) if detail else ""))
+    if not ok:
+        BAD.append(name)
+
+
+def primes_upto(m):
+    return [p for p in range(2, m + 1) if all(p % d for d in range(2, p) if d * d <= p)]
+
+
+def blockers(a, q, n, top):
+    """Labels v<=top with ||v a/q|| <= 1/n, and whether any has equality."""
+    res = []
+    eq = False
+    for v in range(1, top + 1):
+        m = (v * a) % q
+        if q - m < m:
+            m = q - m
+        if m * n <= q:
+            res.append(v)
+            if m * n == q:
+                eq = True
+    return res, eq
+
+
+# ---- 1. constants of Steps 4-7 -------------------------------------------
+prod = F(1)
+for p in primes_upto(100):
+    prod *= 1 + F(1, p * (p - 1))
+ub = prod * F(100, 99)
+rec("C<=P100*100/99<49/25", ub < F(49, 25),
+    "floor(1e9*bound)=%d vs 1960000000" % ((ub.numerator * 10 ** 9) // ub.denominator))
+prod2 = F(1)
+for p in primes_upto(400):
+    prod2 *= 1 + F(1, p * (p - 1))
+ub2 = prod2 * F(400, 399)
+rec("C<=P400*400/399<49/25", ub2 < F(49, 25),
+    "floor(1e9*bound)=%d" % ((ub2.numerator * 10 ** 9) // ub2.denominator))
+C = F(49, 25)
+rec("2C/3=98/75 and (1/3)(4C/7)=28/75", F(2, 3) * C == F(98, 75) and F(1, 3) * F(4, 7) * C == F(28, 75))
+z0 = F(15, 56)
+rec("lines 7/12-(23/75)z and 1/3+(47/75)z meet at z=15/56 with value 421/840",
+    F(7, 12) - F(23, 75) * z0 == F(421, 840) and F(1, 3) + F(47, 75) * z0 == F(421, 840)
+    and 1 - F(98, 75) == -F(23, 75) and 1 - F(28, 75) == F(47, 75)
+    and F(1, 2) + F(1, 12) == F(7, 12) and F(1, 6) + F(1, 6) == F(1, 3))
+nu2odd = F(1, 4) * F(1, 1 - F(1, 4))
+nu3even = F(2, 3) * F(1, 1 - F(1, 9))
+rec("row densities 1/4 and 1/2", nu2odd * nu3even == F(1, 4) and (1 - nu2odd) * nu3even == F(1, 2))
+M = 2 ** 8 * 3 ** 5
+c1 = c2 = 0
+for r in range(1, M + 1):
+    a2 = 0
+    x = r
+    while x % 2 == 0:
+        x //= 2
+        a2 += 1
+    a3 = 0
+    while x % 3 == 0:
+        x //= 3
+        a3 += 1
+    if a3 % 2 == 0:
+        if a2 % 2 == 1:
+            c1 += 1
+        else:
+            c2 += 1
+rec("row densities counted on [1,62208]", abs(4 * c1 - M) <= 4 * 40 and abs(2 * c2 - M) <= 2 * 40,
+    "counts %d %d of %d" % (c1, c2, M))
+ok = True
+for s in (F(2, 3), F(7, 10), F(3, 4), F(5, 6), F(99, 100)):
+    t = 2 * (1 - s)
+    ok = ok and 0 < t <= s and t <= 1 and 2 - t == 2 * s and 4 - 2 * t == 4 * s
+    ok = ok and s - (1 - F(421, 840) * t) == (1 - s) * F(1, 420)
+rec("clause (b) bookkeeping: t=2(1-s)<=s, (2-t)=2s, (4-2t)=4s, surplus (1-s)/420", ok)
+tbad = 2 * (1 - F(13, 20))
+rec("s<2/3 breaks t<=s (scope is needed)", tbad > F(13, 20))
+
+# ---- 2. Step 3: exact blockers, ranges, disjointness ----------------------
+n3 = 0
+ok_set = ok_eq = ok_rng = ok_dis = ok_low = ok_int = True
+for n in range(6, 43):
+    for t in (F(1, 5), F(1, 3), F(1, 2), F(2, 3), F(3, 4), F(1)):
+        tn = t * n
+        for r in range(1, 3 * n):
+            if r % 2 == 0 or not (0 < r < tn):
+                continue
+            lo = 2 * n - min(F(r), tn - r)
+            seen = set()
+            for q in range(n, 2 * n):
+                if not (lo < q < 2 * n) or gcd(r, q) != 1:
+                    continue
+                n3 += 1
+                a = pow(r, -1, q)
+                got, eq = blockers(a, q, n, 3 * n)
+                g1 = [q - r, q, q + r]
+                g2 = [2 * q - r, 2 * q, 2 * q + r]
+                want = sorted(v for v in set([r] + g1 + g2) if 1 <= v <= 3 * n)
+                ok_set = ok_set and got == want and r < q
+                ok_eq = ok_eq and not eq
+                ok_rng = ok_rng and all((2 - t) * n < v < (2 + t) * n for v in g1)
+                ok_rng = ok_rng and all(v > (4 - 2 * t) * n for v in g2) and max(g1) < min(g2)
+                ups = [v for v in g1 + g2 if v <= 3 * n]
+                ok_dis = ok_dis and not (seen & set(ups)) and len(set(ups)) == len(ups)
+                seen |= set(ups)
+                ok_low = ok_low and all(v > tn for v in ups)
+                if t <= F(2, 3):
+                    s = 1 - t * F(1, 2)
+                    ok_int = ok_int and all(v > 2 * s * n for v in ups) and tn <= s * n
+rec("Step 3 blockers are exactly r,q-r,q,q+r,2q-r,2q,2q+r clipped; r<q", ok_set, "%d trials, n=6..42, six t" % n3)
+rec("Step 3 no contact (equality) at any trial", ok_eq)
+rec("Step 3 upper labels in the open ranges of H, boundary (2+t)n=(4-2t)n excluded", ok_rng)
+rec("Step 3 fixed r: upper label sets disjoint across q", ok_dis)
+rec("Step 3 upper labels above tn (L,H disjoint)", ok_low)
+rec("clause (b) charged labels avoid [sn,2sn] except possibly sn", ok_int)
+
+# ---- 3. Step 7: band (3n,4n) witnesses ------------------------------------
+n7 = 0
+ok7 = ok7e = True
+for n in range(6, 43):
+    for r in range(1, n):
+        if 3 * r >= n:
+            continue
+        for q in range(3 * n + 3 * r + 1, 4 * n):
+            if gcd(r, q) != 1:
+                continue
+            n7 += 1
+            a = pow(r, -1, q)
+            got, eq = blockers(a, q, n, 3 * n)
+            ok7 = ok7 and got == [r, 2 * r, 3 * r] and r < q
+            ok7e = ok7e and not eq
+rec("Step 7 blockers at coprime 3n+3r<q<4n are exactly r,2r,3r", ok7, "%d pairs, n=6..42" % n7)
+rec("Step 7 no contact at any witness", ok7e)
+
+# ---- 4. integer adversary: fill [sn,2sn], greedy cover of both families ---
+for n in (60, 90, 120):
+    band = []
+    for q in range(3 * n + 1, 4 * n):
+        for a in range(1, q):
+            if gcd(a, q) == 1:
+                band.append((a, q))
+    bcov = [blockers(a, q, n, 3 * n)[0] for (a, q) in band]
+    for s in (F(2, 3), F(3, 4)):
+        t = 2 * (1 - s)
+        tn = t * n
+        odd = []
+        for r in range(1, n, 2):
+            if not r < tn:
+                continue
+            lo = 2 * n - min(F(r), tn - r)
+            for q in range(n, 2 * n):
+                if lo < q and gcd(r, q) == 1:
+                    odd.append((pow(r, -1, q), q))
+        ocov = [blockers(a, q, n, 3 * n)[0] for (a, q) in odd]
+        cov = ocov + bcov
+        nodd = len(odd)
+        by = {}
+        for i, lab in enumerate(cov):
+            for v in lab:
+                by.setdefault(v, set()).add(i)
+        V = set(v for v in range(1, 3 * n + 1) if s * n <= v <= 2 * s * n)
+        filled = len(V)
+        alive = set(range(len(cov)))
+        for v in V:
+            alive -= by.get(v, set())
+        start = len(alive)
+        while len(V) < n:
+            best = None
+            gain = -1
+            for v in range(1, 3 * n + 1):
+                if v in V:
+                    continue
+                g = len(by.get(v, set()) & alive)
+                if g > gain:
+                    gain = g
+                    best = v
+            V.add(best)
+            alive -= by.get(best, set())
+        wodd = sum(1 for i in alive if i < nodd)
+        wband = len(alive) - wodd
+        Lc = sum(1 for v in V if 0 < v <= tn)
+        Hc = sum(1 for v in V if (2 - t) * n < v < (2 + t) * n or (4 - 2 * t) * n < v <= 3 * n)
+        W = len(alive)
+        rec("adversary n=%d s=%s: greedy list of n labels still leaves strict witnesses" % (n, s), W > 0,
+            "filled=%d |V|=%d families=%d+%d before=%d after: odd=%d band=%d total=%d, 1000*W/n^2=%d, |L|+|H|=%d, floor(421tn/840)=%d"
+            % (filled, len(V), nodd, len(band), start, wodd, wband, W, (1000 * W) // (n * n), Lc + Hc,
+               (F(421, 840) * tn).__floor__()))
+
+for line in OUT:
+    print(line)
+print("SUMMARY %d lines, %d FAIL" % (len(OUT), len(BAD)))
+sys.exit(1 if BAD else 0)

@@ -1,0 +1,50 @@
+# Referee check · revised THM_MIDNIGHT_ODD_LOW_INTERVALS
+
+Model: Claude Fable 5.2 (`claude-fable-5-2`). 1 January 2027 UTC, offline, independent pass. Paths are relative to the sprint root N.
+
+Reviewed: the card in `chair/releaseC5/proposed.jsonl` (change in `chair/releaseC5/cards.diff`: clause (c) gains "For any fixed 2/3≤s<1,") against Steps 1–7 of `chair/release10/overlay/native/replays/midnight_exits/blueprint.md` and `OBJ_MIDNIGHT_ODD_LOW_TRIALS` in `chair/release10/overlay/native/objects.yaml`. Input hashes: [inputs.sha256](inputs.sha256). Exact controls: [check.py](check.py), [results.txt](results.txt) (22 lines, 0 FAIL, about 3 s, no heavy CPU).
+
+## Verdict
+
+**ACCEPT the revised card as written.** Clauses (a), (b), (c) are each proved by Steps 1–7. No mathematical objection. Four non-blocking notes in section 5. No dissent from the two earlier audits on Steps 2–7; their one scoping objection is met by this revision.
+
+## 1. Stepwise verdict
+
+1. **Step 1 setup. PASS.** Card hypotheses match: V⊆[1,3n], strict means ‖vt‖>1/n for all v, K counts reduced strict fractions through 6n.
+2. **Step 2 claim. PASS.** Equals clauses (a), (b), (c); see section 2.
+3. **Step 3 high labels. PASS.** In a trial n+r<q<2n, so ‖va/q‖≤1/n iff v≡cr mod q with |c|≤1 (c=±1 gives 1/q<1/n, |c|≥2 gives ≥2/q>1/n, so no contact ever). Height excludes k≥3 by 3q−r>3n+2r. Blockers are exactly r, q−r, q, q+r, 2q−r, 2q, 2q+r clipped to 3n. First group lies in ((2−t)n,(2+t)n), second above (4−2t)n+r, and first<2n+r<second. For fixed r, |q−q′|<r and r odd give disjoint upper sets across q. Rebuilt by hand and checked exactly on 5,099 trials (n=6…42, six values of t).
+4. **Step 4 forcing. PASS.** Coprime count D/h(r)+O(2^ω(r)). A missing odd r with min(r/n,t−r/n)>(z+δ)h(r) has ≥δn−O(√n) strict trials, so o(n) such r. Σ_{r≤M}h≤CM and Σ(h−h_P)≤CM/P rebuilt from h=Σ_{d|r squarefree}1/φ(d). **C<49/25 exact:** product over p≤100 times 100/99 is 1.959641633…<1.96 (tail ≤exp(Σ_{m>100}1/(m(m−1)))=exp(1/100)≤100/99). Margin 3.6·10⁻⁴, thin but exact; with p≤400 the bound is 1.947768….
+5. **Step 5 two bounds. PASS.** Odd classes have conditional mean of h_P at most 2C/3<98/75, omitted length ≤2W per class. Classes prime to 6 on (tn/2,tn) have mean 4C/7, one-sided length W, share 1/3, giving (4C/21)<28/75. Limits n, then P, then δ are in a valid order (z≤3).
+6. **Step 6 triples. PASS.** Parity pairs of (ν₂,ν₃): (1,0),(0,0),(1,1) for the first collection and (0,0),(1,0),(0,1) for the second, so a label fixes its row. Densities 1/3·3/4=1/4 and 2/3·3/4=1/2 (also counted on [1,62208]: exactly 15,552 and 31,104). First collection is even, disjoint from odd L. Second avoids labels >tn/2 prime to 6. Lines 7t/12−(23/75)z and t/3+(47/75)z meet at z=15t/56 with value 421t/840. H is charged once.
+7. **Step 7 implication. PASS.** See section 3.
+
+## 2. The three clauses
+
+1. **(a) PASS.** Both hypotheses are stated inside the clause for fixed 0<t≤1. Steps 3–6 give |L|+|H|≥(421/840)tn−o(n). Step 7 is not used. L and H are disjoint for every 0<t≤1 since tn≤n≤(2−t)n and the range is open there.
+2. **(b) PASS.** Fixed 2/3≤s<1, t=2(1−s)∈(0,2/3]. K=o(n²) gives the trial hypothesis (q<2n, pairs give distinct fractions as r<q) and, by Step 7, the triple hypothesis. Then (2−t)n=2sn, (4−2t)n=4sn, tn≤sn, so L∪H meets [sn,2sn] in at most the point sn (only at s=2/3). Omissions ≥ sn−(n−(421/840)·2(1−s)n)−o(n)=(1−s)n/420−o(n). "In particular" needs Step 7, which the source line covers.
+3. **(c) PASS, and the added scope is necessary and sufficient.** Fix s. If the combined count of strict fractions in the odd trials at t=2(1−s) and at orders in (3n,4n) were not Ω(n²), a subsequence has o(n²) of them. Along it the trial hypothesis holds directly and the triple hypothesis holds by Step 7 (its witnesses have 3n+3r<q<4n). Then (a) and the arithmetic of (b) give ≥(1−s)n/420−o(n) omissions, contradicting o(n). The same argument with a diagonal sequence gives constants c(s), η(s)>0 and n₀ valid for every list with |V|≤(1+η)n and ≤ηn omissions, which is what Ω_s means. The budget cannot be dropped (V=[1,3n] has no strict time and no omission). s≥2/3 cannot be dropped in this proof (for s<2/3, t>s and L(t) overlaps the interval).
+
+## 3. Endpoints, disjointness, Step 7 counts
+
+1. **Endpoints.** At s=2/3 the label 8n/3=(2+t)n=(4−2t)n is excluded from H and is never a blocker (strict inequalities in Step 3, checked exactly). The only shared point is sn=tn. At t=1, H=V∩(n,3n]. Trials need min(r,tn−r)≥2, so none exist below n=6.
+2. **Step 7 witnesses are strict, not contacts.** For r<n/3 with r,2r,3r absent and coprime 3n+3r<q<4n, blockers are v=kq+cr with |c|≤3: k=0 gives r,2r,3r, k≥1 gives v≥q−3r>3n. |c|≥4 gives ≥4/q>1/n. Checked exactly on 2,440 pairs, n=6…42: blocker set is exactly {r,2r,3r}, no equality.
+3. **Count is quadratic.** With F≥cn failed rows, drop those with r≥(1/3−c/2)n. Each remaining window has length >(3c/2)n, and Σ1/h(r)≥(cn/2)²/(Cn/3) by Cauchy–Schwarz and Step 4, so at least (9c³/(8C))n²−O(n^{3/2}) pairs. For (b),(c), t≤2/3 gives length >n/3 with no pruning and c²n²/(Ct)−o(n²). Distinct pairs are distinct reduced fractions with denominator <4n≤6n.
+4. **Compact uniformity remark of Step 7. PASS**, not claimed by the card: moving s by o(1) changes the interval by o(n) labels and both trial families by o(n²) pairs.
+
+## 4. Dependencies and fallback
+
+1. `depends_on: []` is correct. Steps 2–7 use only the divisor bound, an Euler product, Markov, CRT and Cauchy–Schwarz. The source line names no claim after a trigger word.
+2. Parent `OPEN_S9_HALF_PREFIX_DENSITY` exists and is OPEN in the base snapshot. The card does not claim to settle it. All 14 evidence paths exist in the release10 overlay. `chair/releaseC5/cards.sha256` matches both files.
+3. The object agrees with the card on L, H and the trial ranges. Its two invariants are Step 3 (verified) and the single charge of H in Step 6.
+4. **If a clause failed (none did):** (a) rests on Steps 3–6 alone and would stand. (b) is (a) plus Step 7. (c) is (a) plus Step 7 plus the budget arithmetic. Withdrawing (c) would leave (a) and (b) unchanged.
+
+## 5. Notes, none blocking
+
+1. Integer adversary. Fill [sn,2sn], then add labels greedily up to |V|=n to cover both witness families. Strict witnesses left: 76, 177, 321 at n=60, 90, 120 for s=2/3 and 62, 141, 238 for s=3/4. W/n² stays at 0.021–0.022 and 0.016–0.017. The greedy list reaches |L|+|H|=⌊421tn/840⌋ or one less, as expected, since the free budget (1−s)n is (420/840)tn. Greedy, finite n: a control, not a minimum.
+2. The constant in Ω_s is not explicit and tends to 0 as s→1. The surplus is only tn/840.
+3. The release10 overlay copy of the card still has the old clause (c). The live card should be the C5 text. Frozen replay copies keep old wording by repo rule.
+4. Status AUDITED was set before the rewrite. This report is the fresh check of the rewritten text.
+
+## 6. Cutoffs
+
+Lint, graph summary and oracle were not re-run by me (time limit; the chair ran them at this snapshot). The two earlier audit reports were read at their rows for Steps 2–7 and the card notes only. Steps 8–23 and the other six cards in the proposal are out of scope. The wording in the replay's `delta_claims.jsonl` was not compared. Asymptotic error terms were checked by hand, finite identities and blocker sets by exact integer and Fraction arithmetic.

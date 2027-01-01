@@ -1,0 +1,87 @@
+# w09 triples · hostile audit of the elected row-list theorem (w08 five, Steps 1–12 and 17)
+
+Referee: Fable, offline, frozen base `b61f4777`. Filed 1 January 2027 UTC before the 04:00:55 deadline. The whole audit took about 30 minutes, so the depth of each item is stated in section 7. I had no earlier exposure to this proof.
+
+Audited: [blueprint Steps 1–12, 17](../../w08/five/blueprint.md), the card `THM_MIDNIGHT_ELECTED_ROW_LISTS` and its object in [delta_claims.jsonl](../../w08/five/delta_claims.jsonl), and [families.md](../../w08/five/families.md) as far as it bears on these steps. Objection carried: [w08 retained](../../w08/retained/audit_report.md). Inputs hashed in [inputs.sha256](inputs.sha256); the w08/five manifest checks clean. Controls: [verify.py](verify.py), [results.txt](results.txt), [second.txt](second.txt), [match.txt](match.txt), [ast.txt](ast.txt).
+
+## 1. Verdict
+
+**No break found. Steps 1–12 and 17 survive this audit with one wording gap that matters (G1) and three scope notes (G2–G4). No promotion is recommended on the strength of one 30-minute review.**
+
+1. I rederived every inference of Steps 2, 4, 5, 6, 7, 9, 10, 11, 12 and 17 from the statement. Each closes. Step 8 is the classical Erdős argument for integers with a divisor in a fixed-ratio interval and I checked its outline only.
+2. No integer falsifier. On five genuine lists at cutoffs three, four and five, every exact inequality that Steps 2, 4 and 5 assert for actual elected rows holds. The Step 4 bound holds on about 35,000 exact pair cases, the largest ratio to the bound being $171/344$.
+3. G1 (Steps 5–6): the loads must be taken over covered records only. With loads over all records the count of heavy ratios in Step 6 does not follow. The proof is right under the covered reading, which Step 2 allows. Repair in [postfix.diff](postfix.diff).
+4. The Retained Pairs objection stays in force and does not reach this card: Steps 1–12 and 17 import nothing from `THM_RETAINED_PAIRS`, neither its carded conclusion nor the intermediate estimates R1–R3.
+5. The transfer to genuine lists is **not** supplied by these steps. Step 3 needs bounded lists covering every relation of height $\le AN$; only Step 15 (under (5), outside this assignment) produces them for F4. Section 5.
+
+## 2. Verdict per step
+
+| Step | Claim | Verdict | Notes |
+|---|---|---|---|
+| 1 | election, widths, gate | pass | $D$ = number of distinct centres hit, because the least speed at a centre has the widest full window $1/(vN)$. At the original calibration $b_v/v=(1/v-x)_+$ is decreasing, so $Z$ equals the distinct short centres of `OBJ_FULL_CUTOFF_TRIPLES`. For general $b_v$ see G2 |
+| 2 | row unique, no zero entry, lift-free | pass | three winners have pairwise distinct centres (one owner per centre), so $(u,v,w)$ and $(n_u,n_v,n_w)$ are independent; $a_w=0$ would force $n_u/u=n_v/v$. Control: 0 zero entries in all records |
+| 3 | lists to (1) | pass given 2, 4, 10–12 | $(p-\ell^3)_+\le P(F\le AN)+O(A^{-1/2}/N^3)$, summed over at most $N^3$ triples; marked pairs cost $6(K-2)\cdot 8\,o(N^2)/N^2$ |
+| 4 | pair congruence $8/(qN^2)$ | pass, rederived | $|j|<(U+V')/N\le 2R$; $\gcd(Ar+B's,\,AU+B'V',\,q)=\gcd(A,B',q)=1$ by unimodularity, hence $e\mid j$ and one class of $l$ mod $q/e$; $(4R/e)(ge)\cdot 2/(gRN^2)=8/N^2$ on $[0,q)$. Needs the period hypothesis P1 below. No separation needed |
+| 5 | weights and (2) | pass, with G1 | pair weight $\le 1$ from Step 4 at $q=1$ and at most $K-2$ completions; record $\le 1/F$ from the congruence modulo the largest coefficient on the opposite pair; first inequality of (2) because $\gcd(q,t_0)=1$ by primitivity |
+| 6 | common factors | pass **under G1** | $q\mid a_v,a_w$ gives $q\mid B'$ at pair $u,v$; the number of unmarked such pair-ratios is $O(BN^2/(q\delta))$ only if their load is on records whose ratio at the pair $(u,w)$ is listed |
+| 7 | election density (3) | pass | disjoint winning sets of relative size $\beta_w/d$ inside the multiples of $d\mid L$; exact on period $L$. Dropping $\beta_v<\eta$ costs at most $6K^2\eta$ |
+| 8 | divisor estimate | pass at outline level | Chebyshev on $\omega_P(n)$ above $3s/2$ and on $\omega_P(dm)$ below; harmonic weights equidistribute mod the primorial as $G\to\infty$. Known theorem (Erdős 1935, recalled, unchecked offline) |
+| 9 | finish | pass | $w=L/d$, $L=t_0|Au+B'v|$, $d=|a_w|\le F=t_0G\le TG$; at most $BT\,o(G)/G$ per pair for $G>M$; bounded rows: at most $\sqrt{N E_+(W)}$ triples per pattern (rederived by Cauchy on $au+bv$ and the two difference tables). Limit order $N$, then $M$, then $T$, then $\eta,\delta$ is consistent |
+| 10 | large rows, relation $c$ | pass | $F\le\max|U\times n|<2H/N$; pigeonhole on a cube of side $4\lceil\sqrt H\rceil$ since $S^2>3H$ |
+| 11 | translation (first sampling error) | pass | $(t,s)\mapsto tU+sL^\perp$ is Haar on the plane torus; displacement $\le|c|/|U|\le 8\sqrt6/(\sqrt A N)$; level $c\cdot n\ne0$ when $\|c\|_\infty\le AN<F$ |
+| 12 | slices (second sampling error) | pass | one class of integer points per level because $c$ is primitive; mass at level $j$ equals the density $f(j)$ of $c\cdot Y$; $f$ even and unimodal, so $\sum_{j\ne0}f(j)\le\int f=8R_1R_2R_3$; level zero $\le 4R_iR_j/|c_k|$. Needs $R_i<1/2$ (G3) |
+| 17 | load test | pass given 2 | at most $1/\delta$ ratios of load $\ge\delta$ per pair; Step 2 as a black box with these lists; averaging for the $cN^2$ pairs. Here the loads *defining the lists* may be taken without lists; that is harmless, since Step 2 holds for any deterministic lists |
+
+### Independent chain for Step 2, in my own order
+
+Write $\mathrm{wt}=P\cdot N^2/[8(K-2)]$ and keep covered records only.
+
+1. *Pair bound.* For distinct speeds and any lift-invariant congruence $An_u+B'n_v\equiv0\bmod q$ with $\gcd(A,B',q)=1$, the pair hit at distinct centres has probability $\le8/(qN^2)$ (Step 4). Hence: total weight at a pair $\le1$; one record $\le1/F$; at a pair and a ratio, the records with $q\mid a_w$ weigh $\le1/q$ together.
+2. *Three discards.* Labels with $\beta<\eta$: probability $\le6K^2\eta$. Pair-ratios of covered load $<\delta$: weight $\le B\delta N^2$. Records with $\gcd(a_v,a_w)=q>T$ that survive: their ratio at $(u,v)$ has denominator divisible by $q$ and load $\ge\delta$, and all records on that pair-ratio have $q\mid a_v$. Counted from the pairs $(u,w)$, where the ratio is listed, such records weigh $\le BN^2/q$ in all, so there are $\ll BN^2/(q\delta)$ such pair-ratios, each carrying $\le1/q$ with $q\mid a_w$. Sum over $q>T$: $\ll BN^2/(\delta T)$.
+3. *Grid count.* What is left has every pair gcd $\le T$. At the pair holding the largest coefficient, a ratio $A/B'$ with $G=\max(|A|,|B'|)$ and $t_0\le T$ allows only $w=L/d$, $L=t_0|Au+B'v|$, $d\le TG$, $\beta_w\ge\eta$. These own disjoint sets of at least $\eta L/(TG)$ points of the grid $\mathbb Z/L$ inside the multiples of their $d$, so their number is at most $\lambda G+(TG/\eta)\,\mathrm{dens}\{n:\exists d\mid n,\ \lambda G\le d\le TG\}=o(G)$. Each weighs $\le1/G$. So ratios with $G>M$ cost $BT\,o(1)$ per pair.
+4. *Bounded rows.* For $G\le M$ the row is one of finitely many; $\#\{au+bv+cw=0\}\le\sqrt{N\,E_+(W)}=o(N^2)$, each of weight $\le1$.
+5. Let $N\to\infty$, $M\to\infty$, $T\to\infty$, then $\eta,\delta\to0$.
+
+## 3. Gaps and scope notes
+
+- **G1 (Steps 5–6, wording, material).** "Records" must mean covered records (all three ratios listed) from Step 5 on, and the load of a ratio in Step 6 is its weight on covered records. Otherwise the second inequality of (2) is unavailable: without a list at the opposite pair the weight with a prescribed role divisible by $q$ is only bounded by $N^2$, not $BN^2/q$. Nothing is lost, since Step 2 counts covered rows only.
+- **G2 (card, scope).** For arbitrary deterministic $b_v$ the card's $Z$ is the *elected* count. It equals the distinct-centre count of `OBJ_FULL_CUTOFF_TRIPLES` only when the least speed at a shared centre has the widest short window, which holds at the original calibration. The card should say so before any use with other widths.
+- **G3 (Step 10, constant).** "For large $N$" means $N\ge42$ uniformly in $A\ge1$ (box injectivity $R_i<1/2$ with the explicit enlargement $8\sqrt6A^{-1/2}/N$).
+- **G4 (Step 3, quantifiers).** The lists must be deterministic, reciprocal on reversal, of length $B_A$ independent of $N$, and cover the ratios at **all three** pairs of every relation of height $\le AN$ on the family.
+
+## 4. Separation, prefix and period hypotheses
+
+- **Separation: none.** Step 4 holds for every pair of distinct speeds with any common factor. The only separation-type input is distinct centres (nonzero determinant), and the election supplies it. Controls include non-coprime pairs and shared centres.
+- **Prefix: none.** No partial sum over part of a period occurs. Step 4 counts all nonzero determinants $|j|<2R$; Step 7 uses a whole period.
+- **Period P1 (Step 4).** The congruence must be lift-invariant, i.e. $q\mid Au+B'v$. Supplied in Steps 5–6 by $a_ww=-t_0(Au+B'v)$, $q\mid a_w$, $\gcd(q,t_0)=1$, and for the single-record bound by the relation itself.
+- **Period P2 (Step 7).** All tested denominators divide $L$, so the density of multiples is exact modulo $L$.
+- **Period P3 (Steps 11–12).** The lattice $c^\perp\cap\mathbb Z^3$ with basis $U,L$ and area $|c|$, and $R_i<1/2$.
+- **Retained Pairs.** The objection of [w08 retained](../../w08/retained/audit_report.md) (carded hypothesis (1) fails on dense grids; prefixes beyond $\operatorname{lcm}$) is preserved. `THM_RETAINED_PAIRS` and `OBJ_RETAINED_DISCREPANCY` are listed in w08/five `inputs.jsonl` and `objects.json` but are not cited in Steps 1–12, 17, in projection.md or in sources.md. The card's `depends_on: []` is accurate for these steps. Any later use by the panel card must go through the lemma route R1–R3 there.
+
+## 5. Transfer to genuine lists (families.md)
+
+- Checked: F5. $kU_x\cdot ld+lU_y\cdot kd-3kl\cdot dU_z=0$; heights $\le12H^2=o(N)$ since $H^2/N=r^4/2^{r+1}$; integrality forces the designated row on every simultaneous full hit; pair support $O(M/N)$. One ratio per pair covers the designated rows, so Step 2 kills them; they are sparse anyway.
+- **Not a transfer:** Steps 1–12 and 17 give no unconditional statement about F4. Covering *all* relations of height $\le AN$ by bounded lists is Step 15 under (5), and $E_+(W)=o(N^3)$ for F4 is P1–P2. Neither was audited here. A model with no such lists is outside the theorem.
+- Not audited: F1–F4 and F6 beyond reading, the exact counts of F2, the smooth multipliers of F3, the CRT bases of F4.
+
+## 6. Exact controls on genuine lists
+
+Strict syntax check passes; two `-OB -S` runs are byte-identical ([match.txt](match.txt)). `int` and `Fraction` only. An earlier run without cutoff four is kept in [first/](first/).
+
+| Control | Content | Result |
+|---|---|---|
+| RACE | exact sweep of the circle with least-speed election and full gate at $K=3,4,5$, original calibration, on: forced rows $k\cdot35,\ l\cdot43,\ d\cdot26$ ($35+43=3\cdot26$); squares $20^2..31^2$; nine co-divisors of 720 (shared centres); ten primes; the forced list inside a 12-speed exterior list. Also full widths on two lists | 0 zero-entry rows; pair weight, record weight times $F$, and congruence weight times $q$ ($2\le q\le12$) never exceed their bounds; gated score never above $r^3$ |
+| STEP4 | $P(\text{pair hit, distinct centres},\ An_u+B'n_v\equiv0\bmod q)$ without election, all pairs of four lists, $|A|,|B'|\le4$, $q\le7$, $N=3$ and $9$ | 34,842 cases, **0 violations**, largest $PqN^2/8=171/344$ |
+| STEP7 | co-divisor family of 720 | $\sum\beta_w/d=17/45$, equal to the density of multiples of the nine denominators |
+| STEP10 | exact $P(F>AN)$ for single triples against the explicit bound $8R_1R_2R_3+1_{\|c\|_\infty>AN}4R_iR_j/|c_k|$ | 12 triples, 0 violations. Four have positive mass above $AN$, equal to $0.860$, $0.992$, $0.860$ and $0.9992$ of $\ell^3$ (exact fractions in results.txt), each below $\ell^3$ and inside the bound; three of them charge level zero |
+| S17 | covered mass with the $B=1,2,3$ heaviest ratios per pair | share of the gated mass whose three ratios are each the heaviest at their pair: squares $0.14$ at four and $0.13$ at five, primes $0.12$ and $0.11$, forced list $0.37$ at both, co-divisors $1$ (three records). Ratios are diffuse on the two low-energy lists, as Step 17 requires of any excess. Finite, no limiting content |
+
+Startup on the frozen snapshot: lint passed ([lint.txt](lint.txt)), oracle passed ([oracle.txt](oracle.txt)), the question and its five cards were looked up ([topic.txt](topic.txt)). Cross-check against the audited `THM_S10_CUTOFF_THREE`: every cutoff-three score is below $r_N^2$ (largest $0.68$ against $2.56$).
+
+Limits. These are finite checks. STEP10 has small reach: eight of the twelve triples have no row above $AN$ at these sizes. The runs were made directly, not through `cpu-run` (about one minute each on one core); I did not read GPU-POLICY.md in the time available. No control touches Step 6 (needs growing $q$) or Step 8. No finite race predicts a limiting sign.
+
+## 7. Depth and what remains open
+
+- Rederived in full: Steps 2, 4, 5, 6, 7, 9 (including the energy count), 10, 11, 12, 17. Outline only: Step 8.
+- Not read: w03 project Step 13 (Step 8 is self-contained), projection.md beyond its header, Steps 13–16 and 18–20, w08/five verify.py.
+- **Open, stated separately.** (a) `OPEN_FIXED_CUTOFF_TRIPLES` itself. (b) Whether bounded covering lists exist on any list outside the panel hypothesis; Step 17 only says what a counterexample must look like (diffuse ratios at $cN^2$ pairs on rows $\le AN$). (c) Lists with $E_+(W)\ne o(N^3)$: the bounded-row term is then uncontrolled, and the hypothesis cannot simply be dropped. On a block of consecutive speeds the row $(1,-2,1)$ with one ratio per pair should carry mass of order one (my heuristic, not computed). This is the regime of `BARRIER_FIXED_CUTOFF_DENSITY`, which I read in the topic listing only. (d) The panel card `THM_MIDNIGHT_VALUATION_PANEL` and the strict deficit for F4: not audited. (e) A second independent audit of Step 6 and Step 8 at full depth.

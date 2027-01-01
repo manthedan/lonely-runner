@@ -1,0 +1,13 @@
+1d945af8e7a862807d78c937bb8b3c98acc793a48eed5f9e374edca5212088e3  ../../w08/exits/blueprint.md
+a1003dd3ce92842ec660c63cfee157a96afbc1d8e370dac3cc8a17b99d1189dd  ../../w08/exits/crosscheck.txt
+c0b520b25c946ba1619943e5ff5e3966ec760d9cd4a23ae534d1806e0faa4076  ../../w08/exits/crosscheck.py
+0258adf51eb9d5b655f7f151026d4767b4605ab2632ec0f37cabd6383bf7b483  ../../w08/exits/verify.py
+9e805df26696736d303fe2bff1dd45166bad94adfb0e0df057b549b0c88ab82e  ../../w08/exits/results.txt
+5f2d27b313f8c5486ffd6c6dc845db602c74f3cbc3d57f7e4737f0ed00487bee  ../../w08/exits/delta_claims.jsonl
+42d700daf1bc711d0fbd70e86049f9543407b07511e00bb9a730f8eb7988f806  ../../w08/exits/delta_objects.yaml
+621337d0975eb2f70d1b2144d11d49af7e055224efcd6d6ec47479b6c27b7369  ../../w08/exits/inputs.json
+b66e3ddad7649705d252e6597051b8fac6f4d2f391025fc01a58dfde48481fdd  ../../w08/exits/manifest.sha256
+7422976397f728641ab3cce85bf6c6cb92ffaad3a0a375d560f318232a60140c  ../../decisions/09-common.md
+2efaf4f1fe4393d163243e348be74b5b72f4e72426de851070bec4bc68ad46e4  ../../decisions/c4-assignments.md
+baac76ceb30a1267becd32103ca2dd312f83308c0c694f780794905c51896b4c  ../../decisions/09-cards.jsonl
+4879055fc43570ed4b92b02f05e3c2ea062420525295f0cf956de72684742f67  ../../RESEARCH.md

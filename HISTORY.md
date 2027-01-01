@@ -6,6 +6,14 @@ For the current card of any claim named here, run `python3 native/query_graph.py
 
 Add a new entry directly below this line and leave the older ones as they are.
 
+## Deletions and rational times, 1 January 2027
+
+- **Six terms.** [Two complementary proofs](native/blueprints/midnight_near.md) give a lower bound of sharp worst-case order in long blocks of retained upper-half entries near a progression. The strict triple argument alone fails on some sparse changes. The closed-time proof keeps isolated points.
+- **Original speeds.** The [distribution of attainable distances](native/blueprints/midnight_clearance.md) is sharp to leading order, even with a single replacement.
+- **Rational times.** At height 3n, [seven samples](native/blueprints/midnight_exits.md) test each low interval exactly. The reduction leaves a density bound open.
+- **Fixed cutoff.** For sublists of small additive energy, [bounded ratio lists](native/blueprints/midnight_lists.md) capture negligible gated weight. The prime valuation application has additional hypotheses. The uniform estimate remains open.
+- **Limits.** Independent AI reviews are archived with the proofs. Human review is pending. The general Lonely Runner Conjecture and the unrestricted six-term test remain open. No numerical onset or priority is claimed.
+
 ## Optimal replacements in a progression, 31 December 2026
 
 - **Free placement.** The [free-location proof](native/blueprints/replication_limit.md) answers `OPEN_REPLICATION_LIMIT`. After $`m`$ replacements in $`Q[1,N-1]`$, with $`m\to\infty`$, $`m=o(N)`$ and $`\log^* N=o(m)`$, doubling suitably placed omissions gives the optimal leading strict safe length. It improves strictly on terminal placement. Any two near minimizers agree up to $`o(m)`$ omissions and insertions. Speeds outside $`Q\mathbb Z`$ and arbitrarily tall replacements are allowed.

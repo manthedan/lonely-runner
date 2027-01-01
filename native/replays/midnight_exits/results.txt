@@ -1,0 +1,32 @@
+decomposition K, top intervals U, failed low cells E, strict top count, free, long inverse
+EX_CONSEC_12 (0, 0, 0, 0, 0, 0)
+EX_DOUBLES_12 (0, 0, 0, 0, 0, 0)
+EX_TRIPLES_PLUS1_12 (0, 0, 0, 0, 0, 0)
+EX_N12_CAP (0, 0, 0, 0, 0, 0)
+EX_N32_OUTLIER (4, 2, 2, 2, 0, 0)
+EX_V6PP_12 (170, 0, 77, 0, 0, 40)
+EX_ODDS_2N_12 (141, 8, 57, 20, 5, 32)
+n8 (0, 0, 0, 0, 0, 0)
+n13 (2, 0, 2, 0, 0, 0)
+only-six (1368, 34, 156, 720, 6, 56)
+all-high (572, 2, 270, 2, 0, 176)
+three equality grids at n=18 passed
+mean reciprocal bound 2349832724996167004405882279727915626996097721572091/1199113493722038192248196154432413201493068349440000 intersection 421/840 short rows checked 12101
+cell checks n=6.. 26 coprime pairs 9535 small covers 45683 maximal or smaller failures 12637
+individual necessity frequency {(0, 1): 2709, (1, 1): 3475, (1, 2): 804, (1, 3): 367, (2, 3): 135, (1, 4): 186, (3, 4): 121}
+one menu race n=40, minimum half omissions 11 K 2012
+  required (0, 1) r,p 3 70 only strict fraction 47/70
+  required (1, 1) r,p 3 59 only strict fraction 21/62
+  required (1, 2) r,p 7 55 only strict fraction 17/117
+  required (1, 3) r,p 4 61 only strict fraction 141/187
+  required (2, 3) r,p 15 41 only strict fraction 41/153
+  required (1, 4) r,p 4 55 only strict fraction 57/224
+  required (3, 4) r,p 3 53 only strict fraction 75/221
+transition n=40 r,q 16 61 time 137/199 hits [] contacts []
+transition n=40 r,q 17 61 time 59/200 hits [] contacts [95, 105]
+transition n=40 r,q 18 61 time 56/201 hits [97, 104] contacts []
+family n 120000 movers 119999 min gaps through step 7 180 single counts [52597, 180, 60, 60, 60] even trials 1182510
+one common upper label 324001 example role, index, supply [('left', 55921, 29), ('right', 58561, 57), ('three', 39615, 1), ('four', 57601, 57), ('six', 43203, 19), ('twice', 43201, 19), ('top', 109205, 19)]
+  pair 55921 189961 301803 324001
+  pair 58561 206879 324001 355197
+  independent strict witness 132001/228000 inverse 12001

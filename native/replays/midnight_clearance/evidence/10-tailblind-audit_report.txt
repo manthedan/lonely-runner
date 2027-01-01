@@ -1,0 +1,114 @@
+# Clearance on the full safe set, blind review
+
+**Accept the deduction of [THM_MIDNIGHT_ACTUAL_CLEARANCE_TAIL](target.jsonl) from the declared estimates.**
+I found no mathematical gap in the assigned conclusion. The small-r case also has a direct proof using just the
+elementary lift count and the cost of extra speeds. For large r the estimate (2) of W Step 1 suffices.
+I assume the stated W estimate and have not audited W Steps 2–8. This is an external conditional assessment,
+with no graph status change, novelty determination, effective onset, or inference of six-term rejection.
+The submitted references are THM_MIDNIGHT_LOCAL_REJECTION (L) for its proof estimates and
+THM_MIDNIGHT_NEAR_TRIPLES (W) for strict triples. No rejection theorem is invoked.
+
+OpenAI Codex gpt-6.3-astra. No prior exposure to the submitted proof or controls.
+I began at 04:11:46 UTC, 1 January 2027. The [independent reconstruction](blueprint.md), exact tests and
+[their hashes](blind.sha256) were frozen at 04:17:11 UTC, before I began inspecting the submission at 04:17:14 UTC.
+The independent proof digest is `859cfcad089ff76e9daa9e8a8a5f5ef43ab632443645f2e77faa968a2a970b07`.
+See [scope and commands](sources.md) and [inspected inputs](inputs.sha256). The submitted proof digest is
+`18973d2975f1c08ccdd30e010dce9d0f5d9f1b781fbfa8aace18c0874ef1ad95`.
+
+## Assessment of the [submitted proof](../../chair/clearance09/blueprint.md)
+
+1. **Accept.** The observer is included. The n−1 speeds are distinct positive integers, g is any positive
+   integer and exactly r speeds lie outside the specified grid. All constraints defining Z are closed,
+   including isolated points, so compactness gives the maxima once the later steps give nonemptiness.
+   The error is o(n) uniformly in the prescribed r range. Thus at θ=1/6 the number attaining at least 1/6
+   is ≥ n−1−n/6−o(n). No common witness for those individual maxima is required.
+
+2. **Accept conditional on [W Steps 1,9](W1_and_9.txt).** For κ=19/20>12/13, β=1/20, the extra count
+   equals r and satisfies (1). The positive pointwise triple convolution implies that every target is a sum
+   of three strict safe times. At target 1/(2v) the triangle inequality rules out three norms strictly below
+   1/6. This includes the transition r=n^(19/20). For smaller r, L applies with ε=1/20. The service intervals
+   ((j−1/2)n,jn] are disjoint, and fixed j and extra determine m uniquely. Candidate n always counts
+   even if gn belongs to V. At least one of the r+1 candidates is used, including when r=0.
+
+3. **Accept using [L Steps 3–5](L3-5.txt).** In the low range the F length is min(m,⌊4d/5⌋+1)≥m/125
+   and xF≤99d/100. For m≤n/4 the period is full, and x≥1/2 clears retained multiples
+   and integral central hits since the index m is absent. In the high interval the F length is ≥39n/100,
+   xF≤22d/25, and nonservice means jd≥n/2, so jx≥21/20 for an integral multiple.
+   At n the zero offset works for units, with no integral central blocker. The two positive windows have
+   length divided by maximum offset 1/11 and 1/22. L Step 4 leaves each of two good lifts with more
+   than half the common window, so their offsets can coincide. For point windows both have zero offset.
+   In L Step 5 the lost base differences number <m/8 out of ≥m/2 for sufficiently large m.
+   For bounded m the periods are full once n is large, with no base loss, and the unit difference
+   construction covers the even subgroup also for m=1. Reduction from multiples of 2 modulo gm to
+   multiples of 2 modulo m is onto with equal fibers. L Step 4 supplies every lift in each such fiber,
+   including the even targets when g is even and m odd. Thus the proportion is strictly above 3/4
+   for each used m. Each m is handled separately, with no union of errors over m.
+
+4. **Accept.** Taking differences of two safe times costs strictly less than 1/3 under the exceptional
+   speed hypothesis. In the cyclic image of order k the open arc contains 2⌈k/3⌉−1 residues.
+   This is one for k=2,3 and ≤(2k+1)/3≤3k/4 for k≥4, with equality possible at k=4.
+   The strict coverage inequality and equal fibers force the image to be trivial, hence m|2b.
+   The remaining possibility m even and b/m half-integral gives a half-integer at odd U, losing at
+   most 11/(20m)≤11/40 under the perturbation. This leaves >1/6. Hence every used m divides b.
+   No retained b<n can be a multiple of a used m>n/2.
+
+5. **Accept.** Take the specific low window in Step 3 where x≥1/2. The fractional displacement
+   bx/(mn)≤11/20<1−θ cannot be on the upper side of the excluded arc. Therefore b<2θmn.
+   This also holds with one low omission. A larger second low index gives a least common multiple
+   ≥2m, so there are at most θn such positive indices. At most r extras remain.
+   With no low omission, Step 4 already excludes all standard exceptions.
+
+6. **Accept with a clarification.** A sole low omission and service of the other r candidates force
+   all extras to be multiples of g. When m(1+7r)>n/4 the stated O(1+r) bound follows immediately.
+   Otherwise x lies in [1−z,1−m/n] with lower end ≥3/4 and xF≤d. Count all g lifts before any parity
+   restriction. Pairing is unnecessary and shifts of U by m change every speed phase by an integer.
+   This explains why the optional parity cut of L Step 3 must not reduce the available length here.
+   The available 7gmr/n exceeds 6gmr/n since r≥1. At the surviving x, b<n and m≥2 imply displacement
+   <1/2. At m=1 Step 5 already gives b<2θn≤n/3. The displayed minimum bound follows
+   by using n/m for θm≥1 and θnz/(1−z)≤4(1+7r)/3 otherwise. The same constants work as θ tends to zero.
+
+7. **Accept for the card.** The repaired time 1/(2n) clears [2,n]. Spacing gives the lower count,
+   and Step 6 supplies the matching upper count. Independently, Z for this list is exactly
+   1/(2n)≤‖t‖≤(n−1)/n². The exact count is max(0,⌈θn²/(n−1)⌉−2), so equality at a threshold is excluded.
+   The card makes no assertion about a converse for real or integral equations. I recommend limiting
+   the closing sentence to that scope. [postfix.diff](postfix.diff) clarifies Steps 5–7 and applies cleanly
+   in a dry run. These are editorial changes. No proof repair is required for the card.
+
+## Recommended deduction
+
+For the distribution alone I prefer [the blind argument](blueprint.md). It replaces simultaneous divisibility
+at many missing indices by choosing one sufficiently large missing index m, including n as a candidate.
+An integral extra can exclude at most one candidate via (a/m)(n−m)<n with m|a, where the extra equals ga.
+If s₀ extras are nonintegral after division by g, the largest remaining m is ≥s₀+1. This gives
+φ(m)∏(1−1/p)≥1/2 over the forbidden denominator primes coprime to m. At least 1/12 of the unit classes
+place any fixed nonmultiple in the desired positive phase interval by the elementary mean cosine computation.
+Trimming F and subtracting the cost of extras still leaves a witness for that speed. Averaging all lifts
+on a full period when m≤n/3 takes a surviving offset within (1+12r)m/n of one. This gives ≤θn+2+13r
+exceptions for small r, including extras. For large r use W (2) directly or the submitted triple argument.
+This proof avoids needing L Step 5 and makes no claim about the stronger difference statement of submitted Step 3.
+
+## Exact checks and failed trials
+
+- [Independent controls](verify.py) use the complementary open-interval sweep, retaining touching endpoints.
+  They compare lengths to the frozen oracle and maximize on each closed component using both endpoints and
+  half-integers. [Results](results.txt) include 69 sharp thresholds and 12 isolated points at n=36.
+  Speeds 6 and 30 have maxima exactly 1/6 in the latter test.
+- At n=72, g=10 omit indices 4,5,6,66,69,71 and insert 720,1320,1380,1420,12,1644. At m=6, x=1/2,
+  U=5 and 7 fail separately at 12 and 1644. U=1 and 11 both survive, giving norms 151/864 and
+  137/864 at speed 70 on opposite sides of 1/6. Ignoring the sign or using every lift would fail.
+  At n=211 on [1,209]∪{211}, m=210, x=101/(100n), U=1 fails at 209 while U=13 survives.
+  This defeats keeping every inverse residue on the extended window.
+- [Post-freeze comparison](comparison.txt) reproduces the submitted output byte for byte. The independent
+  sweep agrees component by component and on every tested maximum, including the 1,260 stress settings
+  and eight sharp controls. The stress settings give 1,260 distinct lists, with n=7 and 12 sharp examples
+  also occurring in that collection. No positive excess occurred. In the added Step 6 check at n=96,
+  g=2 replace 6 in 2[1,95] by 2880. For m=3, U=1 and 4 have identical phases. Both fail at x=4/5,
+  both survive at x=7/8. Parity is immaterial here.
+- [Archived trial](../../chair/clearance09/trial-run.log) compared an oracle pair to a scalar. Its first
+  coordinate equals 1/6 as intended. The former time 1/(n+1) fails at speed n. Both issues are corrected
+  in the submission. The four broader divisibility exceptions affect only absent indices 5 at n=7 and 7
+  at n=8 under g=1,3. No exception in the retained lists was found. Finite checks give no asymptotic onset.
+- Both independent scripts and the submitted verifier pass the strict arithmetic syntax check and two
+  byte-identical optimized runs. [Reproduction details](sources.md) specify exactly what was run.
+
+Review and controls completed at Fri Jan  1 04:22:09 UTC 2027. No job was cut off.

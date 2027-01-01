@@ -1,0 +1,15 @@
+tight cases n, failures, sup excess
+7 0 0
+12 1 0
+20 2 0
+31 4 0
+60 9 0
+78 12 0
+123 19 0
+180 29 0
+finite stress
+finite exception with two low omissions 7 1 4 5 7 8 [5]
+omissions 0 cases 24 max excess record (Fraction(0, 1), 0, 36, 36, 13, 3, 13, 39) points 288
+omissions 1 cases 816 max excess record (Fraction(0, 1), 1, 24, 0, 13, 3, 5, 39) points 5774
+omissions 2 cases 420 max excess record (Fraction(0, 1), 0, 64, 24, 13, 3, 1, 11, 40, 79) points 1636
+finite exceptions to divisibility 4

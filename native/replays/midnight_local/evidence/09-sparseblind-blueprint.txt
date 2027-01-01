@@ -1,0 +1,121 @@
+# Independent first attempt on the sparse progression question
+
+**Verdict.** I obtain all three assertions and the replacement consequence. This is an unaudited reconstruction.
+I used the [blind question](../../decisions/c4-blind.md), the required startup, objectives, frozen graph and oracle only.
+I saw the pre-sprint six-term cards (including the rounding implication and examples) in [cards.txt](cards.txt).
+I saw no proposed proof, evidence, review, example or decision from this sprint concerning the result.
+No other theorem on races is needed. In particular I assume no safe time. No mathematical gap identified.
+The threshold in this argument is asymptotic. I make no claim for small n or for arbitrary lists.
+
+**Step 1 [definitions].** Fix $0<\epsilon<1$, $n$ sufficiently large in terms of it, $g\ge1$ integral,
+$V$ as in the question and $E=V\setminus g[1,n-1]$ of size $m\le n^{1-\epsilon}$. There are exactly $m$ missing indices.
+For a specified deletion write $K=K_v$. Suppose its equations pass. Put $F(t)=\text{label}(t)-\{t\}$ on the periodic lift of $K$.
+Then $F$ is odd by reflection and the two-term equations (the singleton at zero also suffices there).
+Every signed sum of at most six such points equal to zero modulo one has corresponding signed $F$-sum zero, by reflecting negative terms.
+This includes repetitions and isolated points. For large n, $K$ misses zero and is a finite union of closed intervals and points.
+
+**Step 2 [two choices of indices].** In case L fix any missing $q\le99n/100$.
+Take every odd $3n/5\le d\le5n/8$ coprime to $q$, with $gd\in V$ and no $w\in E$ equal to $agd$ for $1\le a\le n$ integral. Delete $gd$.
+There are $n^{1-o(1)}$ choices. Inclusion-exclusion for coprimality to $2q$ costs $O(2^{\omega(2q)})$ in error.
+Missing indices cost at most $m$. Each insertion rules out at most $n^{o(1)}$ choices since then $w/g$ is integral and at most $n^2$, and $d\mid w/g$.
+In case H there is no such missing $q$. Put $q=1$ and delete $g$. Among $n$ and the $m$ missing indices choose one $d$ as follows.
+Mark $n$ if some insertion is divisible by $gn$. Mark $d<n$ if some insertion equals $agd$ with $a<n/(n-d)$ integral.
+Each insertion marks at most one index. Indeed for $d<e\le n$ a common multiple of $gd,ge$ has multiplier at $gd$ at least
+$e/\gcd(d,e)\ge e/(e-d)\ge n/(n-d)$. Choose any unmarked $d$. Thus $99n/100<d\le n$.
+In both cases $gq$ is absent after deletion and every progression index remaining is different from $q,d$.
+
+**Step 3 [uniform estimates].** For fixed $k$ the ordered k-fold divisor function is $x^{o(1)}$ as an upper bound.
+Indeed for any $\alpha>0$ the factor $\binom{a+k-1}{k-1}\le k^a$ is at most $p^{\alpha a}$ for large primes and is $O_{p,k,\alpha}(p^{\alpha a})$ for each other prime.
+Products of local densities avoiding one or two residues at primes up to n are $\ge n^{-o(1)}$ if none is zero.
+For $s=1+1/\log n$, expansion gives $\prod_{p\le n}(1-p^{-s})^{-1}\le\sum_{j\ge1}j^{-s}\le1+\log n$, hence $\sum_{p\le n}1/p=O(\log\log n)$.
+These bounds justify the count in Step 2 and do not depend on g.
+
+**Step 4 [bands].** For $a_0=q$ or $d$ write $M=g a_0$, and let $U_M$ be residues $A\bmod M$ avoiding zero modulo every prime $p\mid M$, $p\le n$.
+In particular $A$ is a unit modulo $a_0$ (vacuously for 1). Use the points
+$t=(A+\delta/n)/M$, with the following restrictions in addition to $A\in U_M$.
+- At $q$ take $J=[51/100,9/10]$ for $\delta$. If $q>n/10$ require $-A^{-1}\bmod q$ to lie in the cyclic interval of $\lfloor q/1000\rfloor$ consecutive residues starting at $n-q$.
+- At $d$ in L take $[-1/4,1/4]$. At $d=n$ in H take just $\{0\}$.
+- At $d<n$ in H put $r=n-d$. Require $-A^{-1}\bmod d\in[d/8,7d/8]$ in standard representatives. Use $\delta\in(r/n)[51/50,11/10]$.
+
+**Step 5 [progression safety].** All remaining $gj$ clear $1/n$ there. For $q\mid j$ at the q band, $j/q\ge2$ so $(j/q)\delta/n$ suffices.
+There are no multiples of d left. At the L band at d use $(1-1/4)/d>1/n$, and at $d=n$ use the unit condition.
+For the positive bands and $jA\ne0\bmod a_0$, only $jA=-1\bmod a_0$ can approach too closely, since $0<j\delta<n$.
+It suffices that $j\delta\le n-a_0$. For $q\le n/10$ this is automatic. For larger q the largest such $j<n$ is at most $n-q+q/1000$,
+whose product with $9/10$ is below $n-q$ as $q\le99n/100$. In H at $d<n$ the largest such j is at most $7d/8$
+since $d/8>r$. Now $(7d/8)(11r/(10n))<r$.
+
+**Step 6 [insertions].** Call an eligible residue good if at most $\eta=10^{-4}$ of its band length fails membership in K, or in the point case if the point belongs to K.
+Only $O(n^{-\epsilon})M$ eligible residues are lost. For each insertion write $w/M=a/b$ in lowest terms, $b\mid M$.
+Average over all residues A with ineligible ones contributing zero. At fixed $\delta$ for $b\ge n/2$ the bad fraction is at most $2/n+1/b$.
+For smaller b the point case is safe by coprimality and the exclusion of $b=1$ at $d=n$.
+Otherwise write $\delta=L_0 u$ with $L_0=r/n$ in the last band of Step 4 and 1 elsewhere, so $|u|\le2$ and u has an interval of fixed positive length.
+Set $h=aL_0/n$. Failure requires $|aA+hu-bj|<b/n$ for some integer j.
+If $h<1/4$ this is impossible for $b>1$ by coprimality to b. For $b=1$ at q we have $a\ge2$, at L's d we have $a>n$,
+and at H's $d<n$ we have $a\ge n/r$. Thus in the small h case $1/n\le|hu|\le1/2$ whenever $b=1$.
+For $h\ge1/4$ there are $O(1+h)$ possible integers $bj-aA$ and each selects one residue modulo b and length $\le2b/(nh)$ in u.
+The mean loss per insertion is $O(1/n)$, proving the claim by summation and Markov's inequality.
+
+**Step 7 [sumsets].** Write G for the good residues of one band in $\mathbb Z/M$ and $H_M=2(\mathbb Z/M)$.
+Then $G-G$ has relative density $1-o(1)$ in $H_M$. Every signed triple from G, with any fixed pattern of signs, realizes every target in $1+H_M$ as its sum.
+Four positives realize every target in $H_M$. At either d band two positives also realize every target in $H_M$.
+Here and below the parity condition is void for odd M.
+
+**Step 8 [proof of Step 7, full and central bands].** For $U_M$ the normalized number of pairs for any allowed sum or difference is $\ge n^{-o(1)}$
+by the Chinese remainder theorem and Step 3 (avoid at most two classes per prime, only one at 2). Its density has the same lower bound.
+Summing over one summand gives the triple bound $\ge n^{-o(1)}$ in normalized counting. Losses of Step 6 are negligible for these counts.
+For H at $d<n$ the central restriction still leaves pairs for every allowed sum or difference.
+Among unrestricted pairs $A,B\in U_M$ with the given relation, the fraction satisfying the central restriction on A alone is $3/4+o(1)$.
+Indeed on the d coordinate change variables to $s=-A^{-1}\bmod d$. Nonvanishing of A and B at primes dividing d forbids at most two residues of s per prime,
+since B is a translate of $\pm A$. Interval inclusion-exclusion has error $O(3^{\omega(d)})$ against a total $\ge d\,n^{-o(1)}$.
+Other primes act independently, and extra lifts have constant multiplicity. The same holds for B, so both hold on at least $1/2-o(1)$ of the pairs.
+This proves the pair assertions also after losses, hence the higher sums by adjoining arbitrary good terms.
+
+**Step 9 [proof of Step 7, restricted q].** For $q>n/10$ use normalized Fourier coefficients and normalized convolution on $\mathbb Z/M$.
+With $\lambda=\lfloor q/1000\rfloor/q$, $\|\widehat{1_G-\lambda1_{U_M}}\|_\infty\le O(n^{-\epsilon})+q^{-1/4+o(1)}$.
+Indeed the restrictions factor through q and the product of primes $\le n$ dividing M but not q, via independent uniform coordinates.
+Characters nontrivial on their common kernel average to zero. The second coordinate costs at most one and Step 6 gives the first error.
+For the q coordinate put $S(a,b)=\sum_{x\bmod q,\ (x,q)=1}\exp(2\pi i(ax+b x^{-1})/q)$.
+Orthogonality gives $\sum_{a,b\bmod q}|S(a,b)|^4\le q^{4+o(1)}$.
+In fact it counts, with factor $q^2$, unit quadruples with equal pair sums and equal inverse pair sums.
+Writing the fourth entry as $x+y-z$, this requires $q\mid(x+y)(x-z)(y-z)$.
+The linear change to these three factors has fibers of size at most two. The number of triples with product divisible by q is at most $q^2\tau_3(q)$ by distributing prime powers.
+Scaling $x$ by units preserves the sum up to reindexing $(a,b)$ as $(au,b/u)$, an orbit of size at least $\varphi(q/\gcd(q,b))\ge q^{1-o(1)}/\gcd(q,b)$.
+Thus $|S(a,b)|\le q^{3/4+o(1)}\gcd(q,b)^{1/4}$. Expand the interval indicator at $-x^{-1}$, removing its mean.
+The normalized geometric sum at frequency $0<|b|\le q/2$ is $O(1/|b|)$ and $\sum_{1\le b\le q/2}\gcd(q,b)^{1/4}/b\le (1+\log q)\sum_{e\mid q}e^{-3/4}=q^{o(1)}$.
+This proves the Fourier estimate. Replacing $1_G$ by $\lambda1_{U_M}$ in a signed triple convolution costs at most three times this error uniformly,
+by telescoping, Fourier inversion and Cauchy-Schwarz on the two other transforms (Parseval). For differences the normalized $L^2$ cost is at most twice the error by Parseval.
+Step 8's unrestricted lower bounds now give all triple targets and all but $o(M)$ difference targets. Adjoin one good term for four positives.
+
+**Step 10 [labels].** Within each good band at A, $\Lambda(t)=F(t)+t$ has one value on its surviving points with the displayed real lift.
+Indeed $\Lambda(x)-\Lambda(y)$ depends only on $x-y$ by four terms, and is additive whenever two differences and their sum are realized by six terms.
+It vanishes near zero since the surviving band of positive length contains an interval. Its difference set contains all shifts up to half the band length by overlap.
+Subdivide into sufficiently small equal steps there, then halve any remaining realized difference. This proves constancy, trivial also for a point.
+Write $h(A)=\Lambda(t)-A/M$, independent of the choice of lift of A.
+For every relation of three good residues against three with equal sum modulo M, the sums of h are equal.
+Choose the same surviving offset for all six by the union bound and apply Step 1. Hence $f(A-B)=h(A)-h(B)$ is well defined on $D=G-G$
+(pad with a repeated term) and additive whenever $x,y,x+y\in D$.
+It extends to $H_M$ by $f'(x)=f(t+x)-f(t)$ with $t,t+x\in D$.
+For two choices $t,t'$ choose $u,u+x,t-u,t'-u\in D$ by density greater than $3/4$. Additivity compares each choice to u.
+For addition choose $t,t+x,t+x+y\in D$. Thus the extension is additive and zero since the group is finite. It agrees on D by taking $t=0$.
+Consequently $F(t)=C_{a_0}-\delta/(nM)$ on each good band, with one constant per index, and $C_d=0$ in L by symmetry and oddness.
+
+**Step 11 [offsets].** At q, for three or four signed terms any desired signed offset sum realized with each offset at least $1/50$ inside J is still realized using good survivors at any prescribed good residues.
+Perturb all but the last independently and uniformly by at most $1/250$ in either direction, adjusting the last to preserve the sum.
+All remain in J and each marginal density is at most 125, including the last by conditioning on all but one free perturbation. The union bound costs $4\cdot125\eta|J|<1$.
+
+**Step 12 [L contradiction].** Write $\theta=d/n$. For $(k,s)=(3,1),(4,2)$ choose $dX=-s\bmod 2q$ and $Y=(-s-dX)/q$.
+Then $X\equiv k\bmod2$ and Y is even. By Step 7 use k good q residues summing to X modulo $gq$ and two good d residues summing to Y modulo $gd$.
+Use opposite surviving d offsets by overlap. At q take offsets summing to $s/\theta$ by Step 11, starting all at $s/(k\theta)$.
+Multiplying the time sum by $gqd$ gives $-s+s=0\bmod gqd$. Therefore $k C_q=s/(gqd)$ by Steps 1 and 10. The two values conflict.
+
+**Step 13 [H contradiction].** Take $s=1,2$ with q signs $++-$ and $+++$ respectively, of net count $c=1,3$. Choose three good q residues with signed sum X.
+Set $Y=-s-dX$ and take $\ell=2$ for Y even, 3 otherwise. For each $z=\pm1$ take $\ell$ good d residues with sum $zY\bmod gd$ by Step 7, giving all their points sign z.
+Pick any surviving d offsets $\zeta_i$. Require signed q offsets summing to $T=(s-z\sum_i\zeta_i/n)/\theta$.
+Since $99/100<\theta\le1$ and $|\zeta_i|\le11/1000$, Step 11 applies starting at $(4/5,4/5,8/5-T)$ for $s=1$, or all $T/3$ for $s=2$.
+The signed times sum to zero modulo one. Thus $c C_1+z\ell C_d=s/(gd)$. Average over z to get $c C_1=s/(gd)$, again incompatible.
+
+**Step 14 [conclusion].** L proves assertion 2, H proves assertion 3 and together they prove assertion 1.
+For each rejecting deletion and every integer $u>0$ some $t\in K_v$ satisfies $\|ut\|\ge1/6$.
+Otherwise rounding $u\{t\}$ to the nearest integer and dividing by u gives a constant label on each component.
+For any required multiset the total rounding error is integral of absolute value strictly below one, hence zero. This contradicts rejection.
+The time may depend on u. Equality is allowed and taking $u=v$ also gives ordinary clearance.

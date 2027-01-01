@@ -1,0 +1,228 @@
+[
+  {
+    "id": "OPEN_S9_HALF_PREFIX_DENSITY",
+    "kind": "open_bridge",
+    "status": "OPEN",
+    "parent_wall": "OPEN_W66B_STABILITY",
+    "novelty": "unknown",
+    "hypotheses": "n counts the stationary observer. V is a set of n−1 distinct positive integers in [1,3n] with gcd 1. A strict witness is a reduced fraction a/q, 0≤a<q, with n·min(av mod q, −av mod q)>q for every v∈V. K(V) is the number of strict witnesses with q≤6n (OBJ_S9_WITNESS_COUNT). V is d-admissible if for every step G≥1 at least d of G,2G,…,⌊n/2⌋G are absent from V. 0<ε<1/2 is fixed and such that ⌈εn⌉-admissible lists exist for all large n.",
+    "conclusion": "Is there c_ε>0 such that for all sufficiently large n every ⌈εn⌉-admissible V has K(V)≥c_ε·n²? By THM_S8_FAREY_LINEAR at height 3n this is the same as a positive lower bound for the strict safe length on this class. Settled so far: the minimum of K is zero at n=8 and positive for 9≤n≤21, the latter confirmed by two programs for n=9–18 and by one program for the rest (THM_S9_WITNESS_MINIMA); a sequence with K=o(n²) must have at least εn/18−o(n) speeds strictly between 5n/4 and 5n/2 and one of x,2x,3x,4x present for almost every x≤n/2, and the two-multiple condition alone does not prevent K≥n²/192−O(n log n) (THM_S9_WITNESS_WINDOWS). Still open: every ε, already at height 3n; then heights beyond a bounded multiple of n. The fixed-cutoff triple counts of OPEN_FIXED_CUTOFF_TRIPLES are a different statistic and do not settle it.",
+    "depends_on": [
+      "THM_S9_WITNESS_MINIMA",
+      "THM_S9_WITNESS_WINDOWS",
+      "THM_S8_FAREY_LINEAR"
+    ],
+    "killed_by": [],
+    "source": "External Sprint 9 closing report and its follow-up experiment (27 December 2026); native/blueprints/sprint9_witness.md Step 9. Stated by the sprint as its outstanding rational-trial question; no review applies to a question.",
+    "evidence_paths": [
+      "native/replays/sprint9_witness/blueprint.md",
+      "native/replays/sprint9_witness/verify.py",
+      "native/replays/sprint9_witness/reproduce.sh",
+      "native/replays/sprint9_witness/results.txt",
+      "native/replays/sprint9_witness/blocked.txt",
+      "native/replays/sprint9_witness/crosscheck.py",
+      "native/replays/sprint9_witness/crosscheck.txt",
+      "native/replays/sprint9_witness/exact.cpp",
+      "native/replays/sprint9_witness/minima.txt",
+      "native/replays/sprint9_witness/race.hpp",
+      "native/replays/sprint9_witness/seeds.txt",
+      "native/replays/sprint9_witness/review.md",
+      "native/replays/sprint9_witness/delta_claims.jsonl",
+      "native/replays/sprint9_witness/delta_objects.yaml",
+      "native/replays/sprint9_witness/manifest.json",
+      "native/replays/sprint9_witness/manifest.sha256",
+      "native/blueprints/sprint9_witness.md"
+    ]
+  },
+  {
+    "id": "THM_S9_WITNESS_WINDOWS",
+    "kind": "theorem",
+    "status": "AUDITED",
+    "parent_wall": "OPEN_S9_HALF_PREFIX_DENSITY",
+    "novelty": "unknown",
+    "hypotheses": "n≥2 counts the stationary observer. V is any set of positive integers at most 3n (no condition on size or gcd). A strict witness is a reduced fraction a/q with n·min(av mod q, −av mod q)>q for every v∈V; K_j is the number of them with jn<q<(j+1)n. m_j is the number of integers 1≤x≤⌊n/2⌋ with x,2x,…,jx all absent from V. B₁, B₂, B₃ count the elements of V in (5n/4,5n/2), (3n/2,3n], (5n/2,3n]. Implied constants are absolute.",
+    "conclusion": "K₁≥m₁²/3−6m₁B₁−O(n log n); K₂≥2m₂²/3−10m₂B₂−O(n log n); K₃≥m₃³/(3n)−m₃B₃−O(n log n); K₄≥m₄³/(3n)−O(n log n). Hence along any sequence with K₁+K₂+K₃+K₄=o(n²): B₁≥m₁/18−o(n), B₂≥m₂/15−o(n), B₃≥m₃²/(3n)−o(n) and m₄=o(n). The condition that every x≤n/2 has x or 2x present does not by itself force few witnesses or a nearly full prefix: for 24|n the list [1,n−1]∖{even x : n/4≤x<n/2}∪(3n−n/8,3n] is n/8-admissible with gcd 1 and has K₁≥n²/192−O(n log n) (EX_S9_TWO_MULTIPLE_FAMILY). These are necessary conditions only; no lower bound for K on admissible lists follows.",
+    "depends_on": [],
+    "killed_by": [],
+    "source": "Follow-up experiment to External Sprint 9 (27 December 2026); native/blueprints/sprint9_witness.md Steps 5–8. One author, not reviewed in the sprint; the proof was checked line by line on import and the finite inequality tested exactly on 87 stored lists and three members of the family. Checked before import, see review.md.",
+    "evidence_paths": [
+      "native/replays/sprint9_witness/blueprint.md",
+      "native/replays/sprint9_witness/verify.py",
+      "native/replays/sprint9_witness/reproduce.sh",
+      "native/replays/sprint9_witness/results.txt",
+      "native/replays/sprint9_witness/blocked.txt",
+      "native/replays/sprint9_witness/crosscheck.py",
+      "native/replays/sprint9_witness/crosscheck.txt",
+      "native/replays/sprint9_witness/exact.cpp",
+      "native/replays/sprint9_witness/minima.txt",
+      "native/replays/sprint9_witness/race.hpp",
+      "native/replays/sprint9_witness/seeds.txt",
+      "native/replays/sprint9_witness/review.md",
+      "native/replays/sprint9_witness/delta_claims.jsonl",
+      "native/replays/sprint9_witness/delta_objects.yaml",
+      "native/replays/sprint9_witness/manifest.json",
+      "native/replays/sprint9_witness/manifest.sha256",
+      "native/blueprints/sprint9_witness.md"
+    ]
+  },
+  {
+    "id": "THM_S9_WITNESS_MINIMA",
+    "kind": "theorem",
+    "status": "AUDITED",
+    "parent_wall": "OPEN_S9_HALF_PREFIX_DENSITY",
+    "novelty": "unknown",
+    "hypotheses": "n counts the stationary observer. V is a set of n−1 distinct positive integers in [1,3n] with gcd 1. A strict witness is a reduced fraction a/q, 0≤a<q, with n·min(av mod q, −av mod q)>q for every v∈V. K(V) is the number of strict witnesses with q≤6n (OBJ_S9_WITNESS_COUNT). V is d-admissible if for every step G≥1 at least d of G,2G,…,⌊n/2⌋G are absent from V. 8≤n≤21 and d is one of ⌈n/8⌉, ⌈n/6⌉, ⌈n/4⌉.",
+    "conclusion": "For n=8,…,21 the following values of K(V) are attained by explicit d-admissible lists (stored with the package and recomputed from the definition): at d=⌈n/8⌉: 0,4,10,6,8,2,10,14,12,20,20,22,16,20; at d=⌈n/6⌉: 0,4,10,6,8,6,10,20,18,20,20,24,22,24; at d=⌈n/4⌉: 0,14,10,6,10,18,18,20,24,40,36,34,24,48; and at d=⌈n/8⌉ among lists with no strict witness of denominator ≤3n: 0,28,50,70,20,88,118,70,156,214,232,172,284,218. Each value is the minimum over all d-admissible V according to an exhaustive branch-and-bound search. Minimality was confirmed by a second, independent program (a pseudo-Boolean satisfiability check built directly from the definition) in these cases: d=⌈n/8⌉: n=8–14; d=⌈n/6⌉: n=8–14; d=⌈n/4⌉: n=8–14; the no-witness-through-3n row: n=8–17. In the remaining cases (d=⌈n/8⌉: n=15–21; d=⌈n/6⌉: n=15–21; d=⌈n/4⌉: n=15–21; the no-witness-through-3n row: n=18–21) the value is an upper bound attained by a list, and its minimality rests on the one branch-and-bound program only. Confirmed by both programs: the minimum is positive for every n from 9 to 18 at d=⌈n/8⌉, hence in all three classes; for n=19–21 positivity rests on the one program. At n=8 the minimum is zero, attained by {1,4,5,6,7,11,13}, whose only non-strict safe times are a/8 with a odd. At n=13, d=2 the minimizer {1,2,3,5,7,8,9,10,11,12,17,19} is unique (both programs), with witnesses 6/25 and 19/25. This is a finite computation and gives no bound for larger n.",
+    "depends_on": [],
+    "killed_by": [],
+    "source": "Follow-up experiment to External Sprint 9 (27 December 2026); native/blueprints/sprint9_witness.md Steps 1–4. Exhaustive branch-and-bound search by one author, not reviewed in the sprint. Audit on import: the search code was read for soundness (row construction, pruning bounds, cap handling, endpoints, integer ranges), every stored list was recomputed from the definition, and a second program by the auditor (pseudo-Boolean satisfiability with z3, direct numerators) re-proved the lower bounds listed in the conclusion; the cases it did not finish within its time limit are named there. Checked before import, see review.md.",
+    "evidence_paths": [
+      "native/replays/sprint9_witness/blueprint.md",
+      "native/replays/sprint9_witness/verify.py",
+      "native/replays/sprint9_witness/reproduce.sh",
+      "native/replays/sprint9_witness/results.txt",
+      "native/replays/sprint9_witness/blocked.txt",
+      "native/replays/sprint9_witness/crosscheck.py",
+      "native/replays/sprint9_witness/crosscheck.txt",
+      "native/replays/sprint9_witness/exact.cpp",
+      "native/replays/sprint9_witness/minima.txt",
+      "native/replays/sprint9_witness/race.hpp",
+      "native/replays/sprint9_witness/seeds.txt",
+      "native/replays/sprint9_witness/review.md",
+      "native/replays/sprint9_witness/delta_claims.jsonl",
+      "native/replays/sprint9_witness/delta_objects.yaml",
+      "native/replays/sprint9_witness/manifest.json",
+      "native/replays/sprint9_witness/manifest.sha256",
+      "native/blueprints/sprint9_witness.md"
+    ]
+  },
+  {
+    "conclusion": "s^2/24<=p_n(V)<=12K/(nH).",
+    "depends_on": [
+      "THM_WITNESS_DENSITY_EQ"
+    ],
+    "evidence_paths": [
+      "native/replays/sprint8_farey/blueprint.md",
+      "native/replays/sprint8_farey/reproduce.sh",
+      "native/replays/sprint8_farey/results.txt",
+      "native/replays/sprint8_farey/verify.py",
+      "native/replays/sprint8_farey/manifest.json",
+      "native/replays/sprint8_farey/manifest.sha256",
+      "native/blueprints/sprint8_farey.md"
+    ],
+    "hypotheses": "Integers H>=n>=2, nonempty integral V in [1,H], K reduced strict-clear fractions through 2H and s=K/H^2.",
+    "id": "THM_S8_FAREY_LINEAR",
+    "killed_by": [],
+    "kind": "theorem",
+    "novelty": "unknown",
+    "parent_wall": "OPEN_CASE1_ALL_CN",
+    "source": "External Sprint 8 farey/blueprint.md Steps 1–5.",
+    "status": "AUDITED"
+  },
+  {
+    "id": "THM_WITNESS_DENSITY_EQ",
+    "kind": "theorem",
+    "status": "LEAN_VERIFIED",
+    "parent_wall": "OPEN_CASE1_ALL_CN",
+    "hypotheses": "Integers H≥N≥2, nonempty V⊆[1,H]∩Z, s=K(V;2H)/H².",
+    "conclusion": "s²/24≤p_N(V)≤4√s.",
+    "depends_on": [],
+    "killed_by": [],
+    "source": "2c5fbd61 band-laws/README.md §§1–2"
+  },
+  {
+    "conclusion": "min over D∈{G,G/2}∩ℕ of |D[1,n−1]∖V| is o(n), with D allowed to vary with n. Uniform form: for every ε>0 there are δ,c>0 and N, not effective, such that n≥N, |V|≤(1+δ)n, at most δn omissions in G[1,⌊n/2⌋] and at least εn omissions in each of G[1,n−1] and (if G is even) (G/2)[1,n−1] imply p_n(V)≥c.",
+    "depends_on": [
+      "THM_S9_HALF_COMPACT",
+      "THM_S9_HALF_RATIONAL"
+    ],
+    "evidence_paths": [
+      "native/replays/sprint9_half/blueprint.md",
+      "native/replays/sprint9_half/verify.py",
+      "native/replays/sprint9_half/reproduce.sh",
+      "native/replays/sprint9_half/results.txt",
+      "native/replays/sprint9_half/anchors.md",
+      "native/replays/sprint9_half/angles.md",
+      "native/replays/sprint9_half/claim.md",
+      "native/replays/sprint9_half/corrections.md",
+      "native/replays/sprint9_half/coverage.md",
+      "native/replays/sprint9_half/integer.md",
+      "native/replays/sprint9_half/majority.md",
+      "native/replays/sprint9_half/overview.md",
+      "native/replays/sprint9_half/reduction.md",
+      "native/replays/sprint9_half/rows.md",
+      "native/replays/sprint9_half/tail.md",
+      "native/replays/sprint9_half/upper.md",
+      "native/replays/sprint9_half/windows.md",
+      "native/replays/sprint9_half/review.md",
+      "native/replays/sprint9_half/delta_claims.jsonl",
+      "native/replays/sprint9_half/delta_objects.yaml",
+      "native/replays/sprint9_half/manifest.json",
+      "native/replays/sprint9_half/manifest.sha256",
+      "native/blueprints/sprint9_half.md"
+    ],
+    "hypotheses": "The integer n counts the stationary observer. V is a finite set of distinct positive integers and G≥1 an integer step, both of arbitrary size. ‖x‖ is the distance to the nearest integer and p_n(V) is the Lebesgue length of {t mod 1 : ‖vt‖>1/n for all v∈V}. Each speed is written v=G·u/b with u/b in lowest terms. Let n→∞ with G=G_n arbitrary, |V_n|≤n+o(n), |G[1,⌊n/2⌋]∖V|=o(n) and p_n(V)→0.",
+    "id": "THM_S9_HALF_RECOVERY",
+    "killed_by": [],
+    "kind": "theorem",
+    "novelty": "unknown",
+    "parent_wall": "OPEN_CASE1_ALL_CN",
+    "source": "External Sprint 9 (27 December 2026), sprint9_half/blueprint.md Step 1, via THM_S9_HALF_COMPACT and THM_S9_HALF_RATIONAL. Reviews as recorded on those two cards. Checked before import, see review.md.",
+    "status": "AUDITED"
+  },
+  {
+    "id": "FALSE_BAND1_ONLY_3N",
+    "kind": "falsified",
+    "status": "FALSIFIED",
+    "parent_wall": "OPEN_CASE1_3N",
+    "hypotheses": "Band 1 (M <= 2N) witnesses alone on [1, 3N]",
+    "conclusion": "Force stability or positive witnesses below 3N",
+    "depends_on": [],
+    "killed_by": [
+      "EX_V6PP",
+      "EX_ODDS_2N"
+    ],
+    "source": "Wave 5C + 6A"
+  },
+  {
+    "id": "FALSE_LINEAR_COST",
+    "kind": "falsified",
+    "status": "FALSIFIED",
+    "parent_wall": "OPEN_CASE1_ALL_CN",
+    "hypotheses": "At any fixed C>2 all individual determinant-one frames pass linear coverage tests after fusing multiples. Both sides of 2 saturated on a sufficiently short neighborhood, no residue dependence.",
+    "conclusion": "Positive profile mass at least one.",
+    "depends_on": [],
+    "killed_by": [
+      "EX_LINEAR_ALL_FRAMES"
+    ],
+    "source": "native/blueprints/FALSE_FRAME_SUFFICIENCY.md"
+  },
+  {
+    "id": "FALSE_FRAME_SUFFICIENCY",
+    "kind": "falsified",
+    "status": "FALSIFIED",
+    "parent_wall": "OPEN_CASE1_ALL_CN",
+    "hypotheses": "At height 2 all individual determinant-one frames admit a cover distribution preserving the unary joint laws on entire rays and every independent pair of rays. Positive profile mass at most one.",
+    "conclusion": "The profile can arise from an almost-covering sequence.",
+    "depends_on": [
+      "THM_THREE_RAYS"
+    ],
+    "killed_by": [
+      "EX_LINEAR_ALL_FRAMES"
+    ],
+    "source": "native/blueprints/FALSE_FRAME_SUFFICIENCY.md"
+  },
+  {
+    "id": "FALSE_TRANSVERSE_BANDS",
+    "kind": "falsified",
+    "status": "FALSIFIED",
+    "parent_wall": "OPEN_CASE1_ALL_CN",
+    "hypotheses": "V subset [1,H], |V|=N, H<3N, K(3N)=0. For every q<N omitted, each primitive residue mod q meets V in [(N−q)/b,(N+q)/b] for every 1/2<b<min(1,(2N−q)/H)",
+    "conclusion": "p_N(V)=0",
+    "depends_on": [],
+    "killed_by": [
+      "EX_TRANSVERSE_12"
+    ],
+    "source": "native/oracle.py transverse()"
+  }
+]

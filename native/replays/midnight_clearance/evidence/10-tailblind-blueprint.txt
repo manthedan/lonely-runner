@@ -1,0 +1,85 @@
+# Blind reconstruction of THM_MIDNIGHT_ACTUAL_CLEARANCE_TAIL
+
+OpenAI Codex, gpt-6.3-astra. The exact assigned card is [target.jsonl](target.jsonl).
+I had no prior exposure to the proposed proof or its tests. I read the startup material, the frozen base,
+the card and only [L Steps 3–5](L3-5.txt) and [W Steps 1 and 9](W1_and_9.txt) from the permitted proposals.
+The proof below is conditional on the estimate (2) in W Step 1. The small-r argument includes its arithmetic
+and is adapted from L Steps 3–4. It needs neither inverse-sum estimates nor a rejection conclusion.
+
+1. **Parameters and the large-r case.** Work on the circle. The stationary observer counts towards n.
+   Write M for missing indices in [1,n−1], E for the extra speeds, so |M|=|E|=r. Z is the intersection of
+   the closed constraints ‖vt‖≥1/n for every v in V. All maxima exist once this compact set is nonempty.
+   Fix κ=19/20, β=1/20, and choose ρ and the lower cutoff in n from W Step 1 for these fixed parameters.
+   For n^κ≤r≤ρn the extra count satisfies (1). The set S of (2) has positive measure s, and the scale of
+   every nonconstant Fourier coefficient divided by s is at most O(n^(1+o(1)) r^(−5/4))=o(1).
+   Its intersection with the strict safe set A⊂Z has measure ≥(1−β)s. If some v in V had ‖vt‖<1/6
+   throughout Z, the integral of cos(2πvt) over S would be ≥((1−β)/2−β)s, impossible since v≠0.
+   Thus Z is nonempty and the count is zero for every 0<θ≤1/6. Equivalently W (3) alone suffices,
+   since a triple of strict safe times summing to 1/(2v) modulo one cannot have all three norms <1/6.
+
+2. **Choose a missing index, allowing n.** From here r<n^κ. Put s₀=# {v in E with g not dividing v}.
+   Mark m in M∪{n} if some integral extra v=ga satisfies m|a and (a/m)(n−m)<n.
+   This marks n for any such multiple of n. Each integral extra marks at most one index.
+   Indeed if m<m'≤n both divide a, then a/m≥m'/gcd(m,m')≥m'/(m'−m)≥n/(n−m).
+   The largest unmarked m therefore satisfies m≥s₀+1. Set d=n−m.
+
+3. **Centers and lifts.** Use t=(U+x/n)/(gm) with U modulo gm a unit modulo m (one class for m=1).
+   For v in E write v/g=a/b reduced, so b|g. For each b>1 coprime to m choose one prime divisor,
+   take the set P of the chosen primes, and exclude U divisible by any of them.
+   Each unit class then has precisely gD lifts by the Chinese remainder theorem, D=∏_{p in P}(1−1/p).
+   Put B=φ(m)D, with φ(1)=1. We have both B≥1/2 and B/m≥n^(−o(1)) uniformly.
+   In fact B/m is the product over P and the primes dividing m, at most s₀+ω(m)≤2m−2 primes.
+   The j-th distinct prime in order is ≥j+1, giving B≥m/(2m−1).
+   For the second bound the primes above n cost O(1) in the sum of reciprocals. For σ=1+1/log n,
+   e^(−1)∑_{p≤n}1/p ≤ ∑_{p≤n}p^(−σ) ≤ log(∑_{k≥1}k^(−σ)) ≤ log(1+log n)
+   by finite geometric products and integral comparison. Use −log(1−1/p)≤2/p. This is the
+   one-lift estimate of L Step 4, with the elementary constant bound exploiting Step 2 above.
+
+4. **Surviving intervals.** If m=n use x=0. If m≤n/3 use J=[1/2,3/5].
+   If n/3<m<n use J=[d/n,101d/(100n)]. In the two positive cases write C=max J.
+   For m<n let F in [d,n−1] satisfy UF≡−1 mod m. This parametrizes the units, including m=1.
+   For m≤n/3 keep all F, and otherwise keep F≤100n/101. This deletes at most
+   (3/101+o(1))φ(m) units in the latter case, since the omitted interval has length ≤n/101+1,
+   and inclusion-exclusion counts its units with error ≤2^ω(m)=m^o(1) while φ(m)≥m^(1−o(1)).
+   Here 2^ω(m)=m^o(1) follows by bounding 2≤p^ε for all but finitely many primes for each ε>0.
+   For m=n keep all units. Every retained grid speed gw, 1≤w<n, clears on these choices.
+   At m=n this is the unit rule. Otherwise x<1 and xF≤d, so a nonzero residue wU modulo m can
+   threaten only at m−1, where w≡F and w≤F. In detail, the numerator residue wU mod m plus wx/n
+   lies between m/n and m−m/n. If w=jm then j≥2, m≤n/2, x≥1/2 and 1≤jx≤n−1.
+
+5. **Losses from extras [L Step 3].** A hit at v/g=a/b requires |ax−ne|<bm, e≡−aU mod bm.
+   For e=0, b>1 would force b|U, excluded by Step 3. If b=1 then m|a, impossible at m=n.
+   For m≤n/3 we have a≥n so (a/m)x≥1. For n/3<m<n use the absence of a mark and x≥d/n.
+   With h=gcd(a,bm), at most 2(bm+aC)/(nh) nonzero multiples e of h occur on [0,C].
+   Each gives gh/b lifts of U in the unrestricted system and length ≤min(C,2bm/a) per lift.
+   The loss summed over U is ≤6gmC/n per extra. At x=0 the analogous point loss is ≤2gm/n.
+   The total loss over E on J, divided by gB|J|, is O(mr/(nB))=o(1) since C/|J|≤101.
+   The same holds at the point after division by gB. Thus Z is nonempty. All estimates are uniform in g.
+
+6. **Grid speeds off the multiples of m.** For each such w let q=m/gcd(w,m)>1.
+   At least 1/12 of unit classes U satisfy {wU/m} in [1/6,1/2], where braces mean fractional part.
+   The image is uniform on the reduced fractions mod q by the surjection of unit groups (prime by prime).
+   At q=6 half work. Otherwise the mean of cos(2πwU/m) is μ(q)/φ(q)≤1/4.
+   Indeed inclusion-exclusion over divisors of q in the exponential sum leaves just μ(q), the Möbius value.
+   If μ(q)=1 and q>1, q≠6, then q has a prime factor ≥5 and φ(q)≥4.
+   As cosine is ≥1/2 for norm <1/6 and ≥−1 elsewhere, at least 1/6 have norm ≥1/6.
+   Reflection gives the claimed 1/12, including q=2. The losses in Steps 4–5 are smaller than this.
+   Therefore for each w some allowed center survives in Z on the indicated sign. The phase shift wx/(mn)
+   belongs to [0,1/3] since m≥2, with x≤3/5 if m=2. Thus the resulting phase lies in [1/6,5/6].
+   This handles equality. Different speeds can and generally do use different centers.
+
+7. **Multiples.** For m>n/3 there are at most two positive j with jm<n. For m≤n/3, a speed gjm
+   counted at θ has ‖jx/n‖<θ at some surviving x in [1/2,3/5]. Since j<n, this gives j<2θn≤n/3.
+   Every x in I=[1/2,d/n] meets all the preconditions of Steps 4–5 with every unit and allowed lift.
+   Let x* be the largest x in I with at least one safe lift, which exists by compactness and J⊂I.
+   The uncovered upper portion costs gB(d/n−x*) in summed loss, at most 6gmr/n by Step 5 with C=1.
+   Thus 1−x*≤(m/n)(1+12r). For the counted j, jx*/n<θ since j<n/3, and
+   j<θn+j(1−x*)≤θn+1+12r. Adding at most r extras gives an upper bound θn+2+13r.
+   Together with Step 1 this proves the card's uniform bound, with n large independent of θ.
+
+8. **Attainment.** For g=1 and V=[2,n] we have r=1. Every safe time has u=‖t‖<1/n,
+   since otherwise 0,t,…,nt would be n+1 points mutually at distance ≥1/n.
+   On this range the constraints reduce exactly to 1/(2n)≤u≤(n−1)/n² by the two extreme speeds.
+   For v in V the initial phase v/(2n)≤1/2, so by continuity its maximum norm is <θ iff
+   v(n−1)/n²<θ. The exact count is max(0,⌈θ n²/(n−1)⌉−2)=θn+O(1) uniformly.
+   This concerns only actual speeds on Z. It gives no inference that a deletion rejects.

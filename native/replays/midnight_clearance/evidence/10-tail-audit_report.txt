@@ -1,0 +1,118 @@
+# Referee report · chair/clearance09 (lower tail on the full safe set) · w10/tail
+
+Claude Fable 5.2 (Anthropic), offline, 1 January 2027, 04:11–04:30 UTC. Not blind: I read the chair's
+blueprint, card, verifier and sources first, then L and W. I read no other dossier of this sprint.
+All checks are my own code ([verify.py](verify.py), [results.txt](results.txt), two byte-identical optimized
+runs, strict AST clean). Inputs are pinned in [inputs.sha256](inputs.sha256). The chair's manifest and input
+digests verify, and the chair's own replay matches twice ([chair_replay.txt](chair_replay.txt)).
+The frozen oracle passes ([oracle_run.txt](oracle_run.txt)).
+
+## Verdict
+
+**Accept Steps 1–7 as a conditional asymptotic theorem. I found no counterexample and no gap in the
+clearance text.** What it rests on:
+
+* the branch `r ≤ n^(19/20)` needs L Steps 3–5 only. I rederived them for this use and accept them (item 8);
+* the branch `r ≥ n^(19/20)` needs W estimate (2), proved in **W Steps 2–8, which I did not audit**.
+  W Steps 1 and 9 are correct for this use once (2) is given (item 9).
+
+If W Steps 2–8 fail, the bound θn + O(1+r) for r ≤ n^(19/20) survives unchanged. The safe point of Step 6
+and the sharpness example hold at every size. The safe point uses only the elementary price bound of
+L Step 3; the count in Step 6 still needs the asymptotic Step 4.
+
+Nothing here supports a six-term statement. Each speed reaching 1/6 at its own time is weaker than rejection,
+and I assume no such strengthening.
+
+[postfix.diff](postfix.diff) proposes four wording edits about limits. None changes the mathematics.
+
+## Step verdicts for clearance09
+
+1. **Statement. Accept**, with two limits to state. (a) The threshold and ρ are ineffective, inherited from W.
+   (b) For θ < 1/n the count is 0 as soon as Z ≠ ∅, so the bound only says something when θn exceeds the
+   O(1+r) term. (c) Read off the proof, the bound for r ≤ n^(19/20) is θn + 29r + 4: Step 5 gives θn + r,
+   Step 6 gives 4(1+7r) + r or θn + 4(1+7r)/3 + r, and a used order above n/2 gives r. The quantifiers are right: one threshold in n, uniform in g, in the extras and in θ, because
+   Step 4 is applied at 1/6 only and Steps 5–6 are explicit inequalities in θ.
+2. **Two regimes and used orders. Accept.** κ=19/20 > 12/13 and β=1/20 give 1−3β>0 in W Step 9; an ordinary
+   race has ℓ=r. If t1+t2+t3=y with v·y=1/2 and all ‖v·t_i‖<1/6 then ‖v·y‖<1/2, so some point of the open
+   set reaches 1/6. This gives count 0 for every positive integer v, not only v in V. Serving is injective
+   (index jm lies in ((j−1/2)n, jn]); with r+1 candidates and r extras some order is always used. "Some order
+   is used" held on all 9,891 lists of my adversary.
+3. **Difference coverage. Accept given L Steps 3–5.** I rechecked each domain.
+   Low m: x in [1/2,11/20], F in [d, min(n−1, 9d/5)], xF ≤ 99d/100; multiples jm with j≥2 clear since jx≥1.
+   The F range is a full period for m ≤ 4n/9 (the text says n/4, which is only more cautious) and otherwise has
+   at least 4d/5 ≥ n/125 terms, so c = 4/495 in L Step 5.
+   Unserved m with 99n/100 < m < n: xF ≤ 44d/50 < d, no grid multiple, and jd ≥ n/2 gives jx ≥ 21/20; c = 39/100.
+   Unserved m=n: no multiple of gn is in V at all, since every j would serve. Interval lengths are 1/11 and 1/22
+   of the right endpoint, so two good lifts share an offset. More than 3/4 of H follows from "fewer than m/8
+   missed" in L Step 5, and all of H for bounded m. Reduction from H to the even classes modulo m has equal
+   fibres in all three parity cases of g and m.
+4. **Divisibility. Accept.** The count 2⌈k/3⌉−1 ≤ 3k/4 holds for k=2..1200 with equality only at k=4 (check A5),
+   so the image of H is trivial and m | 2b. If m ∤ b then b/m is a half-integer, U is odd and
+   ‖gbt‖ ≥ 1/2 − 11/(20m) ≥ 9/40 > 1/6. **This is asymptotic and is not a finite identity.**
+   At n=12, V=[2,10]∪{12,22} has used orders 1 and 11, and the retained speed 2 has M(2) ≤ 2/13 < 1/6 although
+   11 ∤ 2. (By hand: every safe time has ‖t‖ ≤ 1/13, or is one of the isolated points 11/24, 13/24 where
+   ‖2t‖ = 1/12.) I found 122 such retained exceptions, 120 of them at n=24, 36, 48. In every one the
+   order that fails to divide is n−1 or n−2 and is served by the extra 2g·m. At these sizes the rule
+   m ≤ 99n/100 calls such an order low, but d ≤ 2 leaves one or two classes of F. No exception occurred at an
+   unserved order. This is consistent with the step, where low means d ≥ n/100 → ∞. It does correct
+   sources.md, which says no retained mover breaks divisibility: that holds only in the chair's narrow family.
+5. **Two low omissions. Accept.** m | b gives ‖gbt‖ = ‖bx/(mn)‖ with bx/(mn) < 11/20 < 1−θ, so b < 2θmn.
+   Multiples of an lcm ≥ 2m below that number at most θn.
+6. **One low omission. Accept. The safe point holds at every size; the count still uses Step 4.** Given
+   only: gm absent, every extra a multiple of g, z = m(1+7r)/n ≤ 1/4, the text proves a safe point with x in
+   [1−z, 1−m/n] on each unit F. I confirmed that on 38 lists (n=32..64, g=1..3, m=1,2, r=1,2) for **every**
+   unit F, together with M(gb) ≥ b(1−z)/(mn) for every retained multiple of m (check A3). A control on
+   [2,32] shows the test can fail: it finds no safe point with x in [63/64, 127/128]. The final arithmetic
+   min(n/m, θn/(1−z)) ≤ θn + 4(1+7r)/3 holds in 4,490 exact cases (A6). For m=1 the bound b < 2θn ≤ n/3 is
+   needed before bx/n < 1/2, and the text supplies it.
+7. **Sharpness. Accept, with the corrected witness.** For V=[2,n], n=6..60 and 78, 123, 180, 241, my sweep gives
+   the safe set exactly ±[1/(2n), (n−1)/n²]. So 1/(2n) is safe and the draft 1/(n+1) is not.
+   M(b) = min(1/2, b(n−1)/n²), the count below θ is ⌈θn²/(n−1)⌉−2, never above θn and always above θn−2
+   (largest deficiency 480/241). Failures below 1/6 agree with the chair's eight values. The coefficient
+   of θn cannot be lowered and 5/6 cannot be raised.
+
+## Inherited inputs, for this use only
+
+8. **L Steps 3–5. Accept.** Step 3 never uses the deletion, only that gm is absent from the list, so it
+   applies to the full V. *Price of all lifts:* I rederived the count (nonzero multiples of h=(a,b0·m) in an
+   interval of length (aC+2b0m)/n, times hg/b0 residues, times min(C, 2b0m/a)) and get at most 6gmC/n per
+   extra, and at most 2gm/n lost points at x=0. Exact test A2: 1,368 cases with g up to 6, integral and
+   non-integral extras; the largest ratios are 14460/7237 (allowed 6) and 20/11 (allowed 2). Clearance Step 6
+   pays this price summed over **all** gm residues but collects only g·7mr/n of length on one base class.
+   6 < 7 is still enough. Step 4 lift counts are g∏(1−1/p) and g∏(1−2/p) by CRT, since the primes divide g
+   and not m; for g=1 there is one lift and no restriction. Step 5: I rederived the fourth moment, the
+   factor identity (a+b)(a−c)(b−c), fibres ≤ 2, at most τ(m)² factorisations with m² triples each, and the
+   Parseval step giving m^(1/2+o(1))·α^(−4) bad targets. A fixed c suffices here. The shrinking-interval
+   version in L Step 12 is not used.
+9. **W Steps 1 and 9. Accept given (2).** ‖1_T*1_S*1_S − |T|s²‖ ≤ E·√(|T|s) by Cauchy–Schwarz and Parseval;
+   three positions give (1−3β)s³ − 4Es; E/s² ≤ n^(3+o(1))·r^(−13/4) → 0 exactly when κ > 12/13. Only the first
+   paragraph of Step 9 is used. Its label argument and second threshold are not needed.
+
+## Card, verifier, limits
+
+10. **Card.** Matches the blueprint. The parent question OPEN_S9_SIX_TERM_DELETION exists in the frozen graph
+    ([parent_wall.txt](parent_wall.txt)). Both depends_on ids exist only as external dormant cards in L and W,
+    so this card cannot enter the graph before them. Missing from the card: "ineffective", and that the zero
+    count needs W Steps 2–8.
+11. **Chair verifier.** Read in full. Exact rational, strict AST clean, replay matches. Its statistic and mine
+    agree on the sharp family. Its stress family is narrow (four extras per list), which is why it saw no
+    retained exception.
+12. **Isolated points.** The theorem is about the closed set, and at small sizes that matters. Dropping
+    zero-length components changes the number of speeds below 1/6 in 693 of 7,305 one-change lists at n ≤ 12,
+    in 488 of 1,491 lists at n=24..48, and in all 15 unchanged lists (where the safe set is only points).
+    In the proof only the branch "unserved m=n" uses isolated points. The other branches use intervals, and
+    the r ≥ n^(19/20) branch holds on the open set.
+
+## Attempts to falsify or simplify
+
+* 8,400 lists with n=8..12, g=1,2,3: every single extra below 3gn+3, non-multiples of g included, and 1,080
+  two-change lists. Then 1,491 lists at n=24, 36, 48. No empty safe set. **No list has the count above θn
+  for any θ ≤ 1/6.** The O(1+r) term was never needed, and I could not build a list that needs it.
+  This is an observation, not a sharper theorem.
+* The price constant 6 is 2 in every case tested. Cosmetic.
+
+## Not checked
+
+W Steps 2–8. L Steps 1–2 and 6–16 (not used). w09/order and decisions/10-cards.jsonl are hashed but were not
+read; the first is credited for an idea only. The oracle was run, not reread. Repo lint was not rerun.
+No finite threshold is claimed or tested.

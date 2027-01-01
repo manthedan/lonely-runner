@@ -1,0 +1,8 @@
+C_100 2349832724996167004405882279727915626996097721572091/1211225751234382012371915307507488082316230656000000 ceil(10^6 C_100) 1940046
+slopes -23/75 47/75 crossing 15/56 421/840 gap coefficient 1/420
+n=2..36 odd trial incidences over j=4tn 49548 band pairs 1528 shared endpoints 12
+odd low size 35 omissions 0 odd, band, K 0 198 1294
+initial ten size 35 omissions 0 odd, band, K 32 24 336
+full height size 108 omissions 0 odd, band, K 0 0 0
+doubles size 35 omissions 12 odd, band, K 0 0 0
+triples size 35 omissions 16 odd, band, K 0 0 0

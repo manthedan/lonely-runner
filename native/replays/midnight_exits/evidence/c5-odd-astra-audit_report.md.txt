@@ -1,0 +1,25 @@
+# Referee decision on THM_MIDNIGHT_ODD_LOW_INTERVALS
+
+**PASS as amended.** OpenAI gpt-6.3-astra, 1 January 2027 UTC. Frozen base `b61f4777bf0c89eb70daacf93a7212f21e38d2ba`. Review limited to Steps 1–7 and `OBJ_MIDNIGHT_ODD_LOW_TRIALS`. Input digests are in `inputs.sha256`.
+
+## Exact surviving statement
+
+> n counts the observer and tends to infinity. V is a set of positive integer speeds at most 3n. A strict time has ‖vt‖>1/n for all v∈V. K counts reduced strict fractions modulo one through denominator 6n. For 0<t≤1 write L(t)=V∩(0,tn] and H(t)=V∩(((2−t)n,(2+t)n)∪((4−2t)n,3n]).
+
+> (a) For any fixed 0<t≤1, if all but o(n) integers 0<r<tn/3 have one of r,2r,3r in V and only o(n²) pairs with 0<r<tn odd, 2n−min(r,tn−r)<q<2n, gcd(r,q)=1 give a strict inverse trial a/q (ar≡1 modulo q), then |L(t)|+|H(t)|≥(421/840)tn−o(n). (b) In particular, for any fixed 2/3≤s<1, |V|≤n+o(n) and K=o(n²) imply at least (1−s)n/420−o(n) omissions in [sn,2sn]. (c) For any fixed 2/3≤s<1, under |V|≤n+o(n), o(n) omissions in [sn,2sn] force Ω_s(n²) strict fractions in the odd trials at t=2(1−s) or at orders strictly between 3n and 4n combined.
+
+## Objections and checks
+
+The earlier objection to making (a)'s premises global is resolved. The removed card in `cards.diff` matches release 10. Its replacement matches the proposal byte for byte and adds the fixed range of s to (c). Neither (a)'s premises nor (b)'s small K are assumed in (c). No external theorem dependency is needed.
+
+1. **PASS.** One set V per n throughout, with height ≤3n. The size budget applies only in (b) and (c). No primitivity or exact size is used. Equality fails strictness. The asymptotics absorb the proof's n≥6.
+2. **PASS.** The object agrees on both regions and all trial endpoints. L and H are disjoint even at t=1. Overlap within H is counted once. Since 0<r<q, the reduced fraction modulo one determines q and then r by inversion.
+3. **PASS.** Here 3n/2<q<2n and q>(2−t)n+r. Only residues 0,±1 can block, yielding the stated list after clipping. The first upper group lies strictly inside H's first range. The second starts above both (4−2t)n and 2n+r. At fixed r, distinct q differ by less than r, and oddness excludes twice their difference being ±r. Reuse across r is allowed.
+4. **PASS.** For each omitted odd r, high labels can block at most zn orders, z=|H|/n. A violation leaves ≥δn−O(√n) strict trials by inclusion-exclusion. Independently, the 25 primes through 100 give ⌈10⁶C₁₀₀⌉=1940046. The log tail is ≤Σₖ₌₁₀₁^∞ 1/(k(k−1))=1/100, so C≤(1940046/10⁶)(100/99)<49/25. Marking a prime above integer P in the squarefree expansion bounds the summed truncation error by CM/P.
+5. **PASS.** The two conditional means are 2C_P/3 and 4C_P/7. The respective class densities 1/2 and 1/3 and two versus one end strips yield losses ≤98z/75 and ≤28z/75 up to o(1). Taking n, then P to infinity before δ decreases to zero works uniformly for z≤3.
+6. **PASS.** Valuation parities recover the multiplier within each collection. Densities (1/3)(3/4)=1/4 and (2/3)(3/4)=1/2 add t/12 and t/6 to separate bounds. The first triples are even. In the second, r is below tn/2 and neither multiple is coprime to 6. Take the maximum after adding z once. Slopes −23/75 and 47/75 give 421t/840 at z=15t/56. One wording caveat concerns “in L” for possible labels. Only selected candidates belong to L. At n=36, t=1, V=3·{1,…,35}, r=2, only 6 is selected. One suffices.
+7. **PASS.** From ≥cn failed rows discard those within cn/2 of n/3. The remaining set R still has linear size. Each interval (3n+3r,4n) has linear length and only r,2r,3r could block the inversions of r there. The distinct fractions number Ω(n²) since Σ_R 1/h ≥ |R|²/(Cn), with total error O(n^{3/2}). The two order ranges are disjoint subsets of the orders counted by K. Either K=o(n²) or a subquadratic combined count supplies (a)'s premises. For t=2(1−s)≤s only sn can overlap, at s=2/3. The excess is (2·421/840−1)(1−s)n=(1−s)n/420. If (c) lacked a constant depending only on s, choose increasing n with normalized size excess, omissions and combined count all ≤1/j. This contradicts that positive excess along the subsequence.
+
+## Exact controls
+
+`verify.py` passed the strict arithmetic check and two optimized runs matched `results.txt`. For n=2,…,36 the checks covered 49,548 odd trial incidences over the quarter-unit grid in tn and 1,528 higher-band pairs. At n=36 with s=2/3, [24,48] plus the odd integers 3,…,21 gives 35 labels, zero strict odd trials and 198 strict fractions in (3n,4n). Taking every label through 3n instead gives K=0 and no omissions, illustrating the size restriction. No execution cutoff. Clause (c) gives no explicit threshold. The general density question remains open.

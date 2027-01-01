@@ -1,0 +1,107 @@
+{
+  "verdict": "accept",
+  "base": "b61f4777bf0c89eb70daacf93a7212f21e38d2ba",
+  "claims": [
+    "THM_MIDNIGHT_ELECTED_ROW_LISTS",
+    "THM_MIDNIGHT_VALUATION_PANEL"
+  ],
+  "reviewed_originals": {
+    "blueprint.md": "dfb349e8635829a17484ce27baf35a6bc027bc4a3251bdda9bc8e56df4e614a3",
+    "delta_claims.jsonl": "1d164e26fafe23d9020920e7de5cc1ba95751c6f0b5b2b90c57b18873282b44f",
+    "delta_objects.yaml": "a341684afa337ad1ca76485dcae579432e555ee7e5919f64b5ba3ccf2e3cb70a",
+    "families.md": "31ef7af932fb658aa79cc243e9a464b8f809133cbd228318626db2db79a77e66",
+    "inputs.jsonl": "2ce756741296242d7b61138fe2e14065aed5475c487558dc317944c894fdeeb6",
+    "manifest.json": "dfaf26ca4bcc16651ffd300aa409d3f85158b4a6ee8dbfb412cde4e364046ee3",
+    "projection.md": "f4184cf57a8f4c8bd8aad9cafa49ef6dd7bbeb8afad063c5d60f6a640881c43b",
+    "reproduce.sh": "06ce9ef545cb0b8ce2b5acba5177c765961963187884a96f712be4d61fbc99c9",
+    "results.txt": "de9a826e5e8e781ab83bcaac75857ff803b31ed60ebba9d5f4d0a24db9afd28a",
+    "sources.md": "b2b9afcea5635699506f465ebcdae8f5f768610ebffc9723f27fc136e48c3a22",
+    "verify.py": "b272780f88a1fa95ae6b3824921bd812ded07f0b110b1d031495b6f1374e88f3"
+  },
+  "files": {
+    "blueprint.md": "cb5b2838ed2b3d49e4ea736cf8fad01d21f0f3a3c0719e27a75ed84cc3af3c79",
+    "delta_claims.jsonl": "5504a0ddfdb67224d887fb7750cc5c6d46489e2ba6e116364ff2ab2038c1e4d4",
+    "delta_objects.yaml": "d53596c06bc80f557b4eb73d9af513395fca3917f817f81a0989c58ade14a613",
+    "families.md": "71093c4f391e8cc1d8b6dd09256bf9e4e4c620017512026b0ee4be2937b037e5",
+    "inputs.jsonl": "2ce756741296242d7b61138fe2e14065aed5475c487558dc317944c894fdeeb6",
+    "previous.diff": "07e69638a359580700dbefc5898c3ee5ef7defd09ef97f8d1ab46dcc3e3cbe5a",
+    "projection.md": "78cde3f7be84647140a324a3d6862b438f69a5b97cf19981d8074e12b251e1ac",
+    "reproduce.sh": "06ce9ef545cb0b8ce2b5acba5177c765961963187884a96f712be4d61fbc99c9",
+    "results.txt": "fb56ff5831677e7f95c80d71b73ecfa8733c6e319681901af60a812b6f2dbd0c",
+    "sources.md": "80f8b90dd7a4c37b63d64cdc7024be731cd790bb4fb0edb5d54cdbc375874776",
+    "verify.py": "0a699ac57e546b5c133a91d260db7abe0a5e2ae36392f01d529fea1a5ece2f33"
+  },
+  "reviewers": {
+    "09-triples": {
+      "model": "claude-fable-5-2",
+      "report": "5a733beff6cd3016ca9bfe25df2d506c555d1b7b2aa57ec91924d068f6906654",
+      "manifest": "960783daf62ffb7399b26b2f98aa9218dbb1af2d18c028acef6eb2d99a46915c"
+    },
+    "09-panel": {
+      "model": "gemini-4-neon-xhigh",
+      "report": "b8b7cbdc4dd80b822e5912d59d989bc491f20e8640d2ba6717c3d7a586129105",
+      "manifest": "dcdee252831c919277fd08abcb5510b48d1d832af95e9ea97bd70fe825426a5f"
+    },
+    "10-list": {
+      "model": "gemini-helium-xhigh",
+      "report": "871b9260f4df059557872ce33df6b8cf0b2f04246e3d55c1df1222ef139ad19d",
+      "manifest": "50a42f24d703940bbc0b285ab9a1633cd77dee2112054fa63b67a01b752a2205"
+    },
+    "10-panel": {
+      "model": "claude-fable-5-2",
+      "report": "7821d610e123b79fc8e4b32e678cad629f1ec4ba67284f277eacf0225f86e9e9",
+      "manifest": "1c15c90f5809ceef7903a1e9cb5ef812f6c866e16e63fa712c408fcd65c4fadd"
+    },
+    "10-columns": {
+      "model": "gpt-6.3-astra",
+      "report": "4944476135504d65b60acc879485a8a6be3aa1bba2074fc76e81ac1091c4a509",
+      "manifest": "b8b6130466eef141aae7e304e2b51833c7b05ae729916370474227980fcf3189"
+    },
+    "10-technical": {
+      "model": "gpt-6.3-astra",
+      "report": "b4a1ee021d6d9d42aa0f092c4de65bb12de5214c859ad459cf013bb7df563369",
+      "manifest": "f0e249407d7a1370259e2a5781e1211533c95cdc007879ca8020ad57c0436b44"
+    }
+  },
+  "original_review_hashes": {
+    "w09/triples/audit_report.md": "5a733beff6cd3016ca9bfe25df2d506c555d1b7b2aa57ec91924d068f6906654",
+    "w09/triples/inputs.sha256": "4bddcd3253e263fd89a9fcb028f1f01f71c87a0e78fcd2d49df0a350ba5c9ae8",
+    "w09/triples/postfix.diff": "906a9d517f25d4777ff11043eb95690081a7f738e1a89d5d6f03c7acfc8b6c6b",
+    "w09/panel/audit_report.md": "b8b7cbdc4dd80b822e5912d59d989bc491f20e8640d2ba6717c3d7a586129105",
+    "w09/panel/inputs.sha256": "c542442e946f940fb24f8aeeec23fa6ddadb233f0925fb7399334cab36be1a99",
+    "w09/panel/postfix.diff": "8c7477daeae44dea29d9b0c8b8f72539d5131a3faa92aafa7d7c211d88162ced",
+    "w10/list/audit_report.md": "871b9260f4df059557872ce33df6b8cf0b2f04246e3d55c1df1222ef139ad19d",
+    "w10/list/inputs.sha256": "5c5243093abb09f20edf234b0ebb1493e2846fb2c34974f05fc38a5752b3977e",
+    "w10/list/postfix.diff": "e3d6a9d2b9db89c433829192905f41116d9ad21117d82a94982c034efef8cc4e",
+    "w10/panel/audit_report.md": "7821d610e123b79fc8e4b32e678cad629f1ec4ba67284f277eacf0225f86e9e9",
+    "w10/panel/inputs.sha256": "3f6569d5b54441c5f112979bd09c662312cf72f009b81a99dfc9ad47ccb03e79",
+    "w10/panel/postfix.diff": "936279165199042a534b604789bd973db9be2da4bbbc899e8db8cc98e3fc9d42",
+    "w10/columns/audit_report.md": "4944476135504d65b60acc879485a8a6be3aa1bba2074fc76e81ac1091c4a509",
+    "w10/columns/inputs.sha256": "ccdf8de54bdd9d4f28248ca6c804af08262b7f0f62e270e6457522d9848dcca4",
+    "w10/columns/postfix.diff": "4351ab96e20036799f42f786805481704b704e964c95bcf27582cae175e596e7",
+    "w10/technical/audit_report.md": "b4a1ee021d6d9d42aa0f092c4de65bb12de5214c859ad459cf013bb7df563369",
+    "w10/technical/inputs.sha256": "f9140c74a0be99f9c6076e9c78f3e6dbd6bced17b9700a7f7059a3bca04c7bdc",
+    "w10/technical/postfix.diff": "762fe56deea72234b763c2e670d288351460d278a25e18de968cf8a48ce400d3"
+  },
+  "evidence": {
+    "09-panel-audit_report.txt": "b8b7cbdc4dd80b822e5912d59d989bc491f20e8640d2ba6717c3d7a586129105",
+    "09-panel-inputs.sha256.txt": "c542442e946f940fb24f8aeeec23fa6ddadb233f0925fb7399334cab36be1a99",
+    "09-panel-postfix.diff.txt": "9c9f9df17ddffd88dde3075df32785a8392afd68da8e60806c94ff30430cff98",
+    "09-triples-audit_report.txt": "5a733beff6cd3016ca9bfe25df2d506c555d1b7b2aa57ec91924d068f6906654",
+    "09-triples-inputs.sha256.txt": "4bddcd3253e263fd89a9fcb028f1f01f71c87a0e78fcd2d49df0a350ba5c9ae8",
+    "09-triples-postfix.diff.txt": "39db35d597c5d8a683c4f16e23dde42751518d1763a20808a85120735f351e99",
+    "10-columns-audit_report.txt": "4944476135504d65b60acc879485a8a6be3aa1bba2074fc76e81ac1091c4a509",
+    "10-columns-inputs.sha256.txt": "ccdf8de54bdd9d4f28248ca6c804af08262b7f0f62e270e6457522d9848dcca4",
+    "10-columns-postfix.diff.txt": "09cbfe6b43181bb2413b329908878e00185bc7a357e661c31c9af6c47c4c5cfb",
+    "10-list-audit_report.txt": "b6d4eb004b87264915cb66a4a2cfa632c0a81fdd3462ce50c551dbeef0ec6cda",
+    "10-list-inputs.sha256.txt": "5c5243093abb09f20edf234b0ebb1493e2846fb2c34974f05fc38a5752b3977e",
+    "10-list-postfix.diff.txt": "bbb3c69eee0430f1354cb100af8f0d21005139ad2a91f8e3dddecd6a1e30407a",
+    "10-panel-audit_report.txt": "7821d610e123b79fc8e4b32e678cad629f1ec4ba67284f277eacf0225f86e9e9",
+    "10-panel-inputs.sha256.txt": "3f6569d5b54441c5f112979bd09c662312cf72f009b81a99dfc9ad47ccb03e79",
+    "10-panel-postfix.diff.txt": "3acf5ca85f4ff3c0d31e275dbd9790fb40a4781b97e169192ca16d77bc947c7e",
+    "10-technical-audit_report.txt": "1bfabf56640a31bf085e0cbc251121335d180ab58064a2d831e1733b6d622e7a",
+    "10-technical-inputs.sha256.txt": "f9140c74a0be99f9c6076e9c78f3e6dbd6bced17b9700a7f7059a3bca04c7bdc",
+    "10-technical-postfix.diff.txt": "b56f15fd567fb8106931109e3613e8de9a3e531af53c3640a79558ea1ac11284"
+  },
+  "report": "7b65ea77f5d2395227d86046b2dcdced00804ecf500e374c32439dce36a1f25b"
+}

@@ -8685,6 +8685,55 @@
       ],
       "status": "audited",
       "source": "Original midpoint test, proof/blueprint.md Steps 1–2."
+    },
+    {
+      "id": "OBJ_MIDNIGHT_ODD_LOW_TRIALS",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "L(t), H(t)",
+      "definition": "For n≥2, integral V⊆[1,3n] and 0<t≤1, set L=V∩(0,tn] and H=V∩(((2−t)n,(2+t)n)∪((4−2t)n,3n]). The trials invert odd integers r with 0<r<tn modulo q with 2n−min(r,tn−r)<q<2n and gcd(r,q)=1.",
+      "invariants": [
+        "For any one omitted odd r, the possible blockers in H are disjoint across trial orders q.",
+        "A selected high speed is charged only once globally, regardless of reuse for different omitted r."
+      ],
+      "source": "Midnight W08 exits, blueprint.md Steps 2–7. native/replays/midnight_exits/blueprint.md."
+    },
+    {
+      "id": "OBJ_MIDNIGHT_LOW_INTERVAL",
+      "kind": "proto_definition",
+      "status": "audited",
+      "symbol": "I(r,q)",
+      "definition": "For n≥6, integral V⊆[1,3n], and coprime integers 1≤r≤n/2, n<q<6n, choose 0≤i<r with iq≡−1 modulo r. The interval consists of (i+1/(q+θr))/r with 0≤θ≤1. It is covered if every point has some v∈V with distance at most 1/n after multiplication by v.",
+      "invariants": [
+        "At θ=a/b in lowest terms the exact denominator is bq+ar.",
+        "At height 3n coverage is equivalent to coverage at the seven rational parameters of Step 9, omitting samples whose denominator exceeds 6n."
+      ],
+      "source": "Midnight W08 exits, blueprint.md Steps 8–17. native/replays/midnight_exits/blueprint.md."
+    },
+    {
+      "id": "OBJ_MIDNIGHT_ELECTED_ROW_LISTS",
+      "kind": "proto_definition",
+      "symbol": "a(t;u,v,w), F, R_uv",
+      "definition": "W⊆V integer labels. For three distinct winning centers at Haar time t write a for the primitive integer row orthogonal to their speed vector (u,v,w) and numerator vector (n_u,n_v,n_w), defined up to sign. F=max_i |a_i|. On each ordered pair specify a deterministic (independent of Haar time t) finite set R_uv of nonzero signed rational ratios, reciprocal on reversal. A row is covered when a_i/a_j belongs to R_ij on all three pairs.",
+      "invariants": [
+        "Distinct winning centers imply no zero coefficient.",
+        "Changing the time lift preserves the row.",
+        "The election uses all speeds and precedes any triple restriction."
+      ],
+      "status": "audited",
+      "source": "Midnight w08 five, blueprint.md Steps 1–5. native/replays/midnight_lists/blueprint.md."
+    },
+    {
+      "id": "OBJ_MIDNIGHT_VALUATION_PANEL",
+      "kind": "proto_definition",
+      "symbol": "α, θ_i, m_i, e_i, S",
+      "definition": "At distinct primes p_i with minimum tending to infinity take positive weights θ_i summing to one, integers m_i≥0, e_i≥1. Each speed v in the part has ν_{p_i}(v)≤m_i (bit one) or ν_{p_i}(v)≥m_i+e_i (bit zero). For all but o(N²) ordered pairs the weighted joint bit frequencies differ uniformly by o(1) from the product of Bernoulli(α) laws for fixed 0<α<1. Set S=min_i e_i log(p_i)/θ_i. Singleton mass of a triple is the sum of weights of columns carrying exactly one bit one.",
+      "invariants": [
+        "No restriction on the residues within either valuation range.",
+        "Ordinary nondivisibility is m_i=0, e_i=1."
+      ],
+      "status": "audited",
+      "source": "Midnight w08 five, blueprint.md Steps 13–19. native/replays/midnight_lists/blueprint.md."
     }
   ],
   "counterexamples": [

@@ -1,0 +1,101 @@
+--- a/chair/window05/blueprint.md
++++ b/chair/window05/blueprint.md
+@@ -9,7 +9,7 @@
+  r=|g[1,n-1]\setminus V|,\quad \ell=|V\setminus g[1,n-1]|,\qquad
+  A=\{t\in\mathbb T:\|vt\|>1/n\ \text{for all }v\in V\}.
+ \]
+-For each fixed $0<\beta<1/10$ and $0<\kappa<1$ there are $c,\rho,\xi>0$ such that for all sufficiently large $n$, if
++For each fixed $0<\beta<1/10$ and $0<\kappa<1$ there are ineffective constants $c,\rho,\xi>0$ (with $\rho$ shrinking as $\beta\to 0$) and an ineffective threshold $n_0=n_0(\beta,\kappa)$ such that for all $n\ge n_0$, if
+ \[
+                  n^\kappa\le r\le \rho n,\qquad \ell\le(1+\xi)r,                   \tag{1}
+ \]
+@@ -23,7 +23,7 @@
+ \[
+              \inf_x(1_A*1_A*1_A)(x)\gg_\kappa (r/n)^6.                            \tag{3}
+ \]
+-In an ordinary race of $n-1$ movers **every** deletion rejects at six terms. This concerns the given race. For example it includes $r=\lfloor n/\log n\rfloor$ with arbitrary replacements, and all $r$ between any fixed small positive fraction and $\rho$ times $n$.
++Under the hypotheses of (3) (fixed $12/13<\kappa<1$, $n\ge n_0(\kappa)\ge 6$, $n^\kappa\le r\le\rho(\kappa)n$), in an ordinary race of $|V|=n-1$ movers (where automatically $\ell=r$) **every** deletion rejects at six terms in `OBJ_S9_SIX_TERM_SYSTEM` ($h=\min(6,n)=6$). This concerns the given race. For example it includes $r=\lfloor n/\log n\rfloor$ with arbitrary replacements, and all $r$ between any fixed small positive fraction and $\rho$ times $n$.
+
+ The starting estimates and the final sieve are adapted from [Quadratic isolation, Steps 2–10](../../base/native/blueprints/THM_QUADRATIC_ISOLATION.md). That result gives length for much smaller $r$. Here the conclusion is a structured subset estimate followed by a sum at each individual target. We use only elementary arguments below. The inverse-residue estimate follows [the earlier proof, Steps 5–7](../../w01/glue/blueprint.md). The reduction to triple sums follows [the rational interval argument, W7](../descent/windows.md), whose escape assumption is absent here. Neither its outside convolution input nor a previous Lonely Runner claim is needed.
+
+@@ -58,7 +58,7 @@
+ \]
+ Here $\tau(q)=q^{o(1)}$ follows by bounding each exponent plus one by an arbitrarily small fixed power of the prime power for large primes, with bounded losses for the remaining primes. Also $q/\varphi(q)\le\tau(q)$.
+
+-Use inclusion-exclusion on the fixed divisors of $P$. A divisor not coprime to $q$ contributes nothing. For any other divisor $l$ put $F=l j$ and complete the consecutive interval of $j$ modulo $q$. Its normalized Fourier coefficients have absolute sum $O(\log(2q))$ by geometric summation. The inverse frequency in (4) has gcd $(q,c_0)$ with $q$, unchanged by the units. Thus (4) costs at most
++Use inclusion-exclusion on the fixed divisors of $P$. A divisor not coprime to $q$ contributes nothing. For any other divisor $l$ put $F=l j$ and complete the consecutive interval of $j$ (of length at most $q$, since $d\le F<n$) modulo $q$. Its normalized Fourier coefficients have absolute sum $O(\log(2q))$ by geometric summation. The inverse frequency in (4) has gcd $(q,c_0)$ with $q$, unchanged by the units. Thus (4) costs at most
+ \[
+                \frac{n^{o(1)}}{n}\left(\frac{(q,c_0)}q\right)^{1/4}.
+ \]
+@@ -109,39 +109,39 @@
+
+ ## 7. Large multipliers and distant omissions
+
+-There are $r-o(r)$ paired holes with $H_q\le1$. For any fixed integer $K\ge2$, set $a=\min(k,K)$ and take
++There are $r-o(r)$ paired holes with $H_q\le1$. For any fixed integer $K\ge2$, set $m=\min(k,K)$ and take
+ \[
+-              d<F<3ad/4,\qquad 1/a<x<4/(3a).
++              d<F<3md/4,\qquad 1/m<x<4/(3m).
+ \]
+-Here $q>3n/4$ and $ad<n/2$. The test lies in Step 4, and any smaller integral multiplier than $k$ is absent. Ignore $d<r/K$ for this test. With $P=1$, Step 5 gives $M_q\gg d/b_*(q)$ with an absolute lower constant for large $n$, since $3ad/4-d\ge ad/4$. From (6) with $C=4/(3a)$ and $R=\ell$, all holes with
++Here $q>3n/4$ and $md<n/2$. The test lies in Step 4, and any smaller integral multiplier than $k$ is absent. Ignore $d<r/K$ for this test. With $P=1$, Step 5 gives $M_q\gg d/b_*(q)$ with an absolute lower constant for large $n$, since $3md/4-d\ge md/4$. From (6) with $C=4/(3m)$ and $R=\ell$, all holes with
+ \[
+-                             ad>A r b_*(q)
++                             md>A_0 r b_*(q)
+ \]
+-have loss at most $\beta$ for sufficiently large fixed $A=A(\beta)$ independent of $K$. Each contributes length $\gg_\beta r/(Kn^2)$, so there are only $o_K(r)$ such holes.
++have loss at most $\beta$ for sufficiently large fixed $A_0=A_0(\beta)$ independent of $K$. Each contributes length $\gg_\beta r/(Kn^2)$, so there are only $o_K(r)$ such holes.
+
+ Consequently, except for $O_\beta(r/K)+o_K(r)$ holes, we have a pair satisfying
+ \[
+-                 H_q\le1,\qquad k\le K,\qquad kd\le AKr .                         \tag{8}
++                 H_q\le1,\qquad k\le K,\qquad kd\le A_0Kr .                       \tag{8}
+ \]
+-In fact $d<r/K$ costs at most $r/K$, $b_*(q)>K$ on the remaining range costs $O(Ar/K)+o(r)$ by (7), and $a=K$ there forces $d\le Ar b_*(q)/K$, of the same cost. The constants in the leading error do not grow with $K$.
++In fact $d<r/K$ costs at most $r/K$, $b_*(q)>K$ on the remaining range costs $O(A_0r/K)+o(r)$ by (7), and $m=K$ there forces $d\le A_0r b_*(q)/K$, of the same cost. The constants in the leading error do not grow with $K$.
+
+ ## 8. A common sieve
+
+-Choose a fixed $B$ large depending on $\beta$. Using (8) with $K=B$ gives at least $r/2$ holes satisfying (8) with this $B$ and also $d\ge r/4$, $b_*(q)\le B$, for all large $n$. For the last restriction use the counting argument in Step 7. On these holes take
++Choose a fixed $B_0$ large depending on $\beta$. Using (8) with $K=B_0$ gives at least $r/2$ holes satisfying (8) with this $B_0$ and also $d\ge r/4$, $b_*(q)\le B_0$, for all large $n$. For the last restriction use the counting argument in Step 7. On these holes take
+ \[
+          d<F<5d/4,\qquad 2/3<x<3/4,\qquad P=\prod_{p\le K}p
+ \]
+ for a larger fixed $K$. The test still lies in Step 4 with no integral zero hit. By Step 5,
+ \[
+-       M_q\gg_B r \prod_{p\le K}(1-1/p)\gg_B r/\sqrt K
++       M_q\gg_{B_0} r \prod_{p\le K}(1-1/p)\gg_{B_0} r/\sqrt K
+ \]
+-for large $n$. The second bound follows on including 2 and all odd integers at least 3 through $K$ in the product and summing logarithms. Thus the lower bound on physical length per hole is $\gg_B r/(n^2\sqrt K)$.
++for large $n$. The second bound follows on including 2 and all odd integers at least 3 through $K$ in the product and summing logarithms. Thus the lower bound on physical length per hole is $\gg_{B_0} r/(n^2\sqrt K)$.
+
+ No insertion of the form $gk'(n-d')$ from (8) with parameter $K$ can hit. Indeed (5) forces $e>0$ since $k'\ge2,\ n-d'>3n/4$ and $x>2/3$. It also forces $e\le K+1$ and
+ \[
+                         eF\equiv k'(d-d')\pmod q.
+ \]
+-As $F,d=O_B(r)$ and $k'd'\le AKr$, this is an equality for sufficiently large $n$. It implies $0<e<k'$ since $F>d$, but $(k',F)=1$ forces $k'\mid e$. This contradiction leaves only $R=O_\beta(r/K)+o_K(r)$ insertions by injectivity, (8) and $\ell\le r+o(r)$. The fraction lost in (6) is $O_{\beta,B}(1/\sqrt K)+o_K(1)$. Choose $K$ sufficiently large and then $n$ large. The union contradicts Step 5 and proves (2).
++As $F,d=O_{B_0}(r)$ and $k'd'\le A_0Kr$, this is an equality for sufficiently large $n$. It implies $0<e<k'$ since $F>d$, but $(k',F)=1$ forces $k'\mid e$. This contradiction leaves only $R=O_\beta(r/K)+o_K(r)$ insertions by injectivity, (8) and $\ell\le r+o(r)$. The fraction lost in (6) is $O_{\beta,B_0}(1/\sqrt K)+o_K(1)$. Choose $K$ sufficiently large and then $n$ large. The union contradicts Step 5 and proves (2).
+
+ ## 9. All targets, and a separate consequence for arbitrary observations
+
+@@ -155,13 +155,13 @@
+ \]
+ For $\kappa>12/13$ we have $E/s^2\ll n^{3+o(1)}r^{-13/4}=o(1)$, proving (3). The same argument works with different dilations, even three different lists obeying (1) at common $n,r$ and fixed constants, since the two other $L^2$ norms can be kept separate and for a lost position one can take the Fourier bound on either untouched factor.
+
+-To see directly why every deletion rejects, suppose its component labels exist on the closed set $K$ of times clearing the remaining speeds at distance at least $1/n$. Thus $A\subset K$ and $K+K+K=\mathbb T$. Write $f(t)$ for the real representative $0<t<1$ minus the label, continuous on $K$ since no component meets the seam. Reflection gives $f(-t)=-f(t)$. The sum of $f$ on triples depends only on their sum modulo one by six terms. It therefore descends to a continuous real function on the circle, since the continuous surjection $K^3\to\mathbb T$ is closed by compactness. The identity modulo one minus this function takes only finitely many values, the sums of three labels modulo one, and is constant by connectedness. This would give a continuous lift of the identity to the real line, contradicted by following one period. This uses the exact rows, with repetitions and singleton components as in [Sprint 9, Steps 1–3](../../base/native/blueprints/sprint9_six_term.md).
++To see directly why every deletion $v\in V$ rejects (for $|V|=n-1$ and $n\ge 6$, so $h=\min(6,n)=6$ and $V\setminus\{v\}\ne\emptyset$), suppose its component labels exist on the closed set $K_v=\{t\in[0,1]:\|wt\|\ge 1/n\ \forall w\in V\setminus\{v\}\}$. Thus $A\subset K_v\subset(0,1)$ and $K_v+K_v+K_v=\mathbb T$. Since $K_v$ has finitely many closed connected components (including any zero-width singleton components) and misses the seam, each component is clopen in $K_v$, so $f(t)=t-a_{C(t)}$ ($0<t<1$) is continuous on $K_v$. Reflection gives $f(1-t)=-f(t)$. The sum of $f$ on triples depends only on their sum modulo one by six terms. It therefore descends to a continuous real function on the circle, since the continuous surjection $K_v^3\to\mathbb T$ is closed by compactness. The identity modulo one minus this function takes only finitely many values, the sums of three labels modulo one, and is constant by connectedness. This would give a continuous lift of the identity to the real line, contradicted by following one period. This uses the exact rows, with repetitions and singleton components as in [Sprint 9, Steps 1–3](../../base/native/blueprints/sprint9_six_term.md).
+
+ A second threshold uses (2) directly. For each fixed $\kappa>4/5$ and $\epsilon>0$, choose $\beta<\min(1/10,\epsilon/4)$. For every integer $u\ge1$ and every circular arc $J$ of length $\ge\epsilon$,
+ \[
+               |\{t\in A:ut\in J\}|\gg_{\epsilon,\kappa}(r/n)^2 .
+ \]
+-Indeed $E/s\ll n^{1+o(1)}r^{-5/4}=o(1)$. Place a translate of a triangular function of base $\epsilon$ and height 1 inside $J$, ignoring the vacuous case $\epsilon>1$. Its Fourier series has absolute sum 1 since the centered triangle is a normalized self-convolution of an interval and has nonnegative coefficients. Integrating against $1_S$ at frequency $u$ gives at least $s\epsilon/2-E$. Subtract $|B|$. This permits a prescribed target phase for an additional speed, with all original speeds retained. The constants in (1) can depend on the target arc length, but not on the speed or location of the arc.
++Indeed $E/s\ll n^{1+o(1)}r^{-5/4}=o(1)$. Place a translate of a triangular function of base $\epsilon$ and height 1 inside $J$, ignoring the vacuous case $\epsilon>1$. Its Fourier series has absolute sum 1 since the centered triangle is a normalized self-convolution of an interval and has nonnegative coefficients. Integrating against $1_S$ at frequency $u$ gives at least $s\epsilon/2-E$. Subtract $|B|$. This permits a prescribed target arc of positive length for an additional speed, with all original speeds retained. The constants in (1) can depend on the target arc length, but not on the speed or location of the arc.
+
+ ## 10. A genuine obstruction for sparse changes
+
+--- a/chair/window05/delta_claims.jsonl
++++ b/chair/window05/delta_claims.jsonl
+@@ -1 +1 @@
+-{"id":"THM_MIDNIGHT_NEAR_TRIPLES","kind":"theorem","status":"PROVED_UNAUDITED","parent_wall":"OPEN_S9_SIX_TERM_DELETION","novelty":"unknown","hypotheses":"n counts the observer. V a set of distinct positive integers, g a positive integer, r=|g[1,n−1] outside V|, ℓ=|V outside g[1,n−1]|. For each 0<β<1/10 and 0<κ<1 there are c,ρ,ξ>0. Assume n sufficiently large, n^κ≤r≤ρn, ℓ≤(1+ξ)r. A consists of times strictly clearing V at radius 1/n.","conclusion":"A measurable S has |S|≥c(r/n)^2, |S outside A|≤β|S| and sup over nonzero frequencies of |widehat(1_S)| ≤ n^o(1) r^(3/4)/n. For κ>12/13 the infimum of the triple convolution of 1_A is ≫(r/n)^6. In particular for |V|=n−1 in that range every deletion rejects in OBJ_S9_SIX_TERM_SYSTEM. The strict triple-sum conclusion cannot extend uniformly to r→∞ with r=o(n^(1/3)), even with ℓ=r and g=1.","depends_on":[],"killed_by":[],"source":"Midnight wave 5 chair/window05/blueprint.md Steps 1–10. Self-contained adaptation of the strip and sieve method in THM_QUADRATIC_ISOLATION Steps 2–10."}
++{"id": "THM_MIDNIGHT_NEAR_TRIPLES", "kind": "theorem", "status": "PROVED_UNAUDITED", "parent_wall": "OPEN_S9_SIX_TERM_DELETION", "novelty": "unknown", "hypotheses": "n counts the observer. V a set of distinct positive integers, g a positive integer, r=|g[1,n−1] outside V|, ℓ=|V outside g[1,n−1]|. For each 0<β<1/10 and 0<κ<1 there are ineffective c,ρ,ξ>0 (with ρ shrinking as β→0) and ineffective n_0(β,κ). Assume n≥n_0, n^κ≤r≤ρn, ℓ≤(1+ξ)r. A consists of times strictly clearing V at radius 1/n.", "conclusion": "A measurable S has |S|≥c(r/n)^2, |S outside A|≤β|S| and sup over nonzero frequencies of |widehat(1_S)| ≤ n^o(1) r^(3/4)/n (uniform in V,g for fixed β,κ). For fixed 12/13<κ<1 (e.g. taking β=1/20, constants ineffective depending on κ) the infimum of the triple convolution of 1_A is ≫_κ (r/n)^6. In particular for |V|=n−1 (so ℓ=r) and n≥max(n_0(κ),6) in that range, every deletion rejects in OBJ_S9_SIX_TERM_SYSTEM at cap h=min(6,n)=6. The strict triple-sum conclusion cannot extend uniformly to r→∞ with r=o(n^(1/3)), even with ℓ=r and g=1.", "depends_on": [], "killed_by": [], "source": "Midnight wave 5 chair/window05/blueprint.md Steps 1–10. Self-contained adaptation of the strip and sieve method in THM_QUADRATIC_ISOLATION Steps 2–10; uses only the definition and row convention of OBJ_S9_SIX_TERM_SYSTEM (Sprint 9, Steps 1–3) and reproves covering-implies-rejection inline."}

@@ -1,0 +1,85 @@
+# Hostile review · sparse six-term rejection, Council 4 Steps 1–9
+
+Wave 9, item 1.2 of the [referee slate](../../decisions/c4-assignments.md) · Claude Fable 5.2, offline · 1 January 2027 UTC · frozen archive b61f4777bf0c89eb70daacf93a7212f21e38d2ba. AI review only. No promotion, no edits outside this folder.
+
+Reviewed: [blueprint](../../chair/council04/blueprint.md), [card](../../chair/council04/delta_claims.jsonl), [sources and failures](../../chair/council04/sources.md), [trial](../../chair/council04/trial.txt), the four [input cards](../../chair/council04/inputs.jsonl), [OBJ_S9_SIX_TERM_SYSTEM](../../base/native/objects.yaml) and [Sprint 9 Steps 1–3](../../base/native/blueprints/sprint9_six_term.md).
+
+**Prior exposure.** None to this proof before this task. I read the first part of the [wave 8 sparse referee report](../../w08/sparseref/audit_report.md) as known-objection context. I did not read the window proof, the council discussion or [tests.md](../../chair/council04/tests.md) beyond its headings.
+
+## Decision
+
+**No falsifier found. Steps 1–9 survive as an asymptotic theorem with the stated hypotheses**, uniformly in $g$ and in the heights of the extras. Every inference below is cleared or cleared with a wording repair. None of the repairs changes a hypothesis, a constant or the conclusion. The card may stay PROVED_UNAUDITED pending the other referees. It should not be promoted on this report alone: Step 5 was checked by hand only, and no starting $n$ is effective.
+
+The combined fixed-fraction consequence is **not** part of this verdict (see "Combined corollary").
+
+## Verdict by step
+
+1. **Statement and rounding implication. Accept.** The graph object defines rows by components whose interval sum contains an integer. A closed interval sum is the range of the sum map, so the blueprint's "multiset of at most six points" is the same system. The one-sentence rounding argument is correct: on $K$ the nearest integer to $ut$ is locally constant, and the row error is an integer of absolute value below $6\cdot\frac16$. This is THM_S9_SIX_TERM_ROUNDING (a), audited in the graph. Cap six needs $n\ge6$, implied by "large $n$".
+2. **Differences, subgroup lemma, identity (1). Accept.** Four terms make $\Delta$ well defined, six make it additive, reflection gives $f(1-t)=-f(t)$. The subgroup lemma is right and the strict inequality is needed: check C5 finds a nonzero solution at density exactly $3/4$ and none above it. Halving works because a strip missing less than a quarter of $I$ represents every offset difference up to $|I|/2$ at that one index. "Some nondegenerate interval survives" holds because $K$ is a finite union of closed intervals and the survivors have positive length (say so). Point families: symmetric, common parity, hence $f=0$. The sum-attainment paragraph is right for two or more strips, including four occurrences of one index.
+3. **Standard chart and extra speeds. Accept.** Chart: only $wU\equiv-1$ can hurt, then $w\le F$ and $wx\le d$, equality included (C1: 28,404 cases, 4,342 at equality, and all 4,342 controls just beyond the cutoff are blocked). Multiples $jm$, $j\ge2$: $1\le jx\le n-1$. Point chart at $m=n$: all units clear. Congruence (2) is correct. Bound $6gmC/n$: I rederived it as $(2g/n)(m+\rho C)\min(C,2m/\rho)\le 6gmC/n$ with $\rho=a/b$, valid for every height. The count of nonzero multiples needs no "+1" because each side is a floor. Zero hits: $m\mid a$ and $b\mid U$; one prime per denominator coprime to $m$ suffices; a denominator sharing a prime with $m$ never divides a unit.
+4. **Lift counts and two-stage losses. Accept.** Lifts of a base residue are $u+mj$, $j$ mod $g$; each $p\in P$ divides $g$ and not $m$, so the count is exactly $g\prod_{p\in P}(1-c_p/p)$, $c_p\le2$, $c_2=1$ for an even target. This is a positive integer for every $g$, including $g=1$ and $g$ with few or very many prime factors. The product is at least $c/\log^2(3n)$ because $|P|\le n^{1-\epsilon}+1$. Discards: at most $O(gmn^{-3\epsilon/4})$ indices, then $O(mn^{-\epsilon/2})$ base residues; a retained residue has at most $gn^{-\epsilon/4}$ bad lifts, so a two-lift target loses at most $2gn^{-\epsilon/4}$ representations. The inequality $c/\log^2(3n)>2n^{-\epsilon/4}$ should be displayed.
+5. **Inverse residues. Accept by hand, not machine-checked.** I rechecked: the congruence $(a+b)(a-c)(b-c)\equiv0$; fibres at most two; the covering by ordered factorizations prime power by prime power; orbit size $\varphi(m/(u,m))$; the bound $m^{3/4+o(1)}(u,m)^{1/4}$; completion with $\sum(u,m)^{1/4}/u\le\tau(m)(1+\log m)$, also at zero frequency; Parseval giving $m^{5/2+o(1)}$; comparison count $m^{1-o(1)}$; at most $m^{1/2+o(1)}$ deficient targets; each lost base residue costs two ordered pairs per target, and $mn^{-\epsilon/2}$ is below the comparison count because $m\le n$. Two clarifications are needed (repairs R2, R3).
+6. **Low omission. Accept.** The count of $b$ is $n^{1-o(1)}-100n^{1-\epsilon}$. Chart at $q$: $xF\le\frac{47}{50}\cdot\frac{25}{24}(n-q)<n-q$; integral extras have multiplier at least two and $x\ge\frac12$. Chart at $b$: full period, $xF<n/50<d$, multipliers above 100 give $kx\ge1.212$. With a full period every admissible difference has $b^{1-o(1)}$ unit pairs, so the **specified** residue $H\equiv-2/q \pmod b$ is available. $S,H$ can both be taken even. $2n/b\in[2.083,2.174]$ is interior to both offset ranges. The two equations $4c_q+2/(gqb)=0$ and $2c_q+2/(gqb)=0$ are incompatible. $q=1$ checked separately: base class 0, $F=n-1$, lifts only.
+7. **Top omissions, counting. Accept.** $|B|=|E|+1$ uses $|V|=n-1$. An extra $gkb$ with $k(n-b)<n/2$ has $kb\in((k-\frac12)n,kn]$, so it has one owner (C3: 26,816 multiples for $n\le160$, no clash). Hence some $b$ is unserved. At equality $k(n-b)=n/2$ the extra is not assigned and Step 8 still has $kx\ge41/40$. $b=n$ checked separately: a multiple of $gn$ would kill every point, and unserved means there is none; integral extras not divisible by $n$ never hit a unit point.
+8. **Other unserved indices and the signed pair. Accept.** $xF\le\frac{387}{400}d$ and $\frac7{10}d$. $c_b=0$ from three short centres against one extended strip. Signed pair count: the excluded range has fewer than $b/5$ residues (C4: at most $209/1883$), the sieve error is $O(3^{\omega(b)})$ per interval, so at least $3bD/5-o(bD)$ pairs remain per target. C7 confirms at base level on six moduli including $2310$, $2730$, $6006$: every admissible target has a signed pair and the kept share is at least $103/135>3/5$.
+9. **Final rows. Accept.** Sum and error identities rederived: $3c_1+2/(gb)=0$ and $2c_1+2/(gb)=0$. Parity: row 1 needs three high terms only when $g$ is even and $b$ odd; row 2 is always even. At most six terms. C6 realises both rows exactly on four genuine races; C8 does the same for Step 6 on three.
+10. **Card. Accept with one optional change.** Hypotheses and conclusion match the blueprint. Empty theorem dependencies are defensible because the rounding step is rederived and the object is named in the hypotheses. For traceability I would list THM_S9_SIX_TERM_ROUNDING, since the last sentence of the conclusion is exactly its part (a).
+
+## Attempts to falsify, all failed
+
+- **Arbitrary $g$.** $g=1$ (no primes, one lift), $g$ with one prime, $g$ divisible by every prime of $P$, $g$ even with $m$ odd and the reverse. The lift count is exact and never zero. No divisor bound on $g$ is used anywhere.
+- **Concentrated losses.** Bad lifts piled on one base residue discard that residue; discarded residues cost two pairs per target against $m^{1-o(1)}$; an integral extra divisible by $gm$ loses the same offsets at every index, which is the average and stays below $6C/n$.
+- **Signed pair targets.** Forced residues $-2/q \bmod b$, $-2-3bU$, $-2-2bU$, with $3\mid b$, $2\mid b$, primorial $b$. Local factors stay positive at 2 and 3.
+- **Zero and limiting cases.** Empty $E$; $q=1$; $q=99n/100$; $b=n$; $d=1$ (the short interval shrinks with $d$ but the hit bound is scale free); $kd=n/2$.
+- **Endpoint convention.** Closed throughout. The point chart uses isolated points, so the result is for the closed system only, as the card says.
+- **Terminal counting.** Injective assignment and pigeonhole hold, including several extras serving one index.
+
+## Independent arithmetic check
+
+[verify.py](verify.py) is my own program (no chair code imported). It passes the strict syntax check and two optimized runs are byte-identical ([results.txt](results.txt)). Eight groups, all pass:
+
+| | What | Result |
+|---|---|---|
+| C1 | Step 3 chart, all $n\le36$ | 28,404 cases clear; 1,933 point centres |
+| C2 | Hit bound, exact totals over all indices | 1,482 totals, largest $\approx2.0\,gmC/n$ (bound 6); heights to $10^{2000}$ in the inequality |
+| C3 | Step 7 owner uniqueness | 0 clashes |
+| C4 | Interval constants of Steps 6, 8, 9 | 11 exact inequalities |
+| C5 | Subgroup lemma, all symmetric sets, $N\le16$ | zero solution only above $3/4$ |
+| C6 | Both rows on real races ($g=6,1,2,30$) | 4 of 4 |
+| C7 | Signed pairs, Step 8 base level | no target missed |
+| C8 | Both Step 6 rows on real low-omission races ($q=7,1,5$; $g=2,1,6$) | 3 of 3 |
+
+C6 and C8 use small $n$ ($30$ to $64$), where the theorem's case split and asymptotic ranges have no meaning; C8 takes $b$ by hand. They show that both signed rows of each branch are genuine integer-sum rows of six or fewer times inside $K$, with a nonintegral extra present and with $q=1$ and $b=n$ each tested on a race of its own. They do not verify the common constant in (1), which is the analytic content.
+
+## Wording repairs (none material)
+
+- **R1, Step 3.** The letter $b$ is both a denominator and the high index. Rename one.
+- **R2, Step 5.** Reduce $F$ modulo $m$ before inverting; the image is one or two arcs. In Step 6 the range $[n-q,25(n-q)/24]$ lies above $q$ when $q<n/2$.
+- **R3, Step 5.** State where the estimate is used: only for $q>n/25$ and for $m=b$. For $q\le n/25$ the range is a full period and the exact unit pair count applies, with losses below the pair minimum. This makes the uniformity in "bounded and slowly growing moduli" explicit.
+- **R4, Step 4.** Display $g\prod(1-c_p/p)\ge cg/\log^2(3n)>2gn^{-\epsilon/4}$.
+
+[postfix.diff](postfix.diff) carries R2–R4 as proposed text.
+
+## Combined corollary (kept separate)
+
+The sparse card gives one rejecting deletion below $n^{19/20}$ changes. The fixed-fraction statement also needs the window result, Step 9. I did not review it. The combination is conditional on both and belongs outside this card, as the card already says.
+
+## Limits
+
+- Asymptotic only. No starting $n$; the $o(1)$ terms of Steps 4–5 are not effective.
+- Step 5 checked by hand, no machine check of the exponential sum bound.
+- I verified the 26 input hashes and the 35-file inventory of the chair folder but did not rerun the chair's programs or [reproduce.sh](../../chair/council04/reproduce.sh).
+- The council tests in tests.md (cap five, order, boundaries, paths) are not reviewed here.
+- The chair's narrow-strip failures (110 of 2,670) were not reproduced: my one-interval control uses the full short range and found pairs in all six cases. This does not contradict the trial.
+
+## Replay
+
+```
+cd SPRINT_ROOT/w09/sparseref
+python3 -OB ../../base/native/check_verifier_ast.py --strict verify.py
+sh reproduce.sh
+sha256sum -c manifest.sha256
+(cd ../.. && sha256sum -c w09/sparseref/inputs.sha256)   # ten reviewed inputs, paths relative to the sprint root
+```
+
+Startup on the frozen snapshot: lint passed, topic query and oracle green.

@@ -1,0 +1,42 @@
+{
+  "wave_id": "midnight_exits",
+  "base_commit": "b61f4777bf0c89eb70daacf93a7212f21e38d2ba",
+  "claim_ids": [
+    "THM_MIDNIGHT_ODD_LOW_INTERVALS",
+    "THM_MIDNIGHT_SEVEN_LOW_SAMPLES"
+  ],
+  "source_origin": "chair/stage09/side/native/replays/midnight_exits",
+  "files": {
+    "audit_report.md": "dcde82ec2b410b56590c523f2b9de8796d2e266f5ab396d3d5a4b2b58f2c02ee",
+    "blueprint.md": "8ffac7e8762df27d689395e3a4ce2453fc25b5a89e17362db94391eb5a062e37",
+    "c5.diff": "aee8c204778cc3b8fb50387f0d8111855061005db3a2d2141114e36be784b2e7",
+    "delta_claims.jsonl": "3a2aa7f90ffeebef07e28d5ab497c7cb4f37501ea23fc205fd7ced9f71f26709",
+    "delta_objects.yaml": "d55d0f76303009dc7a3c600952bc53642be524023f22b692c0caaf8551fd2615",
+    "eligibility.json": "1b4a42708c81394286bab9a0e46c2782de9445e1bc899f98dcbc066c2a647cc5",
+    "evidence/09-exits-audit_report.txt": "d08971fd2bd064e4691092bc1223cc2e9c27d8b04dc41d1d736efd55eac675b3",
+    "evidence/09-exits-inputs.sha256.txt": "5131916c2f213e8faeeaac4f602dd87ca1d2d490e4923de0b80eb38c1910d450",
+    "evidence/10-low-audit_report.txt": "aa20cb323d6dda5a622e8de0871d37df6f9f2c7a8577c595703be3dac76e23de",
+    "evidence/10-low-inputs.sha256.txt": "8031ce5ec3c1226fb58291b6dd99ef553171b43a911ab20b9132bb4dfae0eceb",
+    "evidence/10-low-postfix.diff.txt": "7a8d3c2b2480203591e77b3b75bce188e2e0ac50deccd078ea57d437227d7d79",
+    "evidence/10-seven-audit_report.txt": "bd6cd7e8ddbd706a5aa51f9be36cc4a5bce9dad9a9af52e25d6a0dea0c1e5d8d",
+    "evidence/10-seven-inputs.sha256.txt": "219f0569e204cdc76496661deb62ad15f08e6330b3adbb704246ab58d129cc54",
+    "evidence/10-seven-postfix.diff.txt": "b767734037b0379012bca587fe55ba06ebcb8f60ceb167b79bbc05f456ef7273",
+    "evidence/c5-cards.diff.txt": "5f183ab1b7e4ff34171f1645ef6910ace1244d947238a872538de0dd94dee462",
+    "evidence/c5-odd-astra-audit_report.md.txt": "a810675d9f115533068c377b14358c48d36d1c8e7dbb081251acd5640cf20696",
+    "evidence/c5-odd-astra-inputs.sha256.txt": "16374bb4d749a20f1fb954231bd72942853c256e5d6358a6d1255cca9568401e",
+    "evidence/c5-odd-astra-results.txt.txt": "763e7ef1da983d502b186405c98e445a27b26227fa7d5af8e05b1fbe24bd0037",
+    "evidence/c5-odd-astra-verify.py.txt": "a337d75a6185d90071a5303a8b4f2f5725052b0b381de9c27dbc9ed95a1a0e94",
+    "evidence/c5-odd-fable-audit_report.md.txt": "ff4ccf6fed42ccb7931c57bfce361319e7023af3a75763fe93a1640ab7477e1f",
+    "evidence/c5-odd-fable-check.py.txt": "542006b62eb4527817d83b0af24bab85e09cbf14ac688f8edf9de5921fbcfb87",
+    "evidence/c5-odd-fable-inputs.sha256.txt": "3e2e50169a1504674995f0d65f603e4de2cf7be6dab927c1510584aae301b717",
+    "evidence/c5-odd-fable-results.txt.txt": "bef5748f95b74a39d59db53e8ff6fdfd8520cad5aff5a956fcb4e0973f0545f8",
+    "inputs.json": "621337d0975eb2f70d1b2144d11d49af7e055224efcd6d6ec47479b6c27b7369",
+    "postfix.diff": "57ad8d0e8666bd603278abbd0cd7e5713f679396fb6ab09f8c8b75ec1a10f6e4",
+    "previous.diff": "7adcc9d880f75fc426d8b6a59c3d6afd9d342ffc11b6883e0269d68fc7f0c2a8",
+    "recheck.md": "98165ebad3c391cfbda48a3a6a1585788c47c2ec11a7bfe52b9c727ad6898396",
+    "reproduce.sh": "06ce9ef545cb0b8ce2b5acba5177c765961963187884a96f712be4d61fbc99c9",
+    "results.txt": "9e805df26696736d303fe2bff1dd45166bad94adfb0e0df057b549b0c88ab82e",
+    "sources.md": "d72f29b4d98f193c6f6f7d71c5116d1fa9ef9ec48bdcf5d7afe1fd934385193f",
+    "verify.py": "d51ca4ff263ad247376d1a31f0f6b344addc9144a741e1071dbf2c523a60f1b6"
+  }
+}

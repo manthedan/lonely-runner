@@ -1,0 +1,117 @@
+# Final referee report · staged package L (midnight_local), Steps 1–16
+
+Wave 10, role `local` · Claude Fable 5.2 (Anthropic), offline, one reader, no other agents · 1 January 2027, 04:11–04:30 UTC · frozen archive b61f4777bf0c89eb70daacf93a7212f21e38d2ba. AI review only. No promotion, no edits outside this folder.
+
+**Reviewed text:** [blueprint](../../chair/stage09/extended/native/replays/midnight_local/blueprint.md) (sha256 `0e3866cd…`), [card](../../chair/stage09/extended/native/replays/midnight_local/delta_claims.jsonl), [sources](../../chair/stage09/extended/native/replays/midnight_local/sources.md), the three programs (read in full) and their outputs (`results.txt` reproduced byte for byte, not read line by line), and [the edit record](../../chair/stage09/edits/local.diff). Exact hashes: [inputs.sha256](inputs.sha256) (paths relative to the sprint root). The eleven hashes in the package's `manifest.json` and in the stage manifest agree with what I read.
+
+**Prior exposure.** Not blind. I had not seen this proof before this task. I read the two wave 9 reports ([sparse](../../w09/sparseref/audit_report.md), [profile](../../w09/profileref/audit_report.md)) while rederiving, because checking their resolutions was part of the assignment. I did not read the window proof, the council discussion or any ballot.
+
+## Decision
+
+**No gap found. All 16 steps are accepted as an asymptotic theorem with the stated hypotheses**, uniformly in the dilation $g$ and in the heights of the extras. No falsifier, no dissent, no material repair, so there is no `postfix.diff`. The card can stay PROVED_UNAUDITED. Two things keep this short of a full audit: Step 5 (the exponential-sum estimate) is checked by hand only, by me and by both earlier referees, and nothing in any finite test reaches the range where the theorem's parameters apply.
+
+## Verdict by step
+
+1. **Statement, rounding. Accept.** Matches OBJ_S9_SIX_TERM_SYSTEM in the frozen graph (closed $K_v$, isolated points count, cap $\min(6,n)$, rows by interval sums; a closed interval sum is the image of the sum map, so "multisets of at most six points" is the same system). Rounding is THM_S9_SIX_TERM_ROUNDING (a), AUDITED in the graph, and is rederived correctly in one line.
+2. **Differences, subgroup lemma, identity (1). Accept.** Four terms make $\Delta$ well defined, six make it additive, the two-term row $\{t,1-t\}$ gives $f(1-t)=-f(t)$. Subgroup lemma: $r,r+h,r+2h,r+3h\in D$ exists by the union bound, so $3M\le 2M$. Halving works because every difference up to $|I|/(2ngm)$ is represented at one index. Rederived.
+3. **Chart and extras. Accept.** Only $wU\equiv-1$ can hurt, then $w\le F$ and $wx\le d$. Hit bound rederived: $(2g/n)(m+\rho C)\min(C,2m/\rho)\le 6gmC/n$ in the three cases $\rho C\le m$, $\le 2m$, $>2m$ (4, 6, 6). At $e=0$: $m\mid a$ and $b_0\mid U$; $b_0\mid g$, so one prime of $b_0$ suffices; a denominator sharing a prime with $m$ never divides a unit.
+4. **Lift counts and losses. Accept.** See "Compatible lifts" below. Exact count confirmed by T1.
+5. **Inverse residues. Accept by hand, not machine-checked.** Rechecked: $(a+b)(a-c)(b-c)\equiv0$; fibres at most two; cover by ordered factorizations ($\le\tau(m)^2$ choices, $m^2$ triples each); orbit size; $|K_m(u,v)|\le m^{3/4+o(1)}(u,m)^{1/4}$; completion with $|c_u|\le 1/(2|u|)$ for a cyclic interval of length $\le m$; Parseval giving $m^{5/2+o(1)}$ **independent of the interval length**; at most $m^{1/2+o(1)}$ deficient targets for fixed $c$. The quantifier order $M_0(c)$, then $N_0(\epsilon,c)$, is now stated and is right: bounded $m$ only occurs with full periods (Step 6 for $q\le n/25$, Step 7 at $q=1$, Step 12 whenever $q\le d\eta/8$).
+6. **Low omission. Accept.** $xF\le\frac{47}{48}d$; multipliers $\ge2$ with $x\ge\frac12$; at $b$: $xF<n/50\le n-b$ and $kx\ge1.212$. $2n/b\in[2.083,2.174]$ lies inside $[2,3.76]$ and $[0.56,2.32]$. Equations $4c_q+2/(gqb)=0$ and $2c_q+2/(gqb)=0$ are incompatible.
+7. **Top omissions. Accept.** $|B|=|E|+1$; an extra $gkb$ with $k(n-b)<n/2$ has one owner; unserved $b=n$ means no multiple of $gn$. Point family is symmetric, so errors vanish.
+8. **Unserved $b<n$ and the signed pair. Accept.** $xF\le\frac{387}{400}d$ and $\frac7{10}d$; $kx\ge\frac{41}{40}$. The now explicit count is right: the missed residues are two disjoint cyclic intervals of sizes $2d-1$ and $b-2\lfloor 9n/20\rfloor-1$, total below $11n/100<b/9$; the sieve error is $\le 3^{\omega(b)}$ per interval, so at least $3bD/5-4\cdot3^{\omega(b)}$ signed pairs remain per target.
+9. **Final rows. Accept.** Sum and error identities rederived; parities right; at most six terms.
+10. **Upper-half statement. Accept.** Quantifiers: $\epsilon$ fixed, $n\ge n_0(\epsilon)$, any $g$, any $V$; **one** $m$ chosen before $v$; the only exceptions are the Step 11 discards.
+11. **Two cases. Accept.** The split is exhaustive. Discards: $r+4r/\eta+O(\eta n)=O(\eta n)$ since $1-\epsilon+\epsilon/40\le1-\epsilon/40$. $v\ne m$ because $(v,2m)=1$ and $v>1$.
+12. **Centers at the moving endpoints. Accept.** See "Moving thresholds".
+13. **Auxiliary order. Accept.** $xF\le\eta n/2\le n-b$; no grid multiple since $b>n/2$; integral extras have $k>4/\eta$, so $kx>1$; the loss count is scale free on $[\eta/4,\eta/2]$. A full period gives every difference, and two good indices share a shift.
+14. **Two sums, case one. Accept.** See "Moving thresholds".
+15. **Case two. Accept.** The high-order checks are for every $w<n$ not divisible by $b$, so they survive the change of deleted speed. Parities: $S$ odd is available since $q$ is odd, then $H\equiv b \pmod 2$, a triple is needed only for $g$ even and $b$ odd. Target $(2n-qX)/b\in(1.93,2.09)$. Equations $3c+2/(gqb)=0$, $2c+2/(gqb)=0$.
+16. **Counts and sharp order. Accept.** See "Sharp construction".
+
+## Quantifiers and dependencies
+
+- **Order of quantifiers.** $\epsilon$ is fixed first; then $n\ge n_0(\epsilon)$; then $g\ge1$, $V$ and the extras are arbitrary. Every $o(1)$ and every implied constant depends on $\epsilon$ and $n$ only, never on $g$ or a height. In Steps 10–16 the order $m$ depends on $V$ alone and is fixed before $v$; lifts and discards are chosen afresh for each deletion, which the text says. $\eta=n^{-\epsilon/40}$ is not the divisor function $\tau$ of Step 5.
+- **Logical inputs.** Only the definition OBJ_S9_SIX_TERM_SYSTEM and the rounding implication, which Step 1 reproves. The legacy replacement note and the wave 1 text named in the source note are motivation, not inputs: every estimate used is derived in Steps 3–5, 8, 12 and 16. The empty `depends_on` is therefore accurate, though naming the rounding theorem would help a reader.
+- **Not claimed, correctly:** a numerical starting point, strict inequality, the full race, cap five, the combined fixed-fraction statement.
+
+## Compatible lifts (Step 4), attacked
+
+Claim: for any two retained base residues, any two signs and **every** lift $T$ of their signed sum of compatible parity, there is a representation by allowed, undiscarded lifts.
+
+- The count before discards is exactly $g\prod_{p\in P}(1-c_p/p)$ with $c_p=1$ if $p\mid T$, else 2. It is zero exactly when $2\in P$ and $T$ is odd. **T1 confirms this identity exactly** on 21 pairs $(g,m)$, including $g=1$, $g=2310$ with all five primes forbidden, $g$ even with $m$ odd and the reverse: 40,032 compatible targets all match the formula and are positive, 33,776 odd two-term targets have count zero, and all 40,032 three-term targets of the right parity are attained (none of the wrong parity). Least proportion $9/154$ at $g=2310$.
+- No divisor bound on $g$ enters: the primes of $P$ divide $g$ and not $m$, so the Chinese remainder theorem acts on the lift index alone.
+- Discards: a retained residue has at most $gn^{-\epsilon/4}$ bad lifts; a representation is fixed by its first lift, so at most $2gn^{-\epsilon/4}$ are lost, against $c_0g/\log^2(3n)$. The count is an integer, so positivity gives one. Correct for equal residues too.
+- Across the two orders: $S$ is needed only modulo $gq$ and $H$ modulo $gb$, while $bS+qH=-j$ is an integer identity. Parities agree in every case ($g$ even; $g$ odd and $q$ even; both odd), checked by hand and on 5,850 solved pairs in T3.
+- Concentration: an integral extra divisible by $gm$ removes the **same** shifts at every index. That is the average, relative size $O(n^{-\epsilon})$, below the discard threshold.
+
+No failure.
+
+## Moving thresholds (Steps 12–14), attacked
+
+- **Shrinking $F$ range.** Step 5 is stated for a fixed proportion $c$; here $\alpha\gg\eta\to0$. The staged Step 12 now carries its own argument and it is right: the transform error does not depend on $\alpha$, the comparison count is $\alpha^2q^{1-o(1)}$, so at most $q^{1/2+o(1)}\eta^{-4}$ targets are deficient; removals cost $O(qn^{-\epsilon/2})$ per target against $\eta^2q^{1-o(1)}$; there are $\gg\eta q^{1-o(1)}$ centers and $q^{-1/2+o(1)}\eta^{-5}\to0$ because $q\gg\eta n$ in a partial period ($\epsilon/80+\epsilon/8<\frac12$).
+- **Endpoint $x\le1-\eta/8$ with $F\le d(1+\eta/8)$.** $xF\le d(1-\eta^2/64)$. T2: 516 complete low strips and 5,456 auxiliary strips clear every grid speed exactly; 166 of 166 controls pushed just past $xF=d$ are blocked by the speed $gF$, so the endpoint is the exact ceiling.
+- **Are the signed rows enough on each side of $2/3$?** Margins (T3, exact, $\eta=10^{-1},10^{-2},10^{-6}$): four terms $\ge\eta/2$; three terms below $2/3-\eta$: $\ge3\eta/4$; two positive and one negative above $2/3+\eta$: $\ge5\eta/4$ (least observed $1.7\eta$). The three resulting constants $-\frac1{2},-\frac13,-1$ (times $1/(gqb)$) are distinct, so either side contradicts the four-term row.
+- **The band is needed for this chart, and is excluded.** In T5, with $\eta=\frac15$ as a stand-in, two races with $v/n$ just above $2/3$ ($81/120$, $103/150$) have the signed target $n/b$ **outside** $[\eta/8,\,3/2-\eta/4]$, so no row of this shape exists there. Both lie inside the excluded band. This is consistent with the proof and shows the exclusion is not slack.
+- **Real races.** T5 builds 11 genuine lists (holes, integral and non-integral extras, one of height $10^{40}+7$, $g=1,2,3$) and searches both rows with every time tested against every retained speed. Both rows found on 8; the two above are range failures inside the band.
+- **The third miss, explained** ([miss_probe.py](miss_probe.py), [probe.txt](probe.txt)). At $n=101$, $g=2$, $q=3$, $v=65$ with the odd extra 203, $v/n$ is $7/303$ below $2/3$, so the three-term target $101/65$ sits only $0.054$ above the bottom $3/2$ of the ideal range. The center sum forces $S\equiv1 \pmod 6$, hence two terms at center 1 and one at center 5. The extra 203 blocks center 1 for all shifts below $107/203$ (a nonzero hit, $5.7\%$ of the strip, at its bottom end). The least possible shift sum is then $2\cdot\frac{107}{203}+\frac12=\frac{631}{406}>\frac{101}{65}$, so **no row of this shape exists in this chart**, exactly, and the probe finds none on a grid of step $1/26000$. This is inside the excluded band and at a size where the loss threshold means nothing. It shows concretely why Step 12 asks for a margin $\gg\eta$ and why the band at $2/3$ is excluded on both sides. It is not a counterexample: the theorem discards this $v$.
+
+No failure.
+
+## Sharp construction at every size (Step 16)
+
+New since the wave 9 review, which saw only the primorial-$n$ version. Checked in full:
+
+- $V=g([1,n]\setminus\{a\})$ has $n-1$ speeds and one member outside $g[1,n-1]$. $\log a\le P\log P=o(\log n)$, so $a<n/2$ and $v\ne a$.
+- Pigeonhole on $0,gt,\dots,ngt$: some $j\in[1,n]$ has $\|gjt\|\le1/(n+1)<1/n$, so $j\in\{a,v\}$ at every safe $t$.
+- With $h=(a,v)\ge6$ and $u=g\,\mathrm{lcm}(a,v)$: $\|ut\|\le v/(h(n+1))<1/6$ on all of $K$, so the deletion passes and $v$ also lacks the replacement property. As $a$ is squarefree, a rejecting $v$ avoids every prime in $[7,P]$; the count is $\le L\prod_{7\le p\le P}(1-1/p)+2^{\pi(P)}\le \frac{15}{4}L/\log P+n^{o(1)}=O(L/\log\log n)$.
+- The lower bound in the same example uses $m=a$ and gives $\gg L/\log\log n$. The orders match. The statement is for every sufficiently large $n$ and every $g$.
+- **T4** tests the lemma exactly (all left endpoints of the closed set, which is empty iff none qualifies): 58 deletions with $(a,v)\ge6$, $a\in\{30,42,12,18\}$, $g\le3$, none has a safe time with $\|ut\|\ge1/6$. Of 23 controls with $(a,v)<6$ the same speed reaches $1/6$ in 22, so the test can fail.
+
+## Finite evidence in the package
+
+- I copied the package next to the frozen oracle and ran its `reproduce.sh` in a one-thread allocation: strict syntax check passed and all three programs reproduce their stored outputs twice ([log](replay-staged.log)).
+- `profile_rows.py`, read in full: `centers` keeps only indices whose **whole closed strip** clears every speed including extras (exact, stricter than the proof needs); `covered` checks the three-quarters hypothesis of Step 2 on those indices; `select` finds signed center sums; `checkrow` tests every time against every speed, the integer total and the drift. Eleven lists and 25 rows, as the source note says (12 in case one, on both sides of $2/3$; 13 in case two, with $b=n$ and $b<n$).
+- What it does not show: it uses fixed stand-in charts ($R=47/50$, $87/100$, high shifts $[y,2y]$), not the $\eta$-dependent ones; the oracle call runs on two of eleven lists; the common constant in (1) is never tested. The source note says as much. `trial.py` is a negative control and is described correctly.
+
+## Resolutions of the wave 9 reports
+
+I compared the staged text with each request. I read the hunk map of `local.diff` and its Step 1, Step 8, program and card hunks; for the rest I compared the staged blueprint itself, not every diff line.
+
+| Request | Status in the staged text |
+|---|---|
+| sparse R1, rename the denominator | Done: $b_0$ throughout Step 3 |
+| sparse R2, reduce $F$ modulo $m$ first | Done, with injectivity and $|c_u|\le1/(2|u|)$ |
+| sparse R3, say where Step 5 is used, bounded moduli | Done: $M_0(c)$, $N_0(\epsilon,c)$, full periods |
+| sparse R4, display the lift inequality | Done: $c_0g/\log^2(3n)$ and $g(n^{-o(1)}-2n^{-\epsilon/4})>0$ |
+| sparse 10, list the rounding theorem as a dependency | Not adopted (was optional). Still my advice, for traceability |
+| profile 3, shrinking interval is a proof dependency | Done: second paragraph of Step 12 |
+| profile 6, $d\ge\eta n$ at the low order | Done: Step 12 |
+| profile 7, sharp only along primorial $n$ | Superseded by the every-$n$ construction, verified above |
+
+The profile report's retained-index corollary (its Step 8) is not in this package, correctly.
+
+## Optional wording notes, none material
+
+- Step 3: "at most $n+1$ forbidden primes" is true; $|E|+1$ is what is used.
+- Step 14: "$3/2-n/b\ge3\eta/2$" needs $\eta\le1/3$, true for large $n$; worth saying.
+- Card: `depends_on` could name THM_S9_SIX_TERM_ROUNDING.
+
+## Limits
+
+- Asymptotic only, no starting $n$. No finite instance has $\eta=n^{-\epsilon/40}$ small; all my windows use stand-ins.
+- Step 5 by hand only. Steps 2, 3, 6–9 rederived once by hand; Step 8's interval count by hand, not by program.
+- My tests do not verify the common constant in (1), which is the analytic content. I built no finite test of the shrinking-interval coverage of Step 12: at reachable sizes $\alpha^2q$ is too small for one to be informative.
+- Three of my eleven races have no row in the stand-in chart; all three are inside the excluded band and each is explained above. My first run stopped at the first of them with an error; kept as [results-first-failed.txt](results-first-failed.txt), [results-first-failed.err](results-first-failed.err), [verify-first.py](verify-first.py). The final program records misses instead and labels each one.
+- Startup on the frozen snapshot: lint passed ([log](startup-lint.txt)); cards shown ([log](startup-cards.txt)); oracle self-check ([log](startup-oracle.txt)). I did not run the topic query or the graph summary.
+
+## Replay
+
+```
+cd SPRINT_ROOT/w10/local
+cpu-run -p lonely-runner -t 1 -n midnight-w10-local -- sh reproduce.sh
+sha256sum -c manifest.sha256
+(cd ../.. && sha256sum -c w10/local/inputs.sha256)
+```
+
+[verify.py](verify.py) is my own program (no chair code imported). Strict syntax check: [ast.txt](ast.txt). Two optimized runs: [results.txt](results.txt), [second.txt](second.txt), comparison in [cmp.txt](cmp.txt). The probe: [ast-probe.txt](ast-probe.txt), [probe.txt](probe.txt), [probe-second.txt](probe-second.txt), run with `python3 -OB -S miss_probe.py`.

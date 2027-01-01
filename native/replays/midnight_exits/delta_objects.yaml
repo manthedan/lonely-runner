@@ -1,0 +1,29 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_MIDNIGHT_ODD_LOW_TRIALS",
+      "kind": "proto_definition",
+      "status": "proved_unaudited",
+      "symbol": "L(t), H(t)",
+      "definition": "For n≥2, integral V⊆[1,3n] and 0<t≤1, set L=V∩(0,tn] and H=V∩(((2−t)n,(2+t)n)∪((4−2t)n,3n]). The trials invert odd integers r with 0<r<tn modulo q with 2n−min(r,tn−r)<q<2n and gcd(r,q)=1.",
+      "invariants": [
+        "For any one omitted odd r, the possible blockers in H are disjoint across trial orders q.",
+        "A selected high speed is charged only once globally, regardless of reuse for different omitted r."
+      ],
+      "source": "Midnight W08 exits, blueprint.md Steps 2–7."
+    },
+    {
+      "id": "OBJ_MIDNIGHT_LOW_INTERVAL",
+      "kind": "proto_definition",
+      "status": "proved_unaudited",
+      "symbol": "I(r,q)",
+      "definition": "For n≥6, integral V⊆[1,3n], and coprime integers 1≤r≤n/2, n<q<6n, choose 0≤i<r with iq≡−1 modulo r. The interval consists of (i+1/(q+θr))/r with 0≤θ≤1. It is covered if every point has some v∈V with distance at most 1/n after multiplication by v.",
+      "invariants": [
+        "At θ=a/b in lowest terms the exact denominator is bq+ar.",
+        "At height 3n coverage is equivalent to coverage at the seven rational parameters of Step 9, omitting samples whose denominator exceeds 6n."
+      ],
+      "source": "Midnight W08 exits, blueprint.md Steps 8–17."
+    }
+  ],
+  "counterexamples": []
+}

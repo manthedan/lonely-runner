@@ -1,0 +1,206 @@
+# Wave 10 Independent Second Review · `L` (`midnight_local`, Steps 1–16 and `THM_MIDNIGHT_LOCAL_REJECTION`)
+
+- **Date / timing:** 1 January 2027 UTC (started 04:11 UTC; completed prior to 04:42:55 UTC deadline).
+- **Reviewer / role:** `w10/rows` (Gemini 4 Neon, xhigh reasoning effort, via T3 Code / Antigravity harness; no delegation, no GPU, heavy checks run via `cpu-run -p lonely-runner -t 1 -n midnight-w10-rows`, no writes outside `D/w10/rows`).
+- **Frozen archive:** `D/base` at `b61f4777bf0c89eb70daacf93a7212f21e38d2ba` (startup `lint_repo.py`, `query_graph.py --summary --topics`, `query_graph.py --topic OPEN_S9_SIX_TERM_DELETION`, and `oracle.py` all green).
+- **Submitted target (`L`):** `D/chair/stage09/extended/native/replays/midnight_local/` (all 12 files hashed in [`inputs.sha256`](inputs.sha256); `blueprint.md` SHA-256 `0e3866cd7acd5684b82479bf042931b73ef9d5995e80dda6dc339c10d7831520`; `delta_claims.jsonl` SHA-256 `83cdb9758dd91261b9323b5ee291d12973deb62fe303c04a4bf142b28e098c1d`).
+- **Prior exposure:** Zero prior exposure to this sprint before this Wave 10 session. Inspected `D/decisions/10-common.md`, `D/RESEARCH.md`, `D/opening/targets.md`, `PROJECTS_DIR/GPU-POLICY.md`, frozen `D/base` startup files, all 12 files of `L`, and the explicitly assigned `D/w09/lifts` and `D/w09/rows` reports/diffs.
+- **Scope & limits:** AI review only; no human review; no claim promotion, integration, or novelty assessment. No external literature theorems are cited or relied upon by `L` (every prime, divisor, totient, and Kloosterman estimate is proved elementarily inline).
+
+---
+
+## Executive Verdict
+
+- **Overall verdict on `L` (entire 16-step proof and proposed card `THM_MIDNIGHT_LOCAL_REJECTION`):** **PASS WITH MINOR EDITORIAL/QUANTIFIER TIGHTENINGS** (no substantive mathematical error or counterexample found across Steps 1–16; all signed equations, uniform error margins, parity cases, case splits, local counts, and sharpness arguments are mathematically sound asymptotically, uniformly in $g \ge 1$ and arbitrary extra heights).
+- **Substantive mathematical patches required:** **None (0).**
+- **Minor editorial / quantifier / packaging tightenings proposed in [`postfix.diff`](postfix.diff):** **5 surgical fixes** (keeping `blueprint.md` at 143 lines $\le 150$, passing `query_graph.py --validate`):
+  1. **Step 11:** Explicitly state closed exclusion $|v/n - c| \le \eta$ ($c \in \{1/2, 2/3, 1\}$) so remaining $v$ strictly satisfy $1/2 + \eta < v/n < 1 - \eta$ and $|v/n - 2/3| > \eta$ as used in Step 14.
+  2. **Step 12:** State the explicit exponent check $q \gg \eta n \implies q^{-1/2+o(1)}\eta^{-5} \ll n^{-1/2 + 11\epsilon/80 + o(1)} = o(1)$ (as $\epsilon < 1$, exponent $< -29/80 < 0$) and cite $\tau(q)^2 \le \max_{k \le n} \tau(k)^2 = n^{o(1)} = o(n^{\epsilon/2})$ for full-period uniformity.
+  3. **Step 14:** Note the exact onset $\eta \le 1/3$ for $3/2 - n/b > 9\eta/(4 + 6\eta) \ge 3\eta/2$ (leaving upper margin $\ge 5\eta/4$).
+  4. **Step 15:** State explicitly in paragraph 1 that when $gb$ is **odd**, **every** high target (even or odd) is a signed pair (matching paragraph 2's "a pair otherwise", which otherwise rested on an unstated clause in paragraph 1).
+  5. **`delta_claims.jsonl`:** Add `reproduce.sh`, `delta_claims.jsonl`, and `delta_objects.yaml` to `evidence_paths` so `evidence_paths` aligns with `manifest.json`.
+- **Verifier scope limit in `L` (non-blocking for theorem truth, documented here):** Both `L/verify.py` and `L/profile_rows.py` filter lifts by `gcd(U, gm) == 1` instead of Step 3's single-prime exclusion set $P$, and `L/profile_rows.py` checks only lossless complete strips with small $g \in \{1, 2, 6\}$, omits Step 15 with $b < n$ and $gb$ odd, and includes no Step 16 sharpness check. Our independent [`verify.py`](verify.py) closes all of these testing gaps directly.
+
+---
+
+## 1. Conventions, Quantifiers, Dependencies, and Card Check
+
+- **Quantifiers (`THM_MIDNIGHT_LOCAL_REJECTION`):** Fix $0 < \epsilon < 1$. Then there exists $N_0(\epsilon)$ (non-effective, uniform in $g \ge 1$ and $\max V$) such that for all integers $n \ge N_0(\epsilon)$ (counting the stationary observer), all $g \ge 1$, and all sets $V$ of $n-1$ distinct positive integers with $|E| = |V \setminus g[1, n-1]| \le n^{1-\epsilon}$, all conclusions hold. Note that placing "Fix $0 < \epsilon < 1$" before "For all sufficiently large $n$" allows $N_0$ to depend on $\epsilon$ while all implied constants in $O(\eta n)$, $\gg L/\log\log n$, and $O(L/\log\log n)$ are absolute (independent of $\epsilon, g, V$).
+- **Domain and six-term convention (`OBJ_S9_SIX_TERM_SYSTEM`):** $K_v = \{t \in [0, 1] : \|wt\| \ge 1/n\ \forall w \in V \setminus \{v\}\}$ is closed (isolated points and boundary equalities count), symmetric under $t \mapsto 1-t$, and contained in $(0, 1)$ for $n \ge 2$ since $V \setminus \{v\} \ne \emptyset$. Because components are closed intervals (possibly singletons), an integer $m$ lies in $C_1 + \dots + C_j$ iff there exist $t_i \in C_i$ summing to $m$.
+- **Dependencies:** `depends_on: []` in `L/delta_claims.jsonl` is accurate. Step 1 proves the rounding implication (Sprint 9, Step 2 / `THM_S9_SIX_TERM_ROUNDING(a)`) inline in three lines; every analytic estimate in Steps 2–16 (prime reciprocals, Mertens-style product bound, $\tau(m) = m^{o(1)}$, fourth-moment Kloosterman bound, Parseval, inclusion-exclusion, circular-spacing obstruction) is self-contained with zero unproved external inputs. In-memory merge of `L/delta_claims.jsonl` against frozen `D/base` passed `query_graph.py --validate --assurance` with `0 dangling references, 0 cycles`. All 11 hashes in `L/manifest.json` match the actual files in `L`.
+
+---
+
+## 2. Numbered Step-by-Step Audit (Steps 1–16)
+
+### Step 1 (Statement and rounding implication) · **PASS**
+- $|V| = n-1 = |g[1, n-1]| \implies |g[1, n-1] \setminus V| = |V \setminus g[1, n-1]| = |E| \le n^{1-\epsilon}$.
+- If $K_v = \emptyset$, the empty system is vacuously consistent (passes), so rejection implies $K_v \ne \emptyset$. If some integer $u \ge 1$ had $\|ut\| < 1/6$ on all of $K_v$, nearest-integer rounding $N(t)$ would be continuous (hence constant $N_C$) on each component $C$, and for any $1 \le j \le 6$ points summing to $m \in \mathbb Z$, $|\sum N(t_i) - um| \le \sum \|ut_i\| < j/6 \le 1$, forcing $\sum (N_{C_i}/u) = m$. Thus rejection gives $R(K_v) \ge 1/6$, and $u = v$ yields ordinary $1/n$ clearance for $n \ge 6$.
+
+### Step 2 (Differences, subgroup rigidity, and signed offset overlap) · **PASS**
+- **Reflection & signed rows:** For $t \in K$, $1-t \in K$, $t + (1-t) = 1 \implies a(1-t) = 1 - a(t) \implies f(1-t) = -f(t)$ where $f(t) = t - a(t)$. Any signed row $\sum_{i=1}^r \sigma_i t_i = m \in \mathbb Z$ ($r \le 6$) reflects negative terms to a literal positive row of $r \le 6$ terms summing to $m + \#\{i : \sigma_i = -1\} \in \mathbb Z$, yielding $\sum_{i=1}^r \sigma_i a(t_i) = m$ and hence $\sum_{i=1}^r \sigma_i f(t_i) = 0$.
+- **Well-definedness & additivity of $\Delta$:** Four-term signed rows make $\Delta(t - t') = f(t) - f(t')$ well-defined on $K - K \pmod 1$; six-term signed rows make $\Delta(x + y) = \Delta(x) + \Delta(y)$ whenever $x, y, x+y \in K - K \pmod 1$.
+- **Subgroup lemma ($|D| > 3|H|/4 \implies \Delta|_D \equiv 0$):** Since $D = H \cap (K - K)$ is finite, symmetric, and contains $0$, let $h \in D$ maximize $\Delta(h) = M \ge 0$. The union bound $|\bigcup_{j=0}^3 ((H \setminus D) - jh)| \le 4(|H| - |D|) < |H|$ gives $r \in H$ with $r, r+h, r+2h, r+3h \in D$, so $3M = \Delta(r+3h) - \Delta(r) \le M - (-M) = 2M \implies M = 0$. **Sharpness independently verified in [`verify.py`](verify.py) (Suite 1):** at $|H| = 4, D = \{0, 1, 3\}$ ($|D| = 3 = 3|H|/4$), $\Delta(0)=0, \Delta(1)=1, \Delta(3)=-1$ is odd and additive on all represented triples!
+- **Linearity on strips (1):** Because $K$ is a finite union of closed intervals and surviving $S_U \subseteq I$ has measure $(1 - o(1))|I| > 0$, some nondegenerate closed subinterval survives, giving $\Delta(z) = z$ near $0$. For $|s| \le |I|/2$, $|[L, R-s] \cap S_U \cap (S_U - s)| \ge |I|/2 - 2|I \setminus S_U| > 0$, so all $|z| \le |I|/(2ngm)$ are represented; repeated halving gives $\Delta(z) = z$ there, and one further doubling covers every difference $x_2 - x_1 \in S_U - S_U$ (since $|x_2 - x_1|/2 \le |I|/2$). Any two indices $U_1, U_2$ share a surviving $x \in S_{U_1} \cap S_{U_2}$, putting $(U_1 - U_2)/(gm) \in H = \{2j/(gm) \bmod 1\}$ (full cyclic group when $gm$ is odd; index-2 even subgroup when $gm$ is even and $U$ have common parity). Coverage $> 3|H|/4$ forces $c_m(U_1) = c_m(U_2) = c_m$. For overlapping longer strips ($I_1 \subset I_2$, joint $o(1)$ loss), $S_{U, I_1} \subseteq S_{U, I_2}$ immediately forces equal constants. For symmetric point centers ($b = n$), $t - (1-t) = 2U/(gn) \in D \implies 2f(t) = 0 \implies f(t) = 0$.
+- **Signed offset matching:** For $k \ge 2$ strips $S_j \subseteq I_j$ of length $\ell_j$ with $|I_j \setminus S_j| \le \rho \ell_j$ and target $T$ at distance $\gamma$ inside $\sum \sigma_j I_j$ (width $W = \sum \ell_j$), linear interpolation places each $x_j^*$ at distance $\delta_j \ge (\gamma/W)\ell_j$ from $\partial I_j$. Fixing $x_1, \dots, x_{k-2}$ within $\rho \ell_j$ of $x_j^*$ leaves overlap of length $\ge 2\min(\delta_{k-1}, \delta_k - \rho\sum_{j \le k-2}\ell_j)$ on the last two strips against bad measure $\le \rho(\ell_{k-1} + \ell_k)$. Holds both at fixed length ratios/margins (Steps 6, 8, 9, 15) and at Step 12/14 shrinking margin $\gamma \gg \eta = n^{-\epsilon/40}$ with $\rho = n^{-\epsilon/4} = o(\eta)$.
+
+### Step 3 (Cost of arbitrary extra speeds) · **PASS**
+- **Retained grid clearance:** Independently re-checked for $m = 1$, $2 \le m \le n/2$, $n/2 < m < n$, and $m = n$. For $m < n, 0 < x < 1, xF \le d = n-m$: non-multiples $m \nmid w$ have $wU \equiv r \in \{1, \dots, m-1\}$; $r \le m-2$ clears by $> 1/m > 1/n$, while $r = m-1$ forces $w \equiv F \pmod m$ and $w < n \le F + m \implies w \le F \implies 1 - wx/n \ge m/n$. Multiples $w = jm$ ($j \ge 2$) exist only for $2m \le n-1$, where $1/2 \le x < 1$ gives $1 \le jx < n-1$. At $m = n, x = 0, (U, n) = 1$, every $1 \le w < n$ has $\|wU/n\| \ge 1/n$. All coordinates stay strictly inside $(0, 1)$.
+- **Nonzero hits ($e \ne 0$):** Writing $w/g = a/b_0$ in lowest terms ($b_0 \mid g$), strict hit $|(a/b_0)x - ne/b_0| < m$ with $aU \equiv -e \pmod{b_0 m}$ forces $h = (a, b_0 m) = (a, m) \mid e$, giving $hg/b_0$ lifts mod $gm$ per qualifying $e$, and $< 2b_0(m + (a/b_0)C)/(nh)$ nonzero qualifying $e$ on $0 \le x \le C$. Using $(m + w'C)\min(C, 2m/w') \le 3mC$ yields $\le 6gmC/n$ total hit length per speed (and $< 2gm/n$ residues at $x = 0$), independent of $w$ and $g$.
+- **Zero hits ($e = 0$) & single-prime set $P$:** Requires $m \mid a$ and $b_0 \mid U$. Shared primes $p \mid (b_0, m)$ forbid $e = 0$ automatically (as $p \nmid a, p \nmid U$). For each $b_0 > 1$ coprime to $m$, forbidding a single prime $p \mid b_0$ kills $e = 0$ regardless of composite denominators or other prime factors of $g$. Adding $2$ when $2 \mid g, 2 \nmid m$ guarantees $U$ is odd whenever $gm$ is even, with $|P| \le |E| + 1 \le n + 1$ and every $p \in P$ dividing $g$ and coprime to $m$.
+
+### Step 4 (Uniform lift counts, Mertens improvement, two-stage discarding) · **PASS**
+- **CRT counts:** Exact integer counts $N_{\text{one}}(u_1) = g\prod_{p \in P}(1 - 1/p)$ and $N_{\text{two}}(u_1, u_2; H) = g\prod_{p \in P}(1 - c_p/p)$ ($c_p = 1$ if $p \mid H$, $c_p = 2$ if $p \nmid H$; $c_2 = 1$ by compatible even parity when $2 \in P$), independent of primes of $g \setminus P$ and prime-power exponents. Independently checked across 216 brute-force CRT targets covering all 4 parities of $(g, m)$ and non-unit lifts in [`verify.py`](verify.py).
+- **New elementary Mertens bound added in `L`:** Independently verified every inequality:
+  - $1/p - p^{-\sigma} = \frac{1}{p}(1 - e^{-\log p / \log n}) \le \frac{\log p}{p\log n}$ at $\sigma = 1 + 1/\log n$,
+  - $\lfloor n/p \rfloor \ge n/(2p)$ for all real $n/p \ge 1$, giving $\sum_{p \le n} (\log p)/(p\log n) \le \frac{2}{n\log n}\log(n!) \le 2$,
+  - Exact identity $1 - 2/p = (1 - 1/p)^2(1 - 1/(p-1)^2)$ for all odd primes $p$, with $\prod_{p \ge 3}(1 - 1/(p-1)^2) > \prod_{j \ge 2}(1 - 1/j^2) = 1/2$, yielding $\ge c_0 g / \log^2(3n)$ (strictly sharper than $g(1+\log n)^{-4e}$).
+- **Two-stage discarding:** Every positive interval in Steps 6–15 has $C/|I| = O(1)$ (worst fixed ratio $43/2$ in Step 8 short; $2$ in Step 13 even as $\eta \to 0$). Stage 1 discards $O(gm n^{-3\epsilon/4})$ lifts (and $\le 2g|E| \le 2gn^{1-\epsilon}$ at $x = 0$); Stage 2 discards $O(m n^{-\epsilon/2})$ base residues (and $\le 2n^{1 - 3\epsilon/4}$ at $x = 0$). On any two retained base residues (including equal ones), worst-case concentration destroys $\le 2g n^{-\epsilon/4}$ pairs, leaving an integer $\ge g(c_0/\log^2(3n) - 2n^{-\epsilon/4}) > 0$, hence $\ge 1$ uniformly for **every** $g \ge 1$.
+
+### Step 5 (Sums of inverse residues) · **PASS**
+- All four tightenings from `w09/lifts/postfix.diff` are incorporated verbatim into `L/blueprint.md`: standing $1 \le m \le n$, separation of $M_0(c)$ from $N_0(\epsilon, c)$, half-open system $-m/2 < u \le m/2$ with $|c_u| \le 1/(2|u|)$ and symmetry $K_m(v, u) = K_m(u, v)$ putting $u$ in the first argument uniformly at $v = 0$, and $\tau(m)^2 \le \max_{k \le n} \tau(k)^2 = n^{o(1)} = o(n^{\epsilon/2})$ making per-target base losses $O(m n^{-\epsilon/2}) = o(\alpha^2 m/\tau(m)^2)$ uniformly for all $1 \le m \le n$.
+- Cubic elimination $(a+b)(a-c)(b-c) \equiv 0 \pmod m$, fiber size $\le \gcd(2, m) \le 2$, 3-factorization bound $\tau(m)^2 m^2$, orbit lower bound $\varphi(m/(u, m))$, Parseval discrepancy $\le m^{5/2+o(1)}$, and unit-pair lower bound $U_{\text{pair}}(s) \ge m/\tau(m)^2$ (for all $m \ge 1$, $s \in 2(\mathbb Z/m\mathbb Z)$) all hold without gap, lifting to all 3- and 4-term parity classes modulo $gm$.
+
+### Step 6 (Low omission $1 \le q \le 99n/100$, multiplicity $n^{1-o(1)}$) · **PASS**
+- Inclusion-exclusion in $[92n/100, 96n/100]$ gives $(0.04 n)\varphi(q)/q + O(2^{\omega(q)}) - 100|E| \gg n/\log\log n = n^{1-o(1)}$ valid deletions $gb \in V$ with $(b, q) = 1$ and $gkb \notin E$ ($2 \le k \le 100$).
+- At $q$: $I = [1/2, 94/100]$, $xF \le \frac{47}{48}(n-q) < n-q$, full period for $q \le n/25$ and length $\ge q/2400$ otherwise; integral extras have $k \ge 2 \implies kx \ge 1$.
+- At $b$: $I = [12/1000, 2/100]$, full period, $xF < 0.02 n < 0.04 n \le n-b$, $b > n/2$, integral extras have $k \ge 101 \implies kx \ge 1212/1000 > 1$.
+- Signed equations & margins: doubled Bézout $bS + qH = -2$ ($S, H$ even); 4 $q$-terms + $b$-difference at common $y$ give total time $\frac{-2}{gqb} + \frac{2n/b}{ngq} = 0 \pmod 1$. Target $2n/b \in [25/12, 50/23]$ sits strictly inside $[2, 94/25]$ (margins $\ge 1/12$, $912/575$) and $[14/25, 58/25]$ (margins $\ge 457/300$, $84/575$). Error equations $4c_q + 2/(gqb) = 0$ and $2c_q + 2/(gqb) = 0$ contradict.
+
+### Step 7 (Top-only omissions, unserved index, $b = n$ point chart) · **PASS**
+- $|B| = |\{b < n : gb \notin V\} \cup \{n\}| = |E| + 1$; each extra $w = gkb$ with $k(n-b) < n/2$ lies in $g((k-1/2)n, kn]$, uniquely determining $k$ and $b$, so an unserved $b \in B$ exists. If $b = n$, no multiple $kgn$ lies in $V$.
+- Deleting $g \in V$, one good lift $U$ at $q = 1$ ($I = [1/2, 94/100]$) suffices for (1) with constant $c_1$. At $b = n$, surviving point centers are symmetric under $U \mapsto -U \pmod{gn}$, cover all even differences mod $gn$, force $f = 0$ on every surviving point, and cover odd targets (when $gn$ is even) as sums of 3 surviving points.
+
+### Step 8 (Unserved $b < n$, $c_b = 0$, and signed pair estimate) · **PASS**
+- Short strip $[41/20, 43/20]d/n$, $F \le 9n/20$: $xF \le 387d/400 < d$. Extended strip $[41/20, 7]d/n$, $F \le n/10$: $xF \le 7d/10 < d$, $x < 7/100 < 1$. Unserved $b$ forces $kd \ge n/2 \implies kx \ge 41/40 > 1$ even at boundary $kd = n/2$.
+- Joint loss rule supplies $U^*$ good for both short and extended strips; matching $U^* \equiv U_1 + U_2 + U_3 \pmod{gb}$ (odd parity matches 3 terms when $gb$ is even) and $x_1 + x_2 + x_3 = x^*$ (ideal margin $17/20\, d/n$ on left, $22/5\, d/n$ on right) yields $3c_b - c_b = 0 \implies c_b = 0$.
+- Signed pairs: for every $n \ge 101$ and $0 < d < n/100$, $[d, \lfloor 9n/20 \rfloor]$ and $-[d, \lfloor 9n/20 \rfloor]$ are disjoint mod $b$, missing $b + 2d - 2\lfloor 9n/20 \rfloor - 2 < 11n/100 < b/9 < b/5$ residues in 2 cyclic intervals (verified for all 300 $(n, d)$ pairs with $101 \le n \le 300$ in [`verify.py`](verify.py)). Inclusion-exclusion over squarefree divisors of $b$ with $c_p \in \{1, 2\}$ (valid for arbitrary $\gcd(h, b)$) leaves $\ge \frac{3}{5}bD - 4\cdot 3^{\omega(b)} - 4|B_{\text{bad}}| > 0$ pairs, lifted by Step 4 with signs negating both offset and error.
+
+### Step 9 (Contradiction for top-only omissions) · **PASS**
+- Row 1 (3 positive low at $U$): $H \equiv -2 - 3bU \pmod{gb}$ uses 2 signed highs unless $gb$ even and $H$ odd (when $b$ odd, $g$ even, $U$ odd), in which case 3 positive highs give $3 + 3 = 6$ terms. Row 2 (3 pos, 1 neg low at $U$): $H \equiv -2 - 2bU \pmod{gb}$ is always even, using 2 signed highs ($4 + 2 = 6$ terms).
+- Required low shift sum is $2n/b - X/b$. Since $|X| \le 3(43/20)(d/n) < 129/2000$ and $b > 99n/100$, $|X|/b < 43/(660n) = O(1/n)$ and $2n/b \in [2, 200/99]$, uniformly interior to both $[3/2, 2.82]$ and $[0.56, 2.32]$. Signed error equations $3c_1 + 2/(gb) = 0$ and $2c_1 + 2/(gb) = 0$ contradict.
+
+### Step 10 (Statement of upper-half distribution) · **PASS**
+- Correctly summarizes the uniform conclusions proved in Steps 11–16 with $\eta = n^{-\epsilon/40}$ and a single $m \in [1, n]$ per race $V$.
+
+### Step 11 (Case 1 / Case 2 split and upper-half exceptional set) · **PASS WITH MINOR TIGHTENING**
+- Independent rederivation of the split:
+  - **Case 1:** Some $1 \le q \le 99n/100$ has $gq \notin V$. Choose any such $q$ as $m$. Discard missing $v$ ($\le r$), $|v/n - c| \le \eta$ for $c \in \{1/2, 2/3, 1\}$ ($\le 5\eta n + 3$), and $v$ with $gkv \in E$ for some $2 \le k \le 4/\eta$ ($\le 4r/\eta \le 4 n^{1 - 39\epsilon/40} = o(\eta n)$). Total discarded: $\le 6\eta n + 3 = O(\eta n)$ with an absolute constant. For any remaining $v \in [n/2, n)$ with $(v, 2m) = 1$, set $b = v$ (odd, $(q, b) = 1$) and delete $gv$; both $gq, gb$ are absent.
+  - **Case 2:** Every $1 \le q \le 99n/100$ has $gq \in V$. Pick unserved $b \in B$ ($b > 99n/100$) as $m$. Discard missing $v$ ($\le r$) and $|v/n - c| \le \eta$ ($\le 5\eta n + 3$); no $gkv$ exclusion is needed because $q = v$ sits on the long-shift side ($x \ge 1/2 \implies kx \ge 1$ for all $k \ge 2$). Set $q = v$ (odd, $(q, b) = 1$) and delete $gv$; $b$ remains unserved and both $gq, gb$ are absent.
+- *Minor tightening (`postfix.diff`):* Specify closed $|v/n - c| \le \eta$ so Step 14's strict bounds $1/2 + \eta < v/n < 1 - \eta$ and $|v/n - 2/3| > \eta$ hold cleanly.
+
+### Step 12 (Surviving centers with moving endpoints $\eta = n^{-\epsilon/40}$) · **PASS WITH MINOR TIGHTENING**
+- **Clearance & interval lengths:** Case 1 has $xF \le (1-\eta/8)(1+\eta/8)d = (1-\eta^2/64)d < d$; Case 2 has $xF \le (47/48)d < d$. Both have $x \ge 1/2$ and $C/|I| = O(1)$ ($< 3$).
+  - Case 1 ($d \ge n/100$): full period whenever $d(1+\eta/8) \ge n-1$ (all $q \le d\eta/8$); otherwise partial period with $q > d\eta/8 \ge \eta n / 800$ and $\alpha = |I_F|/q \ge \eta / 800 \gg \eta$.
+  - Case 2 ($q = v > n/2$, $d > \eta n$): partial period of length $\ge d/24 > \eta n / 24$ and $\alpha > \eta/24 \gg \eta$.
+- **Kloosterman & loss exponents independently verified:**
+  - Step 5's completion bound $B_q = q^{3/4+o(1)}$ and Parseval squared discrepancy $\le 4qB_q^2 = q^{5/2+o(1)}$ are completely independent of $\alpha$ (as $|c_u| \le 1/(2|u|)$ and $\alpha \le 1$).
+  - Admissible pair lower bound: $\frac{1}{2}\alpha^2 U_{\text{pair}}(s) \gg \eta^2 q/\tau(q)^2 = q n^{-\epsilon/20 - o(1)}$, which dominates per-target base losses $O(q n^{-\epsilon/2})$ by a factor $n^{9\epsilon/20 - o(1)} \to \infty$.
+  - Exceptional target count: $E_{\text{Kloost}} = O(q^{1/2+o(1)}\eta^{-4})$. Surviving base count by inclusion-exclusion: $|A| \ge \alpha q/\tau(q) - O(2^{\omega(q)}) - O(q n^{-\epsilon/2}) \gg \eta q^{1-o(1)}$ (valid since $\alpha q \gg \eta^2 n = n^{1-\epsilon/20} \gg 2^{\omega(q)} = n^{o(1)}$).
+  - Ratio check: $E_{\text{Kloost}}/|A| \ll q^{-1/2+o(1)}\eta^{-5} \ll (\eta n)^{-1/2}\eta^{-5} = n^{-1/2 + 11\epsilon/80 + o(1)}$. Because $0 < \epsilon < 1$, $-1/2 + 11\epsilon/80 < -29/80 < 0$, so $E_{\text{Kloost}} = o(|A|)$ and $E_{\text{Kloost}} = o(q) < q/8$!
+  - Full-period case (Case 1 small/intermediate $q$): $\tau(q)^2 \le \max_{k \le n}\tau(k)^2 = n^{o(1)} = o(n^{\epsilon/2})$ ensures $U_{\text{pair}}(s) \ge q/\tau(q)^2 \gg q n^{-\epsilon/2}$ uniformly for all $1 \le q \le n$ (and zero base losses for bounded $q$).
+  - Shrinking-margin offset matching: target margin $\gamma \gg \eta$ gives endpoint distance $\delta_j \gg \eta$, while per-strip missing length is $O(n^{-\epsilon/4}) = o(\eta)$.
+- *Minor tightening (`postfix.diff`):* Make the explicit exponent $-1/2 + 11\epsilon/80 < 0$ and the full-period $\tau(q)^2$ uniformity explicit.
+
+### Step 13 (Case 1 auxiliary order $b = v$) · **PASS**
+- $b = v$ is odd, $(q, b) = 1$, $b > n/2$, $n - b > \eta n$. On $I_b = [\eta/4, \eta/2]$, full period $n - b \le F < n$ satisfies $xF < \eta n / 2 < n - b$. Excluded $2 \le k \le 4/\eta$ forces every integral extra $gkb \in E$ to have $k > 4/\eta \implies kx > 1$. Because $|I_b| = C/2$, Step 3's relative hit loss is $\le 12 gb n^{-\epsilon}$ uniformly in $\eta$ and $g$, yielding all even differences mod $gb$ at a common surviving shift $y \in I_b$ with zero error difference.
+
+### Step 14 (Case 1 two incompatible sums and $2/3$ sign-switch) · **PASS WITH MINOR TIGHTENING**
+- Since $(2q, b) = 1$, $bS + qH = -j$ ($j \in \{1, 2\}$) has integer solutions with $H$ even; since $b$ is odd, $S \equiv j \pmod 2$ matches 4 terms at $j = 2$ and 3 terms at $j = 1$. Total signed time: $\frac{bS+qH}{gqb} + \frac{jn/b}{ngq} = 0 \pmod 1$. Row lengths: $6$ ($j=2$) and $5$ ($j=1$).
+- **Exact uniform $\eta$-margins independently verified (Suite 1 of [`verify.py`](verify.py)):**
+  - $j = 2$ $(+,+,+,+)$ on $[1/2, 1 - \eta/8]$: $n/(2b) > \frac{1}{2(1-\eta)} > 1/2 + \eta/2$ and $(1 - \eta/8) - n/(2b) > \frac{2\eta}{1+2\eta} - \frac{\eta}{8} > \eta$ (for $\eta < 1/2$).
+  - $j = 1, b/n < 2/3 - \eta$ $(+,+,+)$ on $[1/2, 1 - \eta/8]$: $n/(3b) > \frac{1}{2-3\eta} > 1/2 + 3\eta/4$ and $(1-\eta/8) - n/(3b) > 1/3 - \eta/8 > 1/4$.
+  - $j = 1, b/n > 2/3 + \eta$ $(+,+,-)$ on $[\eta/8, 3/2 - \eta/4]$: $n/b > 1/(1-\eta) > 1$ (lower margin $> 1 - \eta/8$), and $3/2 - n/b > 3/2 - \frac{3}{2 + 3\eta} = \frac{9\eta}{4 + 6\eta}$. This is $\ge 3\eta/2$ iff $\eta \le 1/3$ (leaving upper margin $\ge 5\eta/4$; at $\eta = 1/2$, $9/14 < 3/4$ though $9/14 - 1/8 = 29/56 > 0$ still leaves positive margin).
+- Error equations $4c + 2/(gqb) = 0$ and $sc + 1/(gqb) = 0$ ($s \in \{3, 1\}$) give $c = -1/(2gqb)$ vs $-1/(3gqb)$ or $-1/(gqb)$, impossible.
+- *Minor tightening (`postfix.diff`):* State $\eta \le 1/3$ explicitly for $3/2 - n/b > 9\eta/(4+6\eta) \ge 3\eta/2$.
+
+### Step 15 (Case 2 fixed unserved upper order $b > 99n/100$) · **PASS WITH MINOR TIGHTENING**
+- Deleting $gv$ leaves $g$ retained (cleared at $b$ since $b > 1 \implies b \nmid 1$) and $b$ unserved, so Steps 7–8 high charts remain valid ($f = 0$ at $b = n$; $c_b = 0$ and $|X| < 129/2000$ at $b < n$).
+- **All parity cases of $(g, b)$ checked:** $q = v$ is odd, $(q, b) = 1$.
+  - Row 1 (3 positive low): $S$ chosen odd in $bS + qH = -2$ (possible since $q$ odd); then $H \equiv b \pmod 2$. If $gb$ even and $b$ even, $H$ even $\to$ 2 signed highs ($5$ terms); if $gb$ even and $b$ odd, $H$ odd $\to$ 3 positive highs ($6$ terms); if $gb$ odd, $H$ odd $\to$ 2 signed highs ($5$ terms, valid by Steps 4, 7, 8 since $2(\mathbb Z/b\mathbb Z) = \mathbb Z/b\mathbb Z$ and $2 \notin P$).
+  - Row 2 (3 pos, 1 neg low): doubled Bézout gives $S, H$ both even $\to$ 2 signed highs ($6$ terms).
+- **Exact shift bounds verified:** Since $b > 99n/100$, $q < n$, $|X| < 129/2000$:
+  $$\frac{19}{10} < \frac{1277}{660} = 2 - \frac{43}{660} < \frac{2n - qX}{b} < \frac{200}{99} + \frac{43}{660} = \frac{4129}{1980} < \frac{21}{10},$$
+  strictly inside $[3/2, 2.82]$ (margins $> 0.4, 0.72$) and $[0.56, 2.32]$ (margins $> 1.34, 0.22$). Error equations $3c + 2/(gqb) = 0$ and $2c + 2/(gqb) = 0$ contradict.
+- *Minor tightening (`postfix.diff`):* Add "every high target is a signed pair when $gb$ is odd" to paragraph 1 (tested explicitly in Challenge 3a of [`verify.py`](verify.py)).
+
+### Step 16 (Local counts and circular-spacing sharpness) · **PASS**
+- **Lower bound independently rederived:** Inclusion-exclusion on any interval of length $L \ge n\sqrt{\eta}$ in $[n/2, n)$ gives $L\varphi(2m)/(2m) + O(2^{\omega(2m)})$ integers coprime to $2m$. With $y = \log(2n)$ and $s = 1 + 1/\log y$: primes $p \mid 2m$ above $y$ number $< \log(2n)/\log y = y/\log y$, contributing $< 1/\log y = o(1)$ to $\sum 1/p$; primes $\le y$ satisfy $\sum_{p \le y}(1/p - p^{-s}) \le 2$ (via $\lfloor y/p \rfloor \ge y/(2p)$ and $\log(\lfloor y \rfloor!) \le y\log y$) and $\sum_{p \le y} p^{-s} \le \log(1 + \log y) = \log(1 + \log\log(2n))$. Exponentiating $-\sum_{p \mid 2m} 1/p - O(1)$ gives $\varphi(2m)/(2m) \gg 1/\log\log n$ uniformly for $2m \le 2n$. Both $O(2^{\omega(2m)}) = n^{o(1)}$ and $O(\eta n)$ are $o(L/\log\log n)$ since $L \ge n\sqrt{\eta} = n^{1 - \epsilon/80}$ gives $\eta n / (L/\log\log n) \le n^{-\epsilon/80}\log\log n \to 0$.
+- **Sharpness independently rederived:** Take $P = \lfloor \sqrt{\log n} \rfloor$, $a = \prod_{p \le P} p$, $V = g([1, n] \setminus \{a\})$ (1 replacement: omit $ga$, insert $gn$; works for every $g \ge 1$). $\log a \le P\log P = o(\log n) \implies a < n/2$ eventually. For any $v \in [n/2, n)$ and $t \in K_{gv}$, pigeonhole on the $n+1$ points $\{0, gt, \dots, ngt\} \subset \mathbb R/\mathbb Z$ gives $1 \le j \le n$ with $\|gjt\| \le 1/(n+1) < 1/n$, forcing $j \in \{a, v\}$. If $h = (a, v) \ge 6$, then $u = gav/h \in \mathbb Z_{>0}$ satisfies $\|ut\| \le \max(a, v)/(h(n+1)) < n/(6(n+1)) < 1/6$ everywhere on $K_{gv}$, so $gv$ both passes at six terms (Step 1) and fails the universal replacement property. Every surviving/rejecting $v$ must therefore avoid all primes $7 \le p \le P$; inclusion-exclusion gives at most $L\prod_{7 \le p \le P}(1 - 1/p) + O(2^{\omega(a)})$, where $\prod_{p \le P}(1 - 1/p)^{-1} \ge \sum_{j=1}^P 1/j \ge \log P = \frac{1}{2}\log\log n + o(1)$ gives $\prod_{7 \le p \le P}(1 - 1/p) \le \frac{15}{2\log\log n}(1 + o(1))$, and $2^{\omega(a)} \le 2^{\sqrt{\log n}} = n^{o(1)} = o(L/\log\log n)$.
+
+---
+
+## 3. Addressing `w09/lifts` Corrections and `w09/rows` Finite Adversaries
+
+### A. Status of `w09/lifts` corrections in `L`
+Every single textual/quantifier correction in `w09/lifts/postfix.diff` was incorporated into `L/blueprint.md`:
+1. Step 4's $1 - 2/p \ge e^{-4/p}$ ($p \ge 3$) and $(n+1)/n \le 2$: **Incorporated**, and further strengthened by `L`'s elementary Mertens bound $c_0 g/\log^2(3n)$ (verified in Step 4 above).
+2. Step 4's uniform-in-$g$ 2-lift concentration inequality $g(n^{-o(1)} - 2n^{-\epsilon/4}) > 0$: **Incorporated**.
+3. Step 5's standing $1 \le m \le n$, separation of $M_0(c)$ from $N_0(\epsilon, c)$, half-open $-m/2 < u \le m/2$, $|c_u| \le 1/(2|u|)$, symmetry $K_m(v, u) = K_m(u, v)$ at $v = 0$, and $\tau(m)^2 \le \max_{k \le n} \tau(k)^2 = n^{o(1)} = o(n^{\epsilon/2})$: **Incorporated verbatim**.
+4. Step 8's exact missed count $b + 2d - 2\lfloor 9n/20 \rfloor - 2 < 11n/100 < b/9 < b/5$ ($n \ge 101$), two disjoint cyclic intervals, $c_p \in \{1, 2\}$ for arbitrary $\gcd(h, b)$, and constants $2 \cdot 3^{\omega(b)}, 4 \cdot 3^{\omega(b)}$: **Incorporated verbatim**.
+5. **Remaining verifier gap noted by `w09/lifts`:** Neither `L/verify.py` nor `L/profile_rows.py` replaced `gcd(U, gm) == 1` with Step 3's single-prime set $P$. Our [`verify.py`](verify.py) (Challenges 1, 3b, 4) closes this gap by forcing non-unit lifts divisible by primes of $g \setminus P$ (up to all 45 odd primes in $g = 199\#$).
+
+### B. Status of `w09/rows` finite adversaries (§B1–§B5) under `L`
+None of `w09/rows`'s finite adversaries contradicts `L`, because each exhibits either a finite-threshold phenomenon (consistent with `L`'s non-effective asymptotic $N_0(\epsilon)$) or a violation of `L`'s coprimality hypothesis; moreover, testing them directly against `L` Steps 10–16 confirms `L`'s new upper-half machinery:
+1. **§B1 (`n = 2003, g = 210`, 19 top holes, 15 targeted attacks wiping out all 15 lifts above `(1, -3)` at $H_0 = 52076$):** Independently reproduced (`0/15` on `(1, -3)`, `15/15` on `(-1, -1)`). Asymptotically, Stage 2 of Step 4 discards base `1` once $g n^{-\epsilon/4} < 15$, so the proof never relies on a fixed base pair. **New Challenge 2 (`verify.py`):** We attacked this exact `w09/rows` B1 race under `L` Step 15 at **two** upper-half deletions: $v_1 = 1103$ ($\gcd(v_1, g) = 1, P_{v_1} = \{2, 3, 5, 7\}$) and $v_2 = 1155 = 3 \cdot 5 \cdot 7 \cdot 11$ ($\gcd(v_2, g) = 105 > 1$, so $3, 5, 7$ share factors with $v_2$ and $P_{v_2} = \{2\}$ only!). Both pass with verified literal reflected positive rows ($\le 6$ terms) checked on all 2,001 retained speeds!
+2. **§B2 (`n = 45700, q = 45243`, exact boundary $100q = 99n$):** Independently reproduced that the narrow $F$-range $[457, \lfloor 25 \cdot 457 / 24 \rfloor] = [457, 476]$ contains only `12` units mod $45243$ and `133` differences ($\ll 3/4 \cdot 45243$). This reflects the finite onset of Step 5/12's Kloosterman $L^2$ threshold (where $q^{1/2}$ still exceeds $d/24 = 19$), not an asymptotic failure.
+3. **§B3 (Small failures `(13, 11, 12)`, `(18, 2, 17)`, and passing `(13, 6, 12)`):** The first two are small-$n$ chart shortages (below $N_0$), while `(13, 6, 12)` with $V = [1, 13] \setminus \{6\}$ is **literally an exact finite instance of `L` Step 16's sharpness obstruction**: $a = 6, v = 12, h = (6, 12) = 6 \ge 6 \implies u = 12$ masks all of $K_{12}$ to $\le 14/143 < 1/7 < 1/6$ (verified against `oracle.exact_p_N` in Suite 3 of [`verify.py`](verify.py))!
+4. **§B4 (`kd = n/2` equality boundary):** Tested directly under `L` Step 15 (Challenges 3a and 3b: $n = 1000, g = 1, b = 999, k = 500$ and $n = 1200, g = 14, b = 1195, k = 120$). Because Step 8 gives $kx \ge 41/40 > 1$ even at equality $kd = n/2$, both pass cleanly.
+5. **§B5 (Huge primorial $g$ and 2000+ bit extras):** Tested directly under `L` Steps 14–15 (Challenge 1 with a 2056-bit extra, Challenge 4 with the 82-digit / 273-bit primorial $g = 199\#$ forcing non-unit lifts divisible by all 45 odd primes $3 \le p \le 199$).
+
+---
+
+## 4. Separation of Finite Controls vs. Asymptotic Proof (Preserved Failures)
+
+`L` establishes a purely **asymptotic** theorem ($n \ge N_0(\epsilon)$, non-effective) and explicitly makes no claim of a numerical onset (`blueprint.md` Step 1, `sources.md`). Finite verifiers (`L/verify.py`, `L/profile_rows.py`, and our `w10/rows/verify.py`) can validate exact algebraic/signed-row mechanics on concrete integers but **cannot** prove uniform asymptotic onsets. Conversely, finite-scale failures at small/moderate $n$ do not refute `L` and are explicitly preserved in [`verify.py`](verify.py) / [`results.txt`](results.txt):
+
+1. **Step 2 $|D| = 3|H|/4$ sharpness:** At $|H| = 4, D = \{0, 1, 3\}$, a nonzero odd locally additive function exists (`step2_sharp_H4=True`), showing $> 3/4$ cannot be weakened to $\ge 3/4$.
+2. **Step 14 $\eta = 1/2$ threshold:** At $\eta = 1/2$, $3/2 - 1/(2/3 + \eta) = 9/14 < 3/4 = 3\eta/2$ (though $9/14 - 1/8 = 29/56 > 0$ still gives positive margin); the claimed bound $3/2 - n/b \ge 3\eta/2$ holds precisely for $\eta \le 1/3$.
+3. **Finite chart coverage failures below $N_0$:**
+   - $(n, q) = (60, 6)$ at $I = [1/2, 94/100]$: only 1 unit $F = 55$, difference ratio $1/3 \le 3/4$.
+   - `w09/rows` §B1 at $(n, v) = (2003, 1103)$ using Step 12's $F \le 25d/24$: `38` units and `827/1103` differences before extra losses (`4 * 827 = 3308 = 3 * 1103 - 1`, one short of $3/4$; rescued at finite $n = 2003$ by the wider legal chart $R_v = 87/100$, $F \le \lfloor 100d/87 \rfloor$, as also done in `L/profile_rows.py`).
+   - `w09/rows` §B2 at $(n, q) = (45700, 45243)$ ($100q = 99n$): narrow $[457, 476]$ has `12` units and `133/45243` differences.
+4. **Step 16 sharpness prime-7 onset:** $P = \lfloor \sqrt{\log n} \rfloor < 7$ for all $n < e^{49} \approx 1.9 \times 10^{21}$, so the asymptotic formula $a = \prod_{p \le P} p$ only acquires prime $7$ at $n \ge \lceil e^{49} \rceil$; finite $a = 6, 30, 42$ already exhibit the identical circular-spacing obstruction at $n = 13, 60, 100, 220$.
+
+---
+
+## 5. Independent Exact Verification (`verify.py` & `reproduce.sh`)
+
+All checks in [`verify.py`](verify.py) are written independently from scratch using pure `int` and `Fraction` arithmetic (zero `float`, zero `assert`, only `native.oracle.exact_p_N` imported from frozen `D/base`), pass `check_verifier_ast.py --strict`, and match byte-identically across two `python3 -OB -S` runs under `cpu-run -p lonely-runner -t 1 -n midnight-w10-rows` via [`reproduce.sh`](reproduce.sh).
+
+| Suite / Challenge | What was independently tested | Key exact output (`results.txt`) |
+|---|---|---|
+| **Suite 1 (Algebra & Margins)** | Step 2 sharpness at $|H|=4$, 38 union-bound checks; Step 4 Mertens identity on 94 odd primes $\le 500$; 216 brute-force CRT 2-lift counts (all 4 parities, 8 non-unit families); 300 Step 8 complement checks; Step 14 $\eta \le 1/3$ & $\eta=1/2$ boundary; Step 15 exact rational bounds | `step2_sharp_H4=True`, `crt_targets=216`, `step8_pairs=300`, `step14_eta_half_gap=9/14`, `step15_bounds=[1277/660,4129/1980]` |
+| **Challenge 1 (Step 14 Case 1)** | $n=240, g=210, q=6$, composite $b_0 \in \{14, 35\}$, 2056-bit extra, BOTH $v=137 < 2/3$ (`+++`) and $v=199 > 2/3$ (`++-` sign-switch), forcing non-unit lifts $7 \mid U$ in $P$-charts ($P_q=[5], P_v=[2,5]$) | `div7_q=48/321`, `div7_v=1602/11250` ($v=137$) & `2334/16377` ($v=199$), `max_bits=2056` |
+| **Challenge 2 (`w09/rows` B1 under Step 15)** | Exact B1 race ($n=2003, g=210$, 19 top holes, 15 attacks wiping `(1,-3)` to `0/15` while `(-1,-1)` keeps `15/15`), tested under Step 15 at $v=1103$ ($\gcd(v,g)=1, P=[2,3,5,7]$) and $v=1155$ ($\gcd(v,g)=105, P=[2]$) | Both deletions PASS all 2,001 retained speeds; narrow finite check `827/1103` preserved |
+| **Challenge 3a & 3b (Step 15 $b < n, kd = n/2$)** | **3a (`gb` ODD):** $n=1000, g=1, b=999, k=500, v=601$, odd $H$ solved by signed high **pair** (Finding 1). **3b (`gb` EVEN, $b$ ODD):** $n=1200, g=14, b=1195, k=120, v=701$, $P=[2]$, forcing $7 \mid U$ and 3-high row | `3a: odd_H_used_pair=True`; `3b: P=[2]`, extended $c_b=0$ + both final rows verified |
+| **Challenge 4 (Primorial $g = 199\#$)** | 82-digit (273-bit) primorial $g = \prod_{p \le 199} p$, $n=353, b=353, v=211$, $P=[2]$ only, forcing non-unit lifts divisible by all 45 odd primes $3 \le p \le 199$ | `g_bits=273`, `g_digits=82`, `Q_odd_primes=45`, `nonunit_lifts_verified=True` |
+| **Suite 3 (Step 16 & Finite Limits)** | 17 exact Step 16 circular-spacing obstructions across $(13,1,6)$, $(60,1,6)$, $(60,2,6)$, $(100,1,30)$, $(220,1,42)$ (hitting prime $7$), cross-checked with `oracle.exact_p_N`; Euler-product vs harmonic checks; preserved finite failures `(60,6)` and `w09/rows` B2 `(45700,45243)` | `step16_obstructions_verified=17`, `oracle_cross_checked=True`, `n=13: worst=14/143 <= 1/7`, `n=220 a=42: worst=2047/19690 <= 23/221` |
+
+Replay command (verifies all 30 input hashes, strict AST, two byte-identical `-OB -S` runs, `postfix.diff` dry-run + patched DAG validation, and `L`'s inherited replay in a temp dir):
+```sh
+sh SPRINT_ROOT/w10/rows/reproduce.sh
+```
+
+---
+
+## 6. Checked Inputs (`inputs.sha256`) and Deliverables (`manifest.sha256`)
+
+All 30 inspected files are frozen with relative paths and verified by `sha256sum -c` in [`inputs.sha256`](inputs.sha256). Key submitted `L` hashes:
+
+| Submitted `L` file (`chair/stage09/extended/native/replays/midnight_local/`) | SHA-256 |
+|---|---|
+| `blueprint.md` | `0e3866cd7acd5684b82479bf042931b73ef9d5995e80dda6dc339c10d7831520` |
+| `delta_claims.jsonl` | `83cdb9758dd91261b9323b5ee291d12973deb62fe303c04a4bf142b28e098c1d` |
+| `delta_objects.yaml` | `89049671153e3cf97902b173a71f3a0127dc61663ff6343e24e7fe4aa1df8d69` |
+| `manifest.json` | `1513e53e4529b5d1b0c21461bd3d174934d0cfe185a52585050ebc82536dcd5b` |
+| `verify.py` | `c82f26a2e362210bc0b6078572db992522ba553d2c8b3e3916166892658fc40c` |
+| `results.txt` | `f0a9e0a3c89b15a4ae9960fb68c632874465b3164d72cfcf6a4d0210c961efe2` |
+| `profile_rows.py` | `e1460eb561c352df65f5ec606b5b02c06f83abc1e3f65fafa476d581e80d1825` |
+| `profile_results.txt` | `a9e2298ec5bef1969e7a49c1aaa66527dfe6682f1b38b8fdf897c4dfcbcd1d0d` |
+| `trial.py` | `854ec7fe938b18c5e5d591fbd53e04204e66da3460ddbae6d47a162511b8dc4d` |
+| `trial.txt` | `1c5986b56a1594164602e212f03c82086222c7f4fdc21da7dabeef2d4f61b12b` |
+| `sources.md` | `e40910d890af34fc6553050330aec13600bf29199fb4bce12cbbb43ed0f68ba1` |
+| `reproduce.sh` | `52da3d69a9b09781164d1a0adbcad7a2dabf58e5500dfb1487bbfef6ecfd40ca` |
+
+Final checksum inventory of all artifacts produced in `D/w10/rows` (`audit_report.md`, `inputs.sha256`, `postfix.diff`, `reproduce.sh`, `results.txt`, `verify.py`) is frozen in [`manifest.sha256`](manifest.sha256).

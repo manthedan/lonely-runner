@@ -1,0 +1,20 @@
+--- a/chair/clearance09/delta_claims.jsonl
++++ b/chair/clearance09/delta_claims.jsonl
+@@ card THM_MIDNIGHT_ACTUAL_CLEARANCE_TAIL, field "hypotheses" (editorial: state ineffectivity)
+-For sufficiently large n including the observer, V consists of
++For all n above an ineffective threshold, including the observer, V consists of
+-and r≤ρn for a suitable absolute ρ>0.
++and r≤ρn for a suitable absolute ineffective ρ>0.
+@@ field "source" (editorial: name the unaudited input of the zero count)
+-Wave 9 clearance09 Steps 1–7 use local Steps 3–5 and strict triple Steps 1–9.
++Wave 9 clearance09 Steps 1–7 use local Steps 3–5 and strict triple Steps 1–9. The zero count for r≥n^(19/20) needs strict triple estimate (2), Steps 2–8. The bound for smaller r needs local Steps 3–5 only.
+--- a/chair/clearance09/sources.md
++++ b/chair/clearance09/sources.md
+@@ paragraph "The final tests use ..." (limit: retained exceptions exist outside the tested family)
+-None involve a retained mover. The final script reports both counts.
++None involve a retained mover in this family. A wider family does: for n=12 and V=[2,10]∪{12,22} the used orders are 1 and 11 and the retained speed 2 stays below 1/6 (M(2)≤2/13) although 11∤2. The referee found 122 such cases up to n=48, all at an order n−1 or n−2 served by the extra 2g·m. Step 4 is asymptotic only. The final script reports both counts.
+--- a/chair/clearance09/blueprint.md
++++ b/chair/clearance09/blueprint.md
+@@ Step 3, first bullet (editorial, optional: the stated range is correct but not the full one)
+-This contains a full period of $F$ for $m\le n/4$,
++This contains a full period of $F$ for $m\le 4n/9$,

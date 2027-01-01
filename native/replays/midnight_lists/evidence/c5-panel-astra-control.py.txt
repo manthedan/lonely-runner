@@ -1,0 +1,193 @@
+"""Small exact regressions for the corrected projection and common-factor pricing."""
+from collections import Counter, defaultdict
+from fractions import Fraction as F
+from itertools import combinations, permutations
+from math import gcd
+from pathlib import Path
+import re
+import sys
+
+root = Path(__file__).resolve().parents[3]
+bundle = root.joinpath("chair/release10/overlay/native/replays/midnight_lists")
+sys.path[:0] = [str(root.joinpath("base")), str(bundle)]
+import native.oracle
+import verify as tested
+
+
+def require(statement, data):
+    if not statement:
+        raise ArithmeticError(data)
+
+
+def compare(rows, n):
+    # Start from gated records. Rebuild the fixed two-ratio lists and then
+    # enumerate a singled-out unit coefficient and two divisible roles in order.
+    table = Counter()
+    for (d, v, a), length in rows.items():
+        if d <= 5:
+            table[v, a] += F(n*n, 24)*length
+
+    def key(v, a, i, j):
+        if v[i] > v[j]:
+            i, j = j, i
+        return v[i], v[j], F(a[i], a[j])
+
+    def pairs(v, a):
+        return [key(v, a, i, j) for i, j in combinations(range(3), 2)]
+
+    ranks = defaultdict(Counter)
+    for (v, a), mass in table.items():
+        for x, y, ratio in pairs(v, a):
+            ranks[x, y][ratio] += mass
+    top = {(x, y, r) for (x, y), counts in ranks.items()
+           for r in sorted(counts, key=lambda t:(-counts[t], t))[:2]}
+    covered = {(v, a) for v, a in table if set(pairs(v, a)) <= top}
+    loads = Counter()
+    for v, a in covered:
+        for e in pairs(v, a):
+            loads[e] += table[v, a]
+    old, complete = set(), set()
+    for v, a in covered:
+        if min(loads[e] for e in pairs(v, a)) < F(1, 20000):
+            continue
+        for i, j, k in permutations(range(3)):
+            for q in range(2, min(abs(a[j]), abs(a[k]))+1):
+                if a[j] % q or a[k] % q:
+                    continue
+                require(gcd(a[i], q) == 1, ('unit', v, a, q))
+                record = key(v, a, i, j) + (q,)
+                complete.add(record)
+                if v[i] < v[j]:
+                    old.add(record)
+
+    def summary(keys):
+        return len(keys), max((k[-1] for k in keys), default=0)
+
+    got = tested.prices(rows, n)
+    require(got[:2] == (len(table), len(covered)) and got[3:5] == summary(complete),
+            (got, summary(complete)))
+    return summary(old), summary(complete), got
+
+
+def regression():
+    w = (3, 4, 14)
+    hist, rows, r = tested.main_sweep(w, w, 5)
+    require((hist, rows) == tested.independent(w, w, 5), 'standalone sweep')
+    require(rows == {(3, w, (2, 2, -1)): F(26, 525)}, rows)
+    old, new, _ = compare(rows, 5)
+    require((old, new) == ((0, 0), (2, 2)), (old, new))
+    v = (3, 4, 7, 14)
+    outside, blocked, r2 = tested.main_sweep(v, w, 5)
+    require((outside, blocked) == tested.independent(v, w, 5), 'exterior sweep')
+    require(r2 == r and not blocked, (r2, blocked))
+    print('N=5', w, 'diagnostic', old, '->', new, 'r', r, 'K=5 ordered scores',
+          6*sum(rows.values()), 'with exterior 7', 6*sum(blocked.values()))
+
+
+def ten_races():
+    data = bundle.joinpath('results.txt').read_text().splitlines()
+    changed = [0, 0]
+    total = 0
+    for i, line in enumerate(data):
+        if not line.startswith('race '):
+            continue
+        name, n, v, w = re.match(r'race (\S+) n (\d+) V \(([^)]+)\) W \(([^)]+)\)',line).groups()
+        n = int(n)
+        v, w = (tuple(map(int, seq.split(','))) for seq in (v, w))
+        _, rows, _ = tested.main_sweep(v, w, n)
+        old, new, actual = compare(rows, n)
+        require(actual == tuple(map(int, data[i+3].split()[-6:])), (name, n, actual))
+        print(name, n, 'charges and maximum', old, '->', new)
+        total += 1
+        for j in range(2):
+            changed[j] += int(old[j] != new[j])
+    require((total, changed) == (10, [7, 2]), (total, changed))
+    print('matched', total, 'changed counts and maxima', changed)
+
+
+def adaptive():
+    # All speeds in A and pA, full widths. Y counts global pA winners.
+    # Grid unit gives exact integral endpoints, including both halves at zero.
+    m, p = 4, 257
+    n = 2*m
+    a = tuple(2**j for j in range(m))
+    speeds = a + tuple(p*u for u in a)
+    unit = n*max(speeds)
+    events = defaultdict(Counter)
+    for v in speeds:
+        step = unit//v
+        radius = step//n
+        for i in range(v+1):
+            if any(i*w%v == 0 for w in speeds if w < v):
+                continue
+            tag = int(v%p == 0)
+            events[max(0, step*i-radius)][tag] += 1
+            events[min(unit, step*i+radius)][tag] -= 1
+    x = y = prev = sx = sf = sxf = 0
+    for pos in sorted(events):
+        sx += x*(pos-prev)
+        sf += int(y > 0)*(pos-prev)
+        sxf += x*int(y > 0)*(pos-prev)
+        x += events[pos][0]
+        y += events[pos][1]
+        prev = pos
+    ex, ef, exf = (F(c, unit) for c in (sx, sf, sxf))
+    fixed, chosen = exf-ex*ef, exf*(1-ef)
+    require(x == y == 0 and prev == unit and ex == F(m+1, n), (x,y,prev,unit,ex))
+    require(abs(fixed) < F(1, 100) and chosen > F(1, 10), (fixed, chosen))
+    print('dyadic m p', m, p, 'EX Ef EXf', ex, ef, exf,
+          'fixed and adaptive covariance', fixed, chosen)
+
+
+def check_layers(v, p, j):
+    # Partition every represented circle center using its exact rational value.
+    # Check changes for arbitrary subsets by counting all full losses.
+    def valuation(speed):
+        a = 0
+        while speed % p == 0:
+            speed //= p
+            a += 1
+        return a
+    n = len(v)
+    centers = defaultdict(set)
+    for u in v:
+        for a in range(u):
+            centers[F(a, u)].add(u)
+    lost = F(0)
+    test = F(0)
+    higher = 0
+    for t, labels in centers.items():
+        owner = min(labels)
+        layers = {}
+        for u in sorted(labels):
+            layers.setdefault(valuation(u), u)
+        if valuation(owner) > min(layers):
+            higher += 1
+        for a, u in layers.items():
+            if a > min(layers):
+                require(u%p == 0 and (t*u)%p == 0, (t, u, p))
+            if owner != u:
+                lost += F(2, n*u)
+        multiples = [u for u in labels if u % (p**j) == 0]
+        if multiples and min(multiples) != owner:
+            u = min(multiples)
+            require((t*u)%p == 0, ('multiple loss', t, u, p, j))
+            test += F(2, n*u)
+    budget = F(2*sum(u%p == 0 for u in v), n*p)
+    require(max(lost, test) <= budget <= F(2, p), (p, j, lost, test, budget))
+    print('layers p J', p, j, 'losses', lost, test, 'budget', budget,
+          'higher-layer owners', higher)
+    return higher
+
+
+if __name__ == '__main__':
+    regression()
+    adaptive()
+    ten_races()
+    for p in (2, 3, 5, 7):
+        v = tuple(sorted({1, p, p+1, 2*p, 3*p, 2*p+1, p*p, p*p+1, 2*p*p, 3*p*p}))
+        check_layers(v, p, 1)
+        check_layers(v, p, 2)
+        high = check_layers((p, p+1, p*p, p*p+1), p, 2)
+        require(high > 0, ('higher owner missing', p))
+    print('PASS')

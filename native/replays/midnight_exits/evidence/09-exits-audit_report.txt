@@ -1,0 +1,133 @@
+# Hostile audit of the height 3n blueprint, Steps 1–23
+
+Wave 9 review slot, 1 January 2027 UTC. Subject: [w08/exits/blueprint.md](../../w08/exits/blueprint.md), its two dormant cards in [delta_claims.jsonl](../../w08/exits/delta_claims.jsonl) and [crosscheck.txt](../../w08/exits/crosscheck.txt). Frozen base b61f4777. Offline. Nothing outside this folder was written. No promotion.
+
+Exposure: this is a referee pass, not a blind one. I read the blueprint, the author's verify.py and crosscheck.py before writing my own checks. My checks were written from the blueprint text and do not call the author's arithmetic. The one import from the author is the list constructor, used only to compare it with my own reading of Step 18.
+
+Notation used below, all from Step 1 and Step 14: n counts the observer, V is a set of speeds in [1,3n], a time is **strict** when ‖vt‖>1/n for every v (a **contact** is equality and is not strict). K is the number of reduced strict fractions modulo one with denominator at most 6n. U is the number of reduced centres a/d, n/2<d≤n, whose closed interval of radius 1/(nd) holds a strict time. E is the number of coprime pairs (r,q), r≤n/2, n<q<6n, whose interval of Step 8 holds a strict time.
+
+## Verdict
+
+1. **No error found in Steps 1–23, 14a, 15a, 17a.** Every inference I was assigned is rebuilt below or named as unchecked.
+2. **Step 14 is correct**: (U+E)/13 ≤ K ≤ 145U+23E for every nonempty V⊆[1,3n], n≥6. The constants are loose, not wrong (my count gives U≤9K and 144 in place of 145).
+3. **The seven-role reuse is real** on the actual lists at n=30000, 60000, 120000, 240000, 360000: the same speed p is the only hit in all seven roles and only the owner touches on the exits.
+4. **The full height 3n question does not follow, in either direction.** Step 14 is an equivalence of counts, Steps 2–7 give a necessary condition, Steps 18–23 give a list that still has quadratically many strict fractions. Details in the last section.
+5. **The two dormant cards state no more than the steps prove.** Both keep the question open and neither supersedes it.
+
+## Per-step verdicts
+
+| Step | Verdict | What I did |
+|---|---|---|
+| 1 setup | PASS | Conventions match the two cards and OPEN_S9_HALF_PREFIX_DENSITY (K through 6n, strict means >). |
+| 2 claim | PASS | Follows from 3–7. Arithmetic rebuilt: (421/840)·2(1−s)+s−1=(1−s)/420. |
+| 3 high labels | PASS | |u|≤q/n<2 gives exactly r, q±r, q, 2q±r, 2q. Rebuilt range membership in H, the separation 2q−r>2n+r in both halves r≤tn/2 and r>tn/2, and both collision exclusions (length < r, parity for ±r). |
+| 4 forcing | PASS | Coprime count error ≤2^ω(r). C<49/25: tail ≤exp(1/100)≤100/99. Sums over squarefree d with weight 1/φ(d) rebuilt, Markov step rebuilt. Author's exact product not re-run. |
+| 5 two bounds | PASS | Conditional means are C/(3/2) and C/(7/4). Gives 98/75 and 28/75. Order of limits is sound. |
+| 6 triples | PASS | Densities 1/3·3/4=1/4 and 2/3·3/4=1/2. Parity pairs of (ν₂,ν₃) separate the three multipliers. Both added sets are disjoint from the counted sets. Crossing z=15t/56, value 421t/840, rebuilt. |
+| 7 implication | PASS | |u|≤3 at 3n+3r<q<4n leaves only r,2r,3r. Fractions distinct since r<q. Cauchy–Schwarz against Σh≤Cn. t=2(1−s)≤s needs s≥2/3. |
+| 8 coordinates | PASS | |
+| 9 list | PASS | Each pair condition re-derived from the two covering ranges (five pair rows and the q≥2n pair). Tested against the physical interval on every cell of every list below. |
+| 10 sufficiency | PASS | Phase identity w=kq+ur, |w−kT|≤rT/n rebuilt. n|bu−ak|≤D rebuilt. Exact denominator D confirmed in code on every sample. |
+| 11 necessity | PASS | Enumerated all (k,u) at θ=0,1,1/4,3/4,1/2 with the stated bounds, including k=3. Both coprimality exclusions checked. |
+| 12 pairs | PASS | Enumerated blockers at 2/3, 1/3 (bounds 3 and 4), 1/2 (bound 2). All four cases close. |
+| 13 q≥2n | PASS | k≥2 excluded, θ=0,1 and the half test at j=2 rebuilt. |
+| 14 global count | PASS | Rebuilt in full below and tested fraction by fraction. |
+| 14a top test | PASS | Coverage |wz−bn|≤d with w≡bh rebuilt, b≥4 and b<0 give at most the two isolated ends. Re-coded: the count by at most 19 intervals per side equals the physical U on 1,140 lists, n=6…26. |
+| 15 nonreduced exits | PASS | Only coefficient one can hit at T=mn, k(g−1)<3, cell q∈[mn−r,mn). Least-index remark rebuilt (|u|≤4). |
+| 15a contacts | PASS | Mediant strictly inside every positive gap. Tie count ΣΔ≤6 Δ=21. Code confirms every strict component holds a fraction through 6n. |
+| 16 forced pairs | PASS | Reduction, unique blockers, 5r=2u−v, 5q=u+2v, 2n<u<v≤3n, gcd | 5 rebuilt. |
+| 17 sharpness | PASS | Re-run independently at n=40: K=2012, each of the seven samples is the only strict point of order ≤5 in its interval. All seven lie outside every reduced top interval and the least number of half-progression omissions is eleven. |
+| 17a transition | PASS | r=16 strict, r=17 isolated contact and covered, r=18 two hits. Matches the payment condition 3q+r≥5n at 199, 200, 201. |
+| 18 construction | PASS | My constructor from the text equals the author's at every n tested. |
+| 19 global | PASS | Size 948.5‰ before padding and image disjointness rebuilt by hand. Least omissions over steps 1–6 confirmed (180 at n=120000). Run at n=120000: every top order has a multiple, every low order has one of its first three multiples except the 60 of O_480, which have only the fourth, and the 180 replaced orders are single of types 3, 4, 5. |
+| 20 even trials | PASS | Three bands checked by interval arithmetic: (1169,1340), (1139,1280), (1019,1040), gap images inside (2574,2587) and (2694,2707). Run at n=120000: all 1,182,510 trials have a hit, the same count as the author's. |
+| 21 one speed | PASS on samples | Label-by-label at the stated times, see below. |
+| 22 table checks | PASS on samples | Same tests. The listed alternative labels were not enumerated separately, the full-list test subsumes them. |
+| 23 limit | PASS | Counts grow linearly per pilot and the pilots linearly. Strict witnesses at r∈(100,110)‰, q∈(1890,1910)‰ confirmed label by label. Asymptotic counting by hand only. |
+
+## Step 14 rebuilt
+
+Upper bound. Take a strict fraction f with denominator ≤6n.
+1. Dirichlet on 0,f,…,nf gives a reduced centre within 1/(nd), d≤n. If d>n/2 the fraction is in a counted top interval. A top interval has length <4/n² and fractions through 6n are 1/(36n²) apart, so it holds at most 144. Total ≤145U.
+2. Otherwise f is within 1/(nr) of a reduced i/r, r≤n/2, and this centre is unique (radii sum to (r+r′)/(nrr′)≤1/(rr′)).
+3. If f=i/r then r divides no label. For each of the φ(r) coprime q in [5n,5n+r) the sample θ=1 has D=q+r<6n and its only possible blockers are ur and q−(u−1)r, u≤5, that is multiples of r or labels ≥q−4r>3n. So the cell fails **without using Step 9**. These centres cost ≤E.
+4. If f≠i/r reflect to the right and write f=(i+1/T)/r, T≥n. With n−r<h≤n, ih≡−1, the centre (ih+1)/(rh) is reduced of top order h and f−a/h=(h−T)/(rTh). Being outside it forces T>hn/(n−r)>h+r. The largest q≡h below T has q≥h+r>n, and θ=(T−q)/r=a/b has D=bT≤6n, so b≤5 and q<6n. At most 11 values of θ per cell and two sides: ≤22E.
+
+Lower bound.
+5. Each strict component (x,y), x=(a+1/n)/v, y=(b−1/n)/w, holds the mediant (a+b)/(v+w), so components ≤K.
+6. A counted top centre is strict or its interval holds a component end. Centres are ≥1/n² apart and radii <2/n², so an end lies in at most four intervals: U≤K+8K. The stated 11 is safe.
+7. A failed cell has a strict sample through 6n by Step 9 (**this is the one place Step 14 needs Steps 9–13**). The sample fixes i/r and T, so at most two cells share it: E≤2K.
+
+Dependencies: Step 14 uses Steps 9–13 (item 7), Step 10 (exact denominator) and the mediant of Step 15a, which is placed later but uses nothing from Step 14. No circularity. Both cards carry depends_on [] and that is accurate for Steps 1–17a. Steps 2, 15, 20, 21, 23 cite wave 6 Steps 4–5 and wave 7 (Step 18) for comparison and for the **names** of roles. I did not audit those two documents.
+
+## Tests on actual lists
+
+Script [verify.py](verify.py), output in [results.txt](results.txt). For each list the strict set is built as the complement of the closed bad arcs, then:
+* every cell (r,q): "interval holds a strict time" = "one of the seven samples through 6n is strict" = "no payment of Step 9". Three independent computations.
+* every strict fraction: placed by items 1–4 above, with the cell it lands in required to be failed and θ of order ≤5.
+* every strict component holds a fraction through 6n.
+* U≤11K, E≤2K, K≤145U+23E, and the three partial counts ≤145U, ≤22E, ≤E.
+
+Lists: 30 per n (consecutive, odds, triples, top third, middle, single labels, everything, three grids, near-consecutive swaps, random of size n−1, random of any size, nearly everything). Eight runs with different seeds: **5,280 lists, n=6…50, 4,039,783 strict fractions placed one by one, no failure of any check.**
+
+Extremes seen:
+* K/(145U+23E) ≤ 18/23, at n=10 with K=18, U=0, E=1. One failed cell carries 18 strict fractions, against the 22+1 the proof allows. So 23 cannot be lowered below 18 and the upper bound is close to sharp in E.
+* (U+E)/(13K) ≤ 2/13, at K=2, U=4, E=0. So U+E≤2K on everything tested, against the proved 13.
+
+The final verify.py passes the strict AST check and gave two byte-identical optimized runs, also identical to the run before the two cosmetic edits the AST check asked for.
+
+## Strict fractions versus contacts
+
+* Grids {g,2g,…,(n−1)g}, g=1,2,3, n=6,12,18,25: K=U=E=0, yet 2 to 60 reduced fractions through 6n have a contact and no hit. So K must not count contacts: in the seed-1 run 125 of 750 lists have "fractions with no hit" above 145U+23E, and about one list in six in every run.
+* n=40, q=61, r=17: the sample at 1/3 (59/200) is a contact of both inserted labels, not a hit and not strict. The interval has no strict time and Step 9 pays it. At r=16 it is strict and unpaid, at r=18 both labels hit.
+* Closed intervals: a top interval or cell that only touches a strict component at its end is not counted. The code uses open components against closed intervals, and the three-way agreement above holds with that convention.
+* Reduced versus nonreduced centres: counting every a/d without reduction gives roughly 1.5 to 2 times U (17 against 8 at n=12, 194 against 112 at n=40 for all odd labels). I found **no** list where the nonreduced count breaks 11K, so I have not shown that "reduced" is necessary for the lower bound, only that it changes the count.
+
+## Seven-role reuse
+
+Script [roles.py](roles.py). I rebuilt the list from the Step 18 text; it equals the author's constructor at each n. Each test evaluates all n−1 labels at the stated time.
+* n=120000: **all 32 pilots**, up to 10 rows per role, 3,326 tests. The rows available to the 32 pilots are 63, 618, 611, 915, 1829, 1836, 609 for the seven roles, **identical to the counts in crosscheck.txt**.
+* n=30000, 60000, 240000, 360000: 3 pilots each, 125, 126, 144, 144 tests.
+* All pass: p is the only hit, no other label hits or touches, and on each exit exactly the owner m·r touches. Two runs at n=120000 were byte-identical.
+* Preserved failure: at n=7000 the chart is too small, one pilot has no row in range 330 ([runs/roles7.err](runs/roles7.err)). This is a failure of a finite chart, not of the statement, which asks for n large.
+* Single orders of types (k,g)=(1,1),(1,2),(1,3),(2,2) confirmed on every sampled exit, with no smaller multiple of r present.
+* Both payment positions confirmed: rows of range 466 have p=2q−r and blocker q+2r at one half; rows of range 488 have p=q+2r and blocker 2q−r at zero.
+* 24 strict witnesses of Step 23 confirmed at each n.
+
+The author's crosscheck.py is exhaustive where mine samples. I read it: its residue enumerations (|b|≤q/n for a trial, all e with |ne+w|≤v for an exit) are complete. It shares the constructor and the check helper with verify.py, so its independence is in the enumeration only. I did not re-execute the author's scripts; their manifest verifies 50 of 50 files.
+
+Limit: the two rows of range 360 are "wave 6 trials". I confirmed the arithmetic fact (p is the only blocker when 2r is inverted at p−2r) but not that these are the trials wave 6 defines.
+
+## Why the full height 3n question does not follow
+
+The question (OPEN_S9_HALF_PREFIX_DENSITY): is K≥c·n² for every list of n−1 speeds through 3n missing at least εn terms of every half progression?
+
+* **Step 14 does not answer it.** It says K and U+E agree up to the factors 13 and 145. A lower bound for K is exactly a lower bound for U+E. Nothing in Steps 8–17 bounds U+E from below.
+* **Steps 2–7 do not answer it.** They show a list with K=o(n²) must omit at least (1−s)n/420 integers of each [sn,2sn]. The class in the question already omits εn terms of every half progression, so this is a necessary condition with no contradiction.
+* **Steps 18–23 do not answer it.** The list is not a counterexample: by Step 23 it has quadratically many strict fractions. What it shows is that charging each covered row to one label cannot work, since one label serves linearly many rows in seven roles at once and the number of covered four-omission rows is quadratic against a budget of n−1 labels.
+* **Counting alone cannot decide.** There are about (15/π²)n²≈1.5n² cells and (9/4π²)n²≈0.23n² top centres. One label pays O(n) cells (all q for the at most five r with w=jr, and at most eleven q for each other r), so n−1 labels supply payments of the same order n². Only the omissions forced by admissibility and the sharing of payments can separate the two sides, and Steps 18–23 show the sharing is real.
+* **What is missing**: a proof that no admissible list makes both U and E subquadratic, or a list that does. The blueprint says this itself in its last sentence and the cards do not claim more.
+
+## Not checked
+
+* Author's verify.py and crosscheck.py were not re-executed. Hashes only.
+* Roles were sampled at up to 10 rows per role and pilot, not exhausted.
+* Two first attempts of extra.py failed on **my own** mistakes (a sweep that read intervals beyond the end as gaps, and a loop over even q where Step 20 needs odd q). Both error files are kept in runs/. Neither is an error of the blueprint.
+* Wave 6 and wave 7 documents cited by Steps 2, 15, 20, 21, 23 were not audited.
+* All o(n) and Ω(n²) statements are verified by argument only.
+* No postfix.diff: nothing material to repair. Optional tightening: 11→9 and 145→144 in Step 14, and the direct argument of item 3.
+
+## Evidence in this folder
+
+| File | Contents |
+|---|---|
+| [verify.py](verify.py) | K, U, E from the physical strict set, the three-way cell test, the fraction-by-fraction placement of Step 14, the n=40 controls. Arguments: lowest n, highest n, seed. |
+| [roles.py](roles.py) | List rebuilt from the Step 18 text, every role tested against all labels. Arguments: n, pilots, rows per role. |
+| [distinct.py](distinct.py) | Reduced against nonreduced centres, strict against contact counts. |
+| [extra.py](extra.py) | Step 14a count against the physical U, Step 17 side claims, Steps 19–20 on the list at n=120000. |
+| [results.txt](results.txt) | All recorded outputs. Raw files and the preserved failure are in [runs/](runs/). |
+| [reproduce.sh](reproduce.sh) and [replay.txt](replay.txt) | Strict AST check, two byte-compared runs, comparison with the recorded outputs. Ran once end to end with exit 0. |
+| [inputs.sha256](inputs.sha256) | Hashes of the reviewed blueprint, cards, scripts, outputs and the three decision files. |
+| manifest.sha256 | Hashes of everything above. |
+
+Heavy commands went through cpu-run with one thread. No process of mine is left running.

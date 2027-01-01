@@ -1,0 +1,95 @@
+"""Small independent checks on Steps 1–7. Run from the base archive with PYTHONPATH=."""
+from fractions import Fraction as F
+from math import gcd, prod
+from native.oracle import exact_K, exact_K_at_M
+
+
+def check(ok, *evidence):
+    if not ok:
+        raise ValueError(evidence)
+
+
+def constants():
+    composites = {a*b for a in range(2, 11) for b in range(a, 101//a + 1)}
+    primes = set(range(2, 101)) - composites
+    A = prod(p*p-p+1 for p in primes)
+    B = prod(p*(p-1) for p in primes)
+    check(len(primes) == 25 and 10**6*A < 1940046*B, A, B)
+    check(F(100, 99)*F(1940046, 10**6) < F(49, 25), A, B)
+    print('C_100', F(A, B), 'ceil(10^6 C_100)', -(-10**6*A//B))
+    b1, b2 = F(2, 3)*F(49, 25), F(4, 21)*F(49, 25)
+    first, second = F(1, 2) + F(1, 3)*F(3, 4)*F(1, 3), F(1, 6) + F(2, 3)*F(3, 4)*F(1, 3)
+    z = F(first-second, b1-b2)
+    y = first + (1-b1)*z
+    check(z == F(15, 56) and y == second+(1-b2)*z == F(421, 840), z, y)
+    check(2*y-1 == F(1, 420), y)
+    print('slopes', 1-b1, 1-b2, 'crossing', z, y, 'gap coefficient', 2*y-1)
+
+
+def blockers(n, r, q):
+    a = pow(r, -1, q)
+    check(gcd(a, q) == 1 and pow(a, -1, q) == r, n, r, q)
+    return {v for v in range(1, 3*n+1) if n*min(a*v % q, -a*v % q) <= q}
+
+
+def sweep():
+    odd = band = endpoint = 0
+    for n in range(2, 37):
+        speeds = set(range(1, 3*n+1))
+        for r in range(1, n):
+            if 3*r < n:
+                for q in range(3*n+3*r+1, 4*n):
+                    if gcd(r, q) == 1:
+                        check(blockers(n, r, q) == {r, 2*r, 3*r}, n, r, q)
+                        band += 1
+        # j = 4tn. All label and trial thresholds in tn are half-integers or integers.
+        for j in range(1, 4*n+1):
+            L = {v for v in speeds if 4*v <= j}
+            H = {v for v in speeds if 4*abs(v-2*n) < j or 2*(4*n-v) < j}
+            check(L.isdisjoint(H), n, j)
+            if 3*j <= 8*n:
+                middle = {v for v in speeds if 8*n-j <= 8*v <= 16*n-2*j}
+                overlap = (L | H) & middle
+                check(overlap == ({2*n//3} if 3*j == 8*n else set()), n, j, overlap)
+                endpoint += len(overlap)
+            for r in range(1, n, 2):
+                if 4*r >= j:
+                    continue
+                used = set()
+                for q in range(n+1, 2*n):
+                    if 4*(2*n-q) >= min(4*r, j-4*r) or gcd(q, r) != 1:
+                        continue
+                    physical = blockers(n, r, q)
+                    upper = {k*q+c*r for k in (1, 2) for c in (-1, 0, 1)} & speeds
+                    check(physical == upper | {r}, n, j, r, q)
+                    check(upper <= H and used.isdisjoint(upper), n, j, r, q)
+                    used.update(upper)
+                    odd += 1
+    print('n=2..36 odd trial incidences over j=4tn', odd, 'band pairs', band, 'shared endpoints', endpoint)
+
+
+def lists():
+    n = 36
+    middle = set(range(24, 49))
+    for name, V, expected in (
+        ('odd low', middle | set(range(3, 22, 2)), (0, 198, 1294)),
+        ('initial ten', middle | set(range(1, 11)), (32, 24, 336)),
+        ('full height', set(range(1, 109)), (0, 0, 0)),
+        ('doubles', set(range(2, 72, 2)), (0, 0, 0)),
+        ('triples', set(range(3, 108, 3)), (0, 0, 0)),
+    ):
+        odd = sum(V.isdisjoint(blockers(n, r, q)) for r in range(1, 24, 2)
+                  for q in range(72-min(r, 24-r)+1, 72) if gcd(q, r) == 1)
+        band = sum(exact_K_at_M(V, n, q) for q in range(3*n+1, 4*n))
+        K = exact_K(V, n, 6*n)
+        check((odd, band, K) == expected and odd + band <= K, name, odd, band, K)
+        print(name, 'size', len(V), 'omissions', len(middle-V), 'odd, band, K', odd, band, K)
+    grid = set(range(3, 108, 3))
+    check(grid & {2, 4, 6} == {6} and all(3*r in grid for r in range(1, 12)), 'Step 6')
+    check(2 in blockers(n, 1, 2*n), 'contact excluded')
+    check(all(71 in blockers(n, r, 71) for r in range(3, 22, 2)), 'cross-row reuse')
+
+
+constants()
+sweep()
+lists()

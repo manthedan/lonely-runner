@@ -1,0 +1,137 @@
+--- a/blueprint.md
++++ b/blueprint.md
+@@ -1,35 +1,35 @@
+ # A sharp lower tail for the actual speeds on the full safe set
+
+-**Chair proposal, 1 January 2027 UTC. External and unaudited.** This counts actual runners. It has a different conclusion from inconsistency over the reals or over the integers. Its common-set formulation and proof below use the [lift and residue estimates, Steps 3–5](../stage09/extended/native/replays/midnight_local/blueprint.md) and the [strict triple theorem, Steps 1–9](../stage09/overlay/native/replays/midnight_window/blueprint.md). The idea of imposing all missing orders at once comes from [the integer investigation, Steps 7–8](../../w09/order/blueprint.md). No integer-label theorem is assumed.
++**Chair proposal, 1 January 2027 UTC.** This counts actual runners. It has a different conclusion from inconsistency over the reals or over the integers. Its common-set formulation and proof below use the [lift and residue estimates, Steps 3–5](../midnight_local/blueprint.md) and the [strict triple theorem, Steps 1–9](../midnight_window/blueprint.md). The idea of imposing all missing orders at once comes from the independent integer investigation, Steps 7–8. No integer-label theorem is assumed.
+
+-**1. Proposed distribution.** Count the observer in $n$. Let $V$ be $n-1$ distinct positive integer speeds with $r$ omissions from $g[1,n-1]$ for any positive integer $g$. Put
+-$$Z=\{t\in\mathbb R/\mathbb Z:\|vt\|\ge1/n\quad(v\in V)\},\qquad M(v)=\max_{t\in Z}\|vt\|.$$
+-For an absolute $\rho>0$, all sufficiently large $n$, $r\le\rho n$ and **simultaneously for all** $0<\theta\le1/6$, I obtain
+-$$\#\{v\in V:M(v)<\theta\}\le \theta n+O(1+\min(r,n^{19/20})).$$
+-The stronger count for $r\ge n^{19/20}$ is zero. The coefficient of $\theta n$ is sharp even for one change. In particular at least $(5/6-o(1))n$ different movers can each reach $1/6$ with every other constraint satisfied. Their times may differ. We prove $Z\ne\varnothing$ in the process. No onset is claimed.
++**1. Proposed distribution.** Count the observer in $`n`$. Let $`V`$ be $`n-1`$ distinct positive integer speeds with $`r`$ omissions from $`g[1,n-1]`$ for any positive integer $`g`$. Put
++$`Z=\{t\in\mathbb R/\mathbb Z:\|vt\|\ge1/n\quad(v\in V)\},\qquad M(v)=\max_{t\in Z}\|vt\|.`$
++For an absolute $`\rho>0`$, all sufficiently large $`n`$, $`r\le\rho n`$ and **simultaneously for all** $`0<\theta\le1/6`$, I obtain
++$`\#\{v\in V:M(v)<\theta\}\le \theta n+O(1+\min(r,n^{19/20})).`$
++The stronger count for $`r\ge n^{19/20}`$ is zero. The coefficient of $`\theta n`$ is sharp even for one change. In particular at least $`(5/6-o(1))n`$ different movers can each reach $`1/6`$ with every other constraint satisfied. Their times may differ. We prove $`Z\ne\varnothing`$ in the process. No onset is claimed.
+
+-**2. What is available on the full set.** For $r\ge n^{19/20}$ take $\kappa=19/20$, $\beta=1/20$ in the strict triple theorem. Choose $\rho$ as there. Three copies of the open safe set sum to the whole circle. For any integer $v>0$ choose a target $y$ with $vy=1/2\bmod1$. Three times with $\|vt\|<1/6$ cannot sum to $y$. This proves the stronger count. Henceforth let $r\le n^{19/20}$ and apply the lift and residue estimates with $\epsilon=1/20$.
++**2. What is available on the full set.** For $`r\ge n^{19/20}`$ take $`\kappa=19/20`$, $`\beta=1/20`$ in the strict triple theorem. Choose $`\rho`$ as there. Three copies of the open safe set sum to the whole circle. For any integer $`v>0`$ choose a target $`y`$ with $`vy=1/2\bmod1`$. Three times with $`\|vt\|<1/6`$ cannot sum to $`y`$. This proves the stronger count. Henceforth let $`r\le n^{19/20}`$ and apply the lift and residue estimates with $`\epsilon=1/20`$.
+
+-Call an integer $m$ between 1 and $n$ missing if $gm$ is omitted from the initial grid, including $m=n$ by convention. Use every missing $m\le99n/100$, called low. For a larger missing $m$, say an extra serves it if the extra is $gjm$ with $j$ a positive integer and $j(n-m)<n/2$. The intervals $((j-1/2)n,jn]$ are disjoint, so each extra serves at most one $m$. Also use every unserved large $m$. At least one order is used since there are $r+1$ candidates and $r$ extras.
++Call an integer $`m`$ between 1 and $`n`$ missing if $`gm`$ is omitted from the initial grid, including $`m=n`$ by convention. Use every missing $`m\le99n/100`$, called low. For a larger missing $`m`$, say an extra serves it if the extra is $`gjm`$ with $`j`$ a positive integer and $`j(n-m)<n/2`$. The intervals $`((j-1/2)n,jn]`$ are disjoint, so each extra serves at most one $`m`$. Also use every unserved large $`m`$. At least one order is used since there are $`r+1`$ candidates and $`r`$ extras.
+
+-**3. Difference coverage without deleting anything.** For each used $m$ put $H=\langle 2/(gm)\rangle$ in the circle. More than $3/4$ of $H$ consists of differences of points of $Z$. Furthermore $Z$ contains some $(U+x/n)/(gm)$ with $(U,m)=1$ and $0\le x\le11/20$. Here are the details specifying the domains in the lift estimates.
++**3. Difference coverage without deleting anything.** For each used $`m`$ put $`H=\langle 2/(gm)\rangle`$ in the circle. More than $`3/4`$ of $`H`$ consists of differences of points of $`Z`$. Furthermore $`Z`$ contains some $`(U+x/n)/(gm)`$ with $`(U,m)=1`$ and $`0\le x\le11/20`$. Here are the details specifying the domains in the lift estimates.
+
+-* For low $m$, put $d=n-m$, use $d\le F<n$, $F\le 9d/5$, and $1/2\le x\le11/20$. This contains a full period of $F$ for $m\le n/4$, otherwise at least a fixed fraction of the period for large $n$. We have $xF\le d$. The absent $gm$ excludes the only possible integral central hit.
+-* For unserved $m<n$ with $m>99n/100$ use $d\le F\le 2n/5$ and $21d/(10n)\le x\le 22d/(10n)$. Then $xF<d$, there are no retained grid multiples, and every inserted integral multiple $gjm$ has $jx\ge21/20$.
+-* For unserved $m=n$ use the point $x=0$ and every unit center. No inserted multiple of $gn$ occurs.
++* For low $`m`$, put $`d=n-m`$, use $`d\le F<n`$, $`F\le 9d/5`$, and $`1/2\le x\le11/20`$. This contains a full period of $`F`$ for $`m\le n/4`$, otherwise at least a fixed fraction of the period for large $`n`$. We have $`xF\le d`$. The absent $`gm`$ excludes the only possible integral central hit.
++* For unserved $`m<n`$ with $`m>99n/100`$ use $`d\le F\le 2n/5`$ and $`21d/(10n)\le x\le 22d/(10n)`$. Then $`xF<d`$, there are no retained grid multiples, and every inserted integral multiple $`gjm`$ has $`jx\ge21/20`$.
++* For unserved $`m=n`$ use the point $`x=0`$ and every unit center. No inserted multiple of $`gn`$ occurs.
+
+-For intervals take the centers $UF=-1\bmod m$ with unit $F$, using the sole class for $m=1$. Step 3 of the lift proof handles the grid itself and nonzero hits for the entire set of extras. Step 4 excludes denominators at central hits and leaves the prescribed parity lifts. The relative lengths in the two interval cases are bounded below by a constant times their right endpoints. Thus two good lifted centers have a common surviving offset. By Step 5 the representable base differences cover the even subgroup modulo $m$ except for a vanishing fraction as $m\to\infty$. For bounded $m$ the entire subgroup occurs since no base classes are lost eventually. Each such difference gives all its parity-compatible lifts by Step 4, hence the same proportion in $H$. This is uniform over the choice of missing order. Nothing was removed from $V$.
++For intervals take the centers $`UF=-1\bmod m`$ with unit $`F`$, using the sole class for $`m=1`$. Step 3 of the lift proof handles the grid itself and nonzero hits for the entire set of extras. Step 4 excludes denominators at central hits and leaves the prescribed parity lifts. The relative lengths in the two interval cases are bounded below by a constant times their right endpoints. Thus two good lifted centers have a common surviving offset. By Step 5 the representable base differences cover the even subgroup modulo $`m`$ except for a vanishing fraction as $`m\to\infty`$. For bounded $`m`$ the entire subgroup occurs since no base classes are lost eventually. Each such difference gives all its parity-compatible lifts by Step 4, hence the same proportion in $`H`$. This is uniform over the choice of missing order. Nothing was removed from $`V`$.
+
+-**4. A divisibility test for physical clearance.** If $M(gb)<1/6$ for a standard speed $gb\in V$, every represented difference $h$ satisfies $\|gbh\|<1/3$. A nontrivial cyclic subgroup of order $k\ge2$ has at most $3/4$ of its elements in this open arc. The numerator is $2\lceil k/3\rceil-1$, which gives the bound for $k=2,3$ directly and is at most $(2k+1)/3$ for $k\ge4$. Multiplication by $gb$ on $H$ has equal fibers over its image. Thus $m\mid 2b$. If $m\nmid b$ then $m$ is even, $U$ is odd and the particular point in Step 3 gives
+-$$\|b(U+x/n)/m\|\ge1/2-11/(20m)>1/6.$$
+-Consequently **every** used $m$ divides $b$. This argument works on the original safe set and uses no row equation. If any used $m$ exceeds $n/2$ there is no such standard speed, since $b=m$ would be missing.
++**4. A divisibility test for physical clearance.** If $`M(gb)<1/6`$ for a standard speed $`gb\in V`$, every represented difference $`h`$ satisfies $`\|gbh\|<1/3`$. A nontrivial cyclic subgroup of order $`k\ge2`$ has at most $`3/4`$ of its elements in this open arc. The numerator is $`2\lceil k/3\rceil-1`$, which gives the bound for $`k=2,3`$ directly and is at most $`(2k+1)/3`$ for $`k\ge4`$. Multiplication by $`gb`$ on $`H`$ has equal fibers over its image. Thus $`m\mid 2b`$. If $`m\nmid b`$ then $`m`$ is even, $`U`$ is odd and the particular point in Step 3 gives
++$`\|b(U+x/n)/m\|\ge1/2-11/(20m)>1/6.`$
++Consequently **every** used $`m`$ divides $`b`$. This argument works on the original safe set and uses no row equation. If any used $`m`$ exceeds $`n/2`$ there is no such standard speed, since $`b=m`$ would be missing.
+
+-**5. Two or more low omissions.** Suppose a standard speed has $M(gb)<\theta$ and let $m$ be the smallest low omission. At the point in Step 3 one has $\|gbt\|=\|bx/(mn)\|$ and $bx/(mn)\le 11/20<1-\theta$. It follows that $b<2\theta mn$. If another, larger low omission exists then their least common multiple is at least $2m$. All failing standard indices are multiples of it. This costs at most $\theta n$ standard speeds. Add up to $r$ extras. If there is no low omission, Step 4 already applies at an unserved large order.
++**5. Two or more low omissions.** Suppose a standard speed has $`M(gb)<\theta`$ and let $`m`$ be the smallest low omission. At a low-order point from Step 3 with $`x\ge 1/2`$ one has $`\|gbt\|=\|bx/(mn)\|`$ and $`bx/(mn)\le 11/20<1-\theta`$. It follows that $`b<2\theta mn`$. If another, larger low omission exists then their least common multiple is at least $`2m`$. All failing standard indices are multiples of it. This costs at most $`\theta n`$ standard speeds. Add up to $`r`$ extras. If there is no low omission, Step 4 already applies at an unserved large order.
+
+-**6. The single omission that matters.** Suppose there is just one low omission $m$ and no unserved large order. Each of the $r$ large orders then uses a different extra. Thus **all** extras are integral multiples of $g$. If $m(1+7r)>n/4$, divisibility alone bounds the standard exceptions by $n/m<4(1+7r)$. Otherwise put $z=m(1+7r)/n\le1/4$. Choose a single unit $F$ in $[n-m,n)$, with its $g$ lifts as in Step 3. On $[1-z,1-m/n]$ all remaining standard speeds clear, and no integral central hit is possible. The total length at risk over all $g$ lifts from the extras is at most $6gmr/n$ by the nonzero estimate in Step 3 of the lift proof with upper endpoint at most one. The available total length is $7gmr/n$, strictly larger since $r\ge1$. Hence there is a full safe point with $x\ge1-z$.
++**6. The single omission that matters.** Suppose there is just one low omission $`m`$ and no unserved large order. Each of the $`r`$ large orders then uses a different extra. Thus **all** extras are integral multiples of $`g`$. If $`m(1+7r)>n/4`$, divisibility alone bounds the standard exceptions by $`n/m<4(1+7r)`$. Otherwise put $`z=m(1+7r)/n\le1/4`$. Choose a single unit $`F`$ in $`[n-m,n)`$ and take all $`g`$ lifts of $`U\equiv -F^{-1}\bmod m`$ (the sole base class for $`m=1`$). No parity restriction is needed here. We seek a single safe time and all speeds are multiples of $`g`$. On $`[1-z,1-m/n]`$ all remaining standard speeds clear, and no integral central hit is possible. The total length at risk over all $`g`$ lifts from the extras is at most $`6gmr/n`$ by the nonzero estimate in Step 3 of the lift proof with upper endpoint at most one. The available total length is $`7gmr/n`$, strictly larger since $`r\ge1`$. Hence there is a full safe point with $`x\ge1-z`$.
+
+-For $m\ge2$ we have $bx/(mn)<1/2$ there. For $m=1$ Step 5's first inequality already gives $b<2\theta n\le n/3$ without a second omission. Thus in both cases $b<\theta mn/(1-z)$. Counting multiples of $m$ costs at most
+-$$\min(n/m,\theta n/(1-z))\le\theta n+\tfrac43(1+7r).$$
+-Indeed if $\theta m\ge1$ the first bound suffices, otherwise use $z\le1/4$ and $\theta m<1$ in the second. Counting the $r$ extras completes the proof.
++For $`m\ge2`$ we have $`bx/(mn)<1/2`$ there. For $`m=1`$ Step 5's first inequality already gives $`b<2\theta n\le n/3`$ without a second omission. Thus in both cases $`b<\theta mn/(1-z)`$. Counting multiples of $`m`$ costs at most
++$`\min(n/m,\theta n/(1-z))\le\theta n+\tfrac43(1+7r).`$
++Indeed if $`\theta m\ge1`$ the first bound suffices, otherwise use $`z\le1/4`$ and $`\theta m<1`$ in the second. Counting the $`r`$ extras completes the proof.
+
+-**7. Sharpness and limits.** For the primitive list $V=[2,n]$, $t=1/(2n)$ is safe since $1/n\le vt\le1/2$ for every $v\in V$. At any safe time the $n+1$ points $0,t,\ldots,nt$ have a pair at distance at most $1/(n+1)$. The only possible index difference is one. So $\|t\|\le1/(n+1)$, and every $2\le b<\theta(n+1)$ fails to reach $\theta$. This gives $\theta n-O(1)$ exceptions uniformly in the stated range. The example also rules out replacing the coefficient $5/6$ by any strictly larger fixed number. Attaining $1/6$ at the original speed does not imply failure of the real or integral six-term systems, and no common maximizing time is required.
++**7. Sharpness and limits.** For the primitive list $`V=[2,n]`$, $`t=1/(2n)`$ is safe since $`1/n\le vt\le1/2`$ for every $`v\in V`$. At any safe time the $`n+1`$ points $`0,t,\ldots,nt`$ have a pair at distance at most $`1/(n+1)`$. The only possible index difference is one. So $`\|t\|\le1/(n+1)`$, and every $`2\le b<\theta(n+1)`$ fails to reach $`\theta`$. This gives $`\theta n-O(1)`$ exceptions uniformly in the stated range. The example also rules out replacing the coefficient $`5/6`$ by any strictly larger fixed number. We draw no conclusion about rejection in either six-term system. Each speed may use its own time.
+--- a/delta_claims.jsonl
++++ b/delta_claims.jsonl
+@@ -1 +1 @@
+-{"id":"THM_MIDNIGHT_ACTUAL_CLEARANCE_TAIL","kind":"theorem","status":"PROVED_UNAUDITED","parent_wall":"OPEN_S9_SIX_TERM_DELETION","novelty":"unknown","hypotheses":"For sufficiently large n including the observer, V consists of n−1 distinct positive integer speeds and r of g[1,n−1] are absent, where g is a positive integer and r≤ρn for a suitable absolute ρ>0. Z is the closed safe set for the entire V at 1/n.","conclusion":"Z is nonempty. Uniformly for all 0<θ≤1/6 the number of v in V with max over Z of ‖vt‖ strictly below θ is at most θ n + O(1+min(r,n^(19/20))). This number is zero when r≥n^(19/20). The list [2,n] attains θ n + O(1). No rejection inference is made.","depends_on":["THM_MIDNIGHT_LOCAL_REJECTION","THM_MIDNIGHT_NEAR_TRIPLES"],"killed_by":[],"source":"External proposal only. Wave 9 clearance09 Steps 1–7 use local Steps 3–5 and strict triple Steps 1–9."}
++{"conclusion": "Z is nonempty. Uniformly for all 0<θ≤1/6 the number of v in V with max over Z of ‖vt‖ strictly below θ is at most θ n + O(1+min(r,n^(19/20))). This number is zero when r≥n^(19/20). The list [2,n] attains θ n + O(1). No rejection inference is made.", "depends_on": ["THM_MIDNIGHT_LOCAL_REJECTION", "THM_MIDNIGHT_NEAR_TRIPLES"], "hypotheses": "For all n above an ineffective threshold including the observer, V consists of n−1 distinct positive integer speeds and r of g[1,n−1] are absent, where g is a positive integer and r≤ρn for a suitable ineffective absolute ρ>0. Z is the closed safe set for the entire V at 1/n.", "id": "THM_MIDNIGHT_ACTUAL_CLEARANCE_TAIL", "killed_by": [], "kind": "theorem", "novelty": "unknown", "parent_wall": "OPEN_S9_SIX_TERM_DELETION", "source": "External proposal only. Wave 9 clearance09 Steps 1–7 use local Steps 3–5 and strict triple Steps 1–9.", "status": "PROVED_UNAUDITED"}
+--- a/delta_objects.yaml
++++ b/delta_objects.yaml
+@@ -0,0 +1,4 @@
++{
++  "objects": [],
++  "counterexamples": []
++}
+--- a/dependencies.jsonl
++++ b/dependencies.jsonl
+@@ -0,0 +1,2 @@
++{"id":"THM_MIDNIGHT_LOCAL_REJECTION","kind":"theorem","status":"PROVED_UNAUDITED","novelty":"unknown","parent_wall":"OPEN_S9_SIX_TERM_DELETION","hypotheses":"Fix 0<epsilon<1. For all sufficiently large n including the observer, let g be any positive integer and V a set of n-1 distinct positive integers with at most n^(1-epsilon) members outside {g,2g,...,(n-1)g}. Use the closed component equations of OBJ_S9_SIX_TERM_SYSTEM at cap six.","conclusion":"At least one deletion rejects, uniformly in g and all inserted speeds. If an index q with 1<=q<=99n/100 has gq absent, at least n^(1-o(1)) deletions reject. Otherwise deletion of g rejects. Each such rejection guarantees that every positive integer replacement can attain distance at least 1/6 with all retained distances at least 1/n. With η=n^(−epsilon/40), for one integer m in [1,n], apart from O(ηn) exceptions over the whole upper half [n/2,n), every index v there coprime to 2m has gv present and its deletion rejects. Every interval in that half of length L≥n sqrt(η) contains ≫ L/log log n rejecting grid indices. For each sufficiently large n one replacement can leave only O(L/log log n) such indices on every such interval, even counting all indices with the universal replacement property.","depends_on":[],"killed_by":[],"source":"native/replays/midnight_local/blueprint.md Steps 1–16. See sources.md in that replay for conventions and scope.","evidence_paths":["native/replays/midnight_local/blueprint.md","native/replays/midnight_local/verify.py","native/replays/midnight_local/results.txt","native/replays/midnight_local/sources.md","native/replays/midnight_local/manifest.json","native/replays/midnight_local/trial.py","native/replays/midnight_local/trial.txt","native/replays/midnight_local/profile_rows.py","native/replays/midnight_local/profile_results.txt"]}
++{"id":"THM_MIDNIGHT_NEAR_TRIPLES","kind":"theorem","status":"PROVED_UNAUDITED","parent_wall":"OPEN_S9_SIX_TERM_DELETION","novelty":"unknown","hypotheses":"n counts the observer. V a set of distinct positive integers, g a positive integer, r=|g[1,n−1] outside V|, ℓ=|V outside g[1,n−1]|. For each 0<β<1/10 and 0<κ<1 there are ineffective c,ρ,ξ>0 (with ρ shrinking as β→0) and ineffective n_0(β,κ). Assume n≥n_0, n^κ≤r≤ρn, ℓ≤(1+ξ)r. A consists of times strictly clearing V at radius 1/n.","conclusion":"A measurable S has |S|≥c(r/n)^2, |S outside A|≤β|S| and sup over nonzero frequencies of |widehat(1_S)| ≤ n^o(1) r^(3/4)/n (uniform in V,g for fixed β,κ). For fixed 12/13<κ<1 (e.g. taking β=1/20, constants ineffective depending on κ) the infimum of the triple convolution of 1_A is ≫_κ (r/n)^6. In particular for |V|=n−1 (so ℓ=r) and n≥max(n_0(κ),6) in that range, every deletion rejects in OBJ_S9_SIX_TERM_SYSTEM at cap h=min(6,n)=6. The strict triple-sum conclusion cannot extend uniformly to r→∞ with r=o(n^(1/3)), even with ℓ=r and g=1.","depends_on":[],"killed_by":[],"source":"native/replays/midnight_window/blueprint.md Steps 1–10. See sources.md in that replay for conventions and scope.","evidence_paths":["native/replays/midnight_window/blueprint.md","native/replays/midnight_window/verify.py","native/replays/midnight_window/results.txt","native/replays/midnight_window/sources.md","native/replays/midnight_window/manifest.json"]}
+--- a/reproduce.sh
++++ b/reproduce.sh
+@@ -1,12 +1,20 @@
+ #!/bin/sh
+ set -eu
+ cd "$(dirname "$0")"
+-sha256sum -c --quiet inputs.sha256
+-python3 -OB -S ../../base/native/check_verifier_ast.py --strict verify.py
++if [ -f ../../oracle.py ]; then
++    native=../..
++else
++    native=../native
++fi
++unset PYTHONPATH
++python3 -OB -S "$native/check_verifier_ast.py" --strict ./*.py
+ work=$(mktemp -d)
+ trap 'rm -f "$work/a" "$work/b"; rmdir "$work"' EXIT
+-python3 -OB -S verify.py > "$work/a"
+-python3 -OB -S verify.py > "$work/b"
+-cmp "$work/a" "$work/b"
+-cmp "$work/a" results.txt
+-echo 'Full-safe-set checks match twice'
++check_program() {
++    python3 -OB -S "$1" > "$work/a"
++    python3 -OB -S "$1" > "$work/b"
++    cmp "$work/a" "$work/b"
++    cmp "$work/a" "$2"
++    printf '%s matches both runs\n' "$2"
++}
++check_program verify.py results.txt
+--- a/sources.md
++++ b/sources.md
+@@ -1,11 +1,11 @@
+ # Full-safe-set lower tail · scope and checks
+
+-[Seven-step proposal](blueprint.md) · [proof inputs](inputs.sha256) · [verifier](verify.py) · [reference output](results.txt) · [paired receipt](replay.txt) · [replay script](reproduce.sh)
++[Seven-step proposal](blueprint.md) · [dependencies](dependencies.jsonl) · [verifier](verify.py) · [reference output](results.txt) · [replay script](reproduce.sh)
+
+-An independent chair deduction after reading the integer-order proposal. Use of every missing order together was prompted by [order Steps 7–8](../../w09/order/blueprint.md). The only mathematical inputs are the uniform lift and inverse-residue estimates in [local Steps 3–5](../stage09/extended/native/replays/midnight_local/blueprint.md) and [strict triples](../stage09/overlay/native/replays/midnight_window/blueprint.md). The weak bound in Step 5 holds with one low omission too, prior to the least common multiple argument. All sizes count the observer. The order and distances here concern the original speeds, even when the real and integer tests are inconclusive. No external referee or novelty determination yet.
++An independent chair deduction after reading the integer-order proposal. Use of every missing order together was prompted by the separate integer study, Steps 7–8. The only mathematical inputs are the uniform lift and inverse-residue estimates in [local Steps 3–5](../midnight_local/blueprint.md) and [strict triples](../midnight_window/blueprint.md). The weak bound in Step 5 holds with one low omission too, prior to the least common multiple argument. All sizes count the observer. The order and distances here concern the original speeds, even when the real and integer tests are inconclusive. Novelty remains unassessed.
+
+-Before writing this proof I intersected the closed safe intervals directly, including endpoints, and compared their measure to the frozen native oracle. The [first trial](trial-run.log) incorrectly compared the oracle's maximum-and-witness pair to a scalar. I corrected that in the test. The first passing data are [preserved](trials/first-passing.txt). A draft time $1/(n+1)$ for $[2,n]$ failed at speed $n$. The corrected time $1/(2n)$ is safe. Both assertions are tested. The spacing bound continues to use $1/(n+1)$.
++Before writing this proof I intersected the closed safe intervals directly, including endpoints, and compared their measure to the frozen native oracle. The [first trial](trial-run.log) incorrectly compared the oracle's maximum-and-witness pair to a scalar. I corrected that in the test. The first passing data are [preserved](trials/first-passing.txt). A draft time $`1/(n+1)`$ for $`[2,n]`$ failed at speed $`n`$. The corrected time $`1/(2n)`$ is safe. Both assertions are tested. The spacing bound continues to use $`1/(n+1)`$.
+
+-The final tests use eight sharp-family sizes and 1,260 parameter settings with 0, 1 or 2 changes. The collection includes duplicates from different parameters. All arithmetic is rational. For each list with sorted maxima, the positive excess over the proposed main term on the entire range up to $1/6$ is bounded using the right limits at every maximum below $1/6$. No positive excess occurred. The [broader finite diagnostic](trials/broader/results.txt) included missing indices. Its four divisibility exceptions are exactly the absent index 5 for $n=7$ and 7 for $n=8$ with dilations 1 and 3. None involve a retained mover. The final script reports both counts. These tests neither establish a finite threshold nor settle the asymptotic statement.
++The final tests use eight sharp-family sizes and 1,260 parameter settings with 0, 1 or 2 changes. The collection includes duplicates from different parameters. All arithmetic is rational. For each list with sorted maxima, the positive excess over the proposed main term on the entire range up to $`1/6`$ is bounded using the right limits at every maximum below $`1/6`$. No positive excess occurred. The [broader finite diagnostic](trials/broader/results.txt) included missing indices. Its four divisibility exceptions are exactly the absent index 5 for $`n=7`$ and 7 for $`n=8`$ with dilations 1 and 3. In this finite collection all four concern absent movers. In a separate check at n=12 with speeds 2 through 10, 12 and 22, speed 2 reaches at most 2/13 even though the used order 11 does not divide 2. The asymptotic divisibility test has no specified starting size. The final script reports both counts. These tests neither establish a finite threshold nor settle the asymptotic statement.
+
+-On the project machine run the script with one CPU allocation. It checks the input digests and strict syntax, then compares two optimized executions against each other and the saved data.
++On the project machine run the script with one CPU allocation. The repository checks the manifest. The script checks strict syntax and compares two optimized executions against each other and the saved data.
+--- a/verify.py
++++ b/verify.py
+@@ -3,7 +3,7 @@
+ from pathlib import Path
+ from fractions import Fraction as F
+ from itertools import combinations
+-sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'base'))
++sys.path.insert(0,str(next(d for d in Path(__file__).resolve().parents if (d/'native/oracle.py').is_file())))
+ from native.oracle import exact_p_N, dist_to_int, exact_L
+
+ def need(ok,*ctx):

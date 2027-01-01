@@ -1,0 +1,122 @@
+--- a/verify.py
++++ b/verify.py
+@@ -162,16 +162,21 @@
+         if any(loads[p,r] < threshold for p,r,_,_,_ in entries(key)):
+             continue
+         for p,r,c,a,b in entries(key):
+-            for q in divisors(gcd(c,b))-{1}:
+-                check(abs(r.denominator)%q == 0 and a%q, ('primitive gcd',key,q))
+-                double[p,r,q] += t
++            # p is unordered. Either member may share q with the opposite
++            # coefficient c. For q > 1 primitivity makes the cases disjoint.
++            for linked,other,num in ((b,a,r.denominator),(a,b,r.numerator)):
++                for q in divisors(gcd(c,linked))-{1}:
++                    check(num%q == 0 and gcd(other,q)==1, ('primitive gcd',key,q))
++                    double[p,r,q] += t
+     shared = Counter()
+     for (p,r,q),value in double.items():
+         check(q*value <= 1 and loads[p,r] >= threshold, ('common-factor charge',p,r,q))
+         shared[q] += value
+     for q,value in shared.items():
+-        # Counting each retained row in at most three pair orientations.
+-        charged = sum(t for (p,r),t in loads.items() if r.denominator%q == 0)
++        # Each coefficient divisible by q accounts for at most two
++        # incident pairs whose reduced ratio has q in either entry.
++        charged = sum(t for (p,r),t in loads.items()
++                      if r.denominator%q == 0 or r.numerator%q == 0)
+         opposed = sum(t for (p,r,d),t in mods.items() if d == q)
+         check(q*value*threshold <= charged <= 2*opposed and
+               q*q*value*threshold <= limit*n*n, ('double price',q,value))
+@@ -207,7 +212,7 @@
+     ctr = prices(rows,n)
+     if not compact:
+         e = sum(i*i for i in Counter(v+w for v in W for w in W).values())
+-        print('race',name,'n',n,'V',V,'W',W,'primes',primes,'E/n^3',F(e,n**3))
++        print('race',name,'n',n,'V',V,'W',W,'moduli',primes,'E/n^3',F(e,n**3))
+         print('  r3',r**3,'K4',scored[4],'K5',scored[5],'K12',scored[12],'K5 excess',scored[5]-r**3)
+         print('  XOR on/off, nonflat XOR with no zero word on/off, shared gcd on/off',*diag)
+         print('  all/selected rows, congruences, double charges, max shared q, max ratios',*ctr)
+@@ -215,6 +220,11 @@
+
+
+ def races():
++    # The two smallest speeds have the only shared factor in the row.
++    sample = (3,4,14)
++    _, rows, _ = main_sweep(sample,sample,5)
++    check(rows == {(3,sample,(2,2,-1)): F(26,525)}, 'first-pair sample')
++    check(prices(rows,5)[3:5] == (2,2), 'both orientations of shared q')
+     for name,(V,n) in CANONICAL_SETS.items():
+         if n>=5 and n<2*len(V)<=2*n:
+             race(name,V,V,n,(2,3),True)
+--- a/results.txt
++++ b/results.txt
+@@ -20,43 +20,43 @@
+ projected row checks 415 groups [('large', 2), ('moderate', 6), ('small', 5)]
+ p-power determinant checks 3182 alpha=2/3 disjoint supports [[3, 7], [4, 8]] insufficient product at p=7 (1, 2) (4, 1)
+ canonical controls 10
+-race repeated-rays n 13 V (71, 80, 133, 142, 160, 213, 240, 266, 284, 320, 399, 532) W (71, 80, 133, 142, 160, 213, 240, 266, 284, 320, 399, 532) primes (5, 7) E/n^3 392/2197
++race repeated-rays n 13 V (71, 80, 133, 142, 160, 213, 240, 266, 284, 320, 399, 532) W (71, 80, 133, 142, 160, 213, 240, 266, 284, 320, 399, 532) moduli (5, 7) E/n^3 392/2197
+   r3 941192/274625 K4 911061/3507400 K5 911061/3507400 K12 911061/3507400 K5 excess -9387497519/2963753000
+   XOR on/off, nonflat XOR with no zero word on/off, shared gcd on/off 911061/3507400 0 4700457/24551800 0 407751/12275900 0
+-  all/selected rows, congruences, double charges, max shared q, max ratios 54 22 125 6 8 7
+-race repeated-rays n 23 V (71, 80, 133, 142, 160, 213, 240, 266, 284, 320, 399, 532) W (71, 80, 133, 142, 160, 213, 240, 266, 284, 320, 399, 532) primes (5, 7) E/n^3 392/12167
++  all/selected rows, congruences, double charges, max shared q, max ratios 54 22 125 15 10 7
++race repeated-rays n 23 V (71, 80, 133, 142, 160, 213, 240, 266, 284, 320, 399, 532) W (71, 80, 133, 142, 160, 213, 240, 266, 284, 320, 399, 532) moduli (5, 7) E/n^3 392/12167
+   r3 1643032/1520875 K4 4029541/43437800 K5 4029541/43437800 K12 4029541/43437800 K5 excess -113463073463/114892981000
+   XOR on/off, nonflat XOR with no zero word on/off, shared gcd on/off 4029541/43437800 0 352991/5429725 0 916/285775 0
+-  all/selected rows, congruences, double charges, max shared q, max ratios 20 19 94 4 8 3
+-race shifted-for-tail n 13 V (71, 80, 106, 115, 133, 141, 150, 168, 176, 185, 203, 238) W (71, 80, 106, 115, 133, 141, 150, 168, 176, 185, 203, 238) primes (5, 7) E/n^3 660/2197
++  all/selected rows, congruences, double charges, max shared q, max ratios 20 19 94 11 8 3
++race shifted-for-tail n 13 V (71, 80, 106, 115, 133, 141, 150, 168, 176, 185, 203, 238) W (71, 80, 106, 115, 133, 141, 150, 168, 176, 185, 203, 238) moduli (5, 7) E/n^3 660/2197
+   r3 941192/274625 K4 125685629736720156199/124611159644208337100 K5 6474937869776781947/5417876506269927700 K12 16964046268907284/6977108602699235 K5 excess -10218714499082329383457/4578105647798088906500
+   XOR on/off, nonflat XOR with no zero word on/off, shared gcd on/off 8996781488133043823/17801594234886905300 25129076865586226277/62305579822104168550 26593880135550565181/62305579822104168550 21899063253349173757/62305579822104168550 75225587012635276367/124611159644208337100 1550062439134062299/3279241043268640450
+-  all/selected rows, congruences, double charges, max shared q, max ratios 285 22 102 9 2 21
+-race exterior n 13 V (71, 80, 106, 115, 133, 141, 150, 168, 176, 185, 203, 238) W (71, 80, 106, 115, 133, 141, 150) primes (5, 7) E/n^3 139/2197
++  all/selected rows, congruences, double charges, max shared q, max ratios 285 22 102 12 2 21
++race exterior n 13 V (71, 80, 106, 115, 133, 141, 150, 168, 176, 185, 203, 238) W (71, 80, 106, 115, 133, 141, 150) moduli (5, 7) E/n^3 139/2197
+   r3 314432/274625 K4 16196703922181171/55500742548528550 K5 42039302238057981/122101633606762810 K12 9561514169867/13996130460130 K5 excess -413040268940230320643/515879401988572872250
+   XOR on/off, nonflat XOR with no zero word on/off, shared gcd on/off 17595575647967/118428796201100 54979017/711538828 2440889611117/19994472085900 19163069/323426740 424787981989915121/2553034157232313300 73106085973426313/510606831446462660
+-  all/selected rows, congruences, double charges, max shared q, max ratios 50 9 52 7 8 12
+-race recomputed n 13 V (71, 80, 106, 115, 133, 141, 150) W (71, 80, 106, 115, 133, 141, 150) primes (5, 7) E/n^3 139/2197
++  all/selected rows, congruences, double charges, max shared q, max ratios 50 9 52 12 8 12
++race recomputed n 13 V (71, 80, 106, 115, 133, 141, 150) W (71, 80, 106, 115, 133, 141, 150) moduli (5, 7) E/n^3 139/2197
+   r3 314432/274625 K4 2549811392346/6998065230065 K5 6485503856547/13996130460130 K12 9561514169867/13996130460130 K5 excess -40303843019005789/59133651194049250
+   XOR on/off, nonflat XOR with no zero word on/off, shared gcd on/off 6113450636464/34990326150325 45426/888535 4774413541561/34990326150325 518393/11550955 16137215183363/69980652300650 912122/11550955
+-  all/selected rows, congruences, double charges, max shared q, max ratios 54 8 42 4 2 12
+-race dense-control n 13 V (401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412) W (401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412) primes (2, 3, 5) E/n^3 1156/2197
++  all/selected rows, congruences, double charges, max shared q, max ratios 54 8 42 6 2 12
++race dense-control n 13 V (401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412) W (401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412) moduli (2, 3, 5) E/n^3 1156/2197
+   r3 941192/274625 K4 12141113097574941265673576708/15714611431368411614431935465 K5 6262990418999741773768538/6470549344752106597744761 K12 46386315066727161204729628198/10168277985003089868161840595 K5 excess -336158118082163125255646334374/136690354907888251877358076125
+   XOR on/off, nonflat XOR with no zero word on/off, shared gcd on/off 28368855333662302008939914978/172860725745052527758751290115 1256171055138412224060175508/2743821043572262345377004605 61281695019245/8893392803882613 0 77617599533005505351571351/1280449820333722427842602149 0
+   all/selected rows, congruences, double charges, max shared q, max ratios 274 32 134 0 0 57
+-race per-index-residues n 13 V (19, 20, 33, 41, 48, 55, 59, 85, 102, 114, 125, 128) W (19, 20, 33, 41, 48, 55, 59, 85, 102, 114, 125, 128) primes (3, 5) E/n^3 348/2197
++race per-index-residues n 13 V (19, 20, 33, 41, 48, 55, 59, 85, 102, 114, 125, 128) W (19, 20, 33, 41, 48, 55, 59, 85, 102, 114, 125, 128) moduli (3, 5) E/n^3 348/2197
+   r3 941192/274625 K4 388461708935653/370500629356000 K5 502008081031467/370500629356000 K12 100588915637487/74100125871200 K5 excess -129752774825578909/62614606361164000
+   XOR on/off, nonflat XOR with no zero word on/off, shared gcd on/off 11540893732751/21794154668000 0 2482605396509/6279671684000 0 3269623252963/7410012587120 744636/435121375
+-  all/selected rows, congruences, double charges, max shared q, max ratios 152 19 92 3 3 11
+-race unequal-powers n 17 V (4, 8, 9, 15, 20, 25, 27, 32, 45, 50, 60, 72, 75) W (4, 8, 9, 15, 20, 25, 27, 32, 45, 50, 60, 72, 75) primes (4, 9, 25) E/n^3 29/289
++  all/selected rows, congruences, double charges, max shared q, max ratios 152 19 92 12 4 11
++race unequal-powers n 17 V (4, 8, 9, 15, 20, 25, 27, 32, 45, 50, 60, 72, 75) W (4, 8, 9, 15, 20, 25, 27, 32, 45, 50, 60, 72, 75) moduli (4, 9, 25) E/n^3 29/289
+   r3 1404928/614125 K4 23015/270504 K5 23015/270504 K12 23015/270504 K5 excess -1266105733/574821000
+   XOR on/off, nonflat XOR with no zero word on/off, shared gcd on/off 414881/6762600 0 262817/6762600 0 204473/6762600 0
+-  all/selected rows, congruences, double charges, max shared q, max ratios 7 7 38 5 4 2
+-race silent n 10 V (1, 2, 3, 4, 5, 6, 7, 140, 280) W (1, 2, 3, 4, 5, 6, 7, 140, 280) primes (2, 3) E/n^3 293/1000
++  all/selected rows, congruences, double charges, max shared q, max ratios 7 7 38 8 4 2
++race silent n 10 V (1, 2, 3, 4, 5, 6, 7, 140, 280) W (1, 2, 3, 4, 5, 6, 7, 140, 280) moduli (2, 3) E/n^3 293/1000
+   r3 50653/15625 K4 0 K5 0 K12 0 K5 excess -50653/15625
+   XOR on/off, nonflat XOR with no zero word on/off, shared gcd on/off 0 0 0 0 0 0
+   all/selected rows, congruences, double charges, max shared q, max ratios 0 0 0 0 0 0
+-race small-rays n 19 V (4, 5, 7, 8, 10, 12, 14, 15, 16, 20, 21, 28) W (4, 5, 7, 8, 10, 12, 14, 15, 16, 20, 21, 28) primes (5, 7) E/n^3 656/6859
++race small-rays n 19 V (4, 5, 7, 8, 10, 12, 14, 15, 16, 20, 21, 28) W (4, 5, 7, 8, 10, 12, 14, 15, 16, 20, 21, 28) moduli (5, 7) E/n^3 656/6859
+   r3 10648/6859 K4 3/380 K5 3/380 K12 3/380 K5 excess -211877/137180
+   XOR on/off, nonflat XOR with no zero word on/off, shared gcd on/off 3/380 0 3/380 0 0 0
+   all/selected rows, congruences, double charges, max shared q, max ratios 1 1 3 0 0 1
+--- a/families.md
++++ b/families.md
+@@ -1,6 +1,6 @@
+ # Repeating the cutoff-five experiment on many labels per word
+
+-These tests distinguish the artificial law of F5–F7 from simultaneous winners on a single circle. The cutoff and the shortening agree. The common-factor estimate of [Step 6](blueprint.md) addresses an actual obstruction even though the designated integer rows below are sparse. All claims here are prospective.
++These tests distinguish the artificial law of F2 from simultaneous winners on a single circle. The cutoff and the shortening agree. The common-factor estimate of [Step 6](blueprint.md) addresses an actual obstruction even though the designated integer rows below are sparse. All claims here are prospective.
+
+ **F1. Labels.** Let $r\to\infty$, $j=2r+1$, $M=2^r$, $N=M2^j$, $\epsilon=1/100000$. Use all nonzero $x\in\mathbb F_2^j$ whose first three bits are $000,100,010,001$, plus $1+\lceil\epsilon 2^j\rceil$ other distinct vectors (lexicographic order will do). Each selected $x$ receives $M$ labels. This gives $m/N\to1/2+\epsilon$. The $s=2^j-1$ columns are the nonzero linear functionals on the first $j$ bits only, with equal weights. On distinct vectors the four joint counts are $2^{j-2}-1$ for 00 and $2^{j-2}$ otherwise. Same-word pairs cost $O(MN)=o(N^2)$ in number. The whole panel is thus balanced in the pair sense of Step 13.

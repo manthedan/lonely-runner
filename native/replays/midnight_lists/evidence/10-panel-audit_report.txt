@@ -1,0 +1,95 @@
+# w10 panel · second referee report on the staged valuation-panel theorem
+
+Referee: Claude Fable 5.2 (Anthropic), review sub-agent, offline. Started 04:12:58 UTC and filed before 04:42:55 UTC on 1 January 2027. Frozen base `b61f4777bf0c89eb70daacf93a7212f21e38d2ba`.
+
+Reviewed text (T = `D/chair/stage09/side/native/replays/midnight_lists`): [blueprint.md](../../chair/stage09/side/native/replays/midnight_lists/blueprint.md) Steps 13–19, [projection.md](../../chair/stage09/side/native/replays/midnight_lists/projection.md) P1–P9, [families.md](../../chair/stage09/side/native/replays/midnight_lists/families.md) F1–F7, the two proposed cards and two objects, `inputs.jsonl`, `verify.py`, `results.txt`. Hashes of everything inspected are in [inputs.sha256](inputs.sha256). All ten file hashes in T's `manifest.json` match the files.
+
+Prior exposure: none to this sprint before this task. This is a referee review, not a blind reconstruction. As the assignment directs, I read the first referee's [w09/panel report](../../w09/panel/audit_report.md) and its diff before forming verdicts, so my verdicts are not independent of its framing. My exact controls were written without reading the bodies of either existing verifier. Step 20 is excluded and absent from the staged text. Steps 1–12 (`THM_MIDNIGHT_ELECTED_ROW_LISTS`) are treated as a named input and were not audited.
+
+## 1. Verdict
+
+1. **Steps 13–19: accepted, conditional on the first row theorem.** Every inference checks. No new mathematical step is needed.
+2. **P1–P9: accepted.** P1–P4, P6–P9 are elementary and check. P5 is a correct application of `INPUT_KMY_VARIANCE` as carded. I could not check that external theorem offline.
+3. **F1–F5 and F7: accepted. F6: not independently verified**, because its targets are hypotheses stated in w07 notes outside the package. No card depends on F6.
+4. **Cards: acceptable as staged.** Dependencies are complete and correctly typed. Both w09/panel amendments are applied and suffice for what they were meant to fix.
+5. **Three editorial corrections** are proposed in [postfix.diff](postfix.diff). None changes a theorem. One of them (P3) fixes a sentence that is false when read literally.
+6. **Status: stays external and `PROVED_UNAUDITED`.** The panel card cannot be promoted before the first row theorem clears its own audits. This report is a second non-author review of the panel part only.
+
+## 2. Unresolved points, diagnosed first
+
+1. **Conditionality.** Steps 15, 16, 18, 19 use Steps 2–3. Step 16 also uses (4) from Steps 10–12. Step 17 uses Steps 2, 4 and (4). If the first theorem fails or is narrowed, what survives unconditionally is P1–P2 (energy `E₊(W)=o(N³)` for any 0<α<1), the bounded-list statements of Steps 15, 18, 19 as pure arithmetic, and the one-column factorisation (6).
+2. **External input.** P5 needs the carded remark that the variance bound holds for every Ψ(Q)≥0. Without it the panel theorem still holds in two regimes that need no external input: when min pᵢ/N→∞ (P3–P4 and P7 only, which covers F4), and the r³ bound under the stronger constant of Step 19 (no P3–P9 at all).
+3. **P3 wording.** "Summing over all labels at divisible numerators" is not bounded by 2/p if taken literally, and for a label prime to p the condition is not even lift-invariant. My first control failed exactly there (block 1..36, p=3, kept in [failed_first_run.txt](failed_first_run.txt)). The proof only ever charges labels divisible by p, for which the count per period is exactly v/p, so the bound 2/p is right. Fixed by one sentence in the diff.
+4. **Cross-reference changed by staging.** The w08 source linked "F5–F7" to the w07 physical note. With the link stripped, the first line of `families.md` now points at this file's own F5–F7, which is wrong: the artificial law is F2. Fixed in the diff.
+5. **F6 cannot be checked from the package.** It argues against "w07 upper Step 7" and "w07 physical Steps 2–3", whose statements are not included. Marked as context in the diff.
+6. **Step 17 is uncarded.** The first card's source cites it and the second card's source range covers it, but neither conclusion states it. Harmless.
+7. **No finite onset.** P8 argues by subsequence extraction, so every o(1) is ineffective. Nothing here gives a numerical threshold.
+
+## 3. Steps 13–19
+
+| Step | Verdict | Check |
+|---|---|---|
+| 13 | Pass | (5) is `S ≥ C log N` with fixed `C>2/(1−α)²`, equivalent to the card's liminf form. At balance with equal weights and e=1 it reads `s log p*/log N > 8`. The o(N) outside labels cost `O_K(o(N)/N)` in any gated triple count and stay in D and in the election, so nothing about owners changes. "No intermediate cases" is necessary: see control C6. |
+| 14 | Pass (statement) | Low-singleton conclusion uses only Steps 2–4, 15, P1–P2. Full conclusion uses P3–P9. `h ≤ r` since elected length is at most the label's length. |
+| 15 | Pass | `w(110) ≥ α(1−α)−η₀−o(1)` from the `(u,w)` marginal. Two rows with different first-pair ratio: eliminate the third terms mod `p^{m+e}`, cancel `u` of valuation ≤m, get `p^e ∣ Δ≠0`, `|Δ|≤2A²N²`, so by (5) the overlap weighs ≤ `2/C + log(2A²)/(C log N)`. Cauchy on the 11-set gives `L ≤ (1−2/C)/(d²/b−2/C−o(1))`. Covers every primitive relation, not only the realised row, which is what Step 3 asks for. Lists are reversal-symmetric because the family is. |
+| 16 | Pass | Low-singleton family has size o(N³) by P1 (typical singleton mass is `3α(1−α)²`), so (1) kills it. On near-product triples pattern 100 has mass `>1/C` exactly because `α≥1/2`, so `∏p^e ∣ a_u` forces `|a_u| ≥ N^{1+ε}`, likewise the other two. No row has `F≤AN`, and (4) summed over ≤N³ triples gives `O(A^{-1/2})`. Order: tolerance, A, N→∞, then A→∞. |
+| 17 | Pass (conditional) | Pair load ≤1, so at most 1/δ heavy ratios. They form admissible lists and Step 2 removes triples heavy at all three pairs. The `cN²` count follows from loads ≤1. Ties among heaviest ratios must be broken consistently under reversal. |
+| 18 | Pass | Without (5): `S ≥ log min pᵢ → ∞`, overlap ≤ `2ρ + (log 2)/S`, bounded lists iff `2ρ<(1−α)²`. Step 2 applies because a winning row of height ≤exp(ρS) is one of the listed relations. The amended bound on η₀ is what the last sentence needs. |
+| 19 | Pass | On a shared witness column either `u` or `v` has valuation ≤m and cancels. `Y·1_W=(x_u+x_v)(1−x_w)` on all eight patterns, so `E(YM)=L(2α(1−α)+o(1))`, `EY²=2α+2α²`, and the list is bounded iff `C>(1+α)/(α(1−α)²)`. Gives r³+o(1) only, as stated. |
+
+## 4. Projection P1–P9
+
+1. **P1 pass.** The moment identity is exact for independent labels. `|W|≫N` is needed so that o(N²) bad pairs are negligible, and is arranged first.
+2. **P2 pass.** Constants check (`ρ ≤ ε³/6400`). Walk count and `|S−S|=O(N)` are standard. Differing bits force a step nonzero mod `q=p^{m+e}`, each of order ≥p. The cosine product bound contradicts the variance `2^{-l}α(1−α)`. Needs neither (5) nor α≥1/2.
+3. **P3 pass after the wording fix.** See section 6 for the elections.
+4. **P4 pass.** `k=dn−ur` is a bijection with `gcd(u,k)=gcd(u,n)` (control C3), and the layer mask depends on `n` only through that gcd.
+5. **P5 pass as an application.** Means sum to ≤2d. With `ψ(q)=qR≤1/2` and zero elsewhere, variance ≤ `Ψ+O(Ψ^{3/2})` gives `O(d^{-1/2}+d^{-1/4})` after dividing by d, summable over powers of p.
+6. **P6 pass.** Ranges `d>N/2`, `u/q<2L`, at most 2LN orders. Local factors `1+3/p`, `2(1+1/p)`, `2` are exact (C4, 5184 pairs). Grid covariance bound holds exactly (C4, 3600 cases, worst ratio 5/7).
+7. **P7 pass.** `B_q(k) ≤ 1/k + 2^{ω(q)}/φ(q)` and period removal hold exactly (C5, 2340 cases, largest `k·B²` is 9/8). Row cost and the `L^{-1/4}` total follow.
+8. **P8 pass.** Factorisation passes to the limit law by uniform integrability (`E D² ≤ 10`). Failure to separate costs `(1−η₀)^l + 3(1−2α(1−α)+o(1))^l`.
+9. **P9 pass.** `K+1` singleton-string cells have positive product mean, so the limit law has `Z>K` with positive probability and a larger fixed gate scores strictly more while still bounded by h³. `r_N ≥ 1` at the majority calibration settles the case h→0.
+
+## 5. Examples F1–F7
+
+1. **F1 pass.** Pair counts `(2^{j−2}−1, 2^{j−2}, 2^{j−2}, 2^{j−2})` (C8). `m/N → 1/2+ε`.
+2. **F2 pass, and it does not transfer.** 15/16, 2373/128, `p₃=(2/21)p₂`, the bound 17456565/16777216 and excess >3/100 all reproduce (C1). The law has no circle time and no election. The text says so.
+3. **F3 pass.** Smooth multipliers exist because `Σ_{M<p≤2H}1/p → 0`. Same-ray loss is `O((log H)/r² + H^{-1/2})`.
+4. **F4 pass.** Residue table is consistent with `U_z=(U_x+U_y)/3` (C8). Speed ratio <6 keeps every width positive, since otherwise `Σmin(vx,1) ≥ m/6` exceeds `(2m−N)/5`. Strict deficit needs P3–P4, P7 only, because `pᵢ>2^{4j}≫N`. It remains conditional on the first row theorem.
+5. **F5 pass.** Row `(ld, kd, −3kl)`, height ≤12H²=o(N), first ratio `l/k`. Designated triples are negligible through their pair supports alone.
+6. **F6 not verified.** See 2.5.
+7. **F7 pass.** The stated limits are accurate.
+
+## 6. Elections in each transfer
+
+1. Step 13 outside labels: scored set shrinks, V, D and owners unchanged. Correct.
+2. Steps 15–16 into Step 3: the family is any deterministic set of triples in W, election in V, whole gate. Correct.
+3. Step 16 into (4): election and gate are dropped for an upper bound only. Correct.
+4. P3 test side: global to internal election on multiples of Q. A changed hit is an internal winner beaten by a non-multiple, which forces p∣n. Never the reverse. Checked on six integer lists (C2), zero exceptions.
+5. P3 count side: global to per-layer elections of V, including silent speeds. Loss ≤ budget ≤ 2/p in all twelve exact cases (C2), with full and unequal widths, including a list where a higher layer beats the lowest.
+6. P4–P7 use the layer-internal mask throughout, matching item 5.
+7. P8–P9 cells are subsets of W under the original election. The gate is only ever relaxed upward.
+8. F2 to F4–F5: no transfer is claimed. Correct.
+
+## 7. Cards and the w09/panel amendments
+
+1. `THM_MIDNIGHT_VALUATION_PANEL` depends on `THM_MIDNIGHT_ELECTED_ROW_LISTS` and `INPUT_KMY_VARIANCE`. That is complete. Neither new card is in the frozen graph. All eight input cards are byte-identical to the frozen graph ([card_check.txt](card_check.txt)).
+2. Amendment 1 (strictness sentence scoped to the size hypothesis) is applied and sufficient.
+3. Amendment 2 (`η₀(ρ)<α(1−α)²/2` in Step 18) is applied and sufficient.
+4. The first two card conclusions hold for all 0<α<1. The card states them for α≥1/2 only, which is narrower than proved and safe.
+5. `OBJ_MIDNIGHT_VALUATION_PANEL` matches Step 13 and states S.
+
+## 8. Exact tests
+
+1. Inherited `verify.py`: strict AST passes. Two runs under `cpu-run -t 1` are byte-identical to the staged `results.txt`. I read its imports and checked it has no file or process side effects, but did not audit its 26 KB line by line. The staged `reproduce.sh` cannot find the oracle in the staging location, so I ran a copy beside a link to the frozen `native`.
+2. My [verify.py](verify.py): `int` and `Fraction` only, strict AST passes, two `python3 -OB -S` runs byte-identical ([results.txt](results.txt), [second.txt](second.txt)). Rerun with `sh reproduce.sh`.
+3. Preserved failures: my own first budget control (my error, which exposed 2.3, kept in `failed_first_run.txt`); the literal all-label sum for block 1..36 at p=3 exceeds 2/3 (kept as an expected failure in C2); intermediate valuations read as bit one break `p^e∣Δ` in 13083 of 32824 cases; α=2/5 gives singleton mass below 1/C at the Step 13 threshold.
+4. Apply [postfix.diff](postfix.diff) inside T with `patch -p1`. It touches `projection.md` (one sentence of P3) and `families.md` (first line and the head of F6). Applying it changes two hashes in T's `manifest.json`, which the chair would have to regenerate.
+
+## 9. Not checked
+
+1. Steps 1–12, by assignment.
+2. The published proof of the variance theorem and its remark.
+3. F6 against the w07 statements.
+4. `decisions/10-cards.jsonl` was hashed but not read in full. I used T's `inputs.jsonl` and the frozen graph directly.
+5. The inherited verifier's internals.
+6. My controls are finite (speeds ≤400). They test mechanisms and cannot prove an asymptotic statement.

@@ -1,6 +1,6 @@
 # State of the Lonely Runner project
 
-*Draft, 31 December 2026, through Wave 82D and selected results from External Sprints 1–10 and both replication sprints. There are 1608 claim cards in `native/claims.jsonl`, 1102 objects/counterexamples in `native/objects.yaml` and 362 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
+*Draft, 1 January 2027, through Wave 82D and selected results from External Sprints 1–10, both replication sprints and the overnight sprint. There are 1615 claim cards in `native/claims.jsonl`, 1106 objects/counterexamples in `native/objects.yaml` and 367 replay folders in `native/replays/`. The Lean audit of Section 9 used `manthedan/lonely-runner` @ `40c60fd2` and `lonely-runner-formal` @ `d4190ee`.*
 
 This page says what is true now. [HISTORY.md](HISTORY.md) records what each wave and sprint added.
 
@@ -22,7 +22,7 @@ LRC says $`L(V)\ge1/(k+1)`$, with equality at $`V=\{1,\dots,k\}`$. The trivial b
 |---|---|---:|
 | `LEAN_VERIFIED` | Lean 4 proof, no `sorry`, three standard axioms. Build evidence differs, see Section 8. | 10 |
 | `DOUBLE_AUDITED` | Promoted after a second AI review (definition below). **Not** human review. | 319 |
-| `AUDITED` | AI cross-audit, not promoted further. | 999 |
+| `AUDITED` | AI cross-audit, not promoted further. | 1006 |
 | `LITERATURE` | Published peer-reviewed external theorem (`INPUT_FIVE_SPEEDS`, `INPUT_KMY_VARIANCE`, `INPUT_SIEGEL_WALFISZ`, `INPUT_SZEMEREDI`). Proof not checked here. | 4 |
 | `PROVED_UNAUDITED` | Written proof awaiting audit clearance. | 15 |
 | `DRAFT_MAIN_REPO` | Older prose draft, never audited in this system. | 18 |
@@ -35,7 +35,7 @@ The other cards are 131 open questions, 12 superseded questions (answered, kept 
 - The tier is not a count of reviewers. Many Wave 61–64 results accepted by two cross-provider reviewers are recorded as `AUDITED` (for example `THM_W60C_EFFECTIVE_MARGIN` and `THM_W64A_UNRESTRICTED`).
 - On older cards the record is often not on the card: 241 of the 319 `source` fields do not mention an audit. Those histories were not re-verified for this document.
 
-**A tier is local.** Following `depends_on` transitively over all 1608 cards, **16 of 319** `DOUBLE_AUDITED` and **23 of 999** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=1293`, `conditional=73`, `conditional_audited=39`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
+**A tier is local.** Following `depends_on` transitively over all 1615 cards, **16 of 319** `DOUBLE_AUDITED` and **23 of 1006** `AUDITED` cards rest on a `PROVED_UNAUDITED` or `DRAFT_*` ancestor. Overall: `unconditional=1300`, `conditional=73`, `conditional_audited=39`, `invalid=0`. An empty `depends_on` counts as unconditional only because nothing is listed, and validation cannot find a dependency that the card text never mentions.
 
 **Calibration is limited.** The Wave 52 blind benchmark reports 6/6 planted errors found and 0/6 false alarms on 12 manuscripts (OpenAI and Anthropic language models). The missed-error rate on new proofs is unknown.
 
@@ -116,6 +116,10 @@ For $`V_N\subset[1,CN]`$ with $`\vert V_N\vert\le N+o(N)`$ and $`p_N\to0`$, the 
 - **With constant rates, below height 3.** Fix $`C<3`$. If the share of omitted labels among the evens and among the odds converges on all of $`(0,1)`$, and the share of selected labels likewise on $`(1,2)`$, then $`p_N\to0`$ puts $`V_N`$ within $`o(N)`$ of $`\{1,\dots,N\}`$ or its double (`THM_S5_HOMOGENEOUS_GRIDS`, `AUDITED`). At height $`3N-3`$ the triple of the progression shows that 3 is the limit.
 - **At any height, with one more hypothesis.** If $`\vert V_N\vert\le N+o(N)`$ and $`p_N\to0`$, then $`V_N`$ contains almost all of a progression $`D\{1,\dots,N-1\}`$ as soon as it contains almost all of the first half of some progression (`THM_S9_HALF_RECOVERY`). The same holds for $`\vert V_N\vert\le N`$ if the overlap of the arcs at a quarter of the radius also tends to zero (`THM_S10_TWO_RADIUS`). Results O and P follow from these. Nothing yet forces either hypothesis on an arbitrary sequence with $`p_N\to0`$.
 - **All $`C`$.** `OPEN_CASE1_ALL_CN` is open. `THM_SMALL_DOUBLING_REDUCTION` shows bounded-height stability is equivalent to stability for small-doubling sets of any height.
+
+**Six-term equations near a progression.** Count the stationary observer in n. For all sufficiently large n, take n−1 distinct positive integer speeds obtained by replacing at most a sufficiently small fixed fraction of g, 2g, …, (n−1)g, with g any positive integer. The new speeds have no height limit. Ordinary clearance here was known (`THM_NEAR_DILATES`). The [two arguments](native/blueprints/midnight_near.md) (`THM_MIDNIGHT_NEAR_TRIPLES` and `THM_MIDNIGHT_LOCAL_REJECTION`) give a stronger guarantee. Every block of $`L\ge n^{1-1/1600}`$ successive retained upper-half indices contains at least a constant times $`L/\log\log n`$ deletions that make the real six-term equations inconsistent. This lower bound has sharp order in the worst case. For each such deletion, every positive integer replacement can attain distance at least 1/6 while all remaining movers clear 1/n. The time may depend on the replacement. The constants and starting size are ineffective. The unrestricted question remains open.
+
+**Attainable distances in the same regime.** On the unchanged list [at least $`(5/6-o(1))n`$ different movers](native/blueprints/midnight_clearance.md) can each reach distance at least 1/6 at a time when all movers clear 1/n. These times may differ. The leading proportion is sharp even with one replacement.
 
 **After actual changes to a progression.** [The two replacement theorems](native/blueprints/replication.md) (`THM_REPLICATION_TERMINAL` and `THM_REPLICATION_EVEN`) give the sharp leading strict length for $`m\to\infty`$, $`m=o(N)`$ omissions at the last $`m`$ indices or at indices $`N-2i`$ for even $`N`$. The inserted speeds may have arbitrary height and must lie outside the entire original progression. For free locations and $`\log^* N=o(m)`$, [the free-location theorem](native/blueprints/replication_limit.md) (`THM_FRONTIER_REPLICATION_LIMIT`) identifies the optimal leading coefficient $`\Gamma_2`$, strictly below that for the last $`m`$ positions. Doubling suffices to leading order. Two near minimizers at common $`N,m,Q`$ differ by $`o(m)`$ omissions and insertions. At $`N=13`$ a mixed pair beats every pair of doubles. The [exact search](native/blueprints/frontier_paired_search.md) solves the paired problem for $`N>4m`$ and the unrestricted problem at every sufficiently large N for fixed m. The bit cost at fixed m is polynomial in the number of digits of N.
 

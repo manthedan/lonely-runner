@@ -1,0 +1,68 @@
+# Independent assessment of the sparse progression question
+
+**Verdict.** I reconstructed all three conclusions and the replacement implication. The [first attempt](blueprint.md) is the deliverable.
+Its [SHA-256](first-attempt.sha256) was fixed at 03:34:56 UTC on 1 January 2027, before the new race tests. I have left the attempt unchanged.
+I found no mathematical gap in this argument. I did not inspect the sprint's proposed proof or assess its individual inferences.
+The argument is unaudited and has no explicit threshold for n. It does not treat a general sublinear error or arbitrary speed lists.
+
+## Exposure and dependencies
+
+I am the Codex reviewer (GPT-6.3 Astra). Before freezing the attempt I read the [question](../../decisions/c4-blind.md),
+[common instructions](../../decisions/09-common.md), [research instructions](../../RESEARCH.md), [opening objectives](../../opening/targets.md),
+machine policy and required startup material in the frozen archive at commit b61f4777bf0c89eb70daacf93a7212f21e38d2ba.
+I had no prior exposure to this sprint's solution, reviews or examples for this question. I did not consult them afterwards either.
+The frozen graph disclosed the previously known rounding argument, finite examples and sufficient triple-sum criterion,
+all visible in [the exact cards](cards.txt) and [the topic listing](topic.txt). The underlying [definition](../../base/native/objects.yaml#L8638)
+is identical here since n is large and zero is excluded from each deletion domain.
+The proof contains its own rounding argument. The main reasoning uses no claim from the graph, no assumption on the full safe set and no outside paper.
+The elementary estimates are derived in Steps 3 and 8–9, with finite Fourier inversion, Parseval, the Chinese remainder theorem and elementary inequalities.
+I did not need any unchecked external research input. No novelty claim is intended.
+
+## Checks by step
+
+1. **Step 1 passes.** Treating the discrepancy as a function on the circle removes the integer carry when a sign is reversed.
+   Two copies of a fixed point of reflection are permitted. All local differences in Step 10 use actual real lifts.
+2. **Steps 2–3 pass.** Low missing index means $q\le99n/100$, including equality. The candidate count before removing exceptions is
+   $\frac n{40}\varphi(2q)/(2q)+O(2^{\omega(2q)})$. The discarded count is at most $n^{1-\epsilon+o(1)}$ uniformly in g.
+   In the other case $g\in V$. The strict multiplier cutoff at a missing $d<n$ is essential to the counting argument.
+3. **Steps 4–6 pass.** The sign in the inverse restriction is negative because a positive offset can cross the upper boundary.
+   For a reduced insertion ratio $a/b$, $b$ divides the band modulus. The estimate is for the proportion of all residues lost, before conditioning on eligibility.
+   Thus no lower bound on $\varphi(g)/g$ is required. At $d=n$ the argument keeps individual points without requiring length.
+4. **Steps 7–9 pass.** The good-set indicator itself need not factor through small moduli. Remove its $O(n^{-\epsilon})$ normalized error **before** factoring the eligible-set indicator.
+   Normalized convolution is averaging over a free summand. The inverse interval has density tending to $1/1000$ on the residue circle.
+   For the fourth moment the pair sums agree and the inverse sum constraint, after multiplication by units, becomes
+   $(x+y)[z(x+y-z)-xy]=0\bmod q$. The bracket equals $-(x-z)(y-z)$.
+   The linear map in Step 9 has kernel given by $x=y=z,\ 2x=0$. The orbit lower bound follows from surjectivity of unit reduction to each divisor, prime power by prime power.
+   The comparison of the difference counts uses normalized mean square, sufficient for density above $3/4$ on the parity subgroup.
+5. **Steps 10–11 pass.** A surviving band can have arbitrarily many fragments. On real differences $r$, the increment of $\Lambda$ is well defined by four terms.
+   For $r,s,r+s$ separately realized, subtract their increment equations. The signed relation on the six endpoints gives additivity exactly.
+   On the finite residue group, the four required translates of the dense difference set have nonempty intersection by the union bound.
+   The perturbations need no independence of the forbidden subsets.
+6. **Step 12 passes.** With $\theta=d/n$, $s/(k\theta)$ ranges over $[8/15,5/9]$ and $[4/5,5/6]$ respectively.
+   The parity of $X$ is forced using invertibility of d modulo $2q$. The two relations give $C_q=1/(3gqd)$ and $1/(2gqd)$.
+7. **Step 13 passes.** Here again $\theta=d/n$. Negative d terms use reflected points. The choice of $\ell$ works for both signs since negation preserves parity.
+   The opposite d signs allow elimination of $C_d$ even when the eligible d band has only positive offsets. The incompatible values are $1/(gd)$ and $2/(3gd)$.
+8. **Step 14 passes.** Rejection implies a nonempty domain as an empty system passes. For every replacement $u\in\mathbb Z_{>0}$, some time in this domain has clearance at least $1/6$ for u.
+   The quantifiers are $\forall u\,\exists t$ and all other speeds have clearance at least $1/n$ at that time. Strict failure of the conclusion is necessary for rounding.
+
+## Exact checks and limits
+
+The [verifier](verify.py) uses integers and rational numbers. It computes closed components, compares their measure with the [oracle](../../base/native/oracle.py),
+enumerates integer rows by sums of intervals and uses rational elimination. The tests use full systems where stated.
+For the larger examples the verifier checks explicit families of intervals and the decisive mixed rows. It does not enumerate those enormous systems or formally verify the proof.
+
+- The 7 and 13 runner lists gave the recorded passing deletions. For $V=[1,59]\setminus\{57\}\cup\{114\}$, deletion 20 passes at six and rejects at seven.
+  Deletion 37 rejects at five. This preserves the failure of a claim about **every** deletion.
+- For $n=31$, $g=2$, omit 6 and insert 3534. Deletion 38 rejected at five with all 248 components in the preliminary run.
+  The quick replay keeps every seventeenth component and gets a contradiction at six on these 15 components alone.
+- At $n=50022$, the sole insertion $2n(n-1)$ blocks all centers at both $d=n$ and $d=n-1$. The multiplier at $n-1$ equals the strict cutoff.
+  Counting this equality as a mark would leave no choice. The displaced band works. The $n=60,240$ checks include a point band and even d with nontrivial g.
+- At $n=5002100$, $q=99n/100$, $d=3001267$, $g=2$, the inverse interval gives 3000 eligible odd lifts whose differences cover 4002219 of 4952079 even residues.
+  A 102-digit insertion blocks every nominal point of the two mixed equations. The displayed perturbations in the verifier preserve both exact sums and escape the insertion.
+  A second test at $g=2^{256}$ has two insertions indivisible by g. It uses the middle three quarters of the odd residues, discarding three classes modulo $2d$ in the d band.
+  More than half of each odd coset remains. At both large lists the progression inequalities are checked by residue bounds and the insertions by exact phases.
+- The inverse fourth-moment counts were checked for $2\le q\le120$. The argument beyond this finite range is Step 9.
+
+The [commands](commands.md), [input hashes](inputs.sha256), [results](results.txt) and [replay log](replay.log) document the checks.
+The [dormant claim](delta_claims.jsonl) has its parent wall in the frozen graph and paths relative to the external dossier.
+It passed graph validation in memory. The existing object suffices. No checkout, graph, other proof or other dossier was edited.

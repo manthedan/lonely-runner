@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "verify.py", line 84, in <module>
+    main()
+  File "verify.py", line 73, in main
+    need(exact_L(V)==F(1,n),n,g,V)
+  File "verify.py", line 12, in need
+    raise ArithmeticError(ctx)
+ArithmeticError: (6, 1, (1, 2, 3, 4, 5))

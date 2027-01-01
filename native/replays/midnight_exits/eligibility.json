@@ -1,0 +1,68 @@
+{
+  "verdict": "accept",
+  "base": "b61f4777bf0c89eb70daacf93a7212f21e38d2ba",
+  "claims": [
+    "THM_MIDNIGHT_ODD_LOW_INTERVALS",
+    "THM_MIDNIGHT_SEVEN_LOW_SAMPLES"
+  ],
+  "reviewed_originals": {
+    "blueprint.md": "09452afa87a840cfa43e89629449b6643e2779c75823c93b8949958ff43eeb12",
+    "delta_claims.jsonl": "e54b6f12ebd2789e32be11da2580c7d8f399ac48bc3e650226e2a9478f882782",
+    "delta_objects.yaml": "42d700daf1bc711d0fbd70e86049f9543407b07511e00bb9a730f8eb7988f806",
+    "inputs.json": "621337d0975eb2f70d1b2144d11d49af7e055224efcd6d6ec47479b6c27b7369",
+    "manifest.json": "99ca44af7ef9d3a5f48841f90e6d1286cf310d3259a4a8ac418b9c9d00774ea4",
+    "reproduce.sh": "06ce9ef545cb0b8ce2b5acba5177c765961963187884a96f712be4d61fbc99c9",
+    "results.txt": "9e805df26696736d303fe2bff1dd45166bad94adfb0e0df057b549b0c88ab82e",
+    "sources.md": "b6c1899dedbbf0d9b3b92ed0b718a95eb75082151f9a4271cd5d0d990cd968d6",
+    "verify.py": "d51ca4ff263ad247376d1a31f0f6b344addc9144a741e1071dbf2c523a60f1b6"
+  },
+  "files": {
+    "blueprint.md": "c487e68e0dba3826ce64dc1d96b3ace2b82ae2e11dd2f408d7adca90bf383021",
+    "delta_claims.jsonl": "3a2aa7f90ffeebef07e28d5ab497c7cb4f37501ea23fc205fd7ced9f71f26709",
+    "delta_objects.yaml": "d55d0f76303009dc7a3c600952bc53642be524023f22b692c0caaf8551fd2615",
+    "inputs.json": "621337d0975eb2f70d1b2144d11d49af7e055224efcd6d6ec47479b6c27b7369",
+    "previous.diff": "d4a1e29433d499f8598d10254b9c3f12f3720a5dffe28b0c05e3ec405f0f0467",
+    "reproduce.sh": "06ce9ef545cb0b8ce2b5acba5177c765961963187884a96f712be4d61fbc99c9",
+    "results.txt": "9e805df26696736d303fe2bff1dd45166bad94adfb0e0df057b549b0c88ab82e",
+    "sources.md": "d72f29b4d98f193c6f6f7d71c5116d1fa9ef9ec48bdcf5d7afe1fd934385193f",
+    "verify.py": "d51ca4ff263ad247376d1a31f0f6b344addc9144a741e1071dbf2c523a60f1b6"
+  },
+  "reviewers": {
+    "09-exits": {
+      "model": "claude-fable-5-2",
+      "report": "d08971fd2bd064e4691092bc1223cc2e9c27d8b04dc41d1d736efd55eac675b3",
+      "manifest": "be3d58dca31434505a031a2fc1ea3b586ce5e42159ae108d64129552ad8677fa"
+    },
+    "10-low": {
+      "model": "gemini-4-neon-xhigh",
+      "report": "769fe039d311010df93aca61132b30a186887dd15005144aece6cc4699e1c85c",
+      "manifest": "b9e327c195aea22266fbc2227737b0ed1c2d657ab4ab81fdb3ca51c683ab930e"
+    },
+    "10-seven": {
+      "model": "gpt-6.3-astra",
+      "report": "bd6cd7e8ddbd706a5aa51f9be36cc4a5bce9dad9a9af52e25d6a0dea0c1e5d8d",
+      "manifest": "bffe1719eb680439e91c8fd1d801b3ab8f7a831c942018e69008332164c49013"
+    }
+  },
+  "original_review_hashes": {
+    "w09/exits/audit_report.md": "d08971fd2bd064e4691092bc1223cc2e9c27d8b04dc41d1d736efd55eac675b3",
+    "w09/exits/inputs.sha256": "5131916c2f213e8faeeaac4f602dd87ca1d2d490e4923de0b80eb38c1910d450",
+    "w10/low/audit_report.md": "769fe039d311010df93aca61132b30a186887dd15005144aece6cc4699e1c85c",
+    "w10/low/inputs.sha256": "8031ce5ec3c1226fb58291b6dd99ef553171b43a911ab20b9132bb4dfae0eceb",
+    "w10/low/postfix.diff": "967555093422b04bd3d12edd1eff0bcc238f7722e987bdc4b2879db4cce39db9",
+    "w10/seven/audit_report.md": "bd6cd7e8ddbd706a5aa51f9be36cc4a5bce9dad9a9af52e25d6a0dea0c1e5d8d",
+    "w10/seven/inputs.sha256": "ba51c57562dd27156e7fa3eb96d1e10bfc42a9b28a9795dd2ae3c9488931e4da",
+    "w10/seven/postfix.diff": "f996ecc2aade3fdd96b2c3911ca2e41c22fa5f5193bef77bb491bf8ed40a9bdf"
+  },
+  "evidence": {
+    "09-exits-audit_report.txt": "d08971fd2bd064e4691092bc1223cc2e9c27d8b04dc41d1d736efd55eac675b3",
+    "09-exits-inputs.sha256.txt": "5131916c2f213e8faeeaac4f602dd87ca1d2d490e4923de0b80eb38c1910d450",
+    "10-low-audit_report.txt": "aa20cb323d6dda5a622e8de0871d37df6f9f2c7a8577c595703be3dac76e23de",
+    "10-low-inputs.sha256.txt": "8031ce5ec3c1226fb58291b6dd99ef553171b43a911ab20b9132bb4dfae0eceb",
+    "10-low-postfix.diff.txt": "7a8d3c2b2480203591e77b3b75bce188e2e0ac50deccd078ea57d437227d7d79",
+    "10-seven-audit_report.txt": "bd6cd7e8ddbd706a5aa51f9be36cc4a5bce9dad9a9af52e25d6a0dea0c1e5d8d",
+    "10-seven-inputs.sha256.txt": "219f0569e204cdc76496661deb62ad15f08e6330b3adbb704246ab58d129cc54",
+    "10-seven-postfix.diff.txt": "b767734037b0379012bca587fe55ba06ebcb8f60ceb167b79bbc05f456ef7273"
+  },
+  "report": "dcde82ec2b410b56590c523f2b9de8796d2e266f5ab396d3d5a4b2b58f2c02ee"
+}
